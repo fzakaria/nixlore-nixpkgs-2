@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.pytest-testmon: 1.0.2 -> 1.0.3
-Date: Sun, 29 Nov 2020 15:00:51 +0000
-Message-ID: <105368.patch.fbaeb7939841@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.pytest-xdist: 1.34.0 -> 2.1.0
+Date: Sun, 29 Nov 2020 15:00:52 +0000
+Message-ID: <105368.patch.6c1eec9838ab@nixpkgs.nixlore.dev>
 In-Reply-To: <105368@nixpkgs.nixlore.dev>
 References: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/fbaeb793984178f04fc1d0df0ffbd30f81c74d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/6c1eec9838ab438f5120878ca579db7d2753cdba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index 9d9add167829..b86947f5f758 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index 6dc4b666db54..56e3f3cad59c 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-testmon";
--  version = "1.0.2";
-+  version = "1.0.3";
-   disabled = pythonOlder "3.6";
+   pname = "pytest-xdist";
+-  version = "1.34.0";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
-+    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
+-    sha256 = "1vh4ps32lp5ignch5adbl3pgchvigdfmrl6qpmhxih54wa1qw3il";
++    sha256 = "82d938f1a24186520e2d9d3a64ef7d9ac7ecdf1a0659e095d18e596b8cbd0672";
    };
  
-   propagatedBuildInputs = [ coverage ];
+   nativeBuildInputs = [ setuptools_scm pytest ];
