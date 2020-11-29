@@ -1,17 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Gzdoom: Add mpg123 to RPATH
-Date: Sun, 29 Nov 2020 03:20:14 +0000
-Message-ID: <93329.r540443887@nixpkgs.nixlore.dev>
-In-Reply-To: <93329@nixpkgs.nixlore.dev>
-References: <93329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbrola: init at 3.3
+Date: Sun, 29 Nov 2020 05:00:22 +0000
+Message-ID: <93401.rc532156024@nixpkgs.nixlore.dev>
+In-Reply-To: <93401.patch.bcfd64fc1a24@nixpkgs.nixlore.dev>
+References: <93401@nixpkgs.nixlore.dev> <93401.patch.bcfd64fc1a24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93329#pullrequestreview-540443887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93401#discussion_r532156024
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
+> @@ -1,5 +1,7 @@
+>  { stdenv, lib, fetchFromGitHub, autoconf, automake, which, libtool, pkgconfig
+> +, substituteAll
+>  , ronn
 
-Please squash the commits.
+```suggestion
+, ronn, substituteAll
+```
