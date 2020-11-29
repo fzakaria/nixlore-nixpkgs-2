@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogs: 0.11.91 -> 0.12.3
-Date: Sun, 29 Nov 2020 09:01:48 +0000
-Message-ID: <102061.merged.1606640508@nixpkgs.nixlore.dev>
-In-Reply-To: <102061@nixpkgs.nixlore.dev>
-References: <102061@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Sun, 29 Nov 2020 15:46:33 +0000
+Message-ID: <102547.c735413848@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102061
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-735413848
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2968a044219fa5490d4d71c19e07fc68b6677bd.
+With 0.3.17, bluetooth works out of the box for me (both HFP and A2DP).  #105362
