@@ -1,31 +1,58 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.httpbin: 0.6.2 -> 0.7.0
-Date: Sun, 29 Nov 2020 10:02:08 +0000
-Message-ID: <105348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.httpbin: 0.6.2 -> 0.7.0
+Date: Sun, 29 Nov 2020 10:02:09 +0000
+Message-ID: <105348.patch.5ae3e2749486@nixpkgs.nixlore.dev>
+In-Reply-To: <105348@nixpkgs.nixlore.dev>
+References: <105348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105348/commits/5ae3e2749486a2c260fae88b0c06580b5b028958
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105348
-base-commit: 82cf3b9317af9ef14961f082d624fb94b0226d74
+ .../python-modules/httpbin/default.nix          | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
+index cf937b6bae3f..cf5891ed0ee2 100644
+--- a/pkgs/development/python-modules/httpbin/default.nix
++++ b/pkgs/development/python-modules/httpbin/default.nix
+@@ -3,7 +3,6 @@
+ , fetchPypi
+ , fetchpatch
+ , flask
+-, flask-common
+ , flask-limiter
+ , markupsafe
+ , decorator
+@@ -15,24 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "httpbin";
+-  version = "0.6.2";
++  version = "0.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0afa0486a76305cac441b5cc80d5d4ccd82b20875da7c5119ecfe616cefef45f";
++    sha256 = "1yldvf3585zcwj4vxvfm4yr9wwlz3pa2mx2pazqz8x8mr687gcyb";
+   };
+ 
+-  patches = [
+-    # https://github.com/kennethreitz/httpbin/issues/403
+-    # https://github.com/kennethreitz/flask-common/issues/7
+-    # https://github.com/evansd/whitenoise/issues/166
+-    (fetchpatch {
+-      url = "https://github.com/javabrett/httpbin/commit/5735c888e1e51b369fcec41b91670a90535e661e.patch";
+-      sha256 = "167h8mscdjagml33dyqk8nziiz3dqbggnkl6agsirk5270nl5f7q";
+-    })
+-  ];
+-
+-  propagatedBuildInputs = [ brotlipy flask flask-common flask-limiter markupsafe decorator itsdangerous raven six ];
++  propagatedBuildInputs = [ brotlipy flask flask-limiter markupsafe decorator itsdangerous raven six ];
+ 
+   # No tests
+   doCheck = false;
