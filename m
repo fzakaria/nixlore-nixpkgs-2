@@ -1,29 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
-Date: Sun, 29 Nov 2020 20:48:31 +0000
-Message-ID: <105354.c735451687@nixpkgs.nixlore.dev>
-In-Reply-To: <105354@nixpkgs.nixlore.dev>
-References: <105354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: Improve musl support
+Date: Sun, 29 Nov 2020 20:48:32 +0000
+Message-ID: <105383.c735451689@nixpkgs.nixlore.dev>
+In-Reply-To: <105383@nixpkgs.nixlore.dev>
+References: <105383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-735451687
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105383#issuecomment-735451689
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `sslh` is a special beast here - we have some iptables commands that run as a `ExecStartPre` script, so we require name lookups immediately at startup.
-> 
-> I think this qualifies it for adding a `After=nss-user-lookup.target` as per [freedesktop.org/software/systemd/man/systemd.special.html#nss-user-lookup.target](https://www.freedesktop.org/software/systemd/man/systemd.special.html#nss-user-lookup.target):
-> 
-> > All services for which the availability of the full user/group database is essential should be ordered after this target, but not pull it in.
-> 
-> `systemd.services.nscd.wantedBy` contains a `nss-user-lookup.target`, so this should be sufficient.
-> 
-> I don't think adding a dependency to nscd for all services started with `DynamicUser=true` is correct - while it's true `nss_systemd` is a non-glibc nss module, and we provide non-glibc nss modules via nscd, there's nothing saying a service started will try to lookup its username at startup time.
-> 
-> On the other hand, services not making use of `DynamicUser=yes` can still depend on a fully functional user/group database at startup - imagine configuring nginx.conf to run as a uid which is provided via LDAP.
-> 
-> Let's add `After=nss-user-lookup.target` to `sslh.service`.
-
-This might be true but it is also a bit of a foot gun. This is not what you would expect looking at the code.
+I tried building `pkgsStatic.rustc` to test the host platform part, but it looks like LLVM would need some fixes first:
+```
+  /nix/store/w5ywkv7ph4zji8lg46640p39042ajxw2-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/jgrasq40yhnvarrscqxyav98773mf5ib-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
+  /nix/store/w5ywkv7ph4zji8lg46640p39042ajxw2-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/jgrasq40yhnvarrscqxyav98773mf5ib-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtend.o: relocation R_X86_64_32 against `.ctors' can not be used when making a shared object; recompile with -fPIC
+  /nix/store/w5ywkv7ph4zji8lg46640p39042ajxw2-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: final link failed: nonrepresentable section on output
+  collect2: error: ld returned 1 exit status
+  make[2]: *** [tools/polly/lib/CMakeFiles/LLVMPolly.dir/build.make:196: lib/LLVMPolly.so] Error 1
+  make[1]: *** [CMakeFiles/Makefile2:31037: tools/polly/lib/CMakeFiles/LLVMPolly.dir/all] Error 2
+  make: *** [Makefile:171: all] Error 2
+builder for '/nix/store/1dkhrzniv1lvpza62jm6d0q0xbkinzjh-llvm-10.0.1-x86_64-unknown-linux-musl.drv' failed with exit code 1
+cannot build derivation '/nix/store/rjswaxfhn3f37cifl2kxd89rr4asrsbv-rustc-1.47.0-x86_64-unknown-linux-musl.drv': 1 dependencies couldn't be built
+```
