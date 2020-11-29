@@ -1,39 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cached-nix-shell: 0.1.3 -> 0.1.4
-Date: Sun, 29 Nov 2020 05:20:25 +0000
-Message-ID: <94567.r540448391@nixpkgs.nixlore.dev>
-In-Reply-To: <94567@nixpkgs.nixlore.dev>
-References: <94567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.9505 -> 11.1.0.9615
+Date: Sun, 29 Nov 2020 05:23:30 +0000
+Message-ID: <94856.c735345717@nixpkgs.nixlore.dev>
+In-Reply-To: <94856@nixpkgs.nixlore.dev>
+References: <94856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94567#pullrequestreview-540448391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94856#issuecomment-735345717
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Output looks good:
-
 ```
-tree results/cached-nix-shell/
- cached-nix-shell
-├──  bin
-│  └──  cached-nix-shell
-├──  lib
-│  └──  trace-nix.so
-├──  libexec
-│  └──  cached-nix-shell
-│     └──  nix-shell ⇒ ../../bin/cached-nix-shell
-├──  share
-│  ├──  cached-nix-shell
-│  │  └──  rcfile.sh
-│  └──  man
-│     └──  man1
-│        └──  cached-nix-shell.1.gz
-└──  var
-   └──  empty
+searching for dependencies of /nix/store/fr7jqnl35abarbwdi599khpxahxd1y6n-wpsoffice-11.1.0.9615/opt/kingsoft/wps-office/office6/addons/wppcapturer/libwppcapturer.so
+  libQtCore.so.4 -> found: /nix/store/fr7jqnl35abarbwdi599khpxahxd1y6n-wpsoffice-11.1.0.9615/opt/kingsoft/wps-office/office6/libQtCore.so.4
+  libkso.so -> found: /nix/store/fr7jqnl35abarbwdi599khpxahxd1y6n-wpsoffice-11.1.0.9615/opt/kingsoft/wps-office/office6/libkso.so
+  libksolite.so -> found: /nix/store/fr7jqnl35abarbwdi599khpxahxd1y6n-wpsoffice-11.1.0.9615/opt/kingsoft/wps-office/office6/libksolite.so
+  libavutil.so.56 -> not found!
+  libavcodec.so.58 -> not found!
+  libavformat.so.58 -> not found!
+  libavdevice.so.58 -> not found!
+  libc++abi.so.1 -> found: /nix/store/fr7jqnl35abarbwdi599khpxahxd1y6n-wpsoffice-11.1.0.9615/opt/kingsoft/wps-office/office6/libc++abi.so.1
+  libc++.so.1 -> found: /nix/store/fr7jqnl35abarbwdi599khpxahxd1y6n-wpsoffice-11.1.0.9615/opt/kingsoft/wps-office/office6/libc++.so.1
 ```
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
