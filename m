@@ -1,56 +1,35 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.26 -> 2020.11.29
-Date: Sun, 29 Nov 2020 14:58:25 +0000
-Message-ID: <105341.c735407314@nixpkgs.nixlore.dev>
-In-Reply-To: <105341@nixpkgs.nixlore.dev>
-References: <105341@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Python packages set: major updates
+Date: Sun, 29 Nov 2020 14:59:25 +0000
+Message-ID: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105341#issuecomment-735407314
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+It's been a long time since we did major updates in the whole set. Applications were not automatically updated, but likely need some fixing as well.
 
-- bomi
+https://hydra.nixos.org/jobset/nixpkgs/python-unstable
 
-  34 packages built:
+###### Things done
 
-- catt
-- celluloid
-- curseradio
-- haskellPackages.cut-the-crap
-- jellyfin-mpv-shim
-- jftui
-- kodi-cli
-- lollypop
-- minitube
-- mkchromecast
-- mopidy-youtube
-- mpc-qt
-- mps-youtube
-- mpv
-- persepolis
-- plex-media-player
-- plex-mpv-shim
-- python27Packages.pafy
-- python27Packages.youtube-dl
-- python27Packages.youtube-dl-light
-- python37Packages.mpv
-- python37Packages.pafy
-- python37Packages.youtube-dl
-- python37Packages.youtube-dl-light
-- python38Packages.mpv
-- python38Packages.pafy
-- youtube-dl (python38Packages.youtube-dl)
-- youtube-dl-light (python38Packages.youtube-dl-light)
-- qimgv
-- somafm-cli
-- sublime-music
-- tartube
-- tuijam
-- ytcc
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105368
+base-commit: 8ad84a5c023c55a21b4d7062f10cd5933c32a0a4
