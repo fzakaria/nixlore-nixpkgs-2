@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.sphinxcontrib-spelling: 5.2.2 -> 7.1.0
-Date: Sun, 29 Nov 2020 02:16:33 +0000
-Message-ID: <104462.merged.1606616193@nixpkgs.nixlore.dev>
-In-Reply-To: <104462@nixpkgs.nixlore.dev>
-References: <104462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
+Date: Sun, 29 Nov 2020 03:53:06 +0000
+Message-ID: <104292.c735339221@nixpkgs.nixlore.dev>
+In-Reply-To: <104292@nixpkgs.nixlore.dev>
+References: <104292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104462
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-735339221
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa5dd7ef5e838e7915c3a9694db22c464857a82b.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
