@@ -1,23 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnova: 0.12.3 -> 0.16
-Date: Sun, 29 Nov 2020 07:32:07 +0000
-Message-ID: <105317.c735355613@nixpkgs.nixlore.dev>
-In-Reply-To: <105317@nixpkgs.nixlore.dev>
-References: <105317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: 13.0 -> 14.0
+Date: Sun, 29 Nov 2020 07:32:52 +0000
+Message-ID: <105275.rc532168821@nixpkgs.nixlore.dev>
+In-Reply-To: <105275.patch.d29428523eef@nixpkgs.nixlore.dev>
+References: <105275@nixpkgs.nixlore.dev> <105275.patch.d29428523eef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105317#issuecomment-735355613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105275#discussion_r532168821
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -344,6 +344,23 @@
+> [...]
+> +    <para>
+> +     GNOME users may wish to delete their <literal>~/.config/pulse</literal> due to the changes to stream routing
+> +     logic. See <link xlink:href="https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/832">PulseAudio bug 832</link>
+> +     for more information.
+> +    </para>
+> +
+> +    <para>
+> +     Flat volumes are now disabled by default. They can be reenabled by adding <literal>flat-volumes = yes</literal>
 
-  5 packages built:
-
-- indilib
-- kstars
-- libnova
-- phd2
-- xygrib
+Actually they were already disabled by default since dc923b6ad15dd60f4d18e5a8e3f7f211bc0246ff ?
+(just not upstream)
