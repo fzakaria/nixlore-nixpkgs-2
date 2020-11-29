@@ -1,17 +1,15 @@
-From: "s-ol" <s-ol@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cadquery: 2.0 -> 2.0.1
-Date: Sun, 29 Nov 2020 15:42:53 +0000
-Message-ID: <105131.c735413334@nixpkgs.nixlore.dev>
-In-Reply-To: <105131@nixpkgs.nixlore.dev>
-References: <105131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-review: Init at 2.3.3
+Date: Sun, 29 Nov 2020 15:49:07 +0000
+Message-ID: <105371.c735414229@nixpkgs.nixlore.dev>
+In-Reply-To: <105371@nixpkgs.nixlore.dev>
+References: <105371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105131#issuecomment-735413334
-X-GitHub-Login: s-ol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105371#issuecomment-735414229
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcus7070 It seems you're right, at least it is building so far with the setup described there :)
-
-Should we leave this issue open as a reminder for the deprecation notice in the meantime? I can change the title to reflect that.
+@GrahamcOfBorg build elmPackages
