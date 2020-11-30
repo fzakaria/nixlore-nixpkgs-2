@@ -1,12 +1,12 @@
 From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Mon, 30 Nov 2020 20:54:26 +0000
-Message-ID: <105439.rc532896902@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2020 20:55:07 +0000
+Message-ID: <105439.rc532897256@nixpkgs.nixlore.dev>
 In-Reply-To: <105439.rc532815797@nixpkgs.nixlore.dev>
 References: <105439@nixpkgs.nixlore.dev> <105439.rc532815797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#discussion_r532896902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#discussion_r532897256
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    patches = [
 > -    ./python-shebang.patch
 
-Not needed anymore, since integrated upstream.
+Forgot to remove the patch file though...
