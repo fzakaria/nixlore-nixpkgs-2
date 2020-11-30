@@ -1,33 +1,55 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.pyqtgraph: use pyqt5 vs pyqt4
-Date: Mon, 30 Nov 2020 15:12:02 +0000
-Message-ID: <105456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyqtgraph: convert to pyqt5
+Date: Mon, 30 Nov 2020 15:12:03 +0000
+Message-ID: <105456.patch.f76b4aa0447c@nixpkgs.nixlore.dev>
+In-Reply-To: <105456@nixpkgs.nixlore.dev>
+References: <105456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105456/commits/f76b4aa0447c7fa756674f1ece8a5d51e7b0ecfa
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #104728 to ``nixos-20.09``.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 9156890e87e90d239156886c2bdbf4fd5a768cc5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105456
-base-commit: c694210b6c88b58145927964e13ceafb758ab0d9
+ pkgs/development/python-modules/pyqtgraph/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+index d1850c1288d6..80f914294848 100644
+--- a/pkgs/development/python-modules/pyqtgraph/default.nix
++++ b/pkgs/development/python-modules/pyqtgraph/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, scipy
+ , numpy
+-, pyqt4
+ , pyopengl
++, pyqt5
++, scipy
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,13 +16,16 @@ buildPythonPackage rec {
+     sha256 = "0p5k73wjfh0zzjvby8b5107cx7x0c2rdj66zh1nc8y95i0anf2na";
+   };
+ 
+-  propagatedBuildInputs = [ scipy numpy pyqt4 pyopengl ];
++  propagatedBuildInputs = [ numpy pyopengl pyqt5 scipy ];
++
++  doCheck = false;  # tries to create windows (QApps) on collection, which fails (probably due to no display)
+ 
+-  doCheck = false;  # "PyQtGraph requires either PyQt4 or PySide; neither package could be imported."
++  pythonImportsCheck = [ "pyqtgraph" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Scientific Graphics and GUI Library for Python";
+     homepage = "http://www.pyqtgraph.org/";
++    changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/master/CHANGELOG";
+     license = licenses.mit;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ koral ];
