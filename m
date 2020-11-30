@@ -1,169 +1,78 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parted: switch to python3
-Date: Mon, 30 Nov 2020 00:06:16 +0000
-Message-ID: <105407.c735479887@nixpkgs.nixlore.dev>
-In-Reply-To: <105407@nixpkgs.nixlore.dev>
-References: <105407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.httpbin: 0.6.2 -> 0.7.0
+Date: Mon, 30 Nov 2020 00:07:19 +0000
+Message-ID: <105348.c735480048@nixpkgs.nixlore.dev>
+In-Reply-To: <105348@nixpkgs.nixlore.dev>
+References: <105348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105407#issuecomment-735479887
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105348#issuecomment-735480048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 105348` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
-- gnome3.gnome-books
-- gnome3.gnome-documents
-- libsForQt512.kpmcore
-- nixops
-- nixopsUnstable
-- nixops_1_6_1
-- rabbitvcs
-- xmonad_log_applet
+- python37Packages.qasm2image
+- python38Packages.qasm2image
 
-  2 packages blacklisted:
+  8 packages failed to build:
 
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
+- http-prompt
+- httpie
+- nvchecker (python38Packages.nvchecker)
+- python37Packages.nvchecker
+- python37Packages.qiskit
+- python37Packages.qiskit-ibmq-provider
+- python38Packages.qiskit
+- python38Packages.qiskit-ibmq-provider
 
-  135 packages built:
+  16 packages built:
 
-- adapta-gtk-theme
-- almanah
-- atom
-- atom-beta
-- bubblemail
-- calamares
-- calls
-- cantata
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- clementine
-- clementineUnfree
-- collectd
-- collectd-data
-- docker-machine-kvm
-- docker-machine-kvm2
-- dropbox-cli
-- elementary-planner
-- empathy (gnome3.empathy)
-- enlightenment.enlightenment
-- evolution-data-server (gnome3.evolution-data-server ,gnome3.evolution_data_server)
-- evolution-ews
-- f3
-- far2l
-- fatresize
-- feedreader
-- folks (gnome3.folks)
-- gfbgraph (gnome3.gfbgraph)
-- gnome-multi-writer
-- gnome-online-accounts (gnome3.gnome-online-accounts ,gnome3.gnome_online_accounts)
-- gnome-photos (gnome3.gnome-photos)
-- gnome-recipes
-- gvfs (gnome2.gvfs)
-- gnome3.bijiben (gnome3.gnome-notes)
-- gnome3.cheese
-- gnome3.evolution
-- gnome3.file-roller
-- gnome3.geary
-- gnome3.gnome-applets
-- gnome3.gnome-boxes
-- gnome3.gnome-calendar
-- gnome3.gnome-contacts
-- gnome3.gnome-control-center (gnome3.gnome_control_center)
-- gnome3.gnome-disk-utility
-- gnome3.gnome-flashback
-- gnome3.gnome-initial-setup
-- gnome3.gnome-maps
-- gnome3.gnome-music
-- gnome3.gnome-online-miners
-- gnome3.gnome-panel
-- gnome3.gnome-session (gnome3.gnome_session)
-- gnome3.gnome-shell (gnome3.gnome_shell)
-- gnome3.gnome-software
-- gnome3.gnome-terminal (gnome3.gnome_terminal)
-- gnome3.gnome-todo
-- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
-- gnome3.gnome-user-share
-- grilo-plugins (gnome3.grilo-plugins)
-- gnome3.gvfs
-- libgdata (gnome3.libgdata)
-- libzapojit (gnome3.libzapojit)
-- gnome3.nautilus
-- gnome3.nautilus-python
-- gnome3.pomodoro
-- shotwell (gnome3.shotwell)
-- gnome3.totem
-- tracker-miners (gnome3.tracker-miners)
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gnufdisk
-- gparted
-- hal-flash
-- haskellPackages.libvirt-hs
-- libblockdev
-- libguestfs
-- libsForQt5.kpmcore (libsForQt515.kpmcore)
-- libsForQt514.kpmcore
-- libvirt
-- libvirt-glib
-- libvirt_5_9_0
-- libvmi
-- mailnagWithPlugins
-- mate.mate-utils
-- minikube
-- minishift
-- multibootusb
-- nwipe
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-session-settings
-- pantheon.extra-elementary-contracts
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- parted
-- partition-manager
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- psensor
-- python27Packages.guestfs
-- python27Packages.libvirt
-- python27Packages.pyparted
-- python37Packages.guestfs
-- python37Packages.libvirt
-- python37Packages.pyparted
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python38Packages.pyparted
-- rapid-photo-downloader
-- rubyPackages.ruby-libvirt (rubyPackages_2_6.ruby-libvirt)
-- rubyPackages_2_5.ruby-libvirt
-- rubyPackages_2_7.ruby-libvirt
-- spaceFM
-- terraform-full
-- terraform-providers.libvirt
-- terraform_0_11-full
-- udiskie
-- udisks (udisks2)
-- usermount
-- vagrant
-- vifm-full
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-viewer
-- virtlyst
-- woeusb
-- xfce.gigolo
-- xfce.gvfs
-- xfce.thunar (xfce.thunar-bare ,xfce.thunar-build ,xfce.thunarx-2-dev)
-- xfce.thunar-archive-plugin
-- xfce.thunar-dropbox-plugin
-- xfce.xfdesktop
+- azure-cli
+- lexicon
+- papis (python38Packages.papis)
+- python37Packages.duecredit
+- python37Packages.habanero
+- python37Packages.httpbin
+- python37Packages.knack
+- python37Packages.papis
+- python37Packages.pytest-httpbin
+- python37Packages.vcrpy
+- python38Packages.duecredit
+- python38Packages.habanero
+- python38Packages.httpbin
+- python38Packages.knack
+- python38Packages.pytest-httpbin
+- python38Packages.vcrpy
+
+httpie: tests fail with a lot of similar messages
+```
+_________________ ERROR at setup of test_unicode_raw_json_item _________________                                                                                                            Traceback (most recent call last):                                                                                                                                                            File "/nix/store/j83nfnx2wm6n7ykqgcg2j2nnlgdpx1yy-python3.8-pytest-httpbin-1.0.0/lib/python3.8/site-packages/pytest_httpbin/plugin.py", line 8, in httpbin                                    server = serve.Server(application=httpbin_app)                                                                                                                                            File "/nix/store/j83nfnx2wm6n7ykqgcg2j2nnlgdpx1yy-python3.8-pytest-httpbin-1.0.0/lib/python3.8/site-packages/pytest_httpbin/serve.py", line 91, in __init__                                   self._server = make_server(                                                                                                                                                               File "/nix/store/0mabx9absir73mmijrsv0dsyvyya463r-python3-3.8.6/lib/python3.8/wsgiref/simple_server.py", line 154, in make_server                                                             server = server_class((host, port), handler_class)                                                                                                                                        File "/nix/store/0mabx9absir73mmijrsv0dsyvyya463r-python3-3.8.6/lib/python3.8/socketserver.py", line 452, in __init__                                                                         self.server_bind()                                                                                                                                                                        File "/nix/store/0mabx9absir73mmijrsv0dsyvyya463r-python3-3.8.6/lib/python3.8/wsgiref/simple_server.py", line 50, in server_bind                                                              HTTPServer.server_bind(self)                                                                                                                                                              File "/nix/store/0mabx9absir73mmijrsv0dsyvyya463r-python3-3.8.6/lib/python3.8/http/server.py", line 138, in server_bind                                                                       socketserver.TCPServer.server_bind(self)                                                                                                                                                  File "/nix/store/0mabx9absir73mmijrsv0dsyvyya463r-python3-3.8.6/lib/python3.8/socketserver.py", line 466, in server_bind                                                                      self.socket.bind(self.server_address)                                                                                                                                                   PermissionError: [Errno 1] Operation not permitted
+```
+![image](https://user-images.githubusercontent.com/7258858/100557726-40081500-32ab-11eb-84d8-5171d24010d4.png)
+
+They should be disabled on darwin.
+
+nvchecker fails with darwin sandbox, too:
+```                                                                                                                                                                                     self = <wsgiref.simple_server.WSGIServer object at 0x108ec9310>                                                                                                                                                                                                                                                                                                                             def server_bind(self):                                                                                                                                                                          """Called by constructor to bind the socket.                                                                                                                                                                                                                                                                                                                                            May be overridden.                                                                                                                                                                                                                                                                                                                                                                      """                                                                                                                                                                                         if self.allow_reuse_address:                                                                                                                                                                    self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)                                                                                                               >       self.socket.bind(self.server_address)                                                                                                                                               E       PermissionError: [Errno 1] Operation not permitted                                                                                                                                                                                                                                                                                                                              /nix/store/0mabx9absir73mmijrsv0dsyvyya463r-python3-3.8.6/lib/python3.8/socketserver.py:466: PermissionError                                                                                _______________ ERROR at setup of test_regex_httpbin_user_agent ________________ 
+```
+![image](https://user-images.githubusercontent.com/7258858/100557719-38487080-32ab-11eb-9ccc-54b45dbd8d91.png)
+
+python37Packages.qiskit:
+```
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: qiskit.providers.ibmq
+/nix/store/nv6ac07scf57z3r8j1gl7lggq2qablrg-python3.7-qiskit-terra-0.15.1/lib/python3.7/site-packages/qiskit/__init__.py:65: RuntimeWarning: Could not import the Aer provider from the qiskit-aer package. Install qiskit-aer or check your installation.
+  RuntimeWarning)
+Matplotlib created a temporary config/cache directory at /private/tmp/nix-build-python3.7-qiskit-ibmq-provider-0.8.0.drv-0/matplotlib-hnpx42mm because the default path (/homeless-shelter/.matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+pytestCheckPhase
+Executing pytestCheckPhase
+...
+                        raise OSError(err.errno, 'error while attempting '                                                                                                                                                        'to bind on address %r: %s'                                                                                                                           >                                     % (sa, err.strerror.lower())) from None                                                                                                               E                                     PermissionError: [Errno 1] error while attempting to bind on address ('127.0.0.1', 8765): operation not permitted
+
+/nix/store/hbr78fgz9jsgd6a6x4x9rkr5i9kn6jjc-python3-3.7.9/lib/python3.7/asyncio/base_events.py:1389: PermissionError
+```
