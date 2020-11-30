@@ -1,19 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: major updates
-Date: Mon, 30 Nov 2020 07:37:26 +0000
-Message-ID: <105368.c735609839@nixpkgs.nixlore.dev>
-In-Reply-To: <105368@nixpkgs.nixlore.dev>
-References: <105368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: make Postfix support optional (provided you configure the MTA yourself)
+Date: Mon, 30 Nov 2020 07:41:45 +0000
+Message-ID: <105397.rc532396344@nixpkgs.nixlore.dev>
+In-Reply-To: <105397.patch.ad023b0c886f@nixpkgs.nixlore.dev>
+References: <105397@nixpkgs.nixlore.dev> <105397.patch.ad023b0c886f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368#issuecomment-735609839
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105397#discussion_r532396344
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the use of flit_core is making gimp fail because python2Packages.flit_core is disabled, which failing the eval as gimp is a darwin constituent https://gist.github.com/GrahamcOfBorg/f0aa782e418d7d426a7bf7a5a7372186
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -38,11 +38,11 @@ let
+>    webSettingsJSON = pkgs.writeText "settings.json" (builtins.toJSON webSettings);
+>  
+>    # TODO: Should this be RFC42-ised so that users can set additional options without modifying the module?
+> -  mtaConfig = pkgs.writeText "mailman-postfix.cfg" ''
+> +  mtaConfig = if cfg.enablePostfix then pkgs.writeText "mailman-postfix.cfg" ''
 
-In principle the Python 3 flit can make a wheel for Python 2 (they're universal wheels). I've been avoiding this but can use this fact. 
-
-Easiest here is to just keep another package for Python 2.
+This doesn't need to be conditional, since it will only be used if enablePostfix is set anyway. Maybe rename it to `postfixMtaConfig` for clarity?
