@@ -1,32 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: fix hash
-Date: Mon, 30 Nov 2020 22:10:21 +0000
-Message-ID: <105503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmolcas: fix hash
+Date: Mon, 30 Nov 2020 22:10:22 +0000
+Message-ID: <105503.patch.e90cff90f130@nixpkgs.nixlore.dev>
+In-Reply-To: <105503@nixpkgs.nixlore.dev>
+References: <105503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105503/commits/e90cff90f1300842ce875561a93fb01d07d0ba2e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the source code hash
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105503
-base-commit: c55af95e8fe70e14833cfb1e34310db1b91cc887
+ pkgs/applications/science/chemistry/openmolcas/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+index 8bc62da3a310..d432e66a19f1 100644
+--- a/pkgs/applications/science/chemistry/openmolcas/default.nix
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
+     owner = "Molcas";
+     repo = "OpenMolcas";
+     rev = gitLabRev;
+-    sha256 = "1w8av44dx5r9yp2xhf9ypdrhappvk984wrd5pa1ww0qv6j2446ic";
++    sha256 = "0xr9plgb0cfmxxqmd3wrhvl0hv2jqqfqzxwzs1jysq2m9cxl314v";
+   };
+ 
+   patches = [
