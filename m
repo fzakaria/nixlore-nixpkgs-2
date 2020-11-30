@@ -1,26 +1,20 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mailman: make Postfix support optional (provided you configure the MTA yourself)
-Date: Mon, 30 Nov 2020 12:04:12 +0000
-Message-ID: <105397.rc532547649@nixpkgs.nixlore.dev>
-In-Reply-To: <105397.rc532528718@nixpkgs.nixlore.dev>
-References: <105397@nixpkgs.nixlore.dev> <105397.rc532528718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.jupyterlab-git: 0.23.1 -> 0.23.2
+Date: Mon, 30 Nov 2020 12:06:52 +0000
+Message-ID: <105416.c735746392@nixpkgs.nixlore.dev>
+In-Reply-To: <105416@nixpkgs.nixlore.dev>
+References: <105416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105397#discussion_r532547649
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105416#issuecomment-735746392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-> @@ -250,6 +250,18 @@
->    <title>Other Notable Changes</title>
-> 
->    <itemizedlist>
-> +   <listitem>
-> +    <para>
-> +     The Mailman NixOS module (<literal>services.mailman</literal>)
+Result of `nixpkgs-review pr 105416` [1](https://github.com/Mic92/nixpkgs-review)
 
-oh well, I'm running a bisect now, I should make separate worktrees for when I bisect :rofl:
+  2 packages built:
 
-don't worry I'll make a new worktree in RAM real quick
+- python37Packages.jupyterlab-git
+- python38Packages.jupyterlab-git
