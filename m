@@ -1,15 +1,33 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.2 -> 1.1.3
-Date: Mon, 30 Nov 2020 19:27:24 +0000
-Message-ID: <105471.merged.1606764444@nixpkgs.nixlore.dev>
-In-Reply-To: <105471@nixpkgs.nixlore.dev>
-References: <105471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc/builders/packages/xorg: Convert to CommonMark.
+Date: Mon, 30 Nov 2020 19:29:55 +0000
+Message-ID: <105481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105471
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105481
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f838208033f28b549f8e2aaf134df06cfcfd2326.
+###### Motivation for this change
+
+Fulfilling #105265.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105481
+base-commit: 795f75f21deffcb58b63795af1d12af51c4ee481
