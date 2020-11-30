@@ -1,17 +1,33 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/cloud-init: fix the erroring out
-Date: Mon, 30 Nov 2020 20:23:22 +0000
-Message-ID: <105469.c736021428@nixpkgs.nixlore.dev>
-In-Reply-To: <105469@nixpkgs.nixlore.dev>
-References: <105469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] doc/builders/packages/opengl: Convert to CommonMark.
+Date: Mon, 30 Nov 2020 20:25:37 +0000
+Message-ID: <105485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105469#issuecomment-736021428
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105485
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've noticed it hanging once before, but disregarded that. Thought it's a minor glitch.
+###### Motivation for this change
 
-What do we usually do with flaky tests? How could we stabilize them?
+Fulfills #105260.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105485
+base-commit: 5420a929261beff7b300be574dd6106ab736aec2
