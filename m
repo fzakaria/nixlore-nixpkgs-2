@@ -1,32 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3packages.bme680: Mark Linux only as upstream
-Date: Mon, 30 Nov 2020 21:48:27 +0000
-Message-ID: <105500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3packages.bme680: Mark Linux only as upstream
+Date: Mon, 30 Nov 2020 21:48:28 +0000
+Message-ID: <105500.patch.8f2075d3fb05@nixpkgs.nixlore.dev>
+In-Reply-To: <105500@nixpkgs.nixlore.dev>
+References: <105500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105500/commits/8f2075d3fb05bb53d0b41276bcb7a38d995019bf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/105483#pullrequestreview-541312913
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105500
-base-commit: 7714edc2e5001b4d0128de93df723cc1d27b2842
+ pkgs/development/python-modules/bme680/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/bme680/default.nix b/pkgs/development/python-modules/bme680/default.nix
+index 0fd28701816e..cdae502e7e59 100644
+--- a/pkgs/development/python-modules/bme680/default.nix
++++ b/pkgs/development/python-modules/bme680/default.nix
+@@ -32,6 +32,7 @@ buildPythonPackage rec {
+     description = "Python library for driving the Pimoroni BME680 Breakout";
+     homepage = "https://github.com/pimoroni/bme680-python";
+     license = licenses.mit;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ mic92 ];
+   };
+ }
