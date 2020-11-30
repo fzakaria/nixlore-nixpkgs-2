@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manual: don't recommend nix-env -iA
-Date: Mon, 30 Nov 2020 23:27:08 +0000
-Message-ID: <105515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manual: don't recommend nix-env -iA
+Date: Mon, 30 Nov 2020 23:27:09 +0000
+Message-ID: <105515.patch.55a6b5565beb@nixpkgs.nixlore.dev>
+In-Reply-To: <105515@nixpkgs.nixlore.dev>
+References: <105515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105515/commits/55a6b5565beb66122c054a7c5946aa543c1fd955
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,27 @@ We're really setting users up on the wrong path if we tell them to
 nix-env -iA immediately after installing.  Instead, let's just
 reassure them that installing software will be covered in due course
 in the manual, to encourage them to keep reading.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105515
-base-commit: a2b079f592bfacd10bb194789ea49841142ed070
+ nixos/doc/manual/installation/installing.xml | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+index 6df1d8303483..bedeb7ccfa8e 100644
+--- a/nixos/doc/manual/installation/installing.xml
++++ b/nixos/doc/manual/installation/installing.xml
+@@ -480,13 +480,8 @@ Retype new UNIX password: ***</screen>
+ <prompt>$ </prompt>passwd eelco</screen>
+     </para>
+     <para>
+-     You may also want to install some software. For instance,
+-<screen>
+-<prompt>$ </prompt>nix-env -qaP \*</screen>
+-     shows what packages are available, and
+-<screen>
+-<prompt>$ </prompt>nix-env -f '&lt;nixpkgs&gt;' -iA w3m</screen>
+-     installs the <literal>w3m</literal> browser.
++     You may also want to install some software. This will be covered
++     in <xref linkend="sec-package-management" />.
+     </para>
+    </listitem>
+   </orderedlist>
