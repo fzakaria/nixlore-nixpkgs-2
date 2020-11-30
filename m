@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.jupyterlab-git: 0.23.1 -> 0.23.2
-Date: Mon, 30 Nov 2020 00:56:39 +0000
-Message-ID: <105416.patch.6e1c706c00ee@nixpkgs.nixlore.dev>
-In-Reply-To: <105416@nixpkgs.nixlore.dev>
-References: <105416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.8.1 -> 1.9.0
+Date: Mon, 30 Nov 2020 00:57:56 +0000
+Message-ID: <105377.c735490254@nixpkgs.nixlore.dev>
+In-Reply-To: <105377@nixpkgs.nixlore.dev>
+References: <105377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105416/commits/6e1c706c00eed470214a033538b8f27c00e642b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105377#issuecomment-735490254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-git/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- cntk
 
-diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
-index 3e218a6b4a32..d8ab5093ec28 100644
---- a/pkgs/development/python-modules/jupyterlab-git/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab_git";
--  version = "0.23.1";
-+  version = "0.23.2";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3c709c33df0b838e50f76fa2e7e0302bd3c32ec24e161ee0e8f436a3844e8b16";
-+    sha256 = "2c4c55c5bc651a670b13e89064f7aba7422b72ad6b3f2b3890ac72cc9a2d4089";
-   };
- 
-   propagatedBuildInputs = [ notebook nbdime git ];
+Already broken on master:
+
+```
+Invalid openblas directory /nix/store/fl9d5425p24capww1f0z6h4mkxdxj8p1-openblas-0.3.12
+builder for '/nix/store/jwrq3c1vw3cip8ns2qvdsb99lnywd8br-CNTK-2.7.drv' failed with exit code 1
+error: build of '/nix/store/jwrq3c1vw3cip8ns2qvdsb99lnywd8br-CNTK-2.7.drv' failed
+```
+
+- openmolcas
+
+source hash mismatch on master
+
+- python27Packages.cntk
+
+- python37Packages.datashader
+- python38Packages.datashader
+
+Tests fail on master.
+
+Still please do not self merge without nixpkgs-review to make sure you are not introducing regressions.
