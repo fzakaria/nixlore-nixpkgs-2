@@ -1,17 +1,19 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: Add an updateScript
-Date: Mon, 30 Nov 2020 11:01:34 +0000
-Message-ID: <105166.c735715526@nixpkgs.nixlore.dev>
-In-Reply-To: <105166@nixpkgs.nixlore.dev>
-References: <105166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: init at nightly-2020-11-30
+Date: Mon, 30 Nov 2020 11:12:17 +0000
+Message-ID: <105433.c735721060@nixpkgs.nixlore.dev>
+In-Reply-To: <105433@nixpkgs.nixlore.dev>
+References: <105433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105166#issuecomment-735715526
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105433#issuecomment-735721060
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the updater script!
+Result of `nixpkgs-review pr 105433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-do you think it's possible to keep the sha256 hashes and modify the script to use the output of `nix-prefetch-url` as new hash instead?
+  1 package built:
+
+- ruffle
