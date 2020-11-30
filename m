@@ -1,28 +1,20 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRubyGem: fix to support bundler install --redownload
-Date: Mon, 30 Nov 2020 04:31:56 +0000
-Message-ID: <104977.rc532342731@nixpkgs.nixlore.dev>
-In-Reply-To: <104977.rc532215612@nixpkgs.nixlore.dev>
-References: <104977@nixpkgs.nixlore.dev> <104977.rc532215612@nixpkgs.nixlore.dev>
+Subject: Re: RFC fixing build-mix
+Date: Mon, 30 Nov 2020 06:05:02 +0000
+Message-ID: <105002.c735569094@nixpkgs.nixlore.dev>
+In-Reply-To: <105002@nixpkgs.nixlore.dev>
+References: <105002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104977#discussion_r532342731
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105002#issuecomment-735569094
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-> @@ -208,7 +213,13 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
-> [...]
->      rm -fv {gems/*/ext/*,extensions/*/*/*}/{Makefile,mkmf.log,gem_make.out} || true
-> -    rm -fvr cache
-> +
-> +    # Do not remove the cache as this is needed to make some additional Bundler commands work
-> +    # such as `bundler install --redownload`
-> +    # https://github.com/rubygems/rubygems/issues/4088
-> +    # https://github.com/bundler/bundler/issues/3327
-> +    # rm -fvr cache
+@minijackson Thanks for joining!
+I'm doing a similar thing trying to package a phoenix application. Let's coordinate! My idea was to have a build-phoenix helper directly in nixpkgs. Even if it doesn't happen, we can probably add in the documentation of how to build a phoenix app (as an example).
 
-Thanks -- took your suggestion.
-I'm curious, how does staging branch make it to master?
+@ankhers I don't think it's a bad idea to ask the elixir team. They will probably say no like @DianaOlympos is saying, but at least, they know there is more interest in this. It's definitely something they will get to in the long term, so letting them know people are interested might push it up the priority list.
+
+@hauleth When you have a moment, let us know if you can make a PR for fetch-mix, or if you would like somebody else to do it. No rush if you're busy.
