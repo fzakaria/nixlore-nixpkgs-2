@@ -1,123 +1,46 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_zen: 5.9.10 -> 5.9.12
-Date: Mon, 30 Nov 2020 11:15:02 +0000
-Message-ID: <105443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_zen: 5.9.10 -> 5.9.11
+Date: Mon, 30 Nov 2020 11:15:03 +0000
+Message-ID: <105443.patch.71c8bb680e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <105443@nixpkgs.nixlore.dev>
+References: <105443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105443/commits/71c8bb680e3afe78cf3a2469eb3f0392ecd0cbc5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages marked as broken and skipped:
-
-- linuxPackages_zen.ixgbevf
-- linuxPackages_zen.lttng-modules
-- linuxPackages_zen.ndiswrapper
-- linuxPackages_zen.nvidia_x11_legacy304
-- linuxPackages_zen.phc-intel
-- linuxPackages_zen.rtl8723bs
-- linuxPackages_zen.sch_cake
-- linuxPackages_zen.tbs
-
-  19 packages failed to build:
-
-- linuxPackages_zen.amdgpu-pro
-- linuxPackages_zen.anbox
-- linuxPackages_zen.ati_drivers_x11
-- linuxPackages_zen.broadcom_sta
-- linuxPackages_zen.chipsec
-- linuxPackages_zen.cryptodev
-- linuxPackages_zen.dpdk
-- linuxPackages_zen.ena
-- linuxPackages_zen.evdi
-- linuxPackages_zen.mwprocapture
-- linuxPackages_zen.mxu11x0
-- linuxPackages_zen.nvidia_x11_legacy340
-- linuxPackages_zen.nvidia_x11_legacy390
-- linuxPackages_zen.nvidia_x11_vulkan_beta
-- linuxPackages_zen.oci-seccomp-bpf-hook
-- linuxPackages_zen.rtl8814au
-- linuxPackages_zen.rtl8821au
-- linuxPackages_zen.rtl88xxau-aircrack
-- linuxPackages_zen.rtlwifi_new
-
-  54 packages built:
-
-- linuxPackages_zen.acpi_call
-- linuxPackages_zen.akvcam
-- linuxPackages_zen.asus-wmi-sensors
-- linuxPackages_zen.batman_adv
-- linuxPackages_zen.bbswitch
-- linuxPackages_zen.bcc
-- linuxPackages_zen.bpftrace
-- linuxPackages_zen.can-isotp
-- linuxPackages_zen.cpupower
-- linuxPackages_zen.ddcci-driver
-- linuxPackages_zen.digimend
-- linuxPackages_zen.facetimehd
-- linuxPackages_zen.fwts-efi-runtime
-- linuxPackages_zen.hyperv-daemons
-- linuxPackages_zen.intel-speed-select
-- linuxPackages_zen.it87
-- linuxPackages_zen.jool
-- linuxPackages_zen.kernel
-- linuxPackages_zen.mba6x_bl
-- linuxPackages_zen.netatop
-- linuxPackages_zen.nvidia_x11
-- linuxPackages_zen.nvidiabl
-- linuxPackages_zen.openafs
-- linuxPackages_zen.openafs_1_9
-- linuxPackages_zen.openrazer
-- linuxPackages_zen.perf
-- linuxPackages_zen.ply
-- linuxPackages_zen.r8125
-- linuxPackages_zen.r8168
-- linuxPackages_zen.rtl8192eu
-- linuxPackages_zen.rtl8812au
-- linuxPackages_zen.rtl8821ce
-- linuxPackages_zen.rtl8821cu
-- linuxPackages_zen.rtl88x2bu
-- linuxPackages_zen.sysdig
-- linuxPackages_zen.system76
-- linuxPackages_zen.system76-acpi
-- linuxPackages_zen.system76-io
-- linuxPackages_zen.systemtap
-- linuxPackages_zen.tmon
-- linuxPackages_zen.tp_smapi
-- linuxPackages_zen.turbostat
-- linuxPackages_zen.tuxedo-keyboard
-- linuxPackages_zen.usbip
-- linuxPackages_zen.v4l2loopback
-- linuxPackages_zen.v86d
-- linuxPackages_zen.vhba
-- linuxPackages_zen.virtualbox
-- linuxPackages_zen.virtualboxGuestAdditions
-- linuxPackages_zen.x86_energy_perf_policy
-- linuxPackages_zen.xpadneo
-- linuxPackages_zen.zenpower
-- linuxPackages_zen.zfs
-- linuxPackages_zen.zfsUnstable
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105443
-base-commit: a52850e30442aa0b058a7afa328679da4d38407f
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 40d19d7237c1..e055cdbfbcda 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -1,19 +1,19 @@
+ { stdenv, fetchFromGitHub, buildLinux, ... } @ args:
+ 
+ let
+-  version = "5.9.10";
++  version = "5.9.11";
+ in
+ 
+ buildLinux (args // {
+-  modDirVersion = "${version}-zen1";
++  modDirVersion = "${version}-zen2";
+   inherit version;
+   isZen = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+-    rev = "v${version}-zen1";
+-    sha256 = "0836mclwr3r4hm4pn8hp21sk14avrfwiv2s8lqx3cjasgdbyi826";
++    rev = "v${version}-zen2";
++    sha256 = "1qipxicd8a094y28nv6cb4kzcc29hz7yg39fz4faly2rwivirv81";
+   };
+ 
+   extraMeta = {
