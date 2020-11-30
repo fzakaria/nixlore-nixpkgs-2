@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libslirp: fix CVE-2020-29129
-Date: Mon, 30 Nov 2020 15:12:18 +0000
-Message-ID: <105157.c735845633@nixpkgs.nixlore.dev>
-In-Reply-To: <105157@nixpkgs.nixlore.dev>
-References: <105157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: init at nightly-2020-11-30
+Date: Mon, 30 Nov 2020 15:12:32 +0000
+Message-ID: <105433.c735845787@nixpkgs.nixlore.dev>
+In-Reply-To: <105433@nixpkgs.nixlore.dev>
+References: <105433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105157#issuecomment-735845633
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105433#issuecomment-735845787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to 20.09 in b7fd0c05a61bd78d9d98660714ebda26c9e36d74 aa8ba404e2af68a4b84de5b714a9951fa5664290
+Does not build on darwin:
+
+```
+error: Package ‘alsa-lib-1.2.3’ in /Users/user/.cache/nixpkgs-review/pr-105433/nixpkgs/pkgs/os-specific/linux/alsa-lib/default.nix:31 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+```
