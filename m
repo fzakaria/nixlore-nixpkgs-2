@@ -1,35 +1,37 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyserial: 3.4 -> 3.5
-Date: Mon, 30 Nov 2020 20:08:04 +0000
-Message-ID: <105483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyserial: 3.4 -> 3.5
+Date: Mon, 30 Nov 2020 20:08:05 +0000
+Message-ID: <105483.patch.20d9d84d3286@nixpkgs.nixlore.dev>
+In-Reply-To: <105483@nixpkgs.nixlore.dev>
+References: <105483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105483/commits/20d9d84d3286a2a050d7048d41be85ed59672e42
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
-###### Motivation for this change
-
-Update existing package
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105483
-base-commit: 5420a929261beff7b300be574dd6106ab736aec2
+ pkgs/development/python-modules/pyserial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyserial/default.nix b/pkgs/development/python-modules/pyserial/default.nix
+index 98ffbe5ad9ec..239568f64b76 100644
+--- a/pkgs/development/python-modules/pyserial/default.nix
++++ b/pkgs/development/python-modules/pyserial/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyserial";
+-  version="3.4";
++  version="3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "09y68bczw324a4jb9a1cfwrbjhq179vnfkkkrybbksp0vqgl0bbf";
++    sha256 = "1nyd4m4mnrz8scbfqn4zpq8gnbl4x42w5zz62vcgpzqd2waf0xrw";
+   };
+ 
+   checkPhase = "python -m unittest discover -s test";
