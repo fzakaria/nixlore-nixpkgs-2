@@ -1,19 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ell, iwd: update
-Date: Mon, 30 Nov 2020 21:47:49 +0000
-Message-ID: <105499.c736076199@nixpkgs.nixlore.dev>
-In-Reply-To: <105499@nixpkgs.nixlore.dev>
-References: <105499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3packages.bme680: Mark Linux only as upstream
+Date: Mon, 30 Nov 2020 21:48:27 +0000
+Message-ID: <105500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105499#issuecomment-736076199
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105500
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/105483#pullrequestreview-541312913
 
-* https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=d8dc5a9bd19c5b98d8692801d3cf4e8af495930a
-* https://git.kernel.org/pub/scm/libs/ell/ell.git/commit/?id=6e713dfddb5ab932c969ac8c95675323c94b71ec
-* https://git.kernel.org/pub/scm/libs/ell/ell.git/commit/?id=5ac42d559fb18734063fa62775c4cfcd61e6e8d5
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105500
+base-commit: 7714edc2e5001b4d0128de93df723cc1d27b2842
