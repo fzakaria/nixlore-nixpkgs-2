@@ -1,19 +1,21 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cross-compile configuration for reMarkable 2 tablet
-Date: Mon, 30 Nov 2020 19:59:32 +0000
-Message-ID: <105432.c736009515@nixpkgs.nixlore.dev>
-In-Reply-To: <105432@nixpkgs.nixlore.dev>
-References: <105432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
+Date: Mon, 30 Nov 2020 20:00:20 +0000
+Message-ID: <105098.c736009898@nixpkgs.nixlore.dev>
+In-Reply-To: <105098@nixpkgs.nixlore.dev>
+References: <105098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105432#issuecomment-736009515
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#issuecomment-736009898
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What was your procedure for installing Nix on the tablet? Are you able to cross-compile Nix itself? — @siraben 
+> I think supporting nested rules via nix expressions is useful, because substack has semantic meaning that can't be emulated otherwise.
 
-I followed your instructions in https://discourse.nixos.org/t/done-remarkable1-cross-compile-toolchain-for-nix/9961/18 and installed the prebuilt Nix from https://github.com/DavHau/nix-on-armv7l.
+What about creating another PAM service that you then use in your substack?
 
-I'm building Nix now, we'll see what happens.
+> Similarly, supporting nested rules via direct paths is also useful, because people might have pre-written rules they just want to import.
+
+Yes, that has to be supported, of course.
