@@ -1,20 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flake8-debugger: 3.2.1 -> 4.0.0
-Date: Mon, 30 Nov 2020 15:18:32 +0000
-Message-ID: <105420.c735849681@nixpkgs.nixlore.dev>
-In-Reply-To: <105420@nixpkgs.nixlore.dev>
-References: <105420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.smart_open: 4.0.0 -> 4.0.1
+Date: Mon, 30 Nov 2020 15:18:46 +0000
+Message-ID: <105429.c735849841@nixpkgs.nixlore.dev>
+In-Reply-To: <105429@nixpkgs.nixlore.dev>
+References: <105429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105420#issuecomment-735849681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105429#issuecomment-735849841
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 105429` [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  4 packages built:
 
-- python37Packages.flake8-debugger
-- python38Packages.flake8-debugger
+- python37Packages.gensim
+- python37Packages.smart_open
+- python38Packages.gensim
+- python38Packages.smart_open
