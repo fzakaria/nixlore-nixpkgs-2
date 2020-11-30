@@ -1,23 +1,34 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Mon, 30 Nov 2020 14:02:34 +0000
-Message-ID: <105439.rc532618193@nixpkgs.nixlore.dev>
-In-Reply-To: <105439.rc532603607@nixpkgs.nixlore.dev>
-References: <105439@nixpkgs.nixlore.dev> <105439.rc532603607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyopenssl: 19.1.0 -> 20.0.0
+Date: Mon, 30 Nov 2020 14:15:29 +0000
+Message-ID: <105454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#discussion_r532618193
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105454
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
-> @@ -76,7 +76,7 @@ in buildBazelPackage rec {
->        rm -f "$bazelOut"/java.log "$bazelOut"/java.log.*
->      '';
->  
-> -    sha256 = "0myffqywbvqhax995z55jymwnwyxmp13r27kpbc7wb5fk9s4skvr";
-> +    sha256 = "033lnznqbw8a5y765prb60k5r7sicjvg63a2h24r2z6qkr2jn70b";
+###### Motivation for this change
 
-I guess that would be nice, but I don't know how to achieve it..
+This is needed to build 'master' of mitmproxy,
+verified that this works with this change.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105454
+base-commit: 9f78d4c491e52103e01a8e102c031a3ec17b1b38
