@@ -1,19 +1,17 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: init at nightly-2020-11-30
-Date: Mon, 30 Nov 2020 11:12:17 +0000
-Message-ID: <105433.c735721060@nixpkgs.nixlore.dev>
-In-Reply-To: <105433@nixpkgs.nixlore.dev>
-References: <105433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
+Date: Mon, 30 Nov 2020 11:12:54 +0000
+Message-ID: <105354.c735721384@nixpkgs.nixlore.dev>
+In-Reply-To: <105354@nixpkgs.nixlore.dev>
+References: <105354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105433#issuecomment-735721060
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-735721384
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @Mic92 if `nscd` is ordered _before_ `sysinit.target` and thus before all other late-boot services and all services in the activation script are restarted in the same transaction; then it would always be restarted before any services that might blip because of it during startup no? Running services might still get a blip but i don't know how to avoid that.
 
-  1 package built:
-
-- ruffle
+I see. That might work.
