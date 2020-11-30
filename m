@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.dependency-injector: 4.4.1 -> 4.5.1
-Date: Mon, 30 Nov 2020 00:30:40 +0000
-Message-ID: <105352.c735484425@nixpkgs.nixlore.dev>
-In-Reply-To: <105352@nixpkgs.nixlore.dev>
-References: <105352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wafHook: use python3
+Date: Mon, 30 Nov 2020 00:33:16 +0000
+Message-ID: <105406.c735484983@nixpkgs.nixlore.dev>
+In-Reply-To: <105406@nixpkgs.nixlore.dev>
+References: <105406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105352#issuecomment-735484425
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105406#issuecomment-735484983
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105352` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+We already have 2-3 versions of this PR and there are a bunch of reasons why we might not want to do this like you're doing it here.
 
-  3 packages built:
-
-- python27Packages.dependency-injector
-- python37Packages.dependency-injector
-- python38Packages.dependency-injector
+See #69310 and #104701.
