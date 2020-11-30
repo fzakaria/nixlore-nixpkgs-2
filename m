@@ -1,21 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: major updates
-Date: Mon, 30 Nov 2020 17:59:14 +0000
-Message-ID: <105368.c735945691@nixpkgs.nixlore.dev>
-In-Reply-To: <105368@nixpkgs.nixlore.dev>
-References: <105368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.2 -> 1.1.3
+Date: Mon, 30 Nov 2020 18:04:47 +0000
+Message-ID: <105471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368#issuecomment-735945691
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105471
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In principle the Python 3 flit can make a wheel for Python 2 (they're universal wheels). I've been avoiding this but can use this fact.
+###### Motivation for this change
 
-I had a quick look at this approach. Fun stuff! So, in principle we could run the `flit` command, Python 3 version, to build the wheel. However, e.g. `packaging` uses PEP 517, so `pip` will attempt to use that method to find the backend. Then, it fails, because it cannot find the Python 3 version. Sigh.
+https://forums.factorio.com/92314
 
-Really the best approach here, if we were caring sufficiently for Python 2, would be to separate the wheel building part into a separate derivation. The installation function could then simply pick the universal wheel built with Python 3. Now I would still like to do that some day, and not for Python 2, but for other reasons, but not anytime soon.
+###### Things done
 
-So for now I suggest we keep the older packaging for Python 2 around.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105471
+base-commit: 1cd16d50b43cb3fb756037a11d6e14f674656e78
