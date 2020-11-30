@@ -1,15 +1,22 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/cloud-init: fix the erroring out
-Date: Mon, 30 Nov 2020 20:48:46 +0000
-Message-ID: <105469.c736034199@nixpkgs.nixlore.dev>
-In-Reply-To: <105469@nixpkgs.nixlore.dev>
-References: <105469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
+Date: Mon, 30 Nov 2020 20:54:26 +0000
+Message-ID: <105439.rc532896902@nixpkgs.nixlore.dev>
+In-Reply-To: <105439.rc532815797@nixpkgs.nixlore.dev>
+References: <105439@nixpkgs.nixlore.dev> <105439.rc532815797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105469#issuecomment-736034199
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#discussion_r532896902
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I grokked how to debug these with the interactive runners
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
+> @@ -169,8 +171,6 @@ stdenv.mkDerivation rec {
+>    sourceRoot = ".";
+>  
+>    patches = [
+> -    ./python-shebang.patch
+
+Not needed anymore, since integrated upstream.
