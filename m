@@ -1,17 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] brave: 1.15.76 -> 1.17.73
-Date: Mon, 30 Nov 2020 05:07:21 +0000
-Message-ID: <103658.c735547822@nixpkgs.nixlore.dev>
-In-Reply-To: <103658@nixpkgs.nixlore.dev>
-References: <103658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 1.5.1 -> 1.6
+Date: Mon, 30 Nov 2020 07:21:52 +0000
+Message-ID: <103778.c735602816@nixpkgs.nixlore.dev>
+In-Reply-To: <103778@nixpkgs.nixlore.dev>
+References: <103778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103658#issuecomment-735547822
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103778#issuecomment-735602816
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Tested by building it and browsing a few websites.
+After one week of extensive testing (jitsi calls) I didn't found any issues.
 
-1.17 just hit unstable recently. If you feel like bumping this PR to 1.17 I will re-review it. If not, then it's good as-is.
+Pinging random people.. @SuperSandro2000 can you please merge this one.
