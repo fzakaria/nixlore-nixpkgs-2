@@ -1,19 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: init at nightly-2020-11-30
-Date: Mon, 30 Nov 2020 15:12:32 +0000
-Message-ID: <105433.c735845787@nixpkgs.nixlore.dev>
-In-Reply-To: <105433@nixpkgs.nixlore.dev>
-References: <105433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.vispy: 0.6.5 -> 0.6.6
+Date: Mon, 30 Nov 2020 15:13:17 +0000
+Message-ID: <105440.c735846296@nixpkgs.nixlore.dev>
+In-Reply-To: <105440@nixpkgs.nixlore.dev>
+References: <105440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105433#issuecomment-735845787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105440#issuecomment-735846296
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not build on darwin:
+Result of `nixpkgs-review pr 105440` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: Package ‘alsa-lib-1.2.3’ in /Users/user/.cache/nixpkgs-review/pr-105433/nixpkgs/pkgs/os-specific/linux/alsa-lib/default.nix:31 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-```
+  3 packages built:
+
+- python27Packages.vispy
+- python37Packages.vispy
+- python38Packages.vispy
