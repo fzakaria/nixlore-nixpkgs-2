@@ -1,40 +1,28 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 28.14.2 -> 28.15.0
-Date: Mon, 30 Nov 2020 08:27:56 +0000
-Message-ID: <105431.patch.3b5a2ba77a32@nixpkgs.nixlore.dev>
-In-Reply-To: <105431@nixpkgs.nixlore.dev>
-References: <105431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
+Date: Mon, 30 Nov 2020 08:31:08 +0000
+Message-ID: <105354.c735637242@nixpkgs.nixlore.dev>
+In-Reply-To: <105354@nixpkgs.nixlore.dev>
+References: <105354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105431/commits/3b5a2ba77a3286436b7b9cdc9a6ee4021e358874
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-735637242
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f2ef2da298518d1973fc77e9d37940a1c20e683)
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> Note that also from the docs of `nss-user-lookup.target`
+> 
+> > system users and groups are required to be resolvable during earliest boot already, and hence do not need any special ordering against this target.
+> 
+> I don't think this is the case at the moment so this is really an _us_ bug. I suggest starting nscd during early boot (WantedBy=sysinit.target , Default dependencies=no) . DynamicUsers are system users and per systemds contract they should be resolvable as soon as sysinit.target is reached which is currently not the case.
+> 
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 8bfbf98b1983..542d43294815 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -16,13 +16,14 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "28.14.2";
-+  version = "28.15.0";
- 
-   src = fetchFromGitHub {
-+    githubBase = "repo.palemoon.org";
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "1qz2sqc8rcg5z5kncabgmpl6v4i6wrs9dlgmna69255qrmsshwgm";
-+    sha256 = "1sbs3gcwfx58mxc0x1g6jklmvpa9dw2bq3i8y9645gfa1s12p8wy";
-     fetchSubmodules = true;
-   };
- 
+I think this problem also appears when nscd is restarted. So we would need not to restart it.
+
+> This basically has the same effect as what this PR is doing but a bit more elegantly. I'm thus in favor of this PR- with some tweaks.
+> 
+> nss-lookup.target really is meant for things like ldap and friends. And specifically only for non-system users.
+> 
+> When you have a named DynamicUser in a Systemd service it should immediately be usable .that's the contract Systemd provides and that we break.
