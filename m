@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readme: update reference to number of packages
-Date: Mon, 30 Nov 2020 00:20:24 +0000
-Message-ID: <105413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readme: update reference to number of packages
+Date: Mon, 30 Nov 2020 00:20:25 +0000
+Message-ID: <105413.patch.82657dc074b9@nixpkgs.nixlore.dev>
+In-Reply-To: <105413@nixpkgs.nixlore.dev>
+References: <105413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105413/commits/82657dc074b9cd7f8b012e3f9241791c6f96cd7d
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,20 @@ Content-Transfer-Encoding: 8bit
 We updated the top of the readme to reference 60,000, but we forgot to
 update this reference. This changes it so it won't become invalid for
 a bit.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @jonringer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105413
-base-commit: a2b278f0951a41a9eb781403cf7cf621e5a1bf2e
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 16cfeabfa7ed..8f52d9150053 100644
+--- a/README.md
++++ b/README.md
+@@ -60,7 +60,7 @@ channels](https://nixos.org/nix/manual/#sec-channels).
+ Nixpkgs is among the most active projects on GitHub. While thousands
+ of open issues and pull requests might seem a lot at first, it helps
+ consider it in the context of the scope of the project. Nixpkgs
+-describes how to build over 40,000 pieces of software and implements a
++describes how to build tens of thousands of pieces of software and implements a
+ Linux distribution. The [GitHub Insights](https://github.com/NixOS/nixpkgs/pulse)
+ page gives a sense of the project activity.
+ 
