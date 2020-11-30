@@ -1,50 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.blessed: 1.17.11 -> 1.17.12
-Date: Mon, 30 Nov 2020 15:50:51 +0000
-Message-ID: <105427.c735870559@nixpkgs.nixlore.dev>
-In-Reply-To: <105427@nixpkgs.nixlore.dev>
-References: <105427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] botan2: 2.9.0 -> 2.17.2
+Date: Mon, 30 Nov 2020 16:03:50 +0000
+Message-ID: <105461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105427#issuecomment-735870559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105461
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105427` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages marked as broken and skipped:
+Updated botan2 by a bunch of versions. Thereby addressing the two advisories botan2 got in 2020.
 
-- mailman-web
-- python37Packages.mailman-web
-- python37Packages.optuna
-- python37Packages.toggl-cli
-- python38Packages.mailman-web
-- python38Packages.toggl-cli
-
-  4 packages failed to build:
-
-- python37Packages.dask-xgboost
-- python37Packages.xgboost
-- python38Packages.dask-xgboost
-- python38Packages.xgboost
-
-  13 packages built:
-
-- awsebcli
-- python27Packages.blessed
-- python27Packages.inquirer
-- python37Packages.blessed
-- python37Packages.datatable
-- python37Packages.django-q
-- python37Packages.inquirer
-- python37Packages.myfitnesspal
-- python38Packages.blessed
-- python38Packages.datatable
-- python38Packages.django-q
-- python38Packages.inquirer
-- python38Packages.myfitnesspal
+https://botan.randombit.net/security.html
 ```
-      output=out, stderr=err)                                                                                                                                                                 graphviz.backend.CalledProcessError: Command '['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']' died with <Signals.SIGSEGV: 11>. [stderr: b'2020-11-30 15:38:05.449 dot[78371:543157] XType: failed to connect - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service on pid 0 named com.apple.fonts was invalidated." UserInfo={NSDebugDescription=The connection to service on pid 0 named com.apple.fonts was invalidated.}\n2020-11-30 15:38:05.449 dot[78371:543157] Font server protocol version mismatch (expected:5 got:0), falling back to local fonts\n2020-11-30 15:38:05.449 dot[78371:543157] XType: unable to make a connection to the font daemon!\n2020-11-30 15:38:05.449 dot[78371:543157] registering /System/Library/Fonts/*, /System/Library/Fonts/Base/*, and /System/Library/Fonts/Supplemental/* locally\n2020-11-30 15:38:05.450 dot[78371:543157] XType: unable to find LucidaGrande in registry. This will likely wreak havoc!\n2020-11-30 15:38:05.450 dot[78371:543157] Could not retrieve fonts from the server! Registering system fonts locally...\n']                                  -------------------- >> begin captured logging << --------------------                                                                                                                      graphviz.backend: DEBUG: run ['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']                                                                               --------------------- >> end captured logging << ---------------------                                                                                                                                                                                                                                                                                                                  ----------------------------------------------------------------------                                                                                                                      Ran 81 tests in 554.511s                                                                                                                                                                                                                                                                                                                                                                FAILED (errors=2)                                                                                                                                                                         cannot build derivation '/nix/store/wx1p9fzgfwc678rf0mjsvjq4mb8118kh-python3.7-dask-xgboost-0.1.11.drv': 1 dependencies couldn't be built                                                   builder for '/nix/store/iq6vwf4wd16fil1b5y6d8wa9czrllgm0-python3.8-xgboost-0.90.drv' failed with exit code 1; last 10 log lines:                                                                  raise CalledProcessError(proc.returncode, cmd,                                                                                                                                          graphviz.backend.CalledProcessError: Command '['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']' died with <Signals.SIGSEGV: 11>. [stderr: b'2020-11-30 15:38:25.846 dot[78381:543283] XType: failed to connect - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service on pid 0 named com.apple.fonts was invalidated." UserInfo={NSDebugDescription=The connection to service on pid 0 named com.apple.fonts was invalidated.}\n2020-11-30 15:38:25.846 dot[78381:543283] Font server protocol version mismatch (expected:5 got:0), falling back to local fonts\n2020-11-30 15:38:25.846 dot[78381:543283] XType: unable to make a connection to the font daemon!\n2020-11-30 15:38:25.846 dot[78381:543283] registering /System/Library/Fonts/*, /System/Library/Fonts/Base/*, and /System/Library/Fonts/Supplemental/* locally\n2020-11-30 15:38:25.846 dot[78381:543283] XType: unable to find LucidaGrande in registry. This will likely wreak havoc!\n2020-11-30 15:38:25.846 dot[78381:543283] Could not retrieve fonts from the server! Registering system fonts locally...\n']                                  -------------------- >> begin captured logging << --------------------                                                                                                                      graphviz.backend: DEBUG: run ['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']                                                                               --------------------- >> end captured logging << ---------------------                                                                                                                                                                                                                                                                                                                  ----------------------------------------------------------------------                                                                                                                      Ran 81 tests in 576.976s
+2020
+
+    2020-07-05: Failure to enforce name constraints on alternative names
+
+    The path validation algorithm enforced name constraints on the primary DN included in the certificate but failed to do so against alternative DNs which may be included in the subject alternative name. This would allow a corrupted sub-CA which was constrained by a name constraints extension in its own certificate to issue a certificate containing a prohibited DN. Until 2.15.0, there was no API to access these alternative name DNs so it is unlikely that any application would make incorrect access control decisions on the basis of the incorrect DN. Reported by Mario Korth of Ruhr-Universität Bochum.
+
+    Introduced in 1.11.29, fixed in 2.15.0
+
+    2020-03-24: Side channel during CBC padding
+
+    The CBC padding operations were not constant time and as a result would leak the length of the plaintext values which were being padded to an attacker running a side channel attack via shared resources such as cache or branch predictor. No information about the contents was leaked, but the length alone might be used to make inferences about the contents. This issue affects TLS CBC ciphersuites as well as CBC encryption using PKCS7 or other similar padding mechanisms. In all cases, the unpadding operations were already constant time and are not affected. Reported by Maximilian Blochberger of Universität Hamburg.
+
+    Fixed in 2.14.0, all prior versions affected.
+
 ```
+I have not checked the release notes yet and the commit message could probably use some love after doing that.
+I have made sure that botan and botan2 build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105461
+base-commit: c1b1af0ded74506502db0a4e6bf1f9d9fad427b2
