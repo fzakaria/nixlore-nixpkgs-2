@@ -1,19 +1,16 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineapple: init at 1174
-Date: Mon, 30 Nov 2020 01:55:27 +0000
-Message-ID: <99656.c735501967@nixpkgs.nixlore.dev>
-In-Reply-To: <99656@nixpkgs.nixlore.dev>
-References: <99656@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: fossil-2.10: 1 advisory [8.8]
+Date: Mon, 30 Nov 2020 03:02:52 +0000
+Message-ID: <99762.c735517776@nixpkgs.nixlore.dev>
+In-Reply-To: <99762@nixpkgs.nixlore.dev>
+References: <99762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-735501967
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99762#issuecomment-735517776
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @IvarWithoutBones please resolve the merge conflict.
-
-Done :+1: 
-
-Also updated it to the latest version.
+20.03 is frozen and EOL.
+Closing.
