@@ -1,23 +1,19 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modules/security/pam.nix: add enableSSHAgentAuthNoHome
-Date: Mon, 30 Nov 2020 18:13:04 +0000
-Message-ID: <102187.rc532800188@nixpkgs.nixlore.dev>
-In-Reply-To: <102187.patch.adfc35701fba@nixpkgs.nixlore.dev>
-References: <102187@nixpkgs.nixlore.dev> <102187.patch.adfc35701fba@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2020 18:14:50 +0000
+Message-ID: <102187.r541168841@nixpkgs.nixlore.dev>
+In-Reply-To: <102187@nixpkgs.nixlore.dev>
+References: <102187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102187#discussion_r532800188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102187#pullrequestreview-541168841
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-> @@ -223,7 +223,7 @@ in
->  
->      environment.systemPackages = [ sudo ];
->  
-> -    security.pam.services.sudo = { sshAgentAuth = true; };
-> +    security.pam.services.sudo = lib.optionalAttrs config.security.pam.enableSSHAgentAuth { sshAgentAuth = true; };
+Changes requested.
 
-I think it probably makes more sense to move this definition to the `pam.nix` module instead, then option definition and use is in the same file.
+Other than my suggestion and the fact that it needs to be rebased, this looks good to me!
+
+However I'd like @risson to take a look at this one as well, because they've just started reworking the pam module entirely in https://github.com/NixOS/nixpkgs/pull/105319
