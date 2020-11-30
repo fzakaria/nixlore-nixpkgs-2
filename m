@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-ssh: set more defensive pemissions on sshd test key
-Date: Sun, 29 Nov 2020 10:27:04 +0000
-Message-ID: <99173.merged.1606645624@nixpkgs.nixlore.dev>
-In-Reply-To: <99173@nixpkgs.nixlore.dev>
-References: <99173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mirage: 0.5.2 -> 0.6.4
+Date: Mon, 30 Nov 2020 12:40:46 +0000
+Message-ID: <99121.c735762484@nixpkgs.nixlore.dev>
+In-Reply-To: <99121@nixpkgs.nixlore.dev>
+References: <99121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99173
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121#issuecomment-735762484
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7a5f7904c4437d24574d4fb66f4b20e98c9a3a7.
+@SuperSandro2000 What do you suggest? Adding the `qtquickcompiler` for Linux only?
