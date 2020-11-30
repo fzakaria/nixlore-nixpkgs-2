@@ -1,61 +1,21 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Cross-compiling configuration for reMarkable 2 tablet
-Date: Mon, 30 Nov 2020 08:42:55 +0000
-Message-ID: <105432.patch.454df2b0c361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Cross-compile configuration for reMarkable 2 tablet
+Date: Mon, 30 Nov 2020 08:58:29 +0000
+Message-ID: <105432.c735650587@nixpkgs.nixlore.dev>
 In-Reply-To: <105432@nixpkgs.nixlore.dev>
 References: <105432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105432/commits/454df2b0c36161de67c3f143ab85fb16c33c23f2
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105432#issuecomment-735650587
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/examples.nix  |  5 +++++
- lib/systems/platforms.nix | 15 +++++++++++++++
- 2 files changed, 20 insertions(+)
+@tadfisher Nice! I don't have an rM 2 to test but looks good to me.
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 3bbe61ed33a5..2476c3541b10 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -39,6 +39,11 @@ rec {
-     platform = platforms.zero-gravitas;
-   };
- 
-+  remarkable2 = {
-+    config = "armv7l-unknown-linux-gnueabihf";
-+    platform = platforms.zero-sugar;
-+  };
-+
-   armv7l-hf-multiplatform = {
-     config = "armv7l-unknown-linux-gnueabihf";
-     platform = platforms.armv7l-hf-multiplatform;
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 42d9809fd7d0..7097e147966e 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -217,6 +217,21 @@ rec {
-     };
-   };
- 
-+  zero-sugar = {
-+    name = "zero-sugar";
-+    kernelBaseConfig = "zero-sugar_defconfig";
-+    kernelArch = "arm";
-+    kernelDTB = true;
-+    kernelAutoModules = false;
-+    kernelPreferBuiltin = true;
-+    kernelTarget = "zImage";
-+    gcc = {
-+      cpu = "cortex-a7";
-+      fpu = "neon-vfpv4";
-+      float-abi = "hard";
-+    };
-+  };
-+
-   scaleway-c1 = armv7l-hf-multiplatform // {
-     gcc = {
-       cpu = "cortex-a9";
+>  This has been tested by installing Nix on the tablet and using nix-copy-closure to install cross-compiled packages.
+
+What was your procedure for installing Nix on the tablet? Are you able to cross-compile Nix itself?
+
+Edit: I was able to cross-compile and install Nix on the tablet but some of its dependencies (e.g. `bash`) were compiled for the wrong arch, so I am unsure if this is an issue with the cross build or Nix itself.
