@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pymavlink: 2.4.12 -> 2.4.13
-Date: Mon, 30 Nov 2020 09:19:07 +0000
-Message-ID: <105435.patch.e53c0f98f7b1@nixpkgs.nixlore.dev>
-In-Reply-To: <105435@nixpkgs.nixlore.dev>
-References: <105435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-xmpp: 2.0.1 Mark unbroken
+Date: Mon, 30 Nov 2020 09:25:06 +0000
+Message-ID: <105436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105435/commits/e53c0f98f7b190cfa24d374a80b386a6c6fae3a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105436
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
-index f0a5b222c224..123c9ca4df6c 100644
---- a/pkgs/development/python-modules/pymavlink/default.nix
-+++ b/pkgs/development/python-modules/pymavlink/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pymavlink";
--  version = "2.4.12";
-+  version = "2.4.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2954bb071ff67fc5ab29ed2dabe3b5355c4063fb8b014477d9bfbceb87358bc6";
-+    sha256 = "c09e285d049590fd76ef72bc19b4597bef80712e942b3a507ef1521b432d84cd";
-   };
- 
-   propagatedBuildInputs = [ future lxml ];
+My current employer is dependent on this library, I've published a new release on hackage which now builds with recent versions of ghc!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105436
+base-commit: 42c672761bb2ede4a8a0b547d19d75a09cc710fa
