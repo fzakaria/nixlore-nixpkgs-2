@@ -1,30 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_ocamlPackages.xtmpl:_disable_for_OCaml_=E2=89=A5_4.?= =?utf-8?q?11?=
-Date: Mon, 30 Nov 2020 07:31:09 +0000
-Message-ID: <105426.patch.e8f3159458e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.qtest: use Dune 2
+Date: Mon, 30 Nov 2020 07:31:10 +0000
+Message-ID: <105426.patch.165b42989e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <105426@nixpkgs.nixlore.dev>
 References: <105426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105426/commits/e8f3159458e4bc0a777e004992c7aeb50e5090fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105426/commits/165b42989e9a1c53ec44501fbcff3496f7572c67
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/xtmpl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/ocaml-modules/qtest/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/xtmpl/default.nix b/pkgs/development/ocaml-modules/xtmpl/default.nix
-index 2264f0dedbf9..31c671538a58 100644
---- a/pkgs/development/ocaml-modules/xtmpl/default.nix
-+++ b/pkgs/development/ocaml-modules/xtmpl/default.nix
-@@ -2,6 +2,7 @@
- , js_of_ocaml-ppx, re }:
+diff --git a/pkgs/development/ocaml-modules/qtest/default.nix b/pkgs/development/ocaml-modules/qtest/default.nix
+index e7f00803a19c..d5829127a8bc 100644
+--- a/pkgs/development/ocaml-modules/qtest/default.nix
++++ b/pkgs/development/ocaml-modules/qtest/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage rec {
+   pname = "qtest";
+   version = "2.11.1";
  
- if stdenv.lib.versionOlder ocaml.version "4.03"
-+|| stdenv.lib.versionAtLeast ocaml.version "4.11"
- then throw "xtmpl not supported for ocaml ${ocaml.version}"
- else
- stdenv.mkDerivation rec {
++  useDune2 = true;
++
+   src = fetchFromGitHub {
+     owner = "vincent-hugot";
+     repo = pname;
