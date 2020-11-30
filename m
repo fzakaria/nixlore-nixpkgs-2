@@ -1,33 +1,63 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.bin.dvisvgm: texlive 2.8.1 -> upstream 2.11
-Date: Mon, 30 Nov 2020 20:43:28 +0000
-Message-ID: <105490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.dvisvgm: texlive 2.8.1 -> upstream 2.11
+Date: Mon, 30 Nov 2020 20:43:29 +0000
+Message-ID: <105490.patch.9ef277209a5c@nixpkgs.nixlore.dev>
+In-Reply-To: <105490@nixpkgs.nixlore.dev>
+References: <105490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105490/commits/9ef277209a5c7151da308244bbabc50b80864453
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes: #104847
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105490
-base-commit: f2ea4d951fcbf301d6bed91a0bcf4ca03026b790
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 24 +++++++++++-----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 672d5af68c80..030ac1b43aae 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -4,7 +4,7 @@
+ , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
+ , perl, perlPackages, python2Packages, pkgconfig
+ , poppler, libpaper, graphite2, zziplib, harfbuzz, potrace, gmp, mpfr
+-, cairo, pixman, xorg, clisp, biber, xxHash
++, brotli, cairo, pixman, xorg, clisp, biber, woff2, xxHash
+ , makeWrapper, shortenPerlShebang
+ }:
+ 
+@@ -245,20 +245,20 @@ chktex = stdenv.mkDerivation {
+ };
+ 
+ 
+-dvisvgm = stdenv.mkDerivation {
++dvisvgm = stdenv.mkDerivation rec {
+   pname = "texlive-dvisvgm.bin";
+-  inherit version;
+-
+-  inherit (common) src;
++  version = "2.11";
++  # TODO: dvisvgm was switched to build from upstream sources
++  # to address https://github.com/NixOS/nixpkgs/issues/104847
++  # We might want to consider reverting that change in the future.
++
++  src = fetchurl {
++    url = "https://github.com/mgieseki/dvisvgm/releases/download/${version}/dvisvgm-${version}.tar.gz";
++    sha256 = "12b6h0h8rc487yjh3sq9zsdabm9cs2vqcrb0znnfi8277f87zf3j";
++  };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  # TODO: dvisvgm still uses vendored dependencies
+-  buildInputs = [ core/*kpathsea*/ ghostscript zlib freetype /*potrace xxHash*/ ];
+-
+-  preConfigure = "cd texk/dvisvgm";
+-
+-  configureFlags = common.configureFlags
+-    ++ [ "--with-system-kpathsea" ];
++  buildInputs = [ core/*kpathsea*/ brotli ghostscript zlib freetype woff2 potrace xxHash ];
+ 
+   enableParallelBuilding = true;
+ };
