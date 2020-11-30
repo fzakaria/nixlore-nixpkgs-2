@@ -1,43 +1,61 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Cross-compile configuration for reMarkable 2 tablet
-Date: Mon, 30 Nov 2020 08:42:54 +0000
-Message-ID: <105432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Cross-compiling configuration for reMarkable 2 tablet
+Date: Mon, 30 Nov 2020 08:42:55 +0000
+Message-ID: <105432.patch.454df2b0c361@nixpkgs.nixlore.dev>
+In-Reply-To: <105432@nixpkgs.nixlore.dev>
+References: <105432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105432/commits/454df2b0c36161de67c3f143ab85fb16c33c23f2
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Following in the footsteps of @siraben's work in https://github.com/NixOS/nixpkgs/pull/102503, add toolchain support for the reMarkable 2 tablet:
-
-- `lib.systems.examples.remarkable2`
-- `lib.systems.platforms.zero-sugar`
-
-Where the platform differs from `zero-gravitas` is the target machine-specific options, which support the i.MX 7Dual in the reMarkable 2. In particular, imx7d gains the extra features of the `armv7ve` arch and an upgrade to the VFPv4 FPU. Otherwise, this is a copy-paste of the reMarkable 1 configuration.
-
-This has been tested by installing Nix on the tablet and using `nix-copy-closure` to install cross-compiled packages. Packages tested so far:
-
-- hello
-- nix
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105432
-base-commit: 24eb3f87fc610f18de7076aee7c5a84ac5591e3e
+ lib/systems/examples.nix  |  5 +++++
+ lib/systems/platforms.nix | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 3bbe61ed33a5..2476c3541b10 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -39,6 +39,11 @@ rec {
+     platform = platforms.zero-gravitas;
+   };
+ 
++  remarkable2 = {
++    config = "armv7l-unknown-linux-gnueabihf";
++    platform = platforms.zero-sugar;
++  };
++
+   armv7l-hf-multiplatform = {
+     config = "armv7l-unknown-linux-gnueabihf";
+     platform = platforms.armv7l-hf-multiplatform;
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 42d9809fd7d0..7097e147966e 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -217,6 +217,21 @@ rec {
+     };
+   };
+ 
++  zero-sugar = {
++    name = "zero-sugar";
++    kernelBaseConfig = "zero-sugar_defconfig";
++    kernelArch = "arm";
++    kernelDTB = true;
++    kernelAutoModules = false;
++    kernelPreferBuiltin = true;
++    kernelTarget = "zImage";
++    gcc = {
++      cpu = "cortex-a7";
++      fpu = "neon-vfpv4";
++      float-abi = "hard";
++    };
++  };
++
+   scaleway-c1 = armv7l-hf-multiplatform // {
+     gcc = {
+       cpu = "cortex-a9";
