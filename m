@@ -1,33 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] palemoon: 28.14.2 -> 28.15.0
-Date: Mon, 30 Nov 2020 08:27:55 +0000
-Message-ID: <105431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 28.14.2 -> 28.15.0
+Date: Mon, 30 Nov 2020 08:27:56 +0000
+Message-ID: <105431.patch.3b5a2ba77a32@nixpkgs.nixlore.dev>
+In-Reply-To: <105431@nixpkgs.nixlore.dev>
+References: <105431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105431/commits/3b5a2ba77a3286436b7b9cdc9a6ee4021e358874
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 5f2ef2da298518d1973fc77e9d37940a1c20e683)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105431
-base-commit: ae47c79479a086e96e2977c61e538881913c0c08
+ pkgs/applications/networking/browsers/palemoon/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 8bfbf98b1983..542d43294815 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -16,13 +16,14 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "28.14.2";
++  version = "28.15.0";
+ 
+   src = fetchFromGitHub {
++    githubBase = "repo.palemoon.org";
+     owner = "MoonchildProductions";
+     repo = "Pale-Moon";
+     rev = "${version}_Release";
+-    sha256 = "1qz2sqc8rcg5z5kncabgmpl6v4i6wrs9dlgmna69255qrmsshwgm";
++    sha256 = "1sbs3gcwfx58mxc0x1g6jklmvpa9dw2bq3i8y9645gfa1s12p8wy";
+     fetchSubmodules = true;
+   };
+ 
