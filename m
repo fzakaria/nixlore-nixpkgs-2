@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] factorio: add update script
-Date: Mon, 30 Nov 2020 18:47:29 +0000
-Message-ID: <105296.rc532820728@nixpkgs.nixlore.dev>
-In-Reply-To: <105296.rc532125313@nixpkgs.nixlore.dev>
-References: <105296@nixpkgs.nixlore.dev> <105296.rc532125313@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2020 18:48:34 +0000
+Message-ID: <105296.rc532821339@nixpkgs.nixlore.dev>
+In-Reply-To: <105296.rc532125439@nixpkgs.nixlore.dev>
+References: <105296@nixpkgs.nixlore.dev> <105296.rc532125439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105296#discussion_r532820728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105296#discussion_r532821339
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-> @@ -0,0 +1,58 @@
-> +{
-> +  "x86_64-linux": {
-> +    "alpha": {
+> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+> @@ -59,72 +61,67 @@ let
+> [...]
+> -    };
+> -    i686-linux = let bdist = bdistForArch { inUrl = "linux32"; inTar = "i386"; }; in {
+> +  versions = (importJSON ./versions.json) // {
+> +    i686-linux = {
+>        alpha = {
+> -        stable        = bdist { sha256 = "0nnfkxxqnywx1z05xnndgh71gp4izmwdk026nnjih74m2k5j086l"; version = "0.14.23"; withAuth = true; nameMut = asGz; };
+> +        stable = rec {
+> +          name         = "factorio_alpha_i386-${version}.tar.gz";
 
-I wouldn't call it by the interal api names just to make it easier for everyone. Does not really matter.
-
-They called it really weird on their API page (https://factorio.com/api/latest-releases) because alpha is basically the full game which makes no sense. Everything else is logical.
-
-BTW you don't need to explain Factorio to me. I played almost as many hours as nixpkgs has open PRs. 🕹️
+The 32-bit version of Factorio is really old and if someone plays on 32-bit they are maybe surprised why they can't get the newest.
