@@ -1,37 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 8.37 -> 8.38
-Date: Mon, 30 Nov 2020 15:49:26 +0000
-Message-ID: <105460.patch.df3d1b46472e@nixpkgs.nixlore.dev>
-In-Reply-To: <105460@nixpkgs.nixlore.dev>
-References: <105460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.blessed: 1.17.11 -> 1.17.12
+Date: Mon, 30 Nov 2020 15:50:51 +0000
+Message-ID: <105427.c735870559@nixpkgs.nixlore.dev>
+In-Reply-To: <105427@nixpkgs.nixlore.dev>
+References: <105427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105460/commits/df3d1b46472e73f6b394bf20c4dd928feb0a8bf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105427#issuecomment-735870559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 105427` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index 1e2b435fd082..786ed360ef33 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "8.37";
-+  version = "8.38";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "1xhindlq46d5878mkbxc3f6fx6i00kqbj2aymlg0022v9h6r1p9p";
-+    sha256 = "1j4k75iv32fsp40ajdfm99zady5c0h0f39xvmv70frp8p58kq3rl";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  6 packages marked as broken and skipped:
+
+- mailman-web
+- python37Packages.mailman-web
+- python37Packages.optuna
+- python37Packages.toggl-cli
+- python38Packages.mailman-web
+- python38Packages.toggl-cli
+
+  4 packages failed to build:
+
+- python37Packages.dask-xgboost
+- python37Packages.xgboost
+- python38Packages.dask-xgboost
+- python38Packages.xgboost
+
+  13 packages built:
+
+- awsebcli
+- python27Packages.blessed
+- python27Packages.inquirer
+- python37Packages.blessed
+- python37Packages.datatable
+- python37Packages.django-q
+- python37Packages.inquirer
+- python37Packages.myfitnesspal
+- python38Packages.blessed
+- python38Packages.datatable
+- python38Packages.django-q
+- python38Packages.inquirer
+- python38Packages.myfitnesspal
+```
+      output=out, stderr=err)                                                                                                                                                                 graphviz.backend.CalledProcessError: Command '['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']' died with <Signals.SIGSEGV: 11>. [stderr: b'2020-11-30 15:38:05.449 dot[78371:543157] XType: failed to connect - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service on pid 0 named com.apple.fonts was invalidated." UserInfo={NSDebugDescription=The connection to service on pid 0 named com.apple.fonts was invalidated.}\n2020-11-30 15:38:05.449 dot[78371:543157] Font server protocol version mismatch (expected:5 got:0), falling back to local fonts\n2020-11-30 15:38:05.449 dot[78371:543157] XType: unable to make a connection to the font daemon!\n2020-11-30 15:38:05.449 dot[78371:543157] registering /System/Library/Fonts/*, /System/Library/Fonts/Base/*, and /System/Library/Fonts/Supplemental/* locally\n2020-11-30 15:38:05.450 dot[78371:543157] XType: unable to find LucidaGrande in registry. This will likely wreak havoc!\n2020-11-30 15:38:05.450 dot[78371:543157] Could not retrieve fonts from the server! Registering system fonts locally...\n']                                  -------------------- >> begin captured logging << --------------------                                                                                                                      graphviz.backend: DEBUG: run ['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']                                                                               --------------------- >> end captured logging << ---------------------                                                                                                                                                                                                                                                                                                                  ----------------------------------------------------------------------                                                                                                                      Ran 81 tests in 554.511s                                                                                                                                                                                                                                                                                                                                                                FAILED (errors=2)                                                                                                                                                                         cannot build derivation '/nix/store/wx1p9fzgfwc678rf0mjsvjq4mb8118kh-python3.7-dask-xgboost-0.1.11.drv': 1 dependencies couldn't be built                                                   builder for '/nix/store/iq6vwf4wd16fil1b5y6d8wa9czrllgm0-python3.8-xgboost-0.90.drv' failed with exit code 1; last 10 log lines:                                                                  raise CalledProcessError(proc.returncode, cmd,                                                                                                                                          graphviz.backend.CalledProcessError: Command '['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']' died with <Signals.SIGSEGV: 11>. [stderr: b'2020-11-30 15:38:25.846 dot[78381:543283] XType: failed to connect - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service on pid 0 named com.apple.fonts was invalidated." UserInfo={NSDebugDescription=The connection to service on pid 0 named com.apple.fonts was invalidated.}\n2020-11-30 15:38:25.846 dot[78381:543283] Font server protocol version mismatch (expected:5 got:0), falling back to local fonts\n2020-11-30 15:38:25.846 dot[78381:543283] XType: unable to make a connection to the font daemon!\n2020-11-30 15:38:25.846 dot[78381:543283] registering /System/Library/Fonts/*, /System/Library/Fonts/Base/*, and /System/Library/Fonts/Supplemental/* locally\n2020-11-30 15:38:25.846 dot[78381:543283] XType: unable to find LucidaGrande in registry. This will likely wreak havoc!\n2020-11-30 15:38:25.846 dot[78381:543283] Could not retrieve fonts from the server! Registering system fonts locally...\n']                                  -------------------- >> begin captured logging << --------------------                                                                                                                      graphviz.backend: DEBUG: run ['/nix/store/y1z0gck5wzrxzxir7n2dk6sr9nf8ymsd-graphviz-2.42.2/bin/dot', '-Tpng']                                                                               --------------------- >> end captured logging << ---------------------                                                                                                                                                                                                                                                                                                                  ----------------------------------------------------------------------                                                                                                                      Ran 81 tests in 576.976s
+```
