@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
-Date: Mon, 30 Nov 2020 02:13:57 +0000
-Message-ID: <93365.c735506106@nixpkgs.nixlore.dev>
-In-Reply-To: <93365@nixpkgs.nixlore.dev>
-References: <93365@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 89: libraw-0.19.5: 1 advisory [7.5]
+Date: Mon, 30 Nov 2020 03:44:31 +0000
+Message-ID: <93261.c735527638@nixpkgs.nixlore.dev>
+In-Reply-To: <93261@nixpkgs.nixlore.dev>
+References: <93261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#issuecomment-735506106
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93261#issuecomment-735527638
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 it seems, the conflict needs to be resolved first (before the evaluation succeeds). If you have a bit of time to help to get this merge, I think @fzakaria is interested in picking this up again.
+20.03 is frozen and EOL.
+master at 0.20.2
+Closing.
