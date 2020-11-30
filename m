@@ -1,35 +1,37 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] rocm: update to 3.10.0
-Date: Mon, 30 Nov 2020 18:26:06 +0000
-Message-ID: <105474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] llvmPackages_rocm: 3.9.0 -> 3.10.0
+Date: Mon, 30 Nov 2020 18:26:07 +0000
+Message-ID: <105474.patch.cea2e2996175@nixpkgs.nixlore.dev>
+In-Reply-To: <105474@nixpkgs.nixlore.dev>
+References: <105474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105474/commits/cea2e29961750c4e8ac72efeef96b5ff64a9efcd
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update ROCm stack to 3.10.0.
-
-**This should not be merged** until the PR is approved by @acowley and @Flakebi
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105474
-base-commit: d972bd23e003f82151e0f744b9e54bedc992e5ed
+ pkgs/development/compilers/llvm/rocm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+index aae6f1682807..c67b011721a0 100644
+--- a/pkgs/development/compilers/llvm/rocm/default.nix
++++ b/pkgs/development/compilers/llvm/rocm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchFromGitHub, callPackage, wrapCCWith }:
+ 
+ let
+-  version = "3.9.0";
++  version = "3.10.0";
+   src = fetchFromGitHub {
+     owner = "RadeonOpenCompute";
+     repo = "llvm-project";
+     rev = "rocm-${version}";
+-    sha256 = "01ljx6mhix3z2pgddgn0ymhrsbigs1nqlz3kkwkr6p2igprrly9f";
++    hash = "sha256-Lnma831RXJMnn3N8im3QLy6dYfXAvtbeFX/0CKvpkgY=";
+   };
+ in rec {
+   clang = wrapCCWith rec {
