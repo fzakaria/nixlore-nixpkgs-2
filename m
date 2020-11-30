@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] undervolt: expose power limits as Nixopts
-Date: Mon, 30 Nov 2020 11:23:56 +0000
-Message-ID: <102215.c735726763@nixpkgs.nixlore.dev>
-In-Reply-To: <102215@nixpkgs.nixlore.dev>
-References: <102215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set DynamicUser=true for hoogle
+Date: Mon, 30 Nov 2020 13:36:45 +0000
+Message-ID: <102076.c735790264@nixpkgs.nixlore.dev>
+In-Reply-To: <102076@nixpkgs.nixlore.dev>
+References: <102076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102215#issuecomment-735726763
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076#issuecomment-735790264
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+I've rebased and force-pushed try and kickstart the ofborg build
