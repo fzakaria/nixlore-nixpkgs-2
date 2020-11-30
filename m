@@ -1,64 +1,36 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] samba: 4.12.6 -> 4.13.0
-Date: Mon, 30 Nov 2020 20:31:42 +0000
-Message-ID: <105486.patch.d1d2526fb481@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] samba: 4.13.0 -> 4.13.3
+Date: Mon, 30 Nov 2020 20:31:43 +0000
+Message-ID: <105486.patch.8e88dfc1290c@nixpkgs.nixlore.dev>
 In-Reply-To: <105486@nixpkgs.nixlore.dev>
 References: <105486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105486/commits/d1d2526fb481d4e6fd5065292193a53d9168b017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105486/commits/8e88dfc1290c16a99446701629c78d740ad8a7e5
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, `vfs_snapper` was only built if `dbus` was found.
-Now, `vfs_snapper` is enabled by default (on Linux)
-and it requires dbus to be available:
-```
-Checking for dbus: not found
-vfs_snapper is enabled but prerequisite dbus-1 package not found. Use
---with-shared-modules=!vfs_snapper to disable vfs_snapper support.
-```
-
-We could pass `--with-shared-modules=!vfs_snapper` to disable it,
-but currently pass `--with-shared-modules=ALL`,
-so add dbus as a dependency instead.
 ---
- pkgs/servers/samba/4.x.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index ec28834659aa..1daf8ab22c82 100644
+index 1daf8ab22c82..509bd762bf68 100644
 --- a/pkgs/servers/samba/4.x.nix
 +++ b/pkgs/servers/samba/4.x.nix
-@@ -12,6 +12,7 @@
- , docbook_xml_dtd_45
- , readline
- , popt
-+, dbus
- , libbsd
- , libarchive
- , zlib
-@@ -43,11 +44,11 @@ with stdenv.lib;
+@@ -44,11 +44,11 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
    pname = "samba";
--  version = "4.12.6";
-+  version = "4.13.0";
+-  version = "4.13.0";
++  version = "4.13.3";
  
    src = fetchurl {
      url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    sha256 = "1v3cmw40csmi3jd8mhlx4bm7bk4m0426zkyin7kq11skwnsrna02";
-+    sha256 = "1xp7mmy5a892g5c56n7zz3l2kbgyrqn3y50lqq5aa2nvx2p547gi";
+-    sha256 = "1xp7mmy5a892g5c56n7zz3l2kbgyrqn3y50lqq5aa2nvx2p547gi";
++    sha256 = "0hb5fli4kgwg376c289mcmdqszd51vs8pzzrw7j6yr9k7za8a1f1";
    };
  
    outputs = [ "out" "dev" "man" ];
-@@ -79,6 +80,7 @@ stdenv.mkDerivation rec {
-     python
-     readline
-     popt
-+    dbus
-     jansson
-     libbsd
-     libarchive
