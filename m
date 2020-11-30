@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_gimp:_"volume_doesn=E2=80=99t_implement_mount"_on_"Open_Loc?= =?utf-8?q?ation"?=
-Date: Mon, 30 Nov 2020 22:50:48 +0000
-Message-ID: <89428.c736103060@nixpkgs.nixlore.dev>
-In-Reply-To: <89428@nixpkgs.nixlore.dev>
-References: <89428@nixpkgs.nixlore.dev>
+Subject: Re: Pulseaudio bluetooth audio device profile always set to the highest priority profile after reconnect
+Date: Mon, 30 Nov 2020 22:50:57 +0000
+Message-ID: <89410.c736103125@nixpkgs.nixlore.dev>
+In-Reply-To: <89410@nixpkgs.nixlore.dev>
+References: <89410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89428#issuecomment-736103060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89410#issuecomment-736103125
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
