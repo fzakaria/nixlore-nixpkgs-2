@@ -1,19 +1,15 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim_configurable: restore python derivation overriding
-Date: Mon, 30 Nov 2020 02:59:03 +0000
-Message-ID: <104077.r540571245@nixpkgs.nixlore.dev>
-In-Reply-To: <104077@nixpkgs.nixlore.dev>
-References: <104077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ledgerwallet: init at 0.1.2
+Date: Mon, 30 Nov 2020 13:53:17 +0000
+Message-ID: <104506.c735799102@nixpkgs.nixlore.dev>
+In-Reply-To: <104506@nixpkgs.nixlore.dev>
+References: <104506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104077#pullrequestreview-540571245
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104506#issuecomment-735799102
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine to me :+1:
-
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Bumping, is there anything more to do here?
