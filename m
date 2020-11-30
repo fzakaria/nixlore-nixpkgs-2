@@ -1,32 +1,42 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] routinator: 0.8.0 -> 0.8.1
-Date: Mon, 30 Nov 2020 10:19:31 +0000
-Message-ID: <105441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] routinator: 0.8.0 -> 0.8.1
+Date: Mon, 30 Nov 2020 10:19:32 +0000
+Message-ID: <105441.patch.7a6405448d20@nixpkgs.nixlore.dev>
+In-Reply-To: <105441@nixpkgs.nixlore.dev>
+References: <105441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105441/commits/7a6405448d207b319b8cf33f3205ceba46776045
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.8.1](https://github.com/NLnetLabs/routinator/releases/tag/v0.8.1).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105441
-base-commit: ee3c23e0a3a42321ee0e8a64a9205515501ffc16
+ pkgs/servers/routinator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
+index e80e27d7a890..a1de033af468 100644
+--- a/pkgs/servers/routinator/default.nix
++++ b/pkgs/servers/routinator/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "routinator";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1lldrb469vc7l6bkwgxz38n7lyxh74cb88xak5r0sjm1ip5q0glp";
++    sha256 = "sha256-yH43FPeMohN6zpzEcLpbFBvO8Wz4IjuWRmsE19C7NIA=";
+   };
+ 
+-  cargoSha256 = "sha256:19yzx9h02cx5dldliaq814n84f8w0s3nbyjk3pgia2siim5mdv94";
++  cargoSha256 = "14cbkvcvbjgc308lh1yj0715rnl035r5qwvfsip17xk5j3y8w1xr";
+ 
+   meta = with stdenv.lib; {
+     description = "An RPKI Validator written in Rust";
