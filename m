@@ -1,35 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] linuxPackages.bpftrace: 0.11.0 -> 0.11.4
-Date: Mon, 30 Nov 2020 01:24:22 +0000
-Message-ID: <105415.c735495533@nixpkgs.nixlore.dev>
-In-Reply-To: <105415@nixpkgs.nixlore.dev>
-References: <105415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: init at 2.6.2
+Date: Mon, 30 Nov 2020 01:26:21 +0000
+Message-ID: <105402.rc532303222@nixpkgs.nixlore.dev>
+In-Reply-To: <105402.patch.ecb69e4a1a2f@nixpkgs.nixlore.dev>
+References: <105402@nixpkgs.nixlore.dev> <105402.patch.ecb69e4a1a2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105415#issuecomment-735495533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105402#discussion_r532303222
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "04bmdfcjnw0gm64r4fnqyvvsf1i9gl9212i80bvbn0d238bpyang";
+> +  };
+> +
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./dont-fetch-external-libs.patch;
+> +      inherit singleapplication qtaskbarcontrol qhotkey qonlinetranslator;
 
-  17 packages built:
-
-- linuxPackages-libre.bpftrace
-- linuxPackages.bpftrace
-- linuxPackages_4_14.bpftrace
-- linuxPackages_4_19.bpftrace
-- linuxPackages_4_4.bpftrace
-- linuxPackages_4_9.bpftrace
-- linuxPackages_5_8.bpftrace
-- linuxPackages_5_9.bpftrace
-- linuxPackages_hardened.bpftrace
-- linuxPackages_latest-libre.bpftrace
-- linuxPackages_latest_hardened.bpftrace
-- linuxPackages_latest_xen_dom0.bpftrace
-- linuxPackages_latest_xen_dom0_hardened.bpftrace
-- linuxPackages_testing_bcachefs.bpftrace
-- linuxPackages_xen_dom0.bpftrace
-- linuxPackages_xen_dom0_hardened.bpftrace
-- linuxPackages_zen.bpftrace
+Could those libs be used in other packages? If so please create one package for each of them. This can be done in this PR but in different commits.
