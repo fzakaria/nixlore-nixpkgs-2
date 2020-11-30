@@ -1,22 +1,34 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Issue to track version incongruity mentioned in 96828
-Date: Mon, 30 Nov 2020 04:00:57 +0000
-Message-ID: <105423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pytest-metadata: 1.10.0 -> 1.11.0
+Date: Mon, 30 Nov 2020 04:07:20 +0000
+Message-ID: <105418.r540587212@nixpkgs.nixlore.dev>
+In-Reply-To: <105418@nixpkgs.nixlore.dev>
+References: <105418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105423
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105418#pullrequestreview-540587212
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-Opening a separate ticket as I don't have permissions to alter the subject of the original.  Want to make sure the notes are not lost in #96828.
+LGTM
 
-That ticket refers to a bug that is patched in 20.03 so should be closed - but the additional issue with 20.09 and master should not be lost.
+Result of nixpkgs-review pr 105418 [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
 
-This ticket is for my tracking.
+- nrfutil
+- python27Packages.pytest-metadata
+- python37Packages.behave
+- python37Packages.cucumber-tag-expressions
+- python37Packages.pytest-html
+- python37Packages.pytest-metadata
+- python37Packages.python-docx
+- python38Packages.behave
+- python38Packages.cucumber-tag-expressions
+- python38Packages.pytest-html
+- python38Packages.pytest-metadata
+- python38Packages.python-docx
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105423
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
