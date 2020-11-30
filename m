@@ -1,36 +1,32 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] samba: mark as broken on darwin
-Date: Mon, 30 Nov 2020 20:31:45 +0000
-Message-ID: <105486.patch.6f64a415e338@nixpkgs.nixlore.dev>
-In-Reply-To: <105486@nixpkgs.nixlore.dev>
-References: <105486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst-plugins-good: fix aarch64 builds and make raspi deps optional
+Date: Mon, 30 Nov 2020 20:32:31 +0000
+Message-ID: <105487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105486/commits/6f64a415e338aa77fb83295f320b060673d1950a
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105487
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smbclient does not properly link and when trying to run it it fails with
-messages like:
+###### Motivation for this change
+Fixes #104099
 
-dyld: Library not loaded: /private/tmp/nix-build-samba-4.7.12.drv-0/samba-4.7.12/bin/default/source3/libpopt-samba3-samba4.dylib
-  Referenced from: result/bin/smbclient
-  Reason: image not found
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/samba/4.x.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 48072b12884d..164604242d86 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -158,6 +158,7 @@ stdenv.mkDerivation rec {
-     description = "The standard Windows interoperability suite of programs for Linux and Unix";
-     license = licenses.gpl3;
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin;
-     maintainers = with maintainers; [ aneeshusa ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/105487
+base-commit: 5420a929261beff7b300be574dd6106ab736aec2
