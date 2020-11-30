@@ -1,15 +1,18 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: libraw-0.19.5: 1 advisory [7.8]
-Date: Mon, 30 Nov 2020 03:44:49 +0000
-Message-ID: <99801.closed.1606707889@nixpkgs.nixlore.dev>
-In-Reply-To: <99801@nixpkgs.nixlore.dev>
-References: <99801@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: libsndfile-1.0.28: 8 advisories [9.8]
+Date: Mon, 30 Nov 2020 03:49:18 +0000
+Message-ID: <99803.c735528729@nixpkgs.nixlore.dev>
+In-Reply-To: <99803@nixpkgs.nixlore.dev>
+References: <99803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99803#issuecomment-735528729
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+20.03 is frozen and EOL.
+20.09 at 1.0.30
+master at 1.0.30
+Closing.
