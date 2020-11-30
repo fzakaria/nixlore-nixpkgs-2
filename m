@@ -1,54 +1,39 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] kodiPlugins.pvr-iptvsimple: 3.5.7 -> 7.4.2
-Date: Mon, 30 Nov 2020 01:51:12 +0000
-Message-ID: <105417.patch.e80f138b4e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] kodiPlugins.vfs-sftp: 1.0.6 -> 2.0.0
+Date: Mon, 30 Nov 2020 01:51:13 +0000
+Message-ID: <105417.patch.4beb97f2bfe1@nixpkgs.nixlore.dev>
 In-Reply-To: <105417@nixpkgs.nixlore.dev>
 References: <105417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105417/commits/e80f138b4e228fcf0ea822d5408a42f026c4d519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105417/commits/4beb97f2bfe135d8d154b751a80da6fb2a733c7b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/plugins.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/video/kodi/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-index 4eeea2a9970c..0a9b0b5bde15 100644
+index 0a9b0b5bde15..130d45b65516 100644
 --- a/pkgs/applications/video/kodi/plugins.nix
 +++ b/pkgs/applications/video/kodi/plugins.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, callPackage, fetchFromGitHub
--, cmake, kodiPlain, libcec_platform, tinyxml, rapidxml
-+, cmake, kodiPlain, libcec_platform, tinyxml, pugixml
- , steam, udev, libusb1, jsoncpp, libhdhomerun, zlib
- , python3Packages, expat, glib, nspr, nss, openssl
- , libssh, libarchive, lzma, bzip2, lz4, lzo }:
-@@ -415,13 +415,13 @@ let self = rec {
+@@ -516,14 +516,14 @@ let self = rec {
  
-     plugin = "pvr-iptvsimple";
-     namespace = "pvr.iptvsimple";
--    version = "3.5.7";
-+    version = "7.4.2";
+   vfs-sftp = mkKodiABIPlugin rec {
+     namespace = "vfs.sftp";
+-    version = "1.0.6";
++    version = "2.0.0";
+     plugin = namespace;
  
      src = fetchFromGitHub {
-       owner = "kodi-pvr";
-       repo = "pvr.iptvsimple";
+       owner = "xbmc";
+       repo = namespace;
        rev = "${version}-${rel}";
--      sha256 = "17znib7c491h2ii4gagxradh0jyvgga0d548gbk4yjj2nc9qqc6d";
-+      sha256 = "062i922qi0izkvn7v47yhyy2cf3fa7xc3k95b1gm9abfdwkk8ywr";
+-      sha256 = "044kkzcpzvbyih4vys33r4hqw38xa82snmvl4qj1r80wnszc8af1";
++      sha256 = "06w74sh8yagrrp7a7rjaz3xrh1j3wdqald9c4b72c33gpk5997dk";
      };
  
-     meta = {
-@@ -432,7 +432,7 @@ let self = rec {
-       license = licenses.gpl2Plus;
-     };
- 
--    extraBuildInputs = [ zlib rapidxml ];
-+    extraBuildInputs = [ zlib pugixml ];
-   };
- 
-   osmc-skin = mkKodiPlugin rec {
+     meta = with lib; {
