@@ -1,37 +1,38 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] llvmPackages_rocm: 3.9.0 -> 3.10.0
-Date: Mon, 30 Nov 2020 18:26:07 +0000
-Message-ID: <105474.patch.cea2e2996175@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] rocm-device-libs: 3.9.0 -> 3.10.0
+Date: Mon, 30 Nov 2020 18:26:08 +0000
+Message-ID: <105474.patch.5db8e6fc6f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <105474@nixpkgs.nixlore.dev>
 References: <105474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105474/commits/cea2e29961750c4e8ac72efeef96b5ff64a9efcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105474/commits/5db8e6fc6f4e6019d1b9b7d78c0707cfaf77f253
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/rocm/default.nix | 4 ++--
+ pkgs/development/libraries/rocm-device-libs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
-index aae6f1682807..c67b011721a0 100644
---- a/pkgs/development/compilers/llvm/rocm/default.nix
-+++ b/pkgs/development/compilers/llvm/rocm/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub, callPackage, wrapCCWith }:
+diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
+index 4dd96c2c7d9b..54c7cb9a10b5 100644
+--- a/pkgs/development/libraries/rocm-device-libs/default.nix
++++ b/pkgs/development/libraries/rocm-device-libs/default.nix
+@@ -9,13 +9,13 @@
  
- let
+ stdenv.mkDerivation rec {
+   pname = "rocm-device-libs";
 -  version = "3.9.0";
 +  version = "3.10.0";
+ 
    src = fetchFromGitHub {
      owner = "RadeonOpenCompute";
-     repo = "llvm-project";
+     repo = "ROCm-Device-Libs";
      rev = "rocm-${version}";
--    sha256 = "01ljx6mhix3z2pgddgn0ymhrsbigs1nqlz3kkwkr6p2igprrly9f";
-+    hash = "sha256-Lnma831RXJMnn3N8im3QLy6dYfXAvtbeFX/0CKvpkgY=";
+-    sha256 = "1nil0nhlkszslgvqhim5vmcp3flfafydviq0zk7db8i6z17kq090";
++    hash = "sha256-IAE8T/gmotXO/ADH3bxTjrpxWd2lRoj3o/rrSaEFNNo=";
    };
- in rec {
-   clang = wrapCCWith rec {
+ 
+   nativeBuildInputs = [ cmake ];
