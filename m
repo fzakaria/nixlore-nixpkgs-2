@@ -1,15 +1,16 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: etcd-3.3.13: 6 advisories [7.7]
-Date: Mon, 30 Nov 2020 00:24:44 +0000
-Message-ID: <96793.closed.1606695884@nixpkgs.nixlore.dev>
-In-Reply-To: <96793@nixpkgs.nixlore.dev>
-References: <96793@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: firecracker-0.20.0: 1 advisory [5.9]
+Date: Mon, 30 Nov 2020 00:31:37 +0000
+Message-ID: <96797.c735484624@nixpkgs.nixlore.dev>
+In-Reply-To: <96797@nixpkgs.nixlore.dev>
+References: <96797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96797#issuecomment-735484624
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+20.03 is frozen and EOL.
+Closing.
