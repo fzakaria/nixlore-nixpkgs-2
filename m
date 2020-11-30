@@ -1,57 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.flake8-debugger: 3.2.1 -> 4.0.0
-Date: Mon, 30 Nov 2020 02:58:30 +0000
-Message-ID: <105420.patch.9fe1f3febead@nixpkgs.nixlore.dev>
-In-Reply-To: <105420@nixpkgs.nixlore.dev>
-References: <105420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.blis: 0.7.2 -> 0.7.3
+Date: Mon, 30 Nov 2020 03:02:40 +0000
+Message-ID: <105327.c735517729@nixpkgs.nixlore.dev>
+In-Reply-To: <105327@nixpkgs.nixlore.dev>
+References: <105327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105420/commits/9fe1f3febead3cad5a8fcca445364ae097c67615
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105327#issuecomment-735517729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../flake8-debugger/default.nix               | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 105327` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/flake8-debugger/default.nix b/pkgs/development/python-modules/flake8-debugger/default.nix
-index 81b903621b52..46c63ec00085 100644
---- a/pkgs/development/python-modules/flake8-debugger/default.nix
-+++ b/pkgs/development/python-modules/flake8-debugger/default.nix
-@@ -1,26 +1,23 @@
--{ lib, fetchPypi, buildPythonPackage, pythonOlder
-+{ lib, fetchPypi, buildPythonPackage, pythonOlder, pythonAtLeast, isPy27
- , flake8
--, importlib-metadata
- , pycodestyle
--, pytestrunner
--, pytest
-+, six
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "flake8-debugger";
--  version = "3.2.1";
-+  version = "4.0.0";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "712d7c1ff69ddf3f0130e94cc88c2519e720760bce45e8c330bfdcb61ab4090d";
-+    sha256 = "e43dc777f7db1481db473210101ec2df2bd39a45b149d7218a618e954177eda6";
-   };
- 
--  nativeBuildInputs = [ pytestrunner ];
-+  propagatedBuildInputs = [ flake8 pycodestyle six ];
- 
--  propagatedBuildInputs = [ flake8 pycodestyle ]
--    ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
--
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytestCheckHook ];
- 
-   # Tests not included in PyPI tarball
-   # FIXME: Remove when https://github.com/JBKahn/flake8-debugger/pull/15 is merged
+  9 packages built:
+
+- python27Packages.blis
+- python37Packages.blis
+- python37Packages.spacy
+- python37Packages.textacy
+- python37Packages.thinc
+- python38Packages.blis
+- python38Packages.spacy
+- python38Packages.textacy
+- python38Packages.thinc
