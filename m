@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mypy: compile with mypyc
-Date: Mon, 30 Nov 2020 19:08:03 +0000
-Message-ID: <105462.rc532832829@nixpkgs.nixlore.dev>
-In-Reply-To: <105462.patch.ad26cb9ee884@nixpkgs.nixlore.dev>
-References: <105462@nixpkgs.nixlore.dev> <105462.patch.ad26cb9ee884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skribilo: 0.9.4 -> 0.9.5
+Date: Mon, 30 Nov 2020 19:11:21 +0000
+Message-ID: <105479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105462#discussion_r532832829
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105479
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-> @@ -24,8 +30,31 @@ buildPythonPackage rec {
-> [...]
-> +      url = "https://github.com/python/mypy/commit/81818b23b5d53f31caf3515d6f0b54e3c018d790.patch";
-> +      sha256 = "002y24kfscywkw4mz9lndsps543j4xhr2kcnfbrqr4i0yxlvdbca";
-> +    })
->    ];
->  
-> +  # Compile mypy with mypyc, which makes mypy about 4 times faster. The compiled
-> +  # version is also the default in the wheels on Pypi that include binaries.
-> +  MYPY_USE_MYPYC = "1";
+###### Motivation for this change
 
-Can we move this variable in the build or prebuild phase?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105479
+base-commit: 1cd16d50b43cb3fb756037a11d6e14f674656e78
