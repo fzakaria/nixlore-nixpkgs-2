@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codeql: 2.3.3 -> 2.4.0
-Date: Mon, 30 Nov 2020 19:22:44 +0000
-Message-ID: <105464.reopened.1606764164@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2020 19:23:00 +0000
+Message-ID: <105464.merged.1606764180@nixpkgs.nixlore.dev>
 In-Reply-To: <105464@nixpkgs.nixlore.dev>
 References: <105464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 2499f7f37a41bc51fd21dcb3a357115d3cff0b69.
