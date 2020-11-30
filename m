@@ -1,23 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mschuwalow" <mschuwalow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.identify: 1.5.9 -> 1.5.10
-Date: Mon, 30 Nov 2020 12:59:20 +0000
-Message-ID: <105396.c735770805@nixpkgs.nixlore.dev>
-In-Reply-To: <105396@nixpkgs.nixlore.dev>
-References: <105396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus-engines.rime: init at 1.4.0
+Date: Mon, 30 Nov 2020 12:59:27 +0000
+Message-ID: <105449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105396#issuecomment-735770805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105449
+X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105396` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Adds an additional ibus engine.
 
-  5 packages built:
+###### Things done
 
-- pre-commit (gitAndTools.pre-commit ,python38Packages.pre-commit)
-- python27Packages.identify
-- python37Packages.identify
-- python37Packages.pre-commit
-- python38Packages.identify
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105449
+base-commit: dffa6cc3f47a10af0d623ead866cfc8cf4619bdd
