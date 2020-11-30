@@ -1,35 +1,36 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_sile:_0.10.12_=E2=86=92_0.10.13?=
-Date: Mon, 30 Nov 2020 09:41:20 +0000
-Message-ID: <105438@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_sile:_0.10.12_=E2=86=92_0.10.13?=
+Date: Mon, 30 Nov 2020 09:41:21 +0000
+Message-ID: <105438.patch.60c6e2e43306@nixpkgs.nixlore.dev>
+In-Reply-To: <105438@nixpkgs.nixlore.dev>
+References: <105438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105438/commits/60c6e2e43306a83211a873ee69582c01d36e2edf
 X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release.
-
-Bumping in the blind here but CI should check this okay ... there are no dependency changes or anything else significant to build & packaging in this release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105438
-base-commit: ee3c23e0a3a42321ee0e8a64a9205515501ffc16
+ pkgs/tools/typesetting/sile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+index 239bafa05c97..ca6007f2152f 100644
+--- a/pkgs/tools/typesetting/sile/default.nix
++++ b/pkgs/tools/typesetting/sile/default.nix
+@@ -38,11 +38,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sile";
+-  version = "0.10.12";
++  version = "0.10.13";
+ 
+   src = fetchurl {
+     url = "https://github.com/sile-typesetter/sile/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "0bxm3vhba289vcgpzbs1hz5fjamf0zgxkr7h8vcsiijjjavmv64a";
++    sha256 = "19k4r7wfszml4dac8cm1hx9rb1im3psigcidz8bdm9j9jzpd01yj";
+   };
+ 
+   configureFlags = [
