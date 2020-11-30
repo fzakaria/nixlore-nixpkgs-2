@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme service fails at step NAMESPACE spawning
-Date: Sun, 29 Nov 2020 20:31:59 +0000
-Message-ID: <103121.c735449671@nixpkgs.nixlore.dev>
-In-Reply-To: <103121@nixpkgs.nixlore.dev>
-References: <103121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.b2sdk: 1.1.4 -> 1.2.0
+Date: Mon, 30 Nov 2020 01:13:31 +0000
+Message-ID: <103312.closed.1606698811@nixpkgs.nixlore.dev>
+In-Reply-To: <103312@nixpkgs.nixlore.dev>
+References: <103312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103121#issuecomment-735449671
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103312
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd-tmfiles` only runs at NixOS activation and on bootup, and the folders it created might be shadowed by mounts happening later.
-
-Also see https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-733963047 for a slighly more verbose rant ;-)
+Closed without merging.
