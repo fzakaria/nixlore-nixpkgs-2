@@ -1,30 +1,35 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: remove unused "imports"
-Date: Mon, 30 Nov 2020 09:32:00 +0000
-Message-ID: <105437.patch.afcbecc1446a@nixpkgs.nixlore.dev>
-In-Reply-To: <105437@nixpkgs.nixlore.dev>
-References: <105437@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_sile:_0.10.12_=E2=86=92_0.10.13?=
+Date: Mon, 30 Nov 2020 09:41:20 +0000
+Message-ID: <105438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105437/commits/afcbecc1446a86e282d5a5fe68ac3af864b1fa72
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105438
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These haven't been used in some time and there is no point in keeping
-them around. They just clutter the file right now.
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index b8590739dac3..d31a1a0e54c4 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -1,4 +1,4 @@
--{ config, stdenv, lib, callPackage, fetchurl, fetchpatch, nss_3_44 }:
-+{ stdenv, lib, callPackage, fetchurl, fetchpatch }:
- 
- let
-   common = opts: callPackage (import ./common.nix opts) {};
+Upstream release.
+
+Bumping in the blind here but CI should check this okay ... there are no dependency changes or anything else significant to build & packaging in this release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105438
+base-commit: ee3c23e0a3a42321ee0e8a64a9205515501ffc16
