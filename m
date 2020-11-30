@@ -1,19 +1,37 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.16.0 -> 2.17.1
-Date: Mon, 30 Nov 2020 00:17:26 +0000
-Message-ID: <105130.c735481706@nixpkgs.nixlore.dev>
-In-Reply-To: <105130@nixpkgs.nixlore.dev>
-References: <105130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readme: update reference to number of packages
+Date: Mon, 30 Nov 2020 00:20:24 +0000
+Message-ID: <105413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105130#issuecomment-735481706
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105413
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ccing all maintainers: @thedavidmeister @nyanloutre @RaghavSood @Th0rgal
-> 
-> Honest question - what's the point of maintaining this in nixpkgs? AppImage should work just fine via appimage-run and with the release cycle of ~2 weeks this will get obsoleted by the time it is merged to master, not to mention reaching the unstable channel.
+We updated the top of the readme to reference 60,000, but we forgot to
+update this reference. This changes it so it won't become invalid for
+a bit.
 
-I run my system on unstable and it's much more convenient to get software updates from the nix store than to manually download an AppImage and store it at a random location.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105413
+base-commit: a2b278f0951a41a9eb781403cf7cf621e5a1bf2e
