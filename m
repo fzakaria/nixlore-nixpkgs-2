@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ThinLinc
-Date: Mon, 30 Nov 2020 21:53:20 +0000
-Message-ID: <105399.c736078864@nixpkgs.nixlore.dev>
-In-Reply-To: <105399@nixpkgs.nixlore.dev>
-References: <105399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: make manual reproducible
+Date: Mon, 30 Nov 2020 21:53:58 +0000
+Message-ID: <105498.c736079166@nixpkgs.nixlore.dev>
+In-Reply-To: <105498@nixpkgs.nixlore.dev>
+References: <105498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105399#issuecomment-736078864
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105498#issuecomment-736079166
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to use buildFHSUserEnv https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments , you can look at existing packages using it to see how its done
+I think this should target staging, as it causes a mass rebuild. No further comments, does not seem like this change would cause breakage.
