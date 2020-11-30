@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] archivy: init at 0.8.5
-Date: Mon, 30 Nov 2020 18:18:47 +0000
-Message-ID: <103815.merged.1606760327@nixpkgs.nixlore.dev>
-In-Reply-To: <103815@nixpkgs.nixlore.dev>
-References: <103815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: 0.8.3 -> 0.8.4
+Date: Mon, 30 Nov 2020 20:54:51 +0000
+Message-ID: <104037.c736037221@nixpkgs.nixlore.dev>
+In-Reply-To: <104037@nixpkgs.nixlore.dev>
+References: <104037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103815
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104037#issuecomment-736037221
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1b1af0ded74506502db0a4e6bf1f9d9fad427b2.
+@SuperSandro2000 
+> Can you please mark it as broken on darwin? Then I merge it.
+
+How about it? :)
