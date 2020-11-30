@@ -1,34 +1,39 @@
-From: "Corbin Simpson" <cds@corbinsimpson.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update doc/builders/packages/opengl.section.md
-Date: Mon, 30 Nov 2020 20:25:40 +0000
-Message-ID: <105485.patch.28969a52fadf@nixpkgs.nixlore.dev>
-In-Reply-To: <105485@nixpkgs.nixlore.dev>
-References: <105485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] samba: 4.12.6 -> 4.13.3
+Date: Mon, 30 Nov 2020 20:31:41 +0000
+Message-ID: <105486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105485/commits/28969a52fadf8a44be04bb0c4b6ed3e5c42b2cec
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105486
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVIDIA™
+###### Motivation for this change
 
-Co-authored-by: Ryan Mulligan <ryan@ryantm.com>
+Update to latest Samba version: https://www.samba.org/samba/history/samba-4.13.2.html
+
+Continuation of https://github.com/NixOS/nixpkgs/pull/99059 which seems to be stale.
+
+A patch is backported from samba master to make it build on darwin. The patches can't directly be applied to 4.13.x so fetchpatch is not an option.
+
+###### Things done
+
+Using this on my main file server since more than two weeks.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- doc/builders/packages/opengl.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/builders/packages/opengl.section.md b/doc/builders/packages/opengl.section.md
-index fa3004bfb989..6866bf89221a 100644
---- a/doc/builders/packages/opengl.section.md
-+++ b/doc/builders/packages/opengl.section.md
-@@ -6,7 +6,7 @@ Broadly, we support both GL vendors: Mesa and NVIDIA.
- 
- ## NixOS Desktop
- 
--The NixOS desktop or other non-headless configurations are the primary target for OpenGL libraries and applications. The current solution for discovering which drivers are available is based on [libglvnd](https://gitlab.freedesktop.org/glvnd/libglvnd). `libglvnd` performs "vendor-neutral dispatch", trying a variety of techniques to find the system's GL implementation. In practice, this will be either via standard GLX for X11 users or EGL for Wayland users, and supporting either nVidia or Mesa extensions.
-+The NixOS desktop or other non-headless configurations are the primary target for OpenGL libraries and applications. The current solution for discovering which drivers are available is based on [libglvnd](https://gitlab.freedesktop.org/glvnd/libglvnd). `libglvnd` performs "vendor-neutral dispatch", trying a variety of techniques to find the system's GL implementation. In practice, this will be either via standard GLX for X11 users or EGL for Wayland users, and supporting either NVIDIA or Mesa extensions.
- 
- ## Nix on GNU/Linux
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/105486
+base-commit: 926a1b20949ddd66e3a4e1327cb1c1010ab10442
