@@ -1,27 +1,40 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.ijson: 3.1.2.post0 -> 3.1.3
-Date: Mon, 30 Nov 2020 11:48:19 +0000
-Message-ID: <105403.c735737957@nixpkgs.nixlore.dev>
-In-Reply-To: <105403@nixpkgs.nixlore.dev>
-References: <105403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ion: fix build on darwin
+Date: Mon, 30 Nov 2020 11:57:20 +0000
+Message-ID: <105395.c735741939@nixpkgs.nixlore.dev>
+In-Reply-To: <105395@nixpkgs.nixlore.dev>
+References: <105395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105403#issuecomment-735737957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105395#issuecomment-735741939
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105403` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Fails with:
 
-  9 packages built:
+```
+test result: ok. 202 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 
-- python27Packages.ijson
-- python37Packages.ijson
-- python37Packages.pysnow
-- python37Packages.snowflake-connector-python
-- python37Packages.snowflake-sqlalchemy
-- python38Packages.ijson
-- python38Packages.pysnow
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
+     Running target/x86_64-apple-darwin/release/deps/ion-dded52572a699b0b
+
+running 1 test
+test binary::completer::tests::filename_completion ... FAILED
+
+failures:
+
+---- binary::completer::tests::filename_completion stdout ----
+thread 'binary::completer::tests::filename_completion' panicked at 'assertion failed: `(left == right)`
+  left: `[]`,
+ right: `["~/"]`', src/binary/completer.rs:345:13
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    binary::completer::tests::filename_completion
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
+
+error: test failed, to rerun pass '--bin ion'
+```
