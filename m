@@ -1,19 +1,23 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.buildRustCrate: Fix after hashing method change
-Date: Mon, 30 Nov 2020 12:52:52 +0000
-Message-ID: <105379.r540879148@nixpkgs.nixlore.dev>
-In-Reply-To: <105379@nixpkgs.nixlore.dev>
-References: <105379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.identify: 1.5.9 -> 1.5.10
+Date: Mon, 30 Nov 2020 12:59:20 +0000
+Message-ID: <105396.c735770805@nixpkgs.nixlore.dev>
+In-Reply-To: <105396@nixpkgs.nixlore.dev>
+References: <105396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105379#pullrequestreview-540879148
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105396#issuecomment-735770805
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 105396` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/8275fc2bde931a240cb8af1ad4f12859f7e6d9bf/pkgs/build-support/rust/build-rust-crate/test/default.nix#L161-L164
+  5 packages built:
 
-We can probably just exchange this for a loop in which we run state against the given expected file name (which can contain wildcards)?
+- pre-commit (gitAndTools.pre-commit ,python38Packages.pre-commit)
+- python27Packages.identify
+- python37Packages.identify
+- python37Packages.pre-commit
+- python38Packages.identify
