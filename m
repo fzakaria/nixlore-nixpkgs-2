@@ -1,32 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pylibacl: 0.5.4 -> 0.6.0
-Date: Mon, 30 Nov 2020 15:21:12 +0000
-Message-ID: <105428.c735851360@nixpkgs.nixlore.dev>
-In-Reply-To: <105428@nixpkgs.nixlore.dev>
-References: <105428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.flake8-debugger: 3.2.1 -> 4.0.0
+Date: Mon, 30 Nov 2020 15:22:03 +0000
+Message-ID: <105420.c735851886@nixpkgs.nixlore.dev>
+In-Reply-To: <105420@nixpkgs.nixlore.dev>
+References: <105420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105428#issuecomment-735851360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105420#issuecomment-735851886
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python38Packages.git-annex-adapter:
+Result of `nixpkgs-review pr 105420` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-======================================================================
-FAIL: test_process_annex_metadata_batch (tests.test_process.TestProcessOnEmptyAnnex)
-Process should be able to read one line
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/tests/test_process.py", line 191, in test_process_annex_metadata_batch
-    self.assertEqual(line, ('{'
-AssertionError: '{"co[39 chars]rue,"input":["{\\"key\\":\\"SHA256E-s0--0\\"}"[44 chars]:{}}' != '{"co[39 chars]rue,"key":"SHA256E-s0--0","file":null,"fields":{}}'
-- {"command":"metadata","note":"","success":true,"input":["{\"key\":\"SHA256E-s0--0\"}"],"key":"SHA256E-s0--0","file":null,"fields":{}}
-?                                                 ----------------------------------------
-+ {"command":"metadata","note":"","success":true,"key":"SHA256E-s0--0","file":null,"fields":{}}
+  2 packages built:
 
-
-----------------------------------------------------------------------
-```
+- python37Packages.flake8-debugger
+- python38Packages.flake8-debugger
