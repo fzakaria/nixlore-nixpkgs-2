@@ -1,17 +1,21 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.5.1 -> 1.6
-Date: Mon, 30 Nov 2020 07:21:52 +0000
-Message-ID: <103778.c735602816@nixpkgs.nixlore.dev>
-In-Reply-To: <103778@nixpkgs.nixlore.dev>
-References: <103778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kresd service: switch .listenDoH to new implementation
+Date: Mon, 30 Nov 2020 13:07:23 +0000
+Message-ID: <103633.c735774631@nixpkgs.nixlore.dev>
+In-Reply-To: <103633@nixpkgs.nixlore.dev>
+References: <103633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103778#issuecomment-735602816
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103633#issuecomment-735774631
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After one week of extensive testing (jitsi calls) I didn't found any issues.
+For reference, my reading is that the HTTP challenge only uses port 80:
 
-Pinging random people.. @SuperSandro2000 can you please merge this one.
+> This request MUST be sent to TCP port 80 on the HTTP server.
+
+https://tools.ietf.org/id/draft-ietf-acme-acme-18.html#rfc.section.8.3
+
+In particular, "doh2" in kresd does not even implement insecure http, so it can't be used to affect this ACME challenge.  (The answer over port 80 may be a redirect to https, but in that case you can surely redirect to a better place instead.)
