@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/firejail: allow to pass options to firejail
-Date: Tue, 01 Dec 2020 14:09:31 +0000
-Message-ID: <103813.rc533434219@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2020 14:28:28 +0000
+Message-ID: <103813.rc533448204@nixpkgs.nixlore.dev>
 In-Reply-To: <103813.rc526438777@nixpkgs.nixlore.dev>
 References: <103813@nixpkgs.nixlore.dev> <103813.rc526438777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103813#discussion_r533434219
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103813#discussion_r533448204
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            example = literalExample "''${pkgs.firejail}/etc/firejail/firefox.profile";
 > +          };
 
-Does this answer satisfy you?
+Sorry forgot this PR, yes that was a use-case I didn't consider. :)
