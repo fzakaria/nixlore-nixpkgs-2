@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation of "Specifying Dependencies" could be better
-Date: Mon, 30 Nov 2020 22:51:00 +0000
-Message-ID: <89389.c736103140@nixpkgs.nixlore.dev>
-In-Reply-To: <89389@nixpkgs.nixlore.dev>
-References: <89389@nixpkgs.nixlore.dev>
+Subject: Re: Package request: timeshift (System restore tool for Linux)
+Date: Tue, 01 Dec 2020 22:13:39 +0000
+Message-ID: <89348.c736853580@nixpkgs.nixlore.dev>
+In-Reply-To: <89348@nixpkgs.nixlore.dev>
+References: <89348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89389#issuecomment-736103140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348#issuecomment-736853580
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
