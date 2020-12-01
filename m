@@ -1,54 +1,26 @@
-From: "edef" <edef@mutable.io>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-docker: output informational messages to stderr
-Date: Tue, 01 Dec 2020 17:16:00 +0000
-Message-ID: <105600.patch.de88771a7d26@nixpkgs.nixlore.dev>
-In-Reply-To: <105600@nixpkgs.nixlore.dev>
-References: <105600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 0.9.5-2 -> 0.9.6
+Date: Tue, 01 Dec 2020 17:18:47 +0000
+Message-ID: <105589.c736696410@nixpkgs.nixlore.dev>
+In-Reply-To: <105589@nixpkgs.nixlore.dev>
+References: <105589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105600/commits/de88771a7d26d6c7c7f0afd310eb4e217f75e159
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105589#issuecomment-736696410
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Informational messages belong on stderr, not on stdout and intermixed
-with structured output for programmatic use.
+> > Works fine now that it's on Electron 11.
+> > Some minor things with xdg interop but I don't think that's a blocker at the moment:
+> > ```
+> > /run/current-system/sw/bin/xdg-open: line 883: x-www-browser: command not found
+> > ```
+> 
+> Can you do a separate PR with that?
 
-Change-Id: I34d094d04460494e9ec8953db7490f4e2292d959
----
- pkgs/build-support/docker/nix-prefetch-docker | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Just tried it again and it opened the `settings.json` in Firefox so it might be fine.
+Here is a [similar situation](https://bugzilla.redhat.com/show_bug.cgi?id=755553#c9) and details on why it might happen.
 
-diff --git a/pkgs/build-support/docker/nix-prefetch-docker b/pkgs/build-support/docker/nix-prefetch-docker
-index 1b6785189c28..5798ab5984f1 100755
---- a/pkgs/build-support/docker/nix-prefetch-docker
-+++ b/pkgs/build-support/docker/nix-prefetch-docker
-@@ -127,7 +127,7 @@ trap "rm -rf \"$tmpPath\"" EXIT
- tmpFile="$tmpPath/$(get_name $finalImageName $finalImageTag)"
- 
- if test -z "$QUIET"; then
--    skopeo --insecure-policy --tmpdir=$TMPDIR --override-os ${os} --override-arch ${arch} copy "$sourceUrl" "docker-archive://$tmpFile:$finalImageName:$finalImageTag"
-+    skopeo --insecure-policy --tmpdir=$TMPDIR --override-os ${os} --override-arch ${arch} copy "$sourceUrl" "docker-archive://$tmpFile:$finalImageName:$finalImageTag" >&2
- else
-     skopeo --insecure-policy --tmpdir=$TMPDIR --override-os ${os} --override-arch ${arch} copy "$sourceUrl" "docker-archive://$tmpFile:$finalImageName:$finalImageTag" > /dev/null
- fi
-@@ -139,12 +139,12 @@ imageHash=$(nix-hash --flat --type $hashType --base32 "$tmpFile")
- finalPath=$(nix-store --add-fixed "$hashType" "$tmpFile")
- 
- if test -z "$QUIET"; then
--    echo "-> ImageName: $imageName"
--    echo "-> ImageDigest: $imageDigest"
--    echo "-> FinalImageName: $finalImageName"
--    echo "-> FinalImageTag: $finalImageTag"
--    echo "-> ImagePath: $finalPath"
--    echo "-> ImageHash: $imageHash"
-+    echo "-> ImageName: $imageName" >&2
-+    echo "-> ImageDigest: $imageDigest" >&2
-+    echo "-> FinalImageName: $finalImageName" >&2
-+    echo "-> FinalImageTag: $finalImageTag" >&2
-+    echo "-> ImagePath: $finalPath" >&2
-+    echo "-> ImageHash: $imageHash" >&2
- fi
- 
- if [ "$format" == "nix" ]; then
+I'm currently using xmonad+none and have most of these settings unset, so I will probably see this type of "error" more than others, but I don't think it requires any further action, unless I'm misunderstanding anything.
