@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.pyee: 7.0.4 -> 8.1.0
-Date: Tue, 01 Dec 2020 13:49:03 +0000
-Message-ID: <105584.patch.883b8ee4ca8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.pyfakefs: 4.1.0 -> 4.3.2
+Date: Tue, 01 Dec 2020 13:49:04 +0000
+Message-ID: <105584.patch.571ea8b5618b@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/883b8ee4ca8b51fbf3f251468ba4dfea7187762f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/571ea8b5618b5b8bec0481ad07a6f1a939dfc7e4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyee/default.nix | 4 ++--
+ pkgs/development/python-modules/pyfakefs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyee/default.nix b/pkgs/development/python-modules/pyee/default.nix
-index 0b2f4560d354..3c92dee783ad 100644
---- a/pkgs/development/python-modules/pyee/default.nix
-+++ b/pkgs/development/python-modules/pyee/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
+index 7c1dc4fbb0d9..6f44b7fb2796 100644
+--- a/pkgs/development/python-modules/pyfakefs/default.nix
++++ b/pkgs/development/python-modules/pyfakefs/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPythonPackage, fetchPypi, pythonOlder, python, pytest, glibcLocales }:
  
  buildPythonPackage rec {
-   pname = "pyee";
--  version = "7.0.4";
-+  version = "8.1.0";
+-  version = "4.1.0";
++  version = "4.3.2";
+   pname = "pyfakefs";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "105n8jzw8vy6cm8mm5sm86mwyaqqr8zjh8w9xvcb7hp29p0vrihm";
-+    sha256 = "92dacc5bd2bdb8f95aa8dd2585d47ca1c4840e2adb95ccf90034d64f725bfd31";
+-    sha256 = "bbbaa8b622fa50751a5839350fff3c1f8b1bbd364cd40fd0c7442e18fe5edc8e";
++    sha256 = "dfeed4715e2056e3e56b9c5f51a679ce2934897eef926f3d14e5364e43f19070";
    };
  
-   buildInputs = [
+   postPatch = ''
