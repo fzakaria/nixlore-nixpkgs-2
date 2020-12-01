@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
-Date: Mon, 30 Nov 2020 23:44:51 +0000
-Message-ID: <97023.c736122503@nixpkgs.nixlore.dev>
-In-Reply-To: <97023@nixpkgs.nixlore.dev>
-References: <97023@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: postgresql-11.7: 2 advisories [8.8]
+Date: Tue, 01 Dec 2020 02:52:03 +0000
+Message-ID: <96803.c736182864@nixpkgs.nixlore.dev>
+In-Reply-To: <96803@nixpkgs.nixlore.dev>
+References: <96803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-736122503
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96803#issuecomment-736182864
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, one more thing that should be done here is the addition of tests for `mkRemovedOptionModule` and co. These previously didn't have any tests partially because `assertions`/`warnings` was a NixOS option and not a module-internal one. We can now easily add tests for these. I'll probably do so soon.
+20.03 is Frozen and EOL.
+As such, issue is closed.
