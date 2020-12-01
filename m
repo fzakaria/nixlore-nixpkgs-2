@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tts: init at unstable-2020-06-17
-Date: Tue, 01 Dec 2020 11:25:52 +0000
-Message-ID: <103851.merged.1606821952@nixpkgs.nixlore.dev>
-In-Reply-To: <103851@nixpkgs.nixlore.dev>
-References: <103851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: allow to pass options to firejail
+Date: Tue, 01 Dec 2020 14:09:31 +0000
+Message-ID: <103813.rc533434219@nixpkgs.nixlore.dev>
+In-Reply-To: <103813.rc526438777@nixpkgs.nixlore.dev>
+References: <103813@nixpkgs.nixlore.dev> <103813.rc526438777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103851
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103813#discussion_r533434219
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea48cad85dc5676ec3ae272d44077b66fc201359.
+> diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
+> @@ -25,12 +35,38 @@ in {
+> [...]
+> +            example = literalExample "''${lib.getBin pkgs.firefox}/bin/firefox";
+> +          };
+> +          profile = mkOption {
+> +            type = types.nullOr types.path;
+> +            default = null;
+> +            description = "Profile to use";
+> +            example = literalExample "''${pkgs.firejail}/etc/firejail/firefox.profile";
+> +          };
+
+Does this answer satisfy you?
