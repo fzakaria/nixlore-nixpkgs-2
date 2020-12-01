@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: 20.11.25 -> 20.11.28
-Date: Tue, 01 Dec 2020 08:51:01 +0000
-Message-ID: <105557.patch.e1444660db65@nixpkgs.nixlore.dev>
-In-Reply-To: <105557@nixpkgs.nixlore.dev>
-References: <105557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 2.1.0 -> 2.2.0
+Date: Tue, 01 Dec 2020 08:56:58 +0000
+Message-ID: <105558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105557/commits/e1444660db654fff7a8128b08cb6aea41a4fc912
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105558
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index b1db8cc57d2a..1b3ca2850482 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -25,13 +25,13 @@ assert stdenv.lib.versionAtLeast mlt.version "6.22.1";
- 
- mkDerivation rec {
-   pname = "shotcut";
--  version = "20.11.25";
-+  version = "20.11.28";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     rev = "v${version}";
--    sha256 = "1nm71gnjd082m7bxlmrkngn079m3fdrb059f7wy23qj7khgpi3iz";
-+    sha256 = "1yr71ihml9wnm7y5pv0gz41l1k6ybd16dk78zxf96kn9b838mzhq";
-   };
- 
-   enableParallelBuilding = true;
+###### Motivation for this change
+Update podman to the latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105558
+base-commit: ea48cad85dc5676ec3ae272d44077b66fc201359
