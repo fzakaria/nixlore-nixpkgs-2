@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.python-rapidjson: 0.9.3 -> 0.9.4
-Date: Tue, 01 Dec 2020 13:49:44 +0000
-Message-ID: <105584.patch.1b92035490b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.python-redis-lock: 3.6.0 -> 3.7.0
+Date: Tue, 01 Dec 2020 13:49:45 +0000
+Message-ID: <105584.patch.92cc7f8d39d6@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/1b92035490b261de23f9088103035e4fc4bce19f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/92cc7f8d39d6acca358d19c1d445674ae6740154
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-rapidjson/default.nix | 4 ++--
+ pkgs/development/python-modules/python-redis-lock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-rapidjson/default.nix b/pkgs/development/python-modules/python-rapidjson/default.nix
-index defd5430f2ee..b128e767d872 100644
---- a/pkgs/development/python-modules/python-rapidjson/default.nix
-+++ b/pkgs/development/python-modules/python-rapidjson/default.nix
-@@ -8,13 +8,13 @@
- }:
+diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+index 2ee21137141a..32189495cdd4 100644
+--- a/pkgs/development/python-modules/python-redis-lock/default.nix
++++ b/pkgs/development/python-modules/python-redis-lock/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
--  version = "0.9.3";
-+  version = "0.9.4";
-   pname = "python-rapidjson";
-   disabled = pythonOlder "3.4";
+   pname = "python-redis-lock";
+-  version = "3.6.0";
++  version = "3.7.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4e339edfbba9e5feed0cf44043b6befba0c780b34cdf446888dbce44de362a8a";
-+    sha256 = "d79a412d7df30f01d3cb12e0e8863a48cfecd2fd7612719e16bc76eb1b65b332";
+-    sha256 = "6c79b87f2fefcf47bbcebea56056d324e9d7971c9b98123b79590e08cbb0a8f7";
++    sha256 = "4265a476e39d476a8acf5c2766485c44c75f3a1bd6cf73bb195f3079153b8374";
    };
  
-   LC_ALL="en_US.utf-8";
+   checkInputs = [ pytest process-tests pkgs.redis ];
