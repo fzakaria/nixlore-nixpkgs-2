@@ -1,23 +1,18 @@
 From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iwd: don't include testing tools by default
-Date: Tue, 01 Dec 2020 14:14:41 +0000
-Message-ID: <105559.rc533437947@nixpkgs.nixlore.dev>
-In-Reply-To: <105559.rc533229664@nixpkgs.nixlore.dev>
-References: <105559@nixpkgs.nixlore.dev> <105559.rc533229664@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2020 14:18:58 +0000
+Message-ID: <105559.c736580352@nixpkgs.nixlore.dev>
+In-Reply-To: <105559@nixpkgs.nixlore.dev>
+References: <105559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105559#discussion_r533437947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105559#issuecomment-736580352
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-> @@ -60,8 +63,9 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> -  postInstall = ''
-> +  postInstall = lib.optionalString withTestingTools ''
+> Should this be enabled for https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/iwd.nix?
 
-done
+Yes I don't see any reason, why the module (or any ordinary user) would need the testing tools.
+I am currently running my system from unstable-small with this pr on top.
