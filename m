@@ -1,27 +1,16 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
-Date: Tue, 01 Dec 2020 09:56:41 +0000
-Message-ID: <101071.rc533253962@nixpkgs.nixlore.dev>
-In-Reply-To: <101071.rc533240124@nixpkgs.nixlore.dev>
-References: <101071@nixpkgs.nixlore.dev> <101071.rc533240124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] sage: 8.9 -> 9.2
+Date: Tue, 01 Dec 2020 10:02:05 +0000
+Message-ID: <101447.c736369614@nixpkgs.nixlore.dev>
+In-Reply-To: <101447@nixpkgs.nixlore.dev>
+References: <101447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#discussion_r533253962
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101447#issuecomment-736369614
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-> @@ -249,8 +274,32 @@ let
-> [...]
-> +        "r $path/share/**"
-> +        # Note that not all libraries are prefixed with "lib",
-> +        # eg. glibc-2.30/lib/ld-2.30.so
-> +        "mr $path/lib/**.so*"
-> +        # eg. glibc-2.30/lib/gconv/gconv-modules
-> +        "r $path/lib/**"
-> +      ]
-> +    }: rootPaths: runCommand "apparmor-closure-rules" {} ''
-
-Do you mean adding something in "apparmor-closure-rules"? what would be that something?
+No problem, please go ahead open a new PR. I will be truly glad to test and review your changes.
+Kudos to @collares and everyone involved in!
