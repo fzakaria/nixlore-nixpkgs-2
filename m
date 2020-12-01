@@ -1,49 +1,35 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installation-device: replace wpa_supplicant by iwd
-Date: Tue, 01 Dec 2020 09:20:39 +0000
-Message-ID: <105561.patch.f36ef8f4618f@nixpkgs.nixlore.dev>
-In-Reply-To: <105561@nixpkgs.nixlore.dev>
-References: <105561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arduino-mk: wrap python scripts
+Date: Tue, 01 Dec 2020 09:22:56 +0000
+Message-ID: <105562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105561/commits/f36ef8f4618fa4b441b9f3bfac95862f2c69c994
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105562
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../installer/cd-dvd/installation-cd-graphical-base.nix     | 2 ++
- nixos/modules/profiles/installation-device.nix              | 6 ++----
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+`arduino-mk` brings the python script `ard-reset-arduino` and requires it in `Arduino.mk`, but this script is not able to use `pyserial`.
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-index 4a00c52916f6..e32121f21af6 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-@@ -27,6 +27,8 @@ with lib;
-   # Provide networkmanager for easy wireless configuration.
-   networking.networkmanager.enable = true;
-   networking.wireless.enable = mkImageMediaOverride false;
-+  # Using networkmanager with iwd is still buggy at the moment
-+  networking.wireless.iwd.enable = false;
- 
-   # KDE complains if power management is disabled (to be precise, if
-   # there is no power management backend such as upower).
-diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index ae9be08c8d85..be6ec2c6485f 100644
---- a/nixos/modules/profiles/installation-device.nix
-+++ b/nixos/modules/profiles/installation-device.nix
-@@ -74,10 +74,8 @@ with lib;
-       permitRootLogin = "yes";
-     };
- 
--    # Enable wpa_supplicant, but don't start it by default.
--    networking.wireless.enable = mkDefault true;
--    networking.wireless.userControlled.enable = true;
--    systemd.services.wpa_supplicant.wantedBy = mkOverride 50 [];
-+    # Enable iwd by default for wireless networking
-+    networking.wireless.iwd.enable = mkDefault true;
- 
-     # Tell the Nix evaluator to garbage collect more aggressively.
-     # This is desirable in memory-constrained environments that don't
+###### Things done
+- [X] Add `wrapPythonPrograms` in `postFixupPhase`.
+- [X] Add pyserial in `propagatedBuildInputs`.
+- [X] Move manpages to `$out/share/man/`.
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105562
+base-commit: 2161ba80af41d7df431bcf0a2418d5d621dfd22e
