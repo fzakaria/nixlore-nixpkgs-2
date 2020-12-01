@@ -1,63 +1,121 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubernetes: misc fixes
-Date: Tue, 01 Dec 2020 21:30:34 +0000
-Message-ID: <105619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubernetes: misc fixes
+Date: Tue, 01 Dec 2020 21:30:35 +0000
+Message-ID: <105619.patch.eb16c793a547@nixpkgs.nixlore.dev>
+In-Reply-To: <105619@nixpkgs.nixlore.dev>
+References: <105619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105619/commits/eb16c793a54796ccb99585a1dcdaa26dde1336ee
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 - don't install unnecessary binaries
-
-~1100MB -> ~700MB
-
-- ~~conversion-gen~~
-- ~~deepcopy-gen~~
-- ~~defaulter-gen~~
-- e2e.test
-- ~~gendocs~~
-- ~~genkubedocs~~
-- ~~genman~~
-- ~~genyaml~~
-- ~~go-bindata~~
-- ~~go2make~~
-- kube-addons
-- kube-apiserver
-- kube-controller-manager
-- kube-proxy
-- kube-scheduler
-- kubeadm
-- kubectl
-- kubelet
-- mk-docker-opts.sh
-- ~~openapi-gen~~
-- ~~prerelease-lifecycle-gen~~
-
-Also:
-
 - remove go-bindata, already vendored by upstream
 - use installShellFiles, add kubeadm completion
 - require kubeadm/kubectl so installPhase can't be broken
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105619
-base-commit: c06318e69f353a38cc24f09d82c939fde2c01ae6
+ .../networking/cluster/kubernetes/default.nix | 44 ++++++++++++-------
+ 1 file changed, 28 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index 9a8bbe09a508..cdda1487a497 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -1,7 +1,14 @@
+-{ stdenv, lib, fetchFromGitHub, removeReferencesTo, which, go, go-bindata, makeWrapper, rsync
++{ stdenv
++, lib
++, fetchFromGitHub
++, removeReferencesTo
++, which
++, go
++, makeWrapper
++, rsync
++, installShellFiles
++
+ , components ? [
+-    "cmd/kubeadm"
+-    "cmd/kubectl"
+     "cmd/kubelet"
+     "cmd/kube-apiserver"
+     "cmd/kube-controller-manager"
+@@ -11,8 +18,6 @@
+   ]
+ }:
+ 
+-with lib;
+-
+ stdenv.mkDerivation rec {
+   pname = "kubernetes";
+   version = "1.19.4";
+@@ -24,9 +29,9 @@ stdenv.mkDerivation rec {
+     sha256 = "05gisihrklkzsdsrrmvmqlfwfdx73jbwd5668n5wa5hp432qyvwi";
+   };
+ 
+-  nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
++  nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync installShellFiles ];
+ 
+-  outputs = ["out" "man" "pause"];
++  outputs = [ "out" "man" "pause" ];
+ 
+   postPatch = ''
+     # go env breaks the sandbox
+@@ -41,7 +46,10 @@ stdenv.mkDerivation rec {
+     patchShebangs ./hack
+   '';
+ 
+-  WHAT=concatStringsSep " " components;
++  WHAT = lib.concatStringsSep " " ([
++    "cmd/kubeadm"
++    "cmd/kubectl"
++  ] ++ components);
+ 
+   postBuild = ''
+     ./hack/update-generated-docs.sh
+@@ -49,11 +57,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p "$out/bin" "$out/share/bash-completion/completions" "$out/share/zsh/site-functions" "$man/share/man" "$pause/bin"
++    for p in $WHAT; do
++      install -D _output/local/go/bin/''${p##*/} -t $out/bin
++    done
+ 
+-    cp _output/local/go/bin/* "$out/bin/"
+-    cp build/pause/pause "$pause/bin/pause"
+-    cp -R docs/man/man1 "$man/share/man"
++    install -D build/pause/pause -t $pause/bin
++    installManPage docs/man/man1/*.[1-9]
+ 
+     cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons
+     patchShebangs $out/bin/kube-addons
+@@ -61,19 +70,22 @@ stdenv.mkDerivation rec {
+ 
+     cp ${./mk-docker-opts.sh} $out/bin/mk-docker-opts.sh
+ 
+-    $out/bin/kubectl completion bash > $out/share/bash-completion/completions/kubectl
+-    $out/bin/kubectl completion zsh > $out/share/zsh/site-functions/_kubectl
++    for tool in kubeadm kubectl; do
++      installShellCompletion --cmd $tool \
++        --bash <($out/bin/$tool completion bash) \
++        --zsh <($out/bin/$tool completion zsh)
++    done
+   '';
+ 
+   preFixup = ''
+     find $out/bin $pause/bin -type f -exec remove-references-to -t ${go} '{}' +
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Production-Grade Container Scheduling and Management";
+     license = licenses.asl20;
+     homepage = "https://kubernetes.io";
+-    maintainers = with maintainers; [johanot offline saschagrunert];
++    maintainers = with maintainers; [ johanot offline saschagrunert ];
+     platforms = platforms.unix;
+   };
+ }
