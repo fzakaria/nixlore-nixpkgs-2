@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.sopel: 7.0.6 -> 7.0.7
-Date: Tue, 01 Dec 2020 13:50:14 +0000
-Message-ID: <105584.patch.953f3e21eb5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.sorl-thumbnail: 12.6.3 -> 12.7.0
+Date: Tue, 01 Dec 2020 13:50:15 +0000
+Message-ID: <105584.patch.3655301cbd58@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/953f3e21eb5c35f620ac5f0bbd7f716f581bd079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/3655301cbd583f8f003d698f405a0003cb54c7cd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sopel/default.nix | 4 ++--
+ pkgs/development/python-modules/sorl_thumbnail/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
-index 0c4c3f9b7b22..706175dfaad3 100644
---- a/pkgs/development/python-modules/sopel/default.nix
-+++ b/pkgs/development/python-modules/sopel/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/development/python-modules/sorl_thumbnail/default.nix b/pkgs/development/python-modules/sorl_thumbnail/default.nix
+index f62af59c4edc..03fbc638f160 100644
+--- a/pkgs/development/python-modules/sorl_thumbnail/default.nix
++++ b/pkgs/development/python-modules/sorl_thumbnail/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "sopel";
--  version = "7.0.6";
-+  version = "7.0.7";
-   disabled = isPyPy;
+   pname = "sorl-thumbnail";
+-  version = "12.6.3";
++  version = "12.7.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5e394d9797e221f90a95e5eb9987e8c1faf4f2488964f521e8ca1628798f0a38";
-+    sha256 = "84d42708d176aecfb7b95299af0e484896f5f80df61f43c92d8e7a53de0b2099";
+-    sha256 = "66771521f3c0ed771e1ce8e1aaf1639ebff18f7f5a40cfd3083da8f0fe6c7c99";
++    sha256 = "fbe6dfd66a1aceb7e0203895ff5622775e50266f8d8cfd841fe1500bd3e19018";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ setuptools_scm ];
