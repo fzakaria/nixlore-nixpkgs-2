@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.phonenumbers: 8.12.12 -> 8.12.13
-Date: Tue, 01 Dec 2020 13:48:42 +0000
-Message-ID: <105584.patch.ce800e680b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.pikepdf: 1.18.0 -> 2.2.0
+Date: Tue, 01 Dec 2020 13:48:43 +0000
+Message-ID: <105584.patch.5997e56b6380@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/ce800e680b5b703807f58b9e994b00fb5ff3ff1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/5997e56b63808019f20f122298afd06f20cc8fef
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 5f961b8e18ea..62149a788665 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 3db9a2642c7c..a2e546dc1527 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -22,12 +22,12 @@
  
  buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.12";
-+  version = "8.12.13";
+   pname = "pikepdf";
+-  version = "1.18.0";
++  version = "2.2.0";
+   disabled = ! isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "70aa98a50ba7bc7f6bf17851f806c927107e7c44e7d21eb46bdbec07b99d23ae";
-+    sha256 = "96d02120a3481e22d8a8eb5e4595ceec1930855749f6e4a06ef931881f59f562";
+-    sha256 = "4d0840a5c16b535f9b6e56fb4421a43f88760e6cabcf7fd44bdd0436107b61dc";
++    sha256 = "74300a32c41b3d578772f6933f23a88b19f74484185e71e5225ce2f7ea5aea78";
    };
  
-   meta = {
+   buildInputs = [
