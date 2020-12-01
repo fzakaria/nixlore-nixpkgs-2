@@ -1,15 +1,17 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: gitlab-13.0.14: 11 advisories [8.8]
-Date: Tue, 01 Dec 2020 07:52:25 +0000
-Message-ID: <99769.closed.1606809145@nixpkgs.nixlore.dev>
-In-Reply-To: <99769@nixpkgs.nixlore.dev>
-References: <99769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iconnconfig: init at 0.5.2-beta
+Date: Tue, 01 Dec 2020 09:28:40 +0000
+Message-ID: <99598.c736341842@nixpkgs.nixlore.dev>
+In-Reply-To: <99598@nixpkgs.nixlore.dev>
+References: <99598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99769
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99598#issuecomment-736341842
+X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Please squash the review commit into the package.
+
+done
