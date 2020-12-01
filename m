@@ -1,42 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wal-g: 0.2.18 -> 0.2.19
-Date: Tue, 01 Dec 2020 12:28:30 +0000
-Message-ID: <105580.patch.261b0b716f26@nixpkgs.nixlore.dev>
-In-Reply-To: <105580@nixpkgs.nixlore.dev>
-References: <105580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google_cloud_secret_manager: 1.0.0 -> 2.0.0
+Date: Tue, 01 Dec 2020 12:50:26 +0000
+Message-ID: <105564.c736531593@nixpkgs.nixlore.dev>
+In-Reply-To: <105564@nixpkgs.nixlore.dev>
+References: <105564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105580/commits/261b0b716f264b3668d380f8959b1cdca3c18770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105564#issuecomment-736531593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/wal-g/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 105564` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/backup/wal-g/default.nix b/pkgs/tools/backup/wal-g/default.nix
-index 278ee3ad25ed..a2702f993a69 100644
---- a/pkgs/tools/backup/wal-g/default.nix
-+++ b/pkgs/tools/backup/wal-g/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "wal-g";
--  version = "0.2.18";
-+  version = "0.2.19";
- 
-   src = fetchFromGitHub {
-     owner = "wal-g";
-     repo = "wal-g";
-     rev = "v${version}";
--    sha256 = "1clsh42sgfrzyg3vr215wrpi93cb8y8ky3cb1v2l6cs4psh3py1q";
-+    sha256 = "030c949cs13x4gnby6apy1adis8d4dlg3gzhhhs991117dxb0i3v";
-   };
- 
--  vendorSha256 = "1ax8niw4zfwvh5ikxnkbsjc9fdz1lziqlwig9nwrhzfp45ysbakh";
-+  vendorSha256 = "186cqn10fljzjc876byaj1affd8xmi8zvmkfxp9dbzsfxdir4nf7";
- 
-   buildInputs = [ brotli ];
- 
+  3 packages built:
+
+- python37Packages.google_cloud_secret_manager
+- python38Packages.google_cloud_secret_manager
+- python39Packages.google_cloud_secret_manager
