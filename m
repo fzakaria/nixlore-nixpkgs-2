@@ -1,26 +1,40 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.9.5-2 -> 0.9.6
-Date: Tue, 01 Dec 2020 17:18:47 +0000
-Message-ID: <105589.c736696410@nixpkgs.nixlore.dev>
-In-Reply-To: <105589@nixpkgs.nixlore.dev>
-References: <105589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylance: init at 2020.11.2
+Date: Tue, 01 Dec 2020 17:20:26 +0000
+Message-ID: <105601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105589#issuecomment-736696410
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105601
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Works fine now that it's on Electron 11.
-> > Some minor things with xdg interop but I don't think that's a blocker at the moment:
-> > ```
-> > /run/current-system/sw/bin/xdg-open: line 883: x-www-browser: command not found
-> > ```
-> 
-> Can you do a separate PR with that?
+###### Motivation for this change
 
-Just tried it again and it opened the `settings.json` in Firefox so it might be fine.
-Here is a [similar situation](https://bugzilla.redhat.com/show_bug.cgi?id=755553#c9) and details on why it might happen.
+pylance is the new Python language server by Microsoft for vscode. Probably very useful for a
+lot of developers.
 
-I'm currently using xmonad+none and have most of these settings unset, so I will probably see this type of "error" more than others, but I don't think it requires any further action, unless I'm misunderstanding anything.
+This is resolving merge conflicts appearing in this PR:
+
+https://github.com/NixOS/nixpkgs/pull/103025
+
+Didn't find a sane way to fix this.
+
+###### Things done
+
+- [ x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x ] Ensured that relevant documentation is up to date
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105601
+base-commit: d4b4ebd842a951382f7da545f3d5e406f7e83691
