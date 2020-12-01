@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.pytest-services: 2.1.0 -> 2.2.1
-Date: Tue, 01 Dec 2020 13:49:35 +0000
-Message-ID: <105584.patch.8cdf17768d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.pytest-testmon: 1.0.2 -> 1.0.3
+Date: Tue, 01 Dec 2020 13:49:36 +0000
+Message-ID: <105584.patch.fbaeb7939841@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/8cdf17768d23e786384387c217937e686b1060ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/fbaeb793984178f04fc1d0df0ffbd30f81c74d25
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-services/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-services/default.nix b/pkgs/development/python-modules/pytest-services/default.nix
-index 93b60ecbe415..e291843535d4 100644
---- a/pkgs/development/python-modules/pytest-services/default.nix
-+++ b/pkgs/development/python-modules/pytest-services/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
+index 9d9add167829..b86947f5f758 100644
+--- a/pkgs/development/python-modules/pytest-testmon/default.nix
++++ b/pkgs/development/python-modules/pytest-testmon/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "pytest-services";
--  version = "2.1.0";
-+  version = "2.2.1";
+   pname = "pytest-testmon";
+-  version = "1.0.2";
++  version = "1.0.3";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0037101eaa17e050542808ecb2e799e9b2b148f1867f62b2296329fdd2034cf5";
-+    sha256 = "2da740487d08ea63dfdf718f5d4ba11e590c99ddf5481549edebf7a3a42ca536";
+-    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
++    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ coverage ];
