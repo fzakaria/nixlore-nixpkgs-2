@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 1.6.2 -> 1.7.0
-Date: Tue, 01 Dec 2020 20:29:28 +0000
-Message-ID: <105617.patch.26a884b1b21b@nixpkgs.nixlore.dev>
-In-Reply-To: <105617@nixpkgs.nixlore.dev>
-References: <105617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyosf: init at 1.0.5
+Date: Tue, 01 Dec 2020 20:36:44 +0000
+Message-ID: <105618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105617/commits/26a884b1b21b51067663ce845dfaedd88be8ed19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105618
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index d3aff8e6b1ba..2185546168cc 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.6.2";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LGrFs9JNb0gjXg6IRkUfUOWS+sr1nukzOEWK4XUfkfw=";
-+    sha256 = "19b7bcsi6j5z492prd1priwry7yi3nmbvjwm3c50qcyxnjb6mgnd";
-   };
- 
-   vendorSha256 = "1552k85z4s6gv7sss7dccv3h8x22j2sr12icp6s7s0a3i4iwyksw";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105618
+base-commit: ebf687af35c1416be269b1e2fa42000c007315d3
