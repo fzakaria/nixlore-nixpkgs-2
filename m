@@ -1,15 +1,33 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-docker: output informational messages to stderr
-Date: Tue, 01 Dec 2020 18:24:17 +0000
-Message-ID: <105600.merged.1606847057@nixpkgs.nixlore.dev>
-In-Reply-To: <105600@nixpkgs.nixlore.dev>
-References: <105600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifont_upper: 12.1.03 -> 13.0.04
+Date: Tue, 01 Dec 2020 18:32:27 +0000
+Message-ID: <105606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105600
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105606
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18db80f150c2a26ce7960b0122ca5c8aa8e75422.
+###### Motivation for this change
+
+Update `unifont_upper` to the same version as the standard unifont package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105606
+base-commit: 040f43d890c8d42195d3f8b7eaeb702657fb3b7d
