@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Evolution ews: wrap evolution and evolution data server, fix nixos module.
-Date: Tue, 01 Dec 2020 14:08:19 +0000
-Message-ID: <103135.c736574213@nixpkgs.nixlore.dev>
-In-Reply-To: <103135@nixpkgs.nixlore.dev>
-References: <103135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macdylibbundler: Should propagate dependency on otool
+Date: Tue, 01 Dec 2020 17:10:15 +0000
+Message-ID: <103163.rc533579552@nixpkgs.nixlore.dev>
+In-Reply-To: <103163.rc519484116@nixpkgs.nixlore.dev>
+References: <103163@nixpkgs.nixlore.dev> <103163.rc519484116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103135#issuecomment-736574213
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103163#discussion_r533579552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solved anther merge conflict. I think the PR is ready now, and I've been using it successfully for some time now.
+> diff --git a/pkgs/development/tools/misc/macdylibbundler/default.nix b/pkgs/development/tools/misc/macdylibbundler/default.nix
+> @@ -11,6 +11,9 @@ stdenv.mkDerivation {
+>      sha256 = "149p3dcnap4hs3nhq5rfvr3m70rrb5hbr5xkj1h0gsfp0d7gvxnj";
+>    };
+>  
+> +  # at run-time, macdylibbundler wants otool to be on the PATH
+> +  propagatedBuildInputs = [ cctools ];
+
+looks good to me.
