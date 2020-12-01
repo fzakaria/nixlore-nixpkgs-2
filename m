@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
-Date: Tue, 01 Dec 2020 18:36:01 +0000
-Message-ID: <93365.rc533635105@nixpkgs.nixlore.dev>
-In-Reply-To: <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
-References: <93365@nixpkgs.nixlore.dev> <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2020 19:31:58 +0000
+Message-ID: <93365.rc533668814@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.rc533635105@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.rc533635105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r533635105
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r533668814
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,8 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,44 @@
 > +{
 
-I think we need some doc about this. Is there upstream documentation about the toml config file? Could you explain in a few short sentences how to map that to nix? Maybe we can link existing doc from some other project or copy parts of it.
+This PR has seen so many revisions :(
+A long revision early ago just used the TOML configuration as defined by spacevim itself.
+
+The TOML configuration is listed in their documentation https://spacevim.org/quick-start-guide/#configuration
+The Nix expression should be a 1:1 mapping of it.
