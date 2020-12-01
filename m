@@ -1,19 +1,24 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 2.1.0 -> 2.2.0
-Date: Tue, 01 Dec 2020 09:12:30 +0000
-Message-ID: <105558.r541685053@nixpkgs.nixlore.dev>
-In-Reply-To: <105558@nixpkgs.nixlore.dev>
-References: <105558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/installation-device: replace wpa_supplicant by iwd
+Date: Tue, 01 Dec 2020 09:20:38 +0000
+Message-ID: <105561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105558#pullrequestreview-541685053
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105561
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This a draft pr for https://github.com/NixOS/nixpkgs/issues/105560
+~~Sill need to figure out how this interacts with other iso images, that build on top of `installation-device.nix`.~~
+This will make all images, that do not build on top of `installation-cd-graphical-base` use `iwd`, since `installation-cd-graphical-base` is the only one referencing network-manager.
 
-LGTM :tiger:
+###### Things done
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Built the minimal iso image with this and https://github.com/NixOS/nixpkgs/pull/105559 applied, closure size went down by 3M.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105561
+base-commit: 2d2eed5fe2515c0842d40eba85366fdd60458cb1
