@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdx-license-list-data: 3.10 -> 3.11
-Date: Tue, 01 Dec 2020 12:51:57 +0000
-Message-ID: <105567.merged.1606827117@nixpkgs.nixlore.dev>
-In-Reply-To: <105567@nixpkgs.nixlore.dev>
-References: <105567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-mk: wrap python scripts
+Date: Tue, 01 Dec 2020 12:53:22 +0000
+Message-ID: <105562.r541864929@nixpkgs.nixlore.dev>
+In-Reply-To: <105562@nixpkgs.nixlore.dev>
+References: <105562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105562#pullrequestreview-541864929
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cd016657867624b83acb7323d86c31a7d096a3b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
