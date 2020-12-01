@@ -1,23 +1,35 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ideamaker: init at 4.0.1
-Date: Tue, 01 Dec 2020 01:15:16 +0000
-Message-ID: <105520.rc533008620@nixpkgs.nixlore.dev>
-In-Reply-To: <105520.rc532994783@nixpkgs.nixlore.dev>
-References: <105520@nixpkgs.nixlore.dev> <105520.rc532994783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-agent: fix bad user declaration
+Date: Tue, 01 Dec 2020 01:15:17 +0000
+Message-ID: <105525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105520#discussion_r533008620
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105525
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcork/default.nix b/pkgs/development/libraries/libcork/default.nix
-> @@ -0,0 +1,45 @@
-> +{ stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +, lib
-> +, pkgconfig
+(cherry picked from commit 0d417929bf7c4e58123f3a3de6d73e67e17663ea)
 
-Addressed in following comment.
+###### Motivation for this change
+
+`ssm-agent` is broken on stable without this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105525
+base-commit: ed00136ee8a513f971074e3a9a4556b1d26223fb
