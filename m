@@ -1,27 +1,34 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mindustry,mindustry-server: remove trailing space
-Date: Tue, 01 Dec 2020 15:36:02 +0000
-Message-ID: <105590.patch.b478a41584e0@nixpkgs.nixlore.dev>
-In-Reply-To: <105590@nixpkgs.nixlore.dev>
-References: <105590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 0.9.5-2 -> 0.9.6
+Date: Tue, 01 Dec 2020 15:36:30 +0000
+Message-ID: <105589.c736631104@nixpkgs.nixlore.dev>
+In-Reply-To: <105589@nixpkgs.nixlore.dev>
+References: <105589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105590/commits/b478a41584e00cfd0db568a7e56631445c7887b2
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105589#issuecomment-736631104
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/mindustry/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index cc5080b4a917..d87a1cadd989 100644
---- a/pkgs/games/mindustry/default.nix
-+++ b/pkgs/games/mindustry/default.nix
-@@ -130,4 +130,3 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-   };
- }
--
+And with `electron_10` instead of `electron_9`:
+```
+A JavaScript error occurred in the main process
+Uncaught Exception:
+Error: The module '/nix/store/b2yhs1ahzn72gpcbhjd93wxgk790cy39-1password-0.9.6/share/1password/resources/app.asar.unpacked/index.node'
+was compiled against a different Node.js version using
+NODE_MODULE_VERSION 85. This version of Node.js requires
+NODE_MODULE_VERSION 82. Please try re-compiling or re-installing
+the module (for instance, using `npm rebuild` or `npm install`).
+    at process.func [as dlopen] (electron/js2c/asar.js:140:31)
+    at Object.Module._extensions..node (internal/modules/cjs/loader.js:1196:18)
+    at Object.func [as .node] (electron/js2c/asar.js:149:18)
+    at Module.load (internal/modules/cjs/loader.js:981:32)
+    at Module._load (internal/modules/cjs/loader.js:881:14)
+    at Function.Module._load (electron/js2c/asar.js:769:28)
+    at Module.require (internal/modules/cjs/loader.js:1023:19)
+    at require (internal/modules/cjs/helpers.js:77:18)
+    at Object.<anonymous> (/nix/store/b2yhs1ahzn72gpcbhjd93wxgk790cy39-1password-0.9.6/share/1password/resources/app.asar/main.js:2:206308)
+    at i (/nix/store/b2yhs1ahzn72gpcbhjd93wxgk790cy39-1password-0.9.6/share/1password/resources/app.asar/main.js:2:110)
+```
