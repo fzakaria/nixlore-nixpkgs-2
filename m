@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.8 -> 1.0.0-alpha.11
-Date: Tue, 01 Dec 2020 00:56:13 +0000
-Message-ID: <105505.c736146799@nixpkgs.nixlore.dev>
-In-Reply-To: <105505@nixpkgs.nixlore.dev>
-References: <105505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: major updates
+Date: Tue, 01 Dec 2020 00:58:37 +0000
+Message-ID: <105368.c736147496@nixpkgs.nixlore.dev>
+In-Reply-To: <105368@nixpkgs.nixlore.dev>
+References: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105505#issuecomment-736146799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368#issuecomment-736147496
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105505` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+what do you want to do about:
+> DEPRECATION: The -b/--build/--build-dir/--build-directory option is deprecated. pip 20.3 will remove support for this functionality. A possible replacement is use the TMPDIR/TEMP/TMP environment variable, possibly combined with --no-clean. You can find discussion regarding this at https://github.com/pypa/pip/issues/8333.
 
-  1 package built:
-
-- pijul
+TMPDIR is already set during build, so we could just remove this option if I'm realing this correctly
