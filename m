@@ -1,36 +1,53 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] giac: 1.5.0-21 -> 1.5.0-87
-Date: Tue, 01 Dec 2020 20:25:28 +0000
-Message-ID: <105615.patch.5df948d4cc6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] gmpy2: 2.1a4 -> 2.1.0b5
+Date: Tue, 01 Dec 2020 20:25:29 +0000
+Message-ID: <105615.patch.e1998b1c5cf8@nixpkgs.nixlore.dev>
 In-Reply-To: <105615@nixpkgs.nixlore.dev>
 References: <105615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615/commits/5df948d4cc6c01e30bb8109b85672976a9f14d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615/commits/e1998b1c5cf8e43cb7f4bcbf6b64a326fb0831c8
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/giac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gmpy2/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
-index ea9c921f19e1..b090274919bd 100644
---- a/pkgs/applications/science/math/giac/default.nix
-+++ b/pkgs/applications/science/math/giac/default.nix
-@@ -9,11 +9,11 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+diff --git a/pkgs/development/python-modules/gmpy2/default.nix b/pkgs/development/python-modules/gmpy2/default.nix
+index 1f7975abe5c1..cfc481a90afb 100644
+--- a/pkgs/development/python-modules/gmpy2/default.nix
++++ b/pkgs/development/python-modules/gmpy2/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "giac${lib.optionalString enableGUI "-with-xcas"}";
--  version = "1.5.0-21"; # TODO try to remove preCheck phase on upgrade
-+  version = "1.5.0-87"; # TODO try to remove preCheck phase on upgrade
+ let
+   pname = "gmpy2";
+-  version = "2.1a4";
++  version = "2.1.0b5";
+ in
  
-   src = fetchurl {
-     url = "https://www-fourier.ujf-grenoble.fr/~parisse/debian/dists/stable/main/source/giac_${version}.tar.gz";
--    sha256 = "1b9khiv0mk2xzw1rblm2jy6qsf8y6f9k7qy15sxpb21d72hzzbl2";
-+    sha256 = "1d0h1yb7qvh9x7wwv9yrzmcp712f49w1iljkxp4y6g9pzsmg1mmv";
+ buildPythonPackage {
+@@ -22,20 +22,9 @@ buildPythonPackage {
+     owner = "aleaxit";
+     repo = "gmpy";
+     rev = "gmpy2-${version}";
+-    sha256 = "1wg4w4q2l7n26ksrdh4rwqmifgfm32n7x29cgdvmmbv5lmilb5hz";
++    sha256 = "1mqzyp7qwqqyk6jbicgx22svdy2106xwhmhfvdf0vpnmwswcxclb";
    };
  
-   patches = stdenv.lib.optionals (!enableGUI) [
+-  patches = [
+-    # Backport of two bugfixes (including a segfault):
+-    # https://github.com/aleaxit/gmpy/pull/217
+-    # https://github.com/aleaxit/gmpy/pull/218
+-    (fetchpatch {
+-      name = "bugfixes.patch";
+-      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/gmpy2/patches/PR217_PR218_conversion_methods.patch?id=b7fbb9a4dac5d6882f6b83a57447dd79ecafb84c";
+-      sha256 = "1x3gwvqac36k4ypclxq37fcvi6p790k4xdpm2bj2b3xsvjb80ycz";
+-    })
+-  ];
+-
+   buildInputs = [ gmp mpfr libmpc ];
+ 
+   meta = with stdenv.lib; {
