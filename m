@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testfixtures: 6.14.2 -> 6.15.0
-Date: Tue, 01 Dec 2020 10:00:56 +0000
-Message-ID: <105565.closed.1606816856@nixpkgs.nixlore.dev>
-In-Reply-To: <105565@nixpkgs.nixlore.dev>
-References: <105565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cacert: fix certificate denylist
+Date: Tue, 01 Dec 2020 10:01:26 +0000
+Message-ID: <105568.c736369109@nixpkgs.nixlore.dev>
+In-Reply-To: <105568@nixpkgs.nixlore.dev>
+References: <105568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105565
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105568#issuecomment-736369109
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+...and I'll need to retarget this at staging.
