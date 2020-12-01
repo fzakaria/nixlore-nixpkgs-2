@@ -1,27 +1,32 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cacert: fix certificate denylist
-Date: Tue, 01 Dec 2020 16:21:20 +0000
-Message-ID: <105568.rc533543548@nixpkgs.nixlore.dev>
-In-Reply-To: <105568.rc533496006@nixpkgs.nixlore.dev>
-References: <105568@nixpkgs.nixlore.dev> <105568.rc533496006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dasel: 1.6.2 -> 1.8.0
+Date: Tue, 01 Dec 2020 16:28:48 +0000
+Message-ID: <105596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105568#discussion_r533543548
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105596
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-> @@ -66,6 +70,52 @@ stdenv.mkDerivation {
-> [...]
-> +      blacklistCAToFingerprint = {
-> +        # "blacklist" uses the CA name from the NSS bundle, but we check for presence using the SHA256 fingerprint.
-> +        "CFCA EV ROOT" = "5C:C3:D7:8E:4E:1D:5E:45:54:7A:04:E6:87:3E:64:F9:0C:F9:53:6D:1C:CC:2E:F8:00:F3:55:C4:C5:FD:70:FD";
-> +        "NetLock Arany (Class Gold) Főtanúsítvány" = "6C:61:DA:C3:A2:DE:F0:31:50:6B:E0:36:D2:A6:FE:40:19:94:FB:D1:3D:F9:C8:D4:66:59:92:74:C4:46:EC:98";
-> +      };
-> +      mapBlacklist = f: concatStringsSep "\n" (mapAttrsToList f blacklistCAToFingerprint);
-> +    in runCommand "verify-the-cacert-filter-output" {
-> +      inherit openssl;
+###### Motivation for this change
+Upgrade to [1.8.0](https://github.com/TomWright/dasel/releases/tag/v1.8.0).
 
-Done. Tested with `nix-build . -A pkgsCross.raspberryPi.cacert.tests`, produced "/nix/store/z0rxlz0m6zxakkhby24h0hf0jh9v0qfh-verify-the-cacert-filter-output"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105596
+base-commit: 040f43d890c8d42195d3f8b7eaeb702657fb3b7d
