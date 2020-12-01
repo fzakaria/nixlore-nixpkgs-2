@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pueue: 0.8.1 -> 0.8.2
-Date: Tue, 01 Dec 2020 06:37:57 +0000
-Message-ID: <105547.patch.a28c5bbfb4ee@nixpkgs.nixlore.dev>
-In-Reply-To: <105547@nixpkgs.nixlore.dev>
-References: <105547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setuptools: 47.3.1 -> 50.3.2
+Date: Tue, 01 Dec 2020 07:17:52 +0000
+Message-ID: <105548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105547/commits/a28c5bbfb4eebd7f5b647a3bde13f13033878a4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105548
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pueue/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+reveals there's upstream work to be done for reproducibility
 
-diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
-index 3cd9d5db0067..d0459cb426c6 100644
---- a/pkgs/applications/misc/pueue/default.nix
-+++ b/pkgs/applications/misc/pueue/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pueue";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "Nukesor";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rqnbils0r98qglhm2jafw5d119fqdzszmk825yc0bma4icm7xzp";
-+    sha256 = "1vdlsfnqnyri0ny2g695lhivs9m25v9lsqf1valwbjv9l9vjxfqa";
-   };
- 
--  cargoSha256 = "1f3g5i0yh82qll1hyihrvv08pbd4h9vzs6jy6bf94bzabyjsgnzv";
-+  cargoSha256 = "0qziwb69qpbziz772np8dcb1dvxg6m506k5kl63m75z4zicgykcv";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+perhaps we should update anyway (without the tar changes) so at least the jump is smaller when we do update upstream
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105548
+base-commit: 0e7d871210d98a631a84dcc593b1c2c1d807fd2a
