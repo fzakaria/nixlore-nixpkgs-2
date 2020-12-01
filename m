@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.s3fs: 0.4.2 -> 0.5.1
-Date: Tue, 01 Dec 2020 13:50:05 +0000
-Message-ID: <105584.patch.04a0d4502501@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.scour: 0.38.1.post1 -> 0.38.2
+Date: Tue, 01 Dec 2020 13:50:06 +0000
+Message-ID: <105584.patch.58ebc2322eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/04a0d4502501268561f08a01e2bfef85e64621b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/58ebc2322eaacdd3300c63941e2fc0dd1a2681df
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
+ pkgs/development/python-modules/scour/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 535f8efec916..9c900610e031 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
+diff --git a/pkgs/development/python-modules/scour/default.nix b/pkgs/development/python-modules/scour/default.nix
+index 3d2e07226612..b38d095a845f 100644
+--- a/pkgs/development/python-modules/scour/default.nix
++++ b/pkgs/development/python-modules/scour/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "s3fs";
--  version = "0.4.2";
-+  version = "0.5.1";
+   pname = "scour";
+-  version = "0.38.1.post1";
++  version = "0.38.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2ca5de8dc18ad7ad350c0bd01aef0406aa5d0fff78a561f0f710f9d9858abdd0";
-+    sha256 = "7396943cbc1cf92eb6f7aa93be5f64a3bfa59d76908262e89bae06e3c87fa59d";
+-    sha256 = "81b93dcfc57338f1260db4fb62697b653770a8a8bd756dcba3640c9b558a7145";
++    sha256 = "6881ec26660c130c5ecd996ac6f6b03939dd574198f50773f2508b81a68e0daf";
    };
  
-   buildInputs = [ docutils ];
+   propagatedBuildInputs = [ six ];
