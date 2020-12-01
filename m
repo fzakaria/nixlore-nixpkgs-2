@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.pyusb: 1.0.2 -> 1.1.0
-Date: Tue, 01 Dec 2020 13:49:50 +0000
-Message-ID: <105584.patch.af23ac7cbe2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.pyxnat: 1.3 -> 1.4
+Date: Tue, 01 Dec 2020 13:49:51 +0000
+Message-ID: <105584.patch.a3db9d171a26@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/af23ac7cbe2c1a1f212eebf4fec2f2c923a4d350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/a3db9d171a26506cdc9d145851c29d1f3e65046e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyusb/default.nix | 4 ++--
+ pkgs/development/python-modules/pyxnat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyusb/default.nix b/pkgs/development/python-modules/pyusb/default.nix
-index 624090e98aa0..e875d541cc93 100644
---- a/pkgs/development/python-modules/pyusb/default.nix
-+++ b/pkgs/development/python-modules/pyusb/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pyxnat/default.nix b/pkgs/development/python-modules/pyxnat/default.nix
+index 2c2557537228..700188f15dd1 100644
+--- a/pkgs/development/python-modules/pyxnat/default.nix
++++ b/pkgs/development/python-modules/pyxnat/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "pyusb";
--  version = "1.0.2";
-+  version = "1.1.0";
+   pname = "pyxnat";
+-  version = "1.3";
++  version = "1.4";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0qkk2jn270jwwl1x26hmdhb14m9kkbrzzwzizdjcl1a29b6756sf";
-+    sha256 = "d69ed64bff0e2102da11b3f49567256867853b861178689671a163d30865c298";
+-    sha256 = "113d13cs5ab7wy4vmyqyh8isjhlgfvan7y2g8n25vcpn3j4j00h0";
++    sha256 = "22524120d744b50d25ef6bfc7052637e4ead9e2afac92563231ec89848f5adf5";
    };
  
-   # Fix the USB backend library lookup
+   propagatedBuildInputs = [ lxml requests ];
