@@ -1,18 +1,17 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: 0.8.3 -> 0.8.4
-Date: Mon, 30 Nov 2020 20:54:51 +0000
-Message-ID: <104037.c736037221@nixpkgs.nixlore.dev>
-In-Reply-To: <104037@nixpkgs.nixlore.dev>
-References: <104037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.55.2
+Date: Tue, 01 Dec 2020 00:24:54 +0000
+Message-ID: <103769.c736136099@nixpkgs.nixlore.dev>
+In-Reply-To: <103769@nixpkgs.nixlore.dev>
+References: <103769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104037#issuecomment-736037221
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103769#issuecomment-736136099
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
-> Can you please mark it as broken on darwin? Then I merge it.
+> @cab404 Updated again, give it a go
 
-How about it? :)
+It actually works now!
