@@ -1,44 +1,43 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "Evan Stoll" <evan.stoll@rjginc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] pynac: import patch to avoid deprecation warnings on python3.8
+Subject: [PATCH 1/2] imgbrd-grabber: use pname instead of name; add meta
 Date: Tue, 01 Dec 2020 20:25:31 +0000
-Message-ID: <105615.patch.cf6364bed2dd@nixpkgs.nixlore.dev>
-In-Reply-To: <105615@nixpkgs.nixlore.dev>
-References: <105615@nixpkgs.nixlore.dev>
+Message-ID: <105616.patch.4f68a774018a@nixpkgs.nixlore.dev>
+In-Reply-To: <105616@nixpkgs.nixlore.dev>
+References: <105616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615/commits/cf6364bed2dd1692b32307fcb7d438298bbeb973
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105616/commits/4f68a774018abe8f6b7dc4dca89f96f7e121a398
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/pynac/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/graphics/imgbrd-grabber/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
-index 87fb205174bf..e3474d865e2d 100644
---- a/pkgs/applications/science/math/pynac/default.nix
-+++ b/pkgs/applications/science/math/pynac/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
-+, fetchurl
- , autoreconfHook
- , pkgconfig
- , flint
-@@ -33,6 +34,14 @@ stdenv.mkDerivation rec {
-     pkgconfig
-   ];
+diff --git a/pkgs/applications/graphics/imgbrd-grabber/default.nix b/pkgs/applications/graphics/imgbrd-grabber/default.nix
+index f07db4c5c4a6..abf934cebe8c 100644
+--- a/pkgs/applications/graphics/imgbrd-grabber/default.nix
++++ b/pkgs/applications/graphics/imgbrd-grabber/default.nix
+@@ -18,7 +18,7 @@
+ , typescript
+ }:
+ stdenv.mkDerivation rec {
+-  name = "imgbrd-grabber";
++  pname = "imgbrd-grabber";
  
-+  patches = [
-+    (fetchurl {
-+      name = "py_ssize_t_clean.patch";
-+      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/py_ssize_t_clean.patch?h=9.2";
-+      sha256 = "0l3gbg9hc4v671zf4w376krnk3wh8hj3649610nlvzzxckcryzab";
-+    })
-+  ];
+   version = "7.3.2";
+   src = fetchFromGitHub {
+@@ -84,4 +84,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   sourceRoot = "source/src";
 +
-   meta = with stdenv.lib; {
-     description = "Python is Not a CAS -- modified version of Ginac";
-     longDescription = ''
++  meta = with stdenv.lib; {
++    description = "Very customizable imageboard/booru downloader with powerful filenaming features.";
++    license = licenses.asl20;
++    homepage = "https://bionus.github.io/imgbrd-grabber/";
++    maintainers = [ maintainers.evanjs ];
++  };
+ }
