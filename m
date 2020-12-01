@@ -1,38 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.Pillow: 7.2.0 -> 8.0.1
-Date: Tue, 01 Dec 2020 13:48:44 +0000
-Message-ID: <105584.patch.a983124b8f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.pip-tools: 5.3.1 -> 5.4.0
+Date: Tue, 01 Dec 2020 13:48:45 +0000
+Message-ID: <105584.patch.e8d1468c9787@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/a983124b8f95e330681f1cf0413ac10e37661fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/e8d1468c9787437a7a4e7f65c8e7e7dc170a9243
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pip-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index ab971e4201b5..199bdae8fc25 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "Pillow";
--  version = "7.2.0";
-+  version = "8.0.1";
- 
-   disabled = !isPy3k;
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index 4eded1a6210a..0952c7056c31 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -7,7 +7,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "97f9e7953a77d5a70f49b9a48da7776dc51e9b738151b22dacf101641594a626";
-+    sha256 = "11c5c6e9b02c9dac08af04f093eb5a2f84857df70a7d4a6a6ad461aca803fb9e";
+-    sha256 = "084z41f8mh9g7pnmbqd2cn5dq3v05qjcrnj1ifpn2nfny86rklx4";
++    sha256 = "a4d3990df2d65961af8b41dacc242e600fdc8a65a2e155ed3d2fc18a5c209f20";
    };
  
-   # Disable imagefont tests, because they don't work well with infinality:
+   LC_ALL = "en_US.UTF-8";
