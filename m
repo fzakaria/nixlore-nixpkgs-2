@@ -1,15 +1,15 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylance: init at 220.11.0
-Date: Mon, 30 Nov 2020 07:36:30 +0000
-Message-ID: <103025.c735609438@nixpkgs.nixlore.dev>
-In-Reply-To: <103025@nixpkgs.nixlore.dev>
-References: <103025@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: vault-1.3.6: 1 advisory [9.8]
+Date: Tue, 01 Dec 2020 01:41:16 +0000
+Message-ID: <102907.c736160812@nixpkgs.nixlore.dev>
+In-Reply-To: <102907@nixpkgs.nixlore.dev>
+References: <102907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103025#issuecomment-735609438
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102907#issuecomment-736160812
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did this work? I thought this already was merged, so I had started to make changes locally for personal use. Let me know if there are any other changes needed to be done.
+Fixed in master, backported to 20.09 https://github.com/NixOS/nixpkgs/commit/0e3683c0749
