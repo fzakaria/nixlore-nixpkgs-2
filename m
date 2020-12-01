@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 5.9.1 -> 5.10.0
-Date: Tue, 01 Dec 2020 12:54:53 +0000
-Message-ID: <105527.merged.1606827293@nixpkgs.nixlore.dev>
-In-Reply-To: <105527@nixpkgs.nixlore.dev>
-References: <105527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyobjloader: init at 1.0.6
+Date: Tue, 01 Dec 2020 12:57:09 +0000
+Message-ID: <105543.rc533387445@nixpkgs.nixlore.dev>
+In-Reply-To: <105543.rc533204664@nixpkgs.nixlore.dev>
+References: <105543@nixpkgs.nixlore.dev> <105543.rc533204664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105527
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105543#discussion_r533387445
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43acf1bc95475d9ba3e62109548b8b6a30ae282f.
+> diff --git a/pkgs/development/python-modules/tinyobjloader-py/default.nix b/pkgs/development/python-modules/tinyobjloader-py/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  buildInputs = [ pybind11 ];
+> +
+> +  # No tests included upstream
+> +  doCheck = true;
+> +  pythonImportsCheck = [ "tinyobjloader" ];
+> +
+> +  meta = with lib; {
+> +    inherit (tinyobjloader) meta;
+
+That works, thank you!
