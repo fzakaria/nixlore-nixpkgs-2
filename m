@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.setproctitle: 1.1.10 -> 1.2
-Date: Tue, 01 Dec 2020 13:50:08 +0000
-Message-ID: <105584.patch.c0104718f985@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.skorch: 0.8.0 -> 0.9.0
+Date: Tue, 01 Dec 2020 13:50:09 +0000
+Message-ID: <105584.patch.082e19c66d50@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/c0104718f9859da303ed07e94c746b3625954773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/082e19c66d50abb74d2451e093076461e6121a21
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setproctitle/default.nix | 4 ++--
+ pkgs/development/python-modules/skorch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
-index 5b678ee1d508..6009e95a664e 100644
---- a/pkgs/development/python-modules/setproctitle/default.nix
-+++ b/pkgs/development/python-modules/setproctitle/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
+index 8e3fcc12f552..bb41f61517fc 100644
+--- a/pkgs/development/python-modules/skorch/default.nix
++++ b/pkgs/development/python-modules/skorch/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "setproctitle";
--  version = "1.1.10";
-+  version = "1.2";
+   pname = "skorch";
+-  version = "0.8.0";
++  version = "0.9.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6283b7a58477dd8478fbb9e76defb37968ee4ba47b05ec1c053cb39638bd7398";
-+    sha256 = "9b4e48722dd96cbd66d5bf2eab930fff8546cd551dd8d774c8a319448bd381a6";
+-    sha256 = "1l576dws9drjakfsn0pfpbr48b21vpxv3vd3dz8lkbn8q71zs22r";
++    sha256 = "bdce9370153fd80c5c4ec499a639f55eef0620e45d4b15fbf7d7ff2a225a3d40";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ numpy pytorch scikitlearn scipy tabulate tqdm ];
