@@ -1,15 +1,16 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: wolfssl-4.4.0: 1 advisory [6.8]
-Date: Tue, 01 Dec 2020 03:33:41 +0000
-Message-ID: <99867.closed.1606793621@nixpkgs.nixlore.dev>
-In-Reply-To: <99867@nixpkgs.nixlore.dev>
-References: <99867@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: sharutils-4.15.2: 1 advisory [7.8]
+Date: Tue, 01 Dec 2020 03:34:04 +0000
+Message-ID: <99849.c736195343@nixpkgs.nixlore.dev>
+In-Reply-To: <99849@nixpkgs.nixlore.dev>
+References: <99849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99849#issuecomment-736195343
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+20.03 is Frozen and EOL.
+As such, issue is closed.
