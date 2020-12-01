@@ -1,17 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.55.2
-Date: Tue, 01 Dec 2020 16:44:53 +0000
-Message-ID: <103769.c736673622@nixpkgs.nixlore.dev>
-In-Reply-To: <103769@nixpkgs.nixlore.dev>
-References: <103769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: 0.8.3 -> 0.8.4
+Date: Tue, 01 Dec 2020 18:25:03 +0000
+Message-ID: <104037.merged.1606847103@nixpkgs.nixlore.dev>
+In-Reply-To: <104037@nixpkgs.nixlore.dev>
+References: <104037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103769#issuecomment-736673622
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, there are some fixes in master that solve issues with gyroid infill. Waiting on those to update this again :D
-
-but it fails with any type of infill :/
+Merged into master as 040f43d890c8d42195d3f8b7eaeb702657fb3b7d.
