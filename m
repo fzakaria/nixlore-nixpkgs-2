@@ -1,17 +1,30 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] samba: 4.12.6 -> 4.13.3
-Date: Tue, 01 Dec 2020 22:07:29 +0000
-Message-ID: <105486.c736850659@nixpkgs.nixlore.dev>
-In-Reply-To: <105486@nixpkgs.nixlore.dev>
-References: <105486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
+Date: Tue, 01 Dec 2020 22:08:41 +0000
+Message-ID: <105098.c736851233@nixpkgs.nixlore.dev>
+In-Reply-To: <105098@nixpkgs.nixlore.dev>
+References: <105098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105486#issuecomment-736850659
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#issuecomment-736851233
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 It looks like the issue on darwin was fixed on samba master: https://gitlab.com/samba-team/samba/-/commit/53a1d034f3e47ed3c5ec4f9b6ca0d2d695e8d873#39819601027099d9f300b2c257f529bac01b4ae2
+> >  I think supporting nested rules via nix expressions is useful, because substack has semantic meaning that can't be emulated otherwise.
+>
+> What about creating another PAM service that you then use in your substack?
 
-I modified the patch to apply to 4.13.2 and included it in the build. Could you please verify if this fixes the issue?
+I'm not sure I follow here. The substack entries could refer to another services rules like this, but I'm not sure that's what you mean...
+
+```
+security.pam.services.foo.entries = {
+  auth = [{
+    control = "substack";
+    entries = security.pam.services.bar.entries.auth;
+  }]
+}
+```
+
+The actual file containing the rules will be a store path, not a service path in `/etc/pam.d`.
