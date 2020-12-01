@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Tue, 01 Dec 2020 13:11:31 +0000
-Message-ID: <93293.c736542223@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Tue, 01 Dec 2020 18:33:11 +0000
+Message-ID: <93365.rc533633390@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-736542223
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r533633390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For some reason I cannot merge this
-> 
-> ![image](https://user-images.githubusercontent.com/12595971/100737651-58bc1c00-33cc-11eb-8d45-0885e918a21a.png)
+> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +with stdenv;
+> +let
+> +  format = formats.toml {};
+> +  vim-customized = vim_configurable.customize {
+> +    name = "vim";
+> +    # Not clear at the moment how to import plugins such that
+> +    # SpaceVim finds them and does not auto download them to
+> +    # ~/.cache/vimfiles/repos
 
-Usually a reload helps. It happens when someone else has merged something just before you and github has not yet checked if the code can be merged.
+Is there an upstream issue about this? Can you link it/create it? It should probably respect XDG_something.
