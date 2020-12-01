@@ -1,18 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: replace wpa_supplicant with iwd in the (minimal) iso image
-Date: Tue, 01 Dec 2020 09:08:07 +0000
-Message-ID: <105560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 2.1.0 -> 2.2.0
+Date: Tue, 01 Dec 2020 09:12:30 +0000
+Message-ID: <105558.r541685053@nixpkgs.nixlore.dev>
+In-Reply-To: <105558@nixpkgs.nixlore.dev>
+References: <105558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105558#pullrequestreview-541685053
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Replacing `wpa_supplicant` by `iwd` in the minimal iso image would slightly reduce size (assuming that something like https://github.com/NixOS/nixpkgs/pull/105559 get merged), while improving general user experience while installing.
-Generally `iwd` is in many (all?) ways superior to the old wpa_supplicant based infrastructure these days..
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105560
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
