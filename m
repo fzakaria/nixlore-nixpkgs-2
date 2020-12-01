@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.pex: 2.1.20 -> 2.1.21
-Date: Tue, 01 Dec 2020 13:48:40 +0000
-Message-ID: <105584.patch.deab81d3a742@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.pglast: 1.12 -> 1.14
+Date: Tue, 01 Dec 2020 13:48:41 +0000
+Message-ID: <105584.patch.d7f1d8714c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/deab81d3a74265477b92de8c0f9b2c32defeba31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/d7f1d8714c3b28d347f6e4bf303bf29f7f2c4115
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pex/default.nix | 4 ++--
+ pkgs/development/python-modules/pglast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 78bb61d03cfb..0bbbf551f280 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/pglast/default.nix b/pkgs/development/python-modules/pglast/default.nix
+index 032524fc5df3..767140e6bf8f 100644
+--- a/pkgs/development/python-modules/pglast/default.nix
++++ b/pkgs/development/python-modules/pglast/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.20";
-+  version = "2.1.21";
+   pname = "pglast";
+-  version = "1.12";
++  version = "1.14";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2f1cf9721aa5fce93b034d2a18922d34d6f5fb81236ab3a955706226b15658fd";
-+    sha256 = "d580a26da1b342ab2ebbf675ba2bab04e98c4d1aaf2a6fea09f41d68dfc466ba";
+-    sha256 = "b5d6a105928d2285e43afb87d638ada844ed8933cc306c23a3c095684f3d3af4";
++    sha256 = "72652b9edc7bdbfc9c3192235fb2fa1b2fb73a681613368fcaec747d7f5e479f";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   disabled = !isPy3k;
