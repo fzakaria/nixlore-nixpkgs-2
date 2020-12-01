@@ -1,35 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] containerd: 1.4.0 -> 1.4.3
-Date: Tue, 01 Dec 2020 17:48:06 +0000
-Message-ID: <105604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] containerd: 1.4.0 -> 1.4.1
+Date: Tue, 01 Dec 2020 17:48:07 +0000
+Message-ID: <105604.patch.388ed472c675@nixpkgs.nixlore.dev>
+In-Reply-To: <105604@nixpkgs.nixlore.dev>
+References: <105604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105604/commits/388ed472c67536a42cfb1c4faa7a95324d64fd56
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport all versions bumps up to 1.4.3
-
-Fixes: CVE-2020-15256
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 625ba8ed5e2a5b98e01f0ac4decd9626918e148b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105604
-base-commit: 2fe8f33754401b163e4308511268d8f8be8882b4
+ pkgs/applications/virtualization/containerd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index e6595a207b8a..eded437a62db 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ buildGoPackage rec {
+   pname = "containerd";
+-  version = "1.4.0";
++  version = "1.4.1";
+   # git commit for the above version's tag
+   commit = "7ad184331fa3e55e52b890ea95e65ba581ae3429";
+ 
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "1ajns679ck5yp6vmf39pyshzf8jijw5fcg5biixkj54jhj3bv1sq";
++    sha256 = "1k6dqaidnldf7kpxdszf0wn6xb8m6vaizm2aza81fri1q0051213";
+   };
+ 
+   goPackagePath = "github.com/containerd/containerd";
