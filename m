@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.pysqueezebox: 0.4.0 -> 0.5.5
-Date: Tue, 01 Dec 2020 13:49:24 +0000
-Message-ID: <105584.patch.59e3fc946e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.pytest-django: 3.9.0 -> 4.1.0
+Date: Tue, 01 Dec 2020 13:49:25 +0000
+Message-ID: <105584.patch.520412b7c6ea@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/59e3fc946e24ba8038253943c308041d978db9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/520412b7c6ea230c4422fa7a7545ebb48c408665
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysqueezebox/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-django/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
-index 33149e99e92f..11c9d9c40d06 100644
---- a/pkgs/development/python-modules/pysqueezebox/default.nix
-+++ b/pkgs/development/python-modules/pysqueezebox/default.nix
-@@ -2,12 +2,12 @@
- 
+diff --git a/pkgs/development/python-modules/pytest-django/default.nix b/pkgs/development/python-modules/pytest-django/default.nix
+index 9763e074cee9..4b257b0a3d13 100644
+--- a/pkgs/development/python-modules/pytest-django/default.nix
++++ b/pkgs/development/python-modules/pytest-django/default.nix
+@@ -10,11 +10,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "pysqueezebox";
--  version = "0.4.0";
-+  version = "0.5.5";
-   disabled = pythonOlder "3.6";
+   pname = "pytest-django";
+-  version = "3.9.0";
++  version = "4.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "02d73e98314a63a38c314d40942a0b098fb59d2f08ac39b2627cfa73f785cf0d";
-+    sha256 = "93e6a3824b560d4ea2b2e5f0a67fdf3b309b6194fbf9927e44fc0d12c7fdc6c0";
+-    sha256 = "664e5f42242e5e182519388f01b9f25d824a9feb7cd17d8f863c8d776f38baf9";
++    sha256 = "26f02c16d36fd4c8672390deebe3413678d89f30720c16efb8b2a6bf63b9041f";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ pytest setuptools_scm ];
