@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojave-gtk-theme: 2020-03-19 -> 2020-11-29
-Date: Tue, 01 Dec 2020 00:23:59 +0000
-Message-ID: <105508.merged.1606782239@nixpkgs.nixlore.dev>
-In-Reply-To: <105508@nixpkgs.nixlore.dev>
-References: <105508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdl-dump: init at 20202807
+Date: Tue, 01 Dec 2020 00:25:12 +0000
+Message-ID: <105514.rc532991695@nixpkgs.nixlore.dev>
+In-Reply-To: <105514.patch.e1e750a52ce2@nixpkgs.nixlore.dev>
+References: <105514@nixpkgs.nixlore.dev> <105514.patch.e1e750a52ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105514#discussion_r532991695
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a4946511c79cbb8661c4939a7dfb186faceea2e.
+> diff --git a/pkgs/tools/misc/hdl-dump/default.nix b/pkgs/tools/misc/hdl-dump/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, upx
+> +}:
+> +
+> +let
+> +  version = "20202807";
+> +  pname = "hdl-dump";
+> +in stdenv.mkDerivation {
+> +  inherit pname version;
+
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "hdl-dump";
+  version = "20202807";
+```
