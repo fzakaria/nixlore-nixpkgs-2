@@ -1,35 +1,47 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arduino-mk: wrap python scripts
-Date: Tue, 01 Dec 2020 09:22:56 +0000
-Message-ID: <105562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arduino-mk: wrap python scripts
+Date: Tue, 01 Dec 2020 09:22:57 +0000
+Message-ID: <105562.patch.6b7a85e0aa73@nixpkgs.nixlore.dev>
+In-Reply-To: <105562@nixpkgs.nixlore.dev>
+References: <105562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105562/commits/6b7a85e0aa7325e86eaa788fc075571b88ab6b4f
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`arduino-mk` brings the python script `ard-reset-arduino` and requires it in `Arduino.mk`, but this script is not able to use `pyserial`.
-
-###### Things done
-- [X] Add `wrapPythonPrograms` in `postFixupPhase`.
-- [X] Add pyserial in `propagatedBuildInputs`.
-- [X] Move manpages to `$out/share/man/`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105562
-base-commit: 2161ba80af41d7df431bcf0a2418d5d621dfd22e
+ pkgs/development/arduino/arduino-mk/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/arduino/arduino-mk/default.nix b/pkgs/development/arduino/arduino-mk/default.nix
+index ff7b7274ca97..cd3dd32f3806 100644
+--- a/pkgs/development/arduino/arduino-mk/default.nix
++++ b/pkgs/development/arduino/arduino-mk/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, python3Packages, installShellFiles }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.6.0";
+@@ -11,8 +11,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0flpl97d2231gp51n3y4qvf3y1l8xzafi1sgpwc305vwc2h4dl2x";
+   };
+ 
+-  phases = ["installPhase"];
+-  installPhase = "ln -s $src $out";
++  nativeBuildInputs = [ python3Packages.wrapPython installShellFiles ];
++  propagatedBuildInputs = with python3Packages; [ pyserial ];
++  installPhase = ''
++    mkdir $out
++    cp -rT $src $out
++    installManPage *.1
++  '';
++  postFixupPhase = ''
++    wrapPythonPrograms
++  '';
+ 
+   meta = {
+     description = "Makefile for Arduino sketches";
