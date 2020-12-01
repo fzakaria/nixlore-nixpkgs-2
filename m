@@ -1,15 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: make manual reproducible
-Date: Tue, 01 Dec 2020 09:30:06 +0000
-Message-ID: <105498.merged.1606815006@nixpkgs.nixlore.dev>
-In-Reply-To: <105498@nixpkgs.nixlore.dev>
-References: <105498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wal-g: 0.2.18 -> 0.2.19
+Date: Tue, 01 Dec 2020 09:35:57 +0000
+Message-ID: <105523.c736347563@nixpkgs.nixlore.dev>
+In-Reply-To: <105523@nixpkgs.nixlore.dev>
+References: <105523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105498
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105523#issuecomment-736347563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c3452dae0ed7d837c7888242cba3a84dbbfe3292.
+Result of `nixpkgs-review pr 105523` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wal-g
