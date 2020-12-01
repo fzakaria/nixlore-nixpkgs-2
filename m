@@ -1,15 +1,16 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: re2c-1.3: 1 advisory [5.5]
-Date: Tue, 01 Dec 2020 03:05:33 +0000
-Message-ID: <92026.closed.1606791933@nixpkgs.nixlore.dev>
-In-Reply-To: <92026@nixpkgs.nixlore.dev>
-References: <92026@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: redis-5.0.7: 1 advisory [7.7]
+Date: Tue, 01 Dec 2020 03:06:11 +0000
+Message-ID: <92034.c736187152@nixpkgs.nixlore.dev>
+In-Reply-To: <92034@nixpkgs.nixlore.dev>
+References: <92034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92034#issuecomment-736187152
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+20.03 is Frozen and EOL.
+As such, issue is closed.
