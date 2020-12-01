@@ -1,53 +1,61 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] gmpy2: 2.1a4 -> 2.1.0b5
-Date: Tue, 01 Dec 2020 20:25:29 +0000
-Message-ID: <105615.patch.e1998b1c5cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] ecl: patches to fix SIGFPEs and for unicode compatibility with maxima
+Date: Tue, 01 Dec 2020 20:25:30 +0000
+Message-ID: <105615.patch.c46dcf470ef5@nixpkgs.nixlore.dev>
 In-Reply-To: <105615@nixpkgs.nixlore.dev>
 References: <105615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615/commits/e1998b1c5cf8e43cb7f4bcbf6b64a326fb0831c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615/commits/c46dcf470ef5998d5b5ccf0815a3f2e1474a9cc0
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gmpy2/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/development/compilers/ecl/default.nix | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gmpy2/default.nix b/pkgs/development/python-modules/gmpy2/default.nix
-index 1f7975abe5c1..cfc481a90afb 100644
---- a/pkgs/development/python-modules/gmpy2/default.nix
-+++ b/pkgs/development/python-modules/gmpy2/default.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "gmpy2";
--  version = "2.1a4";
-+  version = "2.1.0b5";
- in
- 
- buildPythonPackage {
-@@ -22,20 +22,9 @@ buildPythonPackage {
-     owner = "aleaxit";
-     repo = "gmpy";
-     rev = "gmpy2-${version}";
--    sha256 = "1wg4w4q2l7n26ksrdh4rwqmifgfm32n7x29cgdvmmbv5lmilb5hz";
-+    sha256 = "1mqzyp7qwqqyk6jbicgx22svdy2106xwhmhfvdf0vpnmwswcxclb";
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+index 0b37dcf64fcb..40f3e38e506c 100644
+--- a/pkgs/development/compilers/ecl/default.nix
++++ b/pkgs/development/compilers/ecl/default.nix
+@@ -36,6 +36,38 @@ stdenv.mkDerivation {
    };
  
--  patches = [
--    # Backport of two bugfixes (including a segfault):
--    # https://github.com/aleaxit/gmpy/pull/217
--    # https://github.com/aleaxit/gmpy/pull/218
--    (fetchpatch {
--      name = "bugfixes.patch";
--      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/gmpy2/patches/PR217_PR218_conversion_methods.patch?id=b7fbb9a4dac5d6882f6b83a57447dd79ecafb84c";
--      sha256 = "1x3gwvqac36k4ypclxq37fcvi6p790k4xdpm2bj2b3xsvjb80ycz";
--    })
--  ];
--
-   buildInputs = [ gmp mpfr libmpc ];
+   patches = [
++    # https://trac.sagemath.org/ticket/22191#comment:237
++    (fetchurl {
++      name = "ECL_WITH_LISP_FPE.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ecl/patches/ECL_WITH_LISP_FPE.patch?h=9.2";
++      sha256 = "0b194613avcmzr1k9gq725z41wdkg5rsa0q21kdw050iqpprcj1c";
++    })
++
++    # https://gitlab.com/embeddable-common-lisp/ecl/-/merge_requests/1
++    (fetchurl {
++      name = "write_error.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ecl/patches/write_error.patch?h=9.2";
++      sha256 = "1lvdvh77blnxp0zbd27dsbq1ljkb5qblabf1illszn4j7qgq88fh";
++    })
++
++    # Three patches to fix ecl's unicode handling (https://trac.sagemath.org/ticket/30122)
++    (fetchurl {
++      name = "0001-unicode-fix-ecl_string_case-for-non-ascii-characters.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ecl/patches/0001-unicode-fix-ecl_string_case-for-non-ascii-characters.patch?h=9.2";
++      sha256 = "0z8pnhawivrrbg4vz144nr2sz64jxp7764hn6df13bgkz84iqbmk";
++    })
++
++    (fetchurl {
++      name = "0002-cosmetic-fix-some-compiler-warnings.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ecl/patches/0002-cosmetic-fix-some-compiler-warnings.patch?h=9.2";
++      sha256 = "0msx3say9igwr9z5ywnr3gs6vsndnzlx47fmzwzh4l0m274cnia8";
++    })
++
++    (fetchurl {
++      name = "0003-printer-fix-printing-of-symbols-with-non-ascii-names.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ecl/patches/0003-printer-fix-printing-of-symbols-with-non-ascii-names.patch?h=9.2";
++      sha256 = "0ln5dsx6p265fkph3bl5wblgfi3f7frb4jl6v473wz3ibvcx1x9a";
++    })
+   ];
  
-   meta = with stdenv.lib; {
+   configureFlags = [
