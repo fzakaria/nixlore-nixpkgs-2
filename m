@@ -1,65 +1,60 @@
 From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tinyobjloader: init at 1.0.6
-Date: Tue, 01 Dec 2020 04:55:42 +0000
-Message-ID: <105543.patch.1034616282ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.tinyobjloader-py: init at 1.0.6
+Date: Tue, 01 Dec 2020 04:55:43 +0000
+Message-ID: <105543.patch.6f65e5c1ca92@nixpkgs.nixlore.dev>
 In-Reply-To: <105543@nixpkgs.nixlore.dev>
 References: <105543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105543/commits/1034616282ffd5bfc949082c6b2af20a233483ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105543/commits/6f65e5c1ca92704b2ec4dcb39007af27fafc95b0
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/tinyobjloader/default.nix       | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/tinyobjloader/default.nix
+ .../tinyobjloader-py/default.nix              | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinyobjloader-py/default.nix
 
-diff --git a/pkgs/development/libraries/tinyobjloader/default.nix b/pkgs/development/libraries/tinyobjloader/default.nix
+diff --git a/pkgs/development/python-modules/tinyobjloader-py/default.nix b/pkgs/development/python-modules/tinyobjloader-py/default.nix
 new file mode 100644
-index 000000000000..92eb5b3d8f4b
+index 000000000000..3c36dded5ee7
 --- /dev/null
-+++ b/pkgs/development/libraries/tinyobjloader/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
++++ b/pkgs/development/python-modules/tinyobjloader-py/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, pybind11, tinyobjloader }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "tinyobjloader";
-+  version = "1.0.6";
++buildPythonPackage rec {
++  pname = "tinyobjloader-py";
++  inherit (tinyobjloader) version src;
 +
-+  src = fetchFromGitHub {
-+    owner = "tinyobjloader";
-+    repo = "tinyobjloader";
-+    rev = "v${version}";
-+    sha256 = "162168995f4xch7hm3iy6m57r8iqkpzi5x9qh1gsghlxwdxxqbis";
-+  };
++  # Build needs headers from ${src}, setting sourceRoot or fetching from pypi won't work.
++  preConfigure = ''
++    cd python
++  '';
 +
-+  nativeBuildInputs = [ cmake ];
++  buildInputs = [ pybind11 ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/tinyobjloader/tinyobjloader";
-+    description = "Tiny but powerful single file wavefront obj loader";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.ivar ];
-+    platforms = platforms.linux;
++  # No tests are included upstream
++  doCheck = false;
++  pythonImportsCheck = [ "tinyobjloader" ];
++
++  meta = with lib; tinyobjloader.meta // {
++    description = "Python wrapper for the C++ wavefront .obj loader tinyobjloader";
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c7d2fbb6241..cca71399d4fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7671,6 +7671,8 @@ in
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c09db1550038..29f7531026c0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7276,6 +7276,8 @@ in {
  
-   tinyfecvpn = callPackage ../tools/networking/tinyfecvpn {};
+   tinydb = callPackage ../development/python-modules/tinydb { };
  
-+  tinyobjloader = callPackage ../development/libraries/tinyobjloader { };
++  tinyobjloader-py = callPackage ../development/python-modules/tinyobjloader-py { };
 +
-   tinyprog = callPackage ../development/tools/misc/tinyprog { };
+   tiros = callPackage ../development/python-modules/tiros { };
  
-   tinyproxy = callPackage ../tools/networking/tinyproxy {};
+   tissue = callPackage ../development/python-modules/tissue { };
