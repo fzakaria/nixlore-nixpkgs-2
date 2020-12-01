@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.pydicom: 2.0.0 -> 2.1.1
-Date: Tue, 01 Dec 2020 13:49:02 +0000
-Message-ID: <105584.patch.c9a189fdf98d@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.pyee: 7.0.4 -> 8.1.0
+Date: Tue, 01 Dec 2020 13:49:03 +0000
+Message-ID: <105584.patch.883b8ee4ca8b@nixpkgs.nixlore.dev>
 In-Reply-To: <105584@nixpkgs.nixlore.dev>
 References: <105584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/c9a189fdf98d15fcb32b4cfb36d6565113f19b94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105584/commits/883b8ee4ca8b51fbf3f251468ba4dfea7187762f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydicom/default.nix | 4 ++--
+ pkgs/development/python-modules/pyee/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-index e6602ba9da2c..24186c09dcd5 100644
---- a/pkgs/development/python-modules/pydicom/default.nix
-+++ b/pkgs/development/python-modules/pydicom/default.nix
-@@ -10,13 +10,13 @@
- }:
+diff --git a/pkgs/development/python-modules/pyee/default.nix b/pkgs/development/python-modules/pyee/default.nix
+index 0b2f4560d354..3c92dee783ad 100644
+--- a/pkgs/development/python-modules/pyee/default.nix
++++ b/pkgs/development/python-modules/pyee/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "2.0.0";
-+  version = "2.1.1";
-   pname = "pydicom";
-   disabled = isPy27;
+   pname = "pyee";
+-  version = "7.0.4";
++  version = "8.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "594c91f715c415ef439f498351ae68fb770c776fc5aa72f3c87eb500dc2a7470";
-+    sha256 = "72a11086f6a277c1529a552583fde73e03256a912173f15e9bc256e5b28f28f1";
+-    sha256 = "105n8jzw8vy6cm8mm5sm86mwyaqqr8zjh8w9xvcb7hp29p0vrihm";
++    sha256 = "92dacc5bd2bdb8f95aa8dd2585d47ca1c4840e2adb95ccf90034d64f725bfd31";
    };
  
-   propagatedBuildInputs = [ numpy pillow ];
+   buildInputs = [
