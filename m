@@ -1,98 +1,91 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mne-python: init at 0.21.2
-Date: Tue, 01 Dec 2020 19:33:58 +0000
-Message-ID: <105611.patch.05a7ac3b2afc@nixpkgs.nixlore.dev>
-In-Reply-To: <105611@nixpkgs.nixlore.dev>
-References: <105611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream: 0.12.11 -> 0.13.1
+Date: Tue, 01 Dec 2020 19:34:27 +0000
+Message-ID: <105602.c736771329@nixpkgs.nixlore.dev>
+In-Reply-To: <105602@nixpkgs.nixlore.dev>
+References: <105602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105611/commits/05a7ac3b2afcbe8d5fb6b5492201b6c8b3fdcf0c
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105602#issuecomment-736771329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mne-python/default.nix     | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/mne-python/default.nix
+Result of `nixpkgs-review pr 105602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mne-python/default.nix b/pkgs/development/python-modules/mne-python/default.nix
-new file mode 100644
-index 000000000000..84babe171897
---- /dev/null
-+++ b/pkgs/development/python-modules/mne-python/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, isPy27
-+, numpy
-+, scipy
-+, pytestCheckHook
-+, pytestcov
-+, pytest-timeout
-+, h5py
-+, matplotlib
-+, nibabel
-+, pandas
-+, scikitlearn
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mne-python";
-+  version = "0.21.2";
-+
-+  disabled = isPy27;
-+
-+  # PyPI dist insufficient to run tests
-+  src = fetchFromGitHub {
-+    owner = "mne-tools";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "18nfdbkffmxzkkbp3d4w8r2kfi0sxip3hy997d3mx6dy74jc7nmg";
-+  };
-+
-+  propagatedBuildInputs = [ numpy scipy ];
-+
-+  # all tests pass, but Pytest hangs afterwards - probably some thread hasn't terminated
-+  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+    pytestcov
-+    pytest-timeout
-+    h5py
-+    matplotlib
-+    nibabel
-+    pandas
-+    scikitlearn
-+  ];
-+  preCheck = ''
-+    export HOME=$TMP
-+    export MNE_SKIP_TESTING_DATASET_TESTS=true
-+    export MNE_SKIP_NETWORK_TESTS=1
-+  '';
-+
-+  pythonImportsCheck = [ "mne" ];
-+
-+  meta = with lib; {
-+    homepage = "https://mne.tools";
-+    description = "Magnetoencephelography and electroencephalography in Python";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad09b13d6c7d..43c4ad00d216 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3813,6 +3813,8 @@ in {
- 
-   mnemonic = callPackage ../development/python-modules/mnemonic { };
- 
-+  mne-python = callPackage ../development/python-modules/mne-python { };
-+
-   mnist = callPackage ../development/python-modules/mnist { };
- 
-   mocket = callPackage ../development/python-modules/mocket { };
+  4 packages marked as broken and skipped:
+
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- libsForQt512.khotkeys
+- libsForQt512.kmenuedit
+
+  2 packages failed to build:
+
+- glom
+- pantheon.appcenter
+
+  59 packages built:
+
+- appstream
+- bookworm
+- denemo
+- evince (gnome3.evince)
+- gnome3.sushi
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- libsForQt5.appstream-qt (libsForQt515.appstream-qt)
+- plasma5.discover (libsForQt5.discover)
+- plasma5.kde-cli-tools (libsForQt5.kde-cli-tools)
+- plasma5.kdeplasma-addons (libsForQt5.kdeplasma-addons)
+- plasma5.khotkeys (libsForQt5.khotkeys)
+- plasma5.kmenuedit (libsForQt5.kmenuedit)
+- libsForQt5.krohnkite (libsForQt515.krohnkite)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling)
+- plasma5.plasma-desktop (libsForQt5.plasma-desktop)
+- plasma5.plasma-workspace (libsForQt5.plasma-workspace)
+- plasma5.powerdevil (libsForQt5.powerdevil)
+- plasma5.systemsettings (libsForQt5.systemsettings)
+- libsForQt512.appstream-qt
+- libsForQt512.discover
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdeplasma-addons
+- libsForQt512.krohnkite
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt514.appstream-qt
+- libsForQt514.discover
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdeplasma-addons
+- libsForQt514.khotkeys
+- libsForQt514.kmenuedit
+- libsForQt514.krohnkite
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
+- meteo
+- pantheon.elementary-calculator
+- pantheon.elementary-camera
+- pantheon.elementary-code
+- pantheon.elementary-greeter
+- pantheon.elementary-photos
+- pantheon.elementary-terminal
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- pentobi
+- setzer
+- snippetpixie
+- wacomtablet
+
+Already broken on master.
