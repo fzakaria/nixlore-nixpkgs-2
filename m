@@ -1,31 +1,26 @@
-From: "Justus K" <justus.k@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] use ShellSession instead of nix
-Date: Wed, 02 Dec 2020 19:31:58 +0000
-Message-ID: <105725.patch.e02342fa5d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <105725@nixpkgs.nixlore.dev>
-References: <105725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] idevicerestore: Add darwin build support.
+Date: Wed, 02 Dec 2020 19:31:59 +0000
+Message-ID: <105722.rc534428246@nixpkgs.nixlore.dev>
+In-Reply-To: <105722.patch.7319dc20c941@nixpkgs.nixlore.dev>
+References: <105722@nixpkgs.nixlore.dev> <105722.patch.7319dc20c941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105725/commits/e02342fa5d2d1176d37b954ae0f9346e0bb720f9
-X-GitHub-Login: Stupremee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105722#discussion_r534428246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/packages/urxvt.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/idevicerestore/default.nix b/pkgs/tools/misc/idevicerestore/default.nix
+> @@ -31,7 +32,8 @@ stdenv.mkDerivation rec {
+>      # Not listing other dependencies specified in
+>      # https://github.com/libimobiledevice/idevicerestore/blob/8a882038b2b1e022fbd19eaf8bea51006a373c06/README#L20
+>      # because they are inherited `libimobiledevice`.
+> -  ];
+> +  ]
+> +  ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit ];
 
-diff --git a/doc/builders/packages/urxvt.section.md b/doc/builders/packages/urxvt.section.md
-index 1ee7b6e4504c..2d1196d92278 100644
---- a/doc/builders/packages/urxvt.section.md
-+++ b/doc/builders/packages/urxvt.section.md
-@@ -28,7 +28,7 @@ rxvt-unicode.override {
- 
- To get a list of all the plugins available, open the Nix REPL and run
- 
--```nix
-+```ShellSession
- $ nix repl
- :l <nixpkgs>
- map (p: p.name) pkgs.rxvt-unicode.plugins
+```suggestion
+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit ];
+```
