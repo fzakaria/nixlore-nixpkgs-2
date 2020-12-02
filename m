@@ -1,19 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mmtc: init at 0.2.6
-Date: Wed, 02 Dec 2020 18:01:46 +0000
-Message-ID: <105702.c737398379@nixpkgs.nixlore.dev>
-In-Reply-To: <105702@nixpkgs.nixlore.dev>
-References: <105702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel-watcher: 0.13.1 -> 0.14.0
+Date: Wed, 02 Dec 2020 18:12:21 +0000
+Message-ID: <105669.c737404252@nixpkgs.nixlore.dev>
+In-Reply-To: <105669@nixpkgs.nixlore.dev>
+References: <105669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105702#issuecomment-737398379
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105669#issuecomment-737404252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg didn't seem to like it. 
+Result of `nixpkgs-review pr 105669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> This PR does not cleanly list package outputs after merging.
+  1 package built:
 
-What does it mean? What can I do to fix it?
+- bazel-watcher
