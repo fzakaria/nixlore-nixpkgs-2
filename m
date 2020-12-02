@@ -1,17 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 19.03.13 -> 19.03.14
-Date: Wed, 02 Dec 2020 07:02:05 +0000
-Message-ID: <105653.r542545286@nixpkgs.nixlore.dev>
-In-Reply-To: <105653@nixpkgs.nixlore.dev>
-References: <105653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 7.4.0 -> 7.4.1
+Date: Wed, 02 Dec 2020 07:04:55 +0000
+Message-ID: <105652.r542546512@nixpkgs.nixlore.dev>
+In-Reply-To: <105652@nixpkgs.nixlore.dev>
+References: <105652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105653#pullrequestreview-542545286
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105652#pullrequestreview-542546512
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+LGTM
+
+Result of nixpkgs-review pr 105652 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- gitkraken
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
