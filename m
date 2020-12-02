@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set DynamicUser=true for hoogle
-Date: Wed, 02 Dec 2020 11:58:11 +0000
-Message-ID: <102076.merged.1606910291@nixpkgs.nixlore.dev>
-In-Reply-To: <102076@nixpkgs.nixlore.dev>
-References: <102076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
+Date: Wed, 02 Dec 2020 22:41:48 +0000
+Message-ID: <102355.c737539964@nixpkgs.nixlore.dev>
+In-Reply-To: <102355@nixpkgs.nixlore.dev>
+References: <102355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#issuecomment-737539964
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2526f2272376a9c2cca6db1d83ae9616c5e518af.
+This needed another rebase apparently.
+
+@Mic92 what's your take on this? Should we let this cook in staging a bit? I ran a bunch of tests, but can't rebuild the world ;-)
