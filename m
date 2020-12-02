@@ -1,28 +1,34 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [20.09] Network does not work (only ipv4)
-Date: Wed, 02 Dec 2020 10:05:40 +0000
-Message-ID: <105678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.11.1 -> 1.12.0
+Date: Wed, 02 Dec 2020 10:08:32 +0000
+Message-ID: <105679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105678
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105679
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
 
-After updating my (netcup) VPS to 20.09 and rebooting, everything worked but IPv4. I don't know why, the logs did not indicate anything suspicious. A simple `ping -4 8.8.8.8` resulted in `network is unreachable`, a IPv6 ping worked (`ping heise.de` for example).
+###### Motivation for this change
 
-I'm not sure how to debug this.
+https://github.com/syncthing/syncthing/releases/tag/v1.12.0
 
-**To Reproduce**
+###### Things done
 
-Boot a 20.09 on a VPS at netcup? Maybe?
-
-**Expected behavior**
-
-IPv4 should work.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/105678
+GitHub: https://github.com/NixOS/nixpkgs/pull/105679
+base-commit: b0a0f710d1d34a9d32137060f1d9bc2eee62cc6e
