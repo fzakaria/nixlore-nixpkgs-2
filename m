@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttpd: 1.4.55 -> 1.4.56
-Date: Wed, 02 Dec 2020 23:13:49 +0000
-Message-ID: <105701.c737552512@nixpkgs.nixlore.dev>
-In-Reply-To: <105701@nixpkgs.nixlore.dev>
-References: <105701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ircstates: 0.11.5 -> 0.11.6; python3Packages.ircrobots: 0.3.5 -> 0.3.6
+Date: Wed, 02 Dec 2020 23:14:31 +0000
+Message-ID: <105703.c737552769@nixpkgs.nixlore.dev>
+In-Reply-To: <105703@nixpkgs.nixlore.dev>
+References: <105703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105701#issuecomment-737552512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105703#issuecomment-737552769
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 105703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  1 package failed to build:
 
-- lighttpd
+- python39Packages.ircrobots
+
+  5 packages built:
+
+- python37Packages.ircrobots
+- python37Packages.ircstates
+- python38Packages.ircrobots
+- python38Packages.ircstates
+- python39Packages.ircstates
