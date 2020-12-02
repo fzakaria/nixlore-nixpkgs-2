@@ -1,81 +1,98 @@
 From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.daemonocle: init at 1.0.2
-Date: Wed, 02 Dec 2020 17:21:01 +0000
-Message-ID: <105715.patch.799cfd954519@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dyndnsc: init at 0.5.1
+Date: Wed, 02 Dec 2020 17:21:02 +0000
+Message-ID: <105715.patch.b0d6df575c32@nixpkgs.nixlore.dev>
 In-Reply-To: <105715@nixpkgs.nixlore.dev>
 References: <105715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105715/commits/799cfd954519843dccfd656a5732200e62846168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105715/commits/b0d6df575c32f8cebd352c342657e1928648bdf4
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/daemonocle/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/daemonocle/default.nix
+ .../networking/dyndns/dyndnsc/default.nix     | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/networking/dyndns/dyndnsc/default.nix
 
-diff --git a/pkgs/development/python-modules/daemonocle/default.nix b/pkgs/development/python-modules/daemonocle/default.nix
+diff --git a/pkgs/applications/networking/dyndns/dyndnsc/default.nix b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
 new file mode 100644
-index 000000000000..ac470b83f7b2
+index 000000000000..65d463057416
 --- /dev/null
-+++ b/pkgs/development/python-modules/daemonocle/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, click
-+, psutil
-+, pytestCheckHook
-+}:
++++ b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
+@@ -0,0 +1,59 @@
++{ stdenv, lib, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "daemonocle";
-+  version = "1.0.2";
++python3Packages.buildPythonApplication rec {
++  pname = "dyndnsc";
++  version = "0.5.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "jnrbsn";
-+    repo = "daemonocle";
-+    rev = "v${version}";
-+    hash = "sha256-kDCbosXTIffuCzHcReXhiW4YPbxDW3OPnTbMC/EGJrM=";
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    hash = "sha256-Sy6U0XhIQ9mPmznmWKqoyqE34vaE84fwlivouaF7Dd0=";
 +  };
 +
-+  propagatedBuildInputs = [ click psutil ];
-+  checkInputs = [ pytestCheckHook ];
++  postPatch = ''
++    substituteInPlace setup.py --replace "bottle==" "bottle>="
++  '';
 +
-+  # One third of the tests fail on the sandbox with
-+  # "psutil.NoSuchProcess: no process found with pid 0".
-+  doCheck = false;
-+  disabledTests = [ "sudo" ];
-+  pythonImportsCheck = [ "daemonocle" ];
++  nativeBuildInputs = with python3Packages; [ pytestrunner ];
++  propagatedBuildInputs = with python3Packages; [
++    daemonocle
++    dnspython
++    netifaces
++    requests
++    setuptools
++  ];
++  checkInputs = with python3Packages; [ bottle pytestCheckHook ];
++
++  disabledTests = [
++    # dnswanip connects to an external server to discover the
++    # machine's IP address.
++    "dnswanip"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # The tests that spawn a server using Bottle cannot be run on
++    # macOS or Windows as the default multiprocessing start method
++    # on those platforms is 'spawn', which requires the code to be
++    # run to be picklable, which this code isn't.
++    # Additionaly, other start methods are unsafe and prone to failure
++    # on macOS; see https://bugs.python.org/issue33725.
++    "BottleServer"
++  ];
++  # Allow tests that bind or connect to localhost on macOS.
++  __darwinAllowLocalNetworking = true;
 +
 +  meta = with lib; {
-+    description = "A Python library for creating super fancy Unix daemons";
++    description = "Dynamic DNS update client with support for multiple protocols";
 +    longDescription = ''
-+      daemonocle is a library for creating your own Unix-style daemons
-+      written in Python.  It solves many problems that other daemon
-+      libraries have and provides some really useful features you don't
-+      often see in other daemons.
++      Dyndnsc is a command line client for sending updates to Dynamic
++      DNS (DDNS, DynDNS) services.  It supports multiple protocols and
++      services, and it has native support for IPv6.  The configuration
++      file allows using foreign, but compatible services.  Dyndnsc
++      ships many different IP detection mechanisms, support for
++      configuring multiple services in one place and it has a daemon
++      mode for running unattended.  It has a plugin system to provide
++      external notification services.
 +    '';
-+    homepage = "https://github.com/jnrbsn/daemonocle";
++    homepage = "https://github.com/infothrill/python-dyndnsc";
 +    license = licenses.mit;
-+    maintainers = [ maintainers.AluisioASG ];
++    maintainers = with maintainers; [ AluisioASG ];
 +    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 500ed5a252c4..594209b344d9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1452,6 +1452,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4420d2f0bc96..c36c6236a6d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2037,6 +2037,8 @@ in
  
-   daemonize = callPackage ../development/python-modules/daemonize { };
+   dyncall = callPackage ../development/libraries/dyncall { };
  
-+  daemonocle = callPackage ../development/python-modules/daemonocle { };
++  dyndnsc = callPackage ../applications/networking/dyndns/dyndnsc { };
 +
-   daphne = callPackage ../development/python-modules/daphne { };
+   earlyoom = callPackage ../os-specific/linux/earlyoom { };
  
-   darcsver = callPackage ../development/python-modules/darcsver { };
+   EBTKS = callPackage ../development/libraries/science/biology/EBTKS { };
