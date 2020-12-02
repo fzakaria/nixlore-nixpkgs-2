@@ -1,40 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfprint: 1.90.3 -> 1.90.4
-Date: Wed, 02 Dec 2020 15:38:13 +0000
-Message-ID: <105705.patch.b4517f9f4180@nixpkgs.nixlore.dev>
-In-Reply-To: <105705@nixpkgs.nixlore.dev>
-References: <105705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cfn-lint: 0.35.1 -> 0.42.0
+Date: Wed, 02 Dec 2020 15:42:56 +0000
+Message-ID: <105658.rc534268887@nixpkgs.nixlore.dev>
+In-Reply-To: <105658.rc534050263@nixpkgs.nixlore.dev>
+References: <105658@nixpkgs.nixlore.dev> <105658.rc534050263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105705/commits/b4517f9f41803cf5e1809b8c888d4e6cabb4bc3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105658#discussion_r534268887
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+> @@ -64,8 +58,8 @@ buildPythonPackage rec {
+>      "cfnlint.transform"
+>    ];
+>  
+> -  checkInputs = [ pytestCheckHook mock pydot ];
+> -  preCheck = "export PATH=$out/bin:$PATH";
+> +  # checkPhase collects 0 tests, then fails after running the empty test suite.
 
-diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-index cc4e7dfefeef..469633afb10c 100644
---- a/pkgs/development/libraries/libfprint/default.nix
-+++ b/pkgs/development/libraries/libfprint/default.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfprint";
--  version = "1.90.3";
-+  version = "1.90.4";
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchFromGitLab {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     owner = "libfprint";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1fs0qrfrqnvc6kcsg81l5p89n8jnsx9dr1pzxpb8ghwas8c9v52i";
-+    sha256 = "0grhck0h29i7hm7npvby7pn7wdc446kv0r4mkpbssp46lqbjb96b";
-   };
- 
-   nativeBuildInputs = [
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
