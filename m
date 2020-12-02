@@ -1,33 +1,32 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/docker-tools.nix: "Fix" format
-Date: Wed, 02 Dec 2020 07:05:30 +0000
-Message-ID: <105662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/docker-tools.nix: Fix format
+Date: Wed, 02 Dec 2020 07:05:31 +0000
+Message-ID: <105662.patch.67650f71cdbd@nixpkgs.nixlore.dev>
+In-Reply-To: <105662@nixpkgs.nixlore.dev>
+References: <105662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105662/commits/67650f71cdbddbd694cec49772042fdc32c7c15d
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-docker-tools test hasn't been running for a while due to a formatting error.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105662
-base-commit: d14c0d0b6b97727247bfa596fdba1c02fdf177e9
+ nixos/tests/docker-tools.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 8e0e82d64cc7..3d1e39a379c1 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -117,7 +117,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         )
+         docker.wait_until_succeeds("curl -f http://localhost:8000/")
+         docker.succeed(
+-            "docker rm --force nginx", "docker rmi '${examples.nginx.imageName}'",
++            "docker rm --force nginx",
++            "docker rmi '${examples.nginx.imageName}'",
+         )
+ 
+     with subtest("A pulled image can be used as base image"):
