@@ -1,66 +1,68 @@
 From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] symbiflow-fasm: init at 0.0-47-g4857dde
-Date: Wed, 02 Dec 2020 15:55:48 +0000
-Message-ID: <105709.patch.895b6b58b0e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] prjxray-tools: init at 0.1-2676-gac8d30e3
+Date: Wed, 02 Dec 2020 15:55:49 +0000
+Message-ID: <105709.patch.a7d6c39c3c7b@nixpkgs.nixlore.dev>
 In-Reply-To: <105709@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/895b6b58b0e097b4dc7b26ceea8996f1bd46dde3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/a7d6c39c3c7b0f8a678d4efed882c842ec38d4f1
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/symbiflow-fasm/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/symbiflow-fasm/default.nix
+ .../compilers/prjxray-tools/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/compilers/prjxray-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/symbiflow-fasm/default.nix b/pkgs/development/python-modules/symbiflow-fasm/default.nix
+diff --git a/pkgs/development/compilers/prjxray-tools/default.nix b/pkgs/development/compilers/prjxray-tools/default.nix
 new file mode 100644
-index 000000000000..609987441ea6
+index 000000000000..652b5458a75e
 --- /dev/null
-+++ b/pkgs/development/python-modules/symbiflow-fasm/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/compilers/prjxray-tools/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
-+, pkgs
 +, fetchFromGitHub
-+, buildPythonPackage
-+, textx
++, cmake
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "symbiflow-fasm";
-+  version = "0.0.1-g4857dde";
++stdenv.mkDerivation rec {
++  pname   = "prjxray-tools";
++  version = "0.1-2676-gac8d30e3";
 +
 +  src = fetchFromGitHub {
-+    owner = "SymbiFlow";
-+    repo = "fasm";
-+    rev = "4857dde757edd88688c2faf808774d85bdbe3900";
-+    sha256 = "1za7f8slf8wvp1mfbfc3vdv61115p49k0vwngs4db6ips1qg1435";
++    owner  = "SymbiFlow";
++    repo   = "prjxray";
++    fetchSubmodules = true;
++    rev    = "ac8d30e3fe2029122408888d2313844b3e0c265b";
++    sha256 = "1ag7dk12hdhip821crwinncp8vgyzs0r85l1h2vbgn61lnxc7f4h";
 +  };
 +
-+  propagatedBuildInputs = [ textx ];
++  nativeBuildInputs = [ cmake ];
++
++  doCheck = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "FPGA Assembly (FASM) Parser and Generation library";
-+    homepage = "https://github.com/SymbiFlow/fasm";
-+    license = licenses.isc;
++    description = "Documenting the Xilinx 7-series bit-stream format";
++    homepage    = "https://github.com/SymbiFlow/prjxray";
++    license     = licenses.isc;
++    platforms   = platforms.all;
 +    maintainers = with maintainers; [ mcaju ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ac162410dd5..0fdea4d9d1b3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7296,6 +7296,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0800c89aa146..ea0241d17d5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10785,6 +10785,8 @@ in
+   polyml56 = callPackage ../development/compilers/polyml/5.6.nix { };
+   polyml57 = callPackage ../development/compilers/polyml/5.7.nix { };
  
-   sybil = callPackage ../development/python-modules/sybil { };
- 
-+  symbiflow-fasm = callPackage ../development/python-modules/symbiflow-fasm { };
++  prjxray-tools = callPackage ../development/compilers/prjxray-tools { };
 +
-   symengine = callPackage ../development/python-modules/symengine { symengine = pkgs.symengine; };
- 
-   sympy = if isPy3k then
+   pure = callPackage ../development/interpreters/pure {
+     /*llvm = llvm_35;*/
+   };
