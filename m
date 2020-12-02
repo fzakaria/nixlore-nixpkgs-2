@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] staticjinja: enable tests; lift to top level
-Date: Wed, 02 Dec 2020 15:04:36 +0000
-Message-ID: <104401.c737287090@nixpkgs.nixlore.dev>
-In-Reply-To: <104401@nixpkgs.nixlore.dev>
-References: <104401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] aliases: rfkill is replaced by utillinux, not util-linux
+Date: Wed, 02 Dec 2020 15:15:57 +0000
+Message-ID: <104079.c737294535@nixpkgs.nixlore.dev>
+In-Reply-To: <104079@nixpkgs.nixlore.dev>
+References: <104079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104401#issuecomment-737287090
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104079#issuecomment-737294535
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends. If you don't have to load external data (ex. for building simple sites, or for prototyping or reworking a bunch of existing pages) it's surprisingly powerful. If you prefer I can remove the second commit though.
+Wrong branch. `release-20.09` is what you're looking for.
