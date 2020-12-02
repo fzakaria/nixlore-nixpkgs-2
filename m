@@ -1,31 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SamirHafez" <SamirHafez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.11.1 -> 1.12.0
-Date: Wed, 02 Dec 2020 15:34:28 +0000
-Message-ID: <105679.r542959494@nixpkgs.nixlore.dev>
-In-Reply-To: <105679@nixpkgs.nixlore.dev>
-References: <105679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.20.5.3600-47c0d9038 -> 1.21.0.3711-b509cc236
+Date: Wed, 02 Dec 2020 15:37:55 +0000
+Message-ID: <105691.c737309526@nixpkgs.nixlore.dev>
+In-Reply-To: <105691@nixpkgs.nixlore.dev>
+References: <105691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105679#pullrequestreview-542959494
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105691#issuecomment-737309526
+X-GitHub-Login: SamirHafez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> works on my system, thank you @SamirHafez!
 
-LGTM
-
-tests pass
-```
-https://github.com/NixOS/nixpkgs/pull/105679
-5 packages built:
-qsyncthingtray syncthing syncthing-cli syncthing-discovery syncthing-relay
-
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-105679-1/shell.nix
-
-[nix-shell:~/.cache/nixpkgs-review/pr-105679-1]$ nix build -f ./nixpkgs/ nixosTests.syncthing
-[47 built, 9 copied (265.9 MiB), 21.2 MiB DL]
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Hopefully with the `aarch64` support and the `updateScript` I can finally keep my raspberry pi 4 Plex up to date without custom derivations :rofl:
