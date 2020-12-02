@@ -1,30 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetch-kde-qt.sh: support current layout of download.kde.org
-Date: Wed, 02 Dec 2020 09:21:26 +0000
-Message-ID: <104684.c737102611@nixpkgs.nixlore.dev>
-In-Reply-To: <104684@nixpkgs.nixlore.dev>
-References: <104684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 4.2.0
+Date: Wed, 02 Dec 2020 09:25:27 +0000
+Message-ID: <104735.c737104831@nixpkgs.nixlore.dev>
+In-Reply-To: <104735@nixpkgs.nixlore.dev>
+References: <104735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-737102611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104735#issuecomment-737104831
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 (don't know if you're the right one to ask)
+> @SuperSandro2000 Yeah, I am working on it. Sadly running `generate.sh` script (on my machine at least) is pretty slow...
 
-I can definitely merge it and as it is not something bootstrap, stdenv or other very crucial parts I feel comfortable when it works.
-
-But I found another bug:
-
-```
-FINISHED --2020-12-02 10:18:34--
-Total wall clock time: 3m 37s
-Downloaded: 101 files, 888K in 0.3s (3.41 MB/s)
---2020-12-02 10:18:34--  https://download.kde.org/kde/ftp/stable/frameworks/5.73/portingAids/kxmlrpcclient-5.73.0.tar.xz.mirrorlist
-Resolving download.kde.org (download.kde.org)... 168.119.32.158, 2a01:4f8:242:1ed5::3
-Connecting to download.kde.org (download.kde.org)|168.119.32.158|:443... connected.
-HTTP request sent, awaiting response... 404 Not Found
-2020-12-02 10:18:35 ERROR 404: Not Found
-```
+It does a lot of network requests. I can also run it and merge it in a few hours after it.
