@@ -1,36 +1,34 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqldiff, sqlite-analyzer: 3.33.0 -> 3.34.0
-Date: Wed, 02 Dec 2020 08:42:06 +0000
-Message-ID: <105670.patch.170538347d08@nixpkgs.nixlore.dev>
-In-Reply-To: <105670@nixpkgs.nixlore.dev>
-References: <105670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite-analyzer: remove separate file
+Date: Wed, 02 Dec 2020 08:42:08 +0000
+Message-ID: <105671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105670/commits/170538347d08a7e3724f698fef955818e7dc9446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105671
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/tools.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Moved to a shared package with sqldiff in:
+e714798f27be8a48a0712baf2b150f0e1c7ceeb9
 
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 3ac1f617862e..0eb913adb3b9 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,11 +4,11 @@ let
-   archiveVersion = import ./archive-version.nix stdenv.lib;
-   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.33.0";
-+    version = "3.34.0";
- 
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2020/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "1f09srlrmcab1sf8j2d89s2kvknlbxk7mbsiwpndw9mall27dgwh";
-+      sha256 = "0giklai05shqalj1wwadi9hg5dx6vff8nrblqh9xxljnrq701hm5";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105671
+base-commit: 1963b5cd83891a45adeea6b5fb18138c76a1acaf
