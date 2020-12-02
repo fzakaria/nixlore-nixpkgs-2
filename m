@@ -1,28 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetch-kde-qt.sh: support current layout of download.kde.org
-Date: Wed, 02 Dec 2020 09:15:42 +0000
-Message-ID: <104684.c737099565@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2020 09:21:26 +0000
+Message-ID: <104684.c737102611@nixpkgs.nixlore.dev>
 In-Reply-To: <104684@nixpkgs.nixlore.dev>
 References: <104684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-737099565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-737102611
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you do not supply $1 you get the following:
+> @SuperSandro2000 (don't know if you're the right one to ask)
+
+I can definitely merge it and as it is not something bootstrap, stdenv or other very crucial parts I feel comfortable when it works.
+
+But I found another bug:
 
 ```
-./maintainers/scripts/fetch-kde-qt.sh
-these paths will be fetched (0.63 MiB download, 3.09 MiB unpacked):
-  /nix/store/xax35k4di9hxm0xsim0lbfdsami32dip-wget-1.20.3
-copying path '/nix/store/xax35k4di9hxm0xsim0lbfdsami32dip-wget-1.20.3' from 'https://cache.nixos.org'...
-./maintainers/scripts/fetch-kde-qt.sh: line 7: $1: unbound variable
+FINISHED --2020-12-02 10:18:34--
+Total wall clock time: 3m 37s
+Downloaded: 101 files, 888K in 0.3s (3.41 MB/s)
+--2020-12-02 10:18:34--  https://download.kde.org/kde/ftp/stable/frameworks/5.73/portingAids/kxmlrpcclient-5.73.0.tar.xz.mirrorlist
+Resolving download.kde.org (download.kde.org)... 168.119.32.158, 2a01:4f8:242:1ed5::3
+Connecting to download.kde.org (download.kde.org)|168.119.32.158|:443... connected.
+HTTP request sent, awaiting response... 404 Not Found
+2020-12-02 10:18:35 ERROR 404: Not Found
 ```
-
-
-Can you default this to ``--help`` and add an usage example there?
-
-Something like eg ``./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/kde-frameworks/`` is totally fine.
