@@ -1,36 +1,54 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
-Date: Wed, 02 Dec 2020 11:42:24 +0000
-Message-ID: <104889.c737178213@nixpkgs.nixlore.dev>
-In-Reply-To: <104889@nixpkgs.nixlore.dev>
-References: <104889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 4.2.0
+Date: Wed, 02 Dec 2020 11:49:15 +0000
+Message-ID: <104735.c737181232@nixpkgs.nixlore.dev>
+In-Reply-To: <104735@nixpkgs.nixlore.dev>
+References: <104735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#issuecomment-737178213
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104735#issuecomment-737181232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the meantime, I have pushed a new iteration with fetches the current tip of his `master` branch, and while it makes integration easier, I don't have high hopes wrt. tests—as I just saw it (sporadically) fail `t/35_log.t` on my workstation.
+Result of `nixpkgs-review pr 104735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hey @ztzg  !
+  2 packages failed to build:
 
-- Something like `preCheck = "rm t/35_log.t";` is imho preferable to `doCheck=false;`, if possible, so we have a way of catching issues when there are updates to perl or dependencies.
+- iosevka
+- lumo
 
-- Fetching from `https://github.com/mark-5/p5-net-zookeeper` looks legit to me, it is referenced from `https://metacpan.org/pod/Net::ZooKeeper`.
+  29 packages built:
 
-- It would be great to include tests for `perlPackages.NetZooKeeper` against a zookeeper instance in nixos/tests/zookeeper.nix too, I'm not familiar with ZooKeeper but have created a  test code snippet  that can be added if you like, otherwise I can do a separate PR once this is one is merged.
+- antora
+- castnow
+- emojione
+- epgstation
+- fast-cli
+- flood
+- gtop
+- image_optim
+- joplin
+- mirakurun
+- netlify-cli
+- pm2
+- postcss-cli
+- redoc-cli
+- ripcord
+- twemoji-color-font
+- vimPlugins.coc-lists
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tabnine
+- vimPlugins.coc-vetur
+- vimPlugins.coc-yaml
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
+- yaml-language-server
 
-```
-let
-  perlEnv = pkgs.perl.withPackages (p: [p.NetZooKeeper]);
-
-...
-
-    server.wait_until_succeeds(
-        "${perlEnv}/bin/perl -E 'use Net::ZooKeeper qw(:acls); $z=Net::ZooKeeper->new(q(localhost:2181));$z->create(qw(/perl foo acl), ZOO_OPEN_ACL_UNSAFE) || die $z->get_error()'"
-    )
-
-
-```
+The failed builds timed out for me.
