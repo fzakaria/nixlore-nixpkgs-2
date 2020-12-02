@@ -1,27 +1,16 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
-Date: Wed, 02 Dec 2020 21:14:29 +0000
-Message-ID: <105362.rc534485502@nixpkgs.nixlore.dev>
-In-Reply-To: <105362.rc532272934@nixpkgs.nixlore.dev>
-References: <105362@nixpkgs.nixlore.dev> <105362.rc532272934@nixpkgs.nixlore.dev>
+Subject: Re: Convert Shell-Helpers from Docbook to CommonMark
+Date: Wed, 02 Dec 2020 21:19:39 +0000
+Message-ID: <105261.c737502103@nixpkgs.nixlore.dev>
+In-Reply-To: <105261@nixpkgs.nixlore.dev>
+References: <105261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362#discussion_r534485502
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105261#issuecomment-737502103
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -65,38 +92,81 @@ in {
-> [...]
-> +        load-module libpipewire-module-access
-> +        load-module libpipewire-module-adapter
-> +        load-module libpipewire-module-link-factory
-> +        load-module libpipewire-module-session-manager
-> +
-> +        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
-> +
-> +        exec ${cfg.package}/bin/pipewire-media-session ${lib.concatStringsSep " " cfg.mediaSessionExtraArguments}
-
-Ok, I've added the `sessionManager` and `sessionManagerArguments` options.  But yes, wireplumber support won't be as easy as setting `sessionManager`; it needs its own configuration file.
+Done! 
+https://github.com/NixOS/nixpkgs/pull/105648
