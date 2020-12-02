@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boolector: enable darwin build
-Date: Wed, 02 Dec 2020 09:19:55 +0000
-Message-ID: <100750.merged.1606900795@nixpkgs.nixlore.dev>
-In-Reply-To: <100750@nixpkgs.nixlore.dev>
-References: <100750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Startx improvements
+Date: Wed, 02 Dec 2020 11:29:15 +0000
+Message-ID: <100774.c737172004@nixpkgs.nixlore.dev>
+In-Reply-To: <100774@nixpkgs.nixlore.dev>
+References: <100774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100750
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-737172004
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ae8a4fcfa8067043c80d11d59cc719dc35d1fd.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
