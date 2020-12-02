@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 1.6.5 -> 1.6.6
-Date: Wed, 02 Dec 2020 19:48:27 +0000
-Message-ID: <105642.c737456144@nixpkgs.nixlore.dev>
-In-Reply-To: <105642@nixpkgs.nixlore.dev>
-References: <105642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setuptools: stable file ordering for sdist
+Date: Wed, 02 Dec 2020 19:49:51 +0000
+Message-ID: <105680.c737456868@nixpkgs.nixlore.dev>
+In-Reply-To: <105680@nixpkgs.nixlore.dev>
+References: <105680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105642#issuecomment-737456144
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105680#issuecomment-737456868
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105642` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> SOURCE_DATE_EPOCH is not set in the nix-shell environment so we could rely on that to conditionally activate both flags.
 
-  1 package built:
-
-- fluent-bit
+Then `IN_NIX_SHELL` is better I think. Ugly though. With these kind of hacks it makes more sense to make the whole setuphook machinery optional when `IN_NIX_SHELL`, which of course defies the point when you want a build environment.
