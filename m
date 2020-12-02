@@ -1,75 +1,66 @@
 From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] textx: init at 2.2.0
-Date: Wed, 02 Dec 2020 15:55:47 +0000
-Message-ID: <105709.patch.a9d3237b5da1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] symbiflow-fasm: init at 0.0-47-g4857dde
+Date: Wed, 02 Dec 2020 15:55:48 +0000
+Message-ID: <105709.patch.895b6b58b0e0@nixpkgs.nixlore.dev>
 In-Reply-To: <105709@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/a9d3237b5da1d11da8143502ce3ea7f6bb503d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/895b6b58b0e097b4dc7b26ceea8996f1bd46dde3
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/textx/default.nix          | 36 +++++++++++++++++++
+ .../python-modules/symbiflow-fasm/default.nix | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/textx/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/symbiflow-fasm/default.nix
 
-diff --git a/pkgs/development/python-modules/textx/default.nix b/pkgs/development/python-modules/textx/default.nix
+diff --git a/pkgs/development/python-modules/symbiflow-fasm/default.nix b/pkgs/development/python-modules/symbiflow-fasm/default.nix
 new file mode 100644
-index 000000000000..07c568b87d48
+index 000000000000..609987441ea6
 --- /dev/null
-+++ b/pkgs/development/python-modules/textx/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/symbiflow-fasm/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
++, pkgs
++, fetchFromGitHub
 +, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, arpeggio
-+, click
-+, jinja2
++, textx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "textX";
-+  version = "2.2.0";
++  pname = "symbiflow-fasm";
++  version = "0.0.1-g4857dde";
 +
-+  src = fetchPypi {
-+    inherit pname;
-+    inherit version;
-+    sha256 = "00mwd588ms96qp27m5vpjkzk30wfw53hnmv8y77slxca8lw9vq82";
++  src = fetchFromGitHub {
++    owner = "SymbiFlow";
++    repo = "fasm";
++    rev = "4857dde757edd88688c2faf808774d85bdbe3900";
++    sha256 = "1za7f8slf8wvp1mfbfc3vdv61115p49k0vwngs4db6ips1qg1435";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "tests/functional" ];
-+
-+  propagatedBuildInputs = [
-+    arpeggio
-+    click
-+    jinja2
-+  ];
++  propagatedBuildInputs = [ textx ];
 +
 +  meta = with stdenv.lib; {
-+    description = "textX is a meta-language for building Domain-Specific Languages (DSLs) in Python";
-+    homepage = "https://textx.github.io";
-+    license = licenses.mit;
++    description = "FPGA Assembly (FASM) Parser and Generation library";
++    homepage = "https://github.com/SymbiFlow/fasm";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ mcaju ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 469f027270f1..2ac162410dd5 100644
+index 2ac162410dd5..0fdea4d9d1b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7429,6 +7429,8 @@ in {
+@@ -7296,6 +7296,8 @@ in {
  
-   textfsm = callPackage ../development/python-modules/textfsm { };
+   sybil = callPackage ../development/python-modules/sybil { };
  
-+  textx = callPackage ../development/python-modules/textx { };
++  symbiflow-fasm = callPackage ../development/python-modules/symbiflow-fasm { };
 +
-   testpath = callPackage ../development/python-modules/testpath { };
+   symengine = callPackage ../development/python-modules/symengine { symengine = pkgs.symengine; };
  
-   testrepository = callPackage ../development/python-modules/testrepository { };
+   sympy = if isPy3k then
