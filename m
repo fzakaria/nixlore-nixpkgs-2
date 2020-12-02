@@ -1,18 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update openrazer from v2.8.0 to v2.9.0 and solve #105576
-Date: Wed, 02 Dec 2020 14:41:24 +0000
-Message-ID: <105695.c737271949@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2020 14:41:53 +0000
+Message-ID: <105695.merged.1606920113@nixpkgs.nixlore.dev>
 In-Reply-To: <105695@nixpkgs.nixlore.dev>
 References: <105695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105695#issuecomment-737271949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105695
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$ nixpkgs-review pr 105695`
-
-23 packages built:
-linuxPackages-libre.openrazer linuxPackages.openrazer linuxPackages_4_14.openrazer linuxPackages_4_19.openrazer linuxPackages_4_4.openrazer linuxPackages_4_9.openrazer linuxPackages_5_8.openrazer linuxPackages_5_9.openrazer linuxPackages_hardened.openrazer linuxPackages_latest-libre.openrazer linuxPackages_latest_hardened.openrazer linuxPackages_latest_xen_dom0.openrazer linuxPackages_latest_xen_dom0_hardened.openrazer linuxPackages_testing_bcachefs.openrazer linuxPackages_xen_dom0.openrazer linuxPackages_xen_dom0_hardened.openrazer linuxPackages_zen.openrazer openrazer-daemon python37Packages.openrazer python37Packages.openrazer-daemon python38Packages.openrazer python39Packages.openrazer python39Packages.openrazer-daemon
+Merged into master as 5e402a3ab9beaf0dc3f5cdd7aa4a86bc90306bb8.
