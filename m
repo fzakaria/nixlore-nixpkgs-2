@@ -1,19 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Wed, 02 Dec 2020 13:22:10 +0000
-Message-ID: <100774.c737226675@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marker: init at 2020.04.04
+Date: Wed, 02 Dec 2020 21:32:57 +0000
+Message-ID: <100653.c737509078@nixpkgs.nixlore.dev>
+In-Reply-To: <100653@nixpkgs.nixlore.dev>
+References: <100653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-737226675
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-737509078
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sucessfully ran i3 with startx and the NixOS test still works too. I also tested running X as root.
+[The most recent maintainers wiki entry says we should probably hold off on backporting the package.](https://gist.github.com/grahamc/c60578c6e6928043d29a427361634df6#what-to-backport)
 
-Since this requires a rebuild of all Xorg dependent software, I didn't test much further but I could do that now.
+Adding a new channel to nix-env install packages is super easy, though:
 
-Is there a specific scenario you would like to see tested?
+```
+nix-channel --add https://nixos.org/channels/nixpkgs-unstable unstable
+nix-env -iA unstable.marker
+```
+
+And that should do it. You don't even need to be root.
