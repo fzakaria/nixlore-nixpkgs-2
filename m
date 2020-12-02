@@ -1,66 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libslirp: 4.3.1 -> 4.4.0
-Date: Wed, 02 Dec 2020 20:16:36 +0000
-Message-ID: <105730.patch.1be78b23d088@nixpkgs.nixlore.dev>
-In-Reply-To: <105730@nixpkgs.nixlore.dev>
-References: <105730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update openrazer from v2.8.0 to v2.9.0 and solve #105576
+Date: Wed, 02 Dec 2020 20:19:53 +0000
+Message-ID: <105695.c737472290@nixpkgs.nixlore.dev>
+In-Reply-To: <105695@nixpkgs.nixlore.dev>
+References: <105695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105730/commits/1be78b23d088855fa488740a169fa1713d7a4e35
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105695#issuecomment-737472290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/slirp/libslirp/-/releases/v4.4.0
----
- pkgs/development/libraries/libslirp/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+> `$ nixpkgs-review pr 105695`
+> 
+> 23 packages built:
+> linuxPackages-libre.openrazer linuxPackages.openrazer linuxPackages_4_14.openrazer linuxPackages_4_19.openrazer linuxPackages_4_4.openrazer linuxPackages_4_9.openrazer linuxPackages_5_8.openrazer linuxPackages_5_9.openrazer linuxPackages_hardened.openrazer linuxPackages_latest-libre.openrazer linuxPackages_latest_hardened.openrazer linuxPackages_latest_xen_dom0.openrazer linuxPackages_latest_xen_dom0_hardened.openrazer linuxPackages_testing_bcachefs.openrazer linuxPackages_xen_dom0.openrazer linuxPackages_xen_dom0_hardened.openrazer linuxPackages_zen.openrazer openrazer-daemon python37Packages.openrazer python37Packages.openrazer-daemon python38Packages.openrazer python39Packages.openrazer python39Packages.openrazer-daemon
 
-diff --git a/pkgs/development/libraries/libslirp/default.nix b/pkgs/development/libraries/libslirp/default.nix
-index 2f3abbaff50e..af6d26bc22b6 100644
---- a/pkgs/development/libraries/libslirp/default.nix
-+++ b/pkgs/development/libraries/libslirp/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchFromGitLab
--, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -9,25 +8,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libslirp";
--  version = "4.3.1";
-+  version = "4.4.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0pzgjj2x2vrjshrzrl2x39xp5lgwg4b4y9vs8xvadh1ycl10v3fv";
-+    sha256 = "0abh337jvij664w65zszjql42n720zzfap0ab0amr4qcvkzw7bjx";
-   };
- 
--  patches = [
--    # remove >4.3.1
--    (fetchpatch {
--      name = "CVE-2020-29129_CVE-2020-29130.patch";
--      url = "https://gitlab.freedesktop.org/slirp/libslirp/-/commit/2e1dcbc0c2af64fcb17009eaf2ceedd81be2b27f.patch";
--      sha256 = "01vbjqgnc0kp881l5p6b31cyyirhwhavm6x36hlgkymswvl3wh9w";
--    })
--  ];
--
-   nativeBuildInputs = [ meson ninja pkg-config ];
- 
-   buildInputs = [ glib ];
-@@ -41,6 +31,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gitlab.freedesktop.org/slirp/libslirp";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ orivej ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+Can you please update your nixpkgs-review to let us know which platform you run it on?
