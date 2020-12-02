@@ -1,10 +1,12 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "Casey Ransom" <casey@dailykos.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cassandra: remove maintainer cransom
-Date: Wed, 02 Dec 2020 16:02:51 +0000
-Message-ID: <105711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cassandra: remove maintainer cransom
+Date: Wed, 02 Dec 2020 16:02:52 +0000
+Message-ID: <105711.patch.f6e974e701fb@nixpkgs.nixlore.dev>
+In-Reply-To: <105711@nixpkgs.nixlore.dev>
+References: <105711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105711/commits/f6e974e701fba2de89e24637d6478aee69de0546
 X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 I've been disconnected from Cassandra for years now, I wouldn't be an
 appropriate maintainer.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105711
-base-commit: 500490a5844af7ab0ccb4f28ebb0d996816307bd
+ pkgs/servers/nosql/cassandra/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+index 6ccd2e1c8ddf..97c7341c76d4 100644
+--- a/pkgs/servers/nosql/cassandra/generic.nix
++++ b/pkgs/servers/nosql/cassandra/generic.nix
+@@ -88,6 +88,6 @@ stdenv.mkDerivation rec {
+     description = "A massively scalable open source NoSQL database";
+     platforms = platforms.unix;
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ cransom ];
++    maintainers = [];
+   };
+ }
