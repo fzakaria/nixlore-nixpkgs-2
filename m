@@ -1,41 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd tooling does not pull in .link files defined packages
-Date: Wed, 02 Dec 2020 11:57:24 +0000
-Message-ID: <105689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflow/reviewdog: Add shellcheck GitHub Action
+Date: Wed, 02 Dec 2020 12:01:28 +0000
+Message-ID: <105641.c737186725@nixpkgs.nixlore.dev>
+In-Reply-To: <105641@nixpkgs.nixlore.dev>
+References: <105641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105689
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105641#issuecomment-737186725
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`iwd` includes a `.link` unit (`lib/systemd/network/80-iwd.link`) which is ignored by the `systemd` tooling (i.e. `systemd.packages`).
+How does it handle `@variables@` that need to be substituted? It won't error on those?
 
+Seems its the same as @SuperSandro2000 referred to 
 
-**To Reproduce**
-Use the `iwd` nixos module and observe that the `.link` file does not show up in `/etc/systemd/network/`
-
-**Expected behavior**
-`systemd.packages` should probably extract the file from the package and make it visible there.
-
-**Additional context**
-This came up in #105560
-
-I think https://github.com/NixOS/nixpkgs/blob/fc7f72e1446b6eee70a0287cde9dbd84098e6625/nixos/modules/system/boot/systemd-lib.nix#L164 is the right place to fix this, but not entirely sure.
-
-
-**Notify maintainers**
-cc @flokli 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: systemd
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105689
+> How do we handle things like https://github.com/lukegb/nixpkgs/pull/1/files#annotation_652947792? This is clearly a false positive and we have lots of those.
