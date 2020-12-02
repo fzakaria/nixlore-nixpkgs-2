@@ -1,15 +1,17 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-10-08
-Date: Tue, 01 Dec 2020 13:51:47 +0000
-Message-ID: <100169.closed.1606830707@nixpkgs.nixlore.dev>
-In-Reply-To: <100169@nixpkgs.nixlore.dev>
-References: <100169@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: mediawiki-1.34.2: 4 advisories [7.5]
+Date: Wed, 02 Dec 2020 07:53:59 +0000
+Message-ID: <100310.c737058963@nixpkgs.nixlore.dev>
+In-Reply-To: <100310@nixpkgs.nixlore.dev>
+References: <100310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100169
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100310#issuecomment-737058963
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This version is no longer present in the environment.
+
+Closing.
