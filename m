@@ -1,24 +1,21 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] marker: init at 2020.04.04
-Date: Wed, 02 Dec 2020 21:32:57 +0000
-Message-ID: <100653.c737509078@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2020 22:32:48 +0000
+Message-ID: <100653.c737536099@nixpkgs.nixlore.dev>
 In-Reply-To: <100653@nixpkgs.nixlore.dev>
 References: <100653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-737509078
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-737536099
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[The most recent maintainers wiki entry says we should probably hold off on backporting the package.](https://gist.github.com/grahamc/c60578c6e6928043d29a427361634df6#what-to-backport)
+@trepetti, this didn't work for me:
+```console
+$ nix-channel --add https://nixos.org/channels/nixpkgs-unstable unstable
+$ nix-env -iA unstable.marker
 
-Adding a new channel to nix-env install packages is super easy, though:
-
+error: attribute 'unstable' in selection path 'unstable.marker' not found
 ```
-nix-channel --add https://nixos.org/channels/nixpkgs-unstable unstable
-nix-env -iA unstable.marker
-```
-
-And that should do it. You don't even need to be root.
