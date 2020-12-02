@@ -1,31 +1,35 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Wed, 02 Dec 2020 15:55:43 +0000
-Message-ID: <105709@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] maintainers: add mcaju
+Date: Wed, 02 Dec 2020 15:55:44 +0000
+Message-ID: <105709.patch.d8c2a4f71849@nixpkgs.nixlore.dev>
+In-Reply-To: <105709@nixpkgs.nixlore.dev>
+References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/d8c2a4f718497606b5114ceb87428145d9d3a8ff
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To integrate symbiflow and prjxray into nixpkgs, it is already available in Conda. Should make us competitive.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105709
-base-commit: b514a6e60f5ee22f502d9410e8524cadde0ff0d9
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 184089882ec2..0bcad9e88da5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5684,6 +5684,12 @@
+     githubId = 2971615;
+     name = "Marius Bergmann";
+   };
++  mcaju = {
++    email = "cajum.bugs@yandex.com";
++    github = "CajuM";
++    githubId = 10420834;
++    name = "Mihai-Drosi Caju";
++  };
+   mcbeth = {
+     email = "mcbeth@broggs.org";
+     github = "mcbeth";
