@@ -1,47 +1,46 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] meme: use unstableGitUpdater
-Date: Wed, 02 Dec 2020 16:26:55 +0000
-Message-ID: <105713.patch.86e91a15f365@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lobster: use unstableGitUpdater
+Date: Wed, 02 Dec 2020 16:26:56 +0000
+Message-ID: <105713.patch.0c6492b9e430@nixpkgs.nixlore.dev>
 In-Reply-To: <105713@nixpkgs.nixlore.dev>
 References: <105713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713/commits/86e91a15f365c541d62687552247be7839f63287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713/commits/0c6492b9e430a2b7722d2c9897dc3e087fabdba3
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/meme/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/lobster/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/meme/default.nix b/pkgs/applications/graphics/meme/default.nix
-index 5f8a0bb6eed3..8cbc776132e6 100644
---- a/pkgs/applications/graphics/meme/default.nix
-+++ b/pkgs/applications/graphics/meme/default.nix
-@@ -1,8 +1,12 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv
-+, buildGoPackage
+diff --git a/pkgs/development/compilers/lobster/default.nix b/pkgs/development/compilers/lobster/default.nix
+index 62867f296d72..b87bec7ea2d9 100644
+--- a/pkgs/development/compilers/lobster/default.nix
++++ b/pkgs/development/compilers/lobster/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitHub
 +, unstableGitUpdater
-+, fetchFromGitHub
-+}:
+ , cmake
+ , callPackage
  
- buildGoPackage rec {
--  pname = "meme-unstable";
--  version = "2017-09-10";
-+  pname = "meme";
-+  version = "unstable-2017-09-10";
+@@ -46,8 +47,9 @@ stdenv.mkDerivation rec {
+   preConfigure = "cd dev";
+   enableParallelBuilding = true;
  
-   owner = "nomad-software";
-   repo = "meme";
-@@ -14,6 +18,8 @@ buildGoPackage rec {
-     sha256 = "1gbsv1d58ck6mj89q31s5b0ppw51ab76yqgz39jgwqnkidvzdfly";
+-  passthru.tests = {
+-    can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
++  passthru = {
++    tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
++    updateScript = unstableGitUpdater { };
    };
  
-+  passthru.updateScript = unstableGitUpdater { };
-+
    meta = with stdenv.lib; {
-     description = "A command line utility for creating image macro style memes";
-     homepage = "https://github.com/nomad-software/meme";
+@@ -63,4 +65,3 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+   };
+ }
+-
