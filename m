@@ -1,37 +1,46 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] haskellPackages.integer-root: don't check
-Date: Wed, 02 Dec 2020 12:12:02 +0000
-Message-ID: <105690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] haskellPackages.integer-root: don't check
+Date: Wed, 02 Dec 2020 12:12:03 +0000
+Message-ID: <105690.patch.bc1c5c4272ae@nixpkgs.nixlore.dev>
+In-Reply-To: <105690@nixpkgs.nixlore.dev>
+References: <105690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105690/commits/bc1c5c4272aef4e0d57b32c6a91eb46ae2a3e97e
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 The test-suite depends on smallcheck 1.1 but we package 1.2
 
-This is fixed in the upstream repository but the fix hasn't been released yet.
-
-This also unbreaks a number of its reverse dependencies, notably `arithmoi`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is fixed in the upstream repository but the fix hasn't been released yet
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105690
-base-commit: cbf707b2af4cd66bdcdd84b2bddfb627194b39c0
+ pkgs/development/haskell-modules/configuration-common.nix       | 1 +
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 272332e33eab..681d5f1467df 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -327,6 +327,7 @@ self: super: {
+   http-link-header = dontCheck super.http-link-header; # non deterministic failure https://hydra.nixos.org/build/75041105
+   ihaskell = dontCheck super.ihaskell;
+   influxdb = dontCheck super.influxdb;
++  integer-roots = dontCheck super.integer-roots; # requires an old version of smallcheck, will be fixed in > 1.0
+   itanium-abi = dontCheck super.itanium-abi;
+   katt = dontCheck super.katt;
+   language-nix = if (pkgs.stdenv.hostPlatform.isAarch64 || pkgs.stdenv.hostPlatform.isi686) then dontCheck super.language-nix else super.language-nix; # aarch64: https://ghc.haskell.org/trac/ghc/ticket/15275
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 98d5faf659e8..4f755b2c5470 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6968,7 +6968,6 @@ broken-packages:
+   - int-multimap
+   - intcode
+   - integer-pure
+-  - integer-roots
+   - integreat
+   - intel-aes
+   - intensional-datatys
