@@ -1,20 +1,39 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "mannahusum" <mannahusum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replace wpa_supplicant with iwd in the (minimal) iso image
-Date: Wed, 02 Dec 2020 07:19:07 +0000
-Message-ID: <105560.c737044595@nixpkgs.nixlore.dev>
-In-Reply-To: <105560@nixpkgs.nixlore.dev>
-References: <105560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pianobooster: Fix 'Could not find the Qt platform plugin "xcb" in ""' for
+Date: Wed, 02 Dec 2020 07:24:58 +0000
+Message-ID: <105663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560#issuecomment-737044595
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105663
+X-GitHub-Login: mannahusum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are race conditions, because both tools would like to have ultimate control over the interface name.
+###### Motivation for this change
 
-According to the arch wiki (https://wiki.archlinux.org/index.php/Iwd):
-> Since version 1.0, iwd disables predictable renaming of wireless device. It installs the following systemd network link configuration file which prevents udev from renaming the interface to wlp#s#`
+Installing and running pianobooster from nixpkgs currently gives the error:
+Could not find the Qt platform plugin "xcb" in ""
 
-So the race condition should be gone. At first sight it does look like we don't package `iwd` properly in this regard though (at least on my system it looks the drop in config file is not present), will investigate / fix that..
+
+###### Things done
+
+Fixed mkDerviation according to https://github.com/NixOS/nixpkgs/issues/65399
+
+Just executed it afterwards, and it works
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105663
+base-commit: eef919eb47583d4932dac3ecac0d7bc71f24b645
