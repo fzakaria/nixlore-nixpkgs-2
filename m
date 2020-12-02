@@ -1,15 +1,27 @@
-From: "mfsch" <mfsch@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth headset not working: Sap driver initialization failed.
-Date: Wed, 02 Dec 2020 12:08:19 +0000
-Message-ID: <103161.c737189895@nixpkgs.nixlore.dev>
-In-Reply-To: <103161@nixpkgs.nixlore.dev>
-References: <103161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrysalis: init at 0.7.9
+Date: Wed, 02 Dec 2020 13:05:15 +0000
+Message-ID: <103207.rc534151127@nixpkgs.nixlore.dev>
+In-Reply-To: <103207.patch.0262af9cce20@nixpkgs.nixlore.dev>
+References: <103207@nixpkgs.nixlore.dev> <103207.patch.0262af9cce20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103161#issuecomment-737189895
-X-GitHub-Login: mfsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103207#discussion_r534151127
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also just ran into issues with my bluetooth mouse (MX Master) which wouldn’t work anymore after some recent updates after working fine for months. I don’t know if those are related, but I’m posting it here just in case, including how I got it to work again. Apart from the `sap-server` error (which does indeed appear to be unrelated in my case), I also had an error `input-hog profile accept failed for D5:XX:XX:XX:XX:XX` in the logs. What helped in my case was to run `sudo modprobe uhid` as recommended [here](https://forums.gentoo.org/viewtopic-t-1073060-start-0.html) and [here](https://github.com/clearlinux/distribution/issues/956), and the permanent fix was adding `"uhid"` to `boot.kernelModules` in my NixOS config. Perhaps this module used to be loaded automatically? I think in my case the issue coincided with the kernel update from 5.9.10 to 5.9.11.
+> diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/keyboardio/${pname}/releases/download/${pname}-${version}/${pname}-${version}.AppImage";
+> +    sha256 = "12w4vv7dwfpvxpc8kpfas90y7yy8mb8dj2096z3vw1bli5lrn3zi";
+> +  };
+> +
+> +  multiPkgs = null;
+> +  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [
+
+Why do you transfer the packages from `multiPkgs` to `extraPkgs`?
