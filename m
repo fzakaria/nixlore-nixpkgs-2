@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.muffin: 4.6.3 -> 4.8.0
-Date: Wed, 02 Dec 2020 23:39:21 +0000
-Message-ID: <105736.patch.d99076e70c75@nixpkgs.nixlore.dev>
-In-Reply-To: <105736@nixpkgs.nixlore.dev>
-References: <105736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pythonPackages.tmdb3: disable on python3
+Date: Wed, 02 Dec 2020 23:50:39 +0000
+Message-ID: <105737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105736/commits/d99076e70c75cb7422ac2a31cf01f999cbdfa15a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105737
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/muffin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 235bf5ad7dd5554b101d97c5f4ee1e62169d0170)
 
-diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
-index e16ab1eb6769..425ca68bf147 100644
---- a/pkgs/desktops/cinnamon/muffin/default.nix
-+++ b/pkgs/desktops/cinnamon/muffin/default.nix
-@@ -35,13 +35,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "muffin";
--  version = "4.6.3";
-+  version = "4.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "1p8irzf20wari1id5rfx5sypywih1jsrmn0f83zlyhc5fxg02r5p";
-+    sha256 = "059683yn3rsirs7h8lbm2a9c1l25ng2m9d424qhwcjq00f8a8g1b";
-   };
- 
-   buildInputs = [
+###### Motivation for this change
+Original PR: #101951
+cc @SuperSandro2000
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105737
+base-commit: 70cd4e9b209d78c56f28b7d6eb35a950de4b4c17
