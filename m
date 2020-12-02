@@ -1,27 +1,35 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Wed, 02 Dec 2020 16:01:34 +0000
-Message-ID: <105709.rc534284039@nixpkgs.nixlore.dev>
-In-Reply-To: <105709.patch.7d9c73682480@nixpkgs.nixlore.dev>
-References: <105709@nixpkgs.nixlore.dev> <105709.patch.7d9c73682480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cassandra: remove maintainer cransom
+Date: Wed, 02 Dec 2020 16:02:51 +0000
+Message-ID: <105711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r534284039
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105711
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/prjxray-db/default.nix b/pkgs/data/misc/prjxray-db/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    sha256 = "0r75xig16dbgh3nfygggir0a160x52y766h7hd9xcib9m88jixb2";
-> +  };
-> +
-> +  enableParallelBuilding = true;
-> +  nativeBuildInputs = [ ];
-> +  buildInputs = [ ];
-> +
-> +  installPhase = ''
+I've been disconnected from Cassandra for years now, I wouldn't be an
+appropriate maintainer.
 
-Please add the phase hooks https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105711
+base-commit: 500490a5844af7ab0ccb4f28ebb0d996816307bd
