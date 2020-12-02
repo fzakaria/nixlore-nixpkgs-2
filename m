@@ -1,17 +1,33 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "Stupremee" <Stupremee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] idevicerestore: Add darwin build support.
-Date: Wed, 02 Dec 2020 19:52:37 +0000
-Message-ID: <105722.c737458263@nixpkgs.nixlore.dev>
-In-Reply-To: <105722@nixpkgs.nixlore.dev>
-References: <105722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Convert steam documentation to common mark
+Date: Wed, 02 Dec 2020 19:54:20 +0000
+Message-ID: <105728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105722#issuecomment-737458263
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105728
+X-GitHub-Login: Stupremee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  thanks for the quick review!
-I just noticed that I needed to whitelist a few libraries as well so I don't need the env var.
-I'll incorporate your changes and I'll try to do some reading if that has to go into a separate PR.
+###### Motivation for this change
+
+Resolves #105262
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105728
+base-commit: 2e018bdac969915cd78e756d3407964bb99c41f6
