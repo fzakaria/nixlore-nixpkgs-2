@@ -1,76 +1,86 @@
 From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] symbiflow-yosys-plugins: init at 0.8-6021-gd8b2d1a2
-Date: Wed, 02 Dec 2020 15:55:54 +0000
-Message-ID: <105709.patch.44fbc60abdf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] symbiflow-arch-defs: init at 20200914-111752-g05d68df0
+Date: Wed, 02 Dec 2020 15:55:55 +0000
+Message-ID: <105709.patch.ccdf7431bb07@nixpkgs.nixlore.dev>
 In-Reply-To: <105709@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/44fbc60abdf44e90029dcc24957e5bd680f96055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/ccdf7431bb07bf9affb14b70b4fd59421ba83715
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../symbiflow-yosys-plugins/default.nix       | 37 +++++++++++++++++++
+ .../data/misc/symbiflow-arch-defs/default.nix | 47 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/compilers/symbiflow-yosys-plugins/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/data/misc/symbiflow-arch-defs/default.nix
 
-diff --git a/pkgs/development/compilers/symbiflow-yosys-plugins/default.nix b/pkgs/development/compilers/symbiflow-yosys-plugins/default.nix
+diff --git a/pkgs/data/misc/symbiflow-arch-defs/default.nix b/pkgs/data/misc/symbiflow-arch-defs/default.nix
 new file mode 100644
-index 000000000000..b655f9d48733
+index 000000000000..89549da85dcb
 --- /dev/null
-+++ b/pkgs/development/compilers/symbiflow-yosys-plugins/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/data/misc/symbiflow-arch-defs/default.nix
+@@ -0,0 +1,47 @@
 +{ stdenv
-+, fetchFromGitHub
-+, symbiflow-yosys
-+, zlib
-+, readline
++, fetchurl
++, autoPatchelfHook
++, python3Packages
++, archs ? [ "xc7a100t" "xc7a50t" "xc7z010" "xc7z020" ]
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname   = "symbiflow-yosys-plugins";
-+  version = "1.0.0.7-0060-g7454cd6b";
++  pname   = "symbiflow-arch-defs";
++  version = "20200914-111752-g05d68df0";
 +
-+  src = fetchFromGitHub {
-+    owner  = "SymbiFlow";
-+    repo   = "yosys-symbiflow-plugins";
-+    rev    = "7454cd6b5e4fd22854e2ada219a5e3c3a06e0717";
-+    sha256 = "0r9r31p7fy4ylfrwvwlbivq5a03xrph34blxbxzx2c8bc02mbv0s";
++  src = fetchurl {
++    url = "https://storage.googleapis.com/symbiflow-arch-defs/artifacts/prod/foss-fpga-tools/symbiflow-arch-defs/continuous/install/66/20200914-111752/symbiflow-arch-defs-install-05d68df0.tar.xz";
++    sha256 = "1gmynybh8n33ag521w17c2kd16n834hqc6d8hi2pfs5kg1jl1a74";
 +  };
 +
-+  enableParallelBuilding = true;
++  sourceRoot = ".";
 +
-+  nativeBuildInputs = [ symbiflow-yosys ];
-+
-+  buildInputs = [
-+    readline
-+    zlib
++  propagatedBuildInputs = [
++    python3Packages.lxml
++    python3Packages.python-constraint
 +  ];
 +
-+  makeFlags = [ "PLUGINS_DIR=${placeholder "out"}/share/yosys/plugins" ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -r bin/{symbiflow_*,vpr_common,python} $out/bin
++    for script in $out/bin/symbiflow_*; do
++        substituteInPlace $script --replace '/env' '/symbiflow_env'
++    done
++    cp bin/env $out/bin/symbiflow_env
++
++    mkdir -p $out/share/symbiflow/arch
++    cp -r share/symbiflow/{scripts,techmaps} $out/share/symbiflow/
++
++    for arch in ${builtins.concatStringsSep " " archs}; do
++        cp -r share/symbiflow/arch/"$arch"_test* $out/share/symbiflow/arch/
++    done
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Yosys SymbiFlow Plugins";
-+    homepage    = "https://github.com/SymbiFlow/yosys-symbiflow-plugins";
++    description = "Project X-Ray - Xilinx Series 7 Bitstream Documentation";
++    homepage    = "https://github.com/SymbiFlow/symbiflow-arch-defs";
++    hydraPlatforms = [];
 +    license     = licenses.isc;
 +    platforms   = platforms.all;
-+    maintainers = with maintainers; [ mcaju ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 271db5dc468e..fe84f69c7adf 100644
+index fe84f69c7adf..d5e5615e3fd8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10421,6 +10421,8 @@ in
+@@ -20299,6 +20299,8 @@ in
  
-   symbiflow-yosys = callPackage ../development/compilers/symbiflow-yosys { };
+   sweet = callPackage ../data/themes/sweet { };
  
-+  symbiflow-yosys-plugins = callPackage ../development/compilers/symbiflow-yosys-plugins { };
++  symbiflow-arch-defs = callPackage ../data/misc/symbiflow-arch-defs { };
 +
-   swiProlog = callPackage ../development/compilers/swi-prolog {
-     inherit (darwin.apple_sdk.frameworks) Security;
-     jdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   mime-types = callPackage ../data/misc/mime-types { };
+ 
+   shared-mime-info = callPackage ../data/misc/shared-mime-info { };
