@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeBootstrapTools: set schedulingPriority
-Date: Wed, 02 Dec 2020 14:39:32 +0000
-Message-ID: <105699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeBootstrapTools: set schedulingPriority
+Date: Wed, 02 Dec 2020 14:39:33 +0000
+Message-ID: <105699.patch.d92008a8ea16@nixpkgs.nixlore.dev>
+In-Reply-To: <105699@nixpkgs.nixlore.dev>
+References: <105699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105699/commits/d92008a8ea1658c0055406aa5ce8caf0cf0ea0d8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,27 +24,37 @@ that while the channel advances, nothing else has been built.
 
 This should be a temporary solution until we have more capacity for
 aarch64.
-
-###### Motivation for this change
-
-Alternative to https://github.com/NixOS/nixpkgs/pull/104679.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @samueldr @grahamc @vcunat @mweinelt
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105699
-base-commit: 0940abc5e8133c977963daca9e996facbcb380e4
+ pkgs/stdenv/linux/make-bootstrap-tools.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 421bb8502a4c..25cde589a923 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -47,6 +47,12 @@ in with pkgs; rec {
+     stdenv.mkDerivation {
+       name = "stdenv-bootstrap-tools";
+ 
++      meta = {
++        # Increase priority to unblock nixpkgs-unstable
++        # https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-732267288
++        schedulingPriority = 200;
++      };
++
+       nativeBuildInputs = [ buildPackages.nukeReferences buildPackages.cpio ];
+ 
+       buildCommand = ''
+@@ -199,6 +205,12 @@ in with pkgs; rec {
+   dist = stdenv.mkDerivation {
+     name = "stdenv-bootstrap-tools";
+ 
++    meta = {
++      # Increase priority to unblock nixpkgs-unstable
++      # https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-732267288
++      schedulingPriority = 200;
++    };
++
+     buildCommand = ''
+       mkdir -p $out/nix-support
+       echo "file tarball ${build}/on-server/bootstrap-tools.tar.xz" >> $out/nix-support/hydra-build-products
