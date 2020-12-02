@@ -1,104 +1,82 @@
-From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <cajum.bugs@yandex.com>
+From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] yosys: Added plugins support and various fixes
-Date: Wed, 02 Dec 2020 15:55:45 +0000
-Message-ID: <105709.patch.d81e4d9f66e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] prjxray-db: init at 0.0-0232-g303a61d
+Date: Wed, 02 Dec 2020 15:55:46 +0000
+Message-ID: <105709.patch.7d9c73682480@nixpkgs.nixlore.dev>
 In-Reply-To: <105709@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/d81e4d9f66e0d1a1a6deed4e0a77a20425b856b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/7d9c73682480aec84c97abda002ac6e830b5deea
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* fixed buildInputs and nativeBuildInputs for cross compilation
-* don't use pkgconfig alias
-* simplified patchPhase
-* made the version variable overridable in preBuild
 ---
- pkgs/development/compilers/yosys/default.nix | 31 ++++++++++++--------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+ pkgs/data/misc/prjxray-db/default.nix | 43 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/data/misc/prjxray-db/default.nix
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 51f0b7ed45aa..a83100911d13 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -5,13 +5,14 @@
- , fetchFromGitHub
- , flex
- , libffi
--, pkgconfig
-+, pkg-config
- , protobuf
- , python3
- , readline
- , tcl
- , verilog
- , zlib
-+, plugins ? []
- }:
- 
- # NOTE: as of late 2020, yosys has switched to an automation robot that
-@@ -32,6 +33,8 @@
- # ultimately less confusing than using dates.
- 
- stdenv.mkDerivation rec {
-+  inherit plugins;
+diff --git a/pkgs/data/misc/prjxray-db/default.nix b/pkgs/data/misc/prjxray-db/default.nix
+new file mode 100644
+index 000000000000..d498fdb1cc8b
+--- /dev/null
++++ b/pkgs/data/misc/prjxray-db/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv
++, fetchFromGitHub
++}:
 +
-   pname   = "yosys";
-   version = "0.9+3830";
- 
-@@ -43,21 +46,16 @@ stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
++  pname   = "prjxray-db";
++  version = "0.0-0232-g303a61d";
++
++  src = fetchFromGitHub {
++    owner  = "SymbiFlow";
++    repo   = "prjxray-db";
++    rev    = "303a61d8bc552f7a533b91b17448c59e908aa391";
++    sha256 = "0r75xig16dbgh3nfygggir0a160x52y766h7hd9xcib9m88jixb2";
++  };
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    DBDIR="$out/share/symbiflow/prjxray-db/"
++    DB_CONFIG="$out/bin/prjxray-config"
++
++    mkdir -p $DBDIR $out/bin
++
++    for device in artix7 kintex7 zynq7; do
++      cp -r $src/$device $DBDIR
++    done
++
++    echo -e "#!/bin/sh\n\necho $DBDIR" > $DB_CONFIG
++    chmod +x $DB_CONFIG
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Project X-Ray - Xilinx Series 7 Bitstream Documentation";
++    homepage    = "https://github.com/SymbiFlow/prjxray-db";
++    license     = licenses.cc0;
++    maintainers = with maintainers; [ mcaju ];
++    platforms   = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3d9840ab89d..0800c89aa146 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20254,6 +20254,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
  
-   enableParallelBuilding = true;
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ tcl readline libffi python3 bison flex protobuf zlib ];
-+  nativeBuildInputs = [ pkg-config protobuf flex bison python3 ];
-+  buildInputs = [ tcl readline libffi python3 protobuf zlib ];
- 
-   makeFlags = [ "ENABLE_PROTOBUF=1" "PREFIX=${placeholder "out"}"];
- 
-   patchPhase = ''
-     substituteInPlace ./Makefile \
--      --replace 'CXX = clang' "" \
--      --replace 'LD = clang++' 'LD = $(CXX)' \
--      --replace 'CXX = gcc' "" \
--      --replace 'LD = gcc' 'LD = $(CXX)' \
--      --replace 'ABCMKARGS = CC="$(CXX)" CXX="$(CXX)"' 'ABCMKARGS =' \
-       --replace 'echo UNKNOWN' 'echo ${builtins.substring 0 10 src.rev}'
--    substituteInPlace ./misc/yosys-config.in \
--      --replace '/bin/bash' '${bash}/bin/bash'
-+    chmod +x ./misc/yosys-config.in
-+    patchShebangs ./misc/yosys-config.in
-     patchShebangs tests
-   '';
- 
-@@ -76,8 +74,8 @@ stdenv.mkDerivation rec {
-       exit 1
-     fi
- 
--    if ! grep -q "YOSYS_VER := ${version}" Makefile; then
--      echo "ERROR: yosys version in Makefile isn't equivalent to version of the nix package (${version}), failing."
-+    if ! grep -q "YOSYS_VER := $version" Makefile; then
-+      echo "ERROR: yosys version in Makefile isn't equivalent to version of the nix package ($version), failing."
-       exit 1
-     fi
-   '';
-@@ -94,7 +92,14 @@ stdenv.mkDerivation rec {
-   # add a symlink to fake things so that both variants work the same way. this
-   # is also needed at build time for the test suite.
-   postBuild   = "ln -sfv ${abc-verifier}/bin/abc ./yosys-abc";
--  postInstall = "ln -sfv ${abc-verifier}/bin/abc $out/bin/yosys-abc";
-+  postInstall = ''
-+    ln -sfv ${abc-verifier}/bin/abc $out/bin/yosys-abc
++  prjxray-db = callPackage ../data/misc/prjxray-db { };
 +
-+    mkdir -p $out/share/yosys/plugins
-+    for plugin in $plugins; do
-+        ln -sfv $plugin/share/yosys/plugins/* $out/share/yosys/plugins/
-+    done
-+  '';
+   profont = callPackage ../data/fonts/profont
+     { inherit (buildPackages.xorg) mkfontscale; };
  
-   meta = with stdenv.lib; {
-     description = "Open RTL synthesis framework and tools";
