@@ -1,26 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imgbrd-grabber: use pname instead of name; add meta
-Date: Wed, 02 Dec 2020 00:57:56 +0000
-Message-ID: <105616.rc533823573@nixpkgs.nixlore.dev>
-In-Reply-To: <105616.patch.e9b758a63ee2@nixpkgs.nixlore.dev>
-References: <105616@nixpkgs.nixlore.dev> <105616.patch.e9b758a63ee2@nixpkgs.nixlore.dev>
+Subject: Re: replace wpa_supplicant with iwd in the (minimal) iso image
+Date: Wed, 02 Dec 2020 00:58:46 +0000
+Message-ID: <105560.c736917534@nixpkgs.nixlore.dev>
+In-Reply-To: <105560@nixpkgs.nixlore.dev>
+References: <105560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105616#discussion_r533823573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560#issuecomment-736917534
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/imgbrd-grabber/default.nix b/pkgs/applications/graphics/imgbrd-grabber/default.nix
-> @@ -84,4 +84,11 @@ stdenv.mkDerivation rec {
->    '';
->  
->    sourceRoot = "source/src";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Very customizable imageboard/booru downloader with powerful filenaming features.";
+Also there is also the size argument to be had, where `wpa_supplicant` comes in at just 3M from what I can tell.
 
-```suggestion
-    description = "Very customizable imageboard/booru downloader with powerful filenaming features";
+```
+❯ nix path-info -s /nix/store/1lv02j5dc9h8x889k4rhqqhx3d8clg6j-wpa_supplicant-2.9
+/nix/store/1lv02j5dc9h8x889k4rhqqhx3d8clg6j-wpa_supplicant-2.9	    3172864
 ```
