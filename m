@@ -1,36 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hatari: switch to pname, version
-Date: Wed, 02 Dec 2020 11:34:08 +0000
-Message-ID: <105686.patch.ebaa967aab4c@nixpkgs.nixlore.dev>
-In-Reply-To: <105686@nixpkgs.nixlore.dev>
-References: <105686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setuptools: stable file ordering for sdist
+Date: Wed, 02 Dec 2020 11:43:25 +0000
+Message-ID: <105680.c737178657@nixpkgs.nixlore.dev>
+In-Reply-To: <105680@nixpkgs.nixlore.dev>
+References: <105680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105686/commits/ebaa967aab4c486849dedd53223ae572234a5e9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105680#issuecomment-737178657
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/hatari/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> I wonder whether we should have a setup hook for `gnutar` that exports these options by default using `TAR_OPTIONS`.
+> 
+> ```
+> TAR_OPTIONS="--mtime="@$SOURCE_DATE_EPOCH" --sort=name ${TAR_OPTIONS:-}"
+> ```
 
-diff --git a/pkgs/misc/emulators/hatari/default.nix b/pkgs/misc/emulators/hatari/default.nix
-index ae5c18589dd0..03397bd244cb 100644
---- a/pkgs/misc/emulators/hatari/default.nix
-+++ b/pkgs/misc/emulators/hatari/default.nix
-@@ -1,10 +1,11 @@
- { stdenv, fetchurl, zlib, SDL, cmake }:
- 
- stdenv.mkDerivation rec {
--  name = "hatari-2.3.0";
-+  pname = "hatari";
-+  version = "2.3.0";
- 
-   src = fetchurl {
--    url = "https://download.tuxfamily.org/hatari/2.3.0/${name}.tar.bz2";
-+    url = "https://download.tuxfamily.org/hatari/${version}/${pname}-${version}.tar.bz2";
-     sha256 = "19dqadi32hgi78hyxxcm8v2vh28vyn9w5nd1xiq683wk0ccicj5z";
-   };
- 
+I think that might be a good idea if we encounter this a few more times on the r13y journey. Right now it is the only place we've seen that being required?
