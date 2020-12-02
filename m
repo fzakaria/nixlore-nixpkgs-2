@@ -1,27 +1,24 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
-Date: Wed, 02 Dec 2020 23:06:33 +0000
-Message-ID: <105362.rc534542646@nixpkgs.nixlore.dev>
-In-Reply-To: <105362.rc532272934@nixpkgs.nixlore.dev>
-References: <105362@nixpkgs.nixlore.dev> <105362.rc532272934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/cloud-init: fix the erroring out
+Date: Wed, 02 Dec 2020 23:24:31 +0000
+Message-ID: <105469.rc534550870@nixpkgs.nixlore.dev>
+In-Reply-To: <105469.rc534522397@nixpkgs.nixlore.dev>
+References: <105469@nixpkgs.nixlore.dev> <105469.rc534522397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362#discussion_r534542646
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105469#discussion_r534550870
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -65,38 +92,81 @@ in {
-> [...]
-> +        load-module libpipewire-module-access
-> +        load-module libpipewire-module-adapter
-> +        load-module libpipewire-module-link-factory
-> +        load-module libpipewire-module-session-manager
-> +
-> +        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
-> +
-> +        exec ${cfg.package}/bin/pipewire-media-session ${lib.concatStringsSep " " cfg.mediaSessionExtraArguments}
+> diff --git a/nixos/tests/cloud-init.nix b/nixos/tests/cloud-init.nix
+> @@ -51,29 +51,33 @@ in makeTest {
+>      networking.hostName = "";
+>    };
+>    testScript = ''
+> -    machine.wait_for_unit("cloud-init.service")
+> -    machine.succeed("cat /tmp/cloudinit-write-file | grep -q 'cloudinit'")
+> +    unnamed.wait_for_unit("cloud-init.service")
 
-~~Hmm should this be handled by something like `extraEtcFiles`?~~ Or, on second thought, maybe this should be handled entirely on the module level, like `services.xserver.displayManager.*`? Something like `services.pipewire.sessionManager.{pipewireMediaSession, wireplumber}`. Considering that displayManager is a pretty visible precedent maybe that's the best solution already for consistency reasons.
+It's probably because the hostname is unset now, and now the closure, instead of having a hostname after its name in the attribute set, now has a hostname equal to an empty string. NixOS handles this by tagging it as "unnamed".
