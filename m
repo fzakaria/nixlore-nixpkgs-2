@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] undervolt: expose power limits as Nixopts
-Date: Tue, 01 Dec 2020 15:52:37 +0000
-Message-ID: <102215.merged.1606837957@nixpkgs.nixlore.dev>
-In-Reply-To: <102215@nixpkgs.nixlore.dev>
-References: <102215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set DynamicUser=true for hoogle
+Date: Wed, 02 Dec 2020 11:58:11 +0000
+Message-ID: <102076.merged.1606910291@nixpkgs.nixlore.dev>
+In-Reply-To: <102076@nixpkgs.nixlore.dev>
+References: <102076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102215
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 2fe8f33754401b163e4308511268d8f8be8882b4.
+Merged into master as 2526f2272376a9c2cca6db1d83ae9616c5e518af.
