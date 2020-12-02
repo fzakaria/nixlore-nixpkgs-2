@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libewf: 20171104 -> 20201129
-Date: Wed, 02 Dec 2020 17:27:48 +0000
-Message-ID: <105716.patch.b7348e56f7d8@nixpkgs.nixlore.dev>
-In-Reply-To: <105716@nixpkgs.nixlore.dev>
-References: <105716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 5.3 -> 5.4
+Date: Wed, 02 Dec 2020 17:32:06 +0000
+Message-ID: <105717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105716/commits/b7348e56f7d8b6358f57e7602a5efd164c6f1861
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105717
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libewf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libewf/default.nix b/pkgs/development/libraries/libewf/default.nix
-index 4ebf0835351e..ff644599b8a6 100644
---- a/pkgs/development/libraries/libewf/default.nix
-+++ b/pkgs/development/libraries/libewf/default.nix
-@@ -1,12 +1,12 @@
- { fetchurl, stdenv, zlib, openssl, libuuid, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  version = "20171104";
-+  version = "20201129";
-   pname = "libewf";
- 
-   src = fetchurl {
-     url = "https://github.com/libyal/libewf/releases/download/${version}/libewf-experimental-${version}.tar.gz";
--    sha256 = "0h7036gpj5cryvh17aq6i2cpnbpwg5yswmfydxbbwvd9yfxd6dng";
-+    sha256 = "168k1az9hm0lajh57zlbknsq5m8civ1rzp81zz4sd7v64xilzxdk";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105717
+base-commit: 85fa47d04b0f9ec5bfefcb0ac66f68e319d7daae
