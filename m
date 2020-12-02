@@ -1,15 +1,15 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetch-kde-qt.sh: support current layout of download.kde.org
-Date: Wed, 02 Dec 2020 11:49:31 +0000
-Message-ID: <104684.c737181347@nixpkgs.nixlore.dev>
-In-Reply-To: <104684@nixpkgs.nixlore.dev>
-References: <104684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 4.2.0
+Date: Wed, 02 Dec 2020 11:52:09 +0000
+Message-ID: <104735.merged.1606909929@nixpkgs.nixlore.dev>
+In-Reply-To: <104735@nixpkgs.nixlore.dev>
+References: <104735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-737181347
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, @SuperSandro2000! I'll have a look and come back to you.
+Merged into master as ffe9244ee6110aafffe267dcd0de59821042986a.
