@@ -1,19 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgp: 2.7 -> 2.8
-Date: Wed, 02 Dec 2020 09:27:23 +0000
-Message-ID: <105665.c737105843@nixpkgs.nixlore.dev>
-In-Reply-To: <105665@nixpkgs.nixlore.dev>
-References: <105665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: don't include testing tools by default
+Date: Wed, 02 Dec 2020 09:27:25 +0000
+Message-ID: <105559.c737105867@nixpkgs.nixlore.dev>
+In-Reply-To: <105559@nixpkgs.nixlore.dev>
+References: <105559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105665#issuecomment-737105843
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105559#issuecomment-737105867
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105665` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- imgp
+closing in favor of #105666
