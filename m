@@ -1,38 +1,47 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] littlegptracker: use unstableGitUpdater
-Date: Wed, 02 Dec 2020 16:26:54 +0000
-Message-ID: <105713.patch.30c6b9793f25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] meme: use unstableGitUpdater
+Date: Wed, 02 Dec 2020 16:26:55 +0000
+Message-ID: <105713.patch.86e91a15f365@nixpkgs.nixlore.dev>
 In-Reply-To: <105713@nixpkgs.nixlore.dev>
 References: <105713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713/commits/30c6b9793f25dbe2ca8df30e506ee81c13187994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713/commits/86e91a15f365c541d62687552247be7839f63287
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/littlegptracker/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/graphics/meme/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/littlegptracker/default.nix b/pkgs/applications/audio/littlegptracker/default.nix
-index 9b1a1869c283..2fb453cf19c5 100644
---- a/pkgs/applications/audio/littlegptracker/default.nix
-+++ b/pkgs/applications/audio/littlegptracker/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
+diff --git a/pkgs/applications/graphics/meme/default.nix b/pkgs/applications/graphics/meme/default.nix
+index 5f8a0bb6eed3..8cbc776132e6 100644
+--- a/pkgs/applications/graphics/meme/default.nix
++++ b/pkgs/applications/graphics/meme/default.nix
+@@ -1,8 +1,12 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv
++, buildGoPackage
 +, unstableGitUpdater
- , SDL
- , jack2
- , Foundation
-@@ -42,6 +43,8 @@ stdenv.mkDerivation rec {
-   installPhase = let extension = if stdenv.isDarwin then "app" else "deb-exe";
-     in "install -Dm555 lgpt.${extension} $out/bin/lgpt";
++, fetchFromGitHub
++}:
+ 
+ buildGoPackage rec {
+-  pname = "meme-unstable";
+-  version = "2017-09-10";
++  pname = "meme";
++  version = "unstable-2017-09-10";
+ 
+   owner = "nomad-software";
+   repo = "meme";
+@@ -14,6 +18,8 @@ buildGoPackage rec {
+     sha256 = "1gbsv1d58ck6mj89q31s5b0ppw51ab76yqgz39jgwqnkidvzdfly";
+   };
  
 +  passthru.updateScript = unstableGitUpdater { };
 +
    meta = with stdenv.lib; {
-     description = "A music tracker similar to lsdj optimised to run on portable game consoles";
-     longDescription = ''
+     description = "A command line utility for creating image macro style memes";
+     homepage = "https://github.com/nomad-software/meme";
