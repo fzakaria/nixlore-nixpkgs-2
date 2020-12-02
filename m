@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresty: 1.17.8 -> 1.19.3
-Date: Wed, 02 Dec 2020 09:24:36 +0000
-Message-ID: <105668.merged.1606901076@nixpkgs.nixlore.dev>
-In-Reply-To: <105668@nixpkgs.nixlore.dev>
-References: <105668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgp: 2.7 -> 2.8
+Date: Wed, 02 Dec 2020 09:27:23 +0000
+Message-ID: <105665.c737105843@nixpkgs.nixlore.dev>
+In-Reply-To: <105665@nixpkgs.nixlore.dev>
+References: <105665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105668
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105665#issuecomment-737105843
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9ae57cdb495a3f5bc5171cea296c9e8b4d1ca56.
+Result of `nixpkgs-review pr 105665` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- imgp
