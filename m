@@ -1,92 +1,31 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ssmtp: last configuration line not taken into account
-Date: Wed, 02 Dec 2020 15:31:40 +0000
-Message-ID: <105704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.11.1 -> 1.12.0
+Date: Wed, 02 Dec 2020 15:34:28 +0000
+Message-ID: <105679.r542959494@nixpkgs.nixlore.dev>
+In-Reply-To: <105679@nixpkgs.nixlore.dev>
+References: <105679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105704
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105679#pullrequestreview-542959494
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Not all configuration parameters specified in `services.ssmtp.*` are taken into account by ssmtp.
-The option corresponding to the last written line is systematically ignored.
-It looks like this is because the current writer doesn't add a trailing `\n` to the configuration file, which is required by ssmtp's picky parser.
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
+LGTM
 
-1. Configure ssmtp with something like:
+tests pass
+```
+https://github.com/NixOS/nixpkgs/pull/105679
+5 packages built:
+qsyncthingtray syncthing syncthing-cli syncthing-discovery syncthing-relay
 
-```nix
-{
-    services.ssmtp = {
-      enable = true;
-      authUser = "test";
-      authPassFile = "/secret";
-      hostName = "hostname";
-      domain = "domain.tld";
-      useTLS = true;
-      useSTARTTLS = true;
-      root = "test@test";
-    };
-}
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-105679-1/shell.nix
+
+[nix-shell:~/.cache/nixpkgs-review/pr-105679-1]$ nix build -f ./nixpkgs/ nixosTests.syncthing
+[47 built, 9 copied (265.9 MiB), 21.2 MiB DL]
 ```
 
-2. Observe that this results in the following content in `/etc/ssmtp/ssmtp.conf`, with the `\n` made explicit below:
-
-```ini
-AuthPassFile=/secret\n
-AuthUser=test\n
-FromLineOverride=YES\n
-MailHub=hostname\n
-UseSTARTTLS=YES\n
-UseTLS=YES\n
-rewriteDomain=domain.tld\n
-root=test@test
-```
-
-The last configuration key is `root=` which should overwrite emails for `root`.
-
-3. Try to send a test email to `root` using ssmtp's sendmail:
-
-```sh
-echo -e "Subject: TEST\n\nTEST" | sendmail -v root
-```
-
-The recipient is __not__ overridden with the defined address.
-
-**Expected behavior**
-All configuration keys should be taken into account.
-In the example above, the recipient should have been overridden.
-
-**Additional context**
-This really is a problem with the ssmtp program, but given that it is unmaintained, it would be simpler to adapt the module instead.
-The ssmtp module and package should eventually both be replaced with something like msmtp.
-
-**Notify maintainers**
-???
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.80, NixOS, 20.09.2105.3c72bb875e6 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"home-manager-20.09, nixos-20.09.2105.3c72bb875e6, nixos-unstable-21.03pre255513.8ee7c2505f9"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- services.ssmtp.*
-# a list of nixos modules affected by the problem
-module:
-- programs/ssmtp.nix
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105704
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
