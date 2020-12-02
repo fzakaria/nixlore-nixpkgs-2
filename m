@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja-dup: 42.5 -> 42.6
-Date: Wed, 02 Dec 2020 00:34:26 +0000
-Message-ID: <105608.merged.1606869266@nixpkgs.nixlore.dev>
-In-Reply-To: <105608@nixpkgs.nixlore.dev>
-References: <105608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mne-python: init at 0.21.2
+Date: Wed, 02 Dec 2020 00:36:36 +0000
+Message-ID: <105611.c736910586@nixpkgs.nixlore.dev>
+In-Reply-To: <105611@nixpkgs.nixlore.dev>
+References: <105611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105611#issuecomment-736910586
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52c501c1023a9c82a7858236eb7a7143487c1b82.
+Result of `nixpkgs-review pr 105611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.mne-python
+- python38Packages.mne-python
+- python39Packages.mne-python
