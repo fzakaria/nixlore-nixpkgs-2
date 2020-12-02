@@ -1,20 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Use unstableGitUpdater on my unstable packages
-Date: Wed, 02 Dec 2020 21:43:47 +0000
-Message-ID: <105713.c737514398@nixpkgs.nixlore.dev>
-In-Reply-To: <105713@nixpkgs.nixlore.dev>
-References: <105713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dyndnsc: init at 0.5.1
+Date: Wed, 02 Dec 2020 21:44:31 +0000
+Message-ID: <105715.c737514709@nixpkgs.nixlore.dev>
+In-Reply-To: <105715@nixpkgs.nixlore.dev>
+References: <105715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713#issuecomment-737514398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105715#issuecomment-737514709
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Unrelated to this PR:
 
-  2 packages built:
+```
+nix-update-source.log                                                                                                                                                                       107:Ran 0 tests in 0.000s 
+```
 
-- bash-supergenpass
-- meme
+#105780
