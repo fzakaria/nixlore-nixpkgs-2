@@ -1,38 +1,15 @@
-From: "Adam Scott" <a.scott@leadfox.io>
+From: "adamscott" <adamscott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.17.12 -> 0.17.13
-Date: Wed, 02 Dec 2020 21:30:47 +0000
-Message-ID: <105734.patch.b0df6dda89a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.17.12 -> 0.17.13
+Date: Wed, 02 Dec 2020 21:31:42 +0000
+Message-ID: <105734.closed.1606944702@nixpkgs.nixlore.dev>
 In-Reply-To: <105734@nixpkgs.nixlore.dev>
 References: <105734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105734/commits/b0df6dda89a5656d1331fd4680826a806c37d937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105734
 X-GitHub-Login: adamscott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index d362500ff598..40ba3530c8af 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,13 +5,13 @@ buildGoModule rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-     running in development environment and try to serve assets from the
-     source tree, which is not there once build completes.  */
--  version = "0.17.12";
-+  version = "0.17.13";
- 
-   src = fetchFromGitHub {
-     owner  = "tilt-dev";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "0l70nmxvk30h56bs46cgakddzdf3laj1y88d0jchij0yy7ixa61f";
-+    sha256 = "sha256-x3U5OF8T3z9kHcYe7SwKVEKNiEsi8AEvA1rlOma4y+8=";
-   };
-   vendorSha256 = null;
- 
+Closed without merging.
