@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: allow to be built on remote builder
-Date: Wed, 02 Dec 2020 09:35:11 +0000
-Message-ID: <105675.c737110405@nixpkgs.nixlore.dev>
-In-Reply-To: <105675@nixpkgs.nixlore.dev>
-References: <105675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.7.5 -> 1.8.0
+Date: Wed, 02 Dec 2020 09:38:02 +0000
+Message-ID: <105667.r542652212@nixpkgs.nixlore.dev>
+In-Reply-To: <105667@nixpkgs.nixlore.dev>
+References: <105667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105675#issuecomment-737110405
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105667#pullrequestreview-542652212
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @cleverca22
+Approved.
+
+LGTM on macOS 11.0.1
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
