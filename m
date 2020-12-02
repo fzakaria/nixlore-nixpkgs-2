@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ecdsa: 0.15 -> 0.16.0
-Date: Wed, 02 Dec 2020 08:15:00 +0000
-Message-ID: <103616.closed.1606896900@nixpkgs.nixlore.dev>
-In-Reply-To: <103616@nixpkgs.nixlore.dev>
-References: <103616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: allow setuid/setgid syscalls
+Date: Wed, 02 Dec 2020 13:39:40 +0000
+Message-ID: <103910.r542843035@nixpkgs.nixlore.dev>
+In-Reply-To: <103910@nixpkgs.nixlore.dev>
+References: <103910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103616
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103910#pullrequestreview-542843035
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Looks good and reasonable
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
