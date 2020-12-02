@@ -1,29 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Wed, 02 Dec 2020 20:34:08 +0000
-Message-ID: <105709.rc534463387@nixpkgs.nixlore.dev>
-In-Reply-To: <105709.patch.f738b9284c99@nixpkgs.nixlore.dev>
-References: <105709@nixpkgs.nixlore.dev> <105709.patch.f738b9284c99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.9 -> 4.0.1
+Date: Wed, 02 Dec 2020 20:35:22 +0000
+Message-ID: <105645.c737480232@nixpkgs.nixlore.dev>
+In-Reply-To: <105645@nixpkgs.nixlore.dev>
+References: <105645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r534463387
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105645#issuecomment-737480232
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-prjxray/default.nix b/pkgs/development/python-modules/python-prjxray/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    symbiflow-fasm
-> +    textX
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Documenting the Xilinx 7-series bit-stream format.";
+@fadenb first of all, thanks a lot for your efforts regarding `graylog` in `nixpkgs`!
 
-```suggestion
-    description = "Documenting the Xilinx 7-series bit-stream format";
-```
+Does `graylog` intend to keep 3.x active for a noticeable amount of time? If that's the case we could rename `graylog` to `graylog_3` and add 4.x if people are interested.
+
+cc @ryantm I'm wondering if `nixpkgs-update` should be able to detect licensing changes as well.
