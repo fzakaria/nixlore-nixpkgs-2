@@ -1,32 +1,37 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "d4g" <dag@muc.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update openrazer from v2.8.0 to v2.9.0 and solve #105576
-Date: Wed, 02 Dec 2020 13:42:38 +0000
-Message-ID: <105695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.openrazer: 2.8.0 -> 2.9.0
+Date: Wed, 02 Dec 2020 13:42:39 +0000
+Message-ID: <105695.patch.8c8f011797e8@nixpkgs.nixlore.dev>
+In-Reply-To: <105695@nixpkgs.nixlore.dev>
+References: <105695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105695/commits/8c8f011797e85ab973348837fbb6785b642e14bd
 X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump version of openrazer from v2.8.0 to v2.9.0 to support new released hardware.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105695
-base-commit: 0940abc5e8133c977963daca9e996facbcb380e4
+ pkgs/development/python-modules/openrazer/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
+index 8dddf105d1c0..67896c362f56 100644
+--- a/pkgs/development/python-modules/openrazer/common.nix
++++ b/pkgs/development/python-modules/openrazer/common.nix
+@@ -1,12 +1,12 @@
+ { stdenv
+ , fetchFromGitHub
+ }: rec {
+-  version = "2.8.0";
++  version = "2.9.0";
+   src = fetchFromGitHub {
+     owner = "openrazer";
+     repo = "openrazer";
+     rev = "v${version}";
+-    sha256 = "0mwg6b2y3wfpvgxb9lznwblb3bnrayn858nc4fbbg76zdp5bk5ky";
++    sha256 = "1js7hq7zx5kj99brffrfaaah283ydkffmmrzsxv4mkd3nnd6rykk";
+   };
+   meta = with stdenv.lib; {
+     homepage = "https://openrazer.github.io/";
