@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.eliom: 6.12.1 -> 6.12.4
-Date: Wed, 02 Dec 2020 07:35:42 +0000
-Message-ID: <105313.r542562048@nixpkgs.nixlore.dev>
-In-Reply-To: <105313@nixpkgs.nixlore.dev>
-References: <105313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyopenssl: 19.1.0 -> 20.0.0
+Date: Wed, 02 Dec 2020 08:07:36 +0000
+Message-ID: <105454.c737065091@nixpkgs.nixlore.dev>
+In-Reply-To: <105454@nixpkgs.nixlore.dev>
+References: <105454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105313#pullrequestreview-542562048
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105454#issuecomment-737065091
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> No rush, anything I can do to help it get in next time?
 
-LGTM
-
-Result of nixpkgs-review pr 105313 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- ocamlPackages.eliom
-- ocamlPackages.ocsigen-start
-- ocamlPackages.ocsigen-toolkit
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I suppose we need some way to indicate which packages should be collected for a next batch upgrade. I suppose I could make a project for it. You should be able to add your PR to it then.
