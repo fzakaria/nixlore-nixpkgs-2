@@ -1,21 +1,20 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog: 3.3.9 -> 4.0.1
-Date: Wed, 02 Dec 2020 07:42:09 +0000
-Message-ID: <105645.r542565623@nixpkgs.nixlore.dev>
-In-Reply-To: <105645@nixpkgs.nixlore.dev>
-References: <105645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: don't include testing tools by default
+Date: Wed, 02 Dec 2020 07:48:29 +0000
+Message-ID: <105559.c737056745@nixpkgs.nixlore.dev>
+In-Reply-To: <105559@nixpkgs.nixlore.dev>
+References: <105559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105645#pullrequestreview-542565623
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105559#issuecomment-737056745
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Would it make sense to install them to a [separate output](https://nixos.org/manual/nixpkgs/stable/#chap-multiple-output) instead?
 
-The license of Graylog changed to an *unfree* license from version from 3.x to 4.x.
+Well the build takes just a few seconds on my mediocre system, but I can do that if its preferred.
+What would be a good name for that output, just "test"?
 
-We should not allow this update without a clear transition strategy and/or providing both versions in parallel for a release or two. 
-
-That aside, I personally will not invest any time/energy in maintaining Graylog with an unfree license in NixOS (but am happy to keep the 3.x branch up to date as before).
+**edit:** pr is here: https://github.com/NixOS/nixpkgs/pull/105666
