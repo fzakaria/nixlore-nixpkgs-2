@@ -1,17 +1,23 @@
-From: "archseer" <archseer@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Any reason not to support CONFIG_CRYPTO_DEV_CCP by default?
-Date: Mon, 30 Nov 2020 08:26:11 +0000
-Message-ID: <97962.c735634736@nixpkgs.nixlore.dev>
-In-Reply-To: <97962@nixpkgs.nixlore.dev>
-References: <97962@nixpkgs.nixlore.dev>
+Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
+Date: Wed, 02 Dec 2020 20:19:55 +0000
+Message-ID: <97682.c737472306@nixpkgs.nixlore.dev>
+In-Reply-To: <97682@nixpkgs.nixlore.dev>
+References: <97682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97962#issuecomment-735634736
-X-GitHub-Login: archseer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-737472306
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto It's enabled on Debian: https://salsa.debian.org/kernel-team/linux/-/blob/4ebea8b2e3422f03a2b0d8f0418cd318edaff2c8/debian/config/kernelarch-x86/config#L395
+I looks like all these electron apps are using binary distributions, so patching in an environmental variable so we can modify the chrome-sandbox path via wrapper wont be as simple as it is [in chromium](https://github.com/NixOS/nixpkgs/blob/8d5eb691015063863e5f962268d62c24b73c6ca7/pkgs/applications/networking/browsers/chromium/common.nix#L177):
 
-both `config/config` and `config/kernelarch-x86/config` need to be consulted
+```sh
+      # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
+      substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
+        --replace \
+          'return sandbox_binary;' \
+          'return base::FilePath(GetDevelSandboxPath());'
+```
