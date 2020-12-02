@@ -1,27 +1,27 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Wed, 02 Dec 2020 16:10:06 +0000
-Message-ID: <105709.rc534290911@nixpkgs.nixlore.dev>
-In-Reply-To: <105709.patch.d9140d37ad20@nixpkgs.nixlore.dev>
-References: <105709@nixpkgs.nixlore.dev> <105709.patch.d9140d37ad20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-upstream: init at 0.1.5
+Date: Wed, 02 Dec 2020 16:10:33 +0000
+Message-ID: <105674.rc534291287@nixpkgs.nixlore.dev>
+In-Reply-To: <105674.patch.9062c1ecffe7@nixpkgs.nixlore.dev>
+References: <105674@nixpkgs.nixlore.dev> <105674.patch.9062c1ecffe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r534290911
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105674#discussion_r534291287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/symbiflow-vtr/default.nix b/pkgs/development/compilers/symbiflow-vtr/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix b/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    bison
-> +    cmake
-> +    flex
-> +    pkgconf
-> +  ];
+> +    description = "A decentralized app for code collaboration";
+> +    homepage = "https://radicle.xyz/";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ xwvvvvwx ];
+> +    platforms = [ "x86_64-linux" ];
+> +  };
+> +}
 > +
-> +  buildInputs = [ ];
 
-same as before
+You have one final newline to many.
