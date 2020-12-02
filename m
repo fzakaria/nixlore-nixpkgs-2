@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-12-2
-Date: Wed, 02 Dec 2020 09:00:14 +0000
-Message-ID: <104652.merged.1606899614@nixpkgs.nixlore.dev>
-In-Reply-To: <104652@nixpkgs.nixlore.dev>
-References: <104652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetch-kde-qt.sh: support current layout of download.kde.org
+Date: Wed, 02 Dec 2020 09:10:25 +0000
+Message-ID: <104684.c737096704@nixpkgs.nixlore.dev>
+In-Reply-To: <104684@nixpkgs.nixlore.dev>
+References: <104684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-737096704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61e63433b57ae0f6cab3b8d3abdf3e9fbc1a2447.
+> Should I open an issue for this to get a better chance of getting reviewed and/or merged?
+
+Not required. Backlog is just to big.
