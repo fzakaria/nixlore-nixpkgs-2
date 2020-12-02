@@ -1,72 +1,15 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgserver: 1.20.9 -> 1.20.10
-Date: Tue, 01 Dec 2020 23:53:40 +0000
-Message-ID: <105631.patch.0309973b82e4@nixpkgs.nixlore.dev>
-In-Reply-To: <105631@nixpkgs.nixlore.dev>
-References: <105631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyosf: init at 1.0.5
+Date: Wed, 02 Dec 2020 00:07:53 +0000
+Message-ID: <105618.c736900026@nixpkgs.nixlore.dev>
+In-Reply-To: <105618@nixpkgs.nixlore.dev>
+References: <105618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105631/commits/0309973b82e43873ca2bdeab5f525ca86525c734
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105618#issuecomment-736900026
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2020-December/003067.html
-https://lists.x.org/archives/xorg-announce/2020-December/003066.html
----
- pkgs/servers/x11/xorg/default.nix   |  6 +++---
- pkgs/servers/x11/xorg/overrides.nix | 10 ----------
- pkgs/servers/x11/xorg/tarballs.list |  2 +-
- 3 files changed, 4 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 92b6df3ef43f..020ceb65e9f6 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2692,11 +2692,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xorgserver = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
--    name = "xorg-server-1.20.9";
-+    name = "xorg-server-1.20.10";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/xserver/xorg-server-1.20.9.tar.bz2";
--      sha256 = "0w9mrnffvjgmwi50kln15i8rpdskxv97r78l75wlcmg4vzhg46g2";
-+      url = "mirror://xorg/individual/xserver/xorg-server-1.20.10.tar.bz2";
-+      sha256 = "16bwrf0ag41l7jbrllbix8z6avc5yimga7ihvq4ch3a5hb020x4p";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c9d48c9de9f1..02dfb7ee1f55 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -630,16 +630,6 @@ self: super:
-         propagatedBuildInputs = attrs.propagatedBuildInputs or [] ++ [ libpciaccess epoxy ] ++ commonPropagatedBuildInputs ++ lib.optionals stdenv.isLinux [
-           udev
-         ];
--        # patchPhase is not working, this is a hack but we can remove it in the next xorg-server release
--        preConfigure = let
--          # https://gitlab.freedesktop.org/xorg/xserver/-/issues/1067
--          headerFix = fetchpatch {
--            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/919f1f46fc67dae93b2b3f278fcbfc77af34ec58.patch";
--            sha256 = "0w48rdpl01v0c97n9zdxhf929y76r1f6rqkfs9mfygkz3xcmrfsq";
--          };
--        in ''
--          patch -p1 < ${headerFix}
--        '';
-         prePatch = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-           export CFLAGS+=" -D__uid_t=uid_t -D__gid_t=gid_t"
-         '';
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 70b76c7a6a28..7d01af8307e4 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -218,4 +218,4 @@ mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
- mirror://xorg/individual/util/makedepend-1.0.6.tar.bz2
- mirror://xorg/individual/util/util-macros-1.19.2.tar.bz2
- mirror://xorg/individual/util/xorg-cf-files-1.0.6.tar.bz2
--mirror://xorg/individual/xserver/xorg-server-1.20.9.tar.bz2
-+mirror://xorg/individual/xserver/xorg-server-1.20.10.tar.bz2
+@IvarWithoutBones - resolved, thanks.
