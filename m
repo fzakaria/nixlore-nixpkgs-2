@@ -1,33 +1,86 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cfn-lint: 0.35.1 -> 0.42.0
-Date: Wed, 02 Dec 2020 06:18:32 +0000
-Message-ID: <105658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cfn-lint: 0.35.1 -> 0.42.0
+Date: Wed, 02 Dec 2020 06:18:33 +0000
+Message-ID: <105658.patch.87453c270d80@nixpkgs.nixlore.dev>
+In-Reply-To: <105658@nixpkgs.nixlore.dev>
+References: <105658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105658/commits/87453c270d80b7413276fbc1047cc752eb1392ef
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update cfn-lint
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105658
-base-commit: e2983215d20f9c03639675a34a47b55ec9636123
+ .../python-modules/cfn-lint/default.nix       | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index b79bf7613177..0a27f8222c0f 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -14,25 +14,25 @@
+ , requests
+ , setuptools
+ , six
+-# Test inputs
+-, pytestCheckHook
+ , mock
+ , pydot
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cfn-lint";
+-  version = "0.35.1";
++  version = "0.42.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aws-cloudformation";
+-    repo  = "cfn-python-lint";
++    repo = "cfn-python-lint";
+     rev = "v${version}";
+-    sha256 = "1ajb0412hw9fg9m4b3xbpfbp8cixmnpjxrkaks6k749xinzsv7qk";
++    sha256 = "0cqpq7pxpslpd7am6mp6nmwhsb2p2a5lq3hjjxi8imv3wv7zql98";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py --replace 'importlib_resources~=1.4;python_version<"3.7" and python_version!="3.4"' 'importlib_resources;python_version<"3.7"'
++    substituteInPlace setup.py \
++      --replace 'importlib_resources~=1.4;python_version<"3.7" and python_version!="3.4"' 'importlib_resources;python_version<"3.7"'
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -48,6 +48,21 @@ buildPythonPackage rec {
+     six
+   ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata importlib-resources ];
+ 
++  checkInputs = [
++    mock
++    pydot
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
++  disabledTests = [
++    # requires git directory
++    "test_update_docs"
++  ];
++
+   pythonImportsCheck = [
+     "cfnlint"
+     "cfnlint.conditions"
+@@ -64,9 +79,6 @@ buildPythonPackage rec {
+     "cfnlint.transform"
+   ];
+ 
+-  checkInputs = [ pytestCheckHook mock pydot ];
+-  preCheck = "export PATH=$out/bin:$PATH";
+-
+   meta = with lib; {
+     description = "Checks cloudformation for practices and behaviour that could potentially be improved";
+     homepage = "https://github.com/aws-cloudformation/cfn-python-lint";
