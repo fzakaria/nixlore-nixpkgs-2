@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: 1.12.6 -> 1.13.0
-Date: Wed, 02 Dec 2020 14:20:06 +0000
-Message-ID: <105698.c737258845@nixpkgs.nixlore.dev>
-In-Reply-To: <105698@nixpkgs.nixlore.dev>
-References: <105698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update openrazer from v2.8.0 to v2.9.0 and solve #105576
+Date: Wed, 02 Dec 2020 14:20:10 +0000
+Message-ID: <105695.r542880284@nixpkgs.nixlore.dev>
+In-Reply-To: <105695@nixpkgs.nixlore.dev>
+References: <105695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105698#issuecomment-737258845
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105695#pullrequestreview-542880284
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a small patch that fixes the problem locally at least :)
+Changes requested.
 
-@GrahamcOfBorg test gitea
+According to https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md the commit message should be: `python3Packages.openrazer: 2.8.0 -> 2.9.0` 
+
+Can you please change this?
