@@ -1,23 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 7.4.0 -> 7.4.1
-Date: Wed, 02 Dec 2020 07:04:55 +0000
-Message-ID: <105652.r542546512@nixpkgs.nixlore.dev>
-In-Reply-To: <105652@nixpkgs.nixlore.dev>
-References: <105652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/docker-tools.nix: "Fix" format
+Date: Wed, 02 Dec 2020 07:05:30 +0000
+Message-ID: <105662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105652#pullrequestreview-542546512
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105662
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+docker-tools test hasn't been running for a while due to a formatting error.
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 105652 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+###### Things done
 
-- gitkraken
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105662
+base-commit: d14c0d0b6b97727247bfa596fdba1c02fdf177e9
