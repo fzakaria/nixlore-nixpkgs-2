@@ -1,43 +1,54 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] cht-sh: use unstableGitUpdater
-Date: Wed, 02 Dec 2020 16:26:58 +0000
-Message-ID: <105713.patch.26b2ced5066c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] bash-supergenpass: use unstableGitUpdater
+Date: Wed, 02 Dec 2020 16:26:59 +0000
+Message-ID: <105713.patch.20eb5c38e1e8@nixpkgs.nixlore.dev>
 In-Reply-To: <105713@nixpkgs.nixlore.dev>
 References: <105713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713/commits/26b2ced5066cec2963b4bba78d5cb6a69e6626ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105713/commits/20eb5c38e1e823c07e7c14985b9075f0f1e38904
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/cht.sh/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/security/bash-supergenpass/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/cht.sh/default.nix b/pkgs/tools/misc/cht.sh/default.nix
-index 1c38e7c3b8f5..ceef26b577d6 100644
---- a/pkgs/tools/misc/cht.sh/default.nix
-+++ b/pkgs/tools/misc/cht.sh/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
+diff --git a/pkgs/tools/security/bash-supergenpass/default.nix b/pkgs/tools/security/bash-supergenpass/default.nix
+index f72c916acf99..53bc45acf8f7 100644
+--- a/pkgs/tools/security/bash-supergenpass/default.nix
++++ b/pkgs/tools/security/bash-supergenpass/default.nix
+@@ -1,8 +1,14 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, openssl, coreutils, gnugrep }:
++{ stdenv
++, fetchFromGitHub
 +, unstableGitUpdater
- , makeWrapper
- , curl
- , ncurses
-@@ -35,6 +36,8 @@ stdenv.mkDerivation {
-       --prefix PATH : "${stdenv.lib.makeBinPath [ curl rlwrap ncurses xsel ]}"
++, makeWrapper
++, openssl
++, coreutils
++, gnugrep }:
+ 
+ stdenv.mkDerivation {
+-  pname = "bash-supergenpass-unstable";
+-  version = "2018-04-18";
++  pname = "bash-supergenpass";
++  version = "unstable-2018-04-18";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -18,6 +24,8 @@ stdenv.mkDerivation {
+     wrapProgram "$out/bin/supergenpass" --prefix PATH : "${stdenv.lib.makeBinPath [ openssl coreutils gnugrep ]}"
    '';
  
 +  passthru.updateScript = unstableGitUpdater { };
 +
    meta = with stdenv.lib; {
-     description = "CLI client for cheat.sh, a community driven cheat sheet";
-     license = licenses.mit;
-@@ -42,4 +45,3 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/chubin/cheat.sh";
+     description = "Bash shell-script implementation of SuperGenPass password generation";
+     longDescription = ''
+@@ -36,4 +44,3 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/lanzz/bash-supergenpass";
    };
  }
 -
