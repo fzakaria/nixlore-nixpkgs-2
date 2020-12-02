@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chroma: 0.8.1 -> 0.8.2
-Date: Wed, 02 Dec 2020 12:38:39 +0000
-Message-ID: <104494.rc534134963@nixpkgs.nixlore.dev>
-In-Reply-To: <104494.rc534128899@nixpkgs.nixlore.dev>
-References: <104494@nixpkgs.nixlore.dev> <104494.rc534128899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meme: 2017-09-10 -> 2020-05-28
+Date: Wed, 02 Dec 2020 13:39:09 +0000
+Message-ID: <104398.c737235695@nixpkgs.nixlore.dev>
+In-Reply-To: <104398@nixpkgs.nixlore.dev>
+References: <104398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104494#discussion_r534134963
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104398#issuecomment-737235695
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/chroma/default.nix b/pkgs/tools/text/chroma/default.nix
-> @@ -1,16 +1,32 @@
-> [...]
-> -  src = fetchFromGitHub {
-> -    owner  = "alecthomas";
-> -    repo   = "chroma";
-> +  src = fetchgit {
-> +    url    = "https://github.com/alecthomas/chroma.git";
->      rev    = "v${version}";
-> -    sha256 = "1gwwfn26aipzzvyy466gi6r54ypfy3ylnbi8c4xwch9pkgw16w98";
-> +    sha256 = "05dwp8l6wfyzxc84q4a4xydabx7x9k63x3mv7d8sjvcx6wzkp1i6";
-
-Whoops.
+@SuperSandro2000 done
