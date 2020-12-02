@@ -1,25 +1,42 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflow/reviewdog: Add shellcheck GitHub Action
-Date: Wed, 02 Dec 2020 02:38:04 +0000
-Message-ID: <105641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add shellcheck (via reviewdog) GitHub Action
+Date: Wed, 02 Dec 2020 02:38:05 +0000
+Message-ID: <105641.patch.7d9ee5ee5fae@nixpkgs.nixlore.dev>
+In-Reply-To: <105641@nixpkgs.nixlore.dev>
+References: <105641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105641/commits/7d9ee5ee5fae48c23c889c86a958b8b8b80f5957
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been some interest in running Shellcheck as part of the review workflow on discrete .sh scripts as a review aid. In particular, this would cover stage-1-init.sh and stage-2-init.sh.
-
-The use of reviewdog here is to parse the output of Shellcheck and, crucially, *only report failures on lines modified by the PR author*, which allows for this to be introduced now and for Shellcheck lint failures to gradually be driven down over time (or through a separate concerted effort).
-
-This is run in the default `github-pr-check` mode. If we used the `github-pr-review` mode instead then Shellcheck's suggestions would be in the form of review comments, but I don't think the tradeoff is worth it (and I don't really like the automatically generated commits that GitHub generates when you accept review comments...).
-
-cc @SuperSandro2000 @grahamc 
-
-[WIP, but deliberately not draft so codeowners see it]
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105641
-base-commit: a760e6c8c63cfd970b04eaf732b0832b38c58826
+ .github/workflows/reviewdog.yml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+ create mode 100644 .github/workflows/reviewdog.yml
+
+diff --git a/.github/workflows/reviewdog.yml b/.github/workflows/reviewdog.yml
+new file mode 100644
+index 000000000000..a001c54cf3ba
+--- /dev/null
++++ b/.github/workflows/reviewdog.yml
+@@ -0,0 +1,17 @@
++name: reviewdog
++on: [pull_request]
++jobs:
++  shellcheck:
++    name: runner / shellcheck
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v2
++        with:
++          fetch-depth: 2
++      - name: shellcheck
++        uses: reviewdog/action-shellcheck@v1
++        with:
++          github_token: ${{ secrets.github_token }}
++
++          # Report findings on any changed lines (not just added).
++          filter_mode: diff_context
