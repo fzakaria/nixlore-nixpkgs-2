@@ -1,66 +1,18 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q-text-as-data: 1.7.4 -> 2.0.19
-Date: Wed, 02 Dec 2020 10:36:20 +0000
-Message-ID: <105681.patch.57ab84545b0b@nixpkgs.nixlore.dev>
-In-Reply-To: <105681@nixpkgs.nixlore.dev>
-References: <105681@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] Network does not work (only ipv4)
+Date: Wed, 02 Dec 2020 10:41:22 +0000
+Message-ID: <105678.c737147245@nixpkgs.nixlore.dev>
+In-Reply-To: <105678@nixpkgs.nixlore.dev>
+References: <105678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105681/commits/57ab84545b0be145372b56a4a31413ea98fed045
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105678#issuecomment-737147245
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/q-text-as-data/default.nix | 28 +++++++++++++---------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+Seems it was my fault.
+prefixLength for the ipv4 network configuration was set to 24, but 22 is correct. In nixos 20.03 this did not cause any issues, but it does now with 20.09.
 
-diff --git a/pkgs/tools/misc/q-text-as-data/default.nix b/pkgs/tools/misc/q-text-as-data/default.nix
-index e70b8274d364..69d11ab34589 100644
---- a/pkgs/tools/misc/q-text-as-data/default.nix
-+++ b/pkgs/tools/misc/q-text-as-data/default.nix
-@@ -1,26 +1,32 @@
--{ stdenvNoCC, fetchFromGitHub, python2 }:
-+{ lib, fetchFromGitHub, python3Packages }:
- 
--stdenvNoCC.mkDerivation rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "q-text-as-data";
--  version = "1.7.4";
-+  version = "2.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "harelba";
-     repo = "q";
-     rev = version;
--    sha256 = "0p8rbfwwcqjyrix51v52zp9b03z4xg1fv2raf2ygqp9a4l27dca8";
-+    sha256 = "18cwyfjgxxavclyd08bmb943c8bvzp1gnqp4klkq5xlgqwivr4sv";
-   };
- 
--  buildInputs = [ python2 ];
--  dontBuild = true;
-+  propagatedBuildInputs = with python3Packages; [
-+    setuptools
-+    six
-+  ];
- 
--  installPhase = ''
--    mkdir -p $out/bin
--    cp bin/q $out/bin
--    chmod +x $out/bin/q
-+  doCheck = false;
-+
-+  patchPhase = ''
-+    # remove broken symlink
-+    rm bin/qtextasdata.py
-+
-+    # not considered good practice pinning in install_requires
-+    substituteInPlace setup.py --replace 'six==' 'six>='
-   '';
- 
--  meta = with stdenvNoCC.lib; {
-+  meta = with lib; {
-     description = "Run SQL directly on CSV or TSV files";
-     longDescription = ''
-       q is a command line tool that allows direct execution of SQL-like queries on CSVs/TSVs (and any other tabular text files).
+This seems to fix my issue here.
