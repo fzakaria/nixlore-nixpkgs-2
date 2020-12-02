@@ -1,12 +1,12 @@
 From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/cloud-init: fix the erroring out
-Date: Wed, 02 Dec 2020 23:29:47 +0000
-Message-ID: <105469.rc534553023@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2020 23:33:41 +0000
+Message-ID: <105469.rc534554549@nixpkgs.nixlore.dev>
 In-Reply-To: <105469.rc534522988@nixpkgs.nixlore.dev>
 References: <105469@nixpkgs.nixlore.dev> <105469.rc534522988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105469#discussion_r534553023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105469#discussion_r534554549
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # To wait until cloud-init terminates its run
 > +    unnamed.wait_until_succeeds("ls /run/cloud-init/result.json")
 
-It looks like cloud-config.target includes write_files. I'm launching 200 iterations of the unit test with timeout of 120 seconds (it usually completes in 70 seconds on my machine) to test it. I guess I'll report results the next morning!
+Oh no, I've miscalculated the timeout? it timed out..
