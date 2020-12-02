@@ -1,31 +1,43 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iwd: don't include testing tools by default
-Date: Wed, 02 Dec 2020 08:01:20 +0000
-Message-ID: <105666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iwd: don't include testing tools by default
+Date: Wed, 02 Dec 2020 08:01:21 +0000
+Message-ID: <105666.patch.1d1e17ae609c@nixpkgs.nixlore.dev>
+In-Reply-To: <105666@nixpkgs.nixlore.dev>
+References: <105666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105666/commits/1d1e17ae609c611a67e322f428226820df16c279
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same intent as #105559, but use separate output to achieve the same goal.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Put the testing tools in a seperate output. They blow up the closure
+size by a huge factor.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105666
-base-commit: b999879206bfacb5ebe9291a79b436a26870afa8
+ pkgs/os-specific/linux/iwd/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index adf37a1b71b6..1bd1d9b77620 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     sha256 = "193wa13i2prfz1zr7nvwbgrxgacms57zj1n7x28yy5hmm3nnwbrd";
+   };
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [ "out" "man" "test" ];
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -61,7 +61,8 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   postInstall = ''
+-    cp -a test/* $out/bin/
++    mkdir -p $test/bin
++    cp -a test/* $test/bin/
+     mkdir -p $out/share
+     cp -a doc $out/share/
+     cp -a README AUTHORS TODO $out/share/doc/
