@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: 8.9 -> 9.2
-Date: Wed, 02 Dec 2020 01:01:06 +0000
-Message-ID: <105615.rc533824774@nixpkgs.nixlore.dev>
-In-Reply-To: <105615.rc533747384@nixpkgs.nixlore.dev>
-References: <105615@nixpkgs.nixlore.dev> <105615.rc533747384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.cinnamon-translations: 4.6.2 -> 4.8.0
+Date: Wed, 02 Dec 2020 01:02:08 +0000
+Message-ID: <105614.merged.1606870928@nixpkgs.nixlore.dev>
+In-Reply-To: <105614@nixpkgs.nixlore.dev>
+References: <105614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615#discussion_r533824774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105614
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
-> @@ -36,6 +36,17 @@ stdenv.mkDerivation {
->    };
->  
->    patches = [
-> +    # https://git.sagemath.org/sage.git/tree/build/pkgs/ecl/patches/ECL_WITH_LISP_FPE.patch?id=f82c716fdf9c6e91a07166d36b6329a15ecfb41d
-
-Oh derp. You can use fetchurl but fetchpatch is better because it normalizes the patch that changing metadata does not cause a hash mismatch. Sorry about my derp.
+Merged into master as ac21f0c35fa1077f9565831aa5422e875201c391.
