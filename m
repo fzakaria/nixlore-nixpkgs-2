@@ -1,15 +1,28 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetch-kde-qt.sh: support current layout of download.kde.org
-Date: Wed, 02 Dec 2020 13:16:34 +0000
-Message-ID: <104684.c737223910@nixpkgs.nixlore.dev>
-In-Reply-To: <104684@nixpkgs.nixlore.dev>
-References: <104684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 4.2.0
+Date: Wed, 02 Dec 2020 13:20:14 +0000
+Message-ID: <104735.c737225714@nixpkgs.nixlore.dev>
+In-Reply-To: <104735@nixpkgs.nixlore.dev>
+References: <104735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-737223910
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104735#issuecomment-737225714
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I upgrade to wget2? @SuperSandro2000
+Result of `nixpkgs-review pr 104735` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- lumo
+
+  2 packages built:
+
+- iosevka
+- vscode-extensions.matklad.rust-analyzer
+
+lumo: ``/bin/sh: ./gyp-mac-tool: /usr/bin/env: bad interpreter: Operation not permitted``
+
+known problem
