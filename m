@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.16.3 -> 1.16.4
-Date: Wed, 02 Dec 2020 15:00:49 +0000
-Message-ID: <105700.patch.b3aa4e2945e7@nixpkgs.nixlore.dev>
-In-Reply-To: <105700@nixpkgs.nixlore.dev>
-References: <105700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.astring: 0.8.3 -> 0.8.5
+Date: Wed, 02 Dec 2020 15:06:45 +0000
+Message-ID: <105688.c737288477@nixpkgs.nixlore.dev>
+In-Reply-To: <105688@nixpkgs.nixlore.dev>
+References: <105688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105700/commits/b3aa4e2945e74718adbc124c076fb182267337b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105688#issuecomment-737288477
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 18a5dcbab65c..dff2ca829559 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,14 +27,14 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.16.3";
-+  version = "1.16.4";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "0dj2m92kh3xpnjmzp416c73hpw6ban0f6yj39chwxckdgyliak6z";
-+    sha256 = "1c81429kh9av9fanxmnjw5rvsjbzcyi7d0dx0gkyq5yysmpmrppi";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+Merged as b0c181bc9d1d86928192cc87f97c743b444f35a5
