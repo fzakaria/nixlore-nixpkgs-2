@@ -1,17 +1,19 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel-watcher: 0.13.1 -> 0.14.0
-Date: Wed, 02 Dec 2020 17:54:14 +0000
-Message-ID: <105669.c737394070@nixpkgs.nixlore.dev>
-In-Reply-To: <105669@nixpkgs.nixlore.dev>
-References: <105669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mmtc: init at 0.2.6
+Date: Wed, 02 Dec 2020 18:01:46 +0000
+Message-ID: <105702.c737398379@nixpkgs.nixlore.dev>
+In-Reply-To: <105702@nixpkgs.nixlore.dev>
+References: <105702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105669#issuecomment-737394070
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105702#issuecomment-737398379
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 it seems you still build bazel-watcher 1.13.1?! 
+Ofborg didn't seem to like it. 
 
-The error is just caused by bazel being unable to bind to some port...
+> This PR does not cleanly list package outputs after merging.
+
+What does it mean? What can I do to fix it?
