@@ -1,15 +1,32 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.20.5.3600-47c0d9038 -> 1.21.0.3711-b509cc236
-Date: Wed, 02 Dec 2020 15:10:20 +0000
-Message-ID: <105691.c737290756@nixpkgs.nixlore.dev>
-In-Reply-To: <105691@nixpkgs.nixlore.dev>
-References: <105691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mmtc: init at 0.2.6
+Date: Wed, 02 Dec 2020 15:15:05 +0000
+Message-ID: <105702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105691#issuecomment-737290756
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105702
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works on my system, thank you @SamirHafez!
+###### Motivation for this change
+mmtc is a minimal mpd terminal client that aims to be simple yet highly configurable 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105702
+base-commit: b0c181bc9d1d86928192cc87f97c743b444f35a5
