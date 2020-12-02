@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: convert packages/linux docbook -> commonmark
-Date: Wed, 02 Dec 2020 19:33:38 +0000
-Message-ID: <105712.r543171994@nixpkgs.nixlore.dev>
-In-Reply-To: <105712@nixpkgs.nixlore.dev>
-References: <105712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpt123: 0.5.3 -> 0.5.4
+Date: Wed, 02 Dec 2020 19:33:57 +0000
+Message-ID: <105721.merged.1606937637@nixpkgs.nixlore.dev>
+In-Reply-To: <105721@nixpkgs.nixlore.dev>
+References: <105721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105712#pullrequestreview-543171994
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Sorry, I just noticed the editorconfig was failing. There is some trailing whitespace on line 30 of your md file. Could you remove that?
+Merged into master as 428f1b9429883d9eb1da8a4c3c9dc0f4d7003456.
