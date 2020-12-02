@@ -1,25 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.goobook: 3.5 -> 3.5.1
-Date: Wed, 02 Dec 2020 06:53:10 +0000
-Message-ID: <105657.r542541391@nixpkgs.nixlore.dev>
-In-Reply-To: <105657@nixpkgs.nixlore.dev>
-References: <105657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cfn-lint: 0.35.1 -> 0.42.0
+Date: Wed, 02 Dec 2020 06:53:13 +0000
+Message-ID: <105658.c737033271@nixpkgs.nixlore.dev>
+In-Reply-To: <105658@nixpkgs.nixlore.dev>
+References: <105658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105657#pullrequestreview-542541391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105658#issuecomment-737033271
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why does ofbog think this will cause such a large rebuild? Did I do something wrong?
 
-LGTM
-
-Result of nixpkgs-review pr 105657 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python37Packages.goobook
-- python38Packages.goobook
-- python39Packages.goobook
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It's the number of packages which directly or indirectly conusme this package
