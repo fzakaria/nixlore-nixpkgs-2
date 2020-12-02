@@ -1,68 +1,83 @@
 From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] prjxray-tools: init at 0.1-2676-gac8d30e3
-Date: Wed, 02 Dec 2020 15:55:49 +0000
-Message-ID: <105709.patch.a7d6c39c3c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python-prjxray: init at 0.1-2676-gac8d30e3
+Date: Wed, 02 Dec 2020 15:55:50 +0000
+Message-ID: <105709.patch.f738b9284c99@nixpkgs.nixlore.dev>
 In-Reply-To: <105709@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/a7d6c39c3c7b0f8a678d4efed882c842ec38d4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709/commits/f738b9284c9932af2d25593d8d132cd655c8d8c6
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/prjxray-tools/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/compilers/prjxray-tools/default.nix
+ .../python-modules/python-prjxray/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-prjxray/default.nix
 
-diff --git a/pkgs/development/compilers/prjxray-tools/default.nix b/pkgs/development/compilers/prjxray-tools/default.nix
+diff --git a/pkgs/development/python-modules/python-prjxray/default.nix b/pkgs/development/python-modules/python-prjxray/default.nix
 new file mode 100644
-index 000000000000..652b5458a75e
+index 000000000000..5b92311612b0
 --- /dev/null
-+++ b/pkgs/development/compilers/prjxray-tools/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/python-prjxray/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv
 +, fetchFromGitHub
-+, cmake
++, pkgs
++, buildPythonPackage
++, intervaltree
++, numpy
++, openpyxl
++, parse
++, progressbar
++, pyjson5
++, pyyaml
++, simplejson
++, symbiflow-fasm
++, textx
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname   = "prjxray-tools";
-+  version = "0.1-2676-gac8d30e3";
++buildPythonPackage rec {
++  pname = "python-prjxray";
++  version = pkgs.prjxray-tools.version;
 +
-+  src = fetchFromGitHub {
-+    owner  = "SymbiFlow";
-+    repo   = "prjxray";
-+    fetchSubmodules = true;
-+    rev    = "ac8d30e3fe2029122408888d2313844b3e0c265b";
-+    sha256 = "1ag7dk12hdhip821crwinncp8vgyzs0r85l1h2vbgn61lnxc7f4h";
-+  };
++  src = pkgs.prjxray-tools.src;
 +
-+  nativeBuildInputs = [ cmake ];
++  propagatedBuildInputs = [
++    intervaltree
++    numpy
++    openpyxl
++    parse
++    progressbar
++    pyjson5
++    pyyaml
++    simplejson
++    symbiflow-fasm
++    textx
++  ];
 +
-+  doCheck = true;
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
 +    description = "Documenting the Xilinx 7-series bit-stream format";
 +    homepage    = "https://github.com/SymbiFlow/prjxray";
 +    license     = licenses.isc;
-+    platforms   = platforms.all;
 +    maintainers = with maintainers; [ mcaju ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0800c89aa146..ea0241d17d5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10785,6 +10785,8 @@ in
-   polyml56 = callPackage ../development/compilers/polyml/5.6.nix { };
-   polyml57 = callPackage ../development/compilers/polyml/5.7.nix { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0fdea4d9d1b3..03ffda4e35ec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4753,6 +4753,8 @@ in {
  
-+  prjxray-tools = callPackage ../development/compilers/prjxray-tools { };
+   python-openems = callPackage ../development/python-modules/python-openems { };
+ 
++  python-prjxray = callPackage ../development/python-modules/python-prjxray { };
 +
-   pure = callPackage ../development/interpreters/pure {
-     /*llvm = llvm_35;*/
-   };
+   python-tado = callPackage ../development/python-modules/python-tado { };
+ 
+   pkutils = callPackage ../development/python-modules/pkutils { };
