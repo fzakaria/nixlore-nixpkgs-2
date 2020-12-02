@@ -1,31 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 95: jenkins-2.249.2: 3 advisories [5.4]
-Date: Wed, 02 Dec 2020 06:53:42 +0000
-Message-ID: <101161.c737033472@nixpkgs.nixlore.dev>
-In-Reply-To: <101161@nixpkgs.nixlore.dev>
-References: <101161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] pythonPackages.attrs: 19.3.0 -> 20.2.0
+Date: Wed, 02 Dec 2020 08:17:16 +0000
+Message-ID: <101344.c737069535@nixpkgs.nixlore.dev>
+In-Reply-To: <101344@nixpkgs.nixlore.dev>
+References: <101344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101161#issuecomment-737033472
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101344#issuecomment-737069535
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2020-2229:  Not Vuln
-```
-cpe:2.3:a:jenkins:jenkins:*:*:*:*:lts:*:*:*   Show Matching CPE(s) | Up to (including)2.235.3
-cpe:2.3:a:jenkins:jenkins:*:*:*:*:-:*:*:*   Show Matching CPE(s) | Up to (including)2.251
-```
-
-CVE-2020-2230: Vulnerable
-```
-cpe:2.3:a:jenkins:jenkins:*:*:*:*:lts:*:*:*   Show Matching CPE(s) | Up to (including)2.235.3
-cpe:2.3:a:jenkins:jenkins:*:*:*:*:-:*:*:*   Show Matching CPE(s) | Up to (including)2.251
-```
-
-CVE-2020-2231: Vulnerable
-```
-cpe:2.3:a:jenkins:jenkins:*:*:*:*:lts:*:*:*   Show Matching CPE(s) | Up to (including)2.235.3
-cpe:2.3:a:jenkins:jenkins:*:*:*:*:-:*:*:*   Show Matching CPE(s) | Up to (including)2.251
-```
+20.3.0 is now in staging-next 2d44bd355e8e5e2d998605b5590d0a0c81dfc613.
