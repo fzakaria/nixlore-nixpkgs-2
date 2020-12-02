@@ -1,19 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] staticjinja: enable tests; lift to top level
-Date: Wed, 02 Dec 2020 13:49:35 +0000
-Message-ID: <104401.c737241487@nixpkgs.nixlore.dev>
-In-Reply-To: <104401@nixpkgs.nixlore.dev>
-References: <104401@nixpkgs.nixlore.dev>
+Subject: Re: ssmtp: authPassFile not working
+Date: Wed, 02 Dec 2020 13:57:10 +0000
+Message-ID: <104502.c737245629@nixpkgs.nixlore.dev>
+In-Reply-To: <104502@nixpkgs.nixlore.dev>
+References: <104502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104401#issuecomment-737241487
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104502#issuecomment-737245629
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Lifted to the top level because most users will probably use the cli tool
+> I ensured that the password do not contains a leading space or carriage return.
 
-however, the tool will import the Python code one wrote which imports other modules. 
-
-I think its a bad idea to expose this one as top-level attribute and think that it should always be considered as part of a Python environment that has all the modules that one uses in a staticjinja project. Or are you saying one *never* uses additional Python libraries with staticjinja?
+Make sure that it doesn't have a __trailing__ `\n` either.
+Editors like vim tend to insert one by default.
