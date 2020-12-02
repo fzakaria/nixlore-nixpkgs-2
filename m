@@ -1,20 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replace wpa_supplicant with iwd in the (minimal) iso image
-Date: Wed, 02 Dec 2020 00:58:46 +0000
-Message-ID: <105560.c736917534@nixpkgs.nixlore.dev>
-In-Reply-To: <105560@nixpkgs.nixlore.dev>
-References: <105560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 8.9 -> 9.2
+Date: Wed, 02 Dec 2020 01:01:06 +0000
+Message-ID: <105615.rc533824774@nixpkgs.nixlore.dev>
+In-Reply-To: <105615.rc533747384@nixpkgs.nixlore.dev>
+References: <105615@nixpkgs.nixlore.dev> <105615.rc533747384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560#issuecomment-736917534
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615#discussion_r533824774
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also there is also the size argument to be had, where `wpa_supplicant` comes in at just 3M from what I can tell.
+> diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+> @@ -36,6 +36,17 @@ stdenv.mkDerivation {
+>    };
+>  
+>    patches = [
+> +    # https://git.sagemath.org/sage.git/tree/build/pkgs/ecl/patches/ECL_WITH_LISP_FPE.patch?id=f82c716fdf9c6e91a07166d36b6329a15ecfb41d
 
-```
-❯ nix path-info -s /nix/store/1lv02j5dc9h8x889k4rhqqhx3d8clg6j-wpa_supplicant-2.9
-/nix/store/1lv02j5dc9h8x889k4rhqqhx3d8clg6j-wpa_supplicant-2.9	    3172864
-```
+Oh derp. You can use fetchurl but fetchpatch is better because it normalizes the patch that changing metadata does not cause a hash mismatch. Sorry about my derp.
