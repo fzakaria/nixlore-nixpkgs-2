@@ -1,27 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools.fakeNss: init
-Date: Wed, 02 Dec 2020 13:58:46 +0000
-Message-ID: <105685.rc534186431@nixpkgs.nixlore.dev>
-In-Reply-To: <105685.rc534105033@nixpkgs.nixlore.dev>
-References: <105685@nixpkgs.nixlore.dev> <105685.rc534105033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitea: 1.12.6 -> 1.13.0
+Date: Wed, 02 Dec 2020 13:59:41 +0000
+Message-ID: <105698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105685#discussion_r534186431
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105698
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -684,6 +685,23 @@ rec {
-> [...]
-> +  # Provide a /etc/passwd and /etc/group that contain root and nobody.
-> +  # Useful when packaging binaries that insist on using nss to look up
-> +  # username/groups (like nginx).
-> +  fakeNss = symlinkJoin {
-> +    name = "fake-nss";
-> +    paths = [
-> +      (writeTextDir "etc/passwd" ''
-> +        root:x:0:0:root user:/root:/bin/sh
+###### Motivation for this change
+https://github.com/go-gitea/gitea/releases/tag/v1.13.0
 
-I included `var/empty` in `fakeNss`, and added a `dockerTools.binSh` derivation that provides `bin/sh`.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105698
+base-commit: 0940abc5e8133c977963daca9e996facbcb380e4
