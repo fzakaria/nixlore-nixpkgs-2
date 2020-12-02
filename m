@@ -1,19 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.13.0 -> 0.14.0
-Date: Wed, 02 Dec 2020 09:54:45 +0000
-Message-ID: <105677.c737121399@nixpkgs.nixlore.dev>
-In-Reply-To: <105677@nixpkgs.nixlore.dev>
-References: <105677@nixpkgs.nixlore.dev>
+Subject: [20.09] Network does not work (only ipv4)
+Date: Wed, 02 Dec 2020 10:05:40 +0000
+Message-ID: <105678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105677#issuecomment-737121399
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105678
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
 
-  1 package built:
+After updating my (netcup) VPS to 20.09 and rebooting, everything worked but IPv4. I don't know why, the logs did not indicate anything suspicious. A simple `ping -4 8.8.8.8` resulted in `network is unreachable`, a IPv6 ping worked (`ping heise.de` for example).
 
-- trivy
+I'm not sure how to debug this.
+
+**To Reproduce**
+
+Boot a 20.09 on a VPS at netcup? Maybe?
+
+**Expected behavior**
+
+IPv4 should work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105678
