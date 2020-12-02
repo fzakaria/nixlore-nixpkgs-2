@@ -1,19 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflow/reviewdog: Add shellcheck GitHub Action
-Date: Wed, 02 Dec 2020 12:01:28 +0000
-Message-ID: <105641.c737186725@nixpkgs.nixlore.dev>
-In-Reply-To: <105641@nixpkgs.nixlore.dev>
-References: <105641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: Add VMs support
+Date: Wed, 02 Dec 2020 12:07:12 +0000
+Message-ID: <105651.rc534117167@nixpkgs.nixlore.dev>
+In-Reply-To: <105651.rc534047693@nixpkgs.nixlore.dev>
+References: <105651@nixpkgs.nixlore.dev> <105651.rc534047693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105641#issuecomment-737186725
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105651#discussion_r534117167
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does it handle `@variables@` that need to be substituted? It won't error on those?
+> diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+> @@ -14,6 +15,38 @@ let
+> [...]
+> +    version = "4.8";
+> +
+> +    goPackagePath = "github.com/lxc/lxd";
+> +
+> +    buildFlags = [ "-ldflags=-extldflags=-static" "-tags libsqlite3" ];
+> +
+> +    src = fetchurl {
+> +      url = "https://github.com/lxc/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
 
-Seems its the same as @SuperSandro2000 referred to 
-
-> How do we handle things like https://github.com/lukegb/nixpkgs/pull/1/files#annotation_652947792? This is clearly a false positive and we have lots of those.
+I couldn't use ${pname}, because it's lxd-agent in this context. Should I put src in a let? Anyhow nix caches blobs by their hash, so it won't get downloaded twice.
