@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.odate: init at 0.6
-Date: Wed, 02 Dec 2020 20:29:19 +0000
-Message-ID: <105373.c737477273@nixpkgs.nixlore.dev>
-In-Reply-To: <105373@nixpkgs.nixlore.dev>
-References: <105373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
+Date: Wed, 02 Dec 2020 21:14:29 +0000
+Message-ID: <105362.rc534485502@nixpkgs.nixlore.dev>
+In-Reply-To: <105362.rc532272934@nixpkgs.nixlore.dev>
+References: <105362@nixpkgs.nixlore.dev> <105362.rc532272934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105373#issuecomment-737477273
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362#discussion_r534485502
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are broken: https://github.com/hhugo/odate/issues/7
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -65,38 +92,81 @@ in {
+> [...]
+> +        load-module libpipewire-module-access
+> +        load-module libpipewire-module-adapter
+> +        load-module libpipewire-module-link-factory
+> +        load-module libpipewire-module-session-manager
+> +
+> +        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
+> +
+> +        exec ${cfg.package}/bin/pipewire-media-session ${lib.concatStringsSep " " cfg.mediaSessionExtraArguments}
+
+Ok, I've added the `sessionManager` and `sessionManagerArguments` options.  But yes, wireplumber support won't be as easy as setting `sessionManager`; it needs its own configuration file.
