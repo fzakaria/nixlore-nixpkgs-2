@@ -1,33 +1,33 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mindustry: mark broken for darwin, 120 -> 120.2
-Date: Wed, 02 Dec 2020 12:55:03 +0000
-Message-ID: <105692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mindustry,mindustry-server: mark as broken for darwin
+Date: Wed, 02 Dec 2020 12:55:04 +0000
+Message-ID: <105692.patch.5faf8cbfa57c@nixpkgs.nixlore.dev>
+In-Reply-To: <105692@nixpkgs.nixlore.dev>
+References: <105692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105692/commits/5faf8cbfa57c7d0bdf5a953d5885036070f82b5c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
+There is a hash mismatch when built on darwin:
 https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105692
-base-commit: 36ae358e6262db4334dca60ce90a507dce9e3981
+ pkgs/games/mindustry/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index d87a1cadd989..db3a8ffd5570 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -128,5 +128,8 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
++    # Hash mismatch on darwin:
++    # https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
++    broken = stdenv.isDarwin;
+   };
+ }
