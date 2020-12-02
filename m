@@ -1,47 +1,15 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.4.3_=E2=86=92_5.5.0?=
-Date: Wed, 02 Dec 2020 18:42:34 +0000
-Message-ID: <105719.patch.bfabe2a17a12@nixpkgs.nixlore.dev>
-In-Reply-To: <105719@nixpkgs.nixlore.dev>
-References: <105719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra: remove maintainer cransom
+Date: Wed, 02 Dec 2020 18:42:38 +0000
+Message-ID: <105711.merged.1606934558@nixpkgs.nixlore.dev>
+In-Reply-To: <105711@nixpkgs.nixlore.dev>
+References: <105711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105719/commits/bfabe2a17a12d4792ba1a30860f67a9bf6288966
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105711
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- .../networking/instant-messengers/zulip/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-index dbf6cf46e92b..a177499154ee 100644
---- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-@@ -5,12 +5,12 @@
- 
- let
-   pname = "zulip";
--  version = "5.4.3";
-+  version = "5.5.0";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
--    sha256 = "0yd4g87kcwiy1arx3y2nyb7lq1nlh4cn87762k2sd8n4s9i52c7r";
-+    sha256 = "059zfcvaq8wnsz2lfd4gdb17b6nngqk3vgisy2kb29ifqf3lpzqi";
-     name="${pname}-${version}.AppImage";
-   };
- 
-@@ -32,7 +32,7 @@ in appimageTools.wrapType2 {
- 
-   meta = with lib; {
-     description = "Desktop client for Zulip Chat";
--    homepage = "https://zulipchat.com";
-+    homepage = "https://zulip.com";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jonafato ];
-     platforms = [ "x86_64-linux" ];
+Merged into master as bdbcbddde63eaa469c10815d5e151b513cc3c649.
