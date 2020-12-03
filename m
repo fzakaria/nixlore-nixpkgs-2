@@ -1,32 +1,64 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jsonstreams: Init at 0.5.0
-Date: Thu, 03 Dec 2020 19:36:09 +0000
-Message-ID: <105819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jsonstreams: Init at 0.5.0
+Date: Thu, 03 Dec 2020 19:36:10 +0000
+Message-ID: <105819.patch.bc02955b2a4e@nixpkgs.nixlore.dev>
+In-Reply-To: <105819@nixpkgs.nixlore.dev>
+References: <105819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105819/commits/bc02955b2a4e9d6d39b81322702f9290b55c9bdc
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make this python library available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-    0 → 110,903,680
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105819
-base-commit: 14a7df6cf1de78a560ad03098882ec8e63886d8e
+ .../python-modules/jsonstreams/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jsonstreams/default.nix
+
+diff --git a/pkgs/development/python-modules/jsonstreams/default.nix b/pkgs/development/python-modules/jsonstreams/default.nix
+new file mode 100644
+index 000000000000..9042498664a8
+--- /dev/null
++++ b/pkgs/development/python-modules/jsonstreams/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, six, }:
++
++buildPythonPackage rec {
++  pname = "jsonstreams";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "dcbaker";
++    repo = pname;
++    rev = version;
++    sha256 = "0c85fdqkj5k4b0v0ngx2d9qbmzdsvglh4j9k9h7508bvn7l8fa4b";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  checkInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "tests --doctest-modules jsonstreams" ];
++
++  meta = with lib; {
++    description = "A JSON streaming writer";
++    homepage = "https://github.com/dcbaker/jsonstreams";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chkno ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 75d4245abe23..907e74c23c3c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3186,6 +3186,8 @@ in {
+ 
+   jsonschema = callPackage ../development/python-modules/jsonschema { };
+ 
++  jsonstreams = callPackage ../development/python-modules/jsonstreams { };
++
+   jsonwatch = callPackage ../development/python-modules/jsonwatch { };
+ 
+   jug = callPackage ../development/python-modules/jug { };
