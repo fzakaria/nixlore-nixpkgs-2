@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mocket: 3.9.3 -> 3.9.4
-Date: Thu, 03 Dec 2020 18:43:46 +0000
-Message-ID: <105738.merged.1607021026@nixpkgs.nixlore.dev>
-In-Reply-To: <105738@nixpkgs.nixlore.dev>
-References: <105738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nomad: init
+Date: Thu, 03 Dec 2020 18:43:47 +0000
+Message-ID: <105739.rc535489578@nixpkgs.nixlore.dev>
+In-Reply-To: <105739.rc535163815@nixpkgs.nixlore.dev>
+References: <105739@nixpkgs.nixlore.dev> <105739.rc535163815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105738
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105739#discussion_r535489578
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9bd555c9282625a09602f98f745e38f3d2ef2f7.
+> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +      serviceConfig = {
+> +        ExecStart = "${cfg.package}/bin/nomad agent -config=/etc/nomad.json -config=/etc/nomad-addrs.json";
+> +        User = optionalString cfg.dropPrivileges "nomad";
+> +        Restart = "on-failure";
+> +      };
+> +
+> +      path = with pkgs; [ iproute gnugrep gawk ] ++ cfg.package;
+> +      preStart = ''
+
+I guess I should have clarified. I meant the line that writes to `/etc/nomad-addrs.json`.
