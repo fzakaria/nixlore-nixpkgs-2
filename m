@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
-Date: Thu, 03 Dec 2020 09:29:46 +0000
-Message-ID: <96368.c737779748@nixpkgs.nixlore.dev>
-In-Reply-To: <96368@nixpkgs.nixlore.dev>
-References: <96368@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 09:30:11 +0000
+Message-ID: <96368.rc535002373@nixpkgs.nixlore.dev>
+In-Reply-To: <96368.patch.83ad263f8092@nixpkgs.nixlore.dev>
+References: <96368@nixpkgs.nixlore.dev> <96368.patch.83ad263f8092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#issuecomment-737779748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#discussion_r535002373
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 96368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  dontPatchELF = true;
+> +
+> +  unpackPhase = ''
+> +      dpkg --fsys-tarfile $src | tar --extract
+> +      rm -rf usr/share/lintian
+> +  '';
+> +
+> +  installPhase = ''
 
-  1 package built:
-
-- lbry
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
