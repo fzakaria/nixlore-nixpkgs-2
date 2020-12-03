@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.influxdb-client: 1.8.0 -> 1.12.0
-Date: Thu, 03 Dec 2020 11:49:48 +0000
-Message-ID: <105785.patch.ea7fe6054fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <105785@nixpkgs.nixlore.dev>
-References: <105785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filesystems: add syntax to /etc/fstab header
+Date: Thu, 03 Dec 2020 11:50:47 +0000
+Message-ID: <105786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105785/commits/ea7fe6054fb3649cdb7abd1bfae49929bf4add1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105786
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/influxdb-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index 007ab25eb69b..141412d5bd33 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.8.0";
-+  version = "1.12.0";
- 
-   disabled = pythonOlder "3.6"; # requires python version >=3.6
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
-     rev = "v${version}";
--    sha256 = "0gf0fjkd10yn1bb86rfapnd5diraivshn9mhzqxaxwlfah45q187";
-+    sha256 = "0b4xr8nwrnikj2rnyrrcl6pym2il8iirr9f9cyg6vzfgx8l8brk9";
-   };
- 
-   # makes test not reproducible
+###### Motivation for this change
+
+ubuntu displays it and it helps in case you forgot the syntax and dont want to consult the man.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105786
+base-commit: 84f417d29beab8e5045a4471a3a288ca3c10c0b9
