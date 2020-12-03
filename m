@@ -1,32 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert mkShell from Docbook to CommonMark
-Date: Thu, 03 Dec 2020 05:42:16 +0000
-Message-ID: <105757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nco: 4.9.5 -> 4.9.6
+Date: Thu, 03 Dec 2020 06:39:27 +0000
+Message-ID: <105740.r543630630@nixpkgs.nixlore.dev>
+In-Reply-To: <105740@nixpkgs.nixlore.dev>
+References: <105740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105757
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105740#pullrequestreview-543630630
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/special/mkshell.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+Approved.
 
-If you intend to work on this conversion, please comment below!
-
-# Conversion instructions
-
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/special.xml`: change `mkshell.xml` to `mkshell.section.xml`.
-4. Rename `doc/builders/special/mkshell.xml` to `mkshell.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105757
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
