@@ -1,30 +1,25 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Thu, 03 Dec 2020 08:43:17 +0000
-Message-ID: <105709.rc534933847@nixpkgs.nixlore.dev>
-In-Reply-To: <105709.rc534882309@nixpkgs.nixlore.dev>
-References: <105709@nixpkgs.nixlore.dev> <105709.rc534882309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mmtc: init at 0.2.6
+Date: Thu, 03 Dec 2020 08:44:42 +0000
+Message-ID: <105702.rc534936012@nixpkgs.nixlore.dev>
+In-Reply-To: <105702.patch.8775c44f4939@nixpkgs.nixlore.dev>
+References: <105702@nixpkgs.nixlore.dev> <105702.patch.8775c44f4939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r534933847
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105702#discussion_r534936012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xc-fasm/default.nix b/pkgs/development/python-modules/xc-fasm/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    simplejson
-> +    intervaltree
-> +    python-prjxray
-> +    symbiflow-fasm
-> +    textx
-> +  ];
+> diff --git a/pkgs/applications/audio/mmtc/default.nix b/pkgs/applications/audio/mmtc/default.nix
+> @@ -0,0 +1,40 @@
+> +{ callPackage, fetchFromGitHub, rustPlatform, stdenv }:
 > +
-> +  pipInstallFlags = [ "--no-deps" ];
+> +let
+> +  rust = (let
+> +    mozilla = fetchFromGitHub {
+> +      owner = "mozilla";
+> +      repo = "nixpkgs-mozilla";
 
-Would this work:
-Pip will check for and then install missing dependecies.
-Because some of them are installed from git, it will try
-to download them even if they're present in buildInputs.
+I don't think this is acceptable in nixpkgs.
