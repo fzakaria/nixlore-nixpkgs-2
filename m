@@ -1,32 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-update-source: Disable tests bceause package does not contain any
-Date: Thu, 03 Dec 2020 10:15:57 +0000
-Message-ID: <105780.patch.1d63d74e8849@nixpkgs.nixlore.dev>
-In-Reply-To: <105780@nixpkgs.nixlore.dev>
-References: <105780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kafka: remove old versions
+Date: Thu, 03 Dec 2020 10:17:46 +0000
+Message-ID: <105781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105780/commits/1d63d74e88491497a06ef6c029a198e26093d03d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105781
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-update-source/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/nix-update-source/default.nix b/pkgs/tools/package-management/nix-update-source/default.nix
-index 9b7326db0343..ebfd730544e1 100644
---- a/pkgs/tools/package-management/nix-update-source/default.nix
-+++ b/pkgs/tools/package-management/nix-update-source/default.nix
-@@ -12,6 +12,9 @@ python3Packages.buildPythonApplication rec {
-   };
- 
-   propagatedBuildInputs = [ nix-prefetch-scripts ];
-+
-+  doCheck = false;
-+
-   passthru = {
-     # NOTE: `fetch` should not be used within nixpkgs because it
-     # uses a non-idiomatic structure. It is provided for use by
+Remove ancient kafka versions.
+
+###### Things done
+
+Removed old versions. I tried to verify that the nixos tests still succeed, but for me they fail both on this branch and current master.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105781
+base-commit: 8aaf788e34e2c782a73935f14626ccc78238551e
