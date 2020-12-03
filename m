@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] doc: TeX Live to CommonMark
-Date: Thu, 03 Dec 2020 06:04:14 +0000
-Message-ID: <105270.rc534706178@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 06:15:07 +0000
+Message-ID: <105270.rc534716260@nixpkgs.nixlore.dev>
 In-Reply-To: <105270.rc534308613@nixpkgs.nixlore.dev>
 References: <105270@nixpkgs.nixlore.dev> <105270.rc534308613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105270#discussion_r534706178
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105270#discussion_r534716260
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nix-repl> :l <nixpkgs>
 > +  nix-repl> texlive.collection-[TAB]
 
-The issue is not the textual representation but rather the graphical one. Compare
-
-<pre>
-nix-repl> texlive.collection-`→|`
-</pre>
-
-with
-```
-nix-repl> texlive.collection-[TAB]
-```
+Oh yeah, it looks a lot better with that styling.
