@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paprefs: requires dconf at runtime
-Date: Thu, 03 Dec 2020 18:05:29 +0000
-Message-ID: <105304.c738184173@nixpkgs.nixlore.dev>
-In-Reply-To: <105304@nixpkgs.nixlore.dev>
-References: <105304@nixpkgs.nixlore.dev>
+Subject: Re: Docbook to CommonMark Best Practices
+Date: Thu, 03 Dec 2020 18:28:31 +0000
+Message-ID: <105243.c738200159@nixpkgs.nixlore.dev>
+In-Reply-To: <105243@nixpkgs.nixlore.dev>
+References: <105243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105304#issuecomment-738184173
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105243#issuecomment-738200159
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/52777#issuecomment-449788253.
+@matthiasbeyer Presumably `/doc/preface.chapter.md` is working, so try to copy that.
