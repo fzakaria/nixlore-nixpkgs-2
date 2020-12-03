@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bintools-wrapper change causes builds to fail on darwin - ld: Assertion failed
-Date: Thu, 03 Dec 2020 15:34:07 +0000
-Message-ID: <105573.c738082718@nixpkgs.nixlore.dev>
-In-Reply-To: <105573@nixpkgs.nixlore.dev>
-References: <105573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.muffin: 4.6.3 -> 4.8.0
+Date: Thu, 03 Dec 2020 15:51:21 +0000
+Message-ID: <105736.c738094345@nixpkgs.nixlore.dev>
+In-Reply-To: <105736@nixpkgs.nixlore.dev>
+References: <105736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105573#issuecomment-738082718
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105736#issuecomment-738094345
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since @uri-canva has identified 473b341 being the culprit for the same linker failure for bazel [here](https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-738012853), could anyone try to verify whether reverting the change to bintools-wrapper or manually adding the `-macosx_version_min 10.12` linker option back makes libmodplug build on darwin again?!
+I'm not happy with 4.6 and 4.8 being merged as nobody tests if the desktop actually works. Rather it should follow the practice of gnome to have a big PR that switches major versions with all packages updated at once.
