@@ -1,97 +1,35 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] darwin/make-bootstrap-tools: remove references to old libSystem
-Date: Thu, 03 Dec 2020 15:30:59 +0000
-Message-ID: <105799.patch.fb32c70758fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] trash-cli: remove reference to libSystem.dylib proxy on darwin
+Date: Thu, 03 Dec 2020 15:31:00 +0000
+Message-ID: <105799.patch.ad1b8574006d@nixpkgs.nixlore.dev>
 In-Reply-To: <105799@nixpkgs.nixlore.dev>
 References: <105799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/fb32c70758fa5d0d944290865b871a7e52d91498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/ad1b8574006dedc1d7daf229dd0a0d0c411f9a62
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 53 ++++++---------------
- 1 file changed, 15 insertions(+), 38 deletions(-)
+ pkgs/tools/misc/trash-cli/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index a299879693c8..15848a5bfe01 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -28,11 +28,8 @@ in rec {
-     buildCommand = ''
-       mkdir -p $out/bin $out/lib $out/lib/system
+diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+index 141cceff24d3..33c8792d4184 100644
+--- a/pkgs/tools/misc/trash-cli/default.nix
++++ b/pkgs/tools/misc/trash-cli/default.nix
+@@ -16,8 +16,10 @@ python3Packages.buildPythonApplication rec {
+     (substituteAll {
+       src = ./nix-paths.patch;
+       df = "${coreutils}/bin/df";
+-      libc = let ext = if stdenv.isDarwin then ".dylib" else ".so.6";
+-             in "${stdenv.cc.libc}/lib/libc${ext}";
++      libc =
++        if stdenv.hostPlatform.isDarwin
++          then "/usr/lib/libSystem.dylib"
++          else "${stdenv.cc.libc}/lib/libc.so.6";
+     })
  
--      # We're not going to bundle the actual libSystem.dylib; instead we reconstruct it on
--      # the other side. See the notes in stdenv/darwin/default.nix for more information.
--      # We also need the .o files for various low-level boot stuff.
-+      # Copy libSystem's .o files for various low-level boot stuff.
-       cp -d ${darwin.Libsystem}/lib/*.o $out/lib
--      cp -d ${darwin.Libsystem}/lib/system/*.dylib $out/lib/system
- 
-       # Resolv is actually a link to another package, so let's copy it properly
-       cp -L ${darwin.Libsystem}/lib/libresolv.9.dylib $out/lib
-@@ -206,39 +203,6 @@ in rec {
-         fi
-       done
- 
--      install_name_tool \
--        -id $out/lib/system/libsystem_c.dylib \
--        $out/lib/system/libsystem_c.dylib
--
--      install_name_tool \
--        -id $out/lib/system/libsystem_kernel.dylib \
--        $out/lib/system/libsystem_kernel.dylib
--
--      # TODO: this logic basically duplicates similar logic in the Libsystem expression. Deduplicate them!
--      libs=$(cat $reexportedLibrariesFile | grep -v '^#')
--
--      for i in $libs; do
--        if [ "$i" != "/usr/lib/system/libsystem_kernel.dylib" ] && [ "$i" != "/usr/lib/system/libsystem_c.dylib" ]; then
--          args="$args -reexport_library $i"
--        fi
--      done
--
--      ld -macosx_version_min 10.7 \
--         -arch x86_64 \
--         -dylib \
--         -o $out/lib/libSystem.B.dylib \
--         -compatibility_version 1.0 \
--         -current_version 1226.10.1 \
--         -reexport_library $out/lib/system/libsystem_c.dylib \
--         -reexport_library $out/lib/system/libsystem_kernel.dylib \
--         $args
--
--      ln -s libSystem.B.dylib $out/lib/libSystem.dylib
--
--      for name in c dbm dl info m mx poll proc pthread rpcsvc util gcc_s.10.4 gcc_s.10.5; do
--        ln -s libSystem.dylib $out/lib/lib$name.dylib
--      done
--
-       ln -s libresolv.9.dylib $out/lib/libresolv.dylib
- 
-       for i in $out/lib/*.dylib $out/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation; do
-@@ -307,7 +271,20 @@ in rec {
- 
-       ${build}/on-server/sh -c 'echo Hello World'
- 
--      export flags="-idirafter ${unpack}/include-Libsystem --sysroot=${unpack} -L${unpack}/lib"
-+      # This approximates a bootstrap version of libSystem can that be
-+      # assembled via fetchurl. Adapted from main libSystem expression.
-+      mkdir libSystem-boot
-+      cp -vr \
-+        ${darwin.darwin-stubs}/usr/lib/libSystem.B.tbd \
-+        ${darwin.darwin-stubs}/usr/lib/system \
-+        libSystem-boot
-+
-+      substituteInPlace libSystem-boot/libSystem.B.tbd \
-+        --replace "/usr/lib/system/" "$PWD/libSystem-boot/system/"
-+      ln -s libSystem.B.tbd libSystem-boot/libSystem.tbd
-+      # End of bootstrap libSystem
-+
-+      export flags="-idirafter ${unpack}/include-Libsystem --sysroot=${unpack} -L${unpack}/lib -L$PWD/libSystem-boot"
- 
-       export CPP="clang -E $flags"
-       export CC="clang $flags -Wl,-rpath,${unpack}/lib -Wl,-v -Wl,-sdk_version,10.10"
+     # Fix build on Python 3.6.
