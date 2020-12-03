@@ -1,47 +1,85 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lens-vim: init at 2020-04-24
-Date: Thu, 03 Dec 2020 18:05:40 +0000
-Message-ID: <105810.c738184297@nixpkgs.nixlore.dev>
-In-Reply-To: <105810@nixpkgs.nixlore.dev>
-References: <105810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.ftp: enable FTPS support
+Date: Thu, 03 Dec 2020 18:10:26 +0000
+Message-ID: <105808.c738186971@nixpkgs.nixlore.dev>
+In-Reply-To: <105808@nixpkgs.nixlore.dev>
+References: <105808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105810#issuecomment-738184297
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105808#issuecomment-738186971
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-weird thing:
+Result of `nixpkgs-review pr 105808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```console
-❯ GITHUB_API_TOKEN=[xx] ./update.py --add "camspiers/lens.vim"
-HTTP Error 404: Not Found, Retrying in 3 seconds...
-HTTP Error 404: Not Found, Retrying in 6 seconds...
-HTTP Error 404: Not Found, Retrying in 12 seconds...
-653 plugins were checked, 1 plugin(s) could not be downloaded:
+  2 packages marked as broken and skipped:
 
-vim-slime: HTTP Error 404: Not Found
-Traceback (most recent call last):
-  File "./update.py", line 381, in prefetch
-    plugin, redirect = prefetch_plugin(owner, repo, branch, alias, cache)
-  File "./update.py", line 235, in prefetch_plugin
-    commit, date = repo.latest_commit()
-  File "./update.py", line 67, in f_retry
-    return f(*args, **kwargs)
-  File "./update.py", line 112, in latest_commit
-    with urllib.request.urlopen(commit_req, timeout=10) as req:
-  File "/nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/lib/python3.8/urllib/request.py", line 222, in urlopen
-    return opener.open(url, data, timeout)
-  File "/nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/lib/python3.8/urllib/request.py", line 531, in open
-    response = meth(req, response)
-  File "/nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/lib/python3.8/urllib/request.py", line 640, in http_response
-    response = self.parent.error(
-  File "/nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/lib/python3.8/urllib/request.py", line 569, in error
-    return self._call_chain(*args)
-  File "/nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/lib/python3.8/urllib/request.py", line 502, in _call_chain
-    result = func(*args)
-  File "/nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/lib/python3.8/urllib/request.py", line 649, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 404: Not Found
+- hhvm
+- php73Packages.phpmd
+
+  13 packages failed to build:
+
+- drush
+- php73
+- php73Extensions.ftp
+- php73Packages.box
+- php73Packages.composer
+- php73Packages.composer2
+- php73Packages.php-cs-fixer
+- php73Packages.php-parallel-lint
+- php73Packages.phpcbf
+- php73Packages.phpcs
+- php73Packages.phpstan
+- php73Packages.psalm
+- php73Packages.psysh
+
+  43 packages built:
+
+- adminer
+- arcanist
+- icingaweb2
+- libsForQt5.kcachegrind (kdeApplications.kcachegrind ,libsForQt515.kcachegrind)
+- libsForQt512.kcachegrind
+- libsForQt514.kcachegrind
+- lsp-plugins
+- matomo
+- matomo-beta
+- nagios
+- nextcloud-news-updater
+- phoronix-test-suite
+- php (php74)
+- phpExtensions.ftp (php74Extensions.ftp)
+- phpPackages.box (php74Packages.box)
+- phpPackages.composer (php74Packages.composer)
+- phpPackages.composer2 (php74Packages.composer2)
+- phpPackages.php-cs-fixer (php74Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php74Packages.php-parallel-lint)
+- phpPackages.phpcbf (php74Packages.phpcbf)
+- phpPackages.phpcs (php74Packages.phpcs)
+- phpPackages.phpmd (php74Packages.phpmd)
+- phpPackages.phpstan (php74Packages.phpstan)
+- phpPackages.psalm (php74Packages.psalm)
+- phpPackages.psysh (php74Packages.psysh)
+- php80
+- php80Extensions.ftp
+- php80Packages.box
+- php80Packages.composer
+- php80Packages.composer2
+- php80Packages.php-cs-fixer
+- php80Packages.php-parallel-lint
+- php80Packages.phpcbf
+- php80Packages.phpcs
+- php80Packages.phpmd
+- php80Packages.phpstan
+- php80Packages.psalm
+- php80Packages.psysh
+- pulseeffects
+- qcachegrind
+- unit
+- wp-cli
+- yle-dl
+```
+  configure: error: Cannot find OpenSSL's <evp.h> 
 ```
