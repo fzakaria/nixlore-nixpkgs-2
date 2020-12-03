@@ -1,49 +1,127 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] stdenv/darwin: bump bootstrap tools
-Date: Thu, 03 Dec 2020 15:30:45 +0000
-Message-ID: <105799.patch.f8a4f46b9682@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] darwin/stdenv: assemble full clang toolchain
+Date: Thu, 03 Dec 2020 15:30:46 +0000
+Message-ID: <105799.patch.96de0d379249@nixpkgs.nixlore.dev>
 In-Reply-To: <105799@nixpkgs.nixlore.dev>
 References: <105799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/f8a4f46b96827ce1ccac9a60064f427f7149a480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/96de0d3792492f1f7227f37ca4fa593ddbb411a6
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new version has tapi support, which is needed to build the new
-stubs based libSystem, etc. and Big Sur support.
-
-You can verify the provenance of these yourself by checking Hydra here:
-https://hydra.nixos.org/build/128192471
+Adapted from main expression for clang 7.
 ---
- pkgs/stdenv/darwin/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/stdenv/darwin/default.nix | 48 +++++++++++++++++++++++++++++-----
+ 1 file changed, 42 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 9de6ef63bfea..b809bd58cf0f 100644
+index b809bd58cf0f..c271e2e16433 100644
 --- a/pkgs/stdenv/darwin/default.nix
 +++ b/pkgs/stdenv/darwin/default.nix
-@@ -7,15 +7,15 @@
- # Allow passing in bootstrap files directly so we can test the stdenv bootstrap process when changing the bootstrap tools
- , bootstrapFiles ? let
-   fetch = { file, sha256, executable ? true }: import <nix/fetchurl.nix> {
--    url = "http://tarballs.nixos.org/stdenv-darwin/x86_64/d5bdfcbfe6346761a332918a267e82799ec954d2/${file}";
-+    url = "http://tarballs.nixos.org/stdenv-darwin/x86_64/5ab5783e4f46c373c6de84deac9ad59b608bb2e6/${file}";
-     inherit (localSystem) system;
-     inherit sha256 executable;
-   }; in {
--    sh      = fetch { file = "sh";    sha256 = "07wm33f1yzfpcd3rh42f8g096k4cvv7g65p968j28agzmm2s7s8m"; };
--    bzip2   = fetch { file = "bzip2"; sha256 = "0y9ri2aprkrp2dkzm6229l0mw4rxr2jy7vvh3d8mxv2698v2kdbm"; };
--    mkdir   = fetch { file = "mkdir"; sha256 = "0sb07xpy66ws6f2jfnpjibyimzb71al8n8c6y4nr8h50al3g90nr"; };
--    cpio    = fetch { file = "cpio";  sha256 = "0r5c54hg678w7zydx27bzl9p3v9fs25y5ix6vdfi1ilqim7xh65n"; };
--    tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "18hp5w6klr8g307ap4368r255qpzg9r0vwg9vqvj8f2zy1xilcjf"; executable = false; };
-+    sh      = fetch { file = "sh";    sha256 = "sha256-nbb4XEk3go7ttiWrQyKQMLzPr+qUnwnHkWMtVCZsMCs="; };
-+    bzip2   = fetch { file = "bzip2"; sha256 = "sha256-ybnA+JWrKhXSfn20+GVKXkHFTp2Zt79hat8hAVmsUOc="; };
-+    mkdir   = fetch { file = "mkdir"; sha256 = "sha256-nmvMxmfcY41/60Z/E8L9u0vgePW5l30Dqw1z+Nr02Hk="; };
-+    cpio    = fetch { file = "cpio";  sha256 = "sha256-cB36rN3NLj19Tk37Kc5bodMFMO+mCpEQkKKo0AEMkaU="; };
-+    tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "sha256-kh2vKmjCr/HvR06czZbxUxV5KDRxSF27M6nN3cyofRI="; executable = false; };
-   }
- }:
+@@ -24,6 +24,8 @@ assert crossSystem == localSystem;
+ let
+   inherit (localSystem) system platform;
+ 
++  bootstrapClangVersion = "7.1.0";
++
+   commonImpureHostDeps = [
+     "/bin/sh"
+     "/usr/lib/libSystem.B.dylib"
+@@ -90,7 +92,18 @@ in rec {
+         inherit shell;
+         inherit (last) stdenvNoCC;
+ 
+-        extraPackages = [];
++        extraPackages = [
++          # last.pkgs.llvmPackages_7.libcxxabi # TODO: is this required? if not, why not?
++          last.pkgs.llvmPackages_7.compiler-rt
++        ];
++
++        extraBuildCommands = ''
++          rsrc="$out/resource-root"
++          mkdir "$rsrc"
++          ln -s "${bootstrapTools}/lib/clang/${bootstrapClangVersion}/include" "$rsrc"
++          ln -s "${last.pkgs.llvmPackages_7.compiler-rt.out}/lib" "$rsrc/lib"
++          echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
++        '';
+ 
+         nativeTools  = false;
+         nativeLibc   = false;
+@@ -180,6 +193,15 @@ in rec {
+             ln -s ${bootstrapTools}/lib/libc++abi.dylib $out/lib/libc++abi.dylib
+           '';
+         };
++
++        compiler-rt = stdenv.mkDerivation {
++          name = "bootstrap-stage0-compiler-rt";
++          buildCommand = ''
++            mkdir -p $out/lib
++            ln -s ${bootstrapTools}/lib/libclang_rt* $out/lib
++            ln -s ${bootstrapTools}/lib/darwin       $out/lib/darwin
++          '';
++        };
+       };
+     };
+ 
+@@ -204,6 +226,12 @@ in rec {
+           enableTapiSupport = false;
+         };
+       };
++
++      llvmPackages_7 = super.llvmPackages_7 // (let
++        libraries = super.llvmPackages_7.libraries.extend (_: _: {
++          inherit (llvmPackages_7) compiler-rt;
++        });
++      in { inherit libraries; } // libraries);
+     };
+   in with prevStage; stageFun 1 prevStage {
+     extraPreHook = "export NIX_CFLAGS_COMPILE+=\" -F${bootstrapTools}/Library/Frameworks\"";
+@@ -212,7 +240,9 @@ in rec {
+     libcxx = pkgs.libcxx;
+ 
+     allowedRequisites =
+-      [ bootstrapTools ] ++ (with pkgs; [ libcxx libcxxabi ]) ++ [ pkgs.darwin.Libsystem ];
++      [ bootstrapTools ] ++
++      (with pkgs; [ libcxx libcxxabi llvmPackages_7.compiler-rt ]) ++
++      (with pkgs.darwin; [ Libsystem ]);
+ 
+     overrides = persistent;
+   };
+@@ -226,6 +256,12 @@ in rec {
+         findfreetype libssh curl cmake autoconf automake libtool ed cpio coreutils
+         libssh2 nghttp2 libkrb5 ninja;
+ 
++      llvmPackages_7 = super.llvmPackages_7 // (let
++        libraries = super.llvmPackages_7.libraries.extend (_: _: {
++          inherit (llvmPackages_7) compiler-rt;
++        });
++      in { inherit libraries; } // libraries);
++
+       darwin = super.darwin // {
+         inherit (darwin)
+           dyld Libsystem xnu configd ICU libdispatch libclosure launchd CF;
+@@ -243,8 +279,8 @@ in rec {
+     allowedRequisites =
+       [ bootstrapTools ] ++
+       (with pkgs; [
+-        xz.bin xz.out libcxx libcxxabi zlib libxml2.out curl.out openssl.out libssh2.out
+-        nghttp2.lib libkrb5
++        xz.bin xz.out libcxx libcxxabi llvmPackages_7.compiler-rt zlib
++        libxml2.out curl.out openssl.out libssh2.out nghttp2.lib libkrb5
+       ]) ++
+       (with pkgs.darwin; [ dyld Libsystem CF ICU locale ]);
+ 
+@@ -293,8 +329,8 @@ in rec {
+     allowedRequisites =
+       [ bootstrapTools ] ++
+       (with pkgs; [
+-        xz.bin xz.out bash libcxx libcxxabi zlib libxml2.out curl.out openssl.out libssh2.out
+-        nghttp2.lib libkrb5
++        xz.bin xz.out bash libcxx libcxxabi llvmPackages_7.compiler-rt zlib
++        libxml2.out curl.out openssl.out libssh2.out nghttp2.lib libkrb5
+       ]) ++
+       (with pkgs.darwin; [ dyld ICU Libsystem locale ]);
  
