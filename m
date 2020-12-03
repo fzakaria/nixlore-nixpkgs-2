@@ -1,23 +1,24 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etesync-dav: 0.20.0 -> 0.30.6
-Date: Thu, 03 Dec 2020 09:50:50 +0000
-Message-ID: <105519.rc535026224@nixpkgs.nixlore.dev>
-In-Reply-To: <105519.r543778483@nixpkgs.nixlore.dev>
-References: <105519@nixpkgs.nixlore.dev> <105519.r543778483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.py-air-control: init at 2.1.0
+Date: Thu, 03 Dec 2020 09:52:32 +0000
+Message-ID: <105078.c737804260@nixpkgs.nixlore.dev>
+In-Reply-To: <105078@nixpkgs.nixlore.dev>
+References: <105078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105519#discussion_r535026224
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078#issuecomment-737804260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ephemeral/default.nix b/pkgs/applications/networking/browsers/ephemeral/default.nix
-> @@ -20,13 +20,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "ephemeral";
-> -  version = "6.4.1";
-> +  version = "7.0.4";
+Result of `nixpkgs-review pr 105078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-seems like this unrelated commit snuck in?
+  6 packages built:
+
+- python37Packages.coapthon3
+- python37Packages.py-air-control
+- python38Packages.coapthon3
+- python38Packages.py-air-control
+- python39Packages.coapthon3
+- python39Packages.py-air-control
