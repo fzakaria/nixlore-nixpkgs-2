@@ -1,20 +1,27 @@
 From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Thu, 03 Dec 2020 07:57:50 +0000
-Message-ID: <105709.c737732557@nixpkgs.nixlore.dev>
-In-Reply-To: <105709@nixpkgs.nixlore.dev>
-References: <105709@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 08:00:28 +0000
+Message-ID: <105709.rc534860631@nixpkgs.nixlore.dev>
+In-Reply-To: <105709.rc534461967@nixpkgs.nixlore.dev>
+References: <105709@nixpkgs.nixlore.dev> <105709.rc534461967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#issuecomment-737732557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r534860631
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for package Symbiflow!
-> You set `doCheck = false` in some python packages. The package do not have tests?
+> diff --git a/pkgs/development/compilers/symbiflow-yosys-plugins/default.nix b/pkgs/development/compilers/symbiflow-yosys-plugins/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, symbiflow-yosys
+> +, zlib
+> +, readline
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname   = "symbiflow-yosys-plugins";
+> +  version = "1.0.0.7-0060-g7454cd6";
 
-Welcome!
-textX has a custom testing script, so that confused me. I added it in the checkPhase in a later commit.
-The only one left is python-prjxray, which is a rather odd package. The entry point into fasm2frames is in another package called utils in the same repo. That one doesn't get added to the wheel when running setup.py . Fortunately symbiflow works without it.
+I seem to have miss-copied, I forgot the 8th hex digit.
