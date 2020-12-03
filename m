@@ -1,13 +1,13 @@
-From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
-Date: Thu, 03 Dec 2020 15:01:03 +0000
-Message-ID: <96368.rc535308208@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 15:13:45 +0000
+Message-ID: <96368.rc535318694@nixpkgs.nixlore.dev>
 In-Reply-To: <96368.rc535003140@nixpkgs.nixlore.dev>
 References: <96368@nixpkgs.nixlore.dev> <96368.rc535003140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#discussion_r535308208
-X-GitHub-Login: IslandUsurper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#discussion_r535318694
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ dpkg makeWrapper ];
 
-I don't think I know what you're asking for. Do you mean put `rpath` below `nativeBuildInputs`, or maybe also put the packages used in `rpath` in `buildInputs`?
+I don't feel this is a reasonable complaint.
