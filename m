@@ -1,27 +1,22 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nomad: init
-Date: Thu, 03 Dec 2020 17:39:04 +0000
-Message-ID: <105739.rc535444085@nixpkgs.nixlore.dev>
-In-Reply-To: <105739.rc535163815@nixpkgs.nixlore.dev>
-References: <105739@nixpkgs.nixlore.dev> <105739.rc535163815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dyndnsc: init at 0.5.1
+Date: Thu, 03 Dec 2020 17:53:56 +0000
+Message-ID: <105715.c738177607@nixpkgs.nixlore.dev>
+In-Reply-To: <105715@nixpkgs.nixlore.dev>
+References: <105715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105739#discussion_r535444085
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105715#issuecomment-738177607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/nomad agent -config=/etc/nomad.json -config=/etc/nomad-addrs.json";
-> +        User = optionalString cfg.dropPrivileges "nomad";
-> +        Restart = "on-failure";
-> +      };
-> +
-> +      path = with pkgs; [ iproute gnugrep gawk ] ++ cfg.package;
-> +      preStart = ''
+Result of `nixpkgs-review pr 105715` [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this works because it's not trying to modify the IP configuration, rather it reads it. Reading works as non-root too.
+  4 packages built:
+
+- dyndnsc
+- python37Packages.daemonocle
+- python38Packages.daemonocle
+- python39Packages.daemonocle
