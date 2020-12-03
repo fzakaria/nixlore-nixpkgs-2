@@ -1,27 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
-Date: Thu, 03 Dec 2020 01:44:58 +0000
-Message-ID: <105362.rc534604115@nixpkgs.nixlore.dev>
-In-Reply-To: <105362.rc532272934@nixpkgs.nixlore.dev>
-References: <105362@nixpkgs.nixlore.dev> <105362.rc532272934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
+Date: Thu, 03 Dec 2020 02:46:41 +0000
+Message-ID: <105439.c737627504@nixpkgs.nixlore.dev>
+In-Reply-To: <105439@nixpkgs.nixlore.dev>
+References: <105439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362#discussion_r534604115
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-737627504
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -65,38 +92,81 @@ in {
-> [...]
-> +        load-module libpipewire-module-access
-> +        load-module libpipewire-module-adapter
-> +        load-module libpipewire-module-link-factory
-> +        load-module libpipewire-module-session-manager
-> +
-> +        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
-> +
-> +        exec ${cfg.package}/bin/pipewire-media-session ${lib.concatStringsSep " " cfg.mediaSessionExtraArguments}
-
-Just want to mention that the `exec` line could be dropped and session manager launched via systemd-user instead.
+If we mark it as broken it will stop being built right? That means that even if it gets fixed by a more general big sur fix we won't notice. Since it was broken by a more general change, it's likely it will be fixed by a general change too.
