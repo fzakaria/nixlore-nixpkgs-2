@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.py-air-control: init at 2.1.0
-Date: Thu, 03 Dec 2020 09:52:32 +0000
-Message-ID: <105078.c737804260@nixpkgs.nixlore.dev>
-In-Reply-To: <105078@nixpkgs.nixlore.dev>
-References: <105078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
+Date: Thu, 03 Dec 2020 09:52:33 +0000
+Message-ID: <105439.c737804296@nixpkgs.nixlore.dev>
+In-Reply-To: <105439@nixpkgs.nixlore.dev>
+References: <105439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078#issuecomment-737804260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-737804296
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> If you mark it as broken on darwin I would merge it.
 
-  6 packages built:
-
-- python37Packages.coapthon3
-- python37Packages.py-air-control
-- python38Packages.coapthon3
-- python38Packages.py-air-control
-- python39Packages.coapthon3
-- python39Packages.py-air-control
+:ok_hand:  Done.
