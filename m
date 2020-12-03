@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 0.9.47 -> 0.9.48
-Date: Thu, 03 Dec 2020 23:20:19 +0000
-Message-ID: <105824.c738446957@nixpkgs.nixlore.dev>
-In-Reply-To: <105824@nixpkgs.nixlore.dev>
-References: <105824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: fix examples for enableFeatureAs
+Date: Thu, 03 Dec 2020 23:22:49 +0000
+Message-ID: <105816.merged.1607037769@nixpkgs.nixlore.dev>
+In-Reply-To: <105816@nixpkgs.nixlore.dev>
+References: <105816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105824#issuecomment-738446957
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105816
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- i2p
+Merged into master as 0272df320849c73066d6d6d72c0ba784ae23ffda.
