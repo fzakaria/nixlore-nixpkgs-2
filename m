@@ -1,19 +1,15 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etesync-dav: 0.20.0 -> 0.30.6
-Date: Thu, 03 Dec 2020 10:21:34 +0000
-Message-ID: <105519.r543806041@nixpkgs.nixlore.dev>
-In-Reply-To: <105519@nixpkgs.nixlore.dev>
-References: <105519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/cloud-init: fix the erroring out
+Date: Thu, 03 Dec 2020 10:26:08 +0000
+Message-ID: <105469.c737845925@nixpkgs.nixlore.dev>
+In-Reply-To: <105469@nixpkgs.nixlore.dev>
+References: <105469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105519#pullrequestreview-543806041
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105469#issuecomment-737845925
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm now. you might wanna add yourself to the maintainer list of etesync-dav too, so you get notifications on related PRs for that
-
-Reviewed-by: Valodim <Valodim@users.noreply.github.com>
+It also works when waiting for `cloud-final.service`. But now I'm confused as to who to credit in `Co-Authored-By` trailers: you both or one of you? i wanna do the most sensible thing but am confused :smile: We edited the same lines three times, and now the authorship is unclear. Anyway, I'll push for now
