@@ -1,37 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mocket: 3.9.3 -> 3.9.4
-Date: Thu, 03 Dec 2020 00:04:26 +0000
-Message-ID: <105738.patch.715e22dedbb1@nixpkgs.nixlore.dev>
-In-Reply-To: <105738@nixpkgs.nixlore.dev>
-References: <105738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 5.3 -> 5.4
+Date: Thu, 03 Dec 2020 00:06:40 +0000
+Message-ID: <105717.c737571113@nixpkgs.nixlore.dev>
+In-Reply-To: <105717@nixpkgs.nixlore.dev>
+References: <105717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105738/commits/715e22dedbb1d8d8925bbfb36f334d9b8999ec49
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105717#issuecomment-737571113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensures compatibility with the new pip resolver.
----
- pkgs/development/python-modules/mocket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 105717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index 9adf675a9feb..60b32665ca84 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "mocket";
--  version = "3.9.3";
-+  version = "3.9.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "15npwf0f8g5vmwpmyvmsyi4p9ia1w95z8jips0nkfs978pnjy69g";
-+    sha256 = "0b3nx8qa66isfl7rm3ljgxflr087qwabnf0a2xa1l5s28rikfj04";
-   };
- 
-   patchPhase = ''
+  2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- tests.nixos-functions.nixosTest-test
+
+  12 packages built:
+
+- cabal2nix
+- crip
+- cvs
+- cvs2svn
+- cvs_fast_export
+- cvsps
+- cvsq
+- dep2nix
+- nano
+- nix-prefetch-cvs
+- nix-prefetch-scripts
+- nix-update-source
