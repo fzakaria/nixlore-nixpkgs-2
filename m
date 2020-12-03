@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kafka: remove old versions
-Date: Thu, 03 Dec 2020 10:36:24 +0000
-Message-ID: <105781.c737856550@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 10:39:47 +0000
+Message-ID: <105781.c737858309@nixpkgs.nixlore.dev>
 In-Reply-To: <105781@nixpkgs.nixlore.dev>
 References: <105781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105781#issuecomment-737856550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105781#issuecomment-737858309
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the usually procedure for such things? Wouldn't this cause eval errors if somone is still using one of these versions? Maybe we should add aliases which throws an error instead? Not sure.
+Yes, this will definitely cause eval errors if someone is using those. However, nobody should be running such ancient software so I consider this a good thing.
+
+Having aliases is probably quite dangerous because one needs to perform some manual steps when upgrading.
