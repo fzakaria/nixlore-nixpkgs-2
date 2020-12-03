@@ -1,17 +1,17 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thermald: 2.3 -> 2.4.1
-Date: Thu, 03 Dec 2020 09:04:39 +0000
-Message-ID: <105745.r543736792@nixpkgs.nixlore.dev>
-In-Reply-To: <105745@nixpkgs.nixlore.dev>
-References: <105745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libslirp: 4.3.1 -> 4.4.0
+Date: Thu, 03 Dec 2020 09:05:56 +0000
+Message-ID: <105730.c737766663@nixpkgs.nixlore.dev>
+In-Reply-To: <105730@nixpkgs.nixlore.dev>
+References: <105730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105745#pullrequestreview-543736792
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105730#issuecomment-737766663
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~`slirp4netns` doesn't have any code changes but I'll bump it here as we're already doing a rebuild and the bot will eventually send a PR for it anyway.~~
 
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+I'll merge #105776
