@@ -1,15 +1,30 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replace wpa_supplicant with iwd in the (minimal) iso image
-Date: Thu, 03 Dec 2020 08:42:18 +0000
-Message-ID: <105560.c737754088@nixpkgs.nixlore.dev>
-In-Reply-To: <105560@nixpkgs.nixlore.dev>
-References: <105560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
+Date: Thu, 03 Dec 2020 08:43:17 +0000
+Message-ID: <105709.rc534933847@nixpkgs.nixlore.dev>
+In-Reply-To: <105709.rc534882309@nixpkgs.nixlore.dev>
+References: <105709@nixpkgs.nixlore.dev> <105709.rc534882309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560#issuecomment-737754088
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r534933847
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened https://github.com/NixOS/nixpkgs/issues/105775 concerning the race condition between `iwd` and `udev`
+> diff --git a/pkgs/development/python-modules/xc-fasm/default.nix b/pkgs/development/python-modules/xc-fasm/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    simplejson
+> +    intervaltree
+> +    python-prjxray
+> +    symbiflow-fasm
+> +    textx
+> +  ];
+> +
+> +  pipInstallFlags = [ "--no-deps" ];
+
+Would this work:
+Pip will check for and then install missing dependecies.
+Because some of them are installed from git, it will try
+to download them even if they're present in buildInputs.
