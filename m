@@ -1,19 +1,18 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
-Date: Thu, 03 Dec 2020 17:23:31 +0000
-Message-ID: <104292.r544193355@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 17:25:07 +0000
+Message-ID: <104292.c738160643@nixpkgs.nixlore.dev>
 In-Reply-To: <104292@nixpkgs.nixlore.dev>
 References: <104292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#pullrequestreview-544193355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-738160643
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Oh and also, wrt.
+> I think I broke it by assigning manually the first reviewer...
 
-Looks like I can't directly comment on a non-modified line, but this probably deserves documentation, at least around the `contents ? []` line, and maybe at other places if we already have documentation about make-disk-image.
-
-Also, do you know of an easy way to test this PR, ideally something directly nix-buildable like a NixOS test?
+AFAIU the bot currently doesn't ever actually assign a new reviewer (because of a current bug in the implementation), so you probably didn't break it, it's just that it's a reason why marvin is still beta :)
