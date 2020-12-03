@@ -1,33 +1,38 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-policy-agent: 0.24.0 -> 0.25.0
-Date: Thu, 03 Dec 2020 20:54:48 +0000
-Message-ID: <105827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-policy-agent: 0.24.0 -> 0.25.0
+Date: Thu, 03 Dec 2020 20:54:49 +0000
+Message-ID: <105827.patch.72e077816982@nixpkgs.nixlore.dev>
+In-Reply-To: <105827@nixpkgs.nixlore.dev>
+References: <105827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105827/commits/72e07781698270259bf6b07c6bf9f12c5e0320c7
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump open-policy-agent/opa to `0.25.0`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105827
-base-commit: c7fe6531a400f78a1fdb907d582b930e9ee0a1d4
+ pkgs/development/tools/open-policy-agent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
+index 8706a308011a..58e8163420ed 100644
+--- a/pkgs/development/tools/open-policy-agent/default.nix
++++ b/pkgs/development/tools/open-policy-agent/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "open-policy-agent";
+-  version = "0.24.0";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-policy-agent";
+     repo = "opa";
+     rev = "v${version}";
+-    sha256 = "0fv2rq8a01hapcpgfqp71v113iyyzs5w1sam14h9clyr1vqrbcf2";
++    sha256 = "078ksgdl34yrr1w4l2p9r0zysxwzq7ml00mixhdr86rkmjii85zl";
+   };
+ 
+   vendorSha256 = null;
