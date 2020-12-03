@@ -1,27 +1,35 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Convert steam documentation to common mark
-Date: Thu, 03 Dec 2020 00:03:10 +0000
-Message-ID: <105728.rc534565723@nixpkgs.nixlore.dev>
-In-Reply-To: <105728.patch.357f132b945c@nixpkgs.nixlore.dev>
-References: <105728@nixpkgs.nixlore.dev> <105728.patch.357f132b945c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mocket: 3.9.3 -> 3.9.4
+Date: Thu, 03 Dec 2020 00:04:25 +0000
+Message-ID: <105738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105728#discussion_r534565723
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105738
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/steam.section.md b/doc/builders/packages/steam.section.md
-> @@ -0,0 +1,69 @@
-> [...]
-> +        }).run
-> +```
-> +
-> +to your configuration, rebuild, and run the game with
-> +
-> +```
-> +steam-run ./foo
-> +```
+Ensures compatibility with the new pip resolver.
 
-Shouldn't this also be highlighted as a `ShellSession`?
+###### Motivation for this change
+
+New upstream release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105738
+base-commit: 7a34bcc2a32493b204192cabb898f025cd4ba008
