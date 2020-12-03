@@ -1,21 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonstreams: Init at 0.5.0
-Date: Thu, 03 Dec 2020 23:12:58 +0000
-Message-ID: <105819.c738439568@nixpkgs.nixlore.dev>
-In-Reply-To: <105819@nixpkgs.nixlore.dev>
-References: <105819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva: 2.9.1 -> 2.10.0
+Date: Thu, 03 Dec 2020 23:17:42 +0000
+Message-ID: <105823.rc535717115@nixpkgs.nixlore.dev>
+In-Reply-To: <105823.patch.1e8d29727085@nixpkgs.nixlore.dev>
+References: <105823@nixpkgs.nixlore.dev> <105823.patch.1e8d29727085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105819#issuecomment-738439568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105823#discussion_r535717115
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+> @@ -7,13 +7,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    name = "libva-${lib.optionalString minimal "minimal-"}${version}";
+> -  version = "2.9.1"; # Also update the hash for libva-utils!
+> +  version = "2.10.0"; # Also update the hash for libva-utils!
 
-  3 packages built:
-
-- python37Packages.jsonstreams
-- python38Packages.jsonstreams
-- python39Packages.jsonstreams
+Please update the has for liva-utils.
