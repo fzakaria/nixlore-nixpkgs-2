@@ -1,195 +1,108 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] darwin/print-reexports: nixpkgs-specific utility to inspect .tbd files
-Date: Thu, 03 Dec 2020 15:30:50 +0000
-Message-ID: <105799.patch.0c4938451157@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] darwin/Libsystem: use darwin-stubs
+Date: Thu, 03 Dec 2020 15:30:51 +0000
+Message-ID: <105799.patch.54f6326e8ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <105799@nixpkgs.nixlore.dev>
 References: <105799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/0c4938451157f998093e8d7577b99f8472d70f41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/54f6326e8ef0b7632c5a4cc24ac5258b6e7768fd
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Used during bootstrap to check that re-exported libraries are not
-dangling.
 ---
- .../apple-sdk/print-reexports/default.nix     |  17 +++
- .../darwin/apple-sdk/print-reexports/main.c   | 129 ++++++++++++++++++
- pkgs/top-level/darwin-packages.nix            |   2 +
- 3 files changed, 148 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/apple-sdk/print-reexports/default.nix
- create mode 100644 pkgs/os-specific/darwin/apple-sdk/print-reexports/main.c
+ .../Libsystem/default.nix                     | 56 ++++---------------
+ 1 file changed, 11 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/print-reexports/default.nix b/pkgs/os-specific/darwin/apple-sdk/print-reexports/default.nix
-new file mode 100644
-index 000000000000..85e11096f06a
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-sdk/print-reexports/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, libyaml }:
-+
-+stdenv.mkDerivation {
-+  name = "print-reexports";
-+  src = stdenv.lib.sourceFilesBySuffices ./. [".c"];
-+
-+  buildInputs = [ libyaml ];
-+
-+  buildPhase = ''
-+    $CC -lyaml -o $name main.c
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv $name $out/bin
-+  '';
-+}
-diff --git a/pkgs/os-specific/darwin/apple-sdk/print-reexports/main.c b/pkgs/os-specific/darwin/apple-sdk/print-reexports/main.c
-new file mode 100644
-index 000000000000..7ad793eb4252
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-sdk/print-reexports/main.c
-@@ -0,0 +1,129 @@
-+#include <stdio.h>
-+#include <sys/errno.h>
-+#include <yaml.h>
-+
-+static yaml_node_t *get_mapping_entry(yaml_document_t *document, yaml_node_t *mapping, const char *name) {
-+  if (!mapping) {
-+    fprintf(stderr, "get_mapping_entry: mapping is null\n");
-+    return NULL;
-+  }
-+
-+  for (
-+      yaml_node_pair_t *pair = mapping->data.mapping.pairs.start;
-+      pair < mapping->data.mapping.pairs.top;
-+      ++pair
-+  ) {
-+    yaml_node_t *key = yaml_document_get_node(document, pair->key);
-+
-+    if (!key) {
-+      fprintf(stderr, "get_mapping_entry: key (%i) is null\n", pair->key);
-+      return NULL;
-+    }
-+
-+    if (key->type != YAML_SCALAR_NODE) {
-+      fprintf(stderr, "get_mapping_entry: key is not a scalar\n");
-+      return NULL;
-+    }
-+
-+    if (strncmp((const char *)key->data.scalar.value, name, key->data.scalar.length) != 0) {
-+      continue;
-+    }
-+
-+    return yaml_document_get_node(document, pair->value);
-+  }
-+
-+  return NULL;
-+}
-+
-+static int emit_reexports(yaml_document_t *document) {
-+  yaml_node_t *root = yaml_document_get_root_node(document);
-+
-+  yaml_node_t *exports = get_mapping_entry(document, root, "exports");
-+
-+  if (!exports) {
-+    fprintf(stderr, "emit_reexports: no exports found\n");
-+    return 0;
-+  }
-+
-+  if (exports->type != YAML_SEQUENCE_NODE) {
-+    fprintf(stderr, "emit_reexports, value is not a sequence\n");
-+    return 0;
-+  }
-+
-+  for (
-+      yaml_node_item_t *export = exports->data.sequence.items.start;
-+      export < exports->data.sequence.items.top;
-+      ++export
-+  ) {
-+    yaml_node_t *export_node = yaml_document_get_node(document, *export);
-+
-+    yaml_node_t *reexports = get_mapping_entry(document, export_node, "re-exports");
-+
-+    if (!reexports) {
-+      continue;
-+    }
-+
-+    for (
-+        yaml_node_item_t *reexport = reexports->data.sequence.items.start;
-+        reexport < reexports->data.sequence.items.top;
-+        ++reexport
-+    ) {
-+      yaml_node_t *val = yaml_document_get_node(document, *reexport);
-+
-+      if (val->type != YAML_SCALAR_NODE) {
-+        fprintf(stderr, "item is not a scalar\n");
-+        return 0;
-+      }
-+
-+      fwrite(val->data.scalar.value, val->data.scalar.length, 1, stdout);
-+      putchar('\n');
-+    }
-+  }
-+
-+  return 1;
-+}
-+
-+int main(int argc, char **argv) {
-+  int result = 0;
-+
-+  if (argc != 2) {
-+    fprintf(stderr, "Invalid usage\n");
-+    result = 2;
-+    goto done;
-+  }
-+
-+  FILE *f = fopen(argv[1], "r");
-+  if (!f) {
-+    perror("opening input file");
-+    result = errno;
-+    goto done;
-+  }
-+
-+  yaml_parser_t yaml_parser;
-+  if (!yaml_parser_initialize(&yaml_parser)) {
-+    fprintf(stderr, "Failed to initialize yaml parser\n");
-+    result = 1;
-+    goto err_file;
-+  }
-+
-+  yaml_parser_set_input_file(&yaml_parser, f);
-+
-+  yaml_document_t yaml_document;
-+
-+  if(!yaml_parser_load(&yaml_parser, &yaml_document)) {
-+    fprintf(stderr, "Failed to load yaml file\n");
-+    result = 1;
-+    goto err_yaml;
-+  }
-+
-+  emit_reexports(&yaml_document);
-+
-+err_yaml:
-+  yaml_parser_delete(&yaml_parser);
-+
-+err_file:
-+  fclose(f);
-+
-+done:
-+  return result;
-+}
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 91f694b40bb9..ff94d8126e04 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -43,6 +43,8 @@ in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index 99d670028032..24526f05f062 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, appleDerivation, cpio, xnu, Libc, Libm, libdispatch, cctools, Libinfo
+ , dyld, Csu, architecture, libclosure, CarbonHeaders, ncurses, CommonCrypto
+ , copyfile, removefile, libresolv, Libnotify, libplatform, libpthread
+-, mDNSResponder, launchd, libutil, hfs, darling }:
++, mDNSResponder, launchd, libutil, hfs, darling, darwin-stubs }:
  
-   darwin-stubs = callPackage ../os-specific/darwin/darwin-stubs { };
+ appleDerivation {
+   dontBuild = true;
+@@ -88,52 +88,18 @@ appleDerivation {
+     # The startup object files
+     cp ${Csu}/lib/* $out/lib
  
-+  print-reexports = callPackage ../os-specific/darwin/apple-sdk/print-reexports { };
-+
-   maloader = callPackage ../os-specific/darwin/maloader {
-     inherit (darwin) opencflite;
-   };
+-    # We can't re-exported libsystem_c and libsystem_kernel directly,
+-    # so we link against the central library here.
+-    mkdir -p $out/lib/system
+-    ld -macosx_version_min 10.7 -arch x86_64 -dylib \
+-       -o $out/lib/system/libsystem_c.dylib \
+-       /usr/lib/libSystem.dylib \
+-       -reexported_symbols_list ${./system_c_symbols}
+-
+-    ld -macosx_version_min 10.7 -arch x86_64 -dylib \
+-       -o $out/lib/system/libsystem_kernel.dylib \
+-       /usr/lib/libSystem.dylib \
+-       -reexported_symbols_list ${./system_kernel_symbols}
+-
+-    # The umbrella libSystem also exports some symbols,
+-    # but we don't want to pull in everything from the other libraries.
+-    ld -macosx_version_min 10.7 -arch x86_64 -dylib \
+-       -o $out/lib/libSystem_internal.dylib \
+-       /usr/lib/libSystem.dylib \
+-       -reexported_symbols_list ${./system_symbols}
+-
+-    # We used to determine these impurely based on the host system, but then when we got some 10.12 Hydra boxes,
+-    # one of them accidentally built this derivation, referenced libsystem_symptoms.dylib, which doesn't exist on
+-    # 10.11, and then broke all subsequent builds on 10.11. By picking a 10.11 compatible subset of the libraries,
+-    # we avoid scary impurity issues like that.
+-    libs=$(cat ${./reexported_libraries} | grep -v '^#')
+-
+-    for i in $libs; do
+-      if [ "$i" != "/usr/lib/system/libsystem_kernel.dylib" ] && [ "$i" != "/usr/lib/system/libsystem_c.dylib" ]; then
+-        args="$args -reexport_library $i"
+-      fi
+-    done
+-
+-    ld -macosx_version_min 10.7 -arch x86_64 -dylib \
+-       -o $out/lib/libSystem.B.dylib \
+-       -compatibility_version 1.0 \
+-       -current_version 1226.10.1 \
+-       -reexport_library $out/lib/system/libsystem_c.dylib \
+-       -reexport_library $out/lib/system/libsystem_kernel.dylib \
+-       -reexport_library $out/lib/libSystem_internal.dylib \
+-       $args
++    cp -vr \
++      ${darwin-stubs}/usr/lib/libSystem.B.tbd \
++      ${darwin-stubs}/usr/lib/system \
++      $out/lib
+ 
+-    ln -s libSystem.B.dylib $out/lib/libSystem.dylib
++    substituteInPlace $out/lib/libSystem.B.tbd \
++      --replace "/usr/lib/system/" "$out/lib/system/"
++    ln -s libSystem.B.tbd $out/lib/libSystem.tbd
+ 
+     # Set up links to pretend we work like a conventional unix (Apple's design, not mine!)
+     for name in c dbm dl info m mx poll proc pthread rpcsvc util gcc_s.10.4 gcc_s.10.5; do
+-      ln -s libSystem.dylib $out/lib/lib$name.dylib
++      ln -s libSystem.tbd $out/lib/lib$name.tbd
+     done
+ 
+     # This probably doesn't belong here, but we want to stay similar to glibc, which includes resolv internally...
+@@ -144,13 +110,13 @@ appleDerivation {
+     chmod +w $out/lib/libresolv.9.dylib
+     install_name_tool \
+       -id $out/lib/libresolv.9.dylib \
+-      -change "$resolv_libSystem" $out/lib/libSystem.dylib \
++      -change "$resolv_libSystem" /usr/lib/libSystem.dylib \
+       $out/lib/libresolv.9.dylib
+     ln -s libresolv.9.dylib $out/lib/libresolv.dylib
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "The Mac OS libc/libSystem (impure symlinks to binaries with pure headers)";
++    description = "The Mac OS libc/libSystem (tapi library with pure headers)";
+     maintainers = with maintainers; [ copumpkin gridaphobe ];
+     platforms   = platforms.darwin;
+     license     = licenses.apsl20;
