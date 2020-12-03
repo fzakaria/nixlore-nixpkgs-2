@@ -1,39 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.12.0 -> 1.13.0
-Date: Thu, 03 Dec 2020 10:51:22 +0000
-Message-ID: <105782.patch.00464d4f2a21@nixpkgs.nixlore.dev>
-In-Reply-To: <105782@nixpkgs.nixlore.dev>
-References: <105782@nixpkgs.nixlore.dev>
+Subject: Firefox extensions discussion
+Date: Thu, 03 Dec 2020 11:02:55 +0000
+Message-ID: <105783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105782/commits/00464d4f2a21f12ec666b1c3bf703fd5a7a4d0b8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.nlnetlabs.nl/pipermail/unbound-users/2020-December/007102.html
+Now that #91724 is merged, it would be nice to have a set of Firefox extensions, that one could easily pick from.
 
-Fixes: CVE-2020-28935
+Some aspects have been discussed in the PR already, but making a separate issue seems better.
+The main reason for packaging is (https://github.com/NixOS/nixpkgs/pull/91724#issuecomment-737768399)
+
+> They're some of the most security critical and most used programs, I think packaging them would be a good idea. 
+
+We could make it a part of nixpkgs, e.g. `nixpkgs.firefoxExtensions....`, but there some things to keep in mind.
+
+1. Automatically updating them some way ( e.g. like rycee does here https://gitlab.com/rycee/nur-expressions/-/tree/master/pkgs/firefox-addons )
+2. Backporting to stable
+3. Channels that hang (mostly unstable - security risk, but this is a general thing...)
+4. Will create a lot of PRs? One each day or something maybe.
+
+A solution could be, to have it as a separate repository.
+
 ---
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index b6d9eb3448f5..ce27f1113773 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unbound";
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   src = fetchurl {
-     url = "https://unbound.net/downloads/${pname}-${version}.tar.gz";
--    sha256 = "0daqxzvknvcz7sgag3wcrxhp4a39ik93lsrfpwcl9whjg2lm74jv";
-+    sha256 = "18dj7migq6379hps59793457l81s3z7dll3y0fj6qcmhjlx08m59";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+GitHub: https://github.com/NixOS/nixpkgs/issues/105783
