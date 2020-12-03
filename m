@@ -1,27 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: fix bash-completion location
-Date: Thu, 03 Dec 2020 09:31:50 +0000
-Message-ID: <105684.rc535004916@nixpkgs.nixlore.dev>
-In-Reply-To: <105684.patch.6da39cde64bd@nixpkgs.nixlore.dev>
-References: <105684@nixpkgs.nixlore.dev> <105684.patch.6da39cde64bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflow/reviewdog: Add shellcheck GitHub Action
+Date: Thu, 03 Dec 2020 09:35:14 +0000
+Message-ID: <105641.c737784276@nixpkgs.nixlore.dev>
+In-Reply-To: <105641@nixpkgs.nixlore.dev>
+References: <105641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105684#discussion_r535004916
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105641#issuecomment-737784276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-> @@ -38,19 +38,28 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ''
-> +    + optionalString (kernel != null) ''
-> +      make install_driver
-> +      kernel_dev=${kernel.dev}
-> +      kernel_dev=''${kernel_dev#/nix/store/}
-> +      kernel_dev=''${kernel_dev%%-linux*dev*}
-> +      if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/sysdig-probe.ko"; then
-> +          sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/sysdig-probe.ko
+> How does it handle `@variables@` that need to be substituted? It won't error on those?
+> 
+> Seems its the same as @SuperSandro2000 referred to
+> 
+> > How do we handle things like [lukegb/nixpkgs#1 (files)](https://github.com/lukegb/nixpkgs/pull/1/files#annotation_652947792)? This is clearly a false positive and we have lots of those.
 
-The line of dots is intended to be actually equal to `${kernel_dev//?/.}`, right?
+Yes I am. This is the big bummer about this PR because we will have a lot of those false positives and writing a comment above every single one of them is not fesable.
