@@ -1,33 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] configuration template: add hint to install editor
-Date: Thu, 03 Dec 2020 07:13:35 +0000
-Message-ID: <105771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] configuration template: add hint to install editor
+Date: Thu, 03 Dec 2020 07:13:36 +0000
+Message-ID: <105771.patch.83e52ecba189@nixpkgs.nixlore.dev>
+In-Reply-To: <105771@nixpkgs.nixlore.dev>
+References: <105771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105771/commits/83e52ecba189fce0145a9c05931b59a64acc6f79
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes #25376
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105771
-base-commit: 0f593fcac7bcee0f2babad9aff8f4c9560ed7121
+ nixos/modules/installer/tools/tools.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 0582812f92d2..96352d599418 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -170,6 +170,7 @@ in
+         # List packages installed in system profile. To search, run:
+         # \$ nix search wget
+         # environment.systemPackages = with pkgs; [
++        #   nano # don't forget to add an editor to edit configuration.nix!
+         #   wget vim
+         #   firefox
+         # ];
