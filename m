@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privoxy: 3.0.28 -> 3.0.29
-Date: Thu, 03 Dec 2020 05:36:01 +0000
-Message-ID: <105754.patch.c6fafc68795d@nixpkgs.nixlore.dev>
-In-Reply-To: <105754@nixpkgs.nixlore.dev>
-References: <105754@nixpkgs.nixlore.dev>
+Subject: Convert mkShell from Docbook to CommonMark
+Date: Thu, 03 Dec 2020 05:42:16 +0000
+Message-ID: <105757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105754/commits/c6fafc68795dcbbce63fcc597a021c19a5f4f951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105757
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/privoxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue tracks the conversion of `/doc/builders/special/mkshell.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
-index 10a25d5bf8b2..8346c862fc6e 100644
---- a/pkgs/tools/networking/privoxy/default.nix
-+++ b/pkgs/tools/networking/privoxy/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "privoxy";
--  version = "3.0.28";
-+  version = "3.0.29";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/ijbswa/Sources/${version}%20%28stable%29/${pname}-${version}-stable-src.tar.gz";
--    sha256 = "0jl2yav1qzqnaqnnx8i6i53ayckkimcrs3l6ryvv7bda6v08rmxm";
-+    sha256 = "17a8fbdyb0ixc0wwq68fg7xn7l6n7jq67njpq93psmxgzng0dii5";
-   };
- 
-   hardeningEnable = [ "pie" ];
+If you intend to work on this conversion, please comment below!
+
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/special.xml`: change `mkshell.xml` to `mkshell.section.xml`.
+4. Rename `doc/builders/special/mkshell.xml` to `mkshell.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105757
