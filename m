@@ -1,37 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2020.20 -> 1.2020.21
-Date: Thu, 03 Dec 2020 05:41:33 +0000
-Message-ID: <105756.patch.29010ec173ca@nixpkgs.nixlore.dev>
-In-Reply-To: <105756@nixpkgs.nixlore.dev>
-References: <105756@nixpkgs.nixlore.dev>
+Subject: Convert appimagetools from Docbook to CommonMark
+Date: Thu, 03 Dec 2020 05:43:33 +0000
+Message-ID: <105758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105756/commits/29010ec173ca513085a0797867dde178ef057136
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105758
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue tracks the conversion of `/doc/builders/images/appimagetools.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index 1d48ccce66f1..b5eba51a5d8f 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2020.20";
-+  version = "1.2020.21";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "0dzj3ab9g7lh5r0n876g5d8yq966f2zxvd8mwrbib43dzaxpd00w";
-+    sha256 = "0hf2s3k6v57d51k72jjciakdmlgdrdg4aa7z5hchy74gchsp3x17";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+If you intend to work on this conversion, please comment below!
+
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/images.xml`: change `appimagetools.xml` to `appimagetools.section.xml`.
+4. Rename `doc/builders/images/appimagetools.xml` to `appimagetools.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105758
