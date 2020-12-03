@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/stdenv/cross-compilation: convert to markdown
-Date: Thu, 03 Dec 2020 04:42:18 +0000
-Message-ID: <105364.rc534663799@nixpkgs.nixlore.dev>
-In-Reply-To: <105364.patch.71a7249a483d@nixpkgs.nixlore.dev>
-References: <105364@nixpkgs.nixlore.dev> <105364.patch.71a7249a483d@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 04:43:16 +0000
+Message-ID: <105364.rc534664074@nixpkgs.nixlore.dev>
+In-Reply-To: <105364.rc534663799@nixpkgs.nixlore.dev>
+References: <105364@nixpkgs.nixlore.dev> <105364.rc534663799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105364#discussion_r534663799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105364#discussion_r534664074
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +**Q:** My package's testsuite needs to run host platform code.
 
-This last question is missing an answer.
+It's silly that some of the questions aren't actually questions, but we can fix that with later content revisions.
