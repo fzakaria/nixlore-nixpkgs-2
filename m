@@ -1,22 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compress-man-pages: symlink compressed manpages deterministically
-Date: Thu, 03 Dec 2020 22:15:19 +0000
-Message-ID: <105818.rc535683167@nixpkgs.nixlore.dev>
-In-Reply-To: <105818.patch.777cb35eb82b@nixpkgs.nixlore.dev>
-References: <105818@nixpkgs.nixlore.dev> <105818.patch.777cb35eb82b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.24.0 -> 0.25.0
+Date: Thu, 03 Dec 2020 22:23:08 +0000
+Message-ID: <105827.c738370515@nixpkgs.nixlore.dev>
+In-Reply-To: <105827@nixpkgs.nixlore.dev>
+References: <105827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105818#discussion_r535683167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105827#issuecomment-738370515
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/compress-man-pages.sh b/pkgs/build-support/setup-hooks/compress-man-pages.sh
-> @@ -21,6 +21,7 @@ compressManPages() {
->  
->      # Point symlinks to compressed manpages.
->      find "$dir"/share/man/ -type l -a '!' -regex '.*\.\(bz2\|gz\)$' -print0 \
-> +        | sort -z
+Result of `nixpkgs-review pr 105827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this requires coreutils.
+  1 package built:
+
+- open-policy-agent
