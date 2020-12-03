@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 getting warnings from mandb
-Date: Thu, 03 Dec 2020 18:21:12 +0000
-Message-ID: <100288.c738193084@nixpkgs.nixlore.dev>
-In-Reply-To: <100288@nixpkgs.nixlore.dev>
-References: <100288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: add openjdk15
+Date: Thu, 03 Dec 2020 19:23:16 +0000
+Message-ID: <100403.c738240441@nixpkgs.nixlore.dev>
+In-Reply-To: <100403@nixpkgs.nixlore.dev>
+References: <100403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100288#issuecomment-738193084
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100403#issuecomment-738240441
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I should probably suppress the output completely, it's not really useful.
+> This way we only have one non-LTS jdk for people to choose from.
 
-Sounds like a plan. Should likely have a backport to `20.09`. Thanks @rnhmjoj :tada:
+If we need to build it to bootstrap openjdk15 anyway, what is the advantage of not exposing it in `all-packages.nix`?
