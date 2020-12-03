@@ -1,17 +1,26 @@
-From: "baldo" <baldo@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapmap: Fix startup issues and unbreak the derivation.
-Date: Thu, 03 Dec 2020 16:51:09 +0000
-Message-ID: <105793.c738133734@nixpkgs.nixlore.dev>
-In-Reply-To: <105793@nixpkgs.nixlore.dev>
-References: <105793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pax: init at 20201030
+Date: Thu, 03 Dec 2020 16:51:55 +0000
+Message-ID: <105802.rc535405902@nixpkgs.nixlore.dev>
+In-Reply-To: <105802.patch.02362007aa75@nixpkgs.nixlore.dev>
+References: <105802@nixpkgs.nixlore.dev> <105802.patch.02362007aa75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105793#issuecomment-738133734
-X-GitHub-Login: baldo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105802#discussion_r535405902
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you very much for fixing mapmap. Additionally to @SuperSandro2000's comment I'd prefer it if you could squash the three commits into one.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3542,6 +3542,8 @@ in
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  pax = callPackage ../tools/archivers/pax {};
 
-Done.
+```suggestion
+  pax = callPackage ../tools/archivers/pax { };
+```
+
+style nitpick
