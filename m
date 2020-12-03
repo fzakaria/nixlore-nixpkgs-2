@@ -1,26 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pianobooster: Fix 'Could not find the Qt platform plugin "xcb" in ""' for
-Date: Thu, 03 Dec 2020 12:59:10 +0000
-Message-ID: <105663.rc535206638@nixpkgs.nixlore.dev>
-In-Reply-To: <105663.patch.4a0337f20640@nixpkgs.nixlore.dev>
-References: <105663@nixpkgs.nixlore.dev> <105663.patch.4a0337f20640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_14: init at 0.14.0
+Date: Thu, 03 Dec 2020 13:03:04 +0000
+Message-ID: <105746.merged.1607000584@nixpkgs.nixlore.dev>
+In-Reply-To: <105746@nixpkgs.nixlore.dev>
+References: <105746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105663#discussion_r535206638
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105746
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pianobooster/default.nix b/pkgs/applications/audio/pianobooster/default.nix
-> @@ -1,8 +1,9 @@
->  { stdenv, fetchFromGitHub, cmake, pkg-config, qttools
-> -, alsaLib, ftgl, libGLU, libjack2, qtbase, rtmidi
-> +, alsaLib, ftgl, libGLU, libjack2, qtbase, rtmidi,
-> +mkDerivation
-
-```suggestion
-, alsaLib, ftgl, libGLU, libjack2, qtbase, rtmidi
-, mkDerivation
-```
-This fits convention better
+Merged into master as 209bdc8ddf9693c1ce67a643da4075a3a12eb427.
