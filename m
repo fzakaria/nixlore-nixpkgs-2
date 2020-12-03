@@ -1,15 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd tooling does not pull in .link files defined packages
-Date: Thu, 03 Dec 2020 14:11:24 +0000
-Message-ID: <105689.c738018151@nixpkgs.nixlore.dev>
-In-Reply-To: <105689@nixpkgs.nixlore.dev>
-References: <105689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privoxy: 3.0.28 -> 3.0.29
+Date: Thu, 03 Dec 2020 14:40:17 +0000
+Message-ID: <105754.c738035822@nixpkgs.nixlore.dev>
+In-Reply-To: <105754@nixpkgs.nixlore.dev>
+References: <105754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105689#issuecomment-738018151
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105754#issuecomment-738035822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as `iwd` is concerned, I opted for the manual route for now. The general issue remains though.
+Result of `nixpkgs-review pr 105754` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- privoxy
