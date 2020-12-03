@@ -1,10 +1,12 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compress-man-pages: symlink compressed manpages deterministically
-Date: Thu, 03 Dec 2020 19:12:25 +0000
-Message-ID: <105818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compress-man-pages: symlink compressed manpages deterministically
+Date: Thu, 03 Dec 2020 19:12:26 +0000
+Message-ID: <105818.patch.777cb35eb82b@nixpkgs.nixlore.dev>
+In-Reply-To: <105818@nixpkgs.nixlore.dev>
+References: <105818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105818/commits/777cb35eb82b1e26613e7b16717cf78b4a959354
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,23 +30,19 @@ in which 'find' returns the files. This PR makes the behaviour
 deterministic.
 
 fixes #104708
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105818
-base-commit: f9cf210a2f623a01560e570d2537e1e9110efa29
+ pkgs/build-support/setup-hooks/compress-man-pages.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/setup-hooks/compress-man-pages.sh b/pkgs/build-support/setup-hooks/compress-man-pages.sh
+index 82e48cd8aa77..f5af76e8168f 100644
+--- a/pkgs/build-support/setup-hooks/compress-man-pages.sh
++++ b/pkgs/build-support/setup-hooks/compress-man-pages.sh
+@@ -21,6 +21,7 @@ compressManPages() {
+ 
+     # Point symlinks to compressed manpages.
+     find "$dir"/share/man/ -type l -a '!' -regex '.*\.\(bz2\|gz\)$' -print0 \
++        | sort -z \
+         | while IFS= read -r -d $'\0' f
+     do
+         local target
