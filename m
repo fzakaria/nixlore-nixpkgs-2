@@ -1,12 +1,12 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meme: 2017-09-10 -> 2020-05-28
-Date: Thu, 03 Dec 2020 10:06:06 +0000
-Message-ID: <104398.rc535043483@nixpkgs.nixlore.dev>
-In-Reply-To: <104398.rc535014995@nixpkgs.nixlore.dev>
-References: <104398@nixpkgs.nixlore.dev> <104398.rc535014995@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 10:06:16 +0000
+Message-ID: <104398.rc535043656@nixpkgs.nixlore.dev>
+In-Reply-To: <104398.rc535015075@nixpkgs.nixlore.dev>
+References: <104398@nixpkgs.nixlore.dev> <104398.rc535015075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104398#discussion_r535043483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104398#discussion_r535043656
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/graphics/meme/default.nix b/pkgs/applications/graphics/meme/default.nix
 > @@ -1,19 +1,21 @@
 > [...]
-> +{ stdenv
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
->  
-> -buildGoPackage rec {
 > +buildGoModule {
 >    pname = "meme-unstable";
+> -  version = "2017-09-10";
+> -
+> -  owner = "nomad-software";
+> -  repo = "meme";
+> -  goPackagePath = "github.com/${owner}/${repo}";
+> +  version = "2020-05-28";
 
-It was fixed in master, I rebased.
+Same
