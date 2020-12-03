@@ -1,27 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] gitlab: 13.6.0 -> 13.6.1
-Date: Thu, 03 Dec 2020 14:51:52 +0000
-Message-ID: <105697.r544032538@nixpkgs.nixlore.dev>
-In-Reply-To: <105697@nixpkgs.nixlore.dev>
-References: <105697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: don't include testing tools by default
+Date: Thu, 03 Dec 2020 15:22:43 +0000
+Message-ID: <105666.c738075356@nixpkgs.nixlore.dev>
+In-Reply-To: <105666@nixpkgs.nixlore.dev>
+References: <105666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105697#pullrequestreview-544032538
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105666#issuecomment-738075356
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> cc @romildo who added the testing tools in [902105a](https://github.com/NixOS/nixpkgs/commit/902105abb9abbcc363a992e017d36d90ccc37d5e)
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``:
+I do not remember the details, but it probably helped testing `iwd` in its first versions.
 
-```
-https://github.com/NixOS/nixpkgs/pull/105697
-5 packages built:
-gitaly gitlab gitlab-ee gitlab-shell gitlab-workhorse
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+This change looks good to me.
