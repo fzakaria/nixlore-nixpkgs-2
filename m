@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meme: 2017-09-10 -> 2020-05-28
-Date: Thu, 03 Dec 2020 10:06:16 +0000
-Message-ID: <104398.rc535043656@nixpkgs.nixlore.dev>
-In-Reply-To: <104398.rc535015075@nixpkgs.nixlore.dev>
-References: <104398@nixpkgs.nixlore.dev> <104398.rc535015075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroma: 0.8.1 -> 0.8.2
+Date: Thu, 03 Dec 2020 10:39:03 +0000
+Message-ID: <104494.c737857966@nixpkgs.nixlore.dev>
+In-Reply-To: <104494@nixpkgs.nixlore.dev>
+References: <104494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104398#discussion_r535043656
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104494#issuecomment-737857966
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/meme/default.nix b/pkgs/applications/graphics/meme/default.nix
-> @@ -1,19 +1,21 @@
-> [...]
-> +buildGoModule {
->    pname = "meme-unstable";
-> -  version = "2017-09-10";
-> -
-> -  owner = "nomad-software";
-> -  repo = "meme";
-> -  goPackagePath = "github.com/${owner}/${repo}";
-> +  version = "2020-05-28";
-
-Same
+@GrahamcOfBorg build chroma
