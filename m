@@ -1,15 +1,24 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dconf2nix: 0.0.6 -> 0.0.7
-Date: Thu, 03 Dec 2020 21:02:20 +0000
-Message-ID: <105813.merged.1607029340@nixpkgs.nixlore.dev>
-In-Reply-To: <105813@nixpkgs.nixlore.dev>
-References: <105813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/documentation: silence man-db cache warnings
+Date: Thu, 03 Dec 2020 21:05:40 +0000
+Message-ID: <105829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105813
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105829
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc9dda51fa289d5153e826ecb77fca1f0bc36fcb.
+###### Motivation for this change
+Fix issue #100288
+
+###### Things done
+
+- [x] Tested via `programs.fish.enable` in a NixOS VM
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105829
+base-commit: cc9dda51fa289d5153e826ecb77fca1f0bc36fcb
