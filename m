@@ -1,30 +1,30 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] qt514.qtbase: patch framework detection to support tbd frameworks
-Date: Thu, 03 Dec 2020 15:30:57 +0000
-Message-ID: <105799.patch.cf24aa2a8270@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] qt515.qtbase: patch framework detection to support tbd frameworks
+Date: Thu, 03 Dec 2020 15:30:58 +0000
+Message-ID: <105799.patch.780dea517d34@nixpkgs.nixlore.dev>
 In-Reply-To: <105799@nixpkgs.nixlore.dev>
 References: <105799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/cf24aa2a8270477c23cfa2e6a7c83ca568458b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105799/commits/780dea517d34097ca9d18107094183e0abf3ad43
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/5.14/default.nix  |  4 ++++
+ pkgs/development/libraries/qt-5/5.15/default.nix  |  4 ++++
  .../0012-qtbase-tbd-frameworks.patch              | 15 +++++++++++++++
  2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-index d43a842509c5..b4486bf025d7 100644
---- a/pkgs/development/libraries/qt-5/5.14/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.14/default.nix
-@@ -58,6 +58,10 @@ let
-         # Downgrade minimal required SDK to 10.12
-         ./qtbase.patch.d/0013-define-kiosurfacesuccess.patch
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 7116365a0908..6c745cf1b259 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -64,6 +64,10 @@ let
+         ./qtbase.patch.d/macos-sdk-10.12/0005-Revert-macOS-Fix-use-of-deprecated-NSOffState.patch
+         ./qtbase.patch.d/macos-sdk-10.12/0006-git-checkout-v5.15.0-src-plugins-platforms-cocoa-qco.patch
          ./qtbase.patch.d/qtbase-sdk-10.12-mac.patch
 +
 +        # Patch framework detection to support X.framework/X.tbd,
@@ -33,11 +33,11 @@ index d43a842509c5..b4486bf025d7 100644
        ]
        ++ [
          ./qtbase.patch.d/0003-qtbase-mkspecs.patch
-diff --git a/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch b/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
+diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
 new file mode 100644
 index 000000000000..8a5939978a6b
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.14/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
++++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
 @@ -0,0 +1,15 @@
 +diff --git a/src/gui/Qt5GuiConfigExtras.cmake.in b/src/gui/Qt5GuiConfigExtras.cmake.in
 +index 84dbbfebd4..615bfed124 100644
