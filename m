@@ -1,33 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grpc: 1.33.2 -> 1.34.0
-Date: Thu, 03 Dec 2020 03:05:01 +0000
-Message-ID: <105748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grpc: 1.33.2 -> 1.34.0
+Date: Thu, 03 Dec 2020 03:05:02 +0000
+Message-ID: <105748.patch.8bd46bbab06c@nixpkgs.nixlore.dev>
+In-Reply-To: <105748@nixpkgs.nixlore.dev>
+References: <105748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105748/commits/8bd46bbab06c7b18bb1be10a0ce9fadb1939b78a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/grpc/grpc/releases/tag/v1.34.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105748
-base-commit: 2fde2721107d8ed967f17d3faee2afe7611fcc06
+ pkgs/development/libraries/grpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 98117c7ae410..c41bd5ff5aa3 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -3,13 +3,13 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.33.2"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
++  version = "1.34.0"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
+   pname = "grpc";
+   src = fetchFromGitHub {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    sha256 = "0cc7yfa37ngrr0q9k3lm2yi4i57bfsyxwbblwc0f801k6wvgavcy";
++    sha256 = "0kipk26kg2x06mrkhb74k8vk5cn4mr89kw1f9mb04n616wkxjyxy";
+     fetchSubmodules = true;
+   };
+   patches = [
