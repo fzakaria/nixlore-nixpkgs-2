@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: don't include testing tools by default
-Date: Thu, 03 Dec 2020 15:22:43 +0000
-Message-ID: <105666.c738075356@nixpkgs.nixlore.dev>
-In-Reply-To: <105666@nixpkgs.nixlore.dev>
-References: <105666@nixpkgs.nixlore.dev>
+Subject: Re: bintools-wrapper change causes builds to fail on darwin - ld: Assertion failed
+Date: Thu, 03 Dec 2020 15:34:07 +0000
+Message-ID: <105573.c738082718@nixpkgs.nixlore.dev>
+In-Reply-To: <105573@nixpkgs.nixlore.dev>
+References: <105573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105666#issuecomment-738075356
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105573#issuecomment-738082718
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @romildo who added the testing tools in [902105a](https://github.com/NixOS/nixpkgs/commit/902105abb9abbcc363a992e017d36d90ccc37d5e)
-
-I do not remember the details, but it probably helped testing `iwd` in its first versions.
-
-This change looks good to me.
+Since @uri-canva has identified 473b341 being the culprit for the same linker failure for bazel [here](https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-738012853), could anyone try to verify whether reverting the change to bintools-wrapper or manually adding the `-macosx_version_min 10.12` linker option back makes libmodplug build on darwin again?!
