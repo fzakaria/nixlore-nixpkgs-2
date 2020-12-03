@@ -1,21 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gatling: 0.15 -> 0.16
-Date: Thu, 03 Dec 2020 23:28:06 +0000
-Message-ID: <105830.c738449574@nixpkgs.nixlore.dev>
-In-Reply-To: <105830@nixpkgs.nixlore.dev>
-References: <105830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coremltools: init at 4.1
+Date: Thu, 03 Dec 2020 23:29:12 +0000
+Message-ID: <105834.rc535722210@nixpkgs.nixlore.dev>
+In-Reply-To: <105834.patch.daccb09d6092@nixpkgs.nixlore.dev>
+References: <105834@nixpkgs.nixlore.dev> <105834.patch.daccb09d6092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105830#issuecomment-738449574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105834#discussion_r535722210
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105830` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/coremltools/default.nix b/pkgs/development/python-modules/coremltools/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    pytorch
+> +    scikitlearn
+> +    torchvision
+> +  ];
+> +
+> +  # skip tests which require downloaded models or macOS
+> +  checkPhase = ''
+> +    pytest -k "not (
 
-  3 packages built:
-
-- gatling
-- libowfat
-- opentracker
+Please use pytestCheckHook together with disabledTests.
