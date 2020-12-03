@@ -1,33 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/installer/tools/tools.nix
-Date: Thu, 03 Dec 2020 07:13:37 +0000
-Message-ID: <105771.patch.e8c4b71d31ef@nixpkgs.nixlore.dev>
-In-Reply-To: <105771@nixpkgs.nixlore.dev>
-References: <105771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch: Fix CMake files for split outputs
+Date: Thu, 03 Dec 2020 07:32:17 +0000
+Message-ID: <105772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105771/commits/e8c4b71d31ef12f2b593ff59d01b222c307e12bc
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105772
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/tools.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 96352d599418..adc30071d800 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -170,8 +170,8 @@ in
-         # List packages installed in system profile. To search, run:
-         # \$ nix search wget
-         # environment.systemPackages = with pkgs; [
--        #   nano # don't forget to add an editor to edit configuration.nix!
--        #   wget vim
-+        #   nano vim # don't forget to add an editor to edit configuration.nix!
-+        #   wget
-         #   firefox
-         # ];
- 
+Fixes #102146
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105772
+base-commit: 355d593ac0916cbdfaf748c757f6c75f0506ba39
