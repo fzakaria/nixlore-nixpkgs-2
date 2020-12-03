@@ -1,33 +1,65 @@
-From: "phile314" <phile314@users.noreply.github.com>
+From: "Philipp Hausmann" <philipp.hausmann@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mucommander: Use jdk11 & gradle6
-Date: Thu, 03 Dec 2020 11:09:01 +0000
-Message-ID: <105784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mucommander: Use jdk11 & gradle6
+Date: Thu, 03 Dec 2020 11:09:02 +0000
+Message-ID: <105784.patch.393c770cc231@nixpkgs.nixlore.dev>
+In-Reply-To: <105784@nixpkgs.nixlore.dev>
+References: <105784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105784/commits/393c770cc23122730547c087a60ac5d54095ecd0
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove second-last usage of gradle 4 in nixpkgs. Only one left is in `pkgs/development/compilers/openjdk/openjfx/11.nix`. Also use jdk11 for running mucommander instead of jre8.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105784
-base-commit: 2baccd2c8fd2fdab4ef64de9c5a246d05dc0bbcf
+ pkgs/applications/misc/mucommander/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/mucommander/default.nix b/pkgs/applications/misc/mucommander/default.nix
+index e598e099d065..a1e02dbe18e0 100644
+--- a/pkgs/applications/misc/mucommander/default.nix
++++ b/pkgs/applications/misc/mucommander/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, gradle_4_10, perl, makeWrapper, jre, gsettings-desktop-schemas }:
++{ stdenv, fetchFromGitHub, gradle_6, perl, makeWrapper, jdk11, gsettings-desktop-schemas }:
+ 
+ let
+   version = "0.9.3-3";
+@@ -36,7 +36,7 @@ let
+   deps = stdenv.mkDerivation {
+     name = "${name}-deps";
+     inherit src postPatch;
+-    nativeBuildInputs = [ gradle_4_10 perl ];
++    nativeBuildInputs = [ gradle_6 perl ];
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d)
+       gradle --no-daemon build
+@@ -54,7 +54,7 @@ let
+ 
+ in stdenv.mkDerivation {
+   inherit name src postPatch;
+-  nativeBuildInputs = [ gradle_4_10 perl makeWrapper ];
++  nativeBuildInputs = [ gradle_6 perl makeWrapper ];
+ 
+   buildPhase = ''
+     export GRADLE_USER_HOME=$(mktemp -d)
+@@ -73,7 +73,7 @@ in stdenv.mkDerivation {
+     tar xvf build/distributions/mucommander-${version}.tar --directory=$out --strip=1
+     wrapProgram $out/bin/mucommander \
+       --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
+-      --set JAVA_HOME ${jre}
++      --set JAVA_HOME ${jdk11}
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -81,6 +81,9 @@ in stdenv.mkDerivation {
+     description = "Cross-platform file manager";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ volth ];
++    # build is broken on MacOS
++    # https://github.com/NixOS/nixpkgs/pull/105784
++    broken = stdenv.isDarwin;
+     platforms = platforms.all;
+   };
+ }
