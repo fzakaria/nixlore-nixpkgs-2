@@ -1,19 +1,22 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Thu, 03 Dec 2020 14:48:59 +0000
-Message-ID: <105439.c738042075@nixpkgs.nixlore.dev>
-In-Reply-To: <105439@nixpkgs.nixlore.dev>
-References: <105439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etesync-dav: 0.20.0 -> 0.30.6
+Date: Thu, 03 Dec 2020 15:34:58 +0000
+Message-ID: <105519.c738083254@nixpkgs.nixlore.dev>
+In-Reply-To: <105519@nixpkgs.nixlore.dev>
+References: <105519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-738042075
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105519#issuecomment-738083254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I bisected the failure, it's [473b341](https://github.com/NixOS/nixpkgs/commit/473b341fb1aa01c23eb0ed942a03463cf029e21b), not the big sur change.
+Result of `nixpkgs-review pr 105519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Wow, really? That looks so innocent... :smile: 
+  4 packages built:
 
-Does libmodplug build when manually adding the `-macosx_version_min 10.12` linker arguments?
+- etesync-dav
+- python37Packages.etebase
+- python38Packages.etebase
+- python39Packages.etebase
