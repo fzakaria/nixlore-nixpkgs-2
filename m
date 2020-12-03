@@ -1,12 +1,12 @@
 From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
-Date: Thu, 03 Dec 2020 13:18:58 +0000
-Message-ID: <101071.rc535219033@nixpkgs.nixlore.dev>
-In-Reply-To: <101071.patch.b42a0e205d56@nixpkgs.nixlore.dev>
-References: <101071@nixpkgs.nixlore.dev> <101071.patch.b42a0e205d56@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 13:54:26 +0000
+Message-ID: <101071.rc535245077@nixpkgs.nixlore.dev>
+In-Reply-To: <101071.rc535219033@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev> <101071.rc535219033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#discussion_r535219033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#discussion_r535245077
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '' + head (match "^.*\\[qualifiers](.*)" # Drop the original [settings] section.
 > +                     (readFile "${pkgs.apparmor-utils}/etc/apparmor/logprof.conf"));
 
-Or is this IFD?
+Refactored in ju1m/nixpkgs#12. If that's the issue I'm lowlevel pissed nobody cared to notice earlier.
