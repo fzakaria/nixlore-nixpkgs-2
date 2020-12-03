@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-update-source: switch to pname, version
-Date: Thu, 03 Dec 2020 14:10:56 +0000
-Message-ID: <105780.c738017897@nixpkgs.nixlore.dev>
-In-Reply-To: <105780@nixpkgs.nixlore.dev>
-References: <105780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.django_3: 3.1.3 -> 3.1.4
+Date: Thu, 03 Dec 2020 14:15:20 +0000
+Message-ID: <105773.merged.1607004920@nixpkgs.nixlore.dev>
+In-Reply-To: <105773@nixpkgs.nixlore.dev>
+References: <105773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105780#issuecomment-738017897
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105773
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nix-update-source
+Merged into master as 079251e8dbaea5d47de9898911f8d5ab6a7a2200.
