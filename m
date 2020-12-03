@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pianobar: 2020.04.05 -> 2020.11.28
-Date: Thu, 03 Dec 2020 06:59:24 +0000
-Message-ID: <105770.patch.590d2c63e72b@nixpkgs.nixlore.dev>
-In-Reply-To: <105770@nixpkgs.nixlore.dev>
-References: <105770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] configuration template: add hint to install editor
+Date: Thu, 03 Dec 2020 07:13:35 +0000
+Message-ID: <105771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105770/commits/590d2c63e72baa4432d070480a2224fc8d27a620
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105771
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pianobar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes #25376
 
-diff --git a/pkgs/applications/audio/pianobar/default.nix b/pkgs/applications/audio/pianobar/default.nix
-index 4cdf415d26bf..68e41d5cadf2 100644
---- a/pkgs/applications/audio/pianobar/default.nix
-+++ b/pkgs/applications/audio/pianobar/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, pkgconfig, libao, json_c, libgcrypt, ffmpeg_3, curl }:
- 
- stdenv.mkDerivation rec {
--  name = "pianobar-2020.04.05";
-+  name = "pianobar-2020.11.28";
- 
-   src = fetchurl {
-     url = "http://6xq.net/projects/pianobar/${name}.tar.bz2";
--    sha256 = "1034f9ilj9xjw12d6n4vadhl5jzrx0jv8gq1w0rg9hfc55mkn5vc";
-+    sha256 = "1znlwybfpxsjqr1jmr8j0ci8wzmpzmk2yxb0qcx9w9a8nnbgnfv5";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105771
+base-commit: 0f593fcac7bcee0f2babad9aff8f4c9560ed7121
