@@ -1,21 +1,42 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.influxdb-client: 1.8.0 -> 1.12.0
-Date: Thu, 03 Dec 2020 17:47:44 +0000
-Message-ID: <105785.c738173989@nixpkgs.nixlore.dev>
-In-Reply-To: <105785@nixpkgs.nixlore.dev>
-References: <105785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mucommander: Use jdk11 & gradle6
+Date: Thu, 03 Dec 2020 17:48:56 +0000
+Message-ID: <105784.c738174681@nixpkgs.nixlore.dev>
+In-Reply-To: <105784@nixpkgs.nixlore.dev>
+References: <105784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105785#issuecomment-738173989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105784#issuecomment-738174681
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105785` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Fails to build on mac:
+```
+building
 
-  3 packages built:
+Welcome to Gradle 6.7!
 
-- python37Packages.influxdb-client
-- python38Packages.influxdb-client
-- python39Packages.influxdb-client
+Here are the highlights of this release:
+ - File system watching is ready for production use
+ - Declare the version of Java your build requires
+ - Java 15 support
+
+For more details see https://docs.gradle.org/6.7/release-notes.html
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle could not start your build.
+> Could not create service of type ResourceSnapshotterCacheService using GradleUserHomeServices.createResourceSnapshotterCacheService().
+   > java.net.BindException: Operation not permitted (Bind failed)
+
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 1s
+```
