@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-mozc: 2.23.2815.102 -> 2.23.4206.102
-Date: Thu, 03 Dec 2020 08:40:23 +0000
-Message-ID: <105767.rc534929071@nixpkgs.nixlore.dev>
-In-Reply-To: <105767.patch.d95f55e5e3fe@nixpkgs.nixlore.dev>
-References: <105767@nixpkgs.nixlore.dev> <105767.patch.d95f55e5e3fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php73Extensions.yaml: 2.1.0 -> 2.2.0
+Date: Thu, 03 Dec 2020 08:40:32 +0000
+Message-ID: <105768.merged.1606984832@nixpkgs.nixlore.dev>
+In-Reply-To: <105768@nixpkgs.nixlore.dev>
+References: <105768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105767#discussion_r534929071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105768
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-> @@ -21,32 +22,22 @@ in clangStdenv.mkDerivation rec {
-> [...]
-> +    rev    = "91cc1e19ef34aeb12888b697fefa52907f1a834d";
-> +    sha256 = "1fyy9g1pnaq6s5nkf56aqmp5mgyibbmp1ylc64fqc6g1plg90zk2";
-> +    fetchSubmodules = true;
->    };
->  
-> -  patches = [
-> -    # https://github.com/google/mozc/pull/444 - fix for gcc8 STL
-> -    (fetchpatch {
-
-Please remove fetchpatch from inputs.
+Merged into master as 8eb4f127a6801d8ea9bcc2f30ba797d5beacc214.
