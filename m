@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
-Date: Thu, 03 Dec 2020 09:30:43 +0000
-Message-ID: <96368.rc535003140@nixpkgs.nixlore.dev>
-In-Reply-To: <96368.patch.83ad263f8092@nixpkgs.nixlore.dev>
-References: <96368@nixpkgs.nixlore.dev> <96368.patch.83ad263f8092@nixpkgs.nixlore.dev>
+Subject: Re: pyspark - SyntaxError: invalid syntax - export PATH
+Date: Thu, 03 Dec 2020 13:32:28 +0000
+Message-ID: <96387.c737996006@nixpkgs.nixlore.dev>
+In-Reply-To: <96387@nixpkgs.nixlore.dev>
+References: <96387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#discussion_r535003140
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96387#issuecomment-737996006
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  ] + ":${atomEnv.libPath}";
-> +
-> +  buildInputs = [
-> +    ffmpeg
-> +    gtk3
-> +  ];
-> +
-> +  nativeBuildInputs = [ dpkg makeWrapper ];
-
-The lists of dependencies, including the attribute “buildInputs” should preferably come before lists of dependencies’ “nativeBuildInputs” attribute in the expression.
+This is a duplicate of #64358, is it not? So I would suggest closing it in favor of the existing issue.
