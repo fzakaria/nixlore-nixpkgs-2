@@ -1,17 +1,19 @@
-From: "archseer" <archseer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iwd: pull in upstream .link unit file
-Date: Thu, 03 Dec 2020 14:02:17 +0000
-Message-ID: <105775.r543981387@nixpkgs.nixlore.dev>
-In-Reply-To: <105775@nixpkgs.nixlore.dev>
-References: <105775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-update-source: switch to pname, version
+Date: Thu, 03 Dec 2020 14:10:56 +0000
+Message-ID: <105780.c738017897@nixpkgs.nixlore.dev>
+In-Reply-To: <105780@nixpkgs.nixlore.dev>
+References: <105780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105775#pullrequestreview-543981387
-X-GitHub-Login: archseer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105780#issuecomment-738017897
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 105780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: archseer <archseer@users.noreply.github.com>
+  1 package built:
+
+- nix-update-source
