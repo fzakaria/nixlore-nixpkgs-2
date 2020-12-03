@@ -1,68 +1,38 @@
 From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gatling: 0.15 -> 0.16, libowfat: drop patch for header location
-Date: Thu, 03 Dec 2020 21:24:10 +0000
-Message-ID: <105830.patch.ded8dc1c46d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] opentracker: fix build for libowfat 0.32
+Date: Thu, 03 Dec 2020 21:24:11 +0000
+Message-ID: <105830.patch.c494e2799966@nixpkgs.nixlore.dev>
 In-Reply-To: <105830@nixpkgs.nixlore.dev>
 References: <105830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105830/commits/ded8dc1c46d03353f3a78e772f8f3f869ac9b708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105830/commits/c494e2799966fc678d988e135fa833b2d920445d
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libowfat/default.nix | 11 -----------
- pkgs/servers/http/gatling/default.nix           |  8 ++++----
- 2 files changed, 4 insertions(+), 15 deletions(-)
+ pkgs/applications/networking/p2p/opentracker/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/libowfat/default.nix b/pkgs/development/libraries/libowfat/default.nix
-index 5f434a7ae75b..068711586091 100644
---- a/pkgs/development/libraries/libowfat/default.nix
-+++ b/pkgs/development/libraries/libowfat/default.nix
-@@ -8,17 +8,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1hcqg7pvy093bxx8wk7i4gvbmgnxz2grxpyy7b4mphidjbcv7fgl";
-   };
+diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
+index 82480b1ed21d..581560ae78b7 100644
+--- a/pkgs/applications/networking/p2p/opentracker/default.nix
++++ b/pkgs/applications/networking/p2p/opentracker/default.nix
+@@ -11,6 +11,15 @@ stdenv.mkDerivation {
  
--  # Dirty patch because 0.32 "moved headers to <libowfat/> upon install"
--  # but it breaks gatling-0.15 and opentracker-2018-05-26 ...
--  postPatch = ''
--    substituteInPlace GNUmakefile --replace \
--      'install -d $(DESTDIR)$(INCLUDEDIR)/libowfat' \
--      'install -d $(DESTDIR)$(INCLUDEDIR)'
--    substituteInPlace GNUmakefile --replace \
--      'install -m 644 $(INCLUDES) $(DESTDIR)$(INCLUDEDIR)/libowfat' \
--      'install -m 644 $(INCLUDES) $(DESTDIR)$(INCLUDEDIR)'
--  '';
--
-   makeFlags = [ "prefix=$(out)" ];
-   enableParallelBuilding = true;
+   buildInputs = [ libowfat zlib ];
  
-diff --git a/pkgs/servers/http/gatling/default.nix b/pkgs/servers/http/gatling/default.nix
-index 9157c09cbebd..0c095c55e970 100644
---- a/pkgs/servers/http/gatling/default.nix
-+++ b/pkgs/servers/http/gatling/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, fetchurl, libowfat, zlib, openssl }:
-+{ stdenv, fetchurl, libowfat, libcap, zlib, openssl }:
- 
- let
--  version = "0.15";
-+  version = "0.16";
- in
- stdenv.mkDerivation rec {
-   pname = "gatling";
-@@ -9,10 +9,10 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://www.fefe.de/gatling/${pname}-${version}.tar.xz";
--    sha256 = "194srqyja3pczpbl6l169zlvx179v7ln0m6yipmhvj6hrv82k8vg";
-+    sha256 = "0nrnws5qrl4frqcsfa9z973vv5mifgr9z170qbvg3mq1wa7475jz";
-   };
- 
--  buildInputs = [  libowfat zlib openssl.dev ];
-+  buildInputs = [ libowfat libcap zlib openssl.dev ];
- 
-   configurePhase = ''
-     substituteInPlace Makefile --replace "/usr/local" "$out"
++  postPatch = ''
++    substituteInPlace Makefile --replace \
++      'LIBOWFAT_HEADERS=$(PREFIX)/libowfat' \
++      'LIBOWFAT_HEADERS=${libowfat}/include/libowfat'
++    substituteInPlace Makefile --replace \
++      'LIBOWFAT_LIBRARY=$(PREFIX)/libowfat' \
++      'LIBOWFAT_LIBRARY=${libowfat}/lib'
++  '';
++
+   installPhase = ''
+     runHook preInstall
+     install -D opentracker $out/bin/opentracker
