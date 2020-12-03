@@ -1,22 +1,17 @@
-From: "archseer" <archseer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kernel: Switch to ZSTD compression & manual-config.nix improvements
-Date: Thu, 03 Dec 2020 14:22:32 +0000
-Message-ID: <105777.rc535266504@nixpkgs.nixlore.dev>
-In-Reply-To: <105777.rc535059637@nixpkgs.nixlore.dev>
-References: <105777@nixpkgs.nixlore.dev> <105777.rc535059637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filesystems: add syntax to /etc/fstab header
+Date: Thu, 03 Dec 2020 14:23:20 +0000
+Message-ID: <105786.r544002144@nixpkgs.nixlore.dev>
+In-Reply-To: <105786@nixpkgs.nixlore.dev>
+References: <105786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#discussion_r535266504
-X-GitHub-Login: archseer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105786#pullrequestreview-544002144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -114,6 +114,7 @@ let
->          done
->          sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
->          sed -i scripts/ld-version.sh -e "s|/usr/bin/awk|${buildPackages.gawk}/bin/awk|"
-> +        sed -i scripts/bpf_helpers_doc.py  -e "s|/usr/bin/env python3|${pkgs.buildPackages.python3}/bin/python3|"
+Approved.
 
-Should `gawk` then be listed too?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
