@@ -1,32 +1,35 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: 0.0.12 -> 0.0.13
-Date: Fri, 04 Dec 2020 21:11:15 +0000
-Message-ID: <105916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: 0.0.12 -> 0.0.13
+Date: Fri, 04 Dec 2020 21:11:16 +0000
+Message-ID: <105916.patch.42eed2e3efe8@nixpkgs.nixlore.dev>
+In-Reply-To: <105916@nixpkgs.nixlore.dev>
+References: <105916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105916/commits/42eed2e3efe8eaed64592e2609b895fad9aa436c
 X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Discord still prevents you from using outdated versions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105916
-base-commit: 50863eb06c8f2f3397fa4cf0129a62047fbb765c
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 9b89634f0b3a..570fe463c5ae 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,10 +7,10 @@ in {
+     pname = "discord";
+     binaryName = "Discord";
+     desktopName = "Discord";
+-    version = "0.0.12";
++    version = "0.0.13";
+     src = fetchurl {
+       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-      sha256 = "0qrzvc8cp8azb1b2wb5i4jh9smjfw5rxiw08bfqm8p3v74ycvwk8";
++      sha256 = "0d5z6cbj9dg3hjw84pyg75f8dwdvi2mqxb9ic8dfqzk064ssiv7y";
+     };
+   };
+   ptb = callPackage ./base.nix rec {
