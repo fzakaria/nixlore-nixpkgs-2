@@ -1,24 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plater: improve plater-gui
-Date: Fri, 04 Dec 2020 21:32:59 +0000
-Message-ID: <105860.rc536392093@nixpkgs.nixlore.dev>
-In-Reply-To: <105860.rc536061416@nixpkgs.nixlore.dev>
-References: <105860@nixpkgs.nixlore.dev> <105860.rc536061416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.4 -> 1.1.5
+Date: Fri, 04 Dec 2020 21:33:19 +0000
+Message-ID: <105907.merged.1607117599@nixpkgs.nixlore.dev>
+In-Reply-To: <105907@nixpkgs.nixlore.dev>
+References: <105907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105860#discussion_r536392093
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105907
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plater/default.nix b/pkgs/applications/misc/plater/default.nix
-> @@ -17,8 +18,23 @@ mkDerivation rec {
->      sha256 = "0r20mbzd16zv1aiadjqdy7z6sp09rr6lgfxhvir4ll3cpakkynr4";
->    };
->  
-> -  nativeBuildInputs = [ cmake ];
-> -  buildInputs = [ libGLU qtbase ];
-> +  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ];
-
-@SuperSandro2000 Figured it out by reading the manual; fixed!
+Merged into master as 87e8335402e51037a158a8c30d3fb9d479e9db8c.
