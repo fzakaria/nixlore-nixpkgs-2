@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] #104970: Update and rename perl.xml to perl.md
-Date: Fri, 04 Dec 2020 22:03:36 +0000
-Message-ID: <105175.c739047598@nixpkgs.nixlore.dev>
-In-Reply-To: <105175@nixpkgs.nixlore.dev>
-References: <105175@nixpkgs.nixlore.dev>
+Subject: Re: nmap licensing has changed
+Date: Fri, 04 Dec 2020 23:09:45 +0000
+Message-ID: <105119.c739069997@nixpkgs.nixlore.dev>
+In-Reply-To: <105119@nixpkgs.nixlore.dev>
+References: <105119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175#issuecomment-739047598
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105119#issuecomment-739069997
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, could you please squash the changes?
+I'm in favor of marking as nonfree until the FSF or some other authoritative organisation decides otherwise.
