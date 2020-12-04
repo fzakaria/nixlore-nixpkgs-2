@@ -1,24 +1,21 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Fri, 04 Dec 2020 22:07:47 +0000
-Message-ID: <100774.rc536411978@nixpkgs.nixlore.dev>
-In-Reply-To: <100774.rc536409406@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev> <100774.rc536409406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marker: init at 2020.04.04
+Date: Fri, 04 Dec 2020 22:14:39 +0000
+Message-ID: <100653.c739052245@nixpkgs.nixlore.dev>
+In-Reply-To: <100653@nixpkgs.nixlore.dev>
+References: <100653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#discussion_r536411978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-739052245
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/startx.nix b/nixos/modules/services/x11/display-managers/startx.nix
-> @@ -39,6 +39,14 @@ in
->        displayManager.lightdm.enable = lib.mkForce false;
->      };
->      systemd.services.display-manager.enable = false;
-> +
-> +    # Let Xorg use its default log location ($XDG_DATA_HOME/xorg/)
-> +    services.xserver.logFile = mkDefault null;
+> @timokau , it would be easier for me to use everything from one channel, i am not a very advanced user.
+> 
+> According to [this](https://groups.google.com/g/nix-devel/c/3KxPNwxDV9E/m/6vZUnhv6BgAJ) old message of Vladimír Čunát about stabilising NixOS 18.03, backporting new pacakges seems ok:
 
-I found this commit which originally set the `/dev/null` default: d84741a4bfb6. Is there a reason to change the default here?
+That's a good find! Its a little old to base a decision on though. The current guidelines that @alexeymuranov linked don't give any concrete guidance (at least the way I read them). I asked on IRC, but unfortunately didn't get a reply.
+
+@jonringer do you have an opinion on backporting new packages?
