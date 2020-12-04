@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.4 -> 1.1.5
-Date: Fri, 04 Dec 2020 21:33:19 +0000
-Message-ID: <105907.merged.1607117599@nixpkgs.nixlore.dev>
-In-Reply-To: <105907@nixpkgs.nixlore.dev>
-References: <105907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] discord: 0.0.12 -> 0.0.13
+Date: Fri, 04 Dec 2020 21:33:50 +0000
+Message-ID: <105917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105917
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87e8335402e51037a158a8c30d3fb9d479e9db8c.
+Backport of #105916 for 20.09
+
+Discord prevents you from using the application if a new version is out, so it's practically broken for everyone right now
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105917
+base-commit: e34208e10033315fddf6909d3ff68e2d3cf48a23
