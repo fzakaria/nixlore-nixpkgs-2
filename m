@@ -1,26 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maestral-gui: 1.2.1 -> 1.2.2
-Date: Thu, 03 Dec 2020 16:18:12 +0000
-Message-ID: <103327.c738113265@nixpkgs.nixlore.dev>
-In-Reply-To: <103327@nixpkgs.nixlore.dev>
-References: <103327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrysalis: init at 0.7.9
+Date: Fri, 04 Dec 2020 08:10:32 +0000
+Message-ID: <103207.rc535910354@nixpkgs.nixlore.dev>
+In-Reply-To: <103207.rc534151127@nixpkgs.nixlore.dev>
+References: <103207@nixpkgs.nixlore.dev> <103207.rc534151127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103327#issuecomment-738113265
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103207#discussion_r535910354
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What still needs to happen for this to get merged? Rebased it and it now also correctly builds for python39.
+> diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/keyboardio/${pname}/releases/download/${pname}-${version}/${pname}-${version}.AppImage";
+> +    sha256 = "12w4vv7dwfpvxpc8kpfas90y7yy8mb8dj2096z3vw1bli5lrn3zi";
+> +  };
+> +
+> +  multiPkgs = null;
+> +  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [
 
-```
-maestral (1.2.1 → 1.2.2) maestral-qt (1.2.1 → 1.2.2) python3.7-maestral (1.2.1 → 1.2.2) python3.8-maestral (1.2.1 → 1.2.2) python3.9-maestral (1.2.1 → 1.2.2)
+Setting `multiPkgs = null` for `appimageTools.wrapType2` disables multilib packages (this is a pure 64-bit package).  `appimageTools.defaultFhsEnvArgs.multiPkgs` holds the list of packages required for an AppImage, which would normally be pulled in by `multiPkgs`, though, and now need to be explicitly pulled in as non-multilib packages.
 
-warning: unknown setting 'experimental-features'
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/frijters/.cache/nixpkgs-review/rev-f01c236e9bc1dd0126780c449405dda0d02c68f8/build.nix
-warning: unknown setting 'experimental-features'
-[3 built, 145 copied (237.4 MiB), 41.6 MiB DL]
-4 package built:
-maestral maestral-gui python37Packages.maestral python39Packages.maestral
-```
+This is a quite common construct in `nixpkgs` for AppImages (I admit to not having thought this up myself ;)
