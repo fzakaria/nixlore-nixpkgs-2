@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/82] jdk: point attributes without version suffix to latest
-Date: Thu, 03 Dec 2020 02:02:19 +0000
-Message-ID: <89731.c737611262@nixpkgs.nixlore.dev>
-In-Reply-To: <89731@nixpkgs.nixlore.dev>
-References: <89731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add Pterodactyl Panel and Daemon
+Date: Fri, 04 Dec 2020 20:28:51 +0000
+Message-ID: <89753.c739002486@nixpkgs.nixlore.dev>
+In-Reply-To: <89753@nixpkgs.nixlore.dev>
+References: <89753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731#issuecomment-737611262
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89753#issuecomment-739002486
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/retirement-of-old-openjdk-releases/9929/8
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
