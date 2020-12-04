@@ -1,34 +1,30 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch: add danieldk as a maintainer
-Date: Fri, 04 Dec 2020 12:42:54 +0000
-Message-ID: <105873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch: add danieldk as a maintainer
+Date: Fri, 04 Dec 2020 12:42:55 +0000
+Message-ID: <105873.patch.75bbba8ceea9@nixpkgs.nixlore.dev>
+In-Reply-To: <105873@nixpkgs.nixlore.dev>
+References: <105873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105873/commits/75bbba8ceea9cdbc6edbbb040bbc0822ba684a86
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I use this package and have done many of the recent updates. I don't
-mind reviewing PRs for this package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105873
-base-commit: 785871472b622261ecce0cdda9ad02f154ca55e0
+ pkgs/development/python-modules/pytorch/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index 5eb8b99ea096..ff7a0e5107f3 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -297,6 +297,6 @@ in buildPythonPackage rec {
+     homepage    = "https://pytorch.org/";
+     license     = lib.licenses.bsd3;
+     platforms   = with lib.platforms; linux ++ lib.optionals (!cudaSupport) darwin;
+-    maintainers = with lib.maintainers; [ teh thoughtpolice tscholak ]; # tscholak esp. for darwin-related builds
++    maintainers = with lib.maintainers; [ danieldk teh thoughtpolice tscholak ]; # tscholak esp. for darwin-related builds
+   };
+ }
