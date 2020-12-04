@@ -1,44 +1,39 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox removed all my add-ons
-Date: Fri, 04 Dec 2020 13:59:14 +0000
-Message-ID: <105885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libjpeg_turbo: apply cmake patch for darwin
+Date: Fri, 04 Dec 2020 13:59:24 +0000
+Message-ID: <105886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105885
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105886
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have a hand-configured Firefox and I like it that way.  Today's "home-manager switch" brought in #91724 and now all my add-ons are disabled, I see "Your browser is being managed by your organization" in the preferences, and I cannot reinstall add-ons by hand.
+There is a regression with 3.19.1 which, for so far we've noticed, only
+affects this package and on Darwin. To avoid a mass-rebuild right now,
+we patch cmake only for darwin and this package.
 
-**To Reproduce**
-1. Have an existing Firefox profile with add-ons
-2. Do not have any Nix-side Firefox configuration
-3. Update to the latest Nixpkgs Firefox version
+###### Motivation for this change
 
-**Expected behavior**
-Refrain from destroying user's existing Firefox config?
+Fixes https://github.com/NixOS/nixpkgs/issues/105854
 
-**Notify maintainers**
-@Luis-Hebendanz @Mic92 @eyJhb 
+cc  @vcunat @colemickens @mweinelt @SuperSandro2000
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.0-56-generic, Ubuntu, 20.04.1 LTS (Focal Fossa)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(nix): `"nixpkgs-20.09pre228453.dcb64ea42e6"`
- - channels(michaell): `"home-manager, nixpkgs-21.03pre256389.555641c5046"`
- - nixpkgs: `/home/michaell/.nix-defexpr/channels/nixpkgs`
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: applications.networking.browsers.firefox
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/105885
+GitHub: https://github.com/NixOS/nixpkgs/pull/105886
+base-commit: 4b8f5caddc8d2a12eb0bed9122dcd1adb3435965
