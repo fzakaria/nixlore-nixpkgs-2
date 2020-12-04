@@ -1,33 +1,50 @@
-From: "Serg Nesterov" <i.am.cust0dian@gmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxinator: 2.0.1 -> 2.0.2
-Date: Fri, 04 Dec 2020 17:56:27 +0000
-Message-ID: <105898.patch.be485e01cee8@nixpkgs.nixlore.dev>
-In-Reply-To: <105898@nixpkgs.nixlore.dev>
-References: <105898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcadapter-oc-kmod: init at 1.4
+Date: Fri, 04 Dec 2020 18:00:18 +0000
+Message-ID: <105899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105898/commits/be485e01cee81d6bedf780c8dce38d0ac84412c7
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105899
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmuxinator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a simple kernel module which "overclocks" the polling rate for certain GameCube-controller-to-USB adapters.
 
-diff --git a/pkgs/tools/misc/tmuxinator/default.nix b/pkgs/tools/misc/tmuxinator/default.nix
-index e631aa9d342b..5ed63d799793 100644
---- a/pkgs/tools/misc/tmuxinator/default.nix
-+++ b/pkgs/tools/misc/tmuxinator/default.nix
-@@ -8,8 +8,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "tmuxinator";
--  version = "2.0.1";
--  source.sha256 = "03q1q6majci0l6kzw6kv7r395jycrl862mlqmyydxcd29y8wm3m2";
-+  version = "2.0.2";
-+  source.sha256 = "0wwrgx1syi3zrwn52pblh7qivyxp3cvq0rywp6n0s2bkk0xz903z";
- 
-   erubis = buildRubyGem rec {
-     inherit ruby;
+Tested locally using 4-port Mayflash adapter (requires https://github.com/NixOS/nixpkgs/pull/105749), was able to overclock adapter to 1kHz (up from default 125Hz) via
+```nix
+  boot.extraModulePackages = [
+    pkgs.linuxPackages.gcadapter-oc-kmod
+  ];
+```
+and `sudo modprobe gcadapter_oc`.
+
+dmesg output:
+```
+[  117.494116] gcadapter_oc: Adapter connected
+[  117.494119] gcadapter_oc: bInterval value of endpoint 0x81 set to 1.
+[  117.494120] gcadapter_oc: bInterval value of endpoint 0x02 set to 1.
+```
+###### Motivation for this change
+
+"Overclocking your GCC to USB Adapter"
+https://docs.google.com/document/d/1cQ3pbKZm_yUtcLK9ZIXyPzVbTJkvnfxKIyvuFMwzWe0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105899
+base-commit: c14f14eeaf919c914e4dec2ce485a5bdc8dd4fec
