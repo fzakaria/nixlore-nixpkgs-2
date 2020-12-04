@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjpeg_turbo: apply cmake patch for darwin
-Date: Fri, 04 Dec 2020 13:59:24 +0000
-Message-ID: <105886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjpeg_turbo: apply cmake patch for darwin
+Date: Fri, 04 Dec 2020 13:59:25 +0000
+Message-ID: <105886.patch.9d00c3f969be@nixpkgs.nixlore.dev>
+In-Reply-To: <105886@nixpkgs.nixlore.dev>
+References: <105886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105886/commits/9d00c3f969be9a0c0eb679a3115e1877f7d017de
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,32 @@ There is a regression with 3.19.1 which, for so far we've noticed, only
 affects this package and on Darwin. To avoid a mass-rebuild right now,
 we patch cmake only for darwin and this package.
 
-###### Motivation for this change
-
 Fixes https://github.com/NixOS/nixpkgs/issues/105854
-
-cc  @vcunat @colemickens @mweinelt @SuperSandro2000
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105886
-base-commit: 4b8f5caddc8d2a12eb0bed9122dcd1adb3435965
+ pkgs/top-level/all-packages.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e1f8d48d4ab..855cf321e01d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14323,7 +14323,18 @@ in
+ 
+   libjpeg_original = callPackage ../development/libraries/libjpeg { };
+   # also known as libturbojpeg
+-  libjpeg_turbo = callPackage ../development/libraries/libjpeg-turbo { };
++  libjpeg_turbo = callPackage ../development/libraries/libjpeg-turbo (lib.optionalAttrs stdenv.isDarwin {
++    # cmake 3.19.1 has a bug. So far only noticed with this package.
++    # https://github.com/NixOS/nixpkgs/issues/105854
++    cmake = cmake.overrideAttrs(oldAttrs: {
++      patches = oldAttrs.patches ++ [
++        (fetchpatch {
++          url = "https://gitlab.kitware.com/cmake/cmake/-/commit/fcabf4a47e0c441ff80fad8f34e388b16738bd33.patch";
++          sha256 = "bVrjY8omtAEKe8G76hGtmO54LKJvhx3RTW6OF6Y7rsU=";
++        })
++      ];
++    });
++  });
+   libjpeg = libjpeg_turbo;
+ 
+   libjreen = callPackage ../development/libraries/libjreen { };
