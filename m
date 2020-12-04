@@ -1,19 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_featureserv: 1.1.1 -> 1.2.0
-Date: Fri, 04 Dec 2020 20:18:04 +0000
-Message-ID: <105911.c738997258@nixpkgs.nixlore.dev>
-In-Reply-To: <105911@nixpkgs.nixlore.dev>
-References: <105911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plater: improve plater-gui
+Date: Fri, 04 Dec 2020 20:24:22 +0000
+Message-ID: <105860.rc536359306@nixpkgs.nixlore.dev>
+In-Reply-To: <105860.rc536061416@nixpkgs.nixlore.dev>
+References: <105860@nixpkgs.nixlore.dev> <105860.rc536061416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105911#issuecomment-738997258
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105860#discussion_r536359306
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm add the following:
-```nix
-  buildFlagsArray = [ "-ldflags=-s -w -X github.com/CrunchyData/pg_featureserv/conf.setVersion=${version}" ];
-```
-Otherwise `pg_featureserv -v` doesn't show version.
+> diff --git a/pkgs/applications/misc/plater/default.nix b/pkgs/applications/misc/plater/default.nix
+> @@ -17,8 +18,23 @@ mkDerivation rec {
+>      sha256 = "0r20mbzd16zv1aiadjqdy7z6sp09rr6lgfxhvir4ll3cpakkynr4";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> -  buildInputs = [ libGLU qtbase ];
+> +  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ];
+
+Yeah, I don't know how this is supposed to look, sadly :/
