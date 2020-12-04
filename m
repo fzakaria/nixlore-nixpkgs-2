@@ -1,28 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coremltools: init at 4.1
-Date: Fri, 04 Dec 2020 02:05:06 +0000
-Message-ID: <105834.c738508382@nixpkgs.nixlore.dev>
-In-Reply-To: <105834@nixpkgs.nixlore.dev>
-References: <105834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi-systemd: 0.1.0 -> 0.1.1
+Date: Fri, 04 Dec 2020 02:28:04 +0000
+Message-ID: <105842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105834#issuecomment-738508382
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105842
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+version 0.1.0 is no longer compatible with output from new versions of systemd
 
-  2 packages failed to build:
+###### Things done
 
-- python37Packages.coremltools
-- python39Packages.coremltools
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package built:
-
-- python38Packages.coremltools
-
-Python37 fails due to test failures related to pytorch and python39 fails because boto fails to build.
-
-![image](https://user-images.githubusercontent.com/7258858/101112440-9348d300-35dd-11eb-9442-1a2e4bea3e07.png)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105842
+base-commit: 8caeede65ad371cc5b7bc49501f6df6f129c5d87
