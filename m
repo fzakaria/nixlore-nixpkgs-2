@@ -1,18 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add find and grep as dependencies
-Date: Fri, 04 Dec 2020 15:26:43 +0000
-Message-ID: <105869.c738845625@nixpkgs.nixlore.dev>
-In-Reply-To: <105869@nixpkgs.nixlore.dev>
-References: <105869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-nginx-exporter: 0.6.0 -> 0.8.0
+Date: Fri, 04 Dec 2020 15:40:57 +0000
+Message-ID: <105892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105869#issuecomment-738845625
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105892
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry, but it doesn't really help if you only mention that something got broken without stating or checking that it's unrelated.
+###### Motivation for this change
 
-I usually fix such issues myself or just mark it broken on Darwin if it isn't to trivial to fix.
-Also checking if it is related in such case is not very appealing because it is potentially going to clock up my workflow and blocking Darwin builds.
+Update the package to the current version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105892
+base-commit: 85baecfaf52603c8156c528e97aa10b5631e6dd2
