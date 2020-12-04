@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espanso: 0.7.2 -> 0.7.3
-Date: Fri, 04 Dec 2020 10:25:17 +0000
-Message-ID: <105864.patch.b08f9efe3cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <105864@nixpkgs.nixlore.dev>
-References: <105864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2.pkgs.cryptography: Fix CVE-2020-25659
+Date: Fri, 04 Dec 2020 10:32:41 +0000
+Message-ID: <105865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105864/commits/b08f9efe3cc5f1ecfba4cffa95efbdb5efb96da7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105865
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/espanso/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This patch is from Ubuntu 20.04's backport.
 
-diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-index 942a0543d3c3..14ac9ccbb30e 100644
---- a/pkgs/applications/office/espanso/default.nix
-+++ b/pkgs/applications/office/espanso/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "espanso";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "federico-terzi";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11b02i254dn5nwk8m2g21ixz22qcqgcf90vwll0n3yny78p40hn0";
-+    sha256 = "1q47r43midkq9574gl8gdv3ylvrnbhdc39rrw4y4yk6jbdf5wwkm";
-   };
- 
--  cargoSha256 = "1cnz6rbqbb08j67bw485qi22pi31b3l3yzgr6w1qx780ldf1zd54";
-+  cargoSha256 = "0mxksifjagx25qkyg6ym0zlhal8014j8iim54cd44ndbkkiqlyxc";
- 
-   nativeBuildInputs = [
-     extra-cmake-modules
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105865
+base-commit: a2cc15a0f4e04a66e6d2b941b0697548c4569a83
