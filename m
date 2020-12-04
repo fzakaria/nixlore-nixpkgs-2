@@ -1,16 +1,21 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tarball: backport nixos-search's subsets for JSON generation
-Date: Fri, 04 Dec 2020 09:04:02 +0000
-Message-ID: <105857.c738661754@nixpkgs.nixlore.dev>
-In-Reply-To: <105857@nixpkgs.nixlore.dev>
-References: <105857@nixpkgs.nixlore.dev>
+Subject: Re: Firefox extensions discussion
+Date: Fri, 04 Dec 2020 09:16:46 +0000
+Message-ID: <105783.c738668609@nixpkgs.nixlore.dev>
+In-Reply-To: <105783@nixpkgs.nixlore.dev>
+References: <105783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105857#issuecomment-738661754
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783#issuecomment-738668609
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Nixpkgs is already too big. I would put this in a separate flake.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Splitting Nixpkgs subsets off into flakes is something I'd like to see too but flakes aren't even in stable Nix yet (much less something most Nix users have sufficient experience with) and I think such a decision should be made for all such package subsets, not just this one.
+
+We can always spin this one out again once we have come to a consensus on how splitting Nixpkgs should be done but I don't think we should block on that.
+
+Besides, even if we do end up deciding to put it into a flake instead of Nixpkgs, nearly all of the work done should be trivially portable.
