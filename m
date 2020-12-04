@@ -1,134 +1,112 @@
-From: "stevana" <stevana@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
-Date: Fri, 04 Dec 2020 07:49:38 +0000
-Message-ID: <105815.c738625755@nixpkgs.nixlore.dev>
-In-Reply-To: <105815@nixpkgs.nixlore.dev>
-References: <105815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildkite-agent: 3.25.0 -> 3.26.0
+Date: Fri, 04 Dec 2020 07:53:11 +0000
+Message-ID: <105852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-738625755
-X-GitHub-Login: stevana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105852
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the babashka build, but clj-kondo still fails:
-```
-these derivations will be built:
-  /nix/store/lwp8315zhvqwi7m0dwwg3vpk998ivnv8-clj-kondo-2020.11.07.drv
-building '/nix/store/lwp8315zhvqwi7m0dwwg3vpk998ivnv8-clj-kondo-2020.11.07.drv'...
-patching sources
-configuring
-no configure script, doing nothing
-building
-Executing [
-/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/bin/java \
--XX:+UseParallelGC \
--XX:+UnlockExperimentalVMOptions \
--XX:+EnableJVMCI \
--Dtruffle.TrustAllTruffleRuntimeProviders=true \
--Dtruffle.TruffleRuntime=com.oracle.truffle.api.impl.DefaultTruffleRuntime \
--Dgraalvm.ForcePolyglotInvalid=true \
--Dgraalvm.locatorDisabled=true \
--Dsubstratevm.IgnoreGraalVersionCheck=true \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.aarch64=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.amd64=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.code.site=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.code.stack=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.code=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.common=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.hotspot.aarch64=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.hotspot.amd64=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.hotspot.sparc=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.hotspot=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.meta=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.runtime=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.services=ALL-UNNAMED \
---add-exports=jdk.internal.vm.ci/jdk.vm.ci.sparc=ALL-UNNAMED \
---add-exports=org.graalvm.truffle/com.oracle.truffle.api=ALL-UNNAMED \
---add-opens=jdk.internal.vm.compiler/org.graalvm.compiler.debug=ALL-UNNAMED \
---add-opens=jdk.internal.vm.compiler/org.graalvm.compiler.nodes=ALL-UNNAMED \
---add-opens=jdk.unsupported/sun.reflect=ALL-UNNAMED \
---add-opens=java.base/jdk.internal.module=ALL-UNNAMED \
---add-opens=java.base/jdk.internal.ref=ALL-UNNAMED \
---add-opens=java.base/jdk.internal.reflect=ALL-UNNAMED \
---add-opens=java.base/java.io=ALL-UNNAMED \
---add-opens=java.base/java.lang=ALL-UNNAMED \
---add-opens=java.base/java.lang.reflect=ALL-UNNAMED \
---add-opens=java.base/java.lang.invoke=ALL-UNNAMED \
---add-opens=java.base/java.lang.ref=ALL-UNNAMED \
---add-opens=java.base/java.net=ALL-UNNAMED \
---add-opens=java.base/java.nio=ALL-UNNAMED \
---add-opens=java.base/java.nio.file=ALL-UNNAMED \
---add-opens=java.base/java.security=ALL-UNNAMED \
---add-opens=java.base/javax.crypto=ALL-UNNAMED \
---add-opens=java.base/java.util=ALL-UNNAMED \
---add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED \
---add-opens=java.base/sun.security.x509=ALL-UNNAMED \
---add-opens=java.base/jdk.internal.logger=ALL-UNNAMED \
---add-opens=java.desktop/sun.java2d.cmm.profiles=ALL-UNNAMED \
---add-opens=org.graalvm.sdk/org.graalvm.nativeimage.impl=ALL-UNNAMED \
---add-opens=org.graalvm.sdk/org.graalvm.polyglot=ALL-UNNAMED \
---add-opens=org.graalvm.truffle/com.oracle.truffle.polyglot=ALL-UNNAMED \
---add-opens=org.graalvm.truffle/com.oracle.truffle.api.impl=ALL-UNNAMED \
--XX:+UseJVMCINativeLibrary \
--Xss10m \
--Xms1g \
--Xmx14g \
--Duser.country=US \
--Duser.language=en \
--Djava.awt.headless=true \
--Dorg.graalvm.version=20.3.0 \
--Dorg.graalvm.config= \
--Dcom.oracle.graalvm.isaot=true \
--Djava.system.class.loader=com.oracle.svm.hosted.NativeImageSystemClassLoader \
--Xshare:off \
---module-path \
-/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/truffle/truffle-api.jar \
--Djdk.internal.lambda.disableEagerInitialization=true \
--Djdk.internal.lambda.eagerlyInitialize=false \
--Djava.lang.invoke.InnerClassLambdaMetafactory.initializeLambdas=false \
--Dclojure.spec.skip-macros=true \
--Dclojure.compiler.direct-linking=true \
--Xmx3g \
--javaagent:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/svm.jar \
--cp \
-/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/llvm-platform-specific-shadowed.jar:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/svm-llvm.jar:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/llvm-wrapper-shadowed.jar:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/pointsto.jar:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/objectfile.jar:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/javacpp-shadowed.jar:/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/builder/svm.jar \
-'com.oracle.svm.hosted.NativeImageGeneratorRunner$JDK9Plus' \
--watchpid \
-4 \
--imagecp \
-/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/library-support.jar:/nix/store/hzg60jrz9n277b1d9wz6jihh5fmf605y-clj-kondo-2020.11.07-standalone.jar \
--H:Path=/build \
--H:Class=clj_kondo.main \
--H:ClassInitialization=org.graalvm.polyglot:build_time \
--H:Features=org.graalvm.home.HomeFinderFeature \
--H:+ReportExceptionStackTraces \
-'-H:IncludeResources=clj_kondo/impl/cache/built_in/.*' \
--H:ClassInitialization=:build_time \
--H:Log=registerResource: \
--H:FallbackThreshold=0 \
--H:CLibraryPath=/nix/store/k7z4k4az6jrrg7zn3mlk3w4zxlpyfmca-graalvm11-ce-20.3.0/lib/svm/clibraries/linux-amd64 \
--H:ReflectionConfigurationFiles=/nix/store/2853gvf93rlwwkzp8libm2xbs43a5vab-reflection.json \
--H:Name=clj-kondo \
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from https://github.com/buildkite/agent/releases.
 
-]
-Fatal error:com.oracle.svm.core.util.VMError$HostedError: Option name "TruffleMultiThreaded" has multiple definitions: com.oracle.svm.truffle.api.SubstrateTruffleOptions.TruffleMultiThreaded and com.oracle.svm.truffle.api.SubstateTruffleOptions.TruffleMultiThreaded
-        at com.oracle.svm.core.util.VMError.shouldNotReachHere(VMError.java:68)
-        at com.oracle.svm.hosted.option.HostedOptionParser.collectOptions(HostedOptionParser.java:89)
-        at com.oracle.svm.hosted.option.HostedOptionParser.<init>(HostedOptionParser.java:62)
-        at com.oracle.svm.hosted.NativeImageGeneratorRunner.buildImage(NativeImageGeneratorRunner.java:238)
-        at com.oracle.svm.hosted.NativeImageGeneratorRunner.build(NativeImageGeneratorRunner.java:509)
-        at com.oracle.svm.hosted.NativeImageGeneratorRunner.main(NativeImageGeneratorRunner.java:115)
-        at com.oracle.svm.hosted.NativeImageGeneratorRunner$JDK9Plus.main(NativeImageGeneratorRunner.java:541)
-Error: Image build request failed with exit status 1
-com.oracle.svm.driver.NativeImage$NativeImageError: Image build request failed with exit status 1
-        at com.oracle.svm.driver.NativeImage.showError(NativeImage.java:1647)
-        at com.oracle.svm.driver.NativeImage.build(NativeImage.java:1397)
-        at com.oracle.svm.driver.NativeImage.performBuild(NativeImage.java:1358)
-        at com.oracle.svm.driver.NativeImage.main(NativeImage.java:1317)
-        at com.oracle.svm.driver.NativeImage$JDK9Plus.main(NativeImage.java:1829)
-builder for '/nix/store/lwp8315zhvqwi7m0dwwg3vpk998ivnv8-clj-kondo-2020.11.07.drv' failed with exit code 1
-error: build of '/nix/store/lwp8315zhvqwi7m0dwwg3vpk998ivnv8-clj-kondo-2020.11.07.drv' failed
+meta.description for buildkite-agent is: "Build runner for buildkite.com"
+
+meta.homepage for buildkite-agent is: "https://buildkite.com/docs/agent"
+
+meta.changelog for buildkite-agent is: ""
+
+###### Updates performed
+- Golang update
+
+###### To inspect upstream changes
+
+- [Release on GitHub](https://github.com/buildkite/agent/releases/tag/v3.26.0)
+
+- [Compare changes on GitHub](https://github.com/buildkite/agent/compare/v3.25.0...v3.26.0)
+
+###### Impact
+
+**Checks done** (click to expand)
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+
+- 0 of 0 passed binary check by having a zero exit code.
+- 0 of 0 passed binary check by having the new version present in output.
+- found 3.26.0 with grep in /nix/store/q34cixrgwqim79g17qyy44n5qnv1fzi2-buildkite-agent-3.26.0
+- directory tree listing: https://gist.github.com/115099eba820399d39491f8086f464a6
+
+- du listing: https://gist.github.com/2d175a674f1a5fb0d6079df23d5d3dc9
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
 ```
-/cc @borkdude
+8 total rebuild path(s)
+
+2 package rebuild(s)
+
+2 x86_64-linux rebuild(s)
+2 i686-linux rebuild(s)
+2 x86_64-darwin rebuild(s)
+2 aarch64-linux rebuild(s)
+
+
+First fifty rebuilds by attrpath
+buildkite-agent
+buildkite-agent3
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from Cachix**:
+```
+nix-store -r /nix/store/q34cixrgwqim79g17qyy44n5qnv1fzi2-buildkite-agent-3.26.0 \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+  --option trusted-public-keys '
+  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The Cachix cache is only trusted for this store-path realization.)
+For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A buildkite-agent https://github.com/r-ryantm/nixpkgs/archive/653e32f0e8c108d0217e3f09f6ee9805aa4f8bce.tar.gz
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/q34cixrgwqim79g17qyy44n5qnv1fzi2-buildkite-agent-3.26.0
+ls -la /nix/store/q34cixrgwqim79g17qyy44n5qnv1fzi2-buildkite-agent-3.26.0/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- buildkite-agent
+
+---
+
+###### Maintainer pings
+
+cc @pawelpacana @zimbatm @rvl @kalbasit for testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105852
+base-commit: 2baccd2c8fd2fdab4ef64de9c5a246d05dc0bbcf
