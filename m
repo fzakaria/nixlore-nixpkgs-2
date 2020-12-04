@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 0.22.1 -> 0.22.5
-Date: Fri, 04 Dec 2020 15:58:54 +0000
-Message-ID: <105859.merged.1607097534@nixpkgs.nixlore.dev>
-In-Reply-To: <105859@nixpkgs.nixlore.dev>
-References: <105859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nginx-exporter: 0.6.0 -> 0.8.0
+Date: Fri, 04 Dec 2020 15:59:10 +0000
+Message-ID: <105892.merged.1607097550@nixpkgs.nixlore.dev>
+In-Reply-To: <105892@nixpkgs.nixlore.dev>
+References: <105892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105892
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec981420c9dfd06cc8e7b646a376512bba35ed6.
+Merged into master as e57fa51069c57e96eb5563903b050dfe9f85b6ef.
