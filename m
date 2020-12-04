@@ -1,46 +1,34 @@
-From: "Nathan van Doorn" <nvd1234@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] haskellPackages.integer-root: don't check
-Date: Fri, 04 Dec 2020 11:23:09 +0000
-Message-ID: <105867.patch.0e31884bef9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] haskell: drop the obsolete 'unbuildable' meta package
+Date: Fri, 04 Dec 2020 11:23:10 +0000
+Message-ID: <105867.patch.6b02cc17e9a5@nixpkgs.nixlore.dev>
 In-Reply-To: <105867@nixpkgs.nixlore.dev>
 References: <105867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105867/commits/0e31884bef9f07fd7b15c85f43d4b14b790e7528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105867/commits/6b02cc17e9a52c1d0f0744eabc1c4492f7a748fa
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test-suite depends on smallcheck 1.1 but we package 1.2
-
-This is fixed in the upstream repository but the fix hasn't been released yet
 ---
- pkgs/development/haskell-modules/configuration-common.nix       | 1 +
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fd460db7533c..a3387a2ae384 100644
+index a3387a2ae384..aa8212f167b1 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -327,6 +327,7 @@ self: super: {
-   http-link-header = dontCheck super.http-link-header; # non deterministic failure https://hydra.nixos.org/build/75041105
-   ihaskell = dontCheck super.ihaskell;
-   influxdb = dontCheck super.influxdb;
-+  integer-roots = dontCheck super.integer-roots; # requires an old version of smallcheck, will be fixed in > 1.0
-   itanium-abi = dontCheck super.itanium-abi;
-   katt = dontCheck super.katt;
-   language-nix = if (pkgs.stdenv.hostPlatform.isAarch64 || pkgs.stdenv.hostPlatform.isi686) then dontCheck super.language-nix else super.language-nix; # aarch64: https://ghc.haskell.org/trac/ghc/ticket/15275
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 8aa931028a9d..e4ee9c1cb351 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6980,7 +6980,6 @@ broken-packages:
-   - int-multimap
-   - intcode
-   - integer-pure
--  - integer-roots
-   - integreat
-   - intel-aes
-   - intensional-datatys
+@@ -38,11 +38,6 @@ self: super: {
+   ghcjs-base = null;
+   ghcjs-prim = null;
+ 
+-  # Some packages add this (non-existent) dependency to express that they
+-  # cannot compile in a given configuration. Win32 does this, for example, when
+-  # compiled on Linux. We provide the name to avoid evaluation errors.
+-  unbuildable = throw "package depends on meta package 'unbuildable'";
+-
+   # enable using a local hoogle with extra packagages in the database
+   # nix-shell -p "haskellPackages.hoogleLocal { packages = with haskellPackages; [ mtl lens ]; }"
+   # $ hoogle server
