@@ -1,46 +1,113 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geant4: 10.6.3 -> 10.7.0
-Date: Fri, 04 Dec 2020 21:56:25 +0000
-Message-ID: <105920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geant4: 10.6.3 -> 10.7.0
+Date: Fri, 04 Dec 2020 21:56:26 +0000
+Message-ID: <105920.patch.217be270d87c@nixpkgs.nixlore.dev>
+In-Reply-To: <105920@nixpkgs.nixlore.dev>
+References: <105920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105920/commits/217be270d87cbf5e71b6701530f8f78762e90eff
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to the latest version.  Updated datafiles as well.
-
-Python packages don't build.  Error with Boost, and I cannot figure it out.
-```
--- Found PythonLibs: /nix/store/zq4mf44s4hwvbmhkqd3bi70g2bx0q3zz-python3-3.7.9/lib/libpython3.7m.so (found version "3.7.9") 
-CMake Error at /nix/store/ksfn34l2hzc6j3i0l2xialqbs7lbwzfy-cmake-3.18.4/share/cmake-3.18/Modules/FindPackageHandleStandardArgs.cmake:165 (message):
-  Could NOT find Boost (missing: python) (found suitable version "1.69.0",
-  minimum required is "1.65")
-Call Stack (most recent call first):
-  /nix/store/ksfn34l2hzc6j3i0l2xialqbs7lbwzfy-cmake-3.18.4/share/cmake-3.18/Modules/FindPackageHandleStandardArgs.cmake:458 (_FPHSA_FAILURE_MESSAGE)
-  /nix/store/ksfn34l2hzc6j3i0l2xialqbs7lbwzfy-cmake-3.18.4/share/cmake-3.18/Modules/FindBoost.cmake:2177 (find_package_handle_standard_args)
-  environments/g4py/CMakeLists.txt:11 (find_package)
-```
-Assistance on that is appreciated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105920
-base-commit: f23f63a7b8a648cc6228d2098f7f69fb556c3e7b
+ .../libraries/physics/geant4/datasets.nix     | 24 +++++++++----------
+ .../libraries/physics/geant4/default.nix      | 10 ++++----
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
+index 85ad11b79b16..42014949c0b6 100644
+--- a/pkgs/development/libraries/physics/geant4/datasets.nix
++++ b/pkgs/development/libraries/physics/geant4/datasets.nix
+@@ -42,22 +42,22 @@ in
+ 
+     {
+       name = "G4EMLOW";
+-      version = "7.9.1";
+-      sha256 = "1jrw0izw732bywq1k1srs3x2z0m3y2h377kcvwbwcr0wa1p10342";
++      version = "7.13";
++      sha256 = "0scczd4ismvd4g3vfshbvwv92bzkdjz0ma7y21n6qxxy96v9cj1p";
+       envvar = "LE";
+     }
+ 
+     {
+       name = "G4PhotonEvaporation";
+-      version = "5.5";
+-      sha256 = "1mvnbs7yvkii41blks6bkqr8qhxgnj3xxvv1i3vdg2y14shxv5ar";
++      version = "5.7";
++      sha256 = "1rg7fygfxx06h98ywlci6b0b9ih74q8diygr76c3vppxdzjl47kn";
+       envvar = "LEVELGAMMA";
+     }
+ 
+     {
+       name = "G4RadioactiveDecay";
+-      version = "5.4";
+-      sha256 = "0qaark6mqzxr3lqawv6ai8z5211qihlp5x2hn86vzx8kgpd7j1r4";
++      version = "5.6";
++      sha256 = "1w8d9zzc4ss7sh1f8cxv5pmrx2b74p1y26377rw9hnlfkiy0g1iq";
+       envvar = "RADIOACTIVE";
+     }
+ 
+@@ -70,8 +70,8 @@ in
+ 
+     {
+       name = "G4PARTICLEXS";
+-      version = "2.1";
+-      sha256 = "0h8ba8jk197npbd9lzq2qlfiklbjgqwk45m1cc6piy5vf8ri0k89";
++      version = "3.1";
++      sha256 = "1kg9y0kqn4lma7b0yjpgj7s9n317yqi54ydvq365qphnmm7ahka0";
+       envvar = "PARTICLEXS";
+     }
+ 
+@@ -98,15 +98,15 @@ in
+ 
+     {
+       name = "G4ENSDFSTATE";
+-      version = "2.2";
+-      sha256 = "19p0sq0rmyg48j9hddqy24dn99md7ddiyq09lyj381q7cbpjfznx";
++      version = "2.3";
++      sha256 = "00wjir59rrrlk0a12vi8rsnhyya71rdi1kmark9sp487hbhcai4l";
+       envvar = "ENSDFSTATE";
+     }
+ 
+     {
+       name = "G4RealSurface";
+-      version = "2.1.1";
+-      sha256 = "0l3gs0nlp10cjlwiln3f72zfch0av2g1r8m2ny9afgvwgbwiyj4h";
++      version = "2.2";
++      sha256 = "08382y1258ifs7nap6zaaazvabg72blr0dkqgwk32lrg07hdwm4r";
+       envvar = "REALSURFACE";
+     }
+ 
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index dc809d589321..7caae2c52d33 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -48,20 +48,20 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "10.6.3";
++  version = "10.7.0";
+   pname = "geant4";
+ 
+   src = fetchurl{
+-    url = "https://geant4-data.web.cern.ch/geant4-data/releases/geant4.10.06.p03.tar.gz";
+-    sha256 = "1wzv5xky1pfm7wdfdkvqcaaqlcnsrz35dc7zcrxh8l3j5rki6pqb";
++    url = "https://geant4-data.web.cern.ch/geant4-data/releases/geant4.10.07.tar.gz";
++    sha256 = "0jmdxb8z20d4l6sf2w0gk9ska48kylm38yngy3mzyvyj619a8vkp";
+   };
+ 
+   boost_python_lib = "python${builtins.replaceStrings ["."] [""] python3.pythonVersion}";
+   postPatch = ''
+     # Fix for boost 1.67+
+     substituteInPlace environments/g4py/CMakeLists.txt \
+-      --replace "find_package(Boost REQUIRED python)" \
+-                "find_package(Boost REQUIRED COMPONENTS $boost_python_lib)"
++      --replace "REQUIRED python" \
++                "REQUIRED COMPONENTS $boost_python_lib"
+     substituteInPlace environments/g4py/G4PythonHelpers.cmake \
+       --replace "Boost::python" "Boost::$boost_python_lib"
+   '';
