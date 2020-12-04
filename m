@@ -1,17 +1,39 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coremltools: init at 4.1
-Date: Fri, 04 Dec 2020 09:49:17 +0000
-Message-ID: <105834.c738685767@nixpkgs.nixlore.dev>
-In-Reply-To: <105834@nixpkgs.nixlore.dev>
-References: <105834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plater: improve plater-gui
+Date: Fri, 04 Dec 2020 09:49:41 +0000
+Message-ID: <105860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105834#issuecomment-738685767
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105860
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please fix the eval error. `isPy38` is undefined.
+###### Motivation for this change
+While using Plater I noticed that I:
+1. Forgot to create a desktop item, which made invoking it from a launcher
+   annoying
+2. Forgot to use `wrapQtAppsHook`
 
-Fixed in 54bc78099b4f7e8c89807a2d6812985e8678deb0.
+This fixes both of those.
+
+cc. @supersandro2000
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105860
+base-commit: c7ec8222faf8d398c092a56a758284e5ffd56fd3
