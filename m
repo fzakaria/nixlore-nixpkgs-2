@@ -1,44 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pg_tileserv: 1.0.3 -> 1.0.4
-Date: Fri, 04 Dec 2020 20:06:53 +0000
-Message-ID: <105912.patch.209b60352793@nixpkgs.nixlore.dev>
-In-Reply-To: <105912@nixpkgs.nixlore.dev>
-References: <105912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] octoprint: 1.4.2 -> 1.5.1
+Date: Fri, 04 Dec 2020 20:12:34 +0000
+Message-ID: <105913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105912/commits/209b60352793bbfabf661d88886b9a29fceb7f3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105913
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pg_tileserv/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/pg_tileserv/default.nix b/pkgs/servers/pg_tileserv/default.nix
-index 14f8b7938560..bd8edcf43356 100644
---- a/pkgs/servers/pg_tileserv/default.nix
-+++ b/pkgs/servers/pg_tileserv/default.nix
-@@ -2,16 +2,18 @@
- 
- buildGoModule rec {
-   pname = "pg_tileserv";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "CrunchyData";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "19ycpir662dv6jg3fnlj3208cjhy0lxww3wc3h19x96556yklnfg";
-+    sha256 = "1vdxnh1s8r8ydsjnj70s69nifhpyicb4jmgd5j7i49cr096jg526";
-   };
- 
--  vendorSha256 = "1wpzj6par25z7cyyz6p41cxdll4nzb0jjdl1pffgawiy9z7j17vb";
-+  vendorSha256 = "1wbv1wh3phd9p2hfnffsjv6f8hf9fgkwg88k9w56rx1pgps63nd9";
-+
-+  buildFlagsArray = [ "-ldflags=-s -w -X main.programVersion=${version}" ];
- 
-   doCheck = false;
- 
+###### Motivation for this change
+I noticed it was out of date, the update required me to shave some yaks as well
+
+- python3Packages.sgmllib3k: init at 1.0.0
+- python3Packages.feedparser: 5.2.1 -> 6.0.2
+- octoprint: 1.4.2 -> 1.5.1
+- octoprint: sort propagatedBuildInputs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105913
+base-commit: e9a431d343846858a7f2223bd8a2ff2d46035e4f
