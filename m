@@ -1,21 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox extensions discussion
-Date: Fri, 04 Dec 2020 09:16:46 +0000
-Message-ID: <105783.c738668609@nixpkgs.nixlore.dev>
-In-Reply-To: <105783@nixpkgs.nixlore.dev>
-References: <105783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coremltools: init at 4.1
+Date: Fri, 04 Dec 2020 09:22:54 +0000
+Message-ID: <105834.rc535953837@nixpkgs.nixlore.dev>
+In-Reply-To: <105834.rc535722210@nixpkgs.nixlore.dev>
+References: <105834@nixpkgs.nixlore.dev> <105834.rc535722210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783#issuecomment-738668609
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105834#discussion_r535953837
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixpkgs is already too big. I would put this in a separate flake.
+> diff --git a/pkgs/development/python-modules/coremltools/default.nix b/pkgs/development/python-modules/coremltools/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    pytorch
+> +    scikitlearn
+> +    torchvision
+> +  ];
+> +
+> +  # skip tests which require downloaded models or macOS
+> +  checkPhase = ''
+> +    pytest -k "not (
 
-Splitting Nixpkgs subsets off into flakes is something I'd like to see too but flakes aren't even in stable Nix yet (much less something most Nix users have sufficient experience with) and I think such a decision should be made for all such package subsets, not just this one.
-
-We can always spin this one out again once we have come to a consensus on how splitting Nixpkgs should be done but I don't think we should block on that.
-
-Besides, even if we do end up deciding to put it into a flake instead of Nixpkgs, nearly all of the work done should be trivially portable.
+Addressed in f7777b8c133b821e5098dae6a317be7ca2ebf724
