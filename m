@@ -1,32 +1,33 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "Serg Nesterov" <i.am.cust0dian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxinator: 2.0.1 -> 2.0.2
-Date: Fri, 04 Dec 2020 17:56:26 +0000
-Message-ID: <105898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxinator: 2.0.1 -> 2.0.2
+Date: Fri, 04 Dec 2020 17:56:27 +0000
+Message-ID: <105898.patch.be485e01cee8@nixpkgs.nixlore.dev>
+In-Reply-To: <105898@nixpkgs.nixlore.dev>
+References: <105898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105898/commits/be485e01cee81d6bedf780c8dce38d0ac84412c7
 X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/tmuxinator/tmuxinator/releases/tag/v2.0.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105898
-base-commit: c14f14eeaf919c914e4dec2ce485a5bdc8dd4fec
+ pkgs/tools/misc/tmuxinator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmuxinator/default.nix b/pkgs/tools/misc/tmuxinator/default.nix
+index e631aa9d342b..5ed63d799793 100644
+--- a/pkgs/tools/misc/tmuxinator/default.nix
++++ b/pkgs/tools/misc/tmuxinator/default.nix
+@@ -8,8 +8,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "tmuxinator";
+-  version = "2.0.1";
+-  source.sha256 = "03q1q6majci0l6kzw6kv7r395jycrl862mlqmyydxcd29y8wm3m2";
++  version = "2.0.2";
++  source.sha256 = "0wwrgx1syi3zrwn52pblh7qivyxp3cvq0rywp6n0s2bkk0xz903z";
+ 
+   erubis = buildRubyGem rec {
+     inherit ruby;
