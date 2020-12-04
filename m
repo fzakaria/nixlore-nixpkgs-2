@@ -1,56 +1,39 @@
 From: "Marc Seeger" <mseeger@fb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] libgpod: Add support for libplist v 2.2.0
-Date: Fri, 04 Dec 2020 04:20:27 +0000
-Message-ID: <105846.patch.6e72d500c21e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] libusbmuxd: 2019-03-23 -> 2.0.2
+Date: Fri, 04 Dec 2020 04:20:28 +0000
+Message-ID: <105846.patch.eccbaa2c01cb@nixpkgs.nixlore.dev>
 In-Reply-To: <105846@nixpkgs.nixlore.dev>
 References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846/commits/6e72d500c21e1495df5b2771553f111186a6f1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846/commits/eccbaa2c01cb614db3fa0770d8d8eadb86943290
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgpod/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libusbmuxd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgpod/default.nix b/pkgs/development/libraries/libgpod/default.nix
-index e30e05d44c15..d23a52382950 100644
---- a/pkgs/development/libraries/libgpod/default.nix
-+++ b/pkgs/development/libraries/libgpod/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, lib, fetchurl, gettext, perlPackages, intltool, pkgconfig, glib,
--  libxml2, sqlite, zlib, sg3_utils, gdk-pixbuf, taglib,
-+{ stdenv, lib, fetchurl, perlPackages, intltool, autoreconfHook,
-+  pkg-config, glib, libxml2, sqlite, zlib, sg3_utils, gdk-pixbuf, taglib,
-   libimobiledevice,
-   monoSupport ? false, mono, gtk-sharp-2_0
- }:
-@@ -15,11 +15,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libusbmuxd/default.nix b/pkgs/development/libraries/libusbmuxd/default.nix
+index 9d81c5d0fbeb..e2e0a6d9d75d 100644
+--- a/pkgs/development/libraries/libusbmuxd/default.nix
++++ b/pkgs/development/libraries/libusbmuxd/default.nix
+@@ -2,13 +2,13 @@
  
-   outputs = [ "out" "dev" ];
+ stdenv.mkDerivation rec {
+   pname = "libusbmuxd";
+-  version = "2019-03-23";
++  version = "2.0.2";
  
--  preConfigure = "configureFlagsArray=( --with-udev-dir=$out/lib/udev )";
-+  postPatch = ''
-+    # support libplist 2.2
-+    substituteInPlace configure.ac --replace 'libplist >= 1.0' 'libplist-2.0 >= 2.2'
-+  '';
+   src = fetchFromGitHub {
+     owner = "libimobiledevice";
+     repo = pname;
+-    rev = "873252dc8b4e469c7dc692064ac616104fca5f65";
+-    sha256 = "0qx3q0n1f2ajfm3vnairikayzln6iyb2y0i7sqfl8mj45ahl6wyj";
++    rev = version;
++    sha256 = "139pzsnixkck6ly1q6p0diqr0hgd0mx0pr4xx1jamm3f3656kpf9";
+   };
  
-   configureFlags = [
-     "--without-hal"
-     "--enable-udev"
-+    "--with-udev-dir=${placeholder "out"}/lib/udev"
-   ] ++ lib.optionals monoSupport [ "--with-mono" ];
- 
-   dontStrip = true;
-@@ -27,7 +31,7 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ glib libxml2 sqlite zlib sg3_utils
-     gdk-pixbuf taglib libimobiledevice ];
- 
--  nativeBuildInputs = [ gettext intltool pkgconfig ]
-+  nativeBuildInputs = [ autoreconfHook intltool pkg-config ]
-     ++ (with perlPackages; [ perl XMLParser ])
-     ++ lib.optionals monoSupport [ mono gtk-sharp-2_0 ];
- 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
