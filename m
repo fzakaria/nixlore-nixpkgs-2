@@ -1,13 +1,13 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] #104970: Update and rename perl.xml to perl.md
-Date: Fri, 04 Dec 2020 21:26:44 +0000
-Message-ID: <105175.rc536389143@nixpkgs.nixlore.dev>
-In-Reply-To: <105175.rc534734708@nixpkgs.nixlore.dev>
-References: <105175@nixpkgs.nixlore.dev> <105175.rc534734708@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 21:55:45 +0000
+Message-ID: <105175.rc536406338@nixpkgs.nixlore.dev>
+In-Reply-To: <105175.patch.9d7082950b5a@nixpkgs.nixlore.dev>
+References: <105175@nixpkgs.nixlore.dev> <105175.patch.9d7082950b5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175#discussion_r536389143
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175#discussion_r536406338
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
 > @@ -0,0 +1,179 @@
 > [...]
-> +  '';
-> +};
-> +```
 > +
-> +This will remove the `-I` flags from the shebang line, rewrite them in the `use lib` form, and put them on the next line instead.
-> +This function can be given any number of Perl scripts as arguments; it will modify them in-place.
+> +## Running perl programs on the shell {#ssec-perl-running}
 > +
-> +## Generation from CPAN {#ssec-generation-from-CPAN}
+> +When executing a Perl script, it is possible you get an error such as `./myscript.pl: bad interpreter: /usr/bin/perl: no such file or directory`. 
+> +This happens when the script expects Perl to be installed at `/usr/bin/perl`, which is not the case when using Perl from nixpkgs. 
+> +You can fix the script by changing the first line to:
+> +
+> +```ShellSession
 
-No, it was not intentional. When looking at the XML source it's difficult to keep track of this kind of detail. It's fixed by increasing the section level from '##' to '###'. Hope that's supported.
+This is a `perl` snippet.
