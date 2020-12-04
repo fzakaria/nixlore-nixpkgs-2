@@ -1,15 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draco: 1.3.6 -> 1.4.0
-Date: Fri, 04 Dec 2020 13:46:01 +0000
-Message-ID: <105861.merged.1607089561@nixpkgs.nixlore.dev>
-In-Reply-To: <105861@nixpkgs.nixlore.dev>
-References: <105861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest_xdist: fix build
+Date: Fri, 04 Dec 2020 13:47:47 +0000
+Message-ID: <105878.rc536111119@nixpkgs.nixlore.dev>
+In-Reply-To: <105878.rc536106871@nixpkgs.nixlore.dev>
+References: <105878@nixpkgs.nixlore.dev> <105878.rc536106871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105861
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105878#discussion_r536111119
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35d3c929e28ae58bad6d7bbc68ae05ea52c3963.
+> diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+> @@ -1,30 +1,27 @@
+> -{ stdenv, fetchPypi, buildPythonPackage, execnet, pytest
+> +{ stdenv, fetchPypi, buildPythonPackage, execnet, pytest_6
+
+>but you did make the changes in this file, right?
+
+No.
