@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxdumptool: 6.1.3 -> 6.1.4
-Date: Fri, 04 Dec 2020 14:04:31 +0000
-Message-ID: <105887.patch.bd9efc2dbbcc@nixpkgs.nixlore.dev>
-In-Reply-To: <105887@nixpkgs.nixlore.dev>
-References: <105887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: add find and grep as dependencies
+Date: Fri, 04 Dec 2020 14:05:52 +0000
+Message-ID: <105869.c738802131@nixpkgs.nixlore.dev>
+In-Reply-To: <105869@nixpkgs.nixlore.dev>
+References: <105869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105887/commits/bd9efc2dbbccb84cf952a1f372decb70551466f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105869#issuecomment-738802131
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hcxdumptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It is unrelated but I am going to disable the tests on darwin.
 
-diff --git a/pkgs/tools/security/hcxdumptool/default.nix b/pkgs/tools/security/hcxdumptool/default.nix
-index 4ffc4133c140..afc08d88a590 100644
---- a/pkgs/tools/security/hcxdumptool/default.nix
-+++ b/pkgs/tools/security/hcxdumptool/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hcxdumptool";
--  version = "6.1.3";
-+  version = "6.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "ZerBea";
-     repo = "hcxdumptool";
-     rev = version;
--    sha256 = "1bbf617islljmcw665vqwlplbkpa36w2n4fc4avy7blj773lxp6y";
-+    sha256 = "14rwcchqpsxyzvk086d7wbi5qlcxj4jcmafzgvkwzrpbspqh8p24";
-   };
- 
-   buildInputs = [ openssl ];
+I'm sorry, but it doesn't really help if you only mention that something got broken without stating or checking that it's unrelated.
+
+Anyway, this seems to be an issue on 20.09 as well, hence: e34208e10033315fddf6909d3ff68e2d3cf48a23.
