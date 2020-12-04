@@ -1,13 +1,13 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchzip: get write permission on unpacked directory
-Date: Fri, 04 Dec 2020 04:07:17 +0000
-Message-ID: <105845.rc535821200@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 04:12:35 +0000
+Message-ID: <105845.rc535822784@nixpkgs.nixlore.dev>
 In-Reply-To: <105845.rc535818054@nixpkgs.nixlore.dev>
 References: <105845@nixpkgs.nixlore.dev> <105845.rc535818054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105845#discussion_r535821200
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105845#discussion_r535822784
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,39 +24,19 @@ Content-Transfer-Encoding: 8bit
 > +    # move the path, and if we don't have write permissions on the directory,
 > +    # then we can't update the ".." entry.
 
-Hmm it must work special in a sandbox?
+Here's a reproducer:
 
-```bash
-❯ mkdir example
+```
+mkdir -p /tmp/demonstrate/this/thing
+chmod a-w /tmp/demonstrate/this/thing
 
-❯ cd example
+# This will fail
+mv /tmp/demonstrate/this/thing /tmp/demonstrate/thing
 
-❯ ls -la
-total 6420
-drwxr-xr-x   2 fmzakari primarygroup    4096 Dec  3 20:02 .
-drwxrwxrwt 569 root     root         6565888 Dec  3 20:02 ..
+chmod u+w /tmp/demonstrate/this/thing
 
-❯ cd ..
-
-❯ chmod -R a-w example
-
-❯ cd ..
-
-❯ /bin/ls -la
-total 6420
-dr-xr-xr-x   2 fmzakari primarygroup    4096 Dec  3 20:02 .
-drwxrwxrwt 569 root     root         6565888 Dec  3 20:03 ..
-
-❯ cd ..
-
-❯ /bin/ls -la  | grep example
-dr-xr-xr-x   2 fmzakari   primarygroup    4096 Dec  3 20:02 example
-
-❯ mv example example2
-
-❯ /bin/ls -la  | grep example2
-dr-xr-xr-x   2 fmzakari   primarygroup    4096 Dec  3 20:02 example2
+# This will succeed
+mv /tmp/demonstrate/this/thing /tmp/demonstrate/thing
 ```
 
-I am not sure how to reproduce.
-FWIW though this fixed my failed derivation before.
+Note that you must move "thing" out of the directory it's in - otherwise the parent directory is still the same, so you don't need to update "..".
