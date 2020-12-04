@@ -1,33 +1,33 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.sslyze: 3.0.0 -> 3.1.0
-Date: Fri, 04 Dec 2020 19:35:28 +0000
-Message-ID: <105905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.nassl: don't split static zlib
+Date: Fri, 04 Dec 2020 19:35:29 +0000
+Message-ID: <105905.patch.64784ed2dd03@nixpkgs.nixlore.dev>
+In-Reply-To: <105905@nixpkgs.nixlore.dev>
+References: <105905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105905/commits/64784ed2dd03645032f8eb4b0a6c92021130e3a5
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 3.1.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105905
-base-commit: c7d8d75e8e53d66afce113947f42f3d64e4ab871
+ pkgs/development/python-modules/nassl/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
+index 0df4b0218b59..78a9dd9b4eef 100644
+--- a/pkgs/development/python-modules/nassl/default.nix
++++ b/pkgs/development/python-modules/nassl/default.nix
+@@ -11,7 +11,9 @@
+ }:
+ 
+ let
+-  zlibStatic = pkgsStatic.zlib;
++  zlibStatic = pkgsStatic.zlib.override {
++    splitStaticOutput = false;
++  };
+   nasslOpensslArgs = {
+     static = true;
+     enableSSL2 = true;
