@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-folder2channel: init
-Date: Fri, 04 Dec 2020 07:39:14 +0000
-Message-ID: <101524.rc535894684@nixpkgs.nixlore.dev>
-In-Reply-To: <101524.patch.295828b469cb@nixpkgs.nixlore.dev>
-References: <101524@nixpkgs.nixlore.dev> <101524.patch.295828b469cb@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 10:06:21 +0000
+Message-ID: <101524.rc535982530@nixpkgs.nixlore.dev>
+In-Reply-To: <101524.rc535894684@nixpkgs.nixlore.dev>
+References: <101524@nixpkgs.nixlore.dev> <101524.rc535894684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101524#discussion_r535894684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101524#discussion_r535982530
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    #!${stdenv.shell}
 > +    if ! [ -f default.nix ]; then
 
-default.nix can exists at many places including the root diectory of nixpkgs. Not sure how to easily do a better check.
+This is changed to `flake.nix`, and I check that there is only one `flake.nix` in the repo, and `flake.nix` should be at the top level of a Git repository.
