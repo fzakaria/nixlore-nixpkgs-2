@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_libopenaptx:_0.1.0_=E2=86=92_0.2.0?=
-Date: Fri, 04 Dec 2020 12:15:54 +0000
-Message-ID: <105866.c738752424@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 12:16:29 +0000
+Message-ID: <105866.merged.1607084189@nixpkgs.nixlore.dev>
 In-Reply-To: <105866@nixpkgs.nixlore.dev>
 References: <105866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105866#issuecomment-738752424
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105866
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- libopenaptx
-- pulseaudio-hsphfpd
+Merged into master as dbe5d0cd03ffbd27419f2ca3f6496d36ff87c76f.
