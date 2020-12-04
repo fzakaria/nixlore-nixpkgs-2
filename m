@@ -1,15 +1,15 @@
-From: "borkdude" <borkdude@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
-Date: Fri, 04 Dec 2020 09:52:07 +0000
-Message-ID: <105815.c738687147@nixpkgs.nixlore.dev>
-In-Reply-To: <105815@nixpkgs.nixlore.dev>
-References: <105815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix firefox wrapper
+Date: Fri, 04 Dec 2020 09:52:25 +0000
+Message-ID: <105796.c738687287@nixpkgs.nixlore.dev>
+In-Reply-To: <105796@nixpkgs.nixlore.dev>
+References: <105796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-738687147
-X-GitHub-Login: borkdude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105796#issuecomment-738687287
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will bump babashka and clj-kondo both to 20.3.0 before the end of the year (at least that's the plan).
+Please add a proper commit message with reasoning and a why. Currently it doesn't even conform with the contribution guidelines.
