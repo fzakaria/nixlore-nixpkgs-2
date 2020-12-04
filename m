@@ -1,42 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gpsd: 3.16 -> 3.21
-Date: Fri, 04 Dec 2020 07:33:17 +0000
-Message-ID: <105835.c738619588@nixpkgs.nixlore.dev>
-In-Reply-To: <105835@nixpkgs.nixlore.dev>
-References: <105835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dasel: Set version in ldflags
+Date: Fri, 04 Dec 2020 07:36:41 +0000
+Message-ID: <105851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105835#issuecomment-738619588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105851
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
 
-- libsForQt5.kreport
-- libsForQt515.kreport
+before:
+```
+$ dasel --version
+dasel version development
+```
+after:
+```
+$ dasel --version
+dasel version 1.8.0
+```
 
-  3 packages failed to build:
+###### Things done
 
-- direwolf
-- foxtrotgps
-- qlandkartegt
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  13 packages built:
-
-- alfred
-- calligra
-- digikam
-- gpredict
-- gpsd
-- libsForQt5.marble (kdeApplications.marble ,libsForQt515.marble)
-- kexi
-- libsForQt512.kreport
-- libsForQt512.marble
-- libsForQt514.kreport
-- libsForQt514.marble
-- viking
-- zombietrackergps
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105851
+base-commit: 2baccd2c8fd2fdab4ef64de9c5a246d05dc0bbcf
