@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] randoop: 4.2.4 -> 4.2.5
-Date: Fri, 04 Dec 2020 21:35:58 +0000
-Message-ID: <105918.patch.f9c7460ac272@nixpkgs.nixlore.dev>
-In-Reply-To: <105918@nixpkgs.nixlore.dev>
-References: <105918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pass-import: 2.6 -> 3.1
+Date: Fri, 04 Dec 2020 21:37:08 +0000
+Message-ID: <105919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105918/commits/f9c7460ac2728b90d16fa64bbcf841a67485e24d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105919
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/randoop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/randoop/default.nix b/pkgs/development/tools/analysis/randoop/default.nix
-index 0e57509d9f73..b51b26eab172 100644
---- a/pkgs/development/tools/analysis/randoop/default.nix
-+++ b/pkgs/development/tools/analysis/randoop/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, unzip }:
- 
- stdenv.mkDerivation rec {
--  version = "4.2.4";
-+  version = "4.2.5";
-   pname = "randoop";
- 
-   src = fetchurl {
-     url = "https://github.com/randoop/randoop/releases/download/v${version}/${pname}-${version}.zip";
--    sha256 = "1p6l5xzz7cbhrk5wy3906llhnwk0l8nck53pvi0l57kz7bdnag5w";
-+    sha256 = "0v3vla3k6csfb8w0j9njrhcjj4n7yh172n9wv6z397f1sa0fs202";
-   };
- 
-   buildInputs = [ unzip ];
+###### Motivation for this change
+
+ChangeLog in https://github.com/roddhjav/pass-import/blob/v3.1/CHANGELOG.rst#31---2020-10-25
+
+For further details, please read the commit messages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105919
+base-commit: 87e8335402e51037a158a8c30d3fb9d479e9db8c
