@@ -1,15 +1,32 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gpsd: 3.16 -> 3.21
-Date: Fri, 04 Dec 2020 17:54:48 +0000
-Message-ID: <105835.c738927265@nixpkgs.nixlore.dev>
-In-Reply-To: <105835@nixpkgs.nixlore.dev>
-References: <105835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxinator: 2.0.1 -> 2.0.2
+Date: Fri, 04 Dec 2020 17:56:26 +0000
+Message-ID: <105898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105835#issuecomment-738927265
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105898
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest commit fixes direwolf by updating to v1.6 which supports the newer gpsd api. My system configuration doesn't really allow me to test direwolf properly, but it builds and has the same behavior as the existing version.
+###### Motivation for this change
+https://github.com/tmuxinator/tmuxinator/releases/tag/v2.0.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105898
+base-commit: c14f14eeaf919c914e4dec2ce485a5bdc8dd4fec
