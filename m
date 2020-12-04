@@ -1,51 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_turbo: apply cmake patch for darwin
-Date: Fri, 04 Dec 2020 17:24:53 +0000
-Message-ID: <105886.c738909466@nixpkgs.nixlore.dev>
-In-Reply-To: <105886@nixpkgs.nixlore.dev>
-References: <105886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ssh-copy-id: init at 8.4p1
+Date: Fri, 04 Dec 2020 17:35:28 +0000
+Message-ID: <105896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105886#issuecomment-738909466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105896
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building with the old cmake version did not succeed:
+Split the ssh-copy-id tool from the openssh package into a separate output. This mainly benefits macOS users because the version of openssh that is preintalled in macOS doesn't provide ssh-copy-id.
 
-```
-CMake Warning:
-  Manually-specified variables were not used by the project:
+###### Motivation for this change
 
-    BUILD_TESTING
-    CMAKE_CXX_COMPILER
-    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-    CMAKE_FIND_USE_PACKAGE_REGISTRY
-    CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Build files have been written to: /private/var/folders/r4/k85s52jx3555ckj0wty615s00000gp/T/nix-build-libjpeg-turbo-2.0.6.drv-0/source/build
-cmake: enabled parallel building
-building
-build flags: -j4 -l4 SHELL=/nix/store/pmmh1dl7kmxi2xpagknl9qqa4wr7vv9c-bash-4.4-p23/bin/bash
-Scanning dependencies of target wrjpgcom
-Scanning dependencies of target simd
-Scanning dependencies of target rdjpgcom
-[  1%] Building C object CMakeFiles/wrjpgcom.dir/wrjpgcom.c.o
-[  1%] Building ASM_NASM object simd/CMakeFiles/simd.dir/x86_64/jsimdcpu.asm.o
-[  2%] Building C object CMakeFiles/rdjpgcom.dir/rdjpgcom.c.o
-x86_64: fatal: more than one input file specified: /private/var/folders/r4/k85s52jx3555ckj0wty615s00000gp/T/nix-build-libjpeg-turbo-2.0.6.drv-0/source/simd/x86_64/jsimdcpu.asm
-
-make[2]: *** [simd/CMakeFiles/simd.dir/build.make:87: simd/CMakeFiles/simd.dir/x86_64/jsimdcpu.asm.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:562: simd/CMakeFiles/simd.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[  3%] Linking C executable wrjpgcom
-[  4%] Linking C executable rdjpgcom
-[  4%] Built target wrjpgcom
-[  4%] Built target rdjpgcom
-make: *** [Makefile:160: all] Error 2
-builder for '/nix/store/43rpa3c2qfb5w6xrfzpxxw91y399d48p-libjpeg-turbo-2.0.6.drv' failed with exit code 2
-error: build of '/nix/store/43rpa3c2qfb5w6xrfzpxxw91y399d48p-libjpeg-turbo-2.0.6.drv' failed
-┏━ Currently building:
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105896
+base-commit: 239d8e251763b666e6c9d54162b0ac1341ab8533
