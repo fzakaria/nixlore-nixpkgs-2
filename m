@@ -1,13 +1,13 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchzip: get write permission on unpacked directory
-Date: Fri, 04 Dec 2020 03:56:37 +0000
-Message-ID: <105845.rc535818054@nixpkgs.nixlore.dev>
-In-Reply-To: <105845.patch.1f6d7500974e@nixpkgs.nixlore.dev>
-References: <105845@nixpkgs.nixlore.dev> <105845.patch.1f6d7500974e@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 03:58:06 +0000
+Message-ID: <105845.rc535818479@nixpkgs.nixlore.dev>
+In-Reply-To: <105845.rc535818054@nixpkgs.nixlore.dev>
+References: <105845@nixpkgs.nixlore.dev> <105845.rc535818054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105845#discussion_r535818054
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105845#discussion_r535818479
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # move the path, and if we don't have write permissions on the directory,
 > +    # then we can't update the ".." entry.
 
-Not sure what you mean by ".." directory.
-I think the comment is good but should it be spelled out more clearly?
+Suggestions welcome here! I mean the ".." entry in the directory (i.e. the one that points at the parent directory in standard UNIX parlance)
