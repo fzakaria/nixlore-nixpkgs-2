@@ -1,47 +1,32 @@
 From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging Request: Veloren
-Date: Fri, 04 Dec 2020 16:44:04 +0000
-Message-ID: <95226.c738887554@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 16:45:46 +0000
+Message-ID: <95226.c738888450@nixpkgs.nixlore.dev>
 In-Reply-To: <95226@nixpkgs.nixlore.dev>
 References: <95226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-738887554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-738888450
 X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's very strange. I appended `postFetch` with `[ -f assets/voxygen/audio/ambient/wind.ogg ] || exit 1` just to make sure.
+Wait, where does the game look for the assets?
 
-Then I did `import (pkgs.lib.traceVal "${velorenSrc}/nix") # ...` so that I can manually check the contents, which does indeed have assets (`wind.ogg` at least). Still the build panics with:
+Edit:
+
 ```
-Panic Payload: "Failed loading essential asset: voxygen.texture.noise (error=ParseError(Unsupported(UnsupportedError { format: Unknown, kind: Format(Unknown) })))"
-PanicInfo: panicked at 'Failed loading essential asset: voxygen.texture.noise (error=ParseError(Unsupported(UnsupportedError { format: Unknown, kind: Format(Unknown) })))', /source/src/assets/mod.rs:220:1
-3
-Game version: e7eb51ce [2020-12-04]
+$ head -n 2 result-2/bin/veloren-voxygen
+#! /nix/store/516z50fm1jbpcl32qnzy7kynrh0vl22w-bash-4.4-p23/bin/bash -e
+export VELOREN_ASSETS='/nix/store/xwdgn945fjikr5d8hicz1wpn8l3l8w1h-makeAssetsDir'
 
-Backtrace:
-0: veloren_voxygen::main::{{closure}}
-1: std::panicking::rust_panic_with_hook
-2: std::panicking::begin_panic_handler::{{closure}}
-3: std::sys_common::backtrace::__rust_end_short_backtrace
-4: rust_begin_unwind
-5: std::panicking::begin_panic_fmt
-6: veloren_common::assets::Asset::load_expect::{{closure}}
-7: veloren_voxygen::render::renderer::Renderer::new
-8: veloren_voxygen::window::Window::new
-9: veloren_voxygen::main
-10: std::sys_common::backtrace::__rust_begin_short_backtrace
-11: std::rt::lang_start::{{closure}}
-12: std::rt::lang_start_internal
-13: main
-14: __libc_start_main
-15: _start
+$ ls -lA /nix/store/xwdgn945fjikr5d8hicz1wpn8l3l8w1h-makeAssetsDir/assets/voxygen/audio/ambient/
+total 4
+-r--r--r-- 1 root root 131  1 jan  1970 wind.ogg
+
+$ ls /nix/store/gq5lyzlkjpwlr3q6dhsyk5dwizbilnwn-veloren-e7eb51c/assets/voxygen/texture/
+total 8
+-r--r--r-- 1 root root 129  1 jan  1970 noise.png
+-r--r--r-- 1 root root 130  1 jan  1970 waves.png
 ```
-
-The contents of `/nix/store/...-veloren-e7eb51c/assets/voxygen/texture/` (the fetched source) are these two files: 
-* noise.png
-* waves.png
-
-I'm trying with `deepClone = true;`. After that I'll insert recursive `ls` or something for the assets dir before each git command as you suggest.
