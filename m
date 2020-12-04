@@ -1,39 +1,58 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plater: improve plater-gui
-Date: Fri, 04 Dec 2020 09:49:41 +0000
-Message-ID: <105860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plater: improve plater-gui
+Date: Fri, 04 Dec 2020 09:49:42 +0000
+Message-ID: <105860.patch.3f7d4ad15264@nixpkgs.nixlore.dev>
+In-Reply-To: <105860@nixpkgs.nixlore.dev>
+References: <105860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105860/commits/3f7d4ad152641672db4e1e56b0300802ac1e3c7d
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While using Plater I noticed that I:
-1. Forgot to create a desktop item, which made invoking it from a launcher
-   annoying
-2. Forgot to use `wrapQtAppsHook`
-
-This fixes both of those.
-
-cc. @supersandro2000
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105860
-base-commit: c7ec8222faf8d398c092a56a758284e5ffd56fd3
+ pkgs/applications/misc/plater/default.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/plater/default.nix b/pkgs/applications/misc/plater/default.nix
+index 9d29390870e8..9b034f9f904e 100644
+--- a/pkgs/applications/misc/plater/default.nix
++++ b/pkgs/applications/misc/plater/default.nix
+@@ -3,7 +3,9 @@
+ , fetchFromGitHub
+ , lib
+ , libGLU
++, makeDesktopItem
+ , qtbase
++, wrapQtAppsHook
+ }:
+ 
+ mkDerivation rec {
+@@ -17,9 +19,24 @@ mkDerivation rec {
+     sha256 = "0r20mbzd16zv1aiadjqdy7z6sp09rr6lgfxhvir4ll3cpakkynr4";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook ];
+   buildInputs = [ libGLU qtbase ];
+ 
++  desktopItem = makeDesktopItem {
++    name = pname;
++    exec = pname;
++    icon = pname;
++    desktopName = "Ideamaker";
++    genericName = meta.description;
++    categories = "Utility;Engineering;";
++  };
++
++  postInstall = ''
++    mkdir -p $out/share/pixmaps
++    ln -s ${desktopItem}/share/applications $out/share/
++    cp $src/gui/img/plater.png $out/share/pixmaps/${pname}.png
++  '';
++
+   meta = with lib; {
+     description = "3D-printer parts placer and plate generator";
+     homepage = "https://github.com/Rhoban/Plater";
