@@ -1,40 +1,44 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage*: 3.10.0 -> 3.10.1
-Date: Fri, 04 Dec 2020 13:57:52 +0000
-Message-ID: <105884.patch.6c770bd5a34c@nixpkgs.nixlore.dev>
-In-Reply-To: <105884@nixpkgs.nixlore.dev>
-References: <105884@nixpkgs.nixlore.dev>
+Subject: firefox removed all my add-ons
+Date: Fri, 04 Dec 2020 13:59:14 +0000
+Message-ID: <105885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105884/commits/6c770bd5a34ce35cb242878809d27a17fa0b0652
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105885
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I have a hand-configured Firefox and I like it that way.  Today's "home-manager switch" brought in #91724 and now all my add-ons are disabled, I see "Your browser is being managed by your organization" in the preferences, and I cannot reinstall add-ons by hand.
 
-diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
-index 700065ba8e0b..50121ad62802 100644
---- a/pkgs/development/ocaml-modules/mirage/runtime.nix
-+++ b/pkgs/development/ocaml-modules/mirage/runtime.nix
-@@ -3,7 +3,7 @@
- 
- buildDunePackage rec {
-   pname = "mirage-runtime";
--  version = "3.10.0";
-+  version = "3.10.1";
- 
-   useDune2 = true;
- 
-@@ -11,7 +11,7 @@ buildDunePackage rec {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage/releases/download/v${version}/mirage-v${version}.tbz";
--    sha256 = "01nq358bilsvvwrvyavc5gik1csjljn4rb3k8yx94gxvbj5vx4h2";
-+    sha256 = "1glmsz2znhfkk4w6d6nsr7q5jqvivhmi8zwagzw2d8pah0c8bhm4";
-   };
- 
-   propagatedBuildInputs = [ ipaddr functoria-runtime fmt logs ocaml_lwt ];
+**To Reproduce**
+1. Have an existing Firefox profile with add-ons
+2. Do not have any Nix-side Firefox configuration
+3. Update to the latest Nixpkgs Firefox version
+
+**Expected behavior**
+Refrain from destroying user's existing Firefox config?
+
+**Notify maintainers**
+@Luis-Hebendanz @Mic92 @eyJhb 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-56-generic, Ubuntu, 20.04.1 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(nix): `"nixpkgs-20.09pre228453.dcb64ea42e6"`
+ - channels(michaell): `"home-manager, nixpkgs-21.03pre256389.555641c5046"`
+ - nixpkgs: `/home/michaell/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: applications.networking.browsers.firefox
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105885
