@@ -1,62 +1,58 @@
 From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging Request: Veloren
-Date: Fri, 04 Dec 2020 12:37:05 +0000
-Message-ID: <95226.c738761312@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2020 13:13:42 +0000
+Message-ID: <95226.c738777087@nixpkgs.nixlore.dev>
 In-Reply-To: <95226@nixpkgs.nixlore.dev>
 References: <95226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-738761312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-738777087
 X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now get another error:
-```
-[...]
-Nothing new to pack.
-Updated git hooks.
-Git LFS initialized.
-fetch: Fetching reference refs/heads/fetchgit
-Downloading LFS objects:   0% (0/1), 0 B | 0 B/s^Mbatch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-batch request: missing protocol: ""
-error: failed to fetch some objects from ''
-```
-but at least the commands are run.
+Ok, so far I have this:
+```nix
+{ pkgs, ... }:
 
-Edit: `git remote -v` returns nothing, so that's probably the culprit.
-Edit2: I'm doing an ugly `git remote add origin ${args.url}`. It's currently doing _something_.
-Edit3: Not there yet:
+let
+  fetchgitLFS = args:
+    let
+      args' = args // {
+        fetchSubmodules = true;
+        leaveDotGit = true;
+        # deepClone = true;
+        postFetch = ''
+          cd $out
+          git remote add origin ${args.url}
+          git lfs install --local
+          git lfs fetch
+          git lfs checkout
+        '';
+      };
+
+    in
+      (pkgs.fetchgit args').overrideAttrs (oldAttrs: {
+        nativeBuildInputs = oldAttrs.nativeBuildInputs or [] ++ [ pkgs.git-lfs ];
+      });
+
+  velorenSrc = fetchgitLFS {
+    url = "https://gitlab.com/veloren/veloren";
+    rev = "30563f59f3d09115b8b6a7d9fddb6cfb1f842e6a";
+    sha256 = "sha256-vMl6FmpK7DLa7wtNh+n1H0MS0t6wcFqpDdqbjbFRj2Q=";
+  };
+
+  system = "x86_64-linux";
+
+in
+  import "${velorenSrc}/nix" { inherit system; }
 ```
-[...]
-Total 74583 (delta 49981), reused 22648 (delta 0), pack-reused 0
-Enumerating objects: 74583, done.
-Nothing new to pack.
-fatal: not a git repository (or any parent up to mount point /)
-Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+but the problem is that every time I get a different hash, so there's always a mismatch.
+
+Edit: I forgot to check the log. There's this:
 ```
-Edit4: Oops, I think that last one was me accidentally removing `cd $out` from `postFetch`.
+error: assets/voxygen/audio/ambient/wind.ogg: cannot add to the index - missing --add option?
+fatal: Unable to process path assets/voxygen/audio/ambient/wind.ogg
+```
+A bit silly that the reported error is hash mismatch when something went wrong, but whatever.
