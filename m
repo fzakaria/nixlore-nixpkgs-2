@@ -1,58 +1,35 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.sslyze: 3.0.0 -> 3.1.0
-Date: Fri, 04 Dec 2020 19:35:31 +0000
-Message-ID: <105905.patch.1d1491380c81@nixpkgs.nixlore.dev>
-In-Reply-To: <105905@nixpkgs.nixlore.dev>
-References: <105905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/strings: fix typo in example
+Date: Fri, 04 Dec 2020 19:36:46 +0000
+Message-ID: <105906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105905/commits/1d1491380c81bc2fd8103e93e9c07fd7591c3ae5
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105906
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sslyze/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The example refers to a snake_case function name but Nix uses camelCase
+function names.  This ensures the example is correct for the given
+function.
 
-diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
-index 24b334ef8822..991f85c900ec 100644
---- a/pkgs/development/python-modules/sslyze/default.nix
-+++ b/pkgs/development/python-modules/sslyze/default.nix
-@@ -1,30 +1,30 @@
- { lib
- , fetchFromGitHub
--, pytest
- , buildPythonPackage
- , nassl
- , cryptography
- , typing-extensions
- , faker
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "sslyze";
--  version = "3.0.8";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "nabla-c0d3";
-     repo = pname;
-     rev = version;
--    sha256 = "06mwzxw6xaqin2gwzcqb9r7qhbyx3k7zcxygxywi2bpxyjv9lq32";
-+    sha256 = "02p0lgpkfq88dys0dqw0z8bpg9g8pds2lvs9awd9f2w5cb1pwr83";
-   };
- 
-   patchPhase = ''
-     substituteInPlace setup.py \
--      --replace "cryptography>=2.6,<=2.9" "cryptography"
-+      --replace "cryptography>=2.6,<3.3" "cryptography>=2.6,<4.0"
-   '';
- 
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytestCheckHook ];
- 
-   checkPhase = ''
-     # Most of the tests are online; hence, applicable tests are listed
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105906
+base-commit: 02589710ba47160d4cb801ffe5d9270bec071da4
