@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 0.7.2 -> 0.7.3
-Date: Fri, 04 Dec 2020 14:34:55 +0000
-Message-ID: <105864.c738817330@nixpkgs.nixlore.dev>
-In-Reply-To: <105864@nixpkgs.nixlore.dev>
-References: <105864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix firefox wrapper
+Date: Fri, 04 Dec 2020 14:38:57 +0000
+Message-ID: <105796.c738819448@nixpkgs.nixlore.dev>
+In-Reply-To: <105796@nixpkgs.nixlore.dev>
+References: <105796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105864#issuecomment-738817330
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105796#issuecomment-738819448
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105864` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Please refer [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) for the convention for commit messages in nixpkgs.
 
-  1 package marked as broken and skipped:
-
-- espanso
+For example, `firefox: fix wrapper removing exiting addons by default` or something would be better.
