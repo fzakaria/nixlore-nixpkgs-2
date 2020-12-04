@@ -1,43 +1,33 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dasel: Set version in ldflags
-Date: Fri, 04 Dec 2020 07:36:41 +0000
-Message-ID: <105851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dasel: Set version in ldflags
+Date: Fri, 04 Dec 2020 07:36:42 +0000
+Message-ID: <105851.patch.c41441cf1ead@nixpkgs.nixlore.dev>
+In-Reply-To: <105851@nixpkgs.nixlore.dev>
+References: <105851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105851/commits/c41441cf1ead0cb9f62b4ff86f9c120368908b41
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-before:
-```
-$ dasel --version
-dasel version development
-```
-after:
-```
-$ dasel --version
-dasel version 1.8.0
-```
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105851
-base-commit: 2baccd2c8fd2fdab4ef64de9c5a246d05dc0bbcf
+ pkgs/applications/misc/dasel/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
+index ca1a87dd2dd9..d76cf9b106e7 100644
+--- a/pkgs/applications/misc/dasel/default.nix
++++ b/pkgs/applications/misc/dasel/default.nix
+@@ -16,6 +16,10 @@ buildGoModule rec {
+ 
+   vendorSha256 = "1552k85z4s6gv7sss7dccv3h8x22j2sr12icp6s7s0a3i4iwyksw";
+ 
++  buildFlagsArray = ''
++    -ldflags=-s -w -X github.com/tomwright/dasel/internal.Version=${version}
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Query and update data structures from the command line";
+     longDescription = ''
