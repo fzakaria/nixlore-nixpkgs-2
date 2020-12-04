@@ -1,39 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certbot: 1.9.0 -> 1.10.1
-Date: Fri, 04 Dec 2020 15:11:58 +0000
-Message-ID: <105853.c738837467@nixpkgs.nixlore.dev>
-In-Reply-To: <105853@nixpkgs.nixlore.dev>
-References: <105853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.25.0 -> 3.26.0
+Date: Fri, 04 Dec 2020 15:12:39 +0000
+Message-ID: <105852.c738837791@nixpkgs.nixlore.dev>
+In-Reply-To: <105852@nixpkgs.nixlore.dev>
+References: <105852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105853#issuecomment-738837467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105852#issuecomment-738837791
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105853` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 105852` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  15 packages failed to build:
+  1 package built:
 
-- certbot (python38Packages.certbot)
-- python37Packages.certbot
-- python37Packages.certbot-dns-cloudflare
-- python37Packages.certbot-dns-rfc2136
-- python37Packages.certbot-dns-route53
-- python37Packages.hass-nabucasa
-- python38Packages.certbot-dns-cloudflare
-- python38Packages.certbot-dns-rfc2136
-- python38Packages.certbot-dns-route53
-- python38Packages.hass-nabucasa
-- python39Packages.certbot
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.certbot-dns-rfc2136
-- python39Packages.certbot-dns-route53
-- python39Packages.hass-nabucasa
-
-  3 packages built:
-
-- python37Packages.acme
-- python38Packages.acme
-- python39Packages.acme
+- buildkite-agent (buildkite-agent3)
