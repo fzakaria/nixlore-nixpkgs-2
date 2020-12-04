@@ -1,37 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libopenaptx:_0.1.0_=E2=86=92_0.2.0?=
-Date: Fri, 04 Dec 2020 11:10:10 +0000
-Message-ID: <105866@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_libopenaptx:_0.1.0_=E2=86=92_0.2.0?=
+Date: Fri, 04 Dec 2020 11:10:11 +0000
+Message-ID: <105866.patch.e0d83444de68@nixpkgs.nixlore.dev>
+In-Reply-To: <105866@nixpkgs.nixlore.dev>
+References: <105866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105866/commits/e0d83444de68fbb05f6805adba9b90695ecbc588
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/pali/libopenaptx/releases/tag/0.2.0
 
 Will be used by upcoming pipewire release.
-
-cc @orivej @gebner @jansol
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105866
-base-commit: 7509f7ca5bf808f5a45fc8176f75332b78abcd3d
+ pkgs/development/libraries/libopenaptx/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libopenaptx/default.nix b/pkgs/development/libraries/libopenaptx/default.nix
+index d9ccf77ea928..5b02d70f6836 100644
+--- a/pkgs/development/libraries/libopenaptx/default.nix
++++ b/pkgs/development/libraries/libopenaptx/default.nix
+@@ -2,16 +2,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libopenaptx";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pali";
+     repo = "libopenaptx";
+     rev = version;
+-    sha256 = "0996qmkmbax7ccknxrd3bx8xibs79a1ffms69scsj59f3kgj6854";
++    sha256 = "nTpw4vWgJ765FM6Es3SzaaaZr0YDydXglb0RWLbiigI=";
+   };
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    # disable static builds
++    "ANAME="
++    "AOBJECTS="
++    "STATIC_UTILITIES="
++  ];
+ 
+   enableParallelBuilding = true;
+ 
