@@ -1,22 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
-Date: Fri, 04 Dec 2020 09:40:17 +0000
-Message-ID: <102306.rc535965343@nixpkgs.nixlore.dev>
-In-Reply-To: <102306.rc535819622@nixpkgs.nixlore.dev>
-References: <102306@nixpkgs.nixlore.dev> <102306.rc535819622@nixpkgs.nixlore.dev>
+Subject: Re: doc: Explain how to link to options in the manual
+Date: Fri, 04 Dec 2020 17:15:52 +0000
+Message-ID: <102246.c738903675@nixpkgs.nixlore.dev>
+In-Reply-To: <102246@nixpkgs.nixlore.dev>
+References: <102246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r535965343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102246#issuecomment-738903675
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-> @@ -106,6 +106,8 @@ let
->            cp -R "${sdk.out}/Library/Frameworks/$name.framework/Versions/$current/Headers" .
->          fi
->  
-> +        ln -s -L "/System/Library/Frameworks/$nested_path/Versions/$current/$name"
+> I cannot figure out how [NixOS/rfcs#72](https://github.com/NixOS/rfcs/pull/72) would affect or improve this.
+> 
+> In the [example](https://nixpkgs-manual-sphinx-markedown-example.netlify.app/configuration/x-windows.xml.html#touchpads) from there, the `services.xserver.libinput.enable` from the code listing links to the NixOS option correctly, but I don't know how they do it or where the sources for that are.
+> 
+> Can you tell me @mboes?
 
-After fixing the wrong stat this is no longer necessary.
+I found the link to the sources https://github.com/NixOS/rfcs/pull/72#issuecomment-738901308. As mentioned there, only a single file was markdown, the rest was actually the result of a docbook to restructuredtext conversion. Restructuredtext has a lot more metadata.
