@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go_1_14: 1.14.12 -> 1.14.13, go_1_15: 1.15.5 -> 1.15.6
-Date: Fri, 04 Dec 2020 03:41:04 +0000
-Message-ID: <105626.merged.1607053264@nixpkgs.nixlore.dev>
-In-Reply-To: <105626@nixpkgs.nixlore.dev>
-References: <105626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.09] gitlab: 13.6.0 -> 13.6.1
+Date: Fri, 04 Dec 2020 03:51:25 +0000
+Message-ID: <105697.c738548350@nixpkgs.nixlore.dev>
+In-Reply-To: <105697@nixpkgs.nixlore.dev>
+References: <105697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105626
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105697#issuecomment-738548350
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14a7df6cf1de78a560ad03098882ec8e63886d8e.
+Was this tested? Perhaps I'm doing something wrong but Gitaly fails to start complaining about an unsupported git version locally.
