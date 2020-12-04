@@ -1,35 +1,44 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: Prefix $PATH with xdg_utils
-Date: Fri, 04 Dec 2020 16:07:06 +0000
-Message-ID: <105894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: Prefix $PATH with xdg_utils
+Date: Fri, 04 Dec 2020 16:07:07 +0000
+Message-ID: <105894.patch.36436ee8ac23@nixpkgs.nixlore.dev>
+In-Reply-To: <105894@nixpkgs.nixlore.dev>
+References: <105894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105894/commits/36436ee8ac23d2ecff5faa55f5dedf3499c7664a
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This is required for certain URIs that require launching external
+programs (e.g. mailto:, magnet:, or irc:) or setting the default browser
+via xdg-settings.
 
 Resolve #92751.
 
 Comparable to #96922.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105894
-base-commit: 0976335799fdd2900c7959c986d5d26af1291dbe
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index f9b7f2bb8a2e..50a49de94ab6 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, makeDesktopItem, makeWrapper, lndir, config
+-, replace, fetchurl, zip, unzip, jq
++, replace, fetchurl, zip, unzip, jq, xdg_utils
+ 
+ ## various stuff that can be plugged in
+ , flashplayer, hal-flash
+@@ -249,6 +249,7 @@ let
+             --suffix LD_LIBRARY_PATH ':' "$libs" \
+             --suffix-each GTK_PATH ':' "$gtk_modules" \
+             --suffix-each LD_PRELOAD ':' "$(cat $(filterExisting $(addSuffix /extra-ld-preload $plugins)))" \
++            --prefix PATH ':' "${xdg_utils}/bin" \
+             --prefix-contents PATH ':' "$(filterExisting $(addSuffix /extra-bin-path $plugins))" \
+             --suffix PATH ':' "$out${browser.execdir or "/bin"}" \
+             --set MOZ_APP_LAUNCHER "${browserName}${nameSuffix}" \
