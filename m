@@ -1,38 +1,66 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] octoprint: 1.4.2 -> 1.5.1
-Date: Fri, 04 Dec 2020 20:12:34 +0000
-Message-ID: <105913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.sgmllib3k: init at 1.0.0
+Date: Fri, 04 Dec 2020 20:12:35 +0000
+Message-ID: <105913.patch.d0e31655f99c@nixpkgs.nixlore.dev>
+In-Reply-To: <105913@nixpkgs.nixlore.dev>
+References: <105913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105913/commits/d0e31655f99c4b10188da9575ae70ca886b2f155
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-I noticed it was out of date, the update required me to shave some yaks as well
-
-- python3Packages.sgmllib3k: init at 1.0.0
-- python3Packages.feedparser: 5.2.1 -> 6.0.2
-- octoprint: 1.4.2 -> 1.5.1
-- octoprint: sort propagatedBuildInputs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105913
-base-commit: e9a431d343846858a7f2223bd8a2ff2d46035e4f
+ .../python-modules/sgmllib3k/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sgmllib3k/default.nix
+
+diff --git a/pkgs/development/python-modules/sgmllib3k/default.nix b/pkgs/development/python-modules/sgmllib3k/default.nix
+new file mode 100644
+index 000000000000..6884bed27483
+--- /dev/null
++++ b/pkgs/development/python-modules/sgmllib3k/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, isPy27
++, lib
++}:
++
++buildPythonPackage rec {
++  pname = "sgmllib3k";
++  version = "1.0.0";
++  disabled = isPy27;
++
++  # fetchFromGitHub instead of fetchPypi to run tests.
++  src = fetchFromGitHub {
++    owner = "hsoft";
++    repo = "sgmllib";
++    rev = "799964676f35349ca2dd04503e34c2b3ad522c0d";
++    sha256 = "0bzf6pv85dzfxfysm6zbj8m40hp0xzr9h8qlk4hp3nmy88rznqvr";
++  };
++
++  meta = with lib; {
++    homepage = "https://pypi.org/project/sgmllib3k/";
++    description = "Python 3 port of sgmllib";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ lovesegfault ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 93f09234a459..bec5ad3ef642 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6696,6 +6696,8 @@ in {
+ 
+   sfepy = callPackage ../development/python-modules/sfepy { };
+ 
++  sgmllib3k = callPackage ../development/python-modules/sgmllib3k { };
++
+   shamir-mnemonic = callPackage ../development/python-modules/shamir-mnemonic { };
+ 
+   shap = callPackage ../development/python-modules/shap { };
