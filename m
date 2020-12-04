@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pt2-clone: 1.25_fix -> 1.26_fix
-Date: Fri, 04 Dec 2020 21:08:55 +0000
-Message-ID: <105915.patch.df0736405aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <105915@nixpkgs.nixlore.dev>
-References: <105915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.12 -> 0.0.13
+Date: Fri, 04 Dec 2020 21:11:15 +0000
+Message-ID: <105916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105915/commits/df0736405aa587ab7636cd9dc516fa2e4ec8a688
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105916
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pt2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Discord still prevents you from using outdated versions
 
-diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
-index 4b931813bea5..bc89505a1fe2 100644
---- a/pkgs/applications/audio/pt2-clone/default.nix
-+++ b/pkgs/applications/audio/pt2-clone/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pt2-clone";
--  version = "1.25_fix";
-+  version = "1.26_fix";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "pt2-clone";
-     rev = "v${version}";
--    sha256 = "1slv8qjxsj67z6984nl67g53mq0sdls2cbikvfjmgmad1wkh98ma";
-+    sha256 = "1ikhgagniiq4irsy8i3g64m6cl61lnfvs163n8gs4hm426yckyb8";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105916
+base-commit: 50863eb06c8f2f3397fa4cf0129a62047fbb765c
