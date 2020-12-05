@@ -1,36 +1,30 @@
-From: "James Landrein" <james@cri.epita.fr>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: 0.0.12 -> 0.0.13
-Date: Sat, 05 Dec 2020 17:56:14 +0000
-Message-ID: <106003.patch.b8238e4577d0@nixpkgs.nixlore.dev>
-In-Reply-To: <106003@nixpkgs.nixlore.dev>
-References: <106003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: wrapper updating an addon perserves addon settings
+Date: Sat, 05 Dec 2020 17:56:22 +0000
+Message-ID: <106000.rc536831787@nixpkgs.nixlore.dev>
+In-Reply-To: <106000.patch.1c8c134972b6@nixpkgs.nixlore.dev>
+References: <106000@nixpkgs.nixlore.dev> <106000.patch.1c8c134972b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106003/commits/b8238e4577d0f039ce882947fbaa833cbdfffbae
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106000#discussion_r536831787
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: James Landrein <james@cri.epita.fr>
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/fetchfirefoxaddon/default.nix b/pkgs/build-support/fetchfirefoxaddon/default.nix
+> @@ -1,15 +1,20 @@
+> [...]
+> +in
+> +  {
+> +  name
+>  , url
+>  , md5 ? ""
+>  , sha1 ? ""
+>  , sha256 ? ""
+>  , sha512 ? ""
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 9b89634f0b3a..570fe463c5ae 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -7,10 +7,10 @@ in {
-     pname = "discord";
-     binaryName = "Discord";
-     desktopName = "Discord";
--    version = "0.0.12";
-+    version = "0.0.13";
-     src = fetchurl {
-       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--      sha256 = "0qrzvc8cp8azb1b2wb5i4jh9smjfw5rxiw08bfqm8p3v74ycvwk8";
-+      sha256 = "0d5z6cbj9dg3hjw84pyg75f8dwdvi2mqxb9ic8dfqzk064ssiv7y";
-     };
-   };
-   ptb = callPackage ./base.nix rec {
+```suggestion
+, sha512 ? ""
+, fixedExtid ? null
+```
