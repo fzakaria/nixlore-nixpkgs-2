@@ -1,61 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "baldo" <baldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] monero-gui: 0.17.1.4 -> 0.17.1.5
-Date: Sat, 05 Dec 2020 18:44:11 +0000
-Message-ID: <106010.patch.7e3fc72080bc@nixpkgs.nixlore.dev>
-In-Reply-To: <106010@nixpkgs.nixlore.dev>
-References: <106010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapmap: Fix startup issues and unbreak the derivation.
+Date: Sat, 05 Dec 2020 18:44:27 +0000
+Message-ID: <105793.rc536854928@nixpkgs.nixlore.dev>
+In-Reply-To: <105793.rc536831031@nixpkgs.nixlore.dev>
+References: <105793@nixpkgs.nixlore.dev> <105793.rc536831031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106010/commits/7e3fc72080bca23378295cc269f3aa38e4528657
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105793#discussion_r536854928
+X-GitHub-Login: baldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/monero-gui/default.nix             | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/applications/video/mapmap/default.nix b/pkgs/applications/video/mapmap/default.nix
+> @@ -37,6 +40,14 @@ mkDerivation rec {
+>      gst_all_1.gst-vaapi
+>    ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "message-handler-segfault.patch";
+> +      url = "https://github.com/mapmapteam/mapmap/pull/519.patch";
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 6275a26118f6..16f4aefe349e 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -1,6 +1,5 @@
- { stdenv, wrapQtAppsHook, makeDesktopItem
- , fetchFromGitHub
--, fetchpatch
- , cmake, qttools, pkgconfig
- , qtbase, qtdeclarative, qtgraphicaleffects
- , qtmultimedia, qtxmlpatterns
-@@ -28,13 +27,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.17.1.4";
-+  version = "0.17.1.5";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "1ixjfdlvwr2an2s9jaql240bk7jpq5hhm5c4hww0bicyy3fp12ng";
-+    sha256 = "0qlcqli0wvrjfy89mbgh1hpmk60dxgn5sws93h8lhgyfwx557iw0";
-   };
- 
-   nativeBuildInputs = [
-@@ -59,14 +58,7 @@ stdenv.mkDerivation rec {
-     chmod -R +w source/monero
-   '';
- 
--  patches = [
--    ./move-log-file.patch
--    # fix build failure due to invalid use of CMAKE_PREFIX_PATH
--    (fetchpatch {
--      url = "https://github.com/monero-project/monero-gui/commit/ef2be82c21b0934522ad8e110805b66f5948da1f.patch";
--      sha256 = "1rhazk2xwa5dv1cmkrkq8yr08qxslg4k929cvlliabrx20kbr5z5";
--    })
--  ];
-+  patches = [ ./move-log-file.patch ];
- 
-   postPatch = ''
-     # set monero-gui version
+Good catch. Done.
