@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] kodi: 18.9 -> 19.0
-Date: Sat, 05 Dec 2020 14:49:28 +0000
-Message-ID: <105417.c739259872@nixpkgs.nixlore.dev>
-In-Reply-To: <105417@nixpkgs.nixlore.dev>
-References: <105417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: Switch to Python 3
+Date: Sat, 05 Dec 2020 15:01:55 +0000
+Message-ID: <105360.merged.1607180515@nixpkgs.nixlore.dev>
+In-Reply-To: <105360@nixpkgs.nixlore.dev>
+References: <105360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105417#issuecomment-739259872
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105360
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... plus many code and platform-specific fixes and improvements that might be less visible to most users, but are still significant, such as the move to a single Linux binary for multiple windowing systems (X11, Wayland, and GBM).
-
-I just read that from the release notes. Looks like I need to fixup some changes I made.
+Merged into master as 00617447b268f11223654b4898157cec07423e16.
