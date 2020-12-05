@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 10.0.8 -> 10.0.9
-Date: Sat, 05 Dec 2020 21:43:31 +0000
-Message-ID: <106017.merged.1607204611@nixpkgs.nixlore.dev>
-In-Reply-To: <106017@nixpkgs.nixlore.dev>
-References: <106017@nixpkgs.nixlore.dev>
+Subject: Re: Short-timed periodic freezes in Firefox
+Date: Sat, 05 Dec 2020 21:49:50 +0000
+Message-ID: <106018.c739420626@nixpkgs.nixlore.dev>
+In-Reply-To: <106018@nixpkgs.nixlore.dev>
+References: <106018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106017
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106018#issuecomment-739420626
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbe7926a370d98e8ef193b713ff078c369b491d9.
+Which WM? Wayland? Which GPU vendor? When did you last reboot?
