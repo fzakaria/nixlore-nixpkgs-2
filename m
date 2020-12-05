@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/string: drop redundant string in description of toInt.
-Date: Sat, 05 Dec 2020 18:08:51 +0000
-Message-ID: <105982.merged.1607191731@nixpkgs.nixlore.dev>
-In-Reply-To: <105982@nixpkgs.nixlore.dev>
-References: <105982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.12 -> 0.0.13
+Date: Sat, 05 Dec 2020 18:11:33 +0000
+Message-ID: <106003.c739329487@nixpkgs.nixlore.dev>
+In-Reply-To: <106003@nixpkgs.nixlore.dev>
+References: <106003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106003#issuecomment-739329487
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c75bbd1096788899c251d2584387e84084fcb0c.
+Closing this as I've targeted the wrong branch. Sorry for the inconvenience.
