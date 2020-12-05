@@ -1,19 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Stupremee" <Stupremee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.0.2 -> 2.0.3
-Date: Sat, 05 Dec 2020 16:58:26 +0000
-Message-ID: <105989.r545601100@nixpkgs.nixlore.dev>
-In-Reply-To: <105989@nixpkgs.nixlore.dev>
-References: <105989@nixpkgs.nixlore.dev>
+Subject: ImHex package request
+Date: Sat, 05 Dec 2020 16:58:47 +0000
+Message-ID: <105997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105989#pullrequestreview-545601100
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105997
+X-GitHub-Login: Stupremee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+[ImHex](https://github.com/WerWolv/ImHex) describes itselfs as a " ... [h]ex Editor for Reverse Engineers, Programmers and people that value their eye sight when working at 3 AM."
 
-Looks good, thank you!
+**Metadata**
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+* homepage URL: https://github.com/WerWolv/ImHex
+* source URL: https://github.com/WerWolv/ImHex
+* license: gpl2
+* platforms: Linux and Windows (mingw).
+
+I would also like to self-assign this
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105997
