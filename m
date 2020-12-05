@@ -1,35 +1,31 @@
-From: "Artur Cygan" <arczicygan@gmail.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libff: shared build on darwin
-Date: Sat, 05 Dec 2020 01:27:48 +0000
-Message-ID: <105937.patch.ed86b2fbd086@nixpkgs.nixlore.dev>
-In-Reply-To: <105937@nixpkgs.nixlore.dev>
-References: <105937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osx-cpu-temp: Init at 1.0
+Date: Sat, 05 Dec 2020 01:47:23 +0000
+Message-ID: <105938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105937/commits/ed86b2fbd086aa3b255a0cabf44c2f26e5c78998
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105938
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libff/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libff/default.nix b/pkgs/development/libraries/libff/default.nix
-index 8413d5be4410..874f45cae709 100644
---- a/pkgs/development/libraries/libff/default.nix
-+++ b/pkgs/development/libraries/libff/default.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DWITH_PROCPS=Off" ];
- 
-+  # CMake is hardcoded to always build static library which causes linker
-+  # failure for Haskell applications depending on haskellPackages.hevm on macOS.
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace libff/CMakeLists.txt --replace "STATIC" "SHARED"
-+  '';
-+
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [ boost gmp openssl ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105938
+base-commit: de8b28918c31a2304cd2ecb5f0d59ff1c188b8fd
