@@ -1,58 +1,71 @@
 From: "ishan" <ishan365.ia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] wf-config: init at 0.6.0
-Date: Sat, 05 Dec 2020 13:04:21 +0000
-Message-ID: <105970.patch.44cd84a4531f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] wayfire: init at 0.6.0
+Date: Sat, 05 Dec 2020 13:04:22 +0000
+Message-ID: <105970.patch.13b0e464ead2@nixpkgs.nixlore.dev>
 In-Reply-To: <105970@nixpkgs.nixlore.dev>
 References: <105970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105970/commits/44cd84a4531fbff00893ee52a9528bf8a1fc262f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105970/commits/13b0e464ead204306c5850e99b3a2d551335a3dc
 X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/wfconfig/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/wfconfig/default.nix
+ .../window-managers/wayfire/default.nix       | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wayfire/default.nix
 
-diff --git a/pkgs/development/libraries/wfconfig/default.nix b/pkgs/development/libraries/wfconfig/default.nix
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
 new file mode 100644
-index 000000000000..4bbdcc7e4f60
+index 000000000000..1d6d6586d4e7
 --- /dev/null
-+++ b/pkgs/development/libraries/wfconfig/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/applications/window-managers/wayfire/default.nix
+@@ -0,0 +1,48 @@
 +{ stdenv, fetchFromGitHub
-+, glm, libxml2, libevdev
 +, meson, pkg-config, ninja
++, wayland, wayland-protocols
++, cairo, glm
++, libevdev, freetype, libinput
++, pixman, libxkbcommon, libdrm
++, libjpeg, libpng
++, libGL, mesa, wf-config
++, libcap, xcbutilerrors, xcbutilwm, libxml2
 +}:
 +
-+
 +stdenv.mkDerivation rec {
-+  pname = "wf-config";
-+  version = "ec865db3cf932f530adbdd1ea8d1e5b00d25f7a9";
++  pname = "wayfire";
++  version = "ee9c9d708065f6b17df4fa454e6741bed10899d4";
 +
 +  src = fetchFromGitHub {
-+    owner = "ammen99";
-+    repo = "wf-config";
++    owner = "WayfireWM";
++    repo = "wayfire";
 +    rev = version;
-+    sha256 = "sha256-JSWdr+Q7kNByKMd6nB3ep/7U87hMSWqgbhYRFGP7Lqw=";
++    sha256 = "sha256-zKaZr/tBTeMUeqgxSLKe+/rW+JGon+MzBzP3mnZh96E=";
++    fetchSubmodules = true;
 +  };
 +
 +  nativeBuildInputs = [ pkg-config meson ninja ];
-+
 +  buildInputs = [
-+    glm
-+    libxml2
-+    libevdev
++    wayland wayland-protocols
++    cairo glm
++    libevdev freetype libinput
++    pixman libxkbcommon libdrm
++    libjpeg libpng
++    libGL mesa wf-config
++    libcap xcbutilerrors xcbutilwm libxml2
++  ];
++  mesonFlags = [
++    "-Duse_system_wlroots=disabled"
++    "-Duse_system_wfconfig=enabled"
++    "-Dwlroots:logind-provider=systemd"
++    "-Dwlroots:libseat=disabled"
 +  ];
 +
-+  enableParallelBuilding = true;
-+
 +  meta = with stdenv.lib; {
-+    description = "A library for managing configuration files, written for wayfire";
++    description = "3D wayland compositor";
 +    homepage    = "https://wayfire.org/";
 +    license     = licenses.mit;
 +    platforms   = platforms.linux;
@@ -60,15 +73,23 @@ index 000000000000..4bbdcc7e4f60
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 512ba7617d6b..4612dc0b0cb8 100644
+index 4612dc0b0cb8..a900545098d4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15471,6 +15471,8 @@ in
+@@ -24893,6 +24893,10 @@ in
  
-   mkLibsForQt5 = self: with self; {
+   xkbmon = callPackage ../applications/misc/xkbmon { };
  
-+  wf-config = callPackage ../development/libraries/wfconfig {};
++  wayfire = callPackage ../applications/window-managers/wayfire {};
++  wcm = callPackage ../applications/window-managers/wayfire/wcm {};
++  wf-shell = callPackage ../applications/window-managers/wayfire/wfshell {};
 +
-     ### KDE FRAMEWORKS
+   win-spice = callPackage ../applications/virtualization/driver/win-spice { };
+   win-virtio = callPackage ../applications/virtualization/driver/win-virtio { };
+   win-qemu = callPackage ../applications/virtualization/driver/win-qemu { };
+@@ -28754,4 +28758,5 @@ in
+   psftools = callPackage ../os-specific/linux/psftools {};
  
-     inherit (kdeFrameworks.override { libsForQt5 = self; })
+   lc3tools = callPackage ../development/tools/lc3tools {};
++
+ }
