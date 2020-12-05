@@ -1,21 +1,35 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-20.09] mesa bugfix releases
-Date: Sat, 05 Dec 2020 12:20:36 +0000
-Message-ID: <105936.c739243897@nixpkgs.nixlore.dev>
-In-Reply-To: <105936@nixpkgs.nixlore.dev>
-References: <105936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.sonnet: Switch from hunspell to aspell
+Date: Sat, 05 Dec 2020 12:22:57 +0000
+Message-ID: <105965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936#issuecomment-739243897
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105965
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well so… I wanted to say it all runs fine… until I chose to pick up a collectible letter I didn't have yet:
+###### Motivation for this change
 
-![photo_2020-12-05_13-18-38](https://user-images.githubusercontent.com/4971975/101242873-9dadbe80-36fc-11eb-8e01-598d9b44b16a.jpg)
+Hunspell does not work, while aspell does. Closes #26654.
 
-So you're probably fine unless you pick up letters (?)
+Also see https://github.com/NixOS/nixpkgs/issues/26654#issuecomment-626734025.
 
-Additional note: I really like how they incorperated my status bar and the rightmost part of my terminal into the game. Really gives me some good overview of my current PC state.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 105965"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105965
+base-commit: 29045c2322178bc15956cf26c659b9e98010608b
