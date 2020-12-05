@@ -1,17 +1,21 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build darwin packages depending on SkyLight private framework on Big Sur
-Date: Sat, 05 Dec 2020 12:18:32 +0000
-Message-ID: <105964.c739243710@nixpkgs.nixlore.dev>
-In-Reply-To: <105964@nixpkgs.nixlore.dev>
-References: <105964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-20.09] mesa bugfix releases
+Date: Sat, 05 Dec 2020 12:20:36 +0000
+Message-ID: <105936.c739243897@nixpkgs.nixlore.dev>
+In-Reply-To: <105936@nixpkgs.nixlore.dev>
+References: <105936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105964#issuecomment-739243710
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936#issuecomment-739243897
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @LnL7 @matthewbauer 
+Well so… I wanted to say it all runs fine… until I chose to pick up a collectible letter I didn't have yet:
 
-Hope you guys don't mind the tag. I'd really appreciate some help understanding how this works and how to fix it
+![photo_2020-12-05_13-18-38](https://user-images.githubusercontent.com/4971975/101242873-9dadbe80-36fc-11eb-8e01-598d9b44b16a.jpg)
+
+So you're probably fine unless you pick up letters (?)
+
+Additional note: I really like how they incorperated my status bar and the rightmost part of my terminal into the game. Really gives me some good overview of my current PC state.
