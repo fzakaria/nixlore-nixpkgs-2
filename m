@@ -1,25 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 0.118.4 -> 0.118.5
-Date: Sat, 05 Dec 2020 18:14:57 +0000
-Message-ID: <105981.c739329894@nixpkgs.nixlore.dev>
-In-Reply-To: <105981@nixpkgs.nixlore.dev>
-References: <105981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
+Date: Sat, 05 Dec 2020 18:17:13 +0000
+Message-ID: <105846.c739330173@nixpkgs.nixlore.dev>
+In-Reply-To: <105846@nixpkgs.nixlore.dev>
+References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105981#issuecomment-739329894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739330173
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Ok, sorry for all the noise with the force pushes. But now I:
 
-  1 package failed to build:
+1. switched all previous date based releases to the proper tags
+2. updated usbmuxd (and added darwin support as I did with the other projects previously. ```nix-build default.nix -A usbmuxd``` succeeds.)
+3. patched libgpod using postPatch and substituteInPlace
 
-- python39Packages.pyatmo
-
-  3 packages built:
-
-- home-assistant
-- python37Packages.pyatmo
-- python38Packages.pyatmo
+My current problem is that I only have nix set up on macOS and not on my linux server (weird, I know), so I guess I'll have to wait for the linux builds to complete in the CI to figure out how successful the libgpod patch was
