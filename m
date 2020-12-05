@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/firefox: correct manual generation
-Date: Sat, 05 Dec 2020 08:39:50 +0000
-Message-ID: <105955.c739147740@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2020 08:40:40 +0000
+Message-ID: <105955.c739147807@nixpkgs.nixlore.dev>
 In-Reply-To: <105955@nixpkgs.nixlore.dev>
 References: <105955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105955#issuecomment-739147740
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105955#issuecomment-739147807
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well yes.  Hopefully this won't happen often, so it isn't worth the work to search for the more general cause and solution.
+This one stung, because I lost my Firefox extensions in the process :(
