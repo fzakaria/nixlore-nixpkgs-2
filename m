@@ -1,20 +1,18 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox extensions discussion
-Date: Sat, 05 Dec 2020 15:08:42 +0000
-Message-ID: <105783.c739276578@nixpkgs.nixlore.dev>
-In-Reply-To: <105783@nixpkgs.nixlore.dev>
-References: <105783@nixpkgs.nixlore.dev>
+Subject: Firefox won't let me install add-ons. Now what?
+Date: Sat, 05 Dec 2020 15:15:30 +0000
+Message-ID: <105987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783#issuecomment-739276578
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have some concerns regarding the preservation of settings. The `fetchFirefoxAddon` function generates a new `extid` depending on the hash of the extension url. I don't think firefox will show the settings of `abcdef@myext` to `qrstu@myext`.
-> 
-> My suggestion would be to use the extid from the manifest and complain if there are duplicates in it. Alternatively allow specifying the extid.
+I tried to install an ad blocker extension into my Firefox browser (which comes from a current version of `nixos-unstable`), but the browser won't let me. It says that installing add-ons has been disabled by my admin and that I'm supposed to use Nix to install them.
 
-I opened up a pull request for this. Getting the extid from the addon is very complicated I would just stick to a fixed but unique name given by the user. 
-https://github.com/NixOS/nixpkgs/pull/106000
+Now, how do I install a Firefox add-on with Nix?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105987
