@@ -1,68 +1,57 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
-Date: Sat, 05 Dec 2020 17:09:39 +0000
-Message-ID: <105846.r545601778@nixpkgs.nixlore.dev>
-In-Reply-To: <105846@nixpkgs.nixlore.dev>
-References: <105846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: re-enable encoders on macOS
+Date: Sat, 05 Dec 2020 17:10:38 +0000
+Message-ID: <105999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#pullrequestreview-545601778
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105999
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+A number of encoders for ffmpeg are currently disabled on macOS. Since many of them were disabled back in 2015, I checked if we can re-add some them back. This PR re-adds encoders that successfully compiled with ffmpeg.
+```
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12787)   ffmpeg-full = callPackage ../development/libraries/ffmpeg-full {
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12788)     # The following need to be fixed on Darwin
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12789)     frei0r = if stdenv.isDarwin then null else frei0r;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12790)     game-music-emu = if stdenv.isDarwin then null else game-music-emu;
+430c8520b2c1 (Nicolas Dudebout          2015-06-27 13:20:56 -0400 12791)     libjack2 = if stdenv.isDarwin then null else libjack2;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12792)     libmodplug = if stdenv.isDarwin then null else libmodplug;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12793)     openal = if stdenv.isDarwin then null else openal;
+410c30077c01 (midchildan                2019-03-11 16:10:56 +0900 12794)     libmfx = if stdenv.isDarwin then null else intel-media-sdk;
+b07929b0a389 (William A. Kennington III 2015-05-27 12:42:15 -0700 12795)     libpulseaudio = if stdenv.isDarwin then null else libpulseaudio;
+2aff61f6092b (Okina Matara              2020-11-18 20:42:50 -0600 12796)     rav1e = if stdenv.isDarwin then null else rav1e;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12797)     samba = if stdenv.isDarwin then null else samba;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12798)     vid-stab = if stdenv.isDarwin then null else vid-stab;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12799)     x265 = if stdenv.isDarwin then null else x265;
+033472c136ee (codyopel                  2015-04-07 03:34:27 -0400 12800)     xavs = if stdenv.isDarwin then null else xavs;
+```
+I also did a quick check with the resulting ffmpeg binary and was successfully able to transcode a video using the x265 encoder.
 
-Ah bummer, `NIX_PATH=nixpkgs=. nixpkgs-review pr --post-result --checkout commit 105846` shows that 2 packages that depend on this update newly fail (they don't fail on `master`):
+###### Things done
 
-```
-builder for '/nix/store/srn8ghng75qd8zla37d867g3wxxzx0rc-usbmuxd-2019-11-11.drv' failed with exit code 1; last 10 log lines:
-  
-  No package 'libplist' found
-```
-```
-builder for '/nix/store/h4gv10gfy2l6s36y5fdd82c7ik2vdbq2-libgpod-0.8.3.drv' failed with exit code 1; last 10 log lines:
-  
-  No package 'libplist' found
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Maybe `libplist` changed its `pkg-config` `.pc` file somehow?
+###### Package closure size
+```console
+❯   nix path-info -S /nix/store/x4xnib86wvlhjq1lsxsqh644mh4cmd8a-ffmpeg-full-4.3.1  # before
+/nix/store/x4xnib86wvlhjq1lsxsqh644mh4cmd8a-ffmpeg-full-4.3.1	  198358600
+❯ nix path-info -S "$(nix-build --no-out-link -A ffmpeg-full)"                      # after
+/nix/store/bhz2qf4ngbjv4f8xh4yacvbaqch9nhn4-ffmpeg-full-4.3.1	  246738648
+```
 
 ---
-
-Edit:
-
-In more detail:
-
-`libgpod` fails with:
-
-```
-checking for LIBGPOD... no
-configure: error: Package requirements (glib-2.0 >= 2.16.0 gobject-2.0 sqlite3 libplist >= 1.0 gmodule-2.0) were not met:
-
-No package 'libplist' found
-```
-
-Odd message `checking for LIBGPOD... no`, given that that's the name of the library itself, but it checks for `libplist`.
-
-On `nixos-unstable` it looks like this:
-
-```
-checking for LIBGPOD... yes
-```
-
-On `usbmuxd`:
-
-```
-checking for libplist >= 1.11... no
-configure: error: Package requirements (libplist >= 1.11) were not met:
-
-No package 'libplist' found
-```
-
-On `nixos-unstable` it looks like this:
-
-```
-checking for libplist >= 1.11... yes
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/105999
+base-commit: 118b6d89760a445c3466b11cad24c5c2eeea2609
