@@ -1,19 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add find and grep as dependencies
-Date: Sat, 05 Dec 2020 11:19:12 +0000
-Message-ID: <105869.c739237466@nixpkgs.nixlore.dev>
-In-Reply-To: <105869@nixpkgs.nixlore.dev>
-References: <105869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-20.09] mesa bugfix releases
+Date: Sat, 05 Dec 2020 11:22:04 +0000
+Message-ID: <105936.c739237786@nixpkgs.nixlore.dev>
+In-Reply-To: <105936@nixpkgs.nixlore.dev>
+References: <105936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105869#issuecomment-739237466
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936#issuecomment-739237786
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, but I really consider this blindly posting build logs without *any* context or investigation (and only a *single* log message, full logs can be displayed with `nix build -L` btw) an actual anti-pattern. Like everyone else contributing here, I do my best to avoid breaking other people's workflow with my changes and if I see such a (IMHO misleading) post, I'll have to check on a platform where I don't own builders for myself, whether I introduced a regression or not.
+I'm on a Radeon RX 5600 (Navi 10) with amdgpu on 20.09 and I have the same issue with Trine 4 (what a coincidence!).
+I'll play a few hours to test this (but the problem usually happens after about 1 min).
 
-And to be frank, I'm actually afraid that if we do this more extensively, people will stop taking those posts sufficiently serious and therefore stop caring about fixing potential regressions.
-
-Please don't get me wrong though, of course I don't mean this personally and I appreciate everyone who invests free time in `nixpkgs`, I just want to make clear that I don't think it's a reasonable approach to report build failures and regressions.
+One thing to note, while @ajs124 is on X11 with KDE, I'm on Wayland with Sway, so I'm indirectly testing the patch on Wayland as well ;)
