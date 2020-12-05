@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fldigi: 4.1.16 -> 4.1.17
-Date: Sat, 05 Dec 2020 15:50:08 +0000
-Message-ID: <105988.patch.401b00be0209@nixpkgs.nixlore.dev>
-In-Reply-To: <105988@nixpkgs.nixlore.dev>
-References: <105988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 2.0.2 -> 2.0.3
+Date: Sat, 05 Dec 2020 15:57:05 +0000
+Message-ID: <105989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105988/commits/401b00be02099203ab5ba9e4ef503b6efda8c5ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105989
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/fldigi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index 5f7ee88a029b..07e9647f2c3f 100644
---- a/pkgs/applications/radio/fldigi/default.nix
-+++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -2,12 +2,12 @@
-   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.16";
-+  version = "4.1.17";
-   pname = "fldigi";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1dfkvhs0ri5kbyskk730ik8ix5z138qys26b31p6kixd8jjkw3k4";
-+    sha256 = "1gzff60sn3h05279f9mdi1rkdws52m28shcil16911lvlq6ki13m";
-   };
- 
-   buildInputs = [ libXinerama gettext hamlib fltk14 libjpeg libpng portaudio
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105989
+base-commit: a5e44038df94f0021a4f507ff9303cd0901b8d02
