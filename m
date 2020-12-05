@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: 3.8.0 -> 3.9.0
-Date: Sat, 05 Dec 2020 10:32:12 +0000
-Message-ID: <105947.merged.1607164332@nixpkgs.nixlore.dev>
-In-Reply-To: <105947@nixpkgs.nixlore.dev>
-References: <105947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-geth: 2020.11.04 -> 2020.12.01
+Date: Sat, 05 Dec 2020 10:34:32 +0000
+Message-ID: <105950.r545576814@nixpkgs.nixlore.dev>
+In-Reply-To: <105950@nixpkgs.nixlore.dev>
+References: <105950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105950#pullrequestreview-545576814
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8b13417f58b0a1257da72011d56102b575b2097.
+Approved.
+
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
