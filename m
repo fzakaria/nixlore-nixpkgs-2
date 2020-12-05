@@ -1,44 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ocamlPackages.duration: use Dune 2
-Date: Sat, 05 Dec 2020 21:16:13 +0000
-Message-ID: <106020.patch.464912ee011c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/6]_ocamlPackages.alcotest:_1.0.1_=E2=86=92_1.2.3?=
+Date: Sat, 05 Dec 2020 21:16:14 +0000
+Message-ID: <106020.patch.9a397dd1460a@nixpkgs.nixlore.dev>
 In-Reply-To: <106020@nixpkgs.nixlore.dev>
 References: <106020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106020/commits/464912ee011c7a8ac49d347a766976433b3ebeb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106020/commits/9a397dd1460aa9dfff2b6a34caedce9c87af0de0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/duration/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../development/ocaml-modules/alcotest/default.nix | 14 +++++++++-----
+ pkgs/development/ocaml-modules/alcotest/lwt.nix    |  2 +-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/duration/default.nix b/pkgs/development/ocaml-modules/duration/default.nix
-index 7b3c1c65fc80..a547a919c31d 100644
---- a/pkgs/development/ocaml-modules/duration/default.nix
-+++ b/pkgs/development/ocaml-modules/duration/default.nix
-@@ -1,16 +1,18 @@
--{ lib, buildDunePackage, fetchurl, alcotest }:
-+{ lib, buildDunePackage, ocaml, fetchurl, alcotest }:
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+index 3ebf0f3ed6bd..94626f3c1798 100644
+--- a/pkgs/development/ocaml-modules/alcotest/default.nix
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -1,17 +1,21 @@
+ { lib, buildDunePackage, fetchurl
+-, astring, cmdliner, fmt, uuidm, re, stdlib-shims
++, astring, cmdliner, fmt, uuidm, re, stdlib-shims, uutf
+ }:
  
  buildDunePackage rec {
-   pname = "duration";
-   version = "0.1.3";
- 
-+  useDune2 = true;
+   pname = "alcotest";
+-  version = "1.0.1";
++  version = "1.2.3";
 +
++  useDune2 = true;
+ 
    src = fetchurl {
-     url = "https://github.com/hannesm/duration/releases/download/${version}/duration-${version}.tbz";
-     sha256 = "0m9r0ayhpl98g9vdxrbjdcllns274jilic5v8xj1x7dphw21p95h";
+-    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-${version}.tbz";
+-    sha256 = "1xlklxb83gamqbg8j5dzm5jk4mvcwkspxajh93p6vpw9ia1li1qc";
++    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-mirage-${version}.tbz";
++    sha256 = "1bmjcivbmd4vib15v4chycgd1gl8js9dk94vzxkdg06zxqd4hp08";
    };
  
--  doCheck = true;
--  checkInputs = lib.optional doCheck alcotest;
-+  doCheck = lib.versionAtLeast ocaml.version "4.05";
-+  checkInputs = [ alcotest ];
+-  propagatedBuildInputs = [ astring cmdliner fmt uuidm re stdlib-shims ];
++  propagatedBuildInputs = [ astring cmdliner fmt uuidm re stdlib-shims uutf ];
++
++  doCheck = true;
  
-   meta = {
-     homepage = "https://github.com/hannesm/duration";
+   meta = with lib; {
+     homepage = "https://github.com/mirage/alcotest";
+diff --git a/pkgs/development/ocaml-modules/alcotest/lwt.nix b/pkgs/development/ocaml-modules/alcotest/lwt.nix
+index f005421a6fc8..82efbe91a069 100644
+--- a/pkgs/development/ocaml-modules/alcotest/lwt.nix
++++ b/pkgs/development/ocaml-modules/alcotest/lwt.nix
+@@ -3,7 +3,7 @@
+ buildDunePackage {
+   pname = "alcotest-lwt";
+ 
+-  inherit (alcotest) version src;
++  inherit (alcotest) version src useDune2;
+ 
+   propagatedBuildInputs = [ alcotest logs ocaml_lwt ];
+ 
