@@ -1,46 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyatmo: 4.2.0 -> 4.2.1
-Date: Sat, 05 Dec 2020 14:33:33 +0000
-Message-ID: <105981.patch.3946938f351d@nixpkgs.nixlore.dev>
-In-Reply-To: <105981@nixpkgs.nixlore.dev>
-References: <105981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/string: drop redundant string in description of toInt.
+Date: Sat, 05 Dec 2020 14:37:28 +0000
+Message-ID: <105982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105981/commits/3946938f351db0e402d54b4d3104dfbc6421e896
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105982
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyatmo/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Describing the string argument as a string is redundant and not needed
+to describe what this function does.
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index 971b43147c6c..22acf8725260 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -12,19 +12,20 @@
- 
- buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "4.2.0";
-+  version = "4.2.1";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "jabesq";
-     repo = "netatmo-api-python";
-     rev = "v${version}";
--    sha256 = "0b2k1814zg3994k60xdw5gpsl8k1wy9zndd0b1p4dfb5qkx9f8kp";
-+    sha256 = "12lmjhqjn71a358nkpzl3dwgiwmmz4lcv9f0qf69ngznpiirk28m";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.cfg \
--      --replace "oauthlib==3.1.0" "oauthlib"
-+      --replace "oauthlib~=3.1.0" "oauthlib" \
-+      --replace "requests~=2.23.0" "requests"
-   '';
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105982
+base-commit: a6e78f015cda426447ee0771377c4a810d366988
