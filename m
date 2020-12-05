@@ -1,40 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkit: 0.7.2 -> 0.8.0
-Date: Sat, 05 Dec 2020 12:08:45 +0000
-Message-ID: <105963.patch.6838cb8aa013@nixpkgs.nixlore.dev>
-In-Reply-To: <105963@nixpkgs.nixlore.dev>
-References: <105963@nixpkgs.nixlore.dev>
+Subject: Unable to build darwin packages depending on SkyLight private framework on Big Sur
+Date: Sat, 05 Dec 2020 12:14:44 +0000
+Message-ID: <105964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105963/commits/6838cb8aa013d1ec0bc917ecae90021deeb0411e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105964
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I maintain a couple darwin packages (yabai & spacebar) that depend on `/System/Library/PrivateFrameworks/SkyLight.framework`.  
+Since upgrading to Big Sur, I now see these errors when trying to build:  
+```
+building '/nix/store/kx8vmzgkfdqs6m5cfl5k88z0lqvrp426-yabai-3.3.5.drv'...
+unpacking sources
+unpacking source archive /nix/store/lzvs4dll6s0amxvdlsw37hh8p3fmzbwj-source
+source root is source
+patching sources
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/8r6qgv5ihwkwwa4r4ydjjb0h3hk4viwi-bash-4.4-p23/bin/bash
+rm -rf ./bin
+clang ./src/osax/loader.m -shared -O2 -mmacosx-version-min=10.13 -o ./src/osax/loader -framework Foundation
+clang ./src/osax/payload.m -shared -fPIC -O2 -mmacosx-version-min=10.13 -o ./src/osax/payload -framework Foundation -framework Carbon
+clang ./src/osax/mach_bootstrap.c -shared -fPIC -O2 -mmacosx-version-min=10.13 -o ./src/osax/mach_bootstrap -framework Carbon -lpthread
+./src/osax/mach_bootstrap.c:31:5: warning: implicit declaration of function 'pthread_create_from_mach_thread' is invalid in C99 [-Wimplicit-function-declaration]
+    pthread_create_from_mach_thread(&thread, NULL, &mach_load_payload, NULL);
+    ^
+1 warning generated.
+xxd -i -a ./src/osax/loader ./src/osax/sa_loader.c
+xxd -i -a ./src/osax/payload ./src/osax/sa_payload.c
+xxd -i -a ./src/osax/mach_bootstrap ./src/osax/sa_mach_bootstrap.c
+rm -f ./src/osax/loader
+rm -f ./src/osax/payload
+rm -f ./src/osax/mach_bootstrap
+mkdir -p ./bin
+clang src/manifest.m src/osax/sa_loader.c src/osax/sa_payload.c src/osax/sa_mach_bootstrap.c -std=c99 -Wall -g -O0 -fvisibility=hidden -mmacosx-version-min=10.13 -F/System/Library/PrivateFrameworks -framework Carbon -framework Cocoa -framework CoreServices -framework SkyLight -framework ScriptingBridge -o bin/yabai
+ld: framework not found SkyLight
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [makefile:59: bin/yabai] Error 1
+builder for '/nix/store/kx8vmzgkfdqs6m5cfl5k88z0lqvrp426-yabai-3.3.5.drv' failed with exit code 2
+error: build of '/nix/store/kx8vmzgkfdqs6m5cfl5k88z0lqvrp426-yabai-3.3.5.drv' failed
+```
 
-diff --git a/pkgs/development/tools/buildkit/default.nix b/pkgs/development/tools/buildkit/default.nix
-index d4c143b0bd02..00a285c67d02 100644
---- a/pkgs/development/tools/buildkit/default.nix
-+++ b/pkgs/development/tools/buildkit/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "buildkit";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
-   goPackagePath = "github.com/moby/buildkit";
-   subPackages = [ "cmd/buildctl" ] ++ stdenv.lib.optionals stdenv.isLinux [ "cmd/buildkitd" ];
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    sha256 = "0kn2ad0rh3xlcxjxslkyrfxhv3cx88996nhxn86605x1mybxb2iq";
-+    sha256 = "0qcgq93wj77i912xqhwrzkzaqz608ilczfn5kcsrf9jk2m1gnx7m";
-   };
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/version.Version=${version} -X ${goPackagePath}/version.Revision=${src.rev}" ];
+**To Reproduce**
+`nix-build -A yabai`
+
+**Expected behavior**
+The package builds successfully.
+
+**Additional context**
+I've been trying to understand what's changed and how I can fix this. Despite maintaining 2 darwin packages, I'll admit my knowledge of the build toolchain is limited. I've been digging around nixpkgs and looking at things like `__propagatedImpureHostDeps` and trying a few things out, but I've had no luck yet. I can see SkyLight is here on my system: `/System/Library/PrivateFrameworks/SkyLight.framework`, I just can't work out how to expose that in the build.
+
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.1.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(cmacrae): `"darwin, nixpkgs-21.03pre255633.c00959877fb"`
+ - nixpkgs: `/Users/cmacrae/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105964
