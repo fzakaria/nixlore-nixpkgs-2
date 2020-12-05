@@ -1,18 +1,21 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
-Date: Sat, 05 Dec 2020 16:44:46 +0000
-Message-ID: <105846.c739319314@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2020 16:46:28 +0000
+Message-ID: <105846.r545600333@nixpkgs.nixlore.dev>
 In-Reply-To: <105846@nixpkgs.nixlore.dev>
 References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739319314
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#pullrequestreview-545600333
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rb2k If you use commit messagess like `packagename: 1.2.3 -> 4.5.6`, then the ofborg CI will automatically try to build your changes without manual action.
+Approved.
 
-Thanks for the heads up, I'm still new to the nixpkgs review workflow  :)
-Should I change and force push or do you think it's fine to leave it as is for now?
+OK, ofborg is happy with the update.
+
+Please update the commit messages accordingly (example: https://github.com/NixOS/nixpkgs/commit/b949937fd19a377c904f2dbe602745a9ad6060ec), then this should be merged.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
