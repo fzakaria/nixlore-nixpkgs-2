@@ -1,30 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncertainties: 3.1.4 -> 3.1.5
-Date: Sat, 05 Dec 2020 22:25:34 +0000
-Message-ID: <106014.c739424499@nixpkgs.nixlore.dev>
-In-Reply-To: <106014@nixpkgs.nixlore.dev>
-References: <106014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monero 0.17.1.3 -> 0.17.1.5
+Date: Sat, 05 Dec 2020 22:27:44 +0000
+Message-ID: <106010.rc536904681@nixpkgs.nixlore.dev>
+In-Reply-To: <106010.patch.7e3fc72080bc@nixpkgs.nixlore.dev>
+References: <106010@nixpkgs.nixlore.dev> <106010.patch.7e3fc72080bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106014#issuecomment-739424499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106010#discussion_r536904681
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106014` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
+> @@ -59,14 +59,7 @@ stdenv.mkDerivation rec {
+>      chmod -R +w source/monero
+>    '';
+>  
+> -  patches = [
+> -    ./move-log-file.patch
+> -    # fix build failure due to invalid use of CMAKE_PREFIX_PATH
+> -    (fetchpatch {
 
-  1 package failed to build:
-
-- python39Packages.datasette
-
-  8 packages built:
-
-- datasette (python38Packages.datasette)
-- python37Packages.datasette
-- python37Packages.pint
-- python37Packages.uncertainties
-- python38Packages.pint
-- python38Packages.uncertainties
-- python39Packages.pint
-- python39Packages.uncertainties
+Please remove fetchpatch from inputs
