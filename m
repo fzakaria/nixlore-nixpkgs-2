@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 2.10.2 -> 2.15.0
-Date: Sat, 05 Dec 2020 19:09:24 +0000
-Message-ID: <105908.merged.1607195364@nixpkgs.nixlore.dev>
-In-Reply-To: <105908@nixpkgs.nixlore.dev>
-References: <105908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: add lfs support
+Date: Sat, 05 Dec 2020 19:10:06 +0000
+Message-ID: <105998.c739336189@nixpkgs.nixlore.dev>
+In-Reply-To: <105998@nixpkgs.nixlore.dev>
+References: <105998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105998#issuecomment-739336189
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 078b12dc16c5b0d189bbd496786d9a417db01203.
+> If you are using LFS in a public repo you should plan for this.
+
+Yes, but exposing lfs within nixpkgs may encourage people to use it for packaging other projects (which is fine). Just don't want to bloat the nix cache with all of these large src pulls
