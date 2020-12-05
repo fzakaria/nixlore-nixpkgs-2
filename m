@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-20.09] mesa bugfix releases
-Date: Sat, 05 Dec 2020 12:30:39 +0000
-Message-ID: <105936.c739244857@nixpkgs.nixlore.dev>
-In-Reply-To: <105936@nixpkgs.nixlore.dev>
-References: <105936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mesa: 20.2.4 -> 20.3.1
+Date: Sat, 05 Dec 2020 12:35:04 +0000
+Message-ID: <105817.c739245254@nixpkgs.nixlore.dev>
+In-Reply-To: <105817@nixpkgs.nixlore.dev>
+References: <105817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936#issuecomment-739244857
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105817#issuecomment-739245254
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'm mainly concerned about big regressions making desktop unusable, etc.  If nothing like that happens, maintenance updates sound a good idea even if it doesn't (fully) fix the Trine 4 case.  _I don't have this version of Trine myself._
+@alapshin I wasn't aware of that, thanks! IIRC upstream CI mainly uses LLVM 9 but Arch already uses LLVM 11 so I think it should be fine to switch to `llvmPackages_latest` to avoid such issues in the future.
