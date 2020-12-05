@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: add lfs support
-Date: Sat, 05 Dec 2020 18:01:22 +0000
-Message-ID: <105998.c739328328@nixpkgs.nixlore.dev>
-In-Reply-To: <105998@nixpkgs.nixlore.dev>
-References: <105998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 20.11.23 -> 20.12.4
+Date: Sat, 05 Dec 2020 18:05:14 +0000
+Message-ID: <105976.merged.1607191514@nixpkgs.nixlore.dev>
+In-Reply-To: <105976@nixpkgs.nixlore.dev>
+References: <105976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105998#issuecomment-739328328
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/105998
-12 packages built:
-bundix cabal2nix crate2nix crystal2nix dep2nix go2nix haskellPackages.update-nix-fetchgit nix-prefetch-git nix-prefetch-scripts nix-update-source update-nix-fetchgit vgo2nix
-```
+Merged into master as fdc41168ea924409b5d25721f6812a74bbefcabf.
