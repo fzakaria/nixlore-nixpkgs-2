@@ -1,15 +1,25 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "hamburger1984" <hamburger1984@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [KDE] KIO/KApplicationTrader never seems to remember default?
-Date: Sat, 05 Dec 2020 03:15:43 +0000
-Message-ID: <104932.c739114789@nixpkgs.nixlore.dev>
-In-Reply-To: <104932@nixpkgs.nixlore.dev>
-References: <104932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Plasma 5.20
+Date: Sat, 05 Dec 2020 05:10:18 +0000
+Message-ID: <104810.c739127750@nixpkgs.nixlore.dev>
+In-Reply-To: <104810@nixpkgs.nixlore.dev>
+References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104932#issuecomment-739114789
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-739127750
+X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are inclined to debug this further, you should check if that MIME type `text/.rpy` actually is defined on your system. (It's not defined on mine, for example.) There would be an entry in `/run/current-system/sw/share/mime` for it.
+> I'm getting this error from `kapidox` now:
+>
+> ```
+> build flags: -j8 -l8 SHELL=/nix/store/avpb88nl8gx2ghfj6w704b5sfzldn8rn-bash-4.4-p23>
+> Scanning dependencies of target build
+> Traceback (most recent call last):
+>   File "setup.py", line 4, in <module>
+>     from setuptools import setup
+> ImportError: No module named setuptools
+> ```
+@Thra11 or @ttuegel can you cherry-pick this commit https://github.com/hamburger1984/nixpkgs/commit/17afe22bd318fab12e75befbdde148562fd191db
