@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreutils, findutils, gnutls: fix build on 32-bit ARM
-Date: Sat, 05 Dec 2020 16:00:28 +0000
-Message-ID: <103925.c739314275@nixpkgs.nixlore.dev>
-In-Reply-To: <103925@nixpkgs.nixlore.dev>
-References: <103925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchMavenArtifact: support artifact classifier syntax
+Date: Sat, 05 Dec 2020 17:58:12 +0000
+Message-ID: <103755.c739327893@nixpkgs.nixlore.dev>
+In-Reply-To: <103755@nixpkgs.nixlore.dev>
+References: <103755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925#issuecomment-739314275
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103755#issuecomment-739327893
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/294
+@terlar your patch works, I tested it with unpushed changes on clj2nix. While this will cause illegal argument, I'll most likely modify clj2nix to use fetchMavenArtifact from this pr when I push my changes there.
