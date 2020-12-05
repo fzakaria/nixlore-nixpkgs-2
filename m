@@ -1,15 +1,15 @@
-From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
-Date: Fri, 04 Dec 2020 10:06:43 +0000
-Message-ID: <94881.reopened.1607076403@nixpkgs.nixlore.dev>
-In-Reply-To: <94881@nixpkgs.nixlore.dev>
-References: <94881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-gitignore: filter-out .git
+Date: Sat, 05 Dec 2020 19:04:02 +0000
+Message-ID: <94960.c739335552@nixpkgs.nixlore.dev>
+In-Reply-To: <94960@nixpkgs.nixlore.dev>
+References: <94960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881
-X-GitHub-Login: guillaumecherel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94960#issuecomment-739335552
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@GrahamcOfBorg eval
