@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/stdenv/cross-compilation: convert to markdown
-Date: Sat, 05 Dec 2020 05:47:02 +0000
-Message-ID: <105364.rc536520909@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2020 05:47:24 +0000
+Message-ID: <105364.rc536520990@nixpkgs.nixlore.dev>
 In-Reply-To: <105364.patch.71a7249a483d@nixpkgs.nixlore.dev>
 References: <105364@nixpkgs.nixlore.dev> <105364.patch.71a7249a483d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105364#discussion_r536520909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105364#discussion_r536520990
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,185 @@
 > [...]
 > +
-> +### Platform parameters {#ssec-cross-platform-parameters}
+> +### Cross packaging cookbook {#ssec-cross-cookbook}
 > +
-> +Nixpkgs follows the [conventions of GNU autoconf](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html). We distinguish between 3 types of platforms when building a derivation: _build_, _host_, and _target_. In summary, _build_ is the platform on which a package is being built, _host_ is the platform on which it will run. The third attribute, _target_, is relevant only for certain specific compilers and build tools.
+> +Some frequently encountered problems when packaging for cross-compilation should be answered here. Ideally, the information above is exhaustive, so this section cannot provide any new information, but it is ludicrous and cruel to expect everyone to spend effort working through the interaction of many features just to figure out the same answer to the same common problem. Feel free to add to this list!
 > +
-> +In Nixpkgs, these three platforms are defined as attribute sets under the names `buildPlatform`, `hostPlatform`, and `targetPlatform`. They are always defined as attributes in the standard environment. That means one can access them like:
-> +
+> +#### What if my package's build system needs to build a C program to be run under the build environment? {#cross-qa-build-c-program-in-build-environment}
+> +Add the following to your `mkDerivation` invocation.
 > +```
 
 ```suggestion
