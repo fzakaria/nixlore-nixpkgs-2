@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2psf: 1.198 -> 1.199
-Date: Sat, 05 Dec 2020 07:52:37 +0000
-Message-ID: <105954.patch.988808634a19@nixpkgs.nixlore.dev>
-In-Reply-To: <105954@nixpkgs.nixlore.dev>
-References: <105954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/firefox: correct manual generation
+Date: Sat, 05 Dec 2020 07:55:18 +0000
+Message-ID: <105955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105954/commits/988808634a1910f49a815ea9cf61ab900d373a60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105955
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Corrects the level of the "Troubleshooting" section, and adds an anchor
+for Firefox.
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index 0316a9b08a40..676467c9b67d 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.198";
-+  version = "1.199";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "1b57pk10wf667aag3mhh397sfra44gilnyyg7fm532qaw3xapv2i";
-+    sha256 = "0qs0qrdagvnh4z20wp4v3v4ry6j5jihlpv3iqzzhdzzxjfrw9m9y";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+###### Motivation for this change
+
+I would like [Hydra to build](https://hydra.nixos.org/build/132102466/nixlog/1). Selfish I know.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md]().
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105955
+base-commit: 3f5f10a7b1a02905bbc707396ec40a1f8d3370e3
