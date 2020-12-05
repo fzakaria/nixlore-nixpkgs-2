@@ -1,19 +1,23 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-air-control-exporter: init at 0.1.4
-Date: Sat, 05 Dec 2020 22:48:27 +0000
-Message-ID: <105966.c739426576@nixpkgs.nixlore.dev>
-In-Reply-To: <105966@nixpkgs.nixlore.dev>
-References: <105966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monero 0.17.1.3 -> 0.17.1.5
+Date: Sat, 05 Dec 2020 22:50:20 +0000
+Message-ID: <106010.c739426726@nixpkgs.nixlore.dev>
+In-Reply-To: <106010@nixpkgs.nixlore.dev>
+References: <106010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105966#issuecomment-739426576
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106010#issuecomment-739426726
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If this is a Prometheus exporter, please add a NixOS module for it.
-> 
-> Good point! Would it be okay if I add it in a separate pull request?
+Result of `nixpkgs-review pr 106010` [1](https://github.com/Mic92/nixpkgs-review) on darwin
 
-Sure :)
+  1 package marked as broken and skipped:
+
+- monero-gui
+
+  1 package built:
+
+- monero
