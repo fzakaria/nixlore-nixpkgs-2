@@ -1,17 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install from live cd media
-Date: Sat, 05 Dec 2020 18:45:00 +0000
-Message-ID: <105838.c739333346@nixpkgs.nixlore.dev>
-In-Reply-To: <105838@nixpkgs.nixlore.dev>
-References: <105838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.0.2 -> 2.0.3
+Date: Sat, 05 Dec 2020 18:48:45 +0000
+Message-ID: <105989.c739333772@nixpkgs.nixlore.dev>
+In-Reply-To: <105989@nixpkgs.nixlore.dev>
+References: <105989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105838#issuecomment-739333346
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105989#issuecomment-739333772
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely what's happening is there's a few packages being added to your configuration unintentionally. And thus nix will try to fetch them.
+Result of `nixpkgs-review pr 105989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-There's also the `isoImage.includeSystemBuildDependencies` option if you want to make your own iso, it will dramatically inflate the size of the iso as you're downloading all of the build dependencies as well.
+  2 packages built:
+
+- grepm
+- mutt (mutt-with-sidebar)
