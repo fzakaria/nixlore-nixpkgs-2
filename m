@@ -1,33 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install from live cd media
-Date: Sat, 05 Dec 2020 18:51:50 +0000
-Message-ID: <105838.c739334158@nixpkgs.nixlore.dev>
-In-Reply-To: <105838@nixpkgs.nixlore.dev>
-References: <105838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.14.0 -> 1.14.1
+Date: Sat, 05 Dec 2020 18:53:02 +0000
+Message-ID: <106001.c739334310@nixpkgs.nixlore.dev>
+In-Reply-To: <106001@nixpkgs.nixlore.dev>
+References: <106001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105838#issuecomment-739334158
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106001#issuecomment-739334310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would create your own iso, following https://nixos.wiki/wiki/Creating_a_NixOS_live_CD:
+Result of `nixpkgs-review pr 106001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-iso-config.nix:
-```
-{config, pkgs, ...}:
-{
-  import = [
-    <nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix>
-  ];
+  1 package built:
 
-  # Rest of your final configuration
-  ....
-}
-```
-then build the image with:
-```
-nix-build '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=iso-config.nix
-```
-that should create an iso image with all of your desired packages already on it
+- qutebrowser
