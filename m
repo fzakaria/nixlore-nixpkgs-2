@@ -1,15 +1,56 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ink: init at 0.5.3
-Date: Sat, 05 Dec 2020 09:58:26 +0000
-Message-ID: <105931.r545574650@nixpkgs.nixlore.dev>
-In-Reply-To: <105931@nixpkgs.nixlore.dev>
-References: <105931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildbot: 2.8.4-> 2.9.2
+Date: Sat, 05 Dec 2020 09:59:02 +0000
+Message-ID: <105935.c739154808@nixpkgs.nixlore.dev>
+In-Reply-To: <105935@nixpkgs.nixlore.dev>
+References: <105935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105931#pullrequestreview-545574650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105935#issuecomment-739154808
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 105935` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages failed to build:
+
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- buildbot-worker (python38Packages.buildbot-worker)
+- python37Packages.buildbot
+- python37Packages.buildbot-full
+- python37Packages.buildbot-ui
+- python37Packages.buildbot-worker
+- python39Packages.buildbot
+- python39Packages.buildbot-full
+- python39Packages.buildbot-ui
+- python39Packages.buildbot-worker
+
+  21 packages built:
+
+- python37Packages.buildbot-pkg
+- python37Packages.buildbot-plugins.console-view
+- python37Packages.buildbot-plugins.grid-view
+- python37Packages.buildbot-plugins.waterfall-view
+- python37Packages.buildbot-plugins.wsgi-dashboards
+- python37Packages.buildbot-plugins.www
+- python37Packages.pypugjs
+- python38Packages.buildbot-pkg
+- python38Packages.buildbot-plugins.console-view
+- python38Packages.buildbot-plugins.grid-view
+- python38Packages.buildbot-plugins.waterfall-view
+- python38Packages.buildbot-plugins.wsgi-dashboards
+- python38Packages.buildbot-plugins.www
+- python38Packages.pypugjs
+- python39Packages.buildbot-pkg
+- python39Packages.buildbot-plugins.console-view
+- python39Packages.buildbot-plugins.grid-view
+- python39Packages.buildbot-plugins.waterfall-view
+- python39Packages.buildbot-plugins.wsgi-dashboards
+- python39Packages.buildbot-plugins.www
+- python39Packages.pypugjs
+
+Tests fail due to darwin sandbox.
