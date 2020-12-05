@@ -1,74 +1,49 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pijul: 1.0.0-alpha.11 -> 1.0.0-alpha.17
-Date: Sat, 05 Dec 2020 14:06:43 +0000
-Message-ID: <105978.patch.8de71d243b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <105978@nixpkgs.nixlore.dev>
-References: <105978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] zoom-us: Update
+Date: Sat, 05 Dec 2020 14:14:20 +0000
+Message-ID: <105979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105978/commits/8de71d243b4ad0e3eb4bfcab4d1755cb4574140d
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105979
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/pijul/default.nix            | 13 +++++--------
- pkgs/top-level/all-packages.nix                     |  4 +---
- 2 files changed, 6 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index bb720df3f27a..0f7e2bc9486c 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -2,8 +2,6 @@
- , fetchCrate
- , rustPlatform
- , pkg-config
--, clang
--, libclang
- , libsodium
- , openssl
- , xxHash
-@@ -15,21 +13,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pijul";
--  version = "1.0.0-alpha.11";
-+  version = "1.0.0-alpha.17";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "1y2xgbzclmk0i98iydmqgvf6acx0v326dmj9j2hiwrld193fc4dx";
-+    sha256 = "03r383fkqx17sb2c0kz71lbn0rdas7nd9yw7ni5fbmrq8rlk9brv";
-   };
- 
--  cargoSha256 = "0i1rr8jg34g4b8i2lvh9gy2rpfa01ma9jpcpyp5zklrzk5f1ksvf";
-+  cargoSha256 = "0dfmldklklax8nb3pry0h80kih1k1idfjgaxinxkk1iflcm3cwqn";
- 
-   cargoBuildFlags = stdenv.lib.optional gitImportSupport "--features=git";
--  LIBCLANG_PATH = "${libclang}/lib";
- 
-   doCheck = false;
--  nativeBuildInputs = [ pkg-config clang ];
--  buildInputs = [ openssl libclang libsodium xxHash zstd ]
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl libsodium xxHash zstd ]
-     ++ (stdenv.lib.optionals gitImportSupport [ libgit2 ])
-     ++ (stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-       CoreServices Security SystemConfiguration
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 953b997f555a..54a0bf08af67 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22822,9 +22822,7 @@ in
- 
-   pig = callPackage ../applications/networking/cluster/pig { };
- 
--  pijul = callPackage ../applications/version-management/pijul {
--    inherit (llvmPackages) clang libclang;
--  };
-+  pijul = callPackage ../applications/version-management/pijul { };
- 
-   ping = callPackage ../applications/networking/ping { };
- 
+Update package - This is not working yet, @danbst @tadfisher  - It segfaults with this in the log:
+```
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+[CZPClientLogMgr::LogClientEnvironment] [MacAddr: ...][client: Linux][OS: NixOS 21.03 (Okapi)][Hardware: CPU Core:4 Frenquency:1.8 G Memory size:15833MB CPU Brand:Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz GPU Brand:][Req ID: ]
+Linux Client Version is 5.4.54779.1115
+QSG_RENDER_LOOP is 
+XDG_CURRENT_DESKTOP = GNOME;   GDMSESSION = gnome
+Client: Breakpad is using Client-Server Mode! client fd = 3
+Error: Send error, 22 Invalid argument
+Error: Send error, 22 Invalid argument
+Error: Send error, 22 Invalid argument
+Graphics Card Info:: 00:02.0 VGA compatible controller: Intel Corporation UHD Graphics 620 (Whiskey Lake) (rev 02)
+Zoom package arch is 64bit, runing OS arch is x86_64
+```
+IDK what to do :(.
+
+However I made the update script act as expected - it needed a change due to how their website changed a bit the format of the version string.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105979
+base-commit: 656888e1ec079e98de5dd0e3b28a29d290ea101d
