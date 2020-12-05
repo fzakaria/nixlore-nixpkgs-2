@@ -1,45 +1,41 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pythonPackages.pypugjs: 5.9.7 -> 5.9.8
-Date: Sat, 05 Dec 2020 00:48:58 +0000
-Message-ID: <105935.patch.16666a717718@nixpkgs.nixlore.dev>
-In-Reply-To: <105935@nixpkgs.nixlore.dev>
-References: <105935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [staging-20.09] mesa bugfix releases
+Date: Sat, 05 Dec 2020 01:18:54 +0000
+Message-ID: <105936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105935/commits/16666a717718bbc64d486d387fe48602f7486c0f
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pypugjs/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+###### Motivation for this change
+A game (Trine 4) has recently been crashing on me. Using a newer mesa bugfix release seems to solve this.
 
-diff --git a/pkgs/development/python-modules/pypugjs/default.nix b/pkgs/development/python-modules/pypugjs/default.nix
-index 9e4e5d1c9935..e6bf3b9211af 100644
---- a/pkgs/development/python-modules/pypugjs/default.nix
-+++ b/pkgs/development/python-modules/pypugjs/default.nix
-@@ -1,17 +1,13 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, fetchpatch, six, chardet, nose
-+{ stdenv, buildPythonPackage, fetchPypi, fetchpatch, six, chardet, nose
- , django, jinja2, tornado, pyramid, pyramid_mako, Mako }:
- 
- buildPythonPackage rec {
-   pname = "pypugjs";
--  version = "5.9.7";
-+  version = "5.9.8";
- 
--  # PyPI source tarball is missing files
--  # https://github.com/kakulukia/pypugjs/issues/68
--  src = fetchFromGitHub {
--    owner = "kakulukia";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1wvl0n5c3xpani5yn1740f9yd72pjcqg7zy7sj4553m0mlwj9pvc";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1iy8k56rbslxcylhamdik2bd6gqqirrix55mrdn29zz9gl6vg1xi";
-   };
- 
-   propagatedBuildInputs = [ six chardet ];
+The last commit isn't a cherry-pick, because 20.1.10 was never on master, as it went to 20.2.x after 20.1.9.
+
+Release notes:
+- https://docs.mesa3d.org/relnotes/20.1.8.html
+- https://docs.mesa3d.org/relnotes/20.1.9.html
+- https://docs.mesa3d.org/relnotes/20.1.10.html
+
+cc @vcunat @primeos
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105936
+base-commit: c344ece6b8bd9b1bf54eeaa0803f7527053b6030
