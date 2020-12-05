@@ -1,41 +1,41 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging-20.09] mesa bugfix releases
-Date: Sat, 05 Dec 2020 01:18:54 +0000
-Message-ID: <105936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mesa: 20.1.7 -> 20.1.8 (#98154)
+Date: Sat, 05 Dec 2020 01:18:55 +0000
+Message-ID: <105936.patch.2d25971e5eed@nixpkgs.nixlore.dev>
+In-Reply-To: <105936@nixpkgs.nixlore.dev>
+References: <105936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936/commits/2d25971e5eed12b3d8379f7a6a928fedcad51a75
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A game (Trine 4) has recently been crashing on me. Using a newer mesa bugfix release seems to solve this.
-
-The last commit isn't a cherry-pick, because 20.1.10 was never on master, as it went to 20.2.x after 20.1.9.
-
-Release notes:
-- https://docs.mesa3d.org/relnotes/20.1.8.html
-- https://docs.mesa3d.org/relnotes/20.1.9.html
-- https://docs.mesa3d.org/relnotes/20.1.10.html
-
-cc @vcunat @primeos
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6343fb95c6c8db6504689caebfd9957165c96102)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105936
-base-commit: c344ece6b8bd9b1bf54eeaa0803f7527053b6030
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index cf452fded14e..afa8353681df 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -31,7 +31,7 @@ with stdenv.lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "20.1.7";
++  version = "20.1.8";
+   branch  = versions.major version;
+ in
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "1252mgwiy05nz8mm4gjkzmnjfvdz5yv1shnsr837cdnan86dvsad";
++    sha256 = "0qdrk74fsd6il6xpiqfd5s6yj4jmy4a6zhfclg2sxjppjha3a8fz";
+   };
+ 
+   prePatch = "patchShebangs .";
