@@ -1,15 +1,23 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] Plasma 5.20
-Date: Sat, 05 Dec 2020 00:12:16 +0000
-Message-ID: <104810.c739085925@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2020 01:47:29 +0000
+Message-ID: <104810.c739103938@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-739085925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-739103938
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code changes look alright to me. I'll start building this tonight so I can test in the morning.
+I'm getting this error from `kapidox` now:
+```
+build flags: -j8 -l8 SHELL=/nix/store/avpb88nl8gx2ghfj6w704b5sfzldn8rn-bash-4.4-p23>
+Scanning dependencies of target build
+Traceback (most recent call last):
+  File "setup.py", line 4, in <module>
+    from setuptools import setup
+ImportError: No module named setuptools
+```
