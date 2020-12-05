@@ -1,19 +1,29 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo-geth: 2020.11.04 -> 2020.12.01
-Date: Sat, 05 Dec 2020 10:29:53 +0000
-Message-ID: <105950.c739183210@nixpkgs.nixlore.dev>
-In-Reply-To: <105950@nixpkgs.nixlore.dev>
-References: <105950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osx-cpu-temp: Init at 1.0
+Date: Sat, 05 Dec 2020 10:30:21 +0000
+Message-ID: <105938.rc536660865@nixpkgs.nixlore.dev>
+In-Reply-To: <105938.patch.9fbe8cc64b0b@nixpkgs.nixlore.dev>
+References: <105938@nixpkgs.nixlore.dev> <105938.patch.9fbe8cc64b0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105950#issuecomment-739183210
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105938#discussion_r536660865
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/darwin/osx-cpu-temp/default.nix b/pkgs/os-specific/darwin/osx-cpu-temp/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    sha256 = "1nlibgr55bpln6jbdf8vqcp0fj9zv9343vflb7s9w0yh33fsbg9d";
+> +  };
+> +
+> +  buildInputs = [ darwin.IOKit ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./${pname} $out/bin
 
-  1 package built:
-
-- turbo-geth
+```suggestion
+    cp osx-cpu-temp $out/bin
+```
