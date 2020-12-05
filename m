@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio: update androidStudioPackages.{beta,dev,canary}
-Date: Sat, 05 Dec 2020 16:13:52 +0000
-Message-ID: <105994.c739315838@nixpkgs.nixlore.dev>
-In-Reply-To: <105994@nixpkgs.nixlore.dev>
-References: <105994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: 4.0.5 -> 4.0.6
+Date: Sat, 05 Dec 2020 16:15:51 +0000
+Message-ID: <105993.c739316074@nixpkgs.nixlore.dev>
+In-Reply-To: <105993@nixpkgs.nixlore.dev>
+References: <105993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105994#issuecomment-739315838
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105993#issuecomment-739316074
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested both versions by building a large application and running it in the emulator.
+Result of `nixpkgs-review pr 105993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- electrum
