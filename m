@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoctor: add revealjs support
-Date: Sat, 05 Dec 2020 14:20:36 +0000
-Message-ID: <104404.merged.1607178036@nixpkgs.nixlore.dev>
-In-Reply-To: <104404@nixpkgs.nixlore.dev>
-References: <104404@nixpkgs.nixlore.dev>
+Subject: Re: gst-plugins-good-1.18.0 does not build aarch64-linux
+Date: Sat, 05 Dec 2020 16:34:07 +0000
+Message-ID: <104099.closed.1607186047@nixpkgs.nixlore.dev>
+In-Reply-To: <104099@nixpkgs.nixlore.dev>
+References: <104099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104404
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104099
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8f13d3cadac4dd7f4dc147c5ee59d119efb3ddf5.
+Closed.
