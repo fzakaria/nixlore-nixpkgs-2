@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Startx improvements
-Date: Sat, 05 Dec 2020 07:10:55 +0000
-Message-ID: <100774.rc536532921@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2020 08:57:38 +0000
+Message-ID: <100774.rc536576873@nixpkgs.nixlore.dev>
 In-Reply-To: <100774.rc536405287@nixpkgs.nixlore.dev>
 References: <100774@nixpkgs.nixlore.dev> <100774.rc536405287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#discussion_r536532921
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#discussion_r536576873
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          outputs = [ "out" "dev" ];
 > +        patches = [ ./dont-create-logdir.patch ];
 
-The commit message has a rather lengthy explanation already, I didn't want to bloat the code.
-
-`dont-create-logdir-during-build` would be a better name for the patch though.
+Yes, the commit message is very helpful. But its even nicer to have the "why" at a glance, without having to dig into it. It doesn't have to go into any detail, just `# the default logdir is outside the nix store and will not be accessible`.
