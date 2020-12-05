@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
-Date: Sat, 05 Dec 2020 16:40:49 +0000
-Message-ID: <105846.c739318817@nixpkgs.nixlore.dev>
-In-Reply-To: <105846@nixpkgs.nixlore.dev>
-References: <105846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-studio: update androidStudioPackages.{beta,dev,canary}
+Date: Sat, 05 Dec 2020 16:43:15 +0000
+Message-ID: <105994.c739319119@nixpkgs.nixlore.dev>
+In-Reply-To: <105994@nixpkgs.nixlore.dev>
+References: <105994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739318817
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105994#issuecomment-739319119
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rb2k If you use commit messagess like `packagename: 1.2.3 -> 4.5.6`, then the ofborg CI will automatically try to build your changes without manual action.
+@primeos
