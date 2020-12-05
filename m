@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcadapter-oc-kmod: init at 1.4
-Date: Sat, 05 Dec 2020 19:44:36 +0000
-Message-ID: <105899.merged.1607197476@nixpkgs.nixlore.dev>
-In-Reply-To: <105899@nixpkgs.nixlore.dev>
-References: <105899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixjson: init at 1.1.1
+Date: Sat, 05 Dec 2020 19:44:39 +0000
+Message-ID: <106004.rc536880534@nixpkgs.nixlore.dev>
+In-Reply-To: <106004.rc536877498@nixpkgs.nixlore.dev>
+References: <106004@nixpkgs.nixlore.dev> <106004.rc536877498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105899
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106004#discussion_r536880534
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23aedbe4e35b69bb3373373decb6038fffb6adca.
+> diff --git a/pkgs/development/node-packages/composition.nix b/pkgs/development/node-packages/composition.nix
+> @@ -6,12 +6,12 @@
+> [...]
+>      libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
+>    };
+>  in
+>  import ./node-packages.nix {
+>    inherit (pkgs) fetchurl fetchgit;
+>    inherit nodeEnv;
+> -}
+> +}
+
+Done.
