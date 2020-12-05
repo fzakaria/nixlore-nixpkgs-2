@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_featureserv: 1.1.1 -> 1.2.0
-Date: Sat, 05 Dec 2020 05:38:27 +0000
-Message-ID: <105911.merged.1607146707@nixpkgs.nixlore.dev>
-In-Reply-To: <105911@nixpkgs.nixlore.dev>
-References: <105911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix firefox wrapper
+Date: Sat, 05 Dec 2020 05:49:06 +0000
+Message-ID: <105796.rc536521172@nixpkgs.nixlore.dev>
+In-Reply-To: <105796.rc536397384@nixpkgs.nixlore.dev>
+References: <105796@nixpkgs.nixlore.dev> <105796.rc536397384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105911
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105796#discussion_r536521172
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ba8820008a9fc767377bbc5f67bf85aee514bee.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -100,19 +100,21 @@ let
+> [...]
+> +        policies = lib.optionalAttrs usesNixExtensions  {
+>            DisableAppUpdate = true;
+>          } //
+> -        {
+> +        lib.optionalAttrs usesNixExtensions {
+>            ExtensionSettings = {
+>              "*" = {
+>                  blocked_install_message = "You can't have manual extension mixed with nix extensions";
+
+@kevincox can you make a PR?
