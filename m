@@ -1,17 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.1 -> 1.16.2
-Date: Sat, 05 Dec 2020 16:36:57 +0000
-Message-ID: <105973.c739318367@nixpkgs.nixlore.dev>
-In-Reply-To: <105973@nixpkgs.nixlore.dev>
-References: <105973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.essence-of-live-coding: Fix dependency
+Date: Sat, 05 Dec 2020 16:38:53 +0000
+Message-ID: <105996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105973#issuecomment-739318367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105996
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw: I actually tweaked the `update.sh` script locally to run a `git checkout node.nix` after `node2nix` is invoked, as it was generating an invalid `node.nix`. The newly generated one was passing `utillinux` instead of `util-linux` to a downstream derivation.
+###### Motivation for this change
 
-Yeah, that was the reason why I didn't update z2m to 1.16.2 already. Created an upstream issue over at https://github.com/svanderburg/node2nix/issues/213.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/marvin opt-in
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105996
+base-commit: 700405084c7eaa09a9133b0d633f0b217e0122f1
