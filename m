@@ -1,40 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.0.7 -> 1.0.8
-Date: Sat, 05 Dec 2020 13:12:05 +0000
-Message-ID: <105971.patch.a8d0bda27fb2@nixpkgs.nixlore.dev>
-In-Reply-To: <105971@nixpkgs.nixlore.dev>
-References: <105971@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build darwin packages depending on SkyLight private framework on Big Sur
+Date: Sat, 05 Dec 2020 13:20:54 +0000
+Message-ID: <105964.c739250347@nixpkgs.nixlore.dev>
+In-Reply-To: <105964@nixpkgs.nixlore.dev>
+References: <105964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105971/commits/a8d0bda27fb2414c2556f2d5f4011a89e9f92a88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105964#issuecomment-739250347
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The actual libraries of frameworks are no longer present on macOS 11.0 so linking against `/System/Library` directly doesn't work anymore. As a replacement tbd metadata files are used for linking now, you can find the definitions we generated for 10.12 here https://github.com/NixOS/darwin-stubs.
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 53b89a072247..fb8e2508294a 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -11,14 +11,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "0rxk6dsbn960ikmp6f8a98g3dlibzfy9gcbdina37403kxv8bs6v";
-+    sha256 = "06881c8qnh917y2mn5q5qlf86idz17xi2dapsad3m1zbdr53c25j";
-   };
- 
--  cargoSha256 = "14fc53xl8f19z8cjrgn6qafiymgirmsin2nzh4i3qprmcc52all8";
-+  cargoSha256 = "1k5qm4h028172r7i2pz5l8886qviy7ni83qxn10a8d5hsgalarvx";
- 
-   nativeBuildInputs = [
-     makeWrapper
+I suspect that either this is a framework not present on 10.12, which means we don't have a stub for it. Or it's not included in the generation scripts (see https://github.com/NixOS/darwin-stubs/pull/2).
