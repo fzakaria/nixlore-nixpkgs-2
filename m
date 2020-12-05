@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuplot: 5.4.0 -> 5.4.1
-Date: Sat, 05 Dec 2020 18:26:43 +0000
-Message-ID: <106009.patch.3313a5a347b5@nixpkgs.nixlore.dev>
-In-Reply-To: <106009@nixpkgs.nixlore.dev>
-References: <106009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] slurm: 19.05.7.1 -> 19.05.8.1
+Date: Sat, 05 Dec 2020 18:29:38 +0000
+Message-ID: <105995.c739331610@nixpkgs.nixlore.dev>
+In-Reply-To: <105995@nixpkgs.nixlore.dev>
+References: <105995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106009/commits/3313a5a347b5308f1554d43ac806df76b24b52fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105995#issuecomment-739331610
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gnuplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
-index ce2a87981e72..26dec6d42c8c 100644
---- a/pkgs/tools/graphics/gnuplot/default.nix
-+++ b/pkgs/tools/graphics/gnuplot/default.nix
-@@ -20,11 +20,11 @@ let
- in
- (if withQt then mkDerivation else stdenv.mkDerivation) rec {
-   pname = "gnuplot";
--  version = "5.4.0";
-+  version = "5.4.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gnuplot/${pname}-${version}.tar.gz";
--    sha256 = "0iwwliq5a6qcawbpxk4d7l17fpkq9xxcz05kwblx37rr7bq84h7b";
-+    sha256 = "03jrqs5lvxmbbz2c4g17dn2hrxqwd3hfadk9q8wbkbkyas2h8sbb";
-   };
- 
-   nativeBuildInputs = [ makeWrapper pkgconfig texinfo ] ++ lib.optional withQt qttools;
+@GrahamcOfBorg test slurm
