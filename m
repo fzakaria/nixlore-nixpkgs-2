@@ -1,27 +1,18 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.1 -> 1.16.2
-Date: Sat, 05 Dec 2020 16:43:21 +0000
-Message-ID: <105973.rc536820375@nixpkgs.nixlore.dev>
-In-Reply-To: <105973.rc536785698@nixpkgs.nixlore.dev>
-References: <105973@nixpkgs.nixlore.dev> <105973.rc536785698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
+Date: Sat, 05 Dec 2020 16:44:46 +0000
+Message-ID: <105846.c739319314@nixpkgs.nixlore.dev>
+In-Reply-To: <105846@nixpkgs.nixlore.dev>
+References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105973#discussion_r536820375
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739319314
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-> @@ -3,14 +3,15 @@ let
-> [...]
->    postInstall = ''
->      sed -i '1s;^;#!/usr/bin/env node\n;' $out/lib/node_modules/zigbee2mqtt/index.js
-> -    chmod +x $out/lib/node_modules/zigbee2mqtt/index.js
-> +    chmod +x $out/lib/node_modules/zigbee2mqtt/cli.js
-> +    rm -rf $out/bin
->      mkdir $out/bin
-> -    ln -s $out/lib/node_modules/zigbee2mqtt/index.js $out/bin/zigbee2mqtt
-> +    ln -s $out/lib/node_modules/zigbee2mqtt/cli.js $out/bin/zigbee2mqtt
+> @rb2k If you use commit messagess like `packagename: 1.2.3 -> 4.5.6`, then the ofborg CI will automatically try to build your changes without manual action.
 
-Good point. I [removed the `postInstall` completely](https://github.com/NixOS/nixpkgs/commit/b1776410b3c7ccaa6a3476e1bc5ea87cb4312882) and the NixOS test is running just fine.
+Thanks for the heads up, I'm still new to the nixpkgs review workflow  :)
+Should I change and force push or do you think it's fine to leave it as is for now?
