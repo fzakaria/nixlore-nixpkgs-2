@@ -1,37 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/6]_ocamlPackages.alcotest:_1.0.1_=E2=86=92_1.2.3?=
-Date: Sat, 05 Dec 2020 21:16:08 +0000
-Message-ID: <106020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ocamlPackages.mirage-time: use Dune 2
+Date: Sat, 05 Dec 2020 21:16:09 +0000
+Message-ID: <106020.patch.022c23ae4960@nixpkgs.nixlore.dev>
+In-Reply-To: <106020@nixpkgs.nixlore.dev>
+References: <106020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106020/commits/022c23ae4960979c42cb619a022de384a3b7a0f6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes & improvements: https://github.com/mirage/alcotest/releases
-
-Use Dune 2.
-
-cc maintainers @ericbmerritt (`alcotest`), @sternenseemann (`mirage-time`). 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106020
-base-commit: cf7475d2061ac3ada4b226571a4a1bb91420b578
+ pkgs/development/ocaml-modules/mirage-time/default.nix | 2 ++
+ pkgs/development/ocaml-modules/mirage-time/unix.nix    | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/mirage-time/default.nix b/pkgs/development/ocaml-modules/mirage-time/default.nix
+index b98fd3b6279c..2e91bda61d6b 100644
+--- a/pkgs/development/ocaml-modules/mirage-time/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-time/default.nix
+@@ -6,6 +6,8 @@ buildDunePackage rec {
+   pname = "mirage-time";
+   version = "2.0.1";
+ 
++  useDune2 = true;
++
+   src = fetchurl {
+     url = "https://github.com/mirage/mirage-time/releases/download/v${version}/mirage-time-v${version}.tbz";
+     sha256 = "1w6mm4g7fc19cs0ncs0s9fsnb1k1s04qqzs9bsqvq8ngsb90cbh0";
+diff --git a/pkgs/development/ocaml-modules/mirage-time/unix.nix b/pkgs/development/ocaml-modules/mirage-time/unix.nix
+index da5326bc0751..c19ca30fe024 100644
+--- a/pkgs/development/ocaml-modules/mirage-time/unix.nix
++++ b/pkgs/development/ocaml-modules/mirage-time/unix.nix
+@@ -3,7 +3,7 @@
+ buildDunePackage {
+   pname = "mirage-time-unix";
+ 
+-  inherit (mirage-time) src version minimumOCamlVersion;
++  inherit (mirage-time) src useDune2 version minimumOCamlVersion;
+ 
+   propagatedBuildInputs = [ mirage-time ocaml_lwt duration ];
+ 
