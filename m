@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-color-manager: 3.32.0 -> 3.36.0
-Date: Tue, 01 Dec 2020 08:31:52 +0000
-Message-ID: <95784.closed.1606811512@nixpkgs.nixlore.dev>
-In-Reply-To: <95784@nixpkgs.nixlore.dev>
-References: <95784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyrsa: 3.0.0 -> 3.0.8
+Date: Sat, 05 Dec 2020 20:45:48 +0000
+Message-ID: <96047.c739413806@nixpkgs.nixlore.dev>
+In-Reply-To: <96047@nixpkgs.nixlore.dev>
+References: <96047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95784
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96047#issuecomment-739413806
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/393
