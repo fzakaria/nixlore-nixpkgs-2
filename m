@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.1.3 -> 2.1.7
-Date: Sat, 05 Dec 2020 19:13:38 +0000
-Message-ID: <105909.merged.1607195618@nixpkgs.nixlore.dev>
-In-Reply-To: <105909@nixpkgs.nixlore.dev>
-References: <105909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxinator: 2.0.1 -> 2.0.2
+Date: Sat, 05 Dec 2020 19:18:25 +0000
+Message-ID: <105898.c739338436@nixpkgs.nixlore.dev>
+In-Reply-To: <105898@nixpkgs.nixlore.dev>
+References: <105898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105898#issuecomment-739338436
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcb78bd91fb3532b94b76e5d54dac1c101612218.
+Result of `nixpkgs-review pr 105898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tmuxinator
