@@ -1,36 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.libusb1: 1.8.1 -> 1.9
-Date: Sat, 05 Dec 2020 20:21:30 +0000
-Message-ID: <106016.patch.c48d3c9f509c@nixpkgs.nixlore.dev>
-In-Reply-To: <106016@nixpkgs.nixlore.dev>
-References: <106016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snowmachine: init at 1.0.1
+Date: Sat, 05 Dec 2020 20:21:59 +0000
+Message-ID: <105895.c739402844@nixpkgs.nixlore.dev>
+In-Reply-To: <105895@nixpkgs.nixlore.dev>
+References: <105895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106016/commits/c48d3c9f509cf1aa958798cdb943d3b8d2ac3abe
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105895#issuecomment-739402844
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libusb1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> +1 I added the LICENSE and the project is tested / works on MacOS as well if that matters (also works on windows). I'm not a license expert by any means, if there is a LICENSE you prefer thats better let me know. It was my understanding that BSD was the nicest/easiest to work with so I marked that as the one
 
-diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
-index 25c092200e7b..c12888b3a8cf 100644
---- a/pkgs/development/python-modules/libusb1/default.nix
-+++ b/pkgs/development/python-modules/libusb1/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "libusb1";
--  version = "1.8.1";
-+  version = "1.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a8301a7e11ae44a03a46efc740022f8598ed55b6448b14ba68a63954ef18a240";
-+    sha256 = "sha256:0l7vj04xm0i5ikxjdqrr5939q7amh0hfp0fqifkcvyjv9fvhyz65";
+That's great! License is definitely your choice.
+
+The only issue I had was understanding which version of the BSD license. Thank you for clarifying and closing https://github.com/sontek/snowmachine/issues/11 😄
+
+I just pushed `ac13939af3e159a2b5836fd33dd7231d4572602f2` to update the license to `bsd3`:
+```diff
+diff --git a/pkgs/applications/snowmachine/default.nix b/pkgs/applications/snowmachine/default.nix
+index 878d1f494f3..d34f46d7d0d 100644
+--- a/pkgs/applications/snowmachine/default.nix
++++ b/pkgs/applications/snowmachine/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A python script that will make your terminal snow";
+     homepage = "http://github.com/sontek/snowmachine";
+-    license = with licenses; [ unfree ];
++    license = with licenses; [ bsd3 ];
+     maintainers = with maintainers; [ djanatyn ];
    };
- 
-   postPatch = ''
+ }
+```
