@@ -1,23 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pass-import: 2.6 -> 3.1
-Date: Sat, 05 Dec 2020 18:51:09 +0000
-Message-ID: <105919.c739334082@nixpkgs.nixlore.dev>
-In-Reply-To: <105919@nixpkgs.nixlore.dev>
-References: <105919@nixpkgs.nixlore.dev>
+Subject: Re: Install from live cd media
+Date: Sat, 05 Dec 2020 18:51:50 +0000
+Message-ID: <105838.c739334158@nixpkgs.nixlore.dev>
+In-Reply-To: <105838@nixpkgs.nixlore.dev>
+References: <105838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105919#issuecomment-739334082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105838#issuecomment-739334158
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105919` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I would create your own iso, following https://nixos.wiki/wiki/Creating_a_NixOS_live_CD:
 
-  1 package marked as broken and skipped:
+iso-config.nix:
+```
+{config, pkgs, ...}:
+{
+  import = [
+    <nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix>
+  ];
 
-- krunner-pass
-
-  1 package built:
-
-- passExtensions.pass-import
+  # Rest of your final configuration
+  ....
+}
+```
+then build the image with:
+```
+nix-build '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=iso-config.nix
+```
+that should create an iso image with all of your desired packages already on it
