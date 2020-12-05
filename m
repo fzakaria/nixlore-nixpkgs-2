@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero 0.17.1.3 -> 0.17.1.5
-Date: Sat, 05 Dec 2020 22:50:20 +0000
-Message-ID: <106010.c739426726@nixpkgs.nixlore.dev>
-In-Reply-To: <106010@nixpkgs.nixlore.dev>
-References: <106010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openssh: Fix EOF: command not found
+Date: Sat, 05 Dec 2020 22:50:38 +0000
+Message-ID: <106019.c739426747@nixpkgs.nixlore.dev>
+In-Reply-To: <106019@nixpkgs.nixlore.dev>
+References: <106019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106010#issuecomment-739426726
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106019#issuecomment-739426747
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106010` [1](https://github.com/Mic92/nixpkgs-review) on darwin
-
-  1 package marked as broken and skipped:
-
-- monero-gui
-
-  1 package built:
-
-- monero
+I think this should target `staging-20.09` due to volume of rebuilds
