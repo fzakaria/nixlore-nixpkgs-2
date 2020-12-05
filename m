@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.14.0 -> 1.14.1
-Date: Sat, 05 Dec 2020 18:53:02 +0000
-Message-ID: <106001.c739334310@nixpkgs.nixlore.dev>
-In-Reply-To: <106001@nixpkgs.nixlore.dev>
-References: <106001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: support multiple `cargo` invocations
+Date: Sat, 05 Dec 2020 18:54:50 +0000
+Message-ID: <105825.c739334521@nixpkgs.nixlore.dev>
+In-Reply-To: <105825@nixpkgs.nixlore.dev>
+References: <105825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106001#issuecomment-739334310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105825#issuecomment-739334521
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- qutebrowser
+I see. Just so we can test, can you name a crate/project where this is needed?
