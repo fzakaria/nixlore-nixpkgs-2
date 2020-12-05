@@ -1,48 +1,31 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pdfarranger: don't wrap twice
-Date: Sat, 05 Dec 2020 14:04:51 +0000
-Message-ID: <105977.patch.19b0f5099817@nixpkgs.nixlore.dev>
-In-Reply-To: <105977@nixpkgs.nixlore.dev>
-References: <105977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijul: 1.0.0-alpha.11 -> 1.0.0-alpha.17
+Date: Sat, 05 Dec 2020 14:06:42 +0000
+Message-ID: <105978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105977/commits/19b0f5099817bd79a2dc000a877b4f4b426c802c
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105978
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pdfarranger/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
-index 8ac7e2d8394b..8c8413b2ce60 100644
---- a/pkgs/applications/misc/pdfarranger/default.nix
-+++ b/pkgs/applications/misc/pdfarranger/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, lib
--, wrapGAppsHook, intltool, qpdf
-+, wrapGAppsHook, intltool
- , python3Packages, gtk3, poppler_gi
- }:
- 
-@@ -22,7 +22,6 @@ python3Packages.buildPythonApplication rec {
- 
-   buildInputs = [
-     gtk3 poppler_gi
--    qpdf
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -34,6 +33,10 @@ python3Packages.buildPythonApplication rec {
- 
-   # incompatible with wrapGAppsHook
-   strictDeps = false;
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
- 
-   doCheck = false; # no tests
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105978
+base-commit: a6e78f015cda426447ee0771377c4a810d366988
