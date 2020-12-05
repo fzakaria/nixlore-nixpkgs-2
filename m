@@ -1,21 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
-Date: Sat, 05 Dec 2020 16:46:28 +0000
-Message-ID: <105846.r545600333@nixpkgs.nixlore.dev>
-In-Reply-To: <105846@nixpkgs.nixlore.dev>
-References: <105846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabba: easy access to various JDK versions
+Date: Sat, 05 Dec 2020 16:47:33 +0000
+Message-ID: <105924.c739319668@nixpkgs.nixlore.dev>
+In-Reply-To: <105924@nixpkgs.nixlore.dev>
+References: <105924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#pullrequestreview-545600333
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105924#issuecomment-739319668
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-OK, ofborg is happy with the update.
-
-Please update the commit messages accordingly (example: https://github.com/NixOS/nixpkgs/commit/b949937fd19a377c904f2dbe602745a9ad6060ec), then this should be merged.
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+I think https://lazamar.co.uk/nix-versions/?channel=nixpkgs-unstable&package=openjdk already achieves something pretty close to what you want here. Obviously we can't go back in time to add versions that were missed, but over time it should get better.  I don't think it makes sense to keep all these versions at the tip of nixpkgs forever.
