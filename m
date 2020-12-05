@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firejail: allow to pass options to firejail
-Date: Fri, 04 Dec 2020 08:00:16 +0000
-Message-ID: <103813.merged.1607068816@nixpkgs.nixlore.dev>
-In-Reply-To: <103813@nixpkgs.nixlore.dev>
-References: <103813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: add integration tests for terminal emulators
+Date: Sat, 05 Dec 2020 03:19:08 +0000
+Message-ID: <103733.c739115185@nixpkgs.nixlore.dev>
+In-Reply-To: <103733@nixpkgs.nixlore.dev>
+References: <103733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103813
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733#issuecomment-739115185
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80e0a208926ac31d15327210e65f7980d6b08809.
+This is a cool idea! I don't feel comfortable reviewing the entire pull request, but for my part: the changes to Konsole look good! :+1:
