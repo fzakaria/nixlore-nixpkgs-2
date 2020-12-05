@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: 5.4.0 -> 5.4.1
-Date: Sat, 05 Dec 2020 22:44:51 +0000
-Message-ID: <106009.merged.1607208291@nixpkgs.nixlore.dev>
-In-Reply-To: <106009@nixpkgs.nixlore.dev>
-References: <106009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-air-control-exporter: init at 0.1.4
+Date: Sat, 05 Dec 2020 22:48:27 +0000
+Message-ID: <105966.c739426576@nixpkgs.nixlore.dev>
+In-Reply-To: <105966@nixpkgs.nixlore.dev>
+References: <105966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106009
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105966#issuecomment-739426576
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9c2b8356863e5db31833d11c2a7f34683aed51c7.
+> > If this is a Prometheus exporter, please add a NixOS module for it.
+> 
+> Good point! Would it be okay if I add it in a separate pull request?
+
+Sure :)
