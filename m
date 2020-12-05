@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add integration tests for terminal emulators
-Date: Sat, 05 Dec 2020 03:19:08 +0000
-Message-ID: <103733.c739115185@nixpkgs.nixlore.dev>
-In-Reply-To: <103733@nixpkgs.nixlore.dev>
-References: <103733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils, findutils, gnutls: fix build on 32-bit ARM
+Date: Sat, 05 Dec 2020 16:00:28 +0000
+Message-ID: <103925.c739314275@nixpkgs.nixlore.dev>
+In-Reply-To: <103925@nixpkgs.nixlore.dev>
+References: <103925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733#issuecomment-739115185
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925#issuecomment-739314275
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a cool idea! I don't feel comfortable reviewing the entire pull request, but for my part: the changes to Konsole look good! :+1:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/294
