@@ -1,67 +1,37 @@
 From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] element-desktop: 1.7.7 -> 1.7.8
-Date: Sun, 06 Dec 2020 12:52:30 +0000
-Message-ID: <106061.patch.151e1aa066b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] element-web: 1.7.7 -> 1.7.8
+Date: Sun, 06 Dec 2020 12:52:31 +0000
+Message-ID: <106061.patch.b7b36a2fbe8d@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/151e1aa066b9ee20b0c2dd7f10e359f246f56d69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b7b36a2fbe8d59133daf8fc1a4bbda6e942e7fc5
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0bf368d3397455ee913f0eebbba6179a1485c220)
+(cherry picked from commit f10049cef320f684c5e2677ac9ec6afaf74e4dfe)
 ---
- .../instant-messengers/element/element-desktop-package.json | 6 +++---
- .../instant-messengers/element/element-desktop.nix          | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 8d2632420f75..25685916cae2 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "src/electron-main.js",
--  "version": "1.7.7",
-+  "version": "1.7.8",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-@@ -56,12 +56,12 @@
-     "tar": "^6.0.1"
-   },
-   "hakDependencies": {
--    "matrix-seshat": "^2.1.0",
-+    "matrix-seshat": "^2.1.1",
-     "keytar": "^5.6.0"
-   },
-   "build": {
-     "appId": "im.riot.app",
--    "electronVersion": "9.1.2",
-+    "electronVersion": "10.1.1",
-     "files": [
-       "package.json",
-       {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index d860c6dd72cf..65dead2d962c 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index 701f64e9d487..c5f9125d4581 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -36,11 +36,11 @@ let
  
- let
-   executableName = "element-desktop";
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
 -  version = "1.7.7";
 +  version = "1.7.8";
-   src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-desktop";
-     rev = "v${version}";
--    sha256 = "1h3v3d41ykgwn397nhm9zaqgf3n69zh592sjzrprvk1gsn5kj5h2";
-+    sha256 = "04pfx8knixwlz6s7yxcbff6hpyq75hd4wyj9npil6pcmkxglns5l";
-   };
-   electron = electron_8;
  
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "1hly102725qh4xjggxv85w1hyq26mhkgj3y6s76yar7i3smj6kpw";
++    sha256 = "1ss5hf4vbr1gr4x3js9blv85fzy8asa1s2gv3rds8aiqnia83alf";
+   };
+ 
+   installPhase = ''
