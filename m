@@ -1,41 +1,51 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bolt: Disable atime tests
-Date: Sun, 06 Dec 2020 22:59:02 +0000
-Message-ID: <106113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bolt: Disable atime tests
+Date: Sun, 06 Dec 2020 22:59:03 +0000
+Message-ID: <106113.patch.b94328cee88e@nixpkgs.nixlore.dev>
+In-Reply-To: <106113@nixpkgs.nixlore.dev>
+References: <106113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106113/commits/b94328cee88e0f04b553421b3e828aed5c591500
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unblock nixos-unstable.
-
-Fixes #104429
-
-Upstream PR https://gitlab.freedesktop.org/bolt/bolt/-/merge_requests/239
-
-> Access time is not always supported, so support for it is best-effort.
-We disable such assertions so bolt can be unit tested on systems that have
-"noatime" configured to speed up the filesystem.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106113
-base-commit: 30526f59a11838a45af8031c90ebf818aa74225e
+ pkgs/os-specific/linux/bolt/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
+index 8bd442843b19..1508125695e7 100644
+--- a/pkgs/os-specific/linux/bolt/default.nix
++++ b/pkgs/os-specific/linux/bolt/default.nix
+@@ -3,6 +3,7 @@
+ , ninja
+ , pkgconfig
+ , fetchFromGitLab
++, fetchpatch
+ , python3
+ , umockdev
+ , gobject-introspection
+@@ -60,8 +61,18 @@ stdenv.mkDerivation rec {
+       (p: [ p.pygobject3 p.dbus-python p.python-dbusmock ]))
+   ];
+ 
+-  # meson install tries to create /var/lib/boltd
+-  patches = [ ./0001-skip-mkdir.patch ];
++  patches = [
++    # meson install tries to create /var/lib/boltd
++    ./0001-skip-mkdir.patch
++
++    # https://github.com/NixOS/nixpkgs/issues/104429
++    # Upstream issue: https://gitlab.freedesktop.org/bolt/bolt/-/issues/167
++    (fetchpatch {
++      name = "disable-atime-tests.diff";
++      url = "https://gitlab.freedesktop.org/roberth/bolt/-/commit/1f672a7de2ebc4dd51590bb90f3b873a8ac0f4e6.diff";
++      sha256 = "134f5s6kjqs6612pwq5pm1miy58crn1kxbyyqhzjnzmf9m57fnc8";
++    })
++    ];
+ 
+   postPatch = ''
+     patchShebangs scripts tests
