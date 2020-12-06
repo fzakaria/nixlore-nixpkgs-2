@@ -1,50 +1,53 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/ihatemoney: run uwsgi emperor as normal user
-Date: Sun, 06 Dec 2020 17:47:14 +0000
-Message-ID: <106082.patch.5597f6ded8bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/docs: add uWSGI changes to the relase notes
+Date: Sun, 06 Dec 2020 17:47:15 +0000
+Message-ID: <106082.patch.3a17a9b05eec@nixpkgs.nixlore.dev>
 In-Reply-To: <106082@nixpkgs.nixlore.dev>
 References: <106082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082/commits/5597f6ded8bf15a1b51dc717a9bf4611abf3435a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082/commits/3a17a9b05eec0189d82ebb84f327f386727474cd
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/ihatemoney/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/doc/manual/release-notes/rl-2103.xml | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/ihatemoney/default.nix b/nixos/modules/services/web-apps/ihatemoney/default.nix
-index 68769ac8c031..b4987fa4702c 100644
---- a/nixos/modules/services/web-apps/ihatemoney/default.nix
-+++ b/nixos/modules/services/web-apps/ihatemoney/default.nix
-@@ -44,7 +44,7 @@ let
- in
-   {
-     options.services.ihatemoney = {
--      enable = mkEnableOption "ihatemoney webapp. Note that this will set uwsgi to emperor mode running as root";
-+      enable = mkEnableOption "ihatemoney webapp. Note that this will set uwsgi to emperor mode";
-       backend = mkOption {
-         type = types.enum [ "sqlite" "postgresql" ];
-         default = "sqlite";
-@@ -116,16 +116,13 @@ in
-       services.uwsgi = {
-         enable = true;
-         plugins = [ "python3" ];
--        # the vassal needs to be able to setuid
--        user = "root";
--        group = "root";
-         instance = {
-           type = "emperor";
-           vassals.ihatemoney = {
-             type = "normal";
-             strict = true;
--            uid = user;
--            gid = group;
-+            immediate-uid = user;
-+            immediate-gid = group;
-             # apparently flask uses threads: https://github.com/spiral-project/ihatemoney/commit/c7815e48781b6d3a457eaff1808d179402558f8c
-             enable-threads = true;
-             module = "wsgi:application";
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index 05daca1d710c..68d98ffad5e9 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -176,6 +176,30 @@
+        with <literal>mkfs.xfs -m reflink=0</literal>.
+      </para>
+    </listitem>
++   <listitem>
++    <para>
++      The uWSGI server is now built with POSIX capabilities. As a consequence,
++      root is no longer required in emperor mode and the service defaults to
++      running as the unprivileged <literal>uwsgi</literal> user. Any additional
++      capability can be added via the new option
++      <xref linkend="opt-services.uwsgi.capabilities"/>.
++      The previous behaviour can be restored by setting:
++<programlisting>
++  <xref linkend="opt-services.uwsgi.user"/> = "root";
++  <xref linkend="opt-services.uwsgi.group"/> = "root";
++  <xref linkend="opt-services.uwsgi.instance"/> =
++    {
++      uid = "uwsgi";
++      gid = "uwsgi";
++    };
++</programlisting>
++    </para>
++    <para>
++      Another incompatibility from the previous release is that vassals running under a
++      different user or group need to use <literal>immediate-{uid,gid}</literal>
++      instead of the usual <literal>uid,gid</literal> options.
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+     <package>btc1</package> has been abandoned upstream, and removed.
