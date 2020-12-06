@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Housekeeping: Improve blockchain stuff organization and consistency
-Date: Sun, 06 Dec 2020 13:33:09 +0000
-Message-ID: <103890.c739503355@nixpkgs.nixlore.dev>
-In-Reply-To: <103890@nixpkgs.nixlore.dev>
-References: <103890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cura: 4.7.1 -> 4.8.0
+Date: Sun, 06 Dec 2020 14:00:24 +0000
+Message-ID: <103941.c739506762@nixpkgs.nixlore.dev>
+In-Reply-To: <103941@nixpkgs.nixlore.dev>
+References: <103941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103890#issuecomment-739503355
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#issuecomment-739506762
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaghavSood I'm currently working on better support for [Ethereum](https://github.com/NixOS/nixpkgs/pull/106063) which seems relevant to this issue.
+Thanks!
