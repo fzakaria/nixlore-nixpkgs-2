@@ -1,33 +1,51 @@
-From: "mogria" <mogria@users.noreply.github.com>
+From: "mogria" <m0gr14@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] razergenie: 0.8.1 -> 0.9.0
-Date: Sun, 06 Dec 2020 19:46:40 +0000
-Message-ID: <106090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] razergenie: 0.8.1 -> 0.9.0
+Date: Sun, 06 Dec 2020 19:46:41 +0000
+Message-ID: <106090.patch.e922efa23e97@nixpkgs.nixlore.dev>
+In-Reply-To: <106090@nixpkgs.nixlore.dev>
+References: <106090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106090/commits/e922efa23e9723ea3b025fcfe7396307b8010524
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The Developer released version 0.9 https://github.com/z3ntu/RazerGenie/releases/tag/v0.9.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Upstream released a new version in september with new matrix layout
+features & some fixes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106090
-base-commit: 8ca5f781e2ab8827ac7bf8dcb24fd5591fbcf036
+ pkgs/applications/misc/razergenie/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/razergenie/default.nix b/pkgs/applications/misc/razergenie/default.nix
+index ac0f373dc93d..35ffb804c496 100644
+--- a/pkgs/applications/misc/razergenie/default.nix
++++ b/pkgs/applications/misc/razergenie/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "0.8.1";
++  version = "0.9.0";
+   pname = "razergenie";
+ 
+ in stdenv.mkDerivation {
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation {
+     owner = "z3ntu";
+     repo = "RazerGenie";
+     rev = "v${version}";
+-    sha256 = "1ggxnaidxbbpkv1h3zwwyci6886sssgslk5adbikbhz9kc9qg239";
++    sha256 = "17xlv26q8sdbav00wdm043449pg2424l3yaf8fvkc9rrlqkv13a4";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation {
+     homepage = "https://github.com/z3ntu/RazerGenie";
+     description = "Qt application for configuring your Razer devices under GNU/Linux";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ f4814n ];
++    maintainers = with maintainers; [ f4814n Mogria ];
+     platforms = platforms.linux;
+   };
+ }
