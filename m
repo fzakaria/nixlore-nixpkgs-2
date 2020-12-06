@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insomnia: 2020.4.2 -> 2020.5.1
-Date: Sun, 06 Dec 2020 00:21:10 +0000
-Message-ID: <106028.patch.d98fa2ee8a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <106028@nixpkgs.nixlore.dev>
-References: <106028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] gnomeExtensions.dash-to-panel: 38 -> 40
+Date: Sun, 06 Dec 2020 00:31:09 +0000
+Message-ID: <106029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106028/commits/d98fa2ee8a1c46c4810d7ba31873913eec4064ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106029
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/insomnia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Backport v40 to resolve https://github.com/NixOS/nixpkgs/issues/105001
+(from https://github.com/NixOS/nixpkgs/pull/103702)
 
-diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
-index ce6f469c4445..870e6b0474e9 100644
---- a/pkgs/development/web/insomnia/default.nix
-+++ b/pkgs/development/web/insomnia/default.nix
-@@ -16,12 +16,12 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "insomnia";
--  version = "2020.4.2";
-+  version = "2020.5.1";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
--    sha256 = "0pxf6nphb6k2szgapqkhjavdzq1blg34v1zj47l76r0iqxrpm3va";
-+    sha256 = "18wbyf5qq2x0dzaf6bprs4nhv0ckrgq679l3w61p1yf4y3j7xwn4";
-   };
- 
-   nativeBuildInputs =
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106029
+base-commit: 46f46a8c0b96e91666f992cb4580a7c040c96a39
