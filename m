@@ -1,40 +1,57 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] nss_latest: 3.56 -> 3.57
-Date: Sun, 06 Dec 2020 12:53:41 +0000
-Message-ID: <106061.patch.16a3eb65f527@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] firefox: 81.0.2 -> 82.0
+Date: Sun, 06 Dec 2020 12:53:42 +0000
+Message-ID: <106061.patch.f20eefd55e38@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/16a3eb65f52778dea26a0726be895948fda42025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/f20eefd55e3876e504f7e6857e4b31aa88c419aa
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit df959d06c40af7f275741530ad7158faf0a46e1a)
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 65f96c585c80..58b0e8e508f8 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,7 +5,7 @@ let
-     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.56";
-+  version = "3.57";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index bcc5ee132bbd..08f49aff47c7 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -11,6 +11,7 @@
+ , icu, icu67, libpng, jemalloc, glib
+ , autoconf213, which, gnused, cargo, rustc, llvmPackages
+ , rust-cbindgen, nodejs, nasm, fetchpatch
++, gnum4
+ , debugBuild ? false
  
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "174f0ki2f8szkgv02jlsg2ci332sl9dabr2vcwnyjp1vxplf0xgq";
-+    sha256 = "10n3pncg6k81ikjz12la147rppwqn57bkrdl9gb820w6pq0nra2m";
-   };
+@@ -148,6 +149,7 @@ stdenv.mkDerivation ({
+   ++ lib.optional  gtk3Support gtk3
+   ++ lib.optional  gssSupport kerberos
+   ++ lib.optional  waylandSupport libxkbcommon
++  ++ lib.optionals (lib.versionAtLeast ffversion "82") [ gnum4 ]
+   ++ lib.optionals stdenv.isDarwin [ CoreMedia ExceptionHandling Kerberos
+                                      AVFoundation MediaToolbox CoreLocation
+                                      Foundation libobjc AddressBook cups ];
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 5e255e158b46..4bd21259ae5d 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "81.0.2";
++    ffversion = "82.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "1szsj7rwpn7ggiavvnc38a75ip0r3p5bgr2kvy2hq7519abzmr3z49jg4alpsy1ndkfylvh28zjw9h5xys0bvs40f33ps90j60z8gla";
++      sha512 = "3lbvlb6yggd5v0pkr0x6j350jc5dpclqz7bv4i06r97a5ijdgfc7c6y605966hvw24v17byxr120xc7a39ikl1wnls7a9gyzyqcwyw8";
+     };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+     patches = [
