@@ -1,35 +1,39 @@
-From: "wildsebastian" <wildsebastian@users.noreply.github.com>
+From: "Sebastian Wild" <sebastian@wild-siena.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add patiencediff python library
-Date: Sun, 06 Dec 2020 21:47:26 +0000
-Message-ID: <106100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add wildsebastian
+Date: Sun, 06 Dec 2020 21:47:27 +0000
+Message-ID: <106100.patch.d0207e3152ec@nixpkgs.nixlore.dev>
+In-Reply-To: <106100@nixpkgs.nixlore.dev>
+References: <106100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106100/commits/d0207e3152ec1c8c85a7fa0202dfb719f8ac3088
 X-GitHub-Login: wildsebastian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add external patiencediff library to python-modules and as a dependency
-to breezy.
-
-###### Motivation for this change
-nix-prefetch-baz does not build with latest breezy version 3.1.0. This requires the external package `patiencediff`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106100
-base-commit: 893f636801da802ed0436907dcd13723acc8263a
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3454dc71997c..c528bf73074a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9452,6 +9452,16 @@
+     githubId = 19174984;
+     name = "Alex Whitt";
+   };
++  wildsebastian = {
++    name = "Sebastian Wild";
++    email = "sebastian@wild-siena.com";
++    github = "wildsebastian";
++    githubId = 1215623;
++    keys = [{
++      longkeyid = "rsa4096/0x366A2940479A06FC";
++      fingerprint = "DA03 D6C6 3F58 E796 AD26  E99B 366A 2940 479A 06FC";
++    }];
++  };
+   willibutz = {
+     email = "willibutz@posteo.de";
+     github = "willibutz";
