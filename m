@@ -1,17 +1,22 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: 1.6.1 -> 1.6.2
-Date: Sun, 06 Dec 2020 09:27:06 +0000
-Message-ID: <106045.r545686554@nixpkgs.nixlore.dev>
-In-Reply-To: <106045@nixpkgs.nixlore.dev>
-References: <106045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kernel: Switch to ZSTD compression & manual-config.nix improvements
+Date: Sun, 06 Dec 2020 09:28:14 +0000
+Message-ID: <105777.rc536997495@nixpkgs.nixlore.dev>
+In-Reply-To: <105777.rc535059637@nixpkgs.nixlore.dev>
+References: <105777@nixpkgs.nixlore.dev> <105777.rc535059637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106045#pullrequestreview-545686554
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#discussion_r536997495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -114,6 +114,7 @@ let
+>          done
+>          sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
+>          sed -i scripts/ld-version.sh -e "s|/usr/bin/awk|${buildPackages.gawk}/bin/awk|"
+> +        sed -i scripts/bpf_helpers_doc.py  -e "s|/usr/bin/env python3|${pkgs.buildPackages.python3}/bin/python3|"
 
-Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
+Yes. I would do the same for `gawk` too.
