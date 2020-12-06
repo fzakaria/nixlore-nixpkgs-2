@@ -1,17 +1,27 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero 0.17.1.3 -> 0.17.1.5
-Date: Sun, 06 Dec 2020 09:42:21 +0000
-Message-ID: <106010.c739478790@nixpkgs.nixlore.dev>
-In-Reply-To: <106010@nixpkgs.nixlore.dev>
-References: <106010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
+Date: Sun, 06 Dec 2020 09:44:09 +0000
+Message-ID: <106008.rc537000637@nixpkgs.nixlore.dev>
+In-Reply-To: <106008.rc536934779@nixpkgs.nixlore.dev>
+References: <106008@nixpkgs.nixlore.dev> <106008.rc536934779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106010#issuecomment-739478790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537000637
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason why we aren't bumping up to v0.17.1.5 for both?
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +          Configuration for Navidrome, see <link xlink:href="https://www.navidrome.org/docs/usage/configuration-options/"/> for supported values
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.navidrome = {
 
-Am I missing something? Isn't it what this PR is doing?
++1 on reusing the upstream unit. The ExecStart containing an absolute path isn't a problem because we can simply override it.
