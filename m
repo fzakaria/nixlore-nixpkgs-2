@@ -1,27 +1,15 @@
-From: "wiltaylor" <wiltaylor@users.noreply.github.com>
+From: "cireu" <cireu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: Converted Bower docs from xml to md
-Date: Sun, 06 Dec 2020 08:06:01 +0000
-Message-ID: <105021.rc536983399@nixpkgs.nixlore.dev>
-In-Reply-To: <105021.rc536939882@nixpkgs.nixlore.dev>
-References: <105021@nixpkgs.nixlore.dev> <105021.rc536939882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add fcitx5
+Date: Sun, 06 Dec 2020 13:54:41 +0000
+Message-ID: <104658.c739506050@nixpkgs.nixlore.dev>
+In-Reply-To: <104658@nixpkgs.nixlore.dev>
+References: <104658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105021#discussion_r536983399
-X-GitHub-Login: wiltaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#issuecomment-739506050
+X-GitHub-Login: cireu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +Bower can be run interactively, by installing `nodePackages.bower`. More interestingly, the Bower components can be declared in a Nix derivation, with the help of `nodePackages.bower2nix`.
-> +
-> +## bower2nix usage {#ssec-bower2nix-usage}
-> +Suppose you have a `bower.json` with the following contents:
-> +
-> +### Example bower.json {#ex-bowerJson}
-> +```nix
-
-Resolved this one too thanks.
+Fcitx5 update all its components recently.
