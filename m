@@ -1,57 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] firefox: 81.0.2 -> 82.0
-Date: Sun, 06 Dec 2020 12:53:42 +0000
-Message-ID: <106061.patch.f20eefd55e38@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] firefox: 78.3.1esr -> 78.4.0esr
+Date: Sun, 06 Dec 2020 12:53:43 +0000
+Message-ID: <106061.patch.386af259cee8@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/f20eefd55e3876e504f7e6857e4b31aa88c419aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/386af259cee85ca068c15cf3142538d5198b15b8
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df959d06c40af7f275741530ad7158faf0a46e1a)
+(cherry picked from commit 910a4bc162a3a2d884999d0ba3e65a454721f10a)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index bcc5ee132bbd..08f49aff47c7 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -11,6 +11,7 @@
- , icu, icu67, libpng, jemalloc, glib
- , autoconf213, which, gnused, cargo, rustc, llvmPackages
- , rust-cbindgen, nodejs, nasm, fetchpatch
-+, gnum4
- , debugBuild ? false
- 
- 
-@@ -148,6 +149,7 @@ stdenv.mkDerivation ({
-   ++ lib.optional  gtk3Support gtk3
-   ++ lib.optional  gssSupport kerberos
-   ++ lib.optional  waylandSupport libxkbcommon
-+  ++ lib.optionals (lib.versionAtLeast ffversion "82") [ gnum4 ]
-   ++ lib.optionals stdenv.isDarwin [ CoreMedia ExceptionHandling Kerberos
-                                      AVFoundation MediaToolbox CoreLocation
-                                      Foundation libobjc AddressBook cups ];
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 5e255e158b46..4bd21259ae5d 100644
+index 4bd21259ae5d..c191f7f64184 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "81.0.2";
-+    ffversion = "82.0";
+@@ -35,10 +35,10 @@ rec {
+ 
+   firefox-esr-78 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "78.3.1esr";
++    ffversion = "78.4.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "1szsj7rwpn7ggiavvnc38a75ip0r3p5bgr2kvy2hq7519abzmr3z49jg4alpsy1ndkfylvh28zjw9h5xys0bvs40f33ps90j60z8gla";
-+      sha512 = "3lbvlb6yggd5v0pkr0x6j350jc5dpclqz7bv4i06r97a5ijdgfc7c6y605966hvw24v17byxr120xc7a39ikl1wnls7a9gyzyqcwyw8";
+-      sha512 = "10a7xfp396n81aj17fbl1b1jr8gbn5ild2ig5cfz6r5ff3wfbjs3x0iqrlwqnjfdqq2pw19k2yrv91iwymd8jwjj4p35xsfivgn0a0n";
++      sha512 = "13640ssp1nq9dsfv8jqfw2paqk3wzwc4r47mvbhb4l9h990gzzb2chhlcjq066b7r3q9s0nq3iyk847vzi7z1yvhrhsnzfgk9g9gpnr";
      };
  
      patches = [
