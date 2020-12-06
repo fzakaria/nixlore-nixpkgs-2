@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktlint: 0.39.0 -> 0.40.0
-Date: Sun, 06 Dec 2020 03:30:50 +0000
-Message-ID: <106037.merged.1607225450@nixpkgs.nixlore.dev>
-In-Reply-To: <106037@nixpkgs.nixlore.dev>
-References: <106037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 20.5.2.7 -> 20.11.4.13
+Date: Sun, 06 Dec 2020 03:33:55 +0000
+Message-ID: <105968.rc536945764@nixpkgs.nixlore.dev>
+In-Reply-To: <105968.rc536830279@nixpkgs.nixlore.dev>
+References: <105968@nixpkgs.nixlore.dev> <105968.rc536830279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106037
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105968#discussion_r536945764
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99040b21742c17b54ea1d1182639799d30e9e2e8.
+> diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+> @@ -46,7 +55,6 @@ stdenv.mkDerivation rec {
+>  
+>    cmakeFlags = [
+>      "-DENABLE_TESTS=OFF"
+> -    "-DUSE_INTERNAL_LLVM_LIBRARY=OFF"
+
+It does take less time to compile when you're using the non-vendored LLVM though :^)
