@@ -1,28 +1,31 @@
-From: "wiltaylor" <wiltaylor@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: Converted Bower docs from xml to md
-Date: Sun, 06 Dec 2020 02:37:49 +0000
-Message-ID: <105021.rc536938512@nixpkgs.nixlore.dev>
-In-Reply-To: <105021.rc532992545@nixpkgs.nixlore.dev>
-References: <105021@nixpkgs.nixlore.dev> <105021.rc532992545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Plasma 5.20
+Date: Sun, 06 Dec 2020 02:42:01 +0000
+Message-ID: <104810.c739445978@nixpkgs.nixlore.dev>
+In-Reply-To: <104810@nixpkgs.nixlore.dev>
+References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105021#discussion_r536938512
-X-GitHub-Login: wiltaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-739445978
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
-> @@ -0,0 +1,159 @@
-> [...]
-> +};
-> +</programlisting>
-> +```
-> +
-> +In ["buildBowerComponents" example](#ex-buildBowerComponents) the following arguments are of special significance to the function:
-> +
-> +```{=docbook}
-> +  <para>
+I have marked all the updated packages which are broken with Qt < 5.15. However, this breaks a number of other packages which depend on KDE Frameworks, that are pinned to older versions of Qt. We need to investigate these failures, at least:
 
-The indentation came from copying and pasting the original docbook source in.
-I have removed the indentation and the extra para block.
+- [x] `calligra`
+- [x] `digikam`
+- [x] `digikam5`
+- [x] `i-score`
+- [x] `kdeApplications.konqueror`
+- [x] `kdeApplications.rocs`
+- [x] `kdevelop`
+- [x] `lxqt.lxqt-config`
+- [x] `trojita`
+- [x] `wacomtablet`
+- [x] `zanshin`
+
+I haven't investigated at all, so some of these may be marked broken already. For those, nothing else needs to be done.
+
+In the meantime, I will start testing Plasma, too.
