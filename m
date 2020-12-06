@@ -1,32 +1,46 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-test: add kded test
-Date: Sun, 06 Dec 2020 10:51:36 +0000
-Message-ID: <106049.patch.d87796f4819a@nixpkgs.nixlore.dev>
-In-Reply-To: <106049@nixpkgs.nixlore.dev>
-References: <106049@nixpkgs.nixlore.dev>
+Subject: Re: J standard library not working/included
+Date: Sun, 06 Dec 2020 10:55:46 +0000
+Message-ID: <106034.c739486002@nixpkgs.nixlore.dev>
+In-Reply-To: <106034@nixpkgs.nixlore.dev>
+References: <106034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106049/commits/d87796f4819a8adb9c2021eab3ab0b65bbff338e
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106034#issuecomment-739486002
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/plasma5.nix | 3 +++
- 1 file changed, 3 insertions(+)
+I only really use J as a console calculator, but it should be totally
+doable to package jqt as well I think
 
-diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
-index 5a603f8cbfb5..ad1ec7479ea9 100644
---- a/nixos/tests/plasma5.nix
-+++ b/nixos/tests/plasma5.nix
-@@ -35,6 +35,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
-         machine.wait_until_succeeds("pgrep plasmashell")
-         machine.wait_for_window("^Desktop ")
- 
-+    with subtest("Check kded started"):
-+        machine.succeed("pgrep kded5")
-+
-     with subtest("Check that logging in has given the user ownership of devices"):
-         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
- 
+On Sun, 6 Dec 2020, 10:17 Michael Raskin, <notifications@github.com> wrote:
+
+> >I'm very new to J, but in trying to follow the "Primer" I was instructed
+> to run `load 'debug'` and got the following result.
+> >```J
+> > load 'debug'
+> >not found:
+> /nix/store/pwrzpvk8gh4np2pd26g0lrwrniz152kc-j-901/share/j/addons/ide/qt/debugs.ijs
+> >|file name error: script
+> >| 0!:0 y[4!:55<'y'
+> >```
+> >I'm not sure what's going on here, but I'd love to know if there's a fix,
+> thanks.
+> >@7c6f434c @Synthetica9
+>
+> Hmmm, apparently using anything Qt from J requires also building the stuff
+> from qtide repository in addition to just J (which is built as console-only
+> now)
+>
+>
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/106034#issuecomment-739476412>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABV7PJ4U3NDY6MVGNFUK6RTSTND4BANCNFSM4UO63ZCA>
+> .
+>
