@@ -1,35 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.stdlib-shims: 0.1.0 -> 0.2.0
-Date: Sun, 06 Dec 2020 13:01:54 +0000
-Message-ID: <106062.patch.98088829e00a@nixpkgs.nixlore.dev>
-In-Reply-To: <106062@nixpkgs.nixlore.dev>
-References: <106062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Discord dependencies
+Date: Sun, 06 Dec 2020 13:20:10 +0000
+Message-ID: <106061.c739501783@nixpkgs.nixlore.dev>
+In-Reply-To: <106061@nixpkgs.nixlore.dev>
+References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106062/commits/98088829e00aeb3fecd2ff9ac009ac44cfe38f34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061#issuecomment-739501783
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/stdlib-shims/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/stdlib-shims/default.nix b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
-index d76ec29e63aa..4079cb625d11 100644
---- a/pkgs/development/ocaml-modules/stdlib-shims/default.nix
-+++ b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
-@@ -2,10 +2,10 @@
- 
- buildDunePackage rec {
-   pname = "stdlib-shims";
--  version = "0.1.0";
-+  version = "0.2.0";
-   src = fetchurl {
-     url = "https://github.com/ocaml/${pname}/releases/download/${version}/${pname}-${version}.tbz";
--    sha256 = "1jv6yb47f66239m7hsz7zzw3i48mjpbvfgpszws48apqx63wjwsk";
-+    sha256 = "0nb5flrczpqla1jy2pcsxm06w4jhc7lgbpik11amwhfzdriz0n9c";
-   };
-   minimumOCamlVersion = "4.02";
-   doCheck = true;
+3000+ commits? This PR is screwed up. You probably didn't use master in your local git repository.
