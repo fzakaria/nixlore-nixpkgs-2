@@ -1,38 +1,51 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pikopixel: init at 1.0-b9e
-Date: Sun, 06 Dec 2020 21:53:03 +0000
-Message-ID: <106102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnustep: make llvmPackages easily overridable
+Date: Sun, 06 Dec 2020 21:53:04 +0000
+Message-ID: <106102.patch.357ef10f5447@nixpkgs.nixlore.dev>
+In-Reply-To: <106102@nixpkgs.nixlore.dev>
+References: <106102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106102/commits/357ef10f544766af3347a7534a0c244e7603292f
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnustep/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-I'm having some problems with the application: the auxiliary windows constantly appear and disappear when clicking. I'm not sure if that's due to my window manager setup, so it'd be nice if someone with gnome/kde/something else tested it.
-EDIT: I tested it on GNOME, and there are no issues, so it's just my setup.
-
-Finally, I have no idea how to build this for darwin, and ofborg is down, so any help for that platform is appreciated. Is it just a matter of adding `xcbuild` to `nativeBuildInputs`?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/106102
-base-commit: 30526f59a11838a45af8031c90ebf818aa74225e
+diff --git a/pkgs/desktops/gnustep/default.nix b/pkgs/desktops/gnustep/default.nix
+index 4f7c13e8e4ae..abbabd4abf29 100644
+--- a/pkgs/desktops/gnustep/default.nix
++++ b/pkgs/desktops/gnustep/default.nix
+@@ -1,21 +1,22 @@
+-{ pkgs, newScope, llvmPackages_6 }:
++{ newScope
++, llvmPackages
++, giflib_4_1
++}:
+ 
+ let
+   callPackage = newScope self;
+ 
+   self = rec {
+-    stdenv = pkgs.clangStdenv;
++    stdenv = llvmPackages.stdenv;
+ 
+     gsmakeDerivation = callPackage ./make/gsmakeDerivation.nix {};
+     gorm = callPackage ./gorm {};
+     projectcenter = callPackage ./projectcenter {};
+     system_preferences = callPackage ./systempreferences {};
+-    libobjc = callPackage ./libobjc2 {
+-      stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
+-    };
++    libobjc = callPackage ./libobjc2 {};
+     make = callPackage ./make {};
+     back = callPackage ./back {};
+-    base = callPackage ./base { giflib = pkgs.giflib_4_1; };
++    base = callPackage ./base { giflib = giflib_4_1; };
+     gui = callPackage ./gui {};
+     gworkspace = callPackage ./gworkspace {};
+   };
