@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.ufonormalizer: 0.4.2 -> 0.5.0
-Date: Sun, 06 Dec 2020 18:02:26 +0000
-Message-ID: <106054.c739539644@nixpkgs.nixlore.dev>
-In-Reply-To: <106054@nixpkgs.nixlore.dev>
-References: <106054@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 18:06:18 +0000
+Message-ID: <106054.rc537092673@nixpkgs.nixlore.dev>
+In-Reply-To: <106054.rc537086398@nixpkgs.nixlore.dev>
+References: <106054@nixpkgs.nixlore.dev> <106054.rc537086398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106054#issuecomment-739539644
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106054#discussion_r537092673
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failures related to #106083 
-```
-https://github.com/NixOS/nixpkgs/pull/106054
-2 packages failed to build:
-python39Packages.afdko python39Packages.nototools
+> diff --git a/pkgs/development/python-modules/ufonormalizer/default.nix b/pkgs/development/python-modules/ufonormalizer/default.nix
+> @@ -1,15 +1,19 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "1rn64a0i151qk6h5f9pijcmja195i2d6f8jbi5h4xkgkinm9wwzj";
+> +    sha256 = "1qc3389i2y16n1hjg4dzk821klzjipbh9c9yci70z51pp21mwwh5";
+>      extension = "zip";
+>    };
+>  
+> +  buildInputs = [ setuptools_scm ];
 
-9 packages built:
-noto-fonts-emoji python37Packages.afdko python37Packages.nototools python37Packages.ufonormalizer python38Packages.afdko python38Packages.nototools python38Packages.ufonormalizer python39Packages.ufonormalizer twitter-color-emoji
-```
+Fixed, thanks.
