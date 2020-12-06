@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix pc files
-Date: Sun, 06 Dec 2020 07:46:46 +0000
-Message-ID: <106044.rc536980355@nixpkgs.nixlore.dev>
-In-Reply-To: <106044.patch.74f96a5eb374@nixpkgs.nixlore.dev>
-References: <106044@nixpkgs.nixlore.dev> <106044.patch.74f96a5eb374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP] Wayfire package.
+Date: Sun, 06 Dec 2020 08:02:59 +0000
+Message-ID: <105970.rc536982928@nixpkgs.nixlore.dev>
+In-Reply-To: <105970.rc536830603@nixpkgs.nixlore.dev>
+References: <105970@nixpkgs.nixlore.dev> <105970.rc536830603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106044#discussion_r536980355
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105970#discussion_r536982928
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/0019-Revert-pkg-config-prefix-is-not-really-configurable-.patch b/pkgs/os-specific/linux/systemd/0019-Revert-pkg-config-prefix-is-not-really-configurable-.patch
-> @@ -0,0 +1,86 @@
+> diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +index 61ed7cb2da..5e189e6235 100644
-> +--- a/src/libsystemd/sd-path/sd-path.c
-> ++++ b/src/libsystemd/sd-path/sd-path.c
-> +@@ -364,6 +364,8 @@ static int get_path(uint64_t type, char **buffer, const char **ret) {
-> +                 *ret = ROOTPREFIX_NOSLASH "/lib/systemd/system-shutdown";
-> +                 return 0;
+> +  version = "8aa8260972edaba6d237e1a61217a4d2303edc3e";
 > +
-> ++        /* FIXME: systemd.pc uses ${prefix}, but CONF_PATHS_NULSTR doesn't.
+> +  src = fetchFromGitHub {
+> +    owner = "WayfireWM";
+> +    repo = "wayfire";
+> +    rev = version;
+> +    sha256 = "sha256-r9k8e0LCDxr8tEZvcBbkvZ2RqcKXYX+/fxalKoqT15U=";
+> +    fetchSubmodules = true;
 
-I have a look at this bit.
+Actually the I mentioned didn't work the build is failing. Also the submodules wayfire requires provide utility classes and support for touch. We could also try patching meson.build to add the wf-touch and wf-utils as dependencies and not as a submodule but I am not familiar with meson.build (I am just firing blind arrows after reading the meson.build file).
