@@ -1,57 +1,39 @@
 From: "Sebastian Wild" <sebastian@wild-siena.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.patiencediff: init at 0.2.1
-Date: Sun, 06 Dec 2020 21:47:28 +0000
-Message-ID: <106100.patch.60651e35e4e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.breezy: fix build
+Date: Sun, 06 Dec 2020 21:47:29 +0000
+Message-ID: <106100.patch.598af09d8795@nixpkgs.nixlore.dev>
 In-Reply-To: <106100@nixpkgs.nixlore.dev>
 References: <106100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106100/commits/60651e35e4e3f487a8fcd5a4f57bcff6b4583ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106100/commits/598af09d87956e9d3ac288af49fe727c0248766f
 X-GitHub-Login: wildsebastian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/patiencediff/default.nix    | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/patiencediff/default.nix
+ pkgs/development/python-modules/breezy/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/patiencediff/default.nix b/pkgs/development/python-modules/patiencediff/default.nix
-new file mode 100644
-index 000000000000..921fbe4c4312
---- /dev/null
-+++ b/pkgs/development/python-modules/patiencediff/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "patiencediff";
-+  version = "0.2.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0nm2242xgg59l06m54rzxp41aly3lxjh0a1s7h6dk7ryxjh002lv";
-+  };
-+
-+  meta = with lib; {
-+    description = "C implementation of patiencediff algorithm for Python";
-+    homepage = "https://github.com/breezy-team/patiencediff";
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.wildsebastian ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c15b73e65a64..83a15dfb61c8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4474,6 +4474,8 @@ in {
+diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
+index 55fb8deb5fc3..21d0b6d9f308 100644
+--- a/pkgs/development/python-modules/breezy/default.nix
++++ b/pkgs/development/python-modules/breezy/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , configobj
++, patiencediff
+ , six
+ , fastimport
+ , dulwich
+@@ -18,7 +19,7 @@ buildPythonPackage rec {
+     sha256 = "1eff207403f48898fa3b3ffa7a4275197c6c58fec105ef267caf1f5fd5a6c7be";
+   };
  
-   pathtools = callPackage ../development/python-modules/pathtools { };
+-  propagatedBuildInputs = [ configobj six fastimport dulwich launchpadlib ];
++  propagatedBuildInputs = [ configobj patiencediff six fastimport dulwich launchpadlib ];
  
-+  patiencediff = callPackage ../development/python-modules/patiencediff { };
-+
-   patool = callPackage ../development/python-modules/patool { };
+   checkInputs = [ testtools ];
  
-   patsy = callPackage ../development/python-modules/patsy { };
