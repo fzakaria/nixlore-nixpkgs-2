@@ -1,30 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: wrapper updating an addon perserves addon settings
-Date: Sun, 06 Dec 2020 07:21:39 +0000
-Message-ID: <106000.rc536976557@nixpkgs.nixlore.dev>
-In-Reply-To: <106000.patch.1c8c134972b6@nixpkgs.nixlore.dev>
-References: <106000@nixpkgs.nixlore.dev> <106000.patch.1c8c134972b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP] Wayfire package.
+Date: Sun, 06 Dec 2020 07:24:49 +0000
+Message-ID: <105970.rc536977038@nixpkgs.nixlore.dev>
+In-Reply-To: <105970.rc536830603@nixpkgs.nixlore.dev>
+References: <105970@nixpkgs.nixlore.dev> <105970.rc536830603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106000#discussion_r536976557
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105970#discussion_r536977038
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -319,18 +334,16 @@ let
+> diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
->          mkdir -p $out/lib/${firefoxLibName}/distribution/extensions
-> 
-> -        for i in ${toString extensions}; do
-> -          ln -s -t $out/lib/${firefoxLibName}/distribution/extensions $i/*
-> -        done
-> +        # for i in ${toString extensions}; do
-> +        #   ln -s -t $out/lib/${firefoxLibName}/distribution/extensions $i/*
-> +        # done
+> +  version = "8aa8260972edaba6d237e1a61217a4d2303edc3e";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "WayfireWM";
+> +    repo = "wayfire";
+> +    rev = version;
+> +    sha256 = "sha256-r9k8e0LCDxr8tEZvcBbkvZ2RqcKXYX+/fxalKoqT15U=";
+> +    fetchSubmodules = true;
 
-Dead code?
-
-```suggestion
-```
+I am not sure if this is the ideal solution. Do you know if upstream would support using system libraries? Otherwise I think this is fine if you do not know a better solution.
