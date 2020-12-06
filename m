@@ -1,21 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
-Date: Sun, 06 Dec 2020 08:51:54 +0000
-Message-ID: <106036.c739474017@nixpkgs.nixlore.dev>
-In-Reply-To: <106036@nixpkgs.nixlore.dev>
-References: <106036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP] Wayfire package.
+Date: Sun, 06 Dec 2020 08:52:18 +0000
+Message-ID: <105970.rc536991223@nixpkgs.nixlore.dev>
+In-Reply-To: <105970.rc536830754@nixpkgs.nixlore.dev>
+References: <105970@nixpkgs.nixlore.dev> <105970.rc536830754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106036#issuecomment-739474017
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105970#discussion_r536991223
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because
-> 
-> > abort this workflow if the stdenv-rebuild label is present or when the target branch is staging.
-> 
-> There is no point building in that case.
+> diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    libevdev freetype libinput
+> +    pixman libxkbcommon libdrm
+> +    libjpeg libpng
+> +    libGL mesa
+> +    libcap xcbutilerrors xcbutilwm libxml2
+> +  ];
+> +  mesonFlags = [
+> +    "-Duse_system_wlroots=disabled"
 
-There might be a point, but it might be quite slow to build the manual in this case.
+Can't the system version and the version wayfire uses aren't compatible fails to build the packages.
