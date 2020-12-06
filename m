@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alex-giusi-tiri" <alex-giusi-tiri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-keyvault-keys: 4.3.0 -> 4.3.1
-Date: Sun, 06 Dec 2020 22:25:48 +0000
-Message-ID: <106108.patch.5ad05f8f1de3@nixpkgs.nixlore.dev>
-In-Reply-To: <106108@nixpkgs.nixlore.dev>
-References: <106108@nixpkgs.nixlore.dev>
+Subject: LightDM Background Cannot Be Set to a Colour
+Date: Sun, 06 Dec 2020 22:31:55 +0000
+Message-ID: <106109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106108/commits/5ad05f8f1de3e34a3b90cdaa153fd372d3de0905
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106109
+X-GitHub-Login: alex-giusi-tiri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-keyvault-keys/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello!
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-keys/default.nix b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-index 46bd196a3d85..bbdc06d52d4d 100644
---- a/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "azure-keyvault-keys";
--  version = "4.3.0";
-+  version = "4.3.1";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "064a98791fe447a0e57850bb5ec1ec43e7d5fd39266319b5acc44a9704a3b966";
-+    sha256 = "fbf67bca913ebf68b9075ee9d2e2b899dc3c7892cc40abfe1b08220a382f6ed9";
-   };
- 
-   propagatedBuildInputs = [
+I was trying to set the lightdm background to a colour, for example:
+`services.xserver.displayManager.lightdm.background = "#7F7F7F";`
+But, because its type is a path, it would not work.
+It works with a local nixpkgs(-20.03) repository, having the type set to string.
+
+I found the issue https://github.com/NixOS/nixpkgs/issues/12684 to be relevant;
+it was fixed in commitment https://github.com/NixOS/nixpkgs/commit/ab2db6239d47a174fb3e84065c30bcb6a19cc4fc, but at some point, in one of the commitments https://github.com/NixOS/nixpkgs/commit/20bfce5060361d86fffe8b2f4d09564c5b5aa6e5 or https://github.com/NixOS/nixpkgs/commit/3d1706c28df08ca09e9502ef9e17322ea71a70a4, it was changed back to path.
+Why? Could we have the type to be a string?
+
+Thank you!
+Best regards!
+
+**Metadata**
+`nix-shell -p nix-info --run "nix-info -m"`:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.81, NixOS, 20.09.2152.e34208e1003 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2152.e34208e1003"`
+ - channels(alex): `"nixos-20.03.2349.6460602eec5ced5b9720f4d9fdb0dd717b89b4fd-cust.tar.xz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106109
