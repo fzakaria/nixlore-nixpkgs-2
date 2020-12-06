@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ufonormalizer: 0.4.2 -> 0.5.0
-Date: Sun, 06 Dec 2020 18:06:18 +0000
-Message-ID: <106054.rc537092673@nixpkgs.nixlore.dev>
-In-Reply-To: <106054.rc537086398@nixpkgs.nixlore.dev>
-References: <106054@nixpkgs.nixlore.dev> <106054.rc537086398@nixpkgs.nixlore.dev>
+Subject: Re: Hyper has missing libraries
+Date: Sun, 06 Dec 2020 18:09:58 +0000
+Message-ID: <105961.c739540628@nixpkgs.nixlore.dev>
+In-Reply-To: <105961@nixpkgs.nixlore.dev>
+References: <105961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106054#discussion_r537092673
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105961#issuecomment-739540628
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ufonormalizer/default.nix b/pkgs/development/python-modules/ufonormalizer/default.nix
-> @@ -1,15 +1,19 @@
-> [...]
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "1rn64a0i151qk6h5f9pijcmja195i2d6f8jbi5h4xkgkinm9wwzj";
-> +    sha256 = "1qc3389i2y16n1hjg4dzk821klzjipbh9c9yci70z51pp21mwwh5";
->      extension = "zip";
->    };
->  
-> +  buildInputs = [ setuptools_scm ];
+@SCOTT-HAMILTON what does your ldd return for libffmpeg, for example?
 
-Fixed, thanks.
+Can you try the nix-shell with the --pure parameter? `nix-shell --pure -p hyper --run hyper`
