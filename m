@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.libusb1: 1.8.1 -> 1.9
-Date: Sun, 06 Dec 2020 17:00:39 +0000
-Message-ID: <106016.merged.1607274039@nixpkgs.nixlore.dev>
-In-Reply-To: <106016@nixpkgs.nixlore.dev>
-References: <106016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
+Date: Sun, 06 Dec 2020 17:03:14 +0000
+Message-ID: <106008.rc537080899@nixpkgs.nixlore.dev>
+In-Reply-To: <106008.patch.f78a7f1820e6@nixpkgs.nixlore.dev>
+References: <106008@nixpkgs.nixlore.dev> <106008.patch.f78a7f1820e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106016
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537080899
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb3ec3dda52af99b1228814fecad6aa2c5ce9e5.
+> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+> @@ -20,13 +26,17 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>       mkdir -p $out/bin
+>       cp navidrome $out/bin
+> +     mkdir -p $out/lib/systemd/system
+
+Ah, I see. We don't compile from source. Presumably because of `node`.
