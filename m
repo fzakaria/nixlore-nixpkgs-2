@@ -1,27 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
-Date: Sun, 06 Dec 2020 07:09:19 +0000
-Message-ID: <106036.rc536974695@nixpkgs.nixlore.dev>
-In-Reply-To: <106036.rc536974343@nixpkgs.nixlore.dev>
-References: <106036@nixpkgs.nixlore.dev> <106036.rc536974343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.clickhouse-driver: init at 0.1.5
+Date: Sun, 06 Dec 2020 07:16:29 +0000
+Message-ID: <106039.c739466097@nixpkgs.nixlore.dev>
+In-Reply-To: <106039@nixpkgs.nixlore.dev>
+References: <106039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106036#discussion_r536974695
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106039#issuecomment-739466097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
-> @@ -0,0 +1,25 @@
-> [...]
-> +      - uses: actions/checkout@v2
-> +        with:
-> +          # pull_request_target checks out the base branch by default
-> +          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-> +      - uses: cachix/install-nix-action@v12
-> +        with:
-> +          # explicitly enable sandbox
-> +          extra_nix_config: sandbox = true
+Result of `nixpkgs-review pr 106039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I would not use extra-config here but a full command because it is easier to copy-and-paste when reproducing build errors.
+  6 packages built:
+
+- python37Packages.clickhouse-cityhash
+- python37Packages.clickhouse-driver
+- python38Packages.clickhouse-cityhash
+- python38Packages.clickhouse-driver
+- python39Packages.clickhouse-cityhash
+- python39Packages.clickhouse-driver
