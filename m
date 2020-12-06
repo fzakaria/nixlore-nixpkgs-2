@@ -1,33 +1,40 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] php72: 7.2.32 -> 7.2.34
-Date: Sun, 06 Dec 2020 12:53:40 +0000
-Message-ID: <106061.patch.ed0d061c1942@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nss_latest: 3.56 -> 3.57
+Date: Sun, 06 Dec 2020 12:53:41 +0000
+Message-ID: <106061.patch.16a3eb65f527@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/ed0d061c19429820cc83fea779d2687c2e928d6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/16a3eb65f52778dea26a0726be895948fda42025
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index c49713a4e53b..4151c54e4730 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -263,8 +263,8 @@ let
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 65f96c585c80..58b0e8e508f8 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,7 +5,7 @@ let
+     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.56";
++  version = "3.57";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
- in {
-   php72 = generic {
--    version = "7.2.32";
--    sha256 = "19wqbpvsd6c6iaad00h0m0xnx4r8fj56pwfhki2cw5xdfi10lp3i";
-+    version = "7.2.34";
-+    sha256 = "1kxb4z0slm0sgm16qgr3qp1qdg9h0i1qrvwclsn19fx2d3b1cn0f";
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
  
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "174f0ki2f8szkgv02jlsg2ci332sl9dabr2vcwnyjp1vxplf0xgq";
++    sha256 = "10n3pncg6k81ikjz12la147rppwqn57bkrdl9gb820w6pq0nra2m";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
