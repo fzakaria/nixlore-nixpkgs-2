@@ -1,15 +1,34 @@
-From: "shdpl" <shdpl@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Merge pull request #99558 from erictapen/20.03-python2-fontforge
-Date: Sun, 06 Dec 2020 12:52:39 +0000
-Message-ID: <106061.patch.0d0660fde3bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] Revert "top-level: fix nix-shell eval w/nixUnstable"
+Date: Sun, 06 Dec 2020 12:52:40 +0000
+Message-ID: <106061.patch.0872da10808e@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/0d0660fde3bb53a3d013b65e5e141eb11d1efb82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/0872da10808ee370e64f747ab9fef38755c05549
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0d0660fde3bb53a3d013b65e5e141eb11d1efb82 is a merge and has no patch of its own.]
+This reverts commit fa6064ad86a020f52a75219bff044714f2a9ebbd.
+
+(cherry picked from commit d91cab87b14b0d3034ecadb4665d0fe6f723acfc)
+---
+ pkgs/top-level/impure.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index 88440f711d36..3ba6c08a140b 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -81,7 +81,7 @@ in
+ # not be passed.
+ assert args ? localSystem -> !(args ? system || args ? platform);
+ 
+-import ./. (builtins.removeAttrs args [ "system" "platform" "inNixShell" ] // {
++import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
+   inherit config overlays crossSystem crossOverlays;
+   # Fallback: Assume we are building packages on the current (build, in GNU
+   # Autotools parlance) system.
