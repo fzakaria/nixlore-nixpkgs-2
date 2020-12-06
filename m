@@ -1,36 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cloudflare: 2.8.13 -> 2.8.14
-Date: Sun, 06 Dec 2020 22:55:28 +0000
-Message-ID: <106112.patch.8d9b3163b33c@nixpkgs.nixlore.dev>
-In-Reply-To: <106112@nixpkgs.nixlore.dev>
-References: <106112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bolt: Disable atime tests
+Date: Sun, 06 Dec 2020 22:59:02 +0000
+Message-ID: <106113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106112/commits/8d9b3163b33c725ff9afd696657df1aca4a1c81c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106113
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloudflare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cloudflare/default.nix b/pkgs/development/python-modules/cloudflare/default.nix
-index 7692bd1c9d6c..a7b6d204f199 100644
---- a/pkgs/development/python-modules/cloudflare/default.nix
-+++ b/pkgs/development/python-modules/cloudflare/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "cloudflare";
--  version = "2.8.13";
-+  version = "2.8.14";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a662990737d86984156a48f769e6528d947e90fd1561bb5e19d0036b59b9fd6f";
-+    sha256 = "5787892fdee3a6408b4290de0371426ab778a7ebf44decad9d843cab1ef0a1ac";
-   };
- 
-   propagatedBuildInputs = [
+Unblock nixos-unstable.
+
+Fixes #104429
+
+Upstream PR https://gitlab.freedesktop.org/bolt/bolt/-/merge_requests/239
+
+> Access time is not always supported, so support for it is best-effort.
+We disable such assertions so bolt can be unit tested on systems that have
+"noatime" configured to speed up the filesystem.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106113
+base-commit: 30526f59a11838a45af8031c90ebf818aa74225e
