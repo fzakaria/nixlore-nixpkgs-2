@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
-Date: Sun, 06 Dec 2020 02:15:13 +0000
-Message-ID: <106008.r545664139@nixpkgs.nixlore.dev>
-In-Reply-To: <106008@nixpkgs.nixlore.dev>
-References: <106008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspectrum: 0.2.2 -> 0.2.3
+Date: Sun, 06 Dec 2020 02:19:02 +0000
+Message-ID: <106035.merged.1607221142@nixpkgs.nixlore.dev>
+In-Reply-To: <106035@nixpkgs.nixlore.dev>
+References: <106035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#pullrequestreview-545664139
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've left some comments I hope you find useful. Let me know if you have any questions. Thanks for contributing!
+Merged into master as 18493dab889d8afbefde6380c7b00fae3d376d3e.
