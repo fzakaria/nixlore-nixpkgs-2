@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDL2::SDL2 CMake target does not include $SDL2_PATH in INTERFACE_INCLUDE_DIRECTORIES
-Date: Sun, 06 Dec 2020 10:48:54 +0000
-Message-ID: <103346.closed.1607251734@nixpkgs.nixlore.dev>
-In-Reply-To: <103346@nixpkgs.nixlore.dev>
-References: <103346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: Use --without-system-libnumbertext instead of --disable-libnumbertext
+Date: Sun, 06 Dec 2020 19:36:25 +0000
+Message-ID: <103185.c739551800@nixpkgs.nixlore.dev>
+In-Reply-To: <103185@nixpkgs.nixlore.dev>
+References: <103185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103346
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103185#issuecomment-739551800
+X-GitHub-Login: ilmari-lauhakangas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a reason for not merging this yet? As mentioned in Tor's commit message, using --disable-libnumbertext results in a buggy build: "disabling it broke the ordinal page (etc) numbering feature". So would be nice to get this into 7.0.
