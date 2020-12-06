@@ -1,50 +1,48 @@
 From: "Justin Evankovich" <justinevankovich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] Removed dependency on faketime since f2fs tools have -T option
-Date: Sun, 06 Dec 2020 01:04:46 +0000
-Message-ID: <106031.patch.eb494608b4ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] Removed dependency on fakeroot for make-f2fs-fs.nix
+Date: Sun, 06 Dec 2020 01:04:47 +0000
+Message-ID: <106031.patch.87579a78cde1@nixpkgs.nixlore.dev>
 In-Reply-To: <106031@nixpkgs.nixlore.dev>
 References: <106031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031/commits/eb494608b4ee4043947693a61aed8a0dc6567390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031/commits/87579a78cde1417bb8a7e35a8a2a0d075d422807
 X-GitHub-Login: jevankovich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-f2fs-fs.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ nixos/lib/make-f2fs-fs.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/lib/make-f2fs-fs.nix b/nixos/lib/make-f2fs-fs.nix
-index f8d0f771b14d..509c05d1ea24 100644
+index 509c05d1ea24..38a5f21d860d 100644
 --- a/nixos/lib/make-f2fs-fs.nix
 +++ b/nixos/lib/make-f2fs-fs.nix
-@@ -15,7 +15,6 @@
- , volumeLabel
+@@ -16,7 +16,6 @@
  , uuid ? "44444444-4444-4444-8888-888888888888"
  , f2fs-tools
--, libfaketime
  , perl
- , fakeroot
+-, fakeroot
  }:
-@@ -26,7 +25,7 @@ in
+ 
+ let
+@@ -25,7 +24,7 @@ in
  pkgs.stdenv.mkDerivation {
    name = "f2fs-fs.img${lib.optionalString compressImage ".zst"}";
  
--  nativeBuildInputs = [ f2fs-tools libfaketime perl fakeroot ]
-+  nativeBuildInputs = [ f2fs-tools perl fakeroot ]
+-  nativeBuildInputs = [ f2fs-tools perl fakeroot ]
++  nativeBuildInputs = [ f2fs-tools perl ]
    ++ lib.optional compressImage zstd;
  
    buildCommand =
-@@ -64,8 +63,8 @@ pkgs.stdenv.mkDerivation {
- 
+@@ -64,7 +63,7 @@ pkgs.stdenv.mkDerivation {
        truncate -s $bytes $img
  
--      faketime -f "1970-01-01 00:00:01" mkfs.f2fs -l ${volumeLabel} -U ${uuid} $img
--      faketime -f "1970-01-01 00:00:01" fakeroot sload.f2fs -f ./rootImage $img
-+      mkfs.f2fs -l ${volumeLabel} -U ${uuid} -T 1 $img
-+      fakeroot sload.f2fs -T 1 -f ./rootImage $img
+       mkfs.f2fs -l ${volumeLabel} -U ${uuid} -T 1 $img
+-      fakeroot sload.f2fs -T 1 -f ./rootImage $img
++      sload.f2fs -T 1 -f ./rootImage $img
  
        # I have ended up with corrupted images sometimes, I suspect that happens when the build machine's disk gets full during the build.
        if ! fsck.f2fs $img; then
