@@ -1,33 +1,52 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fd: 8.1.1 -> 8.2.0
-Date: Sun, 06 Dec 2020 19:34:23 +0000
-Message-ID: <106089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fd: 8.1.1 -> 8.2.0
+Date: Sun, 06 Dec 2020 19:34:24 +0000
+Message-ID: <106089.patch.d9eda6abbfb5@nixpkgs.nixlore.dev>
+In-Reply-To: <106089@nixpkgs.nixlore.dev>
+References: <106089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106089/commits/d9eda6abbfb5099274ca7a11c5ab4b17a214be4c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sharkdp/fd/releases/tag/v8.2.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106089
-base-commit: dfd949d9b27a5c12ff48c6409550a886b1d5bc92
+ pkgs/tools/misc/fd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
+index 31b47a31ca8f..56b3e770e825 100644
+--- a/pkgs/tools/misc/fd/default.nix
++++ b/pkgs/tools/misc/fd/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fd";
+-  version = "8.1.1";
++  version = "8.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = "fd";
+     rev = "v${version}";
+-    sha256 = "0qzqnsjkq8i4gzn9273algx33kr1hzgxid8lnqp4awy2zxm4ksiq";
++    sha256 = "1g9jnf9h2s33l5q9z892vmvj78phwd4hfvspvnraxj4lvjp707ia";
+   };
+ 
+-  cargoSha256 = "1d7hfgl9l4b9bnq2qcpvdq5rh7lpz33r19hw3wwgnqh142q67m7r";
++  cargoSha256 = "0yavp67fb4vqygww9kjzdi7gr7dj4aw47s03dkwlz526rhkhappw";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+     installManPage doc/fd.1
+ 
+     installShellCompletion $releaseDir/build/fd-find-*/out/fd.{bash,fish}
+-    installShellCompletion --zsh $releaseDir/build/fd-find-*/out/_fd
++    installShellCompletion --zsh contrib/completion/_fd
+   '';
+ 
+   meta = with lib; {
