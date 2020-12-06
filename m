@@ -1,33 +1,32 @@
-From: "bjpbakker" <bjpbakker@users.noreply.github.com>
+From: "Bart Bakker" <bart@thesoftwarecraft.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft: fix JAVA_HOME
-Date: Sun, 06 Dec 2020 13:47:27 +0000
-Message-ID: <106065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft: fix JAVA_HOME
+Date: Sun, 06 Dec 2020 13:47:28 +0000
+Message-ID: <106065.patch.0451efc553d9@nixpkgs.nixlore.dev>
+In-Reply-To: <106065@nixpkgs.nixlore.dev>
+References: <106065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106065/commits/0451efc553d973de21d69053828e41f7f97934a6
 X-GitHub-Login: bjpbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 JAVA_HOME should point to the root directory of the JRE, not the `bin` folder.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106065
-base-commit: 336fd6292016e41140c29b1657545071db87e6fd
+ pkgs/games/minecraft/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index 03abcb151bc1..82c9ecfa753a 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -138,7 +138,7 @@ stdenv.mkDerivation rec {
+     makeWrapper $out/opt/minecraft-launcher/minecraft-launcher $out/bin/minecraft-launcher \
+       --prefix LD_LIBRARY_PATH : ${envLibPath} \
+       --prefix PATH : ${stdenv.lib.makeBinPath [ jre ]} \
+-      --set JAVA_HOME ${stdenv.lib.makeBinPath [ jre ]} \
++      --set JAVA_HOME ${stdenv.lib.getBin jre} \
+       --run "cd /tmp" \
+       "''${gappsWrapperArgs[@]}"
+   '';
