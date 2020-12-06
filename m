@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python37Packages.canonicaljson: 1.3.0 -> 1.4.0
-Date: Sun, 06 Dec 2020 12:53:13 +0000
-Message-ID: <106061.patch.3a10a004bb58@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] firefox: 81.0 -> 81.0.2
+Date: Sun, 06 Dec 2020 12:53:14 +0000
+Message-ID: <106061.patch.e1c3cfecb863@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/3a10a004bb5802d5f23c58886722e4239705e733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/e1c3cfecb8632fe92b99def4d79ba0ef1cbe4886
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed9c3d4796394dbf2d4e0c444d2717a5f636626f)
+(cherry picked from commit 05b955a133dfdc639dcd163376a1e8562ec49236)
 ---
- pkgs/development/python-modules/canonicaljson/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
-index 229133dd1bb7..1dbc8c6851d7 100644
---- a/pkgs/development/python-modules/canonicaljson/default.nix
-+++ b/pkgs/development/python-modules/canonicaljson/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 5db5ff4eea0b..742c11492aca 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "81.0";
++    ffversion = "81.0.2";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "1dnxn754vb99mccqrj3wr3pg2scjy42rvs5xc6bw022gh6n8kgipx9pbkapwfivkglynxmmbw1k11ak34zhr1g6p31m3550ad6azq19";
++      sha512 = "1szsj7rwpn7ggiavvnc38a75ip0r3p5bgr2kvy2hq7519abzmr3z49jg4alpsy1ndkfylvh28zjw9h5xys0bvs40f33ps90j60z8gla";
+     };
  
- buildPythonPackage rec {
-   pname = "canonicaljson";
--  version = "1.3.0";
-+  version = "1.4.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0v2b72n28fi763xxv9vrf4qc61anl2ys9njy7hlm719fdaq3sxml";
-+    sha256 = "0c86g0vvzdcg3nrcsqnbzlfhpprc2i894p8i14hska56yl27d6w9";
-   };
- 
-   propagatedBuildInputs = [
+     patches = [
