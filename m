@@ -1,45 +1,40 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotifyd: workaround panic with older rust version
-Date: Sun, 06 Dec 2020 11:14:46 +0000
-Message-ID: <106050.patch.7e5c64df85b1@nixpkgs.nixlore.dev>
-In-Reply-To: <106050@nixpkgs.nixlore.dev>
-References: <106050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rage: fix macOS build
+Date: Sun, 06 Dec 2020 11:22:35 +0000
+Message-ID: <106051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106050/commits/7e5c64df85b146248b3900f51010cd4c5e431b9f
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106051
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rust >= 1.48 causes a panic within spotifyd on music playback. As long
-as there is no upstream fix for the issue we use an older version of
-rust.
+###### Motivation for this change
+Without the explicit Foundation dep, linker fails with this message:
+```
+  = note: ld: framework not found Foundation
+          clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+          
 
-Upstream issue: https://github.com/Spotifyd/spotifyd/issues/719
+error: aborting due to previous error
+
+error: could not compile `i18n-embed-fl`
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/spotifyd/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
-index dcb5737afa6a..c4e1695f0835 100644
---- a/pkgs/applications/audio/spotifyd/default.nix
-+++ b/pkgs/applications/audio/spotifyd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl
-+{ stdenv, fetchFromGitHub, rustPackages_1_45, pkgconfig, openssl
- , withALSA ? true, alsaLib ? null
- , withPulseAudio ? false, libpulseaudio ? null
- , withPortAudio ? false, portaudio ? null
-@@ -7,7 +7,10 @@
- , dbus ? null
- }:
- 
--rustPlatform.buildRustPackage rec {
-+# rust >= 1.48 causes a panic within spotifyd on music playback. as long as
-+# there is no upstream fix for the issue we use an older version of rust.
-+# Upstream issue: https://github.com/Spotifyd/spotifyd/issues/719
-+rustPackages_1_45.rustPlatform.buildRustPackage rec {
-   pname = "spotifyd";
-   version = "0.2.24";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/106051
+base-commit: 6c94fd93bc12a578e499b9a5bf1880ac9cf5f75c
