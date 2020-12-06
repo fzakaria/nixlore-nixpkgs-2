@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.alerta: 8.0.0 -> 8.2.0
-Date: Sun, 06 Dec 2020 20:50:54 +0000
-Message-ID: <106094.patch.b94451fab411@nixpkgs.nixlore.dev>
-In-Reply-To: <106094@nixpkgs.nixlore.dev>
-References: <106094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] gpsd: 3.16 -> 3.21
+Date: Sun, 06 Dec 2020 20:53:05 +0000
+Message-ID: <106095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106094/commits/b94451fab41121508b477734e3c35cc27d9b5b0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106095
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/alerta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Receive security fixes of gpsd from previous PR to master #105835, closing #90794 for latest stable release (20.09).
 
-diff --git a/pkgs/development/python-modules/alerta/default.nix b/pkgs/development/python-modules/alerta/default.nix
-index 579f0178729b..71463efb9144 100644
---- a/pkgs/development/python-modules/alerta/default.nix
-+++ b/pkgs/development/python-modules/alerta/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "alerta";
--  version = "8.0.0";
-+  version = "8.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "49e0862c756d644e9349f5040dd59d135cd871ffeaea5fc288eb3a2e818cf61a";
-+    sha256 = "a689b2551655ffeb1fa0af2b652653c9355e4f612a3cb8265fcb53c47f83f7c0";
-   };
- 
-   propagatedBuildInputs = [ six click requests requests-hawk pytz tabulate ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106095
+base-commit: 99f8282a65821f148df596ba389606e732eaf99d
