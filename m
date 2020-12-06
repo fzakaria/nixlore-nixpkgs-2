@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.clickhouse-driver: init at 0.1.5
-Date: Sun, 06 Dec 2020 07:16:29 +0000
-Message-ID: <106039.c739466097@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 07:18:35 +0000
+Message-ID: <106039.c739466254@nixpkgs.nixlore.dev>
 In-Reply-To: <106039@nixpkgs.nixlore.dev>
 References: <106039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106039#issuecomment-739466097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106039#issuecomment-739466254
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 106039` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages built:
 
