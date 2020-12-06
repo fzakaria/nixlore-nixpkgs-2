@@ -1,26 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magma: 2.5.3 -> 2.5.4
-Date: Sun, 06 Dec 2020 18:56:16 +0000
-Message-ID: <106056.r545737209@nixpkgs.nixlore.dev>
-In-Reply-To: <106056@nixpkgs.nixlore.dev>
-References: <106056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-validation-layers: fix bug related to XDG_DATA_DIRS
+Date: Sun, 06 Dec 2020 19:10:58 +0000
+Message-ID: <106085.c739548527@nixpkgs.nixlore.dev>
+In-Reply-To: <106085@nixpkgs.nixlore.dev>
+References: <106085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106056#pullrequestreview-545737209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106085#issuecomment-739548527
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The whole setup hook might not be needed after: https://github.com/NixOS/nixpkgs/pull/103501
 
-LGTM
-
-Result of nixpkgs-review pr 106056 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- magma
-- python37Packages.pytorchWithCuda
-- python38Packages.pytorchWithCuda
-- python39Packages.pytorchWithCuda
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You will just need `vulkan-validation-layers` listed as a `nativeBuildInput`
