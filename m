@@ -1,15 +1,55 @@
-From: "shdpl" <shdpl@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_094/100]_Merge_pull_request_#100753_from_woffs/shotcut-r?= =?utf-8?q?emove-upgrade-prompt-2=E2=80=A6?=
-Date: Sun, 06 Dec 2020 12:53:37 +0000
-Message-ID: <106061.patch.d7d32101884d@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Merge #98415: wordnet: Fix darwin build
+Date: Sun, 06 Dec 2020 12:53:38 +0000
+Message-ID: <106061.patch.0056f627a020@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/d7d32101884d9cf2cd98013ddcfeb460a4dac07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/0056f627a0203501c82a74a59c7553b158cc9642
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d7d32101884d9cf2cd98013ddcfeb460a4dac07f is a merge and has no patch of its own.]
+(cherry picked from commit 81b13569441789b15095765fab06ac0ed2ceb53f)
+---
+ pkgs/applications/misc/wordnet/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix            | 4 +++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/wordnet/default.nix b/pkgs/applications/misc/wordnet/default.nix
+index 5a1093b47797..7d7479c00ff8 100644
+--- a/pkgs/applications/misc/wordnet/default.nix
++++ b/pkgs/applications/misc/wordnet/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, tcl, tk, xlibsWrapper, makeWrapper}:
++{ stdenv, fetchurl, tcl, tk, Cocoa, xlibsWrapper, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   version = "3.0";
+@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "08pgjvd2vvmqk3h641x63nxp7wqimb9r30889mkyfh2agc62sjbc";
+   };
+ 
+-  buildInputs = [tcl tk xlibsWrapper makeWrapper];
++  buildInputs = [ tcl tk xlibsWrapper makeWrapper ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ddd3ee9179a..9a122556855d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22295,7 +22295,9 @@ in
+ 
+   wofi = callPackage ../applications/misc/wofi { };
+ 
+-  wordnet = callPackage ../applications/misc/wordnet { };
++  wordnet = callPackage ../applications/misc/wordnet {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
+ 
+   wordgrinder = callPackage ../applications/office/wordgrinder { };
+ 
