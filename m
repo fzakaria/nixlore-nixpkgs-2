@@ -1,10 +1,12 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] marker: init at 2020.04.04
-Date: Sun, 06 Dec 2020 01:46:28 +0000
-Message-ID: <106032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marker: init at 2020.04.04
+Date: Sun, 06 Dec 2020 01:46:29 +0000
+Message-ID: <106032.patch.4c6e76d90070@nixpkgs.nixlore.dev>
+In-Reply-To: <106032@nixpkgs.nixlore.dev>
+References: <106032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106032/commits/4c6e76d9007069a5b395a4e88bc2b71aa7e09cfc
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,29 +15,77 @@ Content-Transfer-Encoding: 8bit
 Backporting to 20.09 at user request.
 
 (cherry picked from commit 7559a99131a41d23bc084863ef026e18547ac9df)
-
-###### Motivation for this change
-
-User request to backport to 20.09: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-735916514
-
-Needs confirmation: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-739080569
-
-CC: @jonringer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106032
-base-commit: 99f8282a65821f148df596ba389606e732eaf99d
+ pkgs/applications/editors/marker/default.nix | 49 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/editors/marker/default.nix
+
+diff --git a/pkgs/applications/editors/marker/default.nix b/pkgs/applications/editors/marker/default.nix
+new file mode 100644
+index 000000000000..758cb0c30eba
+--- /dev/null
++++ b/pkgs/applications/editors/marker/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook
++, gtk3
++, gtksourceview
++, gtkspell3
++, webkitgtk
++, pandoc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "marker";
++  version = "2020.04.04";
++
++  src = fetchFromGitHub {
++    owner = "fabiocolacio";
++    repo = "Marker";
++    rev = "${version}";
++    fetchSubmodules = true;
++    sha256 = "1iy7izyprf050bix8am1krqivgyxnhx3jm775v8f80cgbqxy7m5r";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    gtk3
++    gtksourceview
++    gtkspell3
++    webkitgtk
++    pandoc
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://fabiocolacio.github.io/Marker/";
++    description = "Markdown editor for the Linux desktop";
++    maintainers = with maintainers; [ trepetti ];
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    changelog = "https://github.com/fabiocolacio/Marker/releases/tag/${version}";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0eb716e33f6c..ffc7dee32a00 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21077,6 +21077,8 @@ in
+ 
+   lwm = callPackage ../applications/window-managers/lwm { };
+ 
++  marker = callPackage ../applications/editors/marker { };
++
+   musikcube = callPackage ../applications/audio/musikcube {};
+ 
+   pinboard-notes-backup = haskell.lib.overrideCabal
