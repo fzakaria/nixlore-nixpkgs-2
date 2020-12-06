@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Packages.composer2: 2.0.7 -> 2.0.8
-Date: Sun, 06 Dec 2020 19:25:50 +0000
-Message-ID: <106088.patch.a0657fda9702@nixpkgs.nixlore.dev>
-In-Reply-To: <106088@nixpkgs.nixlore.dev>
-References: <106088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fd: 8.1.1 -> 8.2.0
+Date: Sun, 06 Dec 2020 19:34:23 +0000
+Message-ID: <106089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106088/commits/a0657fda9702f23ffe294d06f93c0626ce8f95c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106089
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/2.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/sharkdp/fd/releases/tag/v8.2.0
 
-diff --git a/pkgs/development/php-packages/composer/2.0.nix b/pkgs/development/php-packages/composer/2.0.nix
-index c3bd63de7faa..4ff982bf8d2d 100644
---- a/pkgs/development/php-packages/composer/2.0.nix
-+++ b/pkgs/development/php-packages/composer/2.0.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, pkgs, lib, php }:
- let
-   pname = "composer";
--  version = "2.0.7";
-+  version = "2.0.8";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://getcomposer.org/download/${version}/composer.phar";
--    sha256 = "1sgbawai2jwriyfdlc7xp0qz535hd61xcbsnqiaxwp0xmy60w1ha";
-+    sha256 = "0f0msrqrszhwj7ki9y5wrlwglwanmdcc132l7kz0wvj45gaz0890";
-   };
- 
-   dontUnpack = true;
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106089
+base-commit: dfd949d9b27a5c12ff48c6409550a886b1d5bc92
