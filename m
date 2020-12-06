@@ -1,39 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] linux: 4.19.150 -> 4.19.151
-Date: Sun, 06 Dec 2020 12:53:23 +0000
-Message-ID: <106061.patch.aecb627f897f@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] linux: 4.4.238 -> 4.4.239
+Date: Sun, 06 Dec 2020 12:53:24 +0000
+Message-ID: <106061.patch.33a72a3ca69c@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/aecb627f897f44b568951b771a60d721a39f5d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/33a72a3ca69c2af0bcc9c8bac775f5ab17695414
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index c862a50b3e3c..d4e72cb3cbd2 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index b8e71531876f..49591f634794 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.19.150";
-+  version = "4.19.151";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+-  version = "4.4.238";
++  version = "4.4.239";
+   extraMeta.branch = "4.4";
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1kmsrinhy67vh34m6z3xinwg3v6z8jm7v1asq6rqqkba13phkxzj";
-+    sha256 = "0vm3nsi9la3azxrsvndbd6fpz79pch7309f2144xyxszsk339cf7";
+-    sha256 = "0r1kb7p0zf0nkavvf9nr9hs7bdjym43cqv87hkp7vrqpbh1i8y06";
++    sha256 = "03myd9ngmjmnddh4iqqsgcfg9rd11vyvwym38yh4m1p08j1zbg0k";
    };
  } // (args.argsOverride or {}))
