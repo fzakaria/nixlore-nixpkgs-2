@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
-Date: Sun, 06 Dec 2020 07:06:39 +0000
-Message-ID: <106036.rc536974343@nixpkgs.nixlore.dev>
-In-Reply-To: <106036.patch.4ff9391b45f0@nixpkgs.nixlore.dev>
-References: <106036@nixpkgs.nixlore.dev> <106036.patch.4ff9391b45f0@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 07:09:19 +0000
+Message-ID: <106036.rc536974695@nixpkgs.nixlore.dev>
+In-Reply-To: <106036.rc536974343@nixpkgs.nixlore.dev>
+References: <106036@nixpkgs.nixlore.dev> <106036.rc536974343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106036#discussion_r536974343
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106036#discussion_r536974695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # explicitly enable sandbox
 > +          extra_nix_config: sandbox = true
 
-```suggestion
-          extra_nix_config: |
-            restrict-eval = true
-            sandbox = true
-```
+I would not use extra-config here but a full command because it is easier to copy-and-paste when reproducing build errors.
