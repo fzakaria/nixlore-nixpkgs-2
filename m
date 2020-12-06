@@ -1,39 +1,39 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] php73: 7.3.20 -> 7.3.23
-Date: Sun, 06 Dec 2020 12:52:34 +0000
-Message-ID: <106061.patch.8c9449ef59f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] matrix-synapse: 1.19.3 -> 1.20.1
+Date: Sun, 06 Dec 2020 12:52:35 +0000
+Message-ID: <106061.patch.760c6ec78cd6@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/8c9449ef59f15041420251020c71abe383c8f95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/760c6ec78cd6d8d658266ac28434a3b04a9e4cbb
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - https://www.php.net/ChangeLog-7.php#7.3.21
- - https://www.php.net/ChangeLog-7.php#7.3.22
- - https://www.php.net/ChangeLog-7.php#7.3.23
-
-(cherry picked from commit e04af501796fac469c0c62cc047aa109f968d2aa)
-(cherry picked from commit beea5227d09418a7f1143cee67138ef39816fc3f)
+https://github.com/matrix-org/synapse/releases/tag/v1.20.0
+https://github.com/matrix-org/synapse/releases/tag/v1.20.1
+(cherry picked from commit 631d92d8dc018e25dc7f261294b6611d57cead44)
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index ed6b6cd2f3c8..c49713a4e53b 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -271,8 +271,8 @@ in {
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index c100845815cb..4936fbd4745f 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.19.3";
++  version = "1.20.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1r63gw9a4n2sd3520zadpn05zxfk45nqrgwxp3zky5nkyrh4qbys";
++    sha256 = "1sf36vwvy2f9jy6dldq6gqfmh60384i5j64s7yc131b4dp0n7lcw";
    };
  
-   php73 = generic {
--    version = "7.3.20";
--    sha256 = "1pl9bjwvdva2yx4sh465z9cr4bnr8mvv008w71sy1kqsj6a7ivf6";
-+    version = "7.3.23";
-+    sha256 = "0k600imsxm3r3qdv20ryqhvfmnkmjhvm2hcnqr180l058snncrpx";
- 
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
+   patches = [
