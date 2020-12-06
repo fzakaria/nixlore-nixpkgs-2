@@ -1,42 +1,70 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Tristan Helmich" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] thunderbird*-68: mark as insecure
-Date: Sun, 06 Dec 2020 12:53:00 +0000
-Message-ID: <106061.patch.2a27a95edd6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] graylog: 3.3.6 -> 3.3.7
+Date: Sun, 06 Dec 2020 12:53:01 +0000
+Message-ID: <106061.patch.b206b2d73744@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/2a27a95edd6c0126f539960a2b32ee9c830869d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b206b2d73744e0b19afcbda847e8cb6c95abe777
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 230728216ab79a7579b6549a91380aa9a1a3a0a0)
----
- pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix | 1 +
- pkgs/applications/networking/mailreaders/thunderbird/68.nix     | 1 +
- 2 files changed, 2 insertions(+)
+Bumps Graylog and integration plugins to version 3.3.7.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix
-index 8bb36d7a6900..c2e4db05f974 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix
-@@ -187,5 +187,6 @@ stdenv.mkDerivation {
+(cherry picked from commit 4115906195e87b0655402c05c1879b2f4f6549c7)
+---
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index b610b517f8e3..98fb382e9c20 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "graylog";
+-  version = "3.3.6";
++  version = "3.3.7";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "0yqs5zllaj7v4j9kzfkqxd4n9jdy2656pgai7v05a8wpri4b6sf5";
++    sha256 = "198j1gfw4cw8pi7bzpijd61165a2n4nawp071yhfcyslviv1wmqr";
+   };
+ 
+   dontBuild = true;
+diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
+index 99846fd613e0..00da2d62a490 100644
+--- a/pkgs/tools/misc/graylog/plugins.nix
++++ b/pkgs/tools/misc/graylog/plugins.nix
+@@ -64,10 +64,10 @@ in {
+   enterprise-integrations = glPlugin rec {
+     name = "graylog-enterprise-integrations-${version}";
+     pluginName = "graylog-plugin-enterprise-integrations";
+-    version = "3.3.6";
++    version = "3.3.7";
+     src = fetchurl {
+       url = "https://downloads.graylog.org/releases/graylog-enterprise-integrations/graylog-enterprise-integrations-plugins-${version}.tgz";
+-      sha256 = "15sx53ikc49d7a7qlcac9jyx9amrcqqqpk8hwj5lc8iv7d1wnxf9";
++      sha256 = "0m560wrkxdrfa9hrx3lii1vc4z9zp4gy6lgzi2i4igcfhs4drnlk";
      };
-     maintainers = with stdenv.lib.maintainers; [ ];
-     platforms = platforms.linux;
-+    knownVulnerabilities = [ "Support ended around Semptember 2020." ];
-   };
- }
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/68.nix b/pkgs/applications/networking/mailreaders/thunderbird/68.nix
-index 7b015d3af1a1..c90af21a6722 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/68.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/68.nix
-@@ -337,5 +337,6 @@ stdenv.mkDerivation rec {
-       pierron
-     ];
-     platforms = platforms.linux;
-+    knownVulnerabilities = [ "Support ended around Semptember 2020." ];
-   };
- }
+     installPhase = ''
+       mkdir -p $out/bin
+@@ -96,10 +96,10 @@ in {
+   integrations = glPlugin rec {
+     name = "graylog-integrations-${version}";
+     pluginName = "graylog-plugin-integrations";
+-    version = "3.3.6";
++    version = "3.3.7";
+     src = fetchurl {
+       url = "https://downloads.graylog.org/releases/graylog-integrations/graylog-integrations-plugins-${version}.tgz";
+-      sha256 = "11cg0rn10sc1gzip88pm2yzyxighiaafw1vznr3ips307ia0c7hm";
++      sha256 = "1w21ka34y2kdjjf4fd725han8b87vp6mpjnb7pyl2m4wy6srdlvr";
+     };
+     installPhase = ''
+       mkdir -p $out/bin
