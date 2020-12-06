@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-git produce wrong hash on git LFS
-Date: Sun, 06 Dec 2020 14:55:46 +0000
-Message-ID: <89926.c739514009@nixpkgs.nixlore.dev>
-In-Reply-To: <89926@nixpkgs.nixlore.dev>
-References: <89926@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.redis fails to build
+Date: Sun, 06 Dec 2020 18:24:22 +0000
+Message-ID: <89897.c739542518@nixpkgs.nixlore.dev>
+In-Reply-To: <89897@nixpkgs.nixlore.dev>
+References: <89897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89926#issuecomment-739514009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89897#issuecomment-739542518
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
