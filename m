@@ -1,19 +1,27 @@
-From: "jevankovich" <jevankovich@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sd-image-*: Use F2FS instead of ext4 for root FS
-Date: Sun, 06 Dec 2020 02:23:45 +0000
-Message-ID: <106031.c739444811@nixpkgs.nixlore.dev>
-In-Reply-To: <106031@nixpkgs.nixlore.dev>
-References: <106031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix firefox wrapper
+Date: Sun, 06 Dec 2020 02:34:20 +0000
+Message-ID: <105796.c739445510@nixpkgs.nixlore.dev>
+In-Reply-To: <105796@nixpkgs.nixlore.dev>
+References: <105796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031#issuecomment-739444811
-X-GitHub-Login: jevankovich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105796#issuecomment-739445510
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something I missed before while testing the images. Partition resizing seems to be failing now. Not sure what would've caused it.
+TBH at this point after a sync that removed my extensions on all my machines a rollback won't help much.
+I'd just take this as a lesson to back up my browser profiles and would be better off if we were all shown
+the nix-way of managing extensions with Firefox.
 
-The error I'm getting is `Error: Device size is not sufficient for F2FS volume, more segment needed =4977`.
+Now, what should this config look like if we were to use nix to manage common extensions like ublock-origin and maybe an obscure one that's not packaged yet and we'll need to provide the urls and hashes?
 
-It seems to be coming from [here](https://github.com/jaegeuk/f2fs-tools/blob/c6d5ec2faa70bb0d5faf7ee502ef6f3fc4d3acaa/fsck/resize.c#L126), but I don't know enough about F2FS to say with confidence what's going on or how to fix it.
+```
+programs = {
+  firefox = {
+    enable = true;
+  };
+};
+```
