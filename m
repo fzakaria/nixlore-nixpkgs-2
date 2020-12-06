@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rage: fix macOS build
-Date: Sun, 06 Dec 2020 16:07:28 +0000
-Message-ID: <106051.c739523972@nixpkgs.nixlore.dev>
-In-Reply-To: <106051@nixpkgs.nixlore.dev>
-References: <106051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
+Date: Sun, 06 Dec 2020 16:23:07 +0000
+Message-ID: <106008.rc537071686@nixpkgs.nixlore.dev>
+In-Reply-To: <106008.rc536934779@nixpkgs.nixlore.dev>
+References: <106008@nixpkgs.nixlore.dev> <106008.rc536934779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106051#issuecomment-739523972
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537071686
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Thanks! I'm curious why you prefer specifying the Darwin packages in all-packages instead of just passing darwin to the expression. Is it so you can override the two packages separately?
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +          Configuration for Navidrome, see <link xlink:href="https://www.navidrome.org/docs/usage/configuration-options/"/> for supported values
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.navidrome = {
+
+I opened a PR upstream with most of my changes here (except RootDirectory related setting as it is very distro dependent) https://github.com/deluan/navidrome/pull/677
