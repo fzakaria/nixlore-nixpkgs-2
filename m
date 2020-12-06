@@ -1,37 +1,36 @@
-From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] element-web: 1.7.7 -> 1.7.8
-Date: Sun, 06 Dec 2020 12:52:31 +0000
-Message-ID: <106061.patch.b7b36a2fbe8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] linux: 4.9.237 -> 4.9.238
+Date: Sun, 06 Dec 2020 12:52:32 +0000
+Message-ID: <106061.patch.b2d463f0e3ff@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b7b36a2fbe8d59133daf8fc1a4bbda6e942e7fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b2d463f0e3ff28ce028e192b1cc32a5b6eb7f42e
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f10049cef320f684c5e2677ac9ec6afaf74e4dfe)
 ---
- .../networking/instant-messengers/element/element-web.nix     | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 701f64e9d487..c5f9125d4581 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -36,11 +36,11 @@ let
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index c6d29d2d8a52..c6ab9134e9d9 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
- in stdenv.mkDerivation rec {
-   pname = "element-web";
--  version = "1.7.7";
-+  version = "1.7.8";
+ buildLinux (args // rec {
+-  version = "4.9.237";
++  version = "4.9.238";
+   extraMeta.branch = "4.9";
  
    src = fetchurl {
-     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
--    sha256 = "1hly102725qh4xjggxv85w1hyq26mhkgj3y6s76yar7i3smj6kpw";
-+    sha256 = "1ss5hf4vbr1gr4x3js9blv85fzy8asa1s2gv3rds8aiqnia83alf";
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "07w6mwgh7i3bvg1w3w5i9kgxjmvqr7cv7nzrmx7j9p6cq295gv41";
++    sha256 = "0gsa2g5yjc7459ja107nla700ma32sg57dyj8q2xzi0yfw5zdsmi";
    };
- 
-   installPhase = ''
+ } // (args.argsOverride or {}))
