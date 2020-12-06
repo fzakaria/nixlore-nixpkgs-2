@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orca: 3.38.0 -> 3.38.1
-Date: Sun, 06 Dec 2020 16:20:04 +0000
-Message-ID: <106079.patch.0c7e325ad702@nixpkgs.nixlore.dev>
-In-Reply-To: <106079@nixpkgs.nixlore.dev>
-References: <106079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.optint: 0.0.3 -> 0.0.4
+Date: Sun, 06 Dec 2020 16:22:41 +0000
+Message-ID: <106060.r545722897@nixpkgs.nixlore.dev>
+In-Reply-To: <106060@nixpkgs.nixlore.dev>
+References: <106060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106079/commits/0c7e325ad7024c668ac6543b473f6bb1afcafd03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106060#pullrequestreview-545722897
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/orca/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index 29ee6213a650..377f00d1c166 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -35,13 +35,13 @@
- 
- buildPythonApplication rec {
-   pname = "orca";
--  version = "3.38.0";
-+  version = "3.38.1";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1vkg6p1dlrgx1yyscmy0m58inaq4ljshbdxw0nhi1nwqk3bpjchw";
-+    sha256 = "1sqmq9xhcm3rc3mbhj1bdn55bkpzbk72xhmgka75syxh77gzz0ld";
-   };
- 
-   patches = [
+Update is correct, build and nixpkgs-review are good on x86_64. Diff between 0.0.3 and 0.0.4 are only a few internal changes, so looks good to me.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
