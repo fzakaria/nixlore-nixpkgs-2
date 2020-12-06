@@ -1,17 +1,25 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
-Date: Sun, 06 Dec 2020 22:26:28 +0000
-Message-ID: <105846.c739575265@nixpkgs.nixlore.dev>
-In-Reply-To: <105846@nixpkgs.nixlore.dev>
-References: <105846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixjson: init at 1.1.1
+Date: Sun, 06 Dec 2020 23:36:01 +0000
+Message-ID: <106004.c739585333@nixpkgs.nixlore.dev>
+In-Reply-To: <106004@nixpkgs.nixlore.dev>
+References: <106004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739575265
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106004#issuecomment-739585333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, that seemed weird. Github also redlined the 'rev' lines for me as well.
+Result of `nixpkgs-review pr 106004` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Either way, replaced the version strings with the previously defined version :)
+  2 packages failed to build:
+
+- lumo
+- tests.writers
+
+  2 packages built:
+
+- iosevka
+- vscode-extensions.matklad.rust-analyzer
