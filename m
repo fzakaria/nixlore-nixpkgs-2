@@ -1,17 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyper has missing libraries
-Date: Sun, 06 Dec 2020 18:09:58 +0000
-Message-ID: <105961.c739540628@nixpkgs.nixlore.dev>
-In-Reply-To: <105961@nixpkgs.nixlore.dev>
-References: <105961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pass-import: 2.6 -> 3.1
+Date: Sun, 06 Dec 2020 18:16:39 +0000
+Message-ID: <105919.merged.1607278599@nixpkgs.nixlore.dev>
+In-Reply-To: <105919@nixpkgs.nixlore.dev>
+References: <105919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105961#issuecomment-739540628
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105919
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SCOTT-HAMILTON what does your ldd return for libffmpeg, for example?
-
-Can you try the nix-shell with the --pure parameter? `nix-shell --pure -p hyper --run hyper`
+Merged into master as 96d8d9411fc095954901e5cb9e97472a8feb82c5.
