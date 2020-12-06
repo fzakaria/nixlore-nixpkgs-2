@@ -1,39 +1,49 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] linux: 5.4.69 -> 5.4.70
-Date: Sun, 06 Dec 2020 12:52:48 +0000
-Message-ID: <106061.patch.067d8e6c9f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nixos/nextcloud: fix nginx config to allow copy/move-operations again
+Date: Sun, 06 Dec 2020 12:52:49 +0000
+Message-ID: <106061.patch.0d474ee1aede@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/067d8e6c9f4ad3df62d4c9359865747aedea8853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/0d474ee1aede39c1fa5dc82a6cc0d531cb1cd741
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 609c4f497dbc36ae5380e14b8a752d39030330bb)
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 40295fb690c1..32d4106bfe53 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.4.69";
-+  version = "5.4.70";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "19vxsbwvfwyz1w6m7sp38d504w98zwjxaap4hfhh6wrrddqivcx8";
-+    sha256 = "01shqhibrxirl9bik8jwiag70n9n0l7782xh73gkb8jvbh4dicy0";
-   };
- } // (args.argsOverride or {}))
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index e258c79dcd46..da30366e63b2 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -570,20 +570,19 @@ in {
+                   fastcgi_read_timeout 120s;
+                 '';
+               };
+-              "~ \\.(?:css|js|svg|gif|map)$".extraConfig = ''
++              "~ \\.(?:css|js|woff2?|svg|gif|map)$".extraConfig = ''
+                 try_files $uri /index.php$request_uri;
+                 expires 6M;
+                 access_log off;
+               '';
+-              "~ \\.woff2?$".extraConfig = ''
+-                try_files $uri /index.php$request_uri;
+-                expires 7d;
+-                access_log off;
+-              '';
+               "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
+                 try_files $uri/ =404;
+                 index index.php;
+               '';
++              "~ \\.(?:png|html|ttf|ico|jpg|jpeg|bcmap|mp4|webm)$".extraConfig = ''
++                try_files $uri /index.php$request_uri;
++                access_log off;
++              '';
+             };
+             extraConfig = ''
+               index index.php index.html /index.php$request_uri;
