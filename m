@@ -1,34 +1,47 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/uwsgi: run with capabilities instead of root
-Date: Sun, 06 Dec 2020 17:47:11 +0000
-Message-ID: <106082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] uwsgi: build with capabilities support
+Date: Sun, 06 Dec 2020 17:47:12 +0000
+Message-ID: <106082.patch.01c7c2815cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <106082@nixpkgs.nixlore.dev>
+References: <106082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082/commits/01c7c2815cd20ee869bbd3f9b67aa6d88355d2d2
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Being able to run uwsgi as emperor without root.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS
-   - [x] `nixosTests.uwsgi`
-   - [x] `nixosTests.ihatemoney`
-- [x] Tested compilation of all pkgs that depend on this change (`uwsgi`, `config.system.build.manual.manualHTML`)
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106082
-base-commit: fe0ee326e0537c1cc3368fc05884f4918da5c8cd
+ pkgs/servers/uwsgi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index d9ed810cdf49..449b97c58e77 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -3,6 +3,7 @@
+ , plugins ? []
+ , pam, withPAM ? stdenv.isLinux
+ , systemd, withSystemd ? stdenv.isLinux
++, libcap, withCap ? stdenv.isLinux
+ , python2, python3, ncurses
+ , ruby, php, libmysqlclient
+ }:
+@@ -75,6 +76,7 @@ stdenv.mkDerivation rec {
+   buildInputs =  [ jansson pcre ]
+               ++ lib.optional withPAM pam
+               ++ lib.optional withSystemd systemd
++              ++ lib.optional withCap libcap
+               ++ lib.concatMap (x: x.inputs) needed
+               ;
+ 
+@@ -83,6 +85,8 @@ stdenv.mkDerivation rec {
+                  ++ lib.optional withSystemd "systemd_logger"
+                  );
+ 
++  UWSGI_INCLUDES = lib.optionalString withCap "${libcap.dev}/include";
++
+   passthru = {
+     inherit python2 python3;
+   };
