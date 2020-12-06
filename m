@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] wolfssl: 4.4.0 -> 4.5.0
-Date: Sun, 06 Dec 2020 12:53:04 +0000
-Message-ID: <106061.patch.9d27d8357eef@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] element-web: 1.7.8 -> 1.7.9
+Date: Sun, 06 Dec 2020 12:53:05 +0000
+Message-ID: <106061.patch.b601cd5e1d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/9d27d8357eef003f1ae13240847e696682309038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b601cd5e1d2f9e7294b6ef9fe547ba785db16a27
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/vector-im/element-web/releases/tag/v1.7.9
+(cherry picked from commit 50394cec59fe5608e44aacc5a160f59667f3eb67)
 ---
- pkgs/development/libraries/wolfssl/default.nix | 4 ++--
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index 2815520f5179..30fc90ec8c09 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index c5f9125d4581..dc53d602d7f1 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -36,11 +36,11 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "wolfssl";
--  version = "4.4.0";
-+  version = "4.5.0";
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
+-  version = "1.7.8";
++  version = "1.7.9";
  
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "v${version}-stable";
--    sha256 = "1bgkxqgxwa5dvi7fkna64wpcs552f3yxvs6fh6d32v7vg88vpfx9";
-+    sha256 = "138ppnwkqkfi7nnqpd0b93dqaph72ma65m9286bz2qzlis1x8r0v";
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "1ss5hf4vbr1gr4x3js9blv85fzy8asa1s2gv3rds8aiqnia83alf";
++    sha256 = "00ch486npqgrwmgfd7bsi6wb9ac6dpv08n13lygn45gha37l1kx1";
    };
  
-   configureFlags = [ "--enable-all" ];
+   installPhase = ''
