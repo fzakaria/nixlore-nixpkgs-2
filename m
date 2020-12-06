@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
-Date: Sun, 06 Dec 2020 17:14:45 +0000
-Message-ID: <106008.rc537083012@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 17:18:47 +0000
+Message-ID: <106008.rc537083800@nixpkgs.nixlore.dev>
 In-Reply-To: <106008.rc537080899@nixpkgs.nixlore.dev>
 References: <106008@nixpkgs.nixlore.dev> <106008.rc537080899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537083012
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537083800
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >       cp navidrome $out/bin
 > +     mkdir -p $out/lib/systemd/system
 
-Looks like it. Unfortunately with this only x86_64 is supported.
+I think I've seen someone build from source **and** use the binary release just for the `node` assets before :thinking: Sure, that is a bit hacky, but might be worth investigating in a future PR.
