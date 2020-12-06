@@ -1,25 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Sun, 06 Dec 2020 11:29:41 +0000
-Message-ID: <89775.rc537018839@nixpkgs.nixlore.dev>
-In-Reply-To: <89775.rc537000669@nixpkgs.nixlore.dev>
-References: <89775@nixpkgs.nixlore.dev> <89775.rc537000669@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 11:39:09 +0000
+Message-ID: <89775.rc537020362@nixpkgs.nixlore.dev>
+In-Reply-To: <89775.patch.5b91d4ab6574@nixpkgs.nixlore.dev>
+References: <89775@nixpkgs.nixlore.dev> <89775.patch.5b91d4ab6574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#discussion_r537018839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#discussion_r537020362
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
-> @@ -2,8 +2,8 @@
->  
->  deployAndroidPackage {
->    inherit package os;
-> -  buildInputs = [ autoPatchelfHook ]
-> -    ++ lib.optional (os == "linux") [ pkgs.stdenv.glibc pkgs.stdenv.cc.cc ];
-> +  nativeBuildInputs = [ autoPatchelfHook ]
-> +    ++ buildInputs = lib.optional (os == "linux") [ pkgs.stdenv.glibc pkgs.stdenv.cc.cc pkgs.ncurses5 ];
+> diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +(pkgs.buildFHSUserEnv rec {
+> +  name = "androidenv-demo";
+> +  targetPkgs = pkgs: [ androidSdk platformTools jdk pkgs.android-studio ];
+> +  runScript = "/bin/sh";
+> +  profile = ''
+> +    export LANG=C.UTF-8
+> +    export LC_ALL=C.UTF-8
+> +    export ANDROID_HOME=${androidSdk}/libexec/android-sdk
 
-Ok. Maybe some bug introduced with a merge.
+Android studio still wanted me to specify the android sdk directory. I used the content of $ANDROID_HOME. Is this intended? Should we document this?
