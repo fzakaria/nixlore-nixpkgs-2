@@ -1,13 +1,13 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvidia_x11.vulkan_beta: 450.56.11 -> 455.46.01
-Date: Sun, 06 Dec 2020 02:21:22 +0000
-Message-ID: <104455.rc536936341@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 02:25:40 +0000
+Message-ID: <104455.rc536936917@nixpkgs.nixlore.dev>
 In-Reply-To: <104455.rc536929051@nixpkgs.nixlore.dev>
 References: <104455@nixpkgs.nixlore.dev> <104455.rc536929051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104455#discussion_r536936341
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104455#discussion_r536936917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      let versionNoDots = lib.concatStrings (lib.splitString "." version);
 > +      in "https://developer.nvidia.com/vulkan-beta-${versionNoDots}-linux";
 
-I don't agree that this proposed change makes the code more readable or maintainable.
+I did a quick ``rg concatStrings`` and most places do it like my proposed change.
