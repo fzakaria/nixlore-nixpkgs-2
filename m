@@ -1,37 +1,39 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] php74: 7.4.8 -> 7.4.11
-Date: Sun, 06 Dec 2020 12:52:33 +0000
-Message-ID: <106061.patch.960c3fcda22e@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] php73: 7.3.20 -> 7.3.23
+Date: Sun, 06 Dec 2020 12:52:34 +0000
+Message-ID: <106061.patch.8c9449ef59f1@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/960c3fcda22e7ea1f51cf9f27c5e19c0082a10f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/8c9449ef59f15041420251020c71abe383c8f95b
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.php.net/ChangeLog-7.php#7.4.9
-https://www.php.net/ChangeLog-7.php#7.4.10
-https://www.php.net/ChangeLog-7.php#7.4.11
-(cherry picked from commit a792db658f6cfbd2748d8e5ab90f873140a14f2f)
-(cherry picked from commit 07c6f1f8ea66e8ddb1f8c53c0791b05d5f8407ab)
+ - https://www.php.net/ChangeLog-7.php#7.3.21
+ - https://www.php.net/ChangeLog-7.php#7.3.22
+ - https://www.php.net/ChangeLog-7.php#7.3.23
+
+(cherry picked from commit e04af501796fac469c0c62cc047aa109f968d2aa)
+(cherry picked from commit beea5227d09418a7f1143cee67138ef39816fc3f)
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 2d4e63b6bad1..ed6b6cd2f3c8 100644
+index ed6b6cd2f3c8..c49713a4e53b 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -279,7 +279,7 @@ in {
+@@ -271,8 +271,8 @@ in {
    };
  
-   php74 = generic {
--    version = "7.4.8";
--    sha256 = "0ql01sfg8l7y2bfwmnjxnfw9irpibnz57ssck24b00y00nkd6j3a";
-+    version = "7.4.11";
-+    sha256 = "1idq2sk3x6msy8l2g42jv3y87h1fgb1aybxw7wpjkliv4iaz422l";
-   };
- }
+   php73 = generic {
+-    version = "7.3.20";
+-    sha256 = "1pl9bjwvdva2yx4sh465z9cr4bnr8mvv008w71sy1kqsj6a7ivf6";
++    version = "7.3.23";
++    sha256 = "0k600imsxm3r3qdv20ryqhvfmnkmjhvm2hcnqr180l058snncrpx";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
