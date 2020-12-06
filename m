@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: add lfs support
-Date: Sun, 06 Dec 2020 17:04:53 +0000
-Message-ID: <105998.c739531957@nixpkgs.nixlore.dev>
-In-Reply-To: <105998@nixpkgs.nixlore.dev>
-References: <105998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
+Date: Sun, 06 Dec 2020 17:14:45 +0000
+Message-ID: <106008.rc537083012@nixpkgs.nixlore.dev>
+In-Reply-To: <106008.rc537080899@nixpkgs.nixlore.dev>
+References: <106008@nixpkgs.nixlore.dev> <106008.rc537080899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105998#issuecomment-739531957
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537083012
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Infinisil (previous deepclone work)
+> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+> @@ -20,13 +26,17 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>       mkdir -p $out/bin
+>       cp navidrome $out/bin
+> +     mkdir -p $out/lib/systemd/system
+
+Looks like it. Unfortunately with this only x86_64 is supported.
