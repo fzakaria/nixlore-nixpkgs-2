@@ -1,16 +1,19 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "jevankovich" <jevankovich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
-Date: Sun, 06 Dec 2020 01:07:18 +0000
-Message-ID: <105846.c739438989@nixpkgs.nixlore.dev>
-In-Reply-To: <105846@nixpkgs.nixlore.dev>
-References: <105846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sd-image-*: Use F2FS instead of ext4 for root FS
+Date: Sun, 06 Dec 2020 01:08:02 +0000
+Message-ID: <106031.c739439046@nixpkgs.nixlore.dev>
+In-Reply-To: <106031@nixpkgs.nixlore.dev>
+References: <106031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739438989
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031#issuecomment-739439046
+X-GitHub-Login: jevankovich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 ok, that took a while, but I finally have it all passing.
-Needed to add the autoconf step + matching build dependencies.
+Unsure who would be good for review. 
+
+@kisik21 created the original issue.
+
+@samueldr seems to contribute to raspberry pi related things and might know people who should review.
