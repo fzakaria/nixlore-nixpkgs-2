@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwloc: 2.3.0 -> 2.4.0
-Date: Sun, 06 Dec 2020 03:43:55 +0000
-Message-ID: <106024.merged.1607226235@nixpkgs.nixlore.dev>
-In-Reply-To: <106024@nixpkgs.nixlore.dev>
-References: <106024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.249.3 -> 2.263.1
+Date: Sun, 06 Dec 2020 03:49:09 +0000
+Message-ID: <106026.merged.1607226549@nixpkgs.nixlore.dev>
+In-Reply-To: <106026@nixpkgs.nixlore.dev>
+References: <106026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106024
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106026
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0948443194f6cb23f3e24b02c9e3d8456fb0ef93.
+Merged into master as 823444404a299a1ebf535a62b16ffdc1bcb5cf32.
