@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wiltaylor" <wiltaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.bamboo: 0.6.7 -> 0.6.8
-Date: Sun, 06 Dec 2020 01:37:10 +0000
-Message-ID: <106025.merged.1607218630@nixpkgs.nixlore.dev>
-In-Reply-To: <106025@nixpkgs.nixlore.dev>
-References: <106025@nixpkgs.nixlore.dev>
+Subject: Re: Firefox extensions discussion
+Date: Sun, 06 Dec 2020 01:37:28 +0000
+Message-ID: <105783.c739441513@nixpkgs.nixlore.dev>
+In-Reply-To: <105783@nixpkgs.nixlore.dev>
+References: <105783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106025
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783#issuecomment-739441513
+X-GitHub-Login: wiltaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41c5eb83b3df7034a87641cac15f421f69992175.
+Yeah any chance we can have this as a separate Firefox package? So you have the main line one behaves like it currently does and we have a FirefoxWithAddons or something? I really don't want to waste a heap of my weekend reinstalling and re configuring my Firefox plugins again because it wasn't tested properly.
