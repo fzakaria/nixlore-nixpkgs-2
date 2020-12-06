@@ -1,33 +1,32 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-test: add kded test
-Date: Sun, 06 Dec 2020 10:51:35 +0000
-Message-ID: <106049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-test: add kded test
+Date: Sun, 06 Dec 2020 10:51:36 +0000
+Message-ID: <106049.patch.d87796f4819a@nixpkgs.nixlore.dev>
+In-Reply-To: <106049@nixpkgs.nixlore.dev>
+References: <106049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106049/commits/d87796f4819a8adb9c2021eab3ab0b65bbff338e
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/105944
-
-###### Things done
-Testing that kded5 process is running after plasmashell startup.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106049
-base-commit: b6e98f18950c2b5dbdc725c1181df2ad1be19fee
+ nixos/tests/plasma5.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+index 5a603f8cbfb5..ad1ec7479ea9 100644
+--- a/nixos/tests/plasma5.nix
++++ b/nixos/tests/plasma5.nix
+@@ -35,6 +35,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
+         machine.wait_until_succeeds("pgrep plasmashell")
+         machine.wait_for_window("^Desktop ")
+ 
++    with subtest("Check kded started"):
++        machine.succeed("pgrep kded5")
++
+     with subtest("Check that logging in has given the user ownership of devices"):
+         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+ 
