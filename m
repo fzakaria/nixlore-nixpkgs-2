@@ -1,36 +1,37 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] linux: 4.9.237 -> 4.9.238
-Date: Sun, 06 Dec 2020 12:52:32 +0000
-Message-ID: <106061.patch.b2d463f0e3ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] php74: 7.4.8 -> 7.4.11
+Date: Sun, 06 Dec 2020 12:52:33 +0000
+Message-ID: <106061.patch.960c3fcda22e@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b2d463f0e3ff28ce028e192b1cc32a5b6eb7f42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/960c3fcda22e7ea1f51cf9f27c5e19c0082a10f5
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.php.net/ChangeLog-7.php#7.4.9
+https://www.php.net/ChangeLog-7.php#7.4.10
+https://www.php.net/ChangeLog-7.php#7.4.11
+(cherry picked from commit a792db658f6cfbd2748d8e5ab90f873140a14f2f)
+(cherry picked from commit 07c6f1f8ea66e8ddb1f8c53c0791b05d5f8407ab)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index c6d29d2d8a52..c6ab9134e9d9 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.9.237";
-+  version = "4.9.238";
-   extraMeta.branch = "4.9";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "07w6mwgh7i3bvg1w3w5i9kgxjmvqr7cv7nzrmx7j9p6cq295gv41";
-+    sha256 = "0gsa2g5yjc7459ja107nla700ma32sg57dyj8q2xzi0yfw5zdsmi";
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 2d4e63b6bad1..ed6b6cd2f3c8 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -279,7 +279,7 @@ in {
    };
- } // (args.argsOverride or {}))
+ 
+   php74 = generic {
+-    version = "7.4.8";
+-    sha256 = "0ql01sfg8l7y2bfwmnjxnfw9irpibnz57ssck24b00y00nkd6j3a";
++    version = "7.4.11";
++    sha256 = "1idq2sk3x6msy8l2g42jv3y87h1fgb1aybxw7wpjkliv4iaz422l";
+   };
+ }
