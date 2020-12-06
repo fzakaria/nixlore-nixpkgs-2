@@ -1,33 +1,41 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] gnomeExtensions.dash-to-panel: 38 -> 40
-Date: Sun, 06 Dec 2020 00:31:09 +0000
-Message-ID: <106029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnomeExtensions.dash-to-panel: 38 -> 39 (#97840)
+Date: Sun, 06 Dec 2020 00:31:10 +0000
+Message-ID: <106029.patch.19b6588ea99a@nixpkgs.nixlore.dev>
+In-Reply-To: <106029@nixpkgs.nixlore.dev>
+References: <106029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106029/commits/19b6588ea99a85520cb0a20eb17f39470548ae0b
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport v40 to resolve https://github.com/NixOS/nixpkgs/issues/105001
-(from https://github.com/NixOS/nixpkgs/pull/103702)
+(cherry picked from commit 5d50bb69bf48c117487728ade24464ade703b87f)
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Backported to resolve breaking issues with GNOME 3.36.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106029
-base-commit: 46f46a8c0b96e91666f992cb4580a7c040c96a39
+ pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
+index a41719f2b9b4..8a0314cd8b4e 100644
+--- a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-dash-to-panel";
+-  version = "38";
++  version = "39";
+ 
+   src = fetchFromGitHub {
+     owner = "home-sweet-gnome";
+     repo = "dash-to-panel";
+     rev = "v${version}";
+-    sha256 = "1kvybb49l1vf0fvh8d0c6xkwnry8m330scamf5x40y63d4i213j1";
++    sha256 = "0r7kbmrizl9ilqy7gzzvjwxcv8xpp13n5n0a8s84blg97cih0hw2";
+   };
+ 
+   buildInputs = [
