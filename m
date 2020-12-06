@@ -1,22 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
-Date: Sun, 06 Dec 2020 17:03:14 +0000
-Message-ID: <106008.rc537080899@nixpkgs.nixlore.dev>
-In-Reply-To: <106008.patch.f78a7f1820e6@nixpkgs.nixlore.dev>
-References: <106008@nixpkgs.nixlore.dev> <106008.patch.f78a7f1820e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: 4.2.0 -> 4.2.1
+Date: Sun, 06 Dec 2020 17:03:24 +0000
+Message-ID: <106041.merged.1607274204@nixpkgs.nixlore.dev>
+In-Reply-To: <106041@nixpkgs.nixlore.dev>
+References: <106041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537080899
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106041
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -20,13 +26,17 @@ stdenv.mkDerivation rec {
->    installPhase = ''
->       mkdir -p $out/bin
->       cp navidrome $out/bin
-> +     mkdir -p $out/lib/systemd/system
-
-Ah, I see. We don't compile from source. Presumably because of `node`.
+Merged into master as c941110e22775c40925191b47b29b49d65aba89b.
