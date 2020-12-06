@@ -1,55 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nixos/security/wrapper: ensure the tmpfs is not world writeable
-Date: Sun, 06 Dec 2020 12:52:18 +0000
-Message-ID: <106061.patch.ad246fb87458@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] linux: 4.19.147 -> 4.19.148
+Date: Sun, 06 Dec 2020 12:52:19 +0000
+Message-ID: <106061.patch.c9fb1778ffb6@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/ad246fb8745827a02fbe0972c2b09c0051172911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/c9fb1778ffb6c264a1d2d2ae502cb17b6ce87945
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The /run/wrapper directory is a tmpfs. Unfortunately, it's mounted with
-its root directory has the standard (for tmpfs) mode: 1777 (world writeable,
-sticky -- the standard mode of shared temporary directories). This means that
-every user can create new files and subdirectories there, but can't
-move/delete/rename files that belong to other users.
 ---
- nixos/modules/security/wrappers/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index a0fadb018eca..0087fde3aed6 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -166,7 +166,7 @@ in
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index aebded8cb739..70c8f22adde9 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
-     boot.specialFileSystems.${parentWrapperDir} = {
-       fsType = "tmpfs";
--      options = [ "nodev" ];
-+      options = [ "nodev" "mode=755" ];
-     };
+ buildLinux (args // rec {
+-  version = "4.19.147";
++  version = "4.19.148";
  
-     # Make sure our wrapperDir exports to the PATH env variable when
-@@ -184,6 +184,8 @@ in
-           # programs to be wrapped.
-           WRAPPER_PATH=${config.system.path}/bin:${config.system.path}/sbin
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
-+          chmod 755 "${parentWrapperDir}"
-+
-           # We want to place the tmpdirs for the wrappers to the parent dir.
-           wrapperDir=$(mktemp --directory --tmpdir="${parentWrapperDir}" wrappers.XXXXXXXXXX)
-           chmod a+rx $wrapperDir
-@@ -194,6 +196,9 @@ in
-             # Atomically replace the symlink
-             # See https://axialcorps.com/2013/07/03/atomically-replacing-files-and-directories/
-             old=$(readlink -f ${wrapperDir})
-+            if [ -e ${wrapperDir}-tmp ]; then
-+              rm --force --recursive ${wrapperDir}-tmp
-+            fi
-             ln --symbolic --force --no-dereference $wrapperDir ${wrapperDir}-tmp
-             mv --no-target-directory ${wrapperDir}-tmp ${wrapperDir}
-             rm --force --recursive $old
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "19nnx61v7c0102ik1rjan0kdsj8av8v7iqz5vm3v3kjllmjmvr2x";
++    sha256 = "0nsmcfyi6drlihj8i8knby4hl93120sx2dfybx4lwvffjd5cf21k";
+   };
+ } // (args.argsOverride or {}))
