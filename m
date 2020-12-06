@@ -1,44 +1,38 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] zoneminder: fix CVE-2020-25729
-Date: Sun, 06 Dec 2020 12:52:44 +0000
-Message-ID: <106061.patch.776313e8d157@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] wire-desktop: linux 3.18.2925 -> 3.20.2934
+Date: Sun, 06 Dec 2020 12:52:45 +0000
+Message-ID: <106061.patch.0e5d4c28abba@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/776313e8d157df6fee9710f53227335cce2eb0a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/0e5d4c28abba28aa7c8718efb9b94b0f370507b5
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relates to #99872
-
-(cherry picked from commit fb963742337d0b4b471def8f8fb6d28437e09059)
+(cherry picked from commit ad9d115682b1ab97e435bc760eb37ee5a367fc23)
 ---
- pkgs/servers/zoneminder/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 93f22e77f870..33b89f67eac1 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, fetchurl, substituteAll, cmake, makeWrapper, pkgconfig
-+{ stdenv, lib, fetchFromGitHub, fetchurl, fetchpatch, substituteAll, cmake, makeWrapper, pkgconfig
- , curl, ffmpeg, glib, libjpeg, libselinux, libsepol, mp4v2, libmysqlclient, mysql, pcre, perl, perlPackages
- , polkit, utillinuxMinimal, x264, zlib
- , coreutils, procps, psmisc }:
-@@ -90,6 +90,12 @@ in stdenv.mkDerivation rec {
-   patches = [
-     ./default-to-http-1dot1.patch
-     ./0001-Don-t-use-file-timestamp-in-cache-filename.patch
-+
-+    (fetchpatch {
-+      name = "CVE-2020-25729.patch";
-+      url = "https://github.com/ZoneMinder/zoneminder/commit/9268db14a79c4ccd444c2bf8d24e62b13207b413.patch";
-+      sha256 = "0ank49f66n4ssilwm86maqr8bkwk13g2hhx7iw6bn8b9ypp1pj5y";
-+    })
-   ];
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 532eeb1d0387..8ee0747d1d79 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -21,12 +21,12 @@ let
  
-   postPatch = ''
+   version = {
+     x86_64-darwin = "3.19.3799";
+-    x86_64-linux = "3.19.2928";
++    x86_64-linux = "3.20.2934";
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+     x86_64-darwin = "1sv8n4g1pd4nwpwsg0m61zhrfjlh7sj29rnh46xjw1qg332g6cw9";
+-    x86_64-linux = "038h1j59qfj5ckaxk823qpfflxay47v0jrqc0hmrdmnd2y59dpx7";
++    x86_64-linux = "0z6vrhzrhrrnl3swjbxrbl1dhk2fx86s45n2z2in2shdlv08dcx7";
+   }.${system} or throwSystem;
+ 
+   meta = with stdenv.lib; {
