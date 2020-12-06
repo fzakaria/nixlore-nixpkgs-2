@@ -1,38 +1,39 @@
-From: "toonn" <toonn@toonn.io>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] wire-desktop: mac 3.18.3728 -> 3.20.3912
-Date: Sun, 06 Dec 2020 12:52:46 +0000
-Message-ID: <106061.patch.095485644d4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] linux: 4.19.149 -> 4.19.150
+Date: Sun, 06 Dec 2020 12:52:47 +0000
+Message-ID: <106061.patch.bb7dc854f51a@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/095485644d4b3173b005cc0c224549ff620ba5e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/bb7dc854f51a36792b65d62703db7a93e0b248c2
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4448bd4e10687fe17c7aeeac16c2363695af2cbd)
 ---
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 8ee0747d1d79..f6fd08561218 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -20,12 +20,12 @@ let
-   pname = "wire-desktop";
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 4fb373b1e422..c862a50b3e3c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
-   version = {
--    x86_64-darwin = "3.19.3799";
-+    x86_64-darwin = "3.20.3912";
-     x86_64-linux = "3.20.2934";
-   }.${system} or throwSystem;
+ buildLinux (args // rec {
+-  version = "4.19.149";
++  version = "4.19.150";
  
-   sha256 = {
--    x86_64-darwin = "1sv8n4g1pd4nwpwsg0m61zhrfjlh7sj29rnh46xjw1qg332g6cw9";
-+    x86_64-darwin = "1crkdqzq3iccxbrqlrar4ai43qzjsgd4hvcajgzmz2y33f30xgqr";
-     x86_64-linux = "0z6vrhzrhrrnl3swjbxrbl1dhk2fx86s45n2z2in2shdlv08dcx7";
-   }.${system} or throwSystem;
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "001alvxgyb1n0fgbfi5dkzjviid32lyjfjwd3jwmcallcsdcpkfr";
++    sha256 = "1kmsrinhy67vh34m6z3xinwg3v6z8jm7v1asq6rqqkba13phkxzj";
+   };
+ } // (args.argsOverride or {}))
