@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftshader: 2020-06-17 -> 2020-11-06
-Date: Sun, 06 Dec 2020 01:51:11 +0000
-Message-ID: <103123.c739442573@nixpkgs.nixlore.dev>
-In-Reply-To: <103123@nixpkgs.nixlore.dev>
-References: <103123@nixpkgs.nixlore.dev>
+Subject: Re: SDL2::SDL2 CMake target does not include $SDL2_PATH in INTERFACE_INCLUDE_DIRECTORIES
+Date: Sun, 06 Dec 2020 10:48:54 +0000
+Message-ID: <103346.closed.1607251734@nixpkgs.nixlore.dev>
+In-Reply-To: <103346@nixpkgs.nixlore.dev>
+References: <103346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103123#issuecomment-739442573
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103346
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed.
