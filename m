@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
-Date: Sun, 06 Dec 2020 16:58:20 +0000
-Message-ID: <106008.rc537079950@nixpkgs.nixlore.dev>
-In-Reply-To: <106008.rc536934779@nixpkgs.nixlore.dev>
-References: <106008@nixpkgs.nixlore.dev> <106008.rc536934779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rage: fix macOS build
+Date: Sun, 06 Dec 2020 16:59:35 +0000
+Message-ID: <106051.c739531210@nixpkgs.nixlore.dev>
+In-Reply-To: <106051@nixpkgs.nixlore.dev>
+References: <106051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537079950
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106051#issuecomment-739531210
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +          Configuration for Navidrome, see <link xlink:href="https://www.navidrome.org/docs/usage/configuration-options/"/> for supported values
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.navidrome = {
-
-Thank you @nyanloutre !
+@ryantm This is the current convention and I'm not sure what was the original reasoning. I can think of one reason: it allows to chain independent overrides `(rage.override { Foundation = foo; }).override { Security = bar; }`.
