@@ -1,53 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] matrix-synapse: 1.20.1 -> 1.21.0
-Date: Sun, 06 Dec 2020 12:53:12 +0000
-Message-ID: <106061.patch.8e5088cd2d58@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python37Packages.canonicaljson: 1.3.0 -> 1.4.0
+Date: Sun, 06 Dec 2020 12:53:13 +0000
+Message-ID: <106061.patch.3a10a004bb58@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/8e5088cd2d58e18cc221f6eba9b40e34e5e4e958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/3a10a004bb5802d5f23c58886722e4239705e733
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.21.0
-(cherry picked from commit 87414de4caad5b0f728b29d8ad5d744915573c55)
+(cherry picked from commit ed9c3d4796394dbf2d4e0c444d2717a5f636626f)
 ---
- pkgs/servers/matrix-synapse/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/canonicaljson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 4936fbd4745f..09811afae7d6 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
+diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
+index 229133dd1bb7..1dbc8c6851d7 100644
+--- a/pkgs/development/python-modules/canonicaljson/default.nix
++++ b/pkgs/development/python-modules/canonicaljson/default.nix
+@@ -4,12 +4,12 @@
  
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.20.1";
-+  version = "1.21.0";
+ buildPythonPackage rec {
+   pname = "canonicaljson";
+-  version = "1.3.0";
++  version = "1.4.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1sf36vwvy2f9jy6dldq6gqfmh60384i5j64s7yc131b4dp0n7lcw";
-+    sha256 = "0iip311xbzc984gzpmri5fabpb3b2ck1ywv5378pk90m02yybgi5";
+-    sha256 = "0v2b72n28fi763xxv9vrf4qc61anl2ys9njy7hlm719fdaq3sxml";
++    sha256 = "0c86g0vvzdcg3nrcsqnbzlfhpprc2i894p8i14hska56yl27d6w9";
    };
  
-   patches = [
-@@ -50,13 +50,7 @@ in buildPythonApplication rec {
-     netaddr
-     phonenumbers
-     pillow
--    (prometheus_client.overrideAttrs (x: {
--      src = fetchPypi {
--        pname = "prometheus_client";
--        version = "0.3.1";
--        sha256 = "093yhvz7lxl7irnmsfdnf2030lkj4gsfkg6pcmy4yr1ijk029g0p";
--      };
--    }))
-+    prometheus_client
-     psutil
-     psycopg2
-     pyasn1
+   propagatedBuildInputs = [
