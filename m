@@ -1,41 +1,67 @@
-From: "Tim Steinbach" <NeQuissimus@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #99266 from NeQuissimus/linux_4_14_200
-Date: Sun, 06 Dec 2020 12:52:29 +0000
-Message-ID: <106061.patch.e6810a0dfb40@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] element-desktop: 1.7.7 -> 1.7.8
+Date: Sun, 06 Dec 2020 12:52:30 +0000
+Message-ID: <106061.patch.151e1aa066b9@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/e6810a0dfb40c2ada03f0c51b93fa331288ccdbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/151e1aa066b9ee20b0c2dd7f10e359f246f56d69
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linux: 4.14.199 -> 4.14.200
-(cherry picked from commit 2f177a2f2160e46299d42473a26329b131c91ed1)
+(cherry picked from commit 0bf368d3397455ee913f0eebbba6179a1485c220)
 ---
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/element/element-desktop-package.json | 6 +++---
+ .../instant-messengers/element/element-desktop.nix          | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index e0c370c59466..5e99e74fbe62 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+index 8d2632420f75..25685916cae2 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+@@ -2,7 +2,7 @@
+   "name": "element-desktop",
+   "productName": "Element",
+   "main": "src/electron-main.js",
+-  "version": "1.7.7",
++  "version": "1.7.8",
+   "description": "A feature-rich client for Matrix.org",
+   "author": "Element",
+   "repository": {
+@@ -56,12 +56,12 @@
+     "tar": "^6.0.1"
+   },
+   "hakDependencies": {
+-    "matrix-seshat": "^2.1.0",
++    "matrix-seshat": "^2.1.1",
+     "keytar": "^5.6.0"
+   },
+   "build": {
+     "appId": "im.riot.app",
+-    "electronVersion": "9.1.2",
++    "electronVersion": "10.1.1",
+     "files": [
+       "package.json",
+       {
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index d860c6dd72cf..65dead2d962c 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -8,12 +8,12 @@
  
- buildLinux (args // rec {
--  version = "4.14.199";
-+  version = "4.14.200";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1yflafb0n783igghk6d392pk6lbk3p2w7y01ams08f1b4qm47wq2";
-+    sha256 = "0f4sd4fqgm1wbhmrsib04ry5aza84mlc8747y5wm6jx34h14lh2x";
+ let
+   executableName = "element-desktop";
+-  version = "1.7.7";
++  version = "1.7.8";
+   src = fetchFromGitHub {
+     owner = "vector-im";
+     repo = "riot-desktop";
+     rev = "v${version}";
+-    sha256 = "1h3v3d41ykgwn397nhm9zaqgf3n69zh592sjzrprvk1gsn5kj5h2";
++    sha256 = "04pfx8knixwlz6s7yxcbff6hpyq75hd4wyj9npil6pcmkxglns5l";
    };
- } // (args.argsOverride or {}))
+   electron = electron_8;
+ 
