@@ -1,19 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] marl: init at 1.0.0
-Date: Sun, 06 Dec 2020 06:13:04 +0000
-Message-ID: <106042.c739461578@nixpkgs.nixlore.dev>
-In-Reply-To: <106042@nixpkgs.nixlore.dev>
-References: <106042@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 06:13:25 +0000
+Message-ID: <106042.rc536966716@nixpkgs.nixlore.dev>
+In-Reply-To: <106042.rc536966356@nixpkgs.nixlore.dev>
+References: <106042@nixpkgs.nixlore.dev> <106042.rc536966356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106042#issuecomment-739461578
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106042#discussion_r536966716
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/marl/default.nix b/pkgs/development/libraries/marl/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  # Turn on the flag to install after building the library.
+> +  cmakeFlags = ["-DMARL_INSTALL=ON"];
+> +
+> +  meta = with stdenv.lib; {
 
-  1 package built:
-
-- marl
+Just spotted as fixed. Thank you!
