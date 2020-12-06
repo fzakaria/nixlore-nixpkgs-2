@@ -1,41 +1,56 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Revert "nixos/display-managers: install sessionData.desktops"
-Date: Sun, 06 Dec 2020 12:53:27 +0000
-Message-ID: <106061.patch.8fa9a8aa0229@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nomachine-client: 6.11.2 -> 6.12.3
+Date: Sun, 06 Dec 2020 12:53:28 +0000
+Message-ID: <106061.patch.b1eaa2d6d251@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/8fa9a8aa02298d738d552cc36af2e816cf03badb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b1eaa2d6d251ec594dde6243eb22c36f635ada52
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit d74573d8ae6f02ef0ac1299c862d1b762ba0aad1.
-
-Seems to cause issues with MATE for some reason and not really worth it investigating so close to EOL.
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/100464
+(cherry picked from commit e635dccfdde9597e40bc3c11144bfbce85b41995)
 ---
- nixos/modules/services/x11/display-managers/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/tools/admin/nomachine-client/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index 63a99bdfb107..428ca191fd8f 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -438,13 +438,6 @@ in
-             )
-             [dms wms]
-           );
--
--    # Make xsessions and wayland sessions installed at
--    # /run/current-system/sw/share as some programs
--    # have behavior that depends on them being installed
--    environment.systemPackages = [
--      cfg.displayManager.sessionData.desktops
--    ];
-   };
- 
-   imports = [
+diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
+index 192817bd9b7d..305d9dc62fc3 100644
+--- a/pkgs/tools/admin/nomachine-client/default.nix
++++ b/pkgs/tools/admin/nomachine-client/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, file, fetchurl, makeWrapper,
+   autoPatchelfHook, jsoncpp, libpulseaudio }:
+ let
+-  versionMajor = "6.11";
+-  versionMinor = "2";
+-  versionBuild_x86_64 = "1";
+-  versionBuild_i686 = "1";
++  versionMajor = "6.12";
++  versionMinor = "3";
++  versionBuild_x86_64 = "7";
++  versionBuild_i686 = "8";
+ in
+   stdenv.mkDerivation rec {
+     pname = "nomachine-client";
+@@ -17,7 +17,7 @@ in
+             "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz"
+             "https://web.archive.org/web/https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz"
+           ];
+-          sha256 = "1b6r9bwkr8mhaljma19ikxpkmlx8iy5r1vf5hlv27bja2zz1r8xr";
++          sha256 = "1dqsqwxbd77g6gc0hvjmmg4flm3vwwv5y98m8d9wxyybp37vkmgd";
+         }
+       else if stdenv.hostPlatform.system == "i686-linux" then
+         fetchurl {
+@@ -25,7 +25,7 @@ in
+             "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz"
+             "https://web.archive.org/web/https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz"
+           ];
+-          sha256 = "0dl138ry9n1qh651zh0zvp88qhgxrs2kvvnq329jw0py5v70b9pm";
++          sha256 = "1q14hxjy66s5cpq19rshscsm679csb6p16c5p2agh5zd64cr4am6";
+         }
+       else
+         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
