@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.alcotest:_1.0.1_=E2=86=92_1.2.3?=
-Date: Sun, 06 Dec 2020 09:25:56 +0000
-Message-ID: <106020.c739477236@nixpkgs.nixlore.dev>
-In-Reply-To: <106020@nixpkgs.nixlore.dev>
-References: <106020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpiod: 1.6.1 -> 1.6.2
+Date: Sun, 06 Dec 2020 09:27:06 +0000
+Message-ID: <106045.r545686554@nixpkgs.nixlore.dev>
+In-Reply-To: <106045@nixpkgs.nixlore.dev>
+References: <106045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106020#issuecomment-739477236
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106045#pullrequestreview-545686554
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good remark: I’ve just enabled the tests of `alcotest`.
+Approved.
+
+Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
