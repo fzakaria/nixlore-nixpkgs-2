@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixjson: init at 1.1.1
-Date: Sun, 06 Dec 2020 23:36:01 +0000
-Message-ID: <106004.c739585333@nixpkgs.nixlore.dev>
-In-Reply-To: <106004@nixpkgs.nixlore.dev>
-References: <106004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP] Wayfire package.
+Date: Sun, 06 Dec 2020 23:55:06 +0000
+Message-ID: <105970.c739588142@nixpkgs.nixlore.dev>
+In-Reply-To: <105970@nixpkgs.nixlore.dev>
+References: <105970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106004#issuecomment-739585333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105970#issuecomment-739588142
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106004` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- lumo
-- tests.writers
-
-  2 packages built:
-
-- iosevka
-- vscode-extensions.matklad.rust-analyzer
+I am going to redo the Pull Request. Sorry, I had a merge conflict and a file got removed so the whole thing is failing.
