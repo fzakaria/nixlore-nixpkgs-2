@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kinnala" <kinnala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] odafileconverter: 21.7.0.0 -> 21.11.0.0
-Date: Sun, 06 Dec 2020 22:13:59 +0000
-Message-ID: <101848.rc537135513@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 22:42:58 +0000
+Message-ID: <101848.rc537141008@nixpkgs.nixlore.dev>
 In-Reply-To: <101848.rc531248139@nixpkgs.nixlore.dev>
 References: <101848@nixpkgs.nixlore.dev> <101848.rc531248139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848#discussion_r537135513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848#discussion_r537141008
+X-GitHub-Login: kinnala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0sa21nnwzqb6g7gl0z43smqgcd9h3xipj3cq2cl7ybfh3cvcxfi9";
 > +    url = "https://download.opendesign.com/guestfiles/Demo/ODAFileConverter_QT5_lnxX64_7.2dll_21.9.deb";
 
-Some packages like this are mirrored on web.archive.org.
+Great idea. I did exactly that.
