@@ -1,197 +1,155 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] chromium: Disable VA-API by default
-Date: Sun, 06 Dec 2020 12:52:55 +0000
-Message-ID: <106061.patch.208a8f867bb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] llvm_11: 11.0.0rc2 -> 11.0.0rc3
+Date: Sun, 06 Dec 2020 12:52:56 +0000
+Message-ID: <106061.patch.1637c072752b@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/208a8f867bb58bd199c3abff0ec6ffbe4c9cabab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/1637c072752b0cb4c494414ade066656c89245b1
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done to avoid driver specific issues and restores the previous
-behaviour. Like before video acceleration can be enabled without having
-to rebuild Chromium.
-
-(cherry picked from commit 73b67da1699c7b4581226f877297f235cdbd051e)
+(cherry picked from commit 1c0cbf8aea860d7a08948b4706846058e073f5ea)
 ---
- .../networking/browsers/chromium/common.nix   |  9 ++-
- .../networking/browsers/chromium/default.nix  |  6 +-
- .../enable-vdpau-support-for-nvidia.patch     | 65 -------------------
- .../enable-video-acceleration-on-linux.patch  | 48 --------------
- 4 files changed, 7 insertions(+), 121 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch
- delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch
+ pkgs/development/compilers/llvm/11/clang/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/11/compiler-rt.nix    | 2 +-
+ pkgs/development/compilers/llvm/11/default.nix        | 4 ++--
+ pkgs/development/compilers/llvm/11/libc++/default.nix | 2 +-
+ pkgs/development/compilers/llvm/11/libc++abi.nix      | 2 +-
+ pkgs/development/compilers/llvm/11/libunwind.nix      | 2 +-
+ pkgs/development/compilers/llvm/11/lld.nix            | 2 +-
+ pkgs/development/compilers/llvm/11/lldb.nix           | 2 +-
+ pkgs/development/compilers/llvm/11/llvm.nix           | 4 ++--
+ 9 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index c8b24e834890..3c0449104887 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -157,11 +157,10 @@ let
-       #
-       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
-       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
--    ]; # TODO: VA-API patches (we should be able to drop enable-video-acceleration-on-linux.patch now):
--    # ++ optionals (useVaapi && versionRange "68" "86") [ # Improvements for the VA-API build:
--    #   ./patches/enable-vdpau-support-for-nvidia.patch # https://aur.archlinux.org/cgit/aur.git/tree/vdpau-support.patch?h=chromium-vaapi
--    #   ./patches/enable-video-acceleration-on-linux.patch # Can be controlled at runtime (i.e. without rebuilding Chromium)
--    # ];
-+    ] ++ optionals (useVaapi) [
-+      # Check for enable-accelerated-video-decode on Linux:
-+      (githubPatch "54deb9811ca9bd2327def5c05ba6987b8c7a0897" "11jvxjlkzz1hm0pvfyr88j7z3zbwzplyl5idkx92l2lzv4459c8d")
-+    ];
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+index 08f9339dc8e5..ad0aea0db701 100644
+--- a/pkgs/development/compilers/llvm/11/clang/default.nix
++++ b/pkgs/development/compilers/llvm/11/clang/default.nix
+@@ -8,7 +8,7 @@ let
+     pname = "clang";
+     inherit version;
  
-     postPatch = ''
-       # Required for patchShebangs (unsupported interpreter directive, basename: invalid option -- '*', etc.):
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 4441faa32424..a8785e375e1f 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -14,7 +14,7 @@
- , enablePepperFlash ? false
- , enableWideVine ? false
- , useVaapi ? false # Deprecated, use enableVaapi instead!
--, enableVaapi ? false # Disabled by default due to unofficial support and issues on radeon
-+, enableVaapi ? false # Disabled by default due to unofficial support
- , useOzone ? false
- , cupsSupport ? true
- , pulseSupport ? config.pulseaudio or stdenv.isLinux
-@@ -153,8 +153,8 @@ let
-       Chromium's useVaapi was replaced by enableVaapi and you don't need to pass
-       "--ignore-gpu-blacklist" anymore (also no rebuilds are required anymore).
-     '' else lib.optionalString
--      (!enableVaapi)
--      "--add-flags --disable-accelerated-video-decode --add-flags --disable-accelerated-video-encode";
-+      (enableVaapi)
-+      "--add-flags --enable-accelerated-video-decode";
- in stdenv.mkDerivation {
-   name = "chromium${suffix}-${version}";
+-    src = fetch "clang" "18rv5nxk04fgk4ziix7z4s2cargdpqgvqrk3lnp3wvd6yb5g5p98";
++    src = fetch "clang" "00wx4vn9pgans1kqdbii2rl8dlx6nwdgvh27imzc06qxl364fywd";
+ 
+     unpackPhase = ''
+       unpackFile $src
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt.nix b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+index 133db3659424..15e6d77c71a3 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+@@ -11,7 +11,7 @@ in
+ stdenv.mkDerivation rec {
+   pname = "compiler-rt";
    inherit version;
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch b/pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch
-deleted file mode 100644
-index 8d879de7bfd8..000000000000
---- a/pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch
-+++ /dev/null
-@@ -1,65 +0,0 @@
----- a/media/gpu/vaapi/vaapi_video_decode_accelerator.cc
--+++ b/media/gpu/vaapi/vaapi_video_decode_accelerator.cc
--@@ -641,6 +641,7 @@ void VaapiVideoDecodeAccelerator::AssignPictureBuffers(
--   // |vpp_vaapi_wrapper_| for VaapiPicture to DownloadFromSurface() the VA's
--   // internal decoded frame.
--   if (buffer_allocation_mode_ != BufferAllocationMode::kNone &&
--+      buffer_allocation_mode_ != BufferAllocationMode::kWrapVdpau &&
--       !vpp_vaapi_wrapper_) {
--     vpp_vaapi_wrapper_ = VaapiWrapper::Create(
--         VaapiWrapper::kVideoProcess, VAProfileNone,
--@@ -665,7 +666,8 @@ void VaapiVideoDecodeAccelerator::AssignPictureBuffers(
--     PictureBuffer buffer = buffers[i];
--     buffer.set_size(requested_pic_size_);
--     std::unique_ptr<VaapiPicture> picture = vaapi_picture_factory_->Create(
---        (buffer_allocation_mode_ == BufferAllocationMode::kNone)
--+        ((buffer_allocation_mode_ == BufferAllocationMode::kNone) ||
--+         (buffer_allocation_mode_ == BufferAllocationMode::kWrapVdpau))
--             ? vaapi_wrapper_
--             : vpp_vaapi_wrapper_,
--         make_context_current_cb_, bind_image_cb_, buffer);
--@@ -1093,6 +1095,12 @@ VaapiVideoDecodeAccelerator::GetSupportedProfiles() {
--
-- VaapiVideoDecodeAccelerator::BufferAllocationMode
-- VaapiVideoDecodeAccelerator::DecideBufferAllocationMode() {
--+  // NVIDIA blobs use VDPAU
--+  if (VaapiWrapper::GetImplementationType() == VAImplementation::kNVIDIAVDPAU) {
--+    LOG(INFO) << "VA-API driver on VDPAU backend";
--+    return BufferAllocationMode::kWrapVdpau;
--+  }
--+
--   // TODO(crbug.com/912295): Enable a better BufferAllocationMode for IMPORT
--   // |output_mode_| as well.
--   if (output_mode_ == VideoDecodeAccelerator::Config::OutputMode::IMPORT)
----- a/media/gpu/vaapi/vaapi_video_decode_accelerator.h
--+++ b/media/gpu/vaapi/vaapi_video_decode_accelerator.h
--@@ -204,6 +204,7 @@ class MEDIA_GPU_EXPORT VaapiVideoDecodeAccelerator
--     // Using |client_|s provided PictureBuffers and as many internally
--     // allocated.
--     kNormal,
--+    kWrapVdpau,
--   };
--
--   // Decides the concrete buffer allocation mode, depending on the hardware
----- a/media/gpu/vaapi/vaapi_wrapper.cc
--+++ b/media/gpu/vaapi/vaapi_wrapper.cc
--@@ -131,6 +131,9 @@ media::VAImplementation VendorStringToImplementationType(
--   } else if (base::StartsWith(va_vendor_string, "Intel iHD driver",
--                               base::CompareCase::SENSITIVE)) {
--     return media::VAImplementation::kIntelIHD;
--+  } else if (base::StartsWith(va_vendor_string, "Splitted-Desktop Systems VDPAU",
--+                              base::CompareCase::SENSITIVE)) {
--+    return media::VAImplementation::kNVIDIAVDPAU;
--   }
--   return media::VAImplementation::kOther;
-- }
----- a/media/gpu/vaapi/vaapi_wrapper.h
--+++ b/media/gpu/vaapi/vaapi_wrapper.h
--@@ -79,6 +79,7 @@ enum class VAImplementation {
--   kIntelIHD,
--   kOther,
--   kInvalid,
--+  kNVIDIAVDPAU,
-- };
--
-- // This class handles VA-API calls and ensures proper locking of VA-API calls
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch b/pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch
-deleted file mode 100644
-index bd278633f67e..000000000000
---- a/pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch
-+++ /dev/null
-@@ -1,48 +0,0 @@
--From b2144fd28e09cd52e7a88a62a9d9b54cf9922f9f Mon Sep 17 00:00:00 2001
--From: Michael Weiss <dev.primeos@gmail.com>
--Date: Tue, 14 Apr 2020 14:16:10 +0200
--Subject: [PATCH] Enable accelerated video decode on Linux
--
--This will enable accelerated video decode on Linux by default (i.e.
--without "--ignore-gpu-blacklist"), but on NixOS we'll provide
--"--disable-accelerated-video-decode" and
--"--disable-accelerated-video-encode" by default to avoid regressions
--(e.g. VA-API doesn't work properly for some radeon drivers).
--
--Video acceleration can then be enabled via:
--chromium.override { enableVaapi = true; }
--without rebuilding Chromium.
-----
-- gpu/config/software_rendering_list.json | 16 ----------------
-- 1 file changed, 16 deletions(-)
--
--diff --git a/gpu/config/software_rendering_list.json b/gpu/config/software_rendering_list.json
--index 22712bdbf38f..a06dd19a50e4 100644
----- a/gpu/config/software_rendering_list.json
--+++ b/gpu/config/software_rendering_list.json
--@@ -336,22 +336,6 @@
--       ]
--     },
--     {
---      "id": 48,
---      "description": "Accelerated video decode is unavailable on Linux",
---      "cr_bugs": [137247, 1032907],
---      "os": {
---        "type": "linux"
---      },
---      "exceptions": [
---        {
---          "machine_model_name": ["Chromecast"]
---        }
---      ],
---      "features": [
---        "accelerated_video_decode"
---      ]
---    },
---    {
--       "id": 50,
--       "description": "Disable VMware software renderer on older Mesa",
--       "cr_bugs": [145531, 332596, 571899, 629434],
---- 
--2.11.0
--
+-  src = fetch pname "0qfgap6acxffm01hzk38pmzq8ac3isk90531dz0qf7fd5015jvvg";
++  src = fetch pname "0k98q454hv8ngnan496dh8pj0l8nlxdc0zdv9xpsh9r7way15la9";
+ 
+   nativeBuildInputs = [ cmake python3 llvm ];
+   buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+index cbb3df9f687e..e0b473043ab9 100644
+--- a/pkgs/development/compilers/llvm/11/default.nix
++++ b/pkgs/development/compilers/llvm/11/default.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   release_version = "11.0.0";
+-  candidate = "rc2";
++  candidate = "rc3";
+   version = "${release_version}${candidate}"; # differentiating these (variables) is important for RCs
+   targetConfig = stdenv.targetPlatform.config;
+ 
+@@ -15,7 +15,7 @@ let
+     inherit sha256;
+   };
+ 
+-  clang-tools-extra_src = fetch "clang-tools-extra" "0bg2a9nmkdbj5qfd0vvqj8bgchcx1yzmylxxgvh8y5hhj4fz13fs";
++  clang-tools-extra_src = fetch "clang-tools-extra" "0qmqzdiiq0prkn6gzzzhijjvmnj7n1h0y49lbw6c97l11frhishm";
+ 
+   tools = stdenv.lib.makeExtensible (tools: let
+     callPackage = newScope (tools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+diff --git a/pkgs/development/compilers/llvm/11/libc++/default.nix b/pkgs/development/compilers/llvm/11/libc++/default.nix
+index a2ea7e299185..e8ade7dda464 100644
+--- a/pkgs/development/compilers/llvm/11/libc++/default.nix
++++ b/pkgs/development/compilers/llvm/11/libc++/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation {
+   pname = "libc++";
+   inherit version;
+ 
+-  src = fetch "libcxx" "0aaci7iblfczv1jb22zjrwzxcrcx6x7klvjivmxm2zni0n2x3bd4";
++  src = fetch "libcxx" "19lzg6n9vzcl9sk9xn2gbfnl4dzlhmxrm1d19ira1206xlmg39r7";
+ 
+   postUnpack = ''
+     unpackFile ${libcxxabi.src}
+diff --git a/pkgs/development/compilers/llvm/11/libc++abi.nix b/pkgs/development/compilers/llvm/11/libc++abi.nix
+index bf7b3fd001d5..62e45a89982d 100644
+--- a/pkgs/development/compilers/llvm/11/libc++abi.nix
++++ b/pkgs/development/compilers/llvm/11/libc++abi.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation {
+   pname = "libc++abi";
+   inherit version;
+ 
+-  src = fetch "libcxxabi" "04gqdzs13sw7f7a06h5zm5917d9f1k79l4rcm096grgvf0r7lnqx";
++  src = fetch "libcxxabi" "01m66bbx2r8mzbg1k2dk4wrma7rsm668h02drh0v1zcp943bx4ig";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = stdenv.lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
+diff --git a/pkgs/development/compilers/llvm/11/libunwind.nix b/pkgs/development/compilers/llvm/11/libunwind.nix
+index 03b58ca8d1d3..6e8c7647dca3 100644
+--- a/pkgs/development/compilers/llvm/11/libunwind.nix
++++ b/pkgs/development/compilers/llvm/11/libunwind.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   pname = "libunwind";
+   inherit version;
+ 
+-  src = fetch pname "1ch4a2yp821lgzxh9898f7nw2fnkrn3wh25sqg05hlks45znv30y";
++  src = fetch pname "1cs0bygglc70aadzhnackd0mamc16y01z2yxv9jglxd0r78gk0ff";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+diff --git a/pkgs/development/compilers/llvm/11/lld.nix b/pkgs/development/compilers/llvm/11/lld.nix
+index 74d18a444fc2..750a2297f055 100644
+--- a/pkgs/development/compilers/llvm/11/lld.nix
++++ b/pkgs/development/compilers/llvm/11/lld.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   pname = "lld";
+   inherit version;
+ 
+-  src = fetch pname "0lqz5cfids0rrl02p0qq5s18p8ikaa9r5gwa2yvj3bismdhvmar8";
++  src = fetch pname "0d77y8nr69bhxhy719ynl52j5h3pjzm31lhyx5f9cpflqk80m5f8";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ llvm libxml2 ];
+diff --git a/pkgs/development/compilers/llvm/11/lldb.nix b/pkgs/development/compilers/llvm/11/lldb.nix
+index c0b7f267f750..2d865460342a 100644
+--- a/pkgs/development/compilers/llvm/11/lldb.nix
++++ b/pkgs/development/compilers/llvm/11/lldb.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (rec {
+   pname = "lldb";
+   inherit version;
+ 
+-  src = fetch pname "0hb582kvhxp3kcckz7imrihs0kszdaz09z22xfymyi4vgmcy62q3";
++  src = fetch pname "0j56f7nr8awqpn4ynib6qi0riz1x7d4jsl2vhdlizz2fvyxvn5is";
+ 
+   patches = [ ./lldb-procfs.patch ];
+ 
+diff --git a/pkgs/development/compilers/llvm/11/llvm.nix b/pkgs/development/compilers/llvm/11/llvm.nix
+index 9cd0da4f4f99..6235fdf58cfd 100644
+--- a/pkgs/development/compilers/llvm/11/llvm.nix
++++ b/pkgs/development/compilers/llvm/11/llvm.nix
+@@ -32,8 +32,8 @@ in stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+-  src = fetch pname "151c7nphn18dcw04yxyp6qdj8w19psb8nigf26djf7rhpi1fn0sh";
+-  polly_src = fetch "polly" "0caxfpaxhf38nam4gkb9xqlrw20v29cm8jf95ykkbngqw64rmgij";
++  src = fetch pname "1f9ix9kvpr2nxwqbr73cwqvn9wsm5wlnza0hyji7z7pac8d2dxl6";
++  polly_src = fetch "polly" "18ysra81fsyfcldydg0lxnwjhpd3kwxfdzvfx24dmgrykpbcqbi6";
+ 
+   unpackPhase = ''
+     unpackFile $src
