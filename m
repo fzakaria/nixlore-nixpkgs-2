@@ -1,33 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] Merge #98684: brotli: fix patch URL
-Date: Sun, 06 Dec 2020 12:52:04 +0000
-Message-ID: <106061.patch.9f5ba92b945d@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] signal-desktop: 1.36.2 -> 1.36.3
+Date: Sun, 06 Dec 2020 12:52:05 +0000
+Message-ID: <106061.patch.bef364c849b6@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/9f5ba92b945d38f624513c5ae81c0181595cb901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/bef364c849b6a51a274b3ceb55abe6bb8a8343d3
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 779ad182cff16ad99825cab7450033f72a05843c)
+(cherry picked from commit 2e6844040e38148a2414e9226a594a2320262596)
 ---
- pkgs/tools/compression/brotli/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-index 229c6c8b8e4e..bf20e0119ec6 100644
---- a/pkgs/tools/compression/brotli/default.nix
-+++ b/pkgs/tools/compression/brotli/default.nix
-@@ -16,7 +16,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 0bbc62e1664e..28bd9fc02ea8 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -23,7 +23,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.36.2"; # Please backport all updates to the stable channel.
++  version = "1.36.3"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
  
-   patches = stdenv.lib.optional staticOnly (fetchpatch {
--    url = "https://github.com/google/brotli/pull/655/commits/7289e5a378ba13801996a84d89d8fe95c3fc4c11.patch";
-+    # from https://github.com/google/brotli/pull/655
-+    url = "https://github.com/google/brotli/commit/7289e5a378ba13801996a84d89d8fe95c3fc4c11.patch";
-     sha256 = "1bghbdvj24jrvb0sqfdif9vwg7wx6pn8dvl6flkrcjkhpj0gi0jg";
-   });
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "08273a395cjsiqkgalxj3flh268wi3c6dbz52kxrl6z9gkrnrp3r";
++    sha256 = "1b75b5li0im2mwskkf1xsa6sjprl56isvcz2iy1gc48bambc72pc";
+   };
  
+   nativeBuildInputs = [
