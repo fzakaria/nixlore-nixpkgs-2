@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgpiod: 1.6.1 -> 1.6.2
-Date: Sun, 06 Dec 2020 08:37:06 +0000
-Message-ID: <106045.patch.69a30a4d6888@nixpkgs.nixlore.dev>
-In-Reply-To: <106045@nixpkgs.nixlore.dev>
-References: <106045@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.uri:_3.1.0_=E2=86=92_4.0.0?=
+Date: Sun, 06 Dec 2020 08:44:21 +0000
+Message-ID: <106046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106045/commits/69a30a4d6888a9fc27ff0036f567f4e1e6ba8f38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106046
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgpiod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
-index e49fad551daf..a3178e548048 100644
---- a/pkgs/development/libraries/libgpiod/default.nix
-+++ b/pkgs/development/libraries/libgpiod/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgpiod";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/snapshot/libgpiod-${version}.tar.gz";
--    sha256 = "0p3vjf4zj137miix1gbi8rv6g4wvi8kmyhwwxyirw00ankxbxp1n";
-+    sha256 = "1k8mxkzvd6y9aawxghddrjkldzskhb6607qhbwjfl9f945ns87qa";
-   };
- 
-   patches = [
+Use Dune 2.
+
+cc maintainer of `stog` @regnat
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106046
+base-commit: 1df84d17b9e0ddc8067e29d67130b8efd1f9afb9
