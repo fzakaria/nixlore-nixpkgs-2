@@ -1,15 +1,43 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.17.1 -> 2.18.0
-Date: Sun, 06 Dec 2020 14:00:20 +0000
-Message-ID: <106064.merged.1607263220@nixpkgs.nixlore.dev>
-In-Reply-To: <106064@nixpkgs.nixlore.dev>
-References: <106064@nixpkgs.nixlore.dev>
+Subject: acme and murmur incompatibilities in 20.09
+Date: Sun, 06 Dec 2020 14:01:04 +0000
+Message-ID: <106068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106064
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106068
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b07dcf9715664ff0f2caf8f6da4ab46d54518546.
+**Describe the bug**
+Compatibility between acme and murmur appears to have changed between 20.03 and 20.09.
+
+**To Reproduce**
+In 20.03 I generate a certificate and key for murmur via
+```nix
+services.acme = { ... };
+services.nginx.virtualHosts."mumble.example.com".enableACME = true;
+security.acme.certs."mumble.example.com" = {
+  group = "murmur";
+
+  # Tell murmur to reload its SSL settings, if it is running
+  postRun = ''
+    if ${pkgs.systemd}/bin/systemctl is-active murmur.service; then
+      ${pkgs.systemd}/bin/systemctl kill -s SIGUSR1 murmur.service
+    fi
+  '';
+};
+```
+but `nginx-config-reload.service` now fails to run as it cannot read the certificate owned by the group `murmur`. If `acme.certs."mumble.example.com".group` is removed, murmur is unable to read the cert. How should this be done in 20.09?
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: [ murmur, acme ]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106068
