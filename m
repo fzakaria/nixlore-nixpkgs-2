@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HDMI display stucks on `Starting Kernel ...` on Raspberry Pi 3 Model B V1.2
-Date: Sun, 06 Dec 2020 18:15:32 +0000
-Message-ID: <104609.c739541330@nixpkgs.nixlore.dev>
-In-Reply-To: <104609@nixpkgs.nixlore.dev>
-References: <104609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Plasma 5.20
+Date: Sun, 06 Dec 2020 18:49:24 +0000
+Message-ID: <104810.c739545724@nixpkgs.nixlore.dev>
+In-Reply-To: <104810@nixpkgs.nixlore.dev>
+References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104609#issuecomment-739541330
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-739545724
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you may be seeing this issue: https://github.com/NixOS/nixpkgs/issues/97064. That thread has a workaround.
+wacomtablet should have been fixed /updated to Qt 5.15 by #104660 (which may have been merged after the commit this PR is based on)
