@@ -1,39 +1,54 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] matrix-synapse: 1.19.3 -> 1.20.1
-Date: Sun, 06 Dec 2020 12:52:35 +0000
-Message-ID: <106061.patch.760c6ec78cd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
+Date: Sun, 06 Dec 2020 12:52:36 +0000
+Message-ID: <106061.patch.adc7650bf25d@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/760c6ec78cd6d8d658266ac28434a3b04a9e4cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/adc7650bf25d3efec8e82088f36f3c1ef7f96d0f
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.20.0
-https://github.com/matrix-org/synapse/releases/tag/v1.20.1
-(cherry picked from commit 631d92d8dc018e25dc7f261294b6611d57cead44)
+It seems as I misconfigured `nginx` for certain cases such as the
+`ldap`-plugin[1] in 42f6244899d1ef8839c6e0c0a9340e1334d40264. This patch
+fixes the `nginx`-config to match the upstream recommendations[2].
+
+Also added a comment to the module to remind myself to ensure that
+`nginx` will work with both v19 and v20 as soon as the latter is
+released and can be packaged in `nixpkgs`.
+
+Co-authored-by: nivadis <nivadis@users.noreply.github.com>
+
+[1] https://github.com/nextcloud/server/issues/16194#issuecomment-688839888
+[2] https://docs.nextcloud.com/server/19/admin_manual/installation/nginx.html
+
+(cherry picked from commit 8d8871c565373a46792fc0e4d3976a3c2ac58c18)
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index c100845815cb..4936fbd4745f 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
- 
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.19.3";
-+  version = "1.20.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1r63gw9a4n2sd3520zadpn05zxfk45nqrgwxp3zky5nkyrh4qbys";
-+    sha256 = "1sf36vwvy2f9jy6dldq6gqfmh60384i5j64s7yc131b4dp0n7lcw";
-   };
- 
-   patches = [
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 88977a65bd7e..e258c79dcd46 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -528,7 +528,7 @@ in {
+               };
+               "/" = {
+                 priority = 900;
+-                extraConfig = "try_files $uri $uri/ /index.php$request_uri;";
++                extraConfig = "rewrite ^ /index.php;";
+               };
+               "~ ^/store-apps" = {
+                 priority = 201;
+@@ -552,7 +552,7 @@ in {
+               "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)".extraConfig = ''
+                 return 404;
+               '';
+-              "~ \\.php(?:$|/)" = {
++              "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
+                 priority = 500;
+                 extraConfig = ''
+                   include ${config.services.nginx.package}/conf/fastcgi.conf;
