@@ -1,57 +1,44 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] thunderbird*: switch default: 68 -> 78
-Date: Sun, 06 Dec 2020 12:52:43 +0000
-Message-ID: <106061.patch.06ce0d954b65@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] zoneminder: fix CVE-2020-25729
+Date: Sun, 06 Dec 2020 12:52:44 +0000
+Message-ID: <106061.patch.776313e8d157@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/06ce0d954b659c60221ee1dda5270a083e52e681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/776313e8d157df6fee9710f53227335cce2eb0a0
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't feel comfortable with *immediately* removing 68,
-even though nixers have rollbacks etc.
+Relates to #99872
 
-(cherry picked from commit 2be22836b1bd2540fdb458ca3d4e6f7e741774c2)
-It's not nice, but the 68 branch seems unsupported upstream now,
-and soon it will surely contain public vulnerabilities.
+(cherry picked from commit fb963742337d0b4b471def8f8fb6d28437e09059)
 ---
- pkgs/top-level/all-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/zoneminder/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17ab30380092..8ddd3ee9179a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21833,6 +21833,7 @@ in
+diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
+index 93f22e77f870..33b89f67eac1 100644
+--- a/pkgs/servers/zoneminder/default.nix
++++ b/pkgs/servers/zoneminder/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, fetchurl, substituteAll, cmake, makeWrapper, pkgconfig
++{ stdenv, lib, fetchFromGitHub, fetchurl, fetchpatch, substituteAll, cmake, makeWrapper, pkgconfig
+ , curl, ffmpeg, glib, libjpeg, libselinux, libsepol, mp4v2, libmysqlclient, mysql, pcre, perl, perlPackages
+ , polkit, utillinuxMinimal, x264, zlib
+ , coreutils, procps, psmisc }:
+@@ -90,6 +90,12 @@ in stdenv.mkDerivation rec {
+   patches = [
+     ./default-to-http-1dot1.patch
+     ./0001-Don-t-use-file-timestamp-in-cache-filename.patch
++
++    (fetchpatch {
++      name = "CVE-2020-25729.patch";
++      url = "https://github.com/ZoneMinder/zoneminder/commit/9268db14a79c4ccd444c2bf8d24e62b13207b413.patch";
++      sha256 = "0ank49f66n4ssilwm86maqr8bkwk13g2hhx7iw6bn8b9ypp1pj5y";
++    })
+   ];
  
-   thonny = callPackage ../applications/editors/thonny { };
- 
-+  thunderbird = thunderbird-78;
-   thunderbird-78 = callPackage ../applications/networking/mailreaders/thunderbird {
-     inherit (rustPackages_1_44) cargo rustc;
-     rust-cbindgen = rust-cbindgen_latest;
-@@ -21844,7 +21845,7 @@ in
-     gtk3Support = true;
-   };
- 
--  thunderbird = callPackage ../applications/networking/mailreaders/thunderbird/68.nix {
-+  thunderbird-68 = callPackage ../applications/networking/mailreaders/thunderbird/68.nix {
-     inherit (gnome2) libIDL;
-     libpng = libpng_apng;
-     gtk3Support = true;
-@@ -21852,9 +21853,10 @@ in
- 
-   thunderbolt = callPackage ../os-specific/linux/thunderbolt {};
- 
-+  thunderbird-bin = thunderbird-bin-78;
-   thunderbird-bin-78 = callPackage ../applications/networking/mailreaders/thunderbird-bin { };
- 
--  thunderbird-bin = callPackage ../applications/networking/mailreaders/thunderbird-bin/68.nix {
-+  thunderbird-bin-68 = callPackage ../applications/networking/mailreaders/thunderbird-bin/68.nix {
-     gconf = pkgs.gnome2.GConf;
-     inherit (pkgs.gnome2) libgnome libgnomeui;
-   };
+   postPatch = ''
