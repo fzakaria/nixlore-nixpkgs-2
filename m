@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sun, 06 Dec 2020 10:21:43 +0000
-Message-ID: <102378.rc537007287@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 10:26:42 +0000
+Message-ID: <102378.rc537008154@nixpkgs.nixlore.dev>
 In-Reply-To: <102378.rc532056297@nixpkgs.nixlore.dev>
 References: <102378@nixpkgs.nixlore.dev> <102378.rc532056297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r537007287
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r537008154
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  prePatch = ''
 
-@freezeboy so do you intend to remove this prePatch ? Even if not, perhaps since it's tests related it'd be best to use `postPatch`, per https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md .
+Oh I thought your note was about the cflags, indeed I can move this sed call to postPatch
