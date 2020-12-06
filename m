@@ -1,54 +1,42 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
-Date: Sun, 06 Dec 2020 12:52:36 +0000
-Message-ID: <106061.patch.adc7650bf25d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python.pkgs.fontforge: disable with Python 2
+Date: Sun, 06 Dec 2020 12:52:37 +0000
+Message-ID: <106061.patch.f8d4aa5c1cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/adc7650bf25d3efec8e82088f36f3c1ef7f96d0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/f8d4aa5c1cbf53a46293df6b542610f961194246
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems as I misconfigured `nginx` for certain cases such as the
-`ldap`-plugin[1] in 42f6244899d1ef8839c6e0c0a9340e1334d40264. This patch
-fixes the `nginx`-config to match the upstream recommendations[2].
+Since the latest update, fontforge no longer supports building with Python 2. Let's prevent failing builds.
 
-Also added a comment to the module to remind myself to ensure that
-`nginx` will work with both v19 and v20 as soon as the latter is
-released and can be packaged in `nixpkgs`.
-
-Co-authored-by: nivadis <nivadis@users.noreply.github.com>
-
-[1] https://github.com/nextcloud/server/issues/16194#issuecomment-688839888
-[2] https://docs.nextcloud.com/server/19/admin_manual/installation/nginx.html
-
-(cherry picked from commit 8d8871c565373a46792fc0e4d3976a3c2ac58c18)
+(cherry picked from commit ce55b09ad5d194368f71b0c2b92bffda794076fc)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 88977a65bd7e..e258c79dcd46 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -528,7 +528,7 @@ in {
-               };
-               "/" = {
-                 priority = 900;
--                extraConfig = "try_files $uri $uri/ /index.php$request_uri;";
-+                extraConfig = "rewrite ^ /index.php;";
-               };
-               "~ ^/store-apps" = {
-                 priority = 201;
-@@ -552,7 +552,7 @@ in {
-               "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)".extraConfig = ''
-                 return 404;
-               '';
--              "~ \\.php(?:$|/)" = {
-+              "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
-                 priority = 500;
-                 extraConfig = ''
-                   include ${config.services.nginx.package}/conf/fastcgi.conf;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f67d9f084403..134f6197ae6c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3605,14 +3605,10 @@ in {
+ 
+   folium = callPackage ../development/python-modules/folium { };
+ 
+-  fontforge = (toPythonModule (pkgs.fontforge.override {
++  fontforge = disabledIf (!isPy3k) (toPythonModule (pkgs.fontforge.override {
+     withPython = true;
+     inherit python;
+-  })).overrideAttrs (old: {
+-    meta = old.meta // {
+-      broken = isPy38;
+-    };
+-  });
++  }));
+ 
+   fonttools = callPackage ../development/python-modules/fonttools { };
+ 
