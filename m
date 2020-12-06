@@ -1,39 +1,39 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] linux: 5.4.67 -> 5.4.68
-Date: Sun, 06 Dec 2020 12:52:20 +0000
-Message-ID: <106061.patch.f646148ba713@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] roundcube: 1.4.8 -> 1.4.9
+Date: Sun, 06 Dec 2020 12:52:21 +0000
+Message-ID: <106061.patch.6b80a3d38d93@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/f646148ba713e85ea2539fd3069ca31d93dd4774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/6b80a3d38d93a0cf8d23a2ea9777cb8b89a7484e
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/roundcube/roundcubemail/releases/tag/1.4.9
+(cherry picked from commit f09ae7e371257daad29ecdf1c5e041f09e4acd2f)
+(cherry picked from commit f8bd03c7fd6cf43e2b416a5f4043c0bfb76e091f)
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
+ pkgs/servers/roundcube/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 046007c58e64..995b0617d1c4 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index d46972eae21f..98ce4f25a2e4 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
  
- buildLinux (args // rec {
--  version = "5.4.67";
-+  version = "5.4.68";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.4.8";
++  version = "1.4.9";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "196avi0950qrd0lxdpdsl6lxa51f20sz476mcl1i5islbnfbsxf1";
-+    sha256 = "1pfn7i75wfkhhlqfs7s6yw6bj0mb8qd9fcg6rdahrp78b9n8g4qf";
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "0jkas28k7px95sm3zix86ggraxc9vyy66271sgpr2wrmbg2r056r";
++    sha256 = "1cpcr3abjq1f2af0ca571y976yni48z3rh3x146c6ninl5ip9b4z";
    };
- } // (args.argsOverride or {}))
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
