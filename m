@@ -1,15 +1,42 @@
-From: "shdpl" <shdpl@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge pull request #100183 from OPNA2608/update/palemoon-28.14.2@20.03
-Date: Sun, 06 Dec 2020 12:52:59 +0000
-Message-ID: <106061.patch.0fd4e3c87705@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] thunderbird*-68: mark as insecure
+Date: Sun, 06 Dec 2020 12:53:00 +0000
+Message-ID: <106061.patch.2a27a95edd6c@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/0fd4e3c87705d16a694b7feba0e3d593b8b0c3ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/2a27a95edd6c0126f539960a2b32ee9c830869d9
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0fd4e3c87705d16a694b7feba0e3d593b8b0c3ac is a merge and has no patch of its own.]
+(cherry picked from commit 230728216ab79a7579b6549a91380aa9a1a3a0a0)
+---
+ pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix | 1 +
+ pkgs/applications/networking/mailreaders/thunderbird/68.nix     | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix
+index 8bb36d7a6900..c2e4db05f974 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/68.nix
+@@ -187,5 +187,6 @@ stdenv.mkDerivation {
+     };
+     maintainers = with stdenv.lib.maintainers; [ ];
+     platforms = platforms.linux;
++    knownVulnerabilities = [ "Support ended around Semptember 2020." ];
+   };
+ }
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/68.nix b/pkgs/applications/networking/mailreaders/thunderbird/68.nix
+index 7b015d3af1a1..c90af21a6722 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/68.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/68.nix
+@@ -337,5 +337,6 @@ stdenv.mkDerivation rec {
+       pierron
+     ];
+     platforms = platforms.linux;
++    knownVulnerabilities = [ "Support ended around Semptember 2020." ];
+   };
+ }
