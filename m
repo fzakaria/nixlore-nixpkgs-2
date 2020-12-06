@@ -1,31 +1,31 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] linux: 4.14.200 -> 4.14.201
-Date: Sun, 06 Dec 2020 12:53:22 +0000
-Message-ID: <106061.patch.f973d9f8130c@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] linux: 4.19.150 -> 4.19.151
+Date: Sun, 06 Dec 2020 12:53:23 +0000
+Message-ID: <106061.patch.aecb627f897f@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/f973d9f8130c40294738d395914a70fb62449b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/aecb627f897f44b568951b771a60d721a39f5d4b
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index 5e99e74fbe62..dd0d2c2a627b 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index c862a50b3e3c..d4e72cb3cbd2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
 @@ -3,7 +3,7 @@
  with stdenv.lib;
  
  buildLinux (args // rec {
--  version = "4.14.200";
-+  version = "4.14.201";
+-  version = "4.19.150";
++  version = "4.19.151";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -33,7 +33,7 @@ index 5e99e74fbe62..dd0d2c2a627b 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0f4sd4fqgm1wbhmrsib04ry5aza84mlc8747y5wm6jx34h14lh2x";
-+    sha256 = "0nr3w5m7dz28v7qfhp99ih4c369qrhq751wfikbz8ga3di0dqa72";
+-    sha256 = "1kmsrinhy67vh34m6z3xinwg3v6z8jm7v1asq6rqqkba13phkxzj";
++    sha256 = "0vm3nsi9la3azxrsvndbd6fpz79pch7309f2144xyxszsk339cf7";
    };
  } // (args.argsOverride or {}))
