@@ -1,39 +1,33 @@
-From: "bjpbakker" <bjpbakker@users.noreply.github.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: fix JAVA_HOME
-Date: Sun, 06 Dec 2020 19:46:16 +0000
-Message-ID: <106065.c739553229@nixpkgs.nixlore.dev>
-In-Reply-To: <106065@nixpkgs.nixlore.dev>
-References: <106065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] razergenie: 0.8.1 -> 0.9.0
+Date: Sun, 06 Dec 2020 19:46:40 +0000
+Message-ID: <106090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106065#issuecomment-739553229
-X-GitHub-Login: bjpbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106090
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the motivation for this? Was there a problem without this patch?
+###### Motivation for this change
 
-When launching Minecraft through the `minecraft-launcher` it to run java. This patch fixes the value of `JAVA_HOME` set in the wrapper, so that `minecraft-launcher` can use the appropriate JRE.
+The Developer released version 0.9 https://github.com/z3ntu/RazerGenie/releases/tag/v0.9.0
 
-```
-Unable to locate the Java runtime.
-Error details: Success
-Filename on disk: java
-Path: /nix/store/gn29h5q4jkwqh634r2aw38vj2hcs17xw-openjdk-14.0.2-ga/lib/openjdk/bin/bin/java
-Exists: Nonexistent
-```
+###### Things done
 
-> Actually it seems that I can run minecraft without the `JAVA_HOME` line at all, so we should probably remove it.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-When I removed the `JAVA_HOME` line from the wrapper completely, `minecraft-launcher` seems to try and use `/usr/bin/java` which also doesn't exist.
-
-```
-Unable to locate the Java runtime.
-Error details: Success
-Filename on disk: java
-Path: /usr/bin/java
-Exists: Nonexistent
-```
-
-With no java installed globally on my system, the `JAVA_HOME` env in the wrapper is necessary for `minecraft-launcher` to detect which JRE to use.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106090
+base-commit: 8ca5f781e2ab8827ac7bf8dcb24fd5591fbcf036
