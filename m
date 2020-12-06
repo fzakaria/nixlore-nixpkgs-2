@@ -1,39 +1,41 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] linux: 5.4.70 -> 5.4.71
-Date: Sun, 06 Dec 2020 12:53:26 +0000
-Message-ID: <106061.patch.eabc31612eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Revert "nixos/display-managers: install sessionData.desktops"
+Date: Sun, 06 Dec 2020 12:53:27 +0000
+Message-ID: <106061.patch.8fa9a8aa0229@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/eabc31612eabea2573a09ce5bcacdad3bfccd264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/8fa9a8aa02298d738d552cc36af2e816cf03badb
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit d74573d8ae6f02ef0ac1299c862d1b762ba0aad1.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 32d4106bfe53..35025efb6572 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.4.70";
-+  version = "5.4.71";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "01shqhibrxirl9bik8jwiag70n9n0l7782xh73gkb8jvbh4dicy0";
-+    sha256 = "1ivcimngj5h7lxslkrdljpfw9hfvdhrm8wrp7gp4d3gk7kpljw3k";
+Seems to cause issues with MATE for some reason and not really worth it investigating so close to EOL.
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/100464
+---
+ nixos/modules/services/x11/display-managers/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 63a99bdfb107..428ca191fd8f 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -438,13 +438,6 @@ in
+             )
+             [dms wms]
+           );
+-
+-    # Make xsessions and wayland sessions installed at
+-    # /run/current-system/sw/share as some programs
+-    # have behavior that depends on them being installed
+-    environment.systemPackages = [
+-      cfg.displayManager.sessionData.desktops
+-    ];
    };
- } // (args.argsOverride or {}))
+ 
+   imports = [
