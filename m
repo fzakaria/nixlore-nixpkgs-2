@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Sun, 06 Dec 2020 09:45:08 +0000
-Message-ID: <89775.rc537000795@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 10:50:35 +0000
+Message-ID: <89775.rc537012183@nixpkgs.nixlore.dev>
 In-Reply-To: <89775.rc537000669@nixpkgs.nixlore.dev>
 References: <89775@nixpkgs.nixlore.dev> <89775.rc537000669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#discussion_r537000795
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#discussion_r537012183
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ autoPatchelfHook ]
 > +    ++ buildInputs = lib.optional (os == "linux") [ pkgs.stdenv.glibc pkgs.stdenv.cc.cc pkgs.ncurses5 ];
 
-To what extend have you tested the changes?
+FWIW this change is based on [my suggested patch here](https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-726798100) which worked fine as far as I could tell. Just seems like the patch got mangled on its way into the PR somehow.
