@@ -1,17 +1,29 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.odoc: 1.5.1 -> 1.5.2
-Date: Sun, 06 Dec 2020 15:48:57 +0000
-Message-ID: <106069.r545719578@nixpkgs.nixlore.dev>
-In-Reply-To: <106069@nixpkgs.nixlore.dev>
-References: <106069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.stdint: 0.6.0 -> 0.7.0
+Date: Sun, 06 Dec 2020 15:53:12 +0000
+Message-ID: <106072.rc537066079@nixpkgs.nixlore.dev>
+In-Reply-To: <106072.patch.cc70e2ef6cad@nixpkgs.nixlore.dev>
+References: <106072@nixpkgs.nixlore.dev> <106072.patch.cc70e2ef6cad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106069#pullrequestreview-545719578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106072#discussion_r537066079
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+> @@ -2,15 +2,15 @@
+>  
+>  buildDunePackage rec {
+>    pname = "stdint";
+> -  version = "0.6.0";
+> +  version = "0.7.0";
+>  
+>    minimumOCamlVersion = "4.07";
 
-`odoc` 1.5.2 requires markup >= 1.0.0 whereas we only have markup 0.8.2. ~~We would need to update that first.~~ Still needs to be added as a dependency.
+Introduces support with lower OCaml versions.
+
+```suggestion
+  minimumOCamlVersion = "4.03";
+```
