@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
-Date: Sun, 06 Dec 2020 16:56:18 +0000
-Message-ID: <106008.rc537079560@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 16:58:20 +0000
+Message-ID: <106008.rc537079950@nixpkgs.nixlore.dev>
 In-Reply-To: <106008.rc536934779@nixpkgs.nixlore.dev>
 References: <106008@nixpkgs.nixlore.dev> <106008.rc536934779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537079560
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r537079950
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = mkIf cfg.enable {
 > +    systemd.services.navidrome = {
 
-Fantastic! Thank you so much @nyanloutre :tada:
+Thank you @nyanloutre !
