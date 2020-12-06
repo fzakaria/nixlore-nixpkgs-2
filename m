@@ -1,87 +1,197 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] chromium: Fix and enable our ANGLE support
-Date: Sun, 06 Dec 2020 12:52:54 +0000
-Message-ID: <106061.patch.b89c2710b5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] chromium: Disable VA-API by default
+Date: Sun, 06 Dec 2020 12:52:55 +0000
+Message-ID: <106061.patch.208a8f867bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <106061@nixpkgs.nixlore.dev>
 References: <106061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/b89c2710b5da69338c370e3e157ecee17a5b2436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106061/commits/208a8f867bb58bd199c3abff0ec6ffbe4c9cabab
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will additionally install the following files:
-libEGL.so libGLESv2.so
-libVkICD_mock_icd.so libvk_swiftshader.so libvulkan.so
+This is done to avoid driver specific issues and restores the previous
+behaviour. Like before video acceleration can be enabled without having
+to rebuild Chromium.
 
-libEGL.so and libGLESv2.so are required to fix our ANGLE support.
-The rest should help with the Vulkan support (currently an experimental
-feature that is disabled by default).
-
-(cherry picked from commit 757bbdd948234710f6eabd58c80af1e7cd9bac14)
+(cherry picked from commit 73b67da1699c7b4581226f877297f235cdbd051e)
 ---
- .../networking/browsers/chromium/browser.nix  |  2 +-
- .../networking/browsers/chromium/common.nix   |  1 -
- .../patches/dont-use-ANGLE-by-default.patch   | 26 -------------------
- 3 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch
+ .../networking/browsers/chromium/common.nix   |  9 ++-
+ .../networking/browsers/chromium/default.nix  |  6 +-
+ .../enable-vdpau-support-for-nvidia.patch     | 65 -------------------
+ .../enable-video-acceleration-on-linux.patch  | 48 --------------
+ 4 files changed, 7 insertions(+), 121 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index 51e3fb032f2b..4b02169f187b 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -13,7 +13,7 @@ mkChromiumDerivation (base: rec {
- 
-   installPhase = ''
-     mkdir -p "$libExecPath"
--    cp -v "$buildPath/"*.pak "$buildPath/"*.bin "$libExecPath/"
-+    cp -v "$buildPath/"*.so "$buildPath/"*.pak "$buildPath/"*.bin "$libExecPath/"
-     cp -v "$buildPath/icudtl.dat" "$libExecPath/"
-     cp -vLR "$buildPath/locales" "$buildPath/resources" "$libExecPath/"
-     cp -v "$buildPath/chrome" "$libExecPath/$packageName"
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index e2f83b8eb6da..c8b24e834890 100644
+index c8b24e834890..3c0449104887 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -148,7 +148,6 @@ let
-       ./patches/remove-webp-include-69.patch
-       ./patches/no-build-timestamps.patch
-       ./patches/widevine-79.patch
--      ./patches/dont-use-ANGLE-by-default.patch
-       # Unfortunately, chromium regularly breaks on major updates and
-       # then needs various patches backported in order to be compiled with GCC.
-       # Good sources for such patches and other hints:
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch b/pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch
+@@ -157,11 +157,10 @@ let
+       #
+       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
+       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
+-    ]; # TODO: VA-API patches (we should be able to drop enable-video-acceleration-on-linux.patch now):
+-    # ++ optionals (useVaapi && versionRange "68" "86") [ # Improvements for the VA-API build:
+-    #   ./patches/enable-vdpau-support-for-nvidia.patch # https://aur.archlinux.org/cgit/aur.git/tree/vdpau-support.patch?h=chromium-vaapi
+-    #   ./patches/enable-video-acceleration-on-linux.patch # Can be controlled at runtime (i.e. without rebuilding Chromium)
+-    # ];
++    ] ++ optionals (useVaapi) [
++      # Check for enable-accelerated-video-decode on Linux:
++      (githubPatch "54deb9811ca9bd2327def5c05ba6987b8c7a0897" "11jvxjlkzz1hm0pvfyr88j7z3zbwzplyl5idkx92l2lzv4459c8d")
++    ];
+ 
+     postPatch = ''
+       # Required for patchShebangs (unsupported interpreter directive, basename: invalid option -- '*', etc.):
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 4441faa32424..a8785e375e1f 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -14,7 +14,7 @@
+ , enablePepperFlash ? false
+ , enableWideVine ? false
+ , useVaapi ? false # Deprecated, use enableVaapi instead!
+-, enableVaapi ? false # Disabled by default due to unofficial support and issues on radeon
++, enableVaapi ? false # Disabled by default due to unofficial support
+ , useOzone ? false
+ , cupsSupport ? true
+ , pulseSupport ? config.pulseaudio or stdenv.isLinux
+@@ -153,8 +153,8 @@ let
+       Chromium's useVaapi was replaced by enableVaapi and you don't need to pass
+       "--ignore-gpu-blacklist" anymore (also no rebuilds are required anymore).
+     '' else lib.optionalString
+-      (!enableVaapi)
+-      "--add-flags --disable-accelerated-video-decode --add-flags --disable-accelerated-video-encode";
++      (enableVaapi)
++      "--add-flags --enable-accelerated-video-decode";
+ in stdenv.mkDerivation {
+   name = "chromium${suffix}-${version}";
+   inherit version;
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch b/pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch
 deleted file mode 100644
-index 9f14a304eb34..000000000000
---- a/pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch
+index 8d879de7bfd8..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/enable-vdpau-support-for-nvidia.patch
 +++ /dev/null
-@@ -1,26 +0,0 @@
--A field trial currently enables the passthrough command decoder, which causes
--gl_factory.cc to try kGLImplementationEGLANGLE first, which causes Chromium to fail
--to load libGLESv2.so on NixOS.  It somehow does not try kGLImplementationDesktopGL,
--and so there is no GL support at all.
+@@ -1,65 +0,0 @@
+---- a/media/gpu/vaapi/vaapi_video_decode_accelerator.cc
+-+++ b/media/gpu/vaapi/vaapi_video_decode_accelerator.cc
+-@@ -641,6 +641,7 @@ void VaapiVideoDecodeAccelerator::AssignPictureBuffers(
+-   // |vpp_vaapi_wrapper_| for VaapiPicture to DownloadFromSurface() the VA's
+-   // internal decoded frame.
+-   if (buffer_allocation_mode_ != BufferAllocationMode::kNone &&
+-+      buffer_allocation_mode_ != BufferAllocationMode::kWrapVdpau &&
+-       !vpp_vaapi_wrapper_) {
+-     vpp_vaapi_wrapper_ = VaapiWrapper::Create(
+-         VaapiWrapper::kVideoProcess, VAProfileNone,
+-@@ -665,7 +666,8 @@ void VaapiVideoDecodeAccelerator::AssignPictureBuffers(
+-     PictureBuffer buffer = buffers[i];
+-     buffer.set_size(requested_pic_size_);
+-     std::unique_ptr<VaapiPicture> picture = vaapi_picture_factory_->Create(
+--        (buffer_allocation_mode_ == BufferAllocationMode::kNone)
+-+        ((buffer_allocation_mode_ == BufferAllocationMode::kNone) ||
+-+         (buffer_allocation_mode_ == BufferAllocationMode::kWrapVdpau))
+-             ? vaapi_wrapper_
+-             : vpp_vaapi_wrapper_,
+-         make_context_current_cb_, bind_image_cb_, buffer);
+-@@ -1093,6 +1095,12 @@ VaapiVideoDecodeAccelerator::GetSupportedProfiles() {
 -
--Revert to using the validating command decoder, which prevents gl_factory.cc
--from touching allowed_impls, allowing it to successfully use kGLImplementationDesktopGL.
+- VaapiVideoDecodeAccelerator::BufferAllocationMode
+- VaapiVideoDecodeAccelerator::DecideBufferAllocationMode() {
+-+  // NVIDIA blobs use VDPAU
+-+  if (VaapiWrapper::GetImplementationType() == VAImplementation::kNVIDIAVDPAU) {
+-+    LOG(INFO) << "VA-API driver on VDPAU backend";
+-+    return BufferAllocationMode::kWrapVdpau;
+-+  }
+-+
+-   // TODO(crbug.com/912295): Enable a better BufferAllocationMode for IMPORT
+-   // |output_mode_| as well.
+-   if (output_mode_ == VideoDecodeAccelerator::Config::OutputMode::IMPORT)
+---- a/media/gpu/vaapi/vaapi_video_decode_accelerator.h
+-+++ b/media/gpu/vaapi/vaapi_video_decode_accelerator.h
+-@@ -204,6 +204,7 @@ class MEDIA_GPU_EXPORT VaapiVideoDecodeAccelerator
+-     // Using |client_|s provided PictureBuffers and as many internally
+-     // allocated.
+-     kNormal,
+-+    kWrapVdpau,
+-   };
 -
--diff --git a/ui/gl/gl_utils.cc b/ui/gl/gl_utils.cc
--index 697cbed5fe2d..8419bdb21a2f 100644
----- a/ui/gl/gl_utils.cc
--+++ b/ui/gl/gl_utils.cc
--@@ -71,9 +71,10 @@ bool UsePassthroughCommandDecoder(const base::CommandLine* command_line) {
--   } else if (switch_value == kCmdDecoderValidatingName) {
--     return false;
--   } else {
---    // Unrecognized or missing switch, use the default.
---    return base::FeatureList::IsEnabled(
---        features::kDefaultPassthroughCommandDecoder);
--+    // Ignore the field trial that enables it; disable it until
--+    // gl_factory.cc kGLImplementationEGLANGLE issues are sorted
--+    // out on NixOS.
--+    return false;
+-   // Decides the concrete buffer allocation mode, depending on the hardware
+---- a/media/gpu/vaapi/vaapi_wrapper.cc
+-+++ b/media/gpu/vaapi/vaapi_wrapper.cc
+-@@ -131,6 +131,9 @@ media::VAImplementation VendorStringToImplementationType(
+-   } else if (base::StartsWith(va_vendor_string, "Intel iHD driver",
+-                               base::CompareCase::SENSITIVE)) {
+-     return media::VAImplementation::kIntelIHD;
+-+  } else if (base::StartsWith(va_vendor_string, "Splitted-Desktop Systems VDPAU",
+-+                              base::CompareCase::SENSITIVE)) {
+-+    return media::VAImplementation::kNVIDIAVDPAU;
 -   }
+-   return media::VAImplementation::kOther;
 - }
-- }
+---- a/media/gpu/vaapi/vaapi_wrapper.h
+-+++ b/media/gpu/vaapi/vaapi_wrapper.h
+-@@ -79,6 +79,7 @@ enum class VAImplementation {
+-   kIntelIHD,
+-   kOther,
+-   kInvalid,
+-+  kNVIDIAVDPAU,
+- };
+-
+- // This class handles VA-API calls and ensures proper locking of VA-API calls
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch b/pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch
+deleted file mode 100644
+index bd278633f67e..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/enable-video-acceleration-on-linux.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-From b2144fd28e09cd52e7a88a62a9d9b54cf9922f9f Mon Sep 17 00:00:00 2001
+-From: Michael Weiss <dev.primeos@gmail.com>
+-Date: Tue, 14 Apr 2020 14:16:10 +0200
+-Subject: [PATCH] Enable accelerated video decode on Linux
+-
+-This will enable accelerated video decode on Linux by default (i.e.
+-without "--ignore-gpu-blacklist"), but on NixOS we'll provide
+-"--disable-accelerated-video-decode" and
+-"--disable-accelerated-video-encode" by default to avoid regressions
+-(e.g. VA-API doesn't work properly for some radeon drivers).
+-
+-Video acceleration can then be enabled via:
+-chromium.override { enableVaapi = true; }
+-without rebuilding Chromium.
+----
+- gpu/config/software_rendering_list.json | 16 ----------------
+- 1 file changed, 16 deletions(-)
+-
+-diff --git a/gpu/config/software_rendering_list.json b/gpu/config/software_rendering_list.json
+-index 22712bdbf38f..a06dd19a50e4 100644
+---- a/gpu/config/software_rendering_list.json
+-+++ b/gpu/config/software_rendering_list.json
+-@@ -336,22 +336,6 @@
+-       ]
+-     },
+-     {
+--      "id": 48,
+--      "description": "Accelerated video decode is unavailable on Linux",
+--      "cr_bugs": [137247, 1032907],
+--      "os": {
+--        "type": "linux"
+--      },
+--      "exceptions": [
+--        {
+--          "machine_model_name": ["Chromecast"]
+--        }
+--      ],
+--      "features": [
+--        "accelerated_video_decode"
+--      ]
+--    },
+--    {
+-       "id": 50,
+-       "description": "Disable VMware software renderer on older Mesa",
+-       "cr_bugs": [145531, 332596, 571899, 629434],
+--- 
+-2.11.0
+-
