@@ -1,46 +1,31 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: J standard library not working/included
-Date: Sun, 06 Dec 2020 10:55:46 +0000
-Message-ID: <106034.c739486002@nixpkgs.nixlore.dev>
-In-Reply-To: <106034@nixpkgs.nixlore.dev>
-References: <106034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: small formatting improvements
+Date: Sun, 06 Dec 2020 11:11:52 +0000
+Message-ID: <105969.rc537015782@nixpkgs.nixlore.dev>
+In-Reply-To: <105969.rc536943025@nixpkgs.nixlore.dev>
+References: <105969@nixpkgs.nixlore.dev> <105969.rc536943025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106034#issuecomment-739486002
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105969#discussion_r537015782
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only really use J as a console calculator, but it should be totally
-doable to package jqt as well I think
+> diff --git a/nixos/doc/manual/configuration/subversion.xml b/nixos/doc/manual/configuration/subversion.xml
+> @@ -93,23 +94,23 @@ services.httpd.extraModules = [
+>      </para>
+>      <para>
+>  <screen>
+> -<prompt>$ </prompt> svn create REPO_NAME
 
-On Sun, 6 Dec 2020, 10:17 Michael Raskin, <notifications@github.com> wrote:
+In the picture, you can see that the space before the command is selected. But the space is not a part of the command so it should not be copied.
 
-> >I'm very new to J, but in trying to follow the "Primer" I was instructed
-> to run `load 'debug'` and got the following result.
-> >```J
-> > load 'debug'
-> >not found:
-> /nix/store/pwrzpvk8gh4np2pd26g0lrwrniz152kc-j-901/share/j/addons/ide/qt/debugs.ijs
-> >|file name error: script
-> >| 0!:0 y[4!:55<'y'
-> >```
-> >I'm not sure what's going on here, but I'd love to know if there's a fix,
-> thanks.
-> >@7c6f434c @Synthetica9
->
-> Hmmm, apparently using anything Qt from J requires also building the stuff
-> from qtide repository in addition to just J (which is built as console-only
-> now)
->
->
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/106034#issuecomment-739476412>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABV7PJ4U3NDY6MVGNFUK6RTSTND4BANCNFSM4UO63ZCA>
-> .
->
+To achieve that, the space needs to be inside the prompt:
+```docbook
+<prompt>$ </prompt>fooo
+```
+instead of outside it like you have here:
+```docbook
+<prompt>$</prompt> fooo
+```
