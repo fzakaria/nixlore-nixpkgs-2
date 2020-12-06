@@ -1,15 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
-Date: Sat, 05 Dec 2020 23:16:48 +0000
-Message-ID: <104419.c739429041@nixpkgs.nixlore.dev>
-In-Reply-To: <104419@nixpkgs.nixlore.dev>
-References: <104419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
+Date: Sun, 06 Dec 2020 00:41:05 +0000
+Message-ID: <104377.c739436757@nixpkgs.nixlore.dev>
+In-Reply-To: <104377@nixpkgs.nixlore.dev>
+References: <104377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#issuecomment-739429041
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#issuecomment-739436757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything else pending for this PR?
+Result of `nixpkgs-review pr 104377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- directx-shader-compiler
