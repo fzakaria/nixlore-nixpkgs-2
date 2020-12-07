@@ -1,15 +1,15 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox won't let me install add-ons. Now what?
-Date: Mon, 07 Dec 2020 00:18:20 +0000
-Message-ID: <105987.c739592070@nixpkgs.nixlore.dev>
-In-Reply-To: <105987@nixpkgs.nixlore.dev>
-References: <105987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixjson: init at 1.1.1
+Date: Mon, 07 Dec 2020 00:29:50 +0000
+Message-ID: <106004.merged.1607300990@nixpkgs.nixlore.dev>
+In-Reply-To: <106004@nixpkgs.nixlore.dev>
+References: <106004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-739592070
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106004
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fully sucks. Not only were my extensions removed but they were removed from my account, so they also got deleted on my non-NixOS machines... Not cool.
+Merged into master as b18ce5c1c9c366da419458c42d49b122a0132f90.
