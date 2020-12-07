@@ -1,15 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.opam-file-format: 2.0.0 -> 2.1.2
-Date: Mon, 07 Dec 2020 08:49:59 +0000
-Message-ID: <106107.c739772106@nixpkgs.nixlore.dev>
-In-Reply-To: <106107@nixpkgs.nixlore.dev>
-References: <106107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedora-backgrounds: use stdenvNoCC
+Date: Mon, 07 Dec 2020 08:55:25 +0000
+Message-ID: <106149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106107#issuecomment-739772106
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106149
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased the commits to prevent the broken state you pointed out and also switched to `substituteInPlace` which is cleaner here, I agree.
+###### Motivation for this change
+
+No need for a C build environment when copying some backgrounds.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106149
+base-commit: 2eb20aa8ce7265c5348e1e234f65a09fc260ead3
