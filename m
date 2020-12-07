@@ -1,25 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-scripts is broken in master
-Date: Mon, 07 Dec 2020 14:43:44 +0000
-Message-ID: <106253@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: x11vnc-0.9.16: 1 advisory [8.8]
+Date: Mon, 07 Dec 2020 14:45:19 +0000
+Message-ID: <106252.c739962575@nixpkgs.nixlore.dev>
+In-Reply-To: <106252@nixpkgs.nixlore.dev>
+References: <106252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106253
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106252#issuecomment-739962575
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nix-prefetch-scripts` package no longer compiles in `master` because its dependency `python3.8-breezy` is broken:
-
-~~~
-/build/breezy-3.1.0/dist /build/breezy-3.1.0                                                                                                                                                                       
-Processing ./breezy-3.1.0-cp38-cp38-linux_x86_64.whl                                                                                                                                                               
-Requirement already satisfied: dulwich>=0.19.12 in /nix/store/sag6l40qp5x27zr6m3spkswc1h2zlbwp-python3.8-dulwich-0.20.14/lib/python3.8/site-packages (from breezy==3.1.0) (0.20.14)                                
-ERROR: Could not find a version that satisfies the requirement patiencediff (from breezy)                                                                                                                          
-ERROR: No matching distribution found for patiencediff                                                                                                                                                             
-builder for '/nix/store/3wf38d1nidny3ds20cgb8ra3d7mjxc5d-python3.8-breezy-3.1.0.drv' failed with exit code 1       
-~~~
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/106253
+Already patched by https://github.com/NixOS/nixpkgs/pull/105235, can be closed. master: https://github.com/NixOS/nixpkgs/commit/1c414c565baeac77a81d781a51e1f3b34de5fc04, 20.09: https://github.com/NixOS/nixpkgs/commit/96b08bd8e39a7089b39ec975fe4d9fa438484600
