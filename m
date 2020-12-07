@@ -1,23 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 97: connect-1.105: 2 advisories [6.1]
-Date: Mon, 07 Dec 2020 14:17:32 +0000
-Message-ID: <106187@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 97: drill-0.7.0: 1 advisory [5.4]
+Date: Mon, 07 Dec 2020 14:17:33 +0000
+Message-ID: <106188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106188
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=connect&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=connect+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=drill&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=drill+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-24442](https://nvd.nist.gov/vuln/detail/CVE-2020-24442) CVSSv3=6.1 (nixos-20.09, nixos-unstable)
-* [ ] [CVE-2020-24443](https://nvd.nist.gov/vuln/detail/CVE-2020-24443) CVSSv3=6.1 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2017-12630](https://nvd.nist.gov/vuln/detail/CVE-2017-12630) CVSSv3=5.4 (nixos-unstable)
 
-Scanned versions: nixos-20.09: 50c8d1e0deb; nixos-unstable: 83cbad92d73.
+Scanned versions: nixos-unstable: 83cbad92d73.
 
-Cc @jcumming
+Cc @Br1ght0ne
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106187
+GitHub: https://github.com/NixOS/nixpkgs/issues/106188
