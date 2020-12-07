@@ -1,37 +1,38 @@
 From: "Andrey Golovizin" <ag@sologoc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.llfuse: fix tests with pytest 6
-Date: Mon, 07 Dec 2020 20:25:43 +0000
-Message-ID: <106279.patch.c3f66ec9d535@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "pythonPackages.llfuse: downgrade pytest version"
+Date: Mon, 07 Dec 2020 20:25:44 +0000
+Message-ID: <106279.patch.e18ac58be9ca@nixpkgs.nixlore.dev>
 In-Reply-To: <106279@nixpkgs.nixlore.dev>
 References: <106279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106279/commits/c3f66ec9d535cfe7575f63cd05d6cfbaee2df6e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106279/commits/e18ac58be9ca9584adbc8caf55ddab9778742471
 X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 42cfd52182cf0115cde8d291c1986ec45304538f.
 ---
- pkgs/development/python-modules/llfuse/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/llfuse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
-index 0480deb401c8..d82f35782c1c 100644
+index d82f35782c1c..ac9360cb02df 100644
 --- a/pkgs/development/python-modules/llfuse/default.nix
 +++ b/pkgs/development/python-modules/llfuse/default.nix
-@@ -15,6 +15,14 @@ buildPythonPackage rec {
-     sha256 = "1g2cdhdqrb6m7655qp61pn61pwj1ql61cdzhr2jvl3w4i8877ddr";
-   };
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchPypi, fetchpatch, buildPythonPackage, pkgconfig, pytest_5, fuse, attr, which
++{ stdenv, fetchPypi, fetchpatch, buildPythonPackage, pkgconfig, pytest, fuse, attr, which
+ , contextlib2, osxfuse
+ }:
  
-+  patches = [
-+    # fix tests with pytest 6
-+    (fetchpatch {
-+      url = "https://github.com/python-llfuse/python-llfuse/commit/1ed8b280d2544eedf8bf209761bef0d2519edd17.diff";
-+      sha256 = "0wailfrr1i0n2m9ylwpr00jh79s7z3l36w7x19jx1x4djcz2hdps";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkgconfig ];
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
    buildInputs =
      optionals stdenv.isLinux [ fuse ]
+     ++ optionals stdenv.isDarwin [ osxfuse ];
+-  checkInputs = [ pytest_5 which ] ++
++  checkInputs = [ pytest which ] ++
+     optionals stdenv.isLinux [ attr ];
+ 
+   propagatedBuildInputs = [ contextlib2 ];
