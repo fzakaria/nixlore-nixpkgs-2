@@ -1,22 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 97: x11vnc-0.9.16: 1 advisory [8.8]
-Date: Mon, 07 Dec 2020 14:35:07 +0000
-Message-ID: <106252@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: orca-3.38.1: 1 advisory [7.5]
+Date: Mon, 07 Dec 2020 14:36:10 +0000
+Message-ID: <106220.c739957093@nixpkgs.nixlore.dev>
+In-Reply-To: <106220@nixpkgs.nixlore.dev>
+References: <106220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106252
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106220#issuecomment-739957093
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=x11vnc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=x11vnc+in%3Apath&type=Code)
-
-* [ ] [CVE-2020-29074](https://nvd.nist.gov/vuln/detail/CVE-2020-29074) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
-
-Scanned versions: nixos-20.09: 50c8d1e0deb; nixos-unstable: 83cbad92d73.
-
-Cc @OPNA2608
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/106252
+Wrong orca.
