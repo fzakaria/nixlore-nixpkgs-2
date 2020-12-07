@@ -1,15 +1,52 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: findbugs-3.0.1: 1 advisory [5.4]
+Subject: Vulnerability roundup 97: firefox-78.5.0esr: 30 advisories [9.8]
 Date: Mon, 07 Dec 2020 14:17:37 +0000
-Message-ID: <106190.c739946122@nixpkgs.nixlore.dev>
-In-Reply-To: <106190@nixpkgs.nixlore.dev>
-References: <106190@nixpkgs.nixlore.dev>
+Message-ID: <106191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106190#issuecomment-739946122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106191
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #90782
+[search](https://search.nix.gsc.io/?q=firefox&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=firefox+in%3Apath&type=Code)
+
+* [x] [CVE-2020-15683](https://nvd.nist.gov/vuln/detail/CVE-2020-15683) CVSSv3=9.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15684](https://nvd.nist.gov/vuln/detail/CVE-2020-15684) CVSSv3=9.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15656](https://nvd.nist.gov/vuln/detail/CVE-2020-15656) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15659](https://nvd.nist.gov/vuln/detail/CVE-2020-15659) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15663](https://nvd.nist.gov/vuln/detail/CVE-2020-15663) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15667](https://nvd.nist.gov/vuln/detail/CVE-2020-15667) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15670](https://nvd.nist.gov/vuln/detail/CVE-2020-15670) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15673](https://nvd.nist.gov/vuln/detail/CVE-2020-15673) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15674](https://nvd.nist.gov/vuln/detail/CVE-2020-15674) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15675](https://nvd.nist.gov/vuln/detail/CVE-2020-15675) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15678](https://nvd.nist.gov/vuln/detail/CVE-2020-15678) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15657](https://nvd.nist.gov/vuln/detail/CVE-2020-15657) CVSSv3=7.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15681](https://nvd.nist.gov/vuln/detail/CVE-2020-15681) CVSSv3=7.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15652](https://nvd.nist.gov/vuln/detail/CVE-2020-15652) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15653](https://nvd.nist.gov/vuln/detail/CVE-2020-15653) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15654](https://nvd.nist.gov/vuln/detail/CVE-2020-15654) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15655](https://nvd.nist.gov/vuln/detail/CVE-2020-15655) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15658](https://nvd.nist.gov/vuln/detail/CVE-2020-15658) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15664](https://nvd.nist.gov/vuln/detail/CVE-2020-15664) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15666](https://nvd.nist.gov/vuln/detail/CVE-2020-15666) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15682](https://nvd.nist.gov/vuln/detail/CVE-2020-15682) CVSSv3=6.5 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15676](https://nvd.nist.gov/vuln/detail/CVE-2020-15676) CVSSv3=6.1 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15677](https://nvd.nist.gov/vuln/detail/CVE-2020-15677) CVSSv3=6.1 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-6829](https://nvd.nist.gov/vuln/detail/CVE-2020-6829) CVSSv3=5.3 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15680](https://nvd.nist.gov/vuln/detail/CVE-2020-15680) CVSSv3=5.3 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-12400](https://nvd.nist.gov/vuln/detail/CVE-2020-12400) CVSSv3=4.7 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-12401](https://nvd.nist.gov/vuln/detail/CVE-2020-12401) CVSSv3=4.7 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15665](https://nvd.nist.gov/vuln/detail/CVE-2020-15665) CVSSv3=4.3 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15668](https://nvd.nist.gov/vuln/detail/CVE-2020-15668) CVSSv3=4.3 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-15671](https://nvd.nist.gov/vuln/detail/CVE-2020-15671) CVSSv3=3.1 (nixos-20.09, nixos-unstable)
+
+Scanned versions: nixos-20.09: 50c8d1e0deb; nixos-unstable: 83cbad92d73.
+
+Cc @andir
+Cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106191
