@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskwarrior: 2.5.1 -> 2.5.2
-Date: Mon, 07 Dec 2020 09:51:29 +0000
-Message-ID: <106156.c739805850@nixpkgs.nixlore.dev>
-In-Reply-To: <106156@nixpkgs.nixlore.dev>
-References: <106156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: 3.3.0 -> 3.3.1
+Date: Mon, 07 Dec 2020 09:52:05 +0000
+Message-ID: <106138.merged.1607334725@nixpkgs.nixlore.dev>
+In-Reply-To: <106138@nixpkgs.nixlore.dev>
+References: <106138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106156#issuecomment-739805850
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106138
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was not yet able to build this update yet, because I do not have the resources right now. Will build asap, tho.
+Merged into master as 2c7243d7f5a95e3a074bce14dd20032ca61c1aef.
