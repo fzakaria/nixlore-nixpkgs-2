@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.uproot-methods: 0.9.1 -> 0.9.2
-Date: Mon, 07 Dec 2020 09:06:49 +0000
-Message-ID: <106152.patch.a20279cd4f41@nixpkgs.nixlore.dev>
-In-Reply-To: <106152@nixpkgs.nixlore.dev>
-References: <106152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pikopixel: init at 1.0-b9e
+Date: Mon, 07 Dec 2020 09:08:55 +0000
+Message-ID: <106102.rc537340305@nixpkgs.nixlore.dev>
+In-Reply-To: <106102.patch.357ef10f5447@nixpkgs.nixlore.dev>
+References: <106102@nixpkgs.nixlore.dev> <106102.patch.357ef10f5447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106152/commits/a20279cd4f419307b37a632eb2b1e23bc896525e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106102#discussion_r537340305
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uproot-methods/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnustep/default.nix b/pkgs/desktops/gnustep/default.nix
+> @@ -1,21 +1,22 @@
+> [...]
+> +    stdenv = llvmPackages.stdenv;
+>  
+>      gsmakeDerivation = callPackage ./make/gsmakeDerivation.nix {};
+>      gorm = callPackage ./gorm {};
+>      projectcenter = callPackage ./projectcenter {};
+>      system_preferences = callPackage ./systempreferences {};
+> -    libobjc = callPackage ./libobjc2 {
+> -      stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
 
-diff --git a/pkgs/development/python-modules/uproot-methods/default.nix b/pkgs/development/python-modules/uproot-methods/default.nix
-index 3c268ed7ed4f..179e6744321d 100644
---- a/pkgs/development/python-modules/uproot-methods/default.nix
-+++ b/pkgs/development/python-modules/uproot-methods/default.nix
-@@ -6,12 +6,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.9.1";
-+  version = "0.9.2";
-   pname = "uproot-methods";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "accb4392c59a1485ce3ee6d78a6fd163731ade8b9b5208e7bde8fa1767aef097";
-+    sha256 = "9e1b424582f8c48cd18c60bef71c81d1bd19c3f4b0bc34f329458958a65dce35";
-   };
- 
-   propagatedBuildInputs = [ numpy awkward ];
+why was this needed? removing it does not seem to have an effect on the reverse deps
