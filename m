@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bolt: doesn't pass tests after latest version bump
-Date: Mon, 07 Dec 2020 07:44:09 +0000
-Message-ID: <104429.closed.1607327049@nixpkgs.nixlore.dev>
-In-Reply-To: <104429@nixpkgs.nixlore.dev>
-References: <104429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meme: 2017-09-10 -> 2020-05-28
+Date: Mon, 07 Dec 2020 11:34:04 +0000
+Message-ID: <104398.c739861997@nixpkgs.nixlore.dev>
+In-Reply-To: <104398@nixpkgs.nixlore.dev>
+References: <104398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104429
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104398#issuecomment-739861997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 104398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- meme
