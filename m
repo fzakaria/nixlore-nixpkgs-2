@@ -1,35 +1,69 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "Aamaruvi Yogamani" <38222826+Technical27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openrgb: 0.4 -> 0.5
-Date: Mon, 07 Dec 2020 18:00:02 +0000
-Message-ID: <106264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openrgb: 0.4 -> 0.5
+Date: Mon, 07 Dec 2020 18:00:03 +0000
+Message-ID: <106264.patch.376691256264@nixpkgs.nixlore.dev>
+In-Reply-To: <106264@nixpkgs.nixlore.dev>
+References: <106264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106264/commits/3766912562647ff69367379b47e5b2735f891c21
 X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-0.5 was just released
-
-###### Things done
- - fetch from GitLab (project was moved there)
-- added `udev` rules
-- ~~remove `installCheck` because it now always fails~~
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106264
-base-commit: a174e4dfc5877af6e9c0f94a5629b25bc3757ede
+ pkgs/applications/misc/openrgb/default.nix | 25 ++++++++++------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index 09a09811ab18..0f16809d0b20 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -1,35 +1,32 @@
+-{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi, pkg-config, fetchpatch }:
++{ lib, mkDerivation, fetchFromGitLab, qmake, libusb1, hidapi, pkg-config }:
+ 
+ mkDerivation rec {
+   pname = "openrgb";
+-  version = "0.4";
++  version = "0.5";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromGitLab {
+     owner = "CalcProgrammer1";
+     repo = "OpenRGB";
+     rev = "release_${version}";
+-    sha256 = "sha256-tHrRG2Zx7NYqn+WPiRpAlWA/QmxuAYidENanTkC1XVw";
++    sha256 = "001x2ycfmlb9s21sp91aw5gxizcn6kzm8x7bvkps4b1iq0ap5fzv";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config ];
+   buildInputs = [ libusb1 hidapi ];
+ 
+-  patches = [
+-    # Make build SOURCE_DATE_EPOCH aware, merged in master
+-    (fetchpatch {
+-      url = "https://gitlab.com/CalcProgrammer1/OpenRGB/-/commit/f1b7b8ba900db58a1119d8d3e21c1c79de5666aa.patch";
+-      sha256 = "17m1hn1kjxfcmd4p3zjhmr5ar9ng0zfbllq78qxrfcq1a0xrkybx";
+-    })
+-  ];
+-
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp OpenRGB $out/bin
++    cp openrgb $out/bin
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/openrgb --help > /dev/null
+   '';
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    $out/bin/OpenRGB --help > /dev/null
++    HOME=$TMPDIR $out/bin/openrgb --help > /dev/null
+   '';
+ 
+   enableParallelBuilding = true;
