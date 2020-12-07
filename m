@@ -1,37 +1,56 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kube3d: 3.4.0 -> 4.0.0
-Date: Mon, 07 Dec 2020 13:13:37 +0000
-Message-ID: <106176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kube3d: 3.4.0 -> 4.0.0
+Date: Mon, 07 Dec 2020 13:13:38 +0000
+Message-ID: <106176.patch.4f31c7c748f7@nixpkgs.nixlore.dev>
+In-Reply-To: <106176@nixpkgs.nixlore.dev>
+References: <106176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176/commits/4f31c7c748f7f856b0edc2e1015f7e8ffd33a351
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump kube3d/k3d to `4.0.0`
-
-~Since this is a major version bump and still in-progress I've created this as a draft PR to try things out as it's being developed.~
-
-Released: https://github.com/rancher/k3d/releases/tag/v4.0.0
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106176
-base-commit: aae8bc8b1c848c3f38e94541b44a29ff82bc816a
+ .../networking/cluster/kube3d/default.nix           | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index f38e3135ecb4..cc90cf2d63c5 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -1,11 +1,8 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, k3sVersion ? "1.20.0-k3s2" }:
+ 
+-let
+-  k3sVersion = "1.20.0-k3s2";
+-in
+ buildGoModule rec {
+   pname = "kube3d";
+-  version = "3.4.0";
++  version = "4.0.0";
+ 
+   excludedPackages = "tools";
+ 
+@@ -13,7 +10,7 @@ buildGoModule rec {
+     owner = "rancher";
+     repo = "k3d";
+     rev = "v${version}";
+-    sha256 = "1fisbzv786n841pagy7zbanll7k1g5ib805j9azs2s30cfhvi08b";
++    sha256 = "sha256-sHtPW9EaTycHh9d/vp28BvzhmbLUQYsu6yMfJlJYH+k=";
+   };
+ 
+   vendorSha256 = null;
+@@ -24,8 +21,8 @@ buildGoModule rec {
+     "-ldflags="
+     "-w"
+     "-s"
+-    "-X github.com/rancher/k3d/v3/version.Version=v${version}"
+-    "-X github.com/rancher/k3d/v3/version.K3sVersion=v${k3sVersion}"
++    "-X github.com/rancher/k3d/v4/version.Version=v${version}"
++    "-X github.com/rancher/k3d/v4/version.K3sVersion=v${k3sVersion}"
+   ];
+ 
+   doCheck = false;
