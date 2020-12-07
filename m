@@ -1,12 +1,12 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.vim-oscyank: init at 2021-01-05
-Date: Mon, 07 Dec 2020 20:57:47 +0000
-Message-ID: <106281.patch.d2a2758dd744@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.nvim-scrollview: init at 2021-01-05
+Date: Mon, 07 Dec 2020 20:57:48 +0000
+Message-ID: <106281.patch.67a60d7da296@nixpkgs.nixlore.dev>
 In-Reply-To: <106281@nixpkgs.nixlore.dev>
 References: <106281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106281/commits/d2a2758dd744872069f02fce033847de30dc83db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106281/commits/67a60d7da2967efc207b0db96c498bc5dfbb339e
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 99e3bb949608..5b64c1d4b6c4 100644
+index 5b64c1d4b6c4..4f24e88ca9e6 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6256,6 +6256,18 @@ let
-     meta.homepage = "https://github.com/fcpg/vim-osc52/";
+@@ -2794,6 +2794,18 @@ let
+     meta.homepage = "https://github.com/RishabhRD/nvim-lsputils/";
    };
  
-+  vim-oscyank = buildVimPluginFrom2Nix {
-+    pname = "vim-oscyank";
++  nvim-scrollview = buildVimPluginFrom2Nix {
++    pname = "nvim-scrollview";
 +    version = "2021-01-05";
 +    src = fetchFromGitHub {
-+      owner = "ojroques";
-+      repo = "vim-oscyank";
-+      rev = "755561cd3e4532009dc75c997f8cb0e5f50c9ed7";
-+      sha256 = "18vgmmnds5zfnn1v285g4s0yq7zpj9nwkdm1l5rcnx986rdrbgyw";
++      owner = "dstein64";
++      repo = "nvim-scrollview";
++      rev = "f729b1dd9077f8b1818752adc7416f357c057325";
++      sha256 = "0fdwgzn329y9mdrl98wl4aa14sh4l0my0kch5gszk5b9872zir69";
 +    };
-+    meta.homepage = "https://github.com/ojroques/vim-oscyank/";
++    meta.homepage = "https://github.com/dstein64/nvim-scrollview/";
 +  };
 +
-   vim-over = buildVimPluginFrom2Nix {
-     pname = "vim-over";
-     version = "2020-01-26";
+   nvim-terminal-lua = buildVimPluginFrom2Nix {
+     pname = "nvim-terminal-lua";
+     version = "2019-10-17";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index f5990b13a692..afef13cf966a 100644
+index afef13cf966a..237f7faacf30 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -402,6 +402,7 @@ nvim-treesitter/nvim-treesitter-textobjects
- nvim-treesitter/playground
- ocaml/vim-ocaml
- octol/vim-cpp-enhanced-highlight
-+ojroques/vim-oscyank@main
- Olical/conjure
- OrangeT/vim-csharp
- osyo-manga/shabadou.vim
+@@ -91,6 +91,7 @@ dpelle/vim-LanguageTool
+ dracula/vim as dracula-vim
+ drewtempelmeyer/palenight.vim
+ drmingdrmer/xptemplate
++dstein64/nvim-scrollview@main
+ dylanaraps/wal.vim
+ eagletmt/ghcmod-vim
+ eagletmt/neco-ghc
