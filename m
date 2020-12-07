@@ -1,53 +1,35 @@
-From: "tg-x" <tg-x@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firewall started before all users created
-Date: Mon, 07 Dec 2020 01:29:07 +0000
-Message-ID: <106127@nixpkgs.nixlore.dev>
+Subject: wireplumber
+Date: Mon, 07 Dec 2020 01:32:57 +0000
+Message-ID: <106128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106127
-X-GitHub-Login: tg-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106128
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+**Project description**
+https://gitlab.freedesktop.org/pipewire/wireplumber
 
-The firewall systemd service is started before all users are created -- in this case nscd --
-and thus the `--uid-owner` option fails.
+"Session / policy manager implementation for PipeWire"
 
-```
-firewall-start[1165]: iptables v1.8.5 (legacy): owner: Bad value for "--uid-owner" option: "nscd"
-firewall-start[1165]: Try `iptables -h' or 'iptables --help' for more information.
-```
+## I have a WIP for this.
 
-**To Reproduce**
+It's blocked on these two things:
+* https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/20 (wireplumber build issue)
+* https://github.com/skystrife/cpptoml/pull/124 (PR so that cpptoml outputs pkg-config files)
 
-Add an iptables firewall rule with the `--uid-owner` option to `networking.firewall.extraCommands`
-
-**Expected behavior**
-
-Firewall started after users are created.
-
-**Notify maintainers**
-
-@aszlig
-@edolstra
-@fpletz
+* WIP `wireplumber`: https://github.com/colemickens/nixcfg/blob/e552bb209e9fc9e09e71ba1ca7f5067cb5a010fc/pkgs/wireplumber/default.nix
+* WIP `cpptoml`: https://github.com/colemickens/nixcfg/blob/e552bb209e9fc9e09e71ba1ca7f5067cb5a010fc/pkgs/cpptoml/default.nix
 
 **Metadata**
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.80, NixOS, 20.09.2063.f900be57309 (Nightingale)`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+* homepage URL: https://gitlab.freedesktop.org/pipewire/wireplumber
+* source URL: https://gitlab.freedesktop.org/pipewire/wireplumber
+* license: MIT
+* platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106127
+GitHub: https://github.com/NixOS/nixpkgs/issues/106128
