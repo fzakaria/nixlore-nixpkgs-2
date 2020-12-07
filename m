@@ -1,36 +1,15 @@
 From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Use unix chkpwd wrapper
-Date: Mon, 07 Dec 2020 17:55:38 +0000
-Message-ID: <106263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Merge remote-tracking branch 'upstream/master'
+Date: Mon, 07 Dec 2020 17:55:39 +0000
+Message-ID: <106263.patch.81125c8de910@nixpkgs.nixlore.dev>
+In-Reply-To: <106263@nixpkgs.nixlore.dev>
+References: <106263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106263/commits/81125c8de9104f5058fbd4bb88d9f636fe059d8b
 X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Non-root applications that use PAM to check auth credentials need a suid helper application to access `/etc/shadow`. 
-
-NixOS creates this wrapper at `/run/wrappers/chkpwd`, this patch the `pam_unix` security module to use the suid wrapper. It provides a function argument to allow overriding the chkpwd to use.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/106263
-base-commit: 47d5fd550fa138065744f65a23f99ae5524f0e50
+[nixlore: commit 81125c8de9104f5058fbd4bb88d9f636fe059d8b is a merge and has no patch of its own.]
