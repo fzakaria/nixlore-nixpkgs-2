@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 20201009T224414 -> 20201205T230541
-Date: Mon, 07 Dec 2020 13:11:21 +0000
-Message-ID: <106174.patch.90dd4c4f9698@nixpkgs.nixlore.dev>
-In-Reply-To: <106174@nixpkgs.nixlore.dev>
-References: <106174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python37Packages.uproot{,3}-methods: 0.9.1 -> 0.10.0
+Date: Mon, 07 Dec 2020 13:12:08 +0000
+Message-ID: <106175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106174/commits/90dd4c4f9698b4c904ac4877b5d12d8c091214b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106175
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+#106152
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 1641df1562a8..5b992df12bef 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure-lsp";
--  version = "20201009T224414";
-+  version = "20201205T230541";
- 
-   src = fetchurl {
-     url = "https://github.com/snoe/clojure-lsp/releases/download/release-${version}/${pname}";
--    sha256 = "1az87b4cq6yyibs4knd0ywd0qfgmfzai4bqry4b7h2ycnfhfxdpa";
-+    sha256 = "06sismbv7wrcwfgr0brw9gsdvl2plrryhxs1v08a2sd5rdf2qi3b";
-   };
- 
-   dontUnpack = true;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106175
+base-commit: e9a431d343846858a7f2223bd8a2ff2d46035e4f
