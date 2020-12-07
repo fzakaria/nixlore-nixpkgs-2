@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewall started before all users created
-Date: Mon, 07 Dec 2020 13:21:10 +0000
-Message-ID: <106127.c739914422@nixpkgs.nixlore.dev>
-In-Reply-To: <106127@nixpkgs.nixlore.dev>
-References: <106127@nixpkgs.nixlore.dev>
+Subject: Re: Using ZFS in combination with suspend to disk may cause filesystem corruption
+Date: Mon, 07 Dec 2020 13:23:57 +0000
+Message-ID: <106093.c739915912@nixpkgs.nixlore.dev>
+In-Reply-To: <106093@nixpkgs.nixlore.dev>
+References: <106093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106127#issuecomment-739914422
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106093#issuecomment-739915912
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be fixed by https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-736541980   ( Make `nscd` an early-boot service. such that we keep the promise that system users are properly reachable after `sysinit.target` is reached
+@8573 Thanks for adding the link.
+
+I've added a corresponding line of warning here: https://nixos.wiki/wiki/NixOS_on_ZFS
