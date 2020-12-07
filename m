@@ -1,26 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gatling: 0.15 -> 0.16
-Date: Mon, 07 Dec 2020 20:21:10 +0000
-Message-ID: <105830.rc537805196@nixpkgs.nixlore.dev>
-In-Reply-To: <105830.rc537793886@nixpkgs.nixlore.dev>
-References: <105830@nixpkgs.nixlore.dev> <105830.rc537793886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kernel: Switch to ZSTD compression & manual-config.nix improvements
+Date: Mon, 07 Dec 2020 20:23:25 +0000
+Message-ID: <105777.rc537806791@nixpkgs.nixlore.dev>
+In-Reply-To: <105777.patch.24506e1fdfcb@nixpkgs.nixlore.dev>
+References: <105777@nixpkgs.nixlore.dev> <105777.patch.24506e1fdfcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105830#discussion_r537805196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#discussion_r537806791
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -299,13 +299,15 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+>    enableParallelBuilding = true;
 >  
->    buildInputs = [ libowfat zlib ];
->  
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace 'LIBOWFAT_HEADERS=$(PREFIX)/libowfat' 'LIBOWFAT_HEADERS=${libowfat}/include/libowfat' \
-> +      --replace 'LIBOWFAT_LIBRARY=$(PREFIX)/libowfat' 'LIBOWFAT_LIBRARY=${libowfat}/lib'
-> +  '';
+>    depsBuildBuild = [ buildPackages.stdenv.cc ];
+> -  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
+> +  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr buildPackages.gawk ]
 
-Did you forgot to push or to answer?
+I think splicing should work here for cross compiling:
+
+```suggestion
+  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr gawk ]
+```
