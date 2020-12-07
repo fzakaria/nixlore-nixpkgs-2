@@ -1,81 +1,82 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pyfuse3: init at 3.1.1
-Date: Mon, 07 Dec 2020 21:28:36 +0000
-Message-ID: <106283.patch.5e4a83e9744e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] s3ql: 3.3.2 -> 3.6.0
+Date: Mon, 07 Dec 2020 21:28:37 +0000
+Message-ID: <106283.patch.e405f809ee6b@nixpkgs.nixlore.dev>
 In-Reply-To: <106283@nixpkgs.nixlore.dev>
 References: <106283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106283/commits/5e4a83e9744e4d3c05b06158ae78730f24e47b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106283/commits/e405f809ee6b051b5a8506465f2a5010101d63dc
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfuse3/default.nix        | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfuse3/default.nix
+ pkgs/tools/backup/s3ql/default.nix | 39 +++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
-new file mode 100644
-index 000000000000..33479cc66e40
---- /dev/null
-+++ b/pkgs/development/python-modules/pyfuse3/default.nix
-@@ -0,0 +1,42 @@
-+{ lib, buildPythonPackage, fetchPypi, fetchpatch, pkg-config, fuse3, trio, pytestCheckHook, pytest-trio, which }:
-+
-+buildPythonPackage rec {
-+  pname = "pyfuse3";
-+  version = "3.1.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "9feb42a8639dc4815522ee6af6f7221552cfd2df1c7a7e9df96767be65e18667";
-+  };
+diff --git a/pkgs/tools/backup/s3ql/default.nix b/pkgs/tools/backup/s3ql/default.nix
+index 346f8d279646..ddd3a427a061 100644
+--- a/pkgs/tools/backup/s3ql/default.nix
++++ b/pkgs/tools/backup/s3ql/default.nix
+@@ -1,31 +1,48 @@
+-{ stdenv, fetchFromGitHub, python3Packages, sqlite, which }:
++{ stdenv, fetchFromGitHub, fetchpatch, python3Packages, sqlite, which, psmisc }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "s3ql";
+-  version = "3.3.2";
++  version = "3.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "release-${version}";
+-    sha256 = "1x0xj8clfs8fdczn8skc2wag5i4z47bsvlczn22iaf20hll1bb2w";
++    sha256 = "04w8b15mwvyxnq146diblgs83mwsz9m0xmnsss5d1z2vz32i1q3z";
+   };
+ 
+-  checkInputs = [ which ] ++ (with python3Packages; [ cython pytest ]);
++  prePatch = ''
++    substituteInPlace src/s3ql/umount.py \
++      --replace "'fuser'" "'${psmisc}/bin/fuser'"
++  '';
 +
 +  patches = [
 +    # Fixes tests with pytest 6, to be removed in next stable version
 +    (fetchpatch {
-+      url = "https://github.com/libfuse/pyfuse3/commit/0070eddfc33fc2fba8eb4fe9353a2d2fa1ae575b.patch";
-+      sha256 = "0lb4x1j31ihs3qkn61x41k2vqwcjl2fp1c2qx2jg9br6yqhjmg3b";
++      url = "https://github.com/s3ql/s3ql/commit/5316c60b447dbf85a8b80de523fb1a570bf01c11.patch";
++      sha256 = "142j8ffhg6w7pf8cpxj0i485fq9vhvac32zjwl9ka4r3fqcq79zb";
 +    })
 +  ];
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ fuse3 ];
-+
-+  propagatedBuildInputs = [ trio ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-trio
-+    which
-+    fuse3
++  nativeBuildInputs = with python3Packages; [
++    cython
 +  ];
 +
-+  # Checks if a /usr/bin directory exists, can't work on NixOS
-+  disabledTests = [ "test_listdir" ];
+   propagatedBuildInputs = with python3Packages; [
+-    sqlite apsw pycrypto requests defusedxml dugong llfuse
+-    cython pytest pytest-catchlog google_auth google-auth-oauthlib
++    sqlite apsw pycrypto requests defusedxml dugong pyfuse3
++    google_auth google-auth-oauthlib
+   ];
+ 
+   preBuild = ''
+     ${python3Packages.python.interpreter} ./setup.py build_cython build_ext --inplace
+   '';
+ 
+-  checkPhase = ''
+-    # Removing integration tests
+-    rm tests/t{4,5,6}_*
+-    pytest tests
+-  '';
++  checkInputs = [ which ] ++ (with python3Packages; [
++    pytestCheckHook
++    pytest-trio
++  ]);
 +
-+  meta = with lib; {
-+    description = "Python 3 bindings for libfuse 3 with async I/O support";
-+    homepage = "https://github.com/libfuse/pyfuse3";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ nyanloutre ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6770420c3ff..2adf90e88719 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5115,6 +5115,8 @@ in {
++  pytestFlagsArray = [ "tests/" "--ignore-glob='*/t[456]_*'" ];
  
-   pyfttt = callPackage ../development/python-modules/pyfttt { };
- 
-+  pyfuse3 = callPackage ../development/python-modules/pyfuse3 { };
-+
-   pyfxa = callPackage ../development/python-modules/pyfxa { };
- 
-   pygal = callPackage ../development/python-modules/pygal { };
+   meta = with stdenv.lib; {
+     description = "A full-featured file system for online data storage";
