@@ -1,39 +1,22 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: generate deterministic manifest
-Date: Mon, 07 Dec 2020 21:31:39 +0000
-Message-ID: <106284.patch.b909a333ad95@nixpkgs.nixlore.dev>
-In-Reply-To: <106284@nixpkgs.nixlore.dev>
-References: <106284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] conjure: set branch to master; add vim-oscyank, nvim-scrollview
+Date: Mon, 07 Dec 2020 21:32:00 +0000
+Message-ID: <106281.rc537847791@nixpkgs.nixlore.dev>
+In-Reply-To: <106281.patch.67a60d7da296@nixpkgs.nixlore.dev>
+References: <106281@nixpkgs.nixlore.dev> <106281.patch.67a60d7da296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106284/commits/b909a333ad95dac6361fcd5ef7e09d33cd73509d
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106281#discussion_r537847791
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The order of the entries in the manifest generated while installing
-rustc depends on the (parallel) build, so let's sort it to make it
-deterministic. Also remove install.log from the output.
+> diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+> @@ -394,6 +394,7 @@ nvim-treesitter/nvim-treesitter-textobjects
+>  nvim-treesitter/playground
+>  ocaml/vim-ocaml
+>  octol/vim-cpp-enhanced-highlight
+> +ojroques/vim-oscyank@main
 
-Co-Authored-By: Jörg Thalheim <joerg@thalheim.io>
----
- pkgs/development/compilers/rust/rustc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 65d8920c4a4c..0b6266b9e674 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -141,6 +141,11 @@ in stdenv.mkDerivation rec {
-     python x.py dist rustc-dev
-     tar xf build/dist/rustc-dev*tar.gz
-     cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
-+    rm $out/lib/rustlib/install.log
-+    for m in $out/lib/rustlib/manifest-rust*
-+    do
-+      sort --output=$m < $m
-+    done
- 
-   '' + ''
-     # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
+is the `@main` needed?
