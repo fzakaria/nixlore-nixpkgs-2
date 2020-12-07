@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 97: subversion-1.12.2: 1 advisory [6.5]
-Date: Mon, 07 Dec 2020 14:34:55 +0000
-Message-ID: <106243@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 97: subversion-1.9.12: 1 advisory [6.5]
+Date: Mon, 07 Dec 2020 14:34:56 +0000
+Message-ID: <106244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106244
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Cc @edolstra
 Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106243
+GitHub: https://github.com/NixOS/nixpkgs/issues/106244
