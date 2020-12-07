@@ -1,20 +1,33 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrgb: 0.4 -> 0.5
-Date: Mon, 07 Dec 2020 19:03:09 +0000
-Message-ID: <106264.rc537754233@nixpkgs.nixlore.dev>
-In-Reply-To: <106264.rc537739991@nixpkgs.nixlore.dev>
-References: <106264@nixpkgs.nixlore.dev> <106264.rc537739991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: 15.2.6 -> 15.2.7
+Date: Mon, 07 Dec 2020 19:04:32 +0000
+Message-ID: <106271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106264#discussion_r537754233
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106271
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
-> @@ -1,35 +1,25 @@
-> -{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi, pkg-config, fetchpatch }:
-> +{ stdenv, lib, fetchFromGitLab, qt5, libusb1, hidapi, pkg-config }:
+Bugfix release
 
-Sorry, I used `pkgs.callPackage` and not `pkgs.libsForQt5.callPackage` in testing, fixed in rebase
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106271
+base-commit: d1d1772b9331f0f85942f3d9692f8c408b5cbd41
