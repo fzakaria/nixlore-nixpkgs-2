@@ -1,33 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] linphone: unstable-2020-03-06 -> 4.2.4
-Date: Mon, 07 Dec 2020 18:49:06 +0000
-Message-ID: <106267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] belcard: 4.4.0 -> 4.4.13
+Date: Mon, 07 Dec 2020 18:49:07 +0000
+Message-ID: <106267.patch.abb4ae4e9f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <106267@nixpkgs.nixlore.dev>
+References: <106267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106267/commits/abb4ae4e9f7a784cd2c35ffff965f6938b6fb3bf
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106267
-base-commit: 47d5fd550fa138065744f65a23f99ae5524f0e50
+ pkgs/development/libraries/belcard/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
+index 34b0560f3f46..ae9b1e6e43c5 100644
+--- a/pkgs/development/libraries/belcard/default.nix
++++ b/pkgs/development/libraries/belcard/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "belcard";
+-  version = "4.4.0";
++  version = "4.4.13";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.linphone.org";
