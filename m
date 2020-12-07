@@ -1,29 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox extensions discussion
-Date: Mon, 07 Dec 2020 00:38:57 +0000
-Message-ID: <105783.c739598409@nixpkgs.nixlore.dev>
-In-Reply-To: <105783@nixpkgs.nixlore.dev>
-References: <105783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
+Date: Mon, 07 Dec 2020 00:52:39 +0000
+Message-ID: <105846.c739602744@nixpkgs.nixlore.dev>
+In-Reply-To: <105846@nixpkgs.nixlore.dev>
+References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783#issuecomment-739598409
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739602744
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until yesterdays PR that fixed the outbreak I wasn't even aware of the PR or else I'd have commented earlier.
+> @rb2k Yes, though I usually use the `NIX_PATH=nixpkgs=. nixpkgs-review pr --checkout commit 105846`; the `--checkout` option makes sure that it uses _exactly_ the commit in your PR, instead of putting your PR on top of current `master` (thus being more reproducible).
 
-I pretty much like the prospect of having the ability to declare my firefox extensions and have them sync'ed between all my devices without requiring firefox sync (or similar impurities).
+which is not what we want because the could lead to immediate failures after merging. Otherwise we would need to rebase PRs before merging. Please do not run nixpkgs-review with your modified NIX_PATH or otherwise I can't really trust it.
 
-My feedback here is not to discourage the contributor frrom further changes but just reflects my thoughts on the whole issue.
+> I think we're good to go here.
 
-While overall positive with the idea the change looks very intrusive and is probably a hack (copying the binaries around…) and should probably have receive proper review on the method used. The PR that introduced the breakage didn't remotely comply with our contribution guidelines (just look at the commits…). Which should be the lower end of the bar. I welcome the added documentation to the newly added options but that doesn't guarantee any kind of release quality.
-
-Modifying the Firefox code (and to that extend the wrapper) always deals with *valuable state* of the user. Regardless of the fact that this is on unstable or not we should take better precautions on these cases. The worst that can happen with a Firefox bump is most likely loosing the entire profile Thankfully we only lost plugins and their configuration with this change.
-
-In the previous round of this change I commented with a request for tests (https://github.com/NixOS/nixpkgs/pull/74297#issuecomment-559240748) as the wrapper script is gaining in complexity with these kinds of *hacks* being applied. As the contributor stated that he didn't have the time back then and the PR went stale after a while I eventually forgot about the initiative. This time around I'd have appreciated a ping on the PR as the feedback would have probably been the same. We need to properly ensure we aren't screwing around with users data. The API surface of the wrapper script has laregly grown evolutionary and probably needs a make over. I am not asking this from the contributor of the latest change but *having been in the know* about this change would have ensured more active feedback from those that have been caring about Firefox for >3y now.
-
-So lets please take a learning from this and be more careful with merging. Having to wait months for changes to go in because of formalities might sound stupid and is tiresome but IMHO proper reviews and pinging the right maintainers should be warranted.
-
-The tip of the iceberg is discussing making things a flake while flakes aren't even beta quality software or standardized at all... If we want to be taken seriously we should probably not do such ad-hoc decisions that are incompatible with most of the users?
+Not really. This is nixpkgs-review on darwin which only build a 10th of the rebuilds on linux.
