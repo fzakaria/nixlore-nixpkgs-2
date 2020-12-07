@@ -1,24 +1,26 @@
-From: "kinnala" <kinnala@users.noreply.github.com>
+From: "penguwin" <penguwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odafileconverter: 21.7.0.0 -> 21.11.0.0
-Date: Sun, 06 Dec 2020 22:42:58 +0000
-Message-ID: <101848.rc537141008@nixpkgs.nixlore.dev>
-In-Reply-To: <101848.rc531248139@nixpkgs.nixlore.dev>
-References: <101848@nixpkgs.nixlore.dev> <101848.rc531248139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img-cat: init at 1.2.0
+Date: Mon, 07 Dec 2020 20:18:25 +0000
+Message-ID: <101937.rc537803523@nixpkgs.nixlore.dev>
+In-Reply-To: <101937.rc530732252@nixpkgs.nixlore.dev>
+References: <101937@nixpkgs.nixlore.dev> <101937.rc530732252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848#discussion_r537141008
-X-GitHub-Login: kinnala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937#discussion_r537803523
+X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/odafileconverter/default.nix b/pkgs/applications/graphics/odafileconverter/default.nix
-> @@ -14,8 +14,8 @@ in mkDerivation {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21862,6 +21862,8 @@ in
 >  
->    src = fetchurl {
->      # NB: this URL is not stable (i.e. the underlying file and the corresponding version will change over time)
-> -    url = "https://download.opendesign.com/guestfiles/ODAFileConverter/ODAFileConverter_QT5_lnxX64_7.2dll.deb";
-> -    sha256 = "0sa21nnwzqb6g7gl0z43smqgcd9h3xipj3cq2cl7ybfh3cvcxfi9";
-> +    url = "https://download.opendesign.com/guestfiles/Demo/ODAFileConverter_QT5_lnxX64_7.2dll_21.9.deb";
+>    imgcat = callPackage ../applications/graphics/imgcat { };
+>  
+> +  img-cat = callPackage ../applications/graphics/img-cat { };
 
-Great idea. I did exactly that.
+I guess you're right, this can cause some confusion, especially as both programs are basically doing the same thing: outputting images on the terminal. However, this implementation achieves a higher display resolution by combining fore- & background colors on half-height blocks and graphic characters.
+
+Maybe renaming the nix-package to `imgcat-go` better points out that this is the specific implementation written in go. 
+
+cc @trashhalo
