@@ -1,51 +1,37 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedora-backgrounds: use stdenvNoCC
-Date: Mon, 07 Dec 2020 08:55:26 +0000
-Message-ID: <106149.patch.86117cb073a6@nixpkgs.nixlore.dev>
-In-Reply-To: <106149@nixpkgs.nixlore.dev>
-References: <106149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildDunePackage: use dune install instead of opaline
+Date: Mon, 07 Dec 2020 08:57:56 +0000
+Message-ID: <106150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106149/commits/86117cb073a692b9aebce38e4967831b92c6f46c
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106150
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need for a C build environment when copying some backgrounds.
----
- pkgs/data/misc/fedora-backgrounds/generic.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/fedora-backgrounds/generic.nix b/pkgs/data/misc/fedora-backgrounds/generic.nix
-index 25043c34e5d9..e191dd027e8f 100644
---- a/pkgs/data/misc/fedora-backgrounds/generic.nix
-+++ b/pkgs/data/misc/fedora-backgrounds/generic.nix
-@@ -1,4 +1,4 @@
--{ stdenv
-+{ stdenvNoCC
- , coreutils
- }:
- 
-@@ -7,10 +7,10 @@
- , patches ? [ ]
- }:
- 
--stdenv.mkDerivation {
-+stdenvNoCC.mkDerivation {
-   inherit patches src version;
- 
--  pname = "fedora${stdenv.lib.versions.major version}-backgrounds";
-+  pname = "fedora${stdenvNoCC.lib.versions.major version}-backgrounds";
- 
-   dontBuild = true;
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-     "DESTDIR=$(out)"
-   ];
- 
--  meta = with stdenv.lib; {
-+  meta = with stdenvNoCC.lib; {
-     homepage = "https://github.com/fedoradesign/backgrounds";
-     description = "A set of default and supplemental wallpapers for Fedora";
-     license = licenses.cc-by-sa-40;
+By using `dune install` over `opaline`, we make `dune` (and of course `ocaml` and `findlib`) the sole "static" dependency of any dune package and thus get rid of circular dependency (or bootstrapping) issues because of `opaline`. More specifically: currently we need to build `opaline` and all its dependencies `opam-file-format` without `dune`. Also we can't enable tests for `opam-file-format` since `alcotest` is built using `buildDunePackage`. This would be no issue if we use dune's install implementation.
+
+I've tested this change using `nixpkgs-review` so far and it doesn't break anything new in the standard `ocamlPackages` set.
+
+I'm wondering whether this should be PR'd against `staging` rather than `master` since it changes around 600 ocamlPackages which all exist in multiple versions.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106150
+base-commit: 49853c69f582d3c9a8dd013495c9461709d1b7af
