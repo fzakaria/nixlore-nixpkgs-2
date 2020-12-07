@@ -1,36 +1,52 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
-Date: Mon, 07 Dec 2020 19:38:36 +0000
-Message-ID: <105354.c740135684@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2020 19:53:22 +0000
+Message-ID: <105354.c740143290@nixpkgs.nixlore.dev>
 In-Reply-To: <105354@nixpkgs.nixlore.dev>
 References: <105354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-740135684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-740143290
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not managing UIDs does not work. UID ownership is sticky. Say you deploy `postgres` and then in the next deploy remove `postgres` and then deploy `nginx`. Suddenly your `nginx` instance has read/write access to all of `postgres`'s data as it recycled the UID.
-> 
-> The alternative is managing a list of global UIDs and make sure you never reuse any of them but that's also not nice (but is how we coped in NixOS before this feature)
-> 
-> `DynamicUser` is a neat way of both not having to think of uids but still protect again UID reuse attacks. When it's enabled the unit can only write to files in `StateDirectory=` and systemd makes sure to manage this directory in such a way that UID reuse attacks can not occur.
-> 
-> From the manpage:
-> 
-> ```
->            If DynamicUser= is used in conjunction with StateDirectory=, the
->            logic for CacheDirectory= and LogsDirectory= is slightly altered:
->            the directories are created below /var/lib/private,
->            /var/cache/private and /var/log/private, respectively, which are
->            host directories made inaccessible to unprivileged users, which
->            ensures that access to these directories cannot be gained through
->            dynamic user ID recycling. Symbolic links are created to hide this
->            difference in behaviour. Both from perspective of the host and from
->            inside the unit, the relevant directories hence always appear
->            directly below /var/lib, /var/cache and /var/log.
-> ```
+How about starting nscd before the rest? Nscd will be ready after `systemctl start` because it forks and only exits the parent once the socket has been opened.
 
-NixOS actually has `/var/lib/nixos/uid-map` and similar for groups to not reuse uids for different users.
+```diff
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index b82d69b3bb8..a41fa70b62c 100644
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -349,6 +349,7 @@ sub filterUnits {
+ my @unitsToStopFiltered = filterUnits(\%unitsToStop);
+ my @unitsToStartFiltered = filterUnits(\%unitsToStart);
+ 
++my $startNscd = delete $unitsToStart{nscd.service};
+ 
+ # Show dry-run actions.
+ if ($action eq "dry-activate") {
+@@ -359,6 +360,7 @@ sub filterUnits {
+     print STDERR "would restart systemd\n" if $restartSystemd;
+     print STDERR "would restart the following units: ", join(", ", sort(keys %unitsToRestart)), "\n"
+         if scalar(keys %unitsToRestart) > 0;
++    print STDERR "would start nscd\n" if $startNscd;
+     print STDERR "would start the following units: ", join(", ", @unitsToStartFiltered), "\n"
+         if scalar @unitsToStartFiltered;
+     print STDERR "would reload the following units: ", join(", ", sort(keys %unitsToReload)), "\n"
+@@ -434,6 +436,13 @@ sub filterUnits {
+     unlink($restartListFile);
+ }
+ 
++
++# Services depending on DynamicUser needs nscd to resolve users/groups
++if $startNscd {
++    print STDERR "starting the nscd\n";
++    system("@systemd@/bin/systemctl", "start", "nscd.service") == 0 or $res = 4;
++}
++
+ # Start all active targets, as well as changed units we stopped above.
+ # The latter is necessary because some may not be dependencies of the
+ # targets (i.e., they were manually started).  FIXME: detect units
+```
