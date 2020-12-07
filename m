@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "iamdenchik" <iamdenchik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ameba: 0.13.2 -> 0.13.3
-Date: Mon, 07 Dec 2020 11:09:59 +0000
-Message-ID: <106163.patch.1dd412fe06eb@nixpkgs.nixlore.dev>
-In-Reply-To: <106163@nixpkgs.nixlore.dev>
-References: <106163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] IPMIView: update src hash
+Date: Mon, 07 Dec 2020 11:18:23 +0000
+Message-ID: <106164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106163/commits/1dd412fe06ebe1a5eb0737c5d0e10aec66357f94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106164
+X-GitHub-Login: iamdenchik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ameba/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
-index 9b7cf3f1de8d..b46f6efd634c 100644
---- a/pkgs/development/tools/ameba/default.nix
-+++ b/pkgs/development/tools/ameba/default.nix
-@@ -2,13 +2,13 @@
- 
- crystal.buildCrystalPackage rec {
-   pname = "ameba";
--  version = "0.13.2";
-+  version = "0.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "crystal-ameba";
-     repo = "ameba";
-     rev = "v${version}";
--    sha256 = "0wyfx9nwda0s3arpdalz5zgh83v6wfz1a3l2k5v0jglpczq3m04m";
-+    sha256 = "0yhb8vfrfzsm3a45h2jmcrn1n7jy3zn2hwims3dikgq8kaggws9y";
-   };
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106164
+base-commit: 58e11d7b5d6a9c060147c524a19d4de11486b269
