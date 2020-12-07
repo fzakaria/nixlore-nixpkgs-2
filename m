@@ -1,32 +1,41 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.caffeine: 2020-03-13 -> 37
-Date: Mon, 07 Dec 2020 15:14:05 +0000
-Message-ID: <106254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.caffeine: 2020-03-13 -> 37
+Date: Mon, 07 Dec 2020 15:14:06 +0000
+Message-ID: <106254.patch.1b14ecd3752f@nixpkgs.nixlore.dev>
+In-Reply-To: <106254@nixpkgs.nixlore.dev>
+References: <106254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106254/commits/1b14ecd3752f0039b31232fd4ae2359d799bc837
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade gnome-shell-extension caffeine to latest release (from ~14 days ago), no longer requires getting the unstable branch.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106254
-base-commit: a174e4dfc5877af6e9c0f94a5629b25bc3757ede
+ pkgs/desktops/gnome-3/extensions/caffeine/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/caffeine/default.nix b/pkgs/desktops/gnome-3/extensions/caffeine/default.nix
+index 770c32f21e79..1dbb52e856a8 100644
+--- a/pkgs/desktops/gnome-3/extensions/caffeine/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/caffeine/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, glib, gettext, bash, gnome3 }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "gnome-shell-extension-caffeine-unstable";
+-  version = "2020-03-13";
++  pname = "gnome-shell-extension-caffeine";
++  version = "37";
+ 
+   src = fetchFromGitHub {
+     owner = "eonpatapon";
+     repo = "gnome-shell-extension-caffeine";
+-    rev = "f25fa5cd586271f080c2304d0ad1273b55e864f5";
+-    sha256 = "12a76g1ydw677pjnj00r3vw31k4xybc63ynqzx3s4g0wi6lipng7";
++    rev = "v${version}";
++    sha256 = "1mpa0fbpmv3pblb20dxj8iykn4ayvx89qffpcs67bzlq597zsbkb";
+   };
+ 
+   uuid = "caffeine@patapon.info";
