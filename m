@@ -1,39 +1,37 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.pyrsistent: Disable on Python 2
-Date: Mon, 07 Dec 2020 13:12:12 +0000
-Message-ID: <106175.patch.2722142fbe1e@nixpkgs.nixlore.dev>
-In-Reply-To: <106175@nixpkgs.nixlore.dev>
-References: <106175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube3d: 3.4.0 -> 4.0.0
+Date: Mon, 07 Dec 2020 13:13:37 +0000
+Message-ID: <106176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106175/commits/2722142fbe1e82e8c91ab94b54877b09472a5326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyrsistent/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
-index a343db4f5540..7da3239f3e74 100644
---- a/pkgs/development/python-modules/pyrsistent/default.nix
-+++ b/pkgs/development/python-modules/pyrsistent/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, isPy27
- , six
- , pytest_4
- , hypothesis_4
-@@ -11,6 +12,8 @@ buildPythonPackage rec {
-   pname = "pyrsistent";
-   version = "0.17.3";
- 
-+  disabled = isPy27;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "2e636185d9eb976a18a8a8e96efce62f2905fea90041958d8cc2a189756ebf3e";
+Bump kube3d/k3d to `4.0.0`
+
+~Since this is a major version bump and still in-progress I've created this as a draft PR to try things out as it's being developed.~
+
+Released: https://github.com/rancher/k3d/releases/tag/v4.0.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106176
+base-commit: aae8bc8b1c848c3f38e94541b44a29ff82bc816a
