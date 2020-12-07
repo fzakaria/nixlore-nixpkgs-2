@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "plcplc" <plcplc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: drill-0.7.0: 1 advisory [5.4]
-Date: Mon, 07 Dec 2020 15:01:05 +0000
-Message-ID: <106188.closed.1607353265@nixpkgs.nixlore.dev>
-In-Reply-To: <106188@nixpkgs.nixlore.dev>
-References: <106188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitleeditor: add more gst-plugins
+Date: Mon, 07 Dec 2020 15:03:02 +0000
+Message-ID: <106076.c739973644@nixpkgs.nixlore.dev>
+In-Reply-To: <106076@nixpkgs.nixlore.dev>
+References: <106076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106188
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106076#issuecomment-739973644
+X-GitHub-Login: plcplc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for checking. I think this is a great addition.
+
+This is my first time reviewing a PR on github.. do I need to do anything more to signal my blessings to this?
