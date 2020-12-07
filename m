@@ -1,15 +1,27 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sd-image-*: Use F2FS instead of ext4 for root FS
-Date: Mon, 07 Dec 2020 10:18:34 +0000
-Message-ID: <106031.c739821404@nixpkgs.nixlore.dev>
-In-Reply-To: <106031@nixpkgs.nixlore.dev>
-References: <106031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] octoprint: 1.4.2 -> 1.5.1
+Date: Mon, 07 Dec 2020 10:30:37 +0000
+Message-ID: <105913.rc537395958@nixpkgs.nixlore.dev>
+In-Reply-To: <105913.rc536426286@nixpkgs.nixlore.dev>
+References: <105913@nixpkgs.nixlore.dev> <105913.rc536426286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031#issuecomment-739821404
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105913#discussion_r537395958
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try this one more time on my sacrificial SD card, now building from source. I assume you don't have a binary cache, but I happen to have one on Cachix and could push the images there to ease testing for other people.
+> diff --git a/pkgs/development/python-modules/sgmllib3k/default.nix b/pkgs/development/python-modules/sgmllib3k/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  disabled = isPy27;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1s8jm3dgqabgf8x96931scji679qkhvczlv3qld4qxpsicfgns3q";
+> +  };
+> +
+> +  # N.B. Tests are completely broken. The package doesn't even ship with the
+
+Nice, thank you!
