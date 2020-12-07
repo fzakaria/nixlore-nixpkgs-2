@@ -1,73 +1,68 @@
 From: "ishan" <ishan365.ia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] wayfire: init 0.6.1
-Date: Mon, 07 Dec 2020 01:54:38 +0000
-Message-ID: <106129.patch.e3d8961e4183@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] wcm: init at 0.6.0
+Date: Mon, 07 Dec 2020 01:54:39 +0000
+Message-ID: <106129.patch.3018da304617@nixpkgs.nixlore.dev>
 In-Reply-To: <106129@nixpkgs.nixlore.dev>
 References: <106129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106129/commits/e3d8961e41838a67bbbc8e7205376c803557f35e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106129/commits/3018da30461760d0e6cd19e49c57c9fa4e718f1e
 X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/wayfire/default.nix       | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/applications/window-managers/wayfire/default.nix
+ .../window-managers/wayfire/wcm/default.nix   | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wayfire/wcm/default.nix
 
-diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+diff --git a/pkgs/applications/window-managers/wayfire/wcm/default.nix b/pkgs/applications/window-managers/wayfire/wcm/default.nix
 new file mode 100644
-index 000000000000..21f7af1469ff
+index 000000000000..eec47510395c
 --- /dev/null
-+++ b/pkgs/applications/window-managers/wayfire/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, fetchFromGitHub
-+, meson, pkg-config, ninja
-+, wayland, wayland-protocols
-+, cairo, glm, wlroots
-+, libevdev, freetype, libinput
-+, pixman, libxkbcommon, libdrm
-+, libjpeg, libpng, libav
-+, libGL, mesa, wf-config
-+, libcap, xcbutilerrors, xcbutilwm, libxml2
++++ b/pkgs/applications/window-managers/wayfire/wcm/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, meson, ninja
++, fetchFromGitHub, wayfire
++, wf-shell, pkg-config
++, libevdev, wayland
++, wayland-protocols
++, libxml2, gtk3, glm
++, wf-config
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "wayfire";
-+  version = "ee9c9d708065f6b17df4fa454e6741bed10899d4";
++  pname = "wcm";
++  version = "5d935e0727ab976c85690669083addc9c21ee298";
 +
 +  src = fetchFromGitHub {
 +    owner = "WayfireWM";
-+    repo = "wayfire";
++    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-zKaZr/tBTeMUeqgxSLKe+/rW+JGon+MzBzP3mnZh96E=";
-+    fetchSubmodules = true;
++    sha256 = "sha256-Nrz/Em80+C8uTUf0+Ny/WLcMKFVRKAzXaeIp3m7NsnU=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config meson ninja ];
++  nativeBuildInputs = [ meson ninja pkg-config ];
 +  buildInputs = [
-+    wayland wayland-protocols
-+    cairo glm libav wlroots
-+    libevdev freetype libinput
-+    pixman libxkbcommon libdrm
-+    libjpeg libpng
-+    libGL mesa wf-config
-+    libcap xcbutilerrors xcbutilwm libxml2
++    wayfire wf-shell
++    libevdev wayland
++    wayland-protocols
++    libxml2 gtk3 glm
++    wf-config
 +  ];
++
 +  mesonFlags = [
-+    "-Duse_system_wlroots=enabled"
-+    "-Duse_system_wfconfig=enabled"
-+    "-Dwlroots:logind-provider=systemd"
-+    "-Dwlroots:libseat=disabled"
++    "-Dwf_shell=enabled"
++    "-Dwayfire_config_file_path=~/.config/wayfire.ini"
++    "-Dwf_shell_config_file_path=~/.config/wf-shell.ini"
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "3D wayland compositor";
-+    homepage    = "https://wayfire.org/";
-+    license     = licenses.mit;
-+    platforms   = platforms.linux;
++    description = "Wayfire Config Manager";
++    homepage = https://wayfire.org/;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ ishan ];
++    platforms = platforms.linux;
 +  };
 +}
