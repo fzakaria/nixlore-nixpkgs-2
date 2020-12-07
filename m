@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compress-man-pages: symlink compressed manpages deterministically
-Date: Mon, 07 Dec 2020 12:39:37 +0000
-Message-ID: <105818.r546109419@nixpkgs.nixlore.dev>
-In-Reply-To: <105818@nixpkgs.nixlore.dev>
-References: <105818@nixpkgs.nixlore.dev>
+Subject: Re: Firefox won't let me install add-ons. Now what?
+Date: Mon, 07 Dec 2020 13:24:12 +0000
+Message-ID: <105987.c739916078@nixpkgs.nixlore.dev>
+In-Reply-To: <105987@nixpkgs.nixlore.dev>
+References: <105987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105818#pullrequestreview-546109419
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-739916078
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Definitely not cool. Is there a way that this can be prevented in the future?
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+All rages are justified, but human make mistakes..
