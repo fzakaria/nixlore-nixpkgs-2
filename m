@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard-octant-plugin: 0.6.0 -> 0.7.0
-Date: Mon, 07 Dec 2020 14:59:45 +0000
-Message-ID: <106169.c739971657@nixpkgs.nixlore.dev>
-In-Reply-To: <106169@nixpkgs.nixlore.dev>
-References: <106169@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: connect-1.105: 2 advisories [6.1]
+Date: Mon, 07 Dec 2020 14:59:57 +0000
+Message-ID: <106187.c739971763@nixpkgs.nixlore.dev>
+In-Reply-To: <106187@nixpkgs.nixlore.dev>
+References: <106187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106169#issuecomment-739971657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106187#issuecomment-739971763
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106169` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- starboard-octant-plugin
+The CVE refers to Adobe connect. False positive.
