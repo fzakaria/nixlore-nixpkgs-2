@@ -1,15 +1,28 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quodlibet: 4.2.1 -> 4.3.0, fix tests
-Date: Mon, 07 Dec 2020 14:20:01 +0000
-Message-ID: <101266.merged.1607350801@nixpkgs.nixlore.dev>
-In-Reply-To: <101266@nixpkgs.nixlore.dev>
-References: <101266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lens: init at 3.6.7
+Date: Mon, 07 Dec 2020 15:23:17 +0000
+Message-ID: <101325.c739986246@nixpkgs.nixlore.dev>
+In-Reply-To: <101325@nixpkgs.nixlore.dev>
+References: <101325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101266
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101325#issuecomment-739986246
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e750a79e49bb24fcc5e3005936ca788a2bd48e87.
+I'm on different system now, but I haven't been able to get the same errors as you yet. :slightly_frowning_face: 
+
+I do have my configuration.nix in git now if you want to compare.:
+https://github.com/dbirks/dotfiles/blob/master/nixos/etc/nixos/configuration.nix
+
+I wonder if something in this section in `services` is what's making the difference:
+
+```
+    gnome3 = {
+      core-os-services.enable = true;
+      core-shell.enable = true;
+      core-utilities.enable = true;
+    };
+```
