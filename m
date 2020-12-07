@@ -1,37 +1,20 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.llfuse: downgrade pytest version
-Date: Mon, 07 Dec 2020 18:58:59 +0000
-Message-ID: <106270.patch.d351b5fb3487@nixpkgs.nixlore.dev>
-In-Reply-To: <106270@nixpkgs.nixlore.dev>
-References: <106270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openrgb: 0.4 -> 0.5
+Date: Mon, 07 Dec 2020 19:03:09 +0000
+Message-ID: <106264.rc537754233@nixpkgs.nixlore.dev>
+In-Reply-To: <106264.rc537739991@nixpkgs.nixlore.dev>
+References: <106264@nixpkgs.nixlore.dev> <106264.rc537739991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106270/commits/d351b5fb34879fcf858e6aa49068f1a351a47347
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106264#discussion_r537754233
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+> @@ -1,35 +1,25 @@
+> -{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi, pkg-config, fetchpatch }:
+> +{ stdenv, lib, fetchFromGitLab, qt5, libusb1, hidapi, pkg-config }:
 
-diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
-index 1fa97d2949c9..e74a38a96e8f 100644
---- a/pkgs/development/python-modules/llfuse/default.nix
-+++ b/pkgs/development/python-modules/llfuse/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, buildPythonPackage, pkgconfig, pytest, fuse, attr, which
-+{ stdenv, fetchurl, fetchpatch, buildPythonPackage, pkgconfig, pytest_5, fuse, attr, which
- , contextlib2, osxfuse
- }:
- 
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   buildInputs =
-     optionals stdenv.isLinux [ fuse ]
-     ++ optionals stdenv.isDarwin [ osxfuse ];
--  checkInputs = [ pytest which ] ++
-+  checkInputs = [ pytest_5 which ] ++
-     optionals stdenv.isLinux [ attr ];
- 
-   propagatedBuildInputs = [ contextlib2 ];
+Sorry, I used `pkgs.callPackage` and not `pkgs.libsForQt5.callPackage` in testing, fixed in rebase
