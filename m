@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python37Packages.flufl_i18n: 2.0.2 -> 3.1.3
-Date: Mon, 07 Dec 2020 09:55:09 +0000
-Message-ID: <106121.c739807812@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2020 10:13:32 +0000
+Message-ID: <106121.c739818498@nixpkgs.nixlore.dev>
 In-Reply-To: <106121@nixpkgs.nixlore.dev>
 References: <106121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106121#issuecomment-739807812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106121#issuecomment-739818498
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
