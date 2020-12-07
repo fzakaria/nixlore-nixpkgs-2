@@ -1,31 +1,28 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
-Date: Mon, 07 Dec 2020 09:54:19 +0000
-Message-ID: <106118.c739807342@nixpkgs.nixlore.dev>
-In-Reply-To: <106118@nixpkgs.nixlore.dev>
-References: <106118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.flufl_i18n: 2.0.2 -> 3.1.3
+Date: Mon, 07 Dec 2020 09:55:09 +0000
+Message-ID: <106121.c739807812@nixpkgs.nixlore.dev>
+In-Reply-To: <106121@nixpkgs.nixlore.dev>
+References: <106121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-739807342
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106121#issuecomment-739807812
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, the ShitHub search hasn't brought up anything useful when I
-searched....
+Result of `nixpkgs-review pr 106121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-On Mon, 7 Dec 2020, 10:42 Frederik Rietdijk, <notifications@github.com>
-wrote:
+  10 packages built:
 
-> See also #102216 <https://github.com/NixOS/nixpkgs/pull/102216> and
-> #104448 <https://github.com/NixOS/nixpkgs/pull/104448>
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-739800621>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAE365D2SLR6QL3SFVQT2NDSTSPO3ANCNFSM4UPV34JA>
-> .
->
+- mailman
+- python37Packages.flufl_i18n
+- python37Packages.mailman
+- python37Packages.mailman-hyperkitty
+- python38Packages.flufl_i18n
+- python38Packages.mailman
+- python38Packages.mailman-hyperkitty
+- python39Packages.flufl_i18n
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
