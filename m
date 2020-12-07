@@ -1,26 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gatling: 0.15 -> 0.16
-Date: Mon, 07 Dec 2020 22:47:18 +0000
-Message-ID: <105830.rc537891674@nixpkgs.nixlore.dev>
-In-Reply-To: <105830.rc537793886@nixpkgs.nixlore.dev>
-References: <105830@nixpkgs.nixlore.dev> <105830.rc537793886@nixpkgs.nixlore.dev>
+Subject: Re: Firefox won't let me install add-ons. Now what?
+Date: Mon, 07 Dec 2020 22:58:09 +0000
+Message-ID: <105987.c740231726@nixpkgs.nixlore.dev>
+In-Reply-To: <105987@nixpkgs.nixlore.dev>
+References: <105987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105830#discussion_r537891674
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-740231726
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation {
->  
->    buildInputs = [ libowfat zlib ];
->  
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace 'LIBOWFAT_HEADERS=$(PREFIX)/libowfat' 'LIBOWFAT_HEADERS=${libowfat}/include/libowfat' \
-> +      --replace 'LIBOWFAT_LIBRARY=$(PREFIX)/libowfat' 'LIBOWFAT_LIBRARY=${libowfat}/lib'
-> +  '';
-
-I stand corrected. PR updated.
+Could it be possible to deal with addons in a similar way as we deal with system user accounts: with a `declarativeAddons = true;` to mean "only allow addons defined in Nix".
