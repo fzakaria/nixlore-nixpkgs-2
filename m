@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixjson: init at 1.1.1
-Date: Mon, 07 Dec 2020 00:29:50 +0000
-Message-ID: <106004.merged.1607300990@nixpkgs.nixlore.dev>
-In-Reply-To: <106004@nixpkgs.nixlore.dev>
-References: <106004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
+Date: Mon, 07 Dec 2020 00:31:58 +0000
+Message-ID: <105846.c739596103@nixpkgs.nixlore.dev>
+In-Reply-To: <105846@nixpkgs.nixlore.dev>
+References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106004
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-739596103
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b18ce5c1c9c366da419458c42d49b122a0132f90.
+I'm running a linux run as well. Currently on 82 of 133 :)
+
+``
+[1/82/133 built, 0.0 MiB DL] building adapta-gtk-theme-3.95.0.11 (buildPhase): Rendering ../assets-gtk2/ProgressBar/bar.png
+``
