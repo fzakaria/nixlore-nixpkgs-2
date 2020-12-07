@@ -1,21 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox extensions discussion
-Date: Mon, 07 Dec 2020 11:18:24 +0000
-Message-ID: <105783.c739853793@nixpkgs.nixlore.dev>
-In-Reply-To: <105783@nixpkgs.nixlore.dev>
-References: <105783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonstreams: Init at 0.5.0
+Date: Mon, 07 Dec 2020 11:25:42 +0000
+Message-ID: <105819.c739857614@nixpkgs.nixlore.dev>
+In-Reply-To: <105819@nixpkgs.nixlore.dev>
+References: <105819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105783#issuecomment-739853793
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105819#issuecomment-739857614
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think automated tests could prevent the issue for this case.
+Result of `nixpkgs-review pr 105819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In a sense, what was missed is the very existence of the requirement…
+  3 packages built:
 
-> An option is enforcing two or more approving reviews for non-trivial changes.  For trivial changes, a committer can attach a label and make a bot approves it automatically.  It would increase stale PRs, though.
-
-Maybe restricting the policy to «feature» changes and «popular» packages could slow down the rate of risky changes without burdening the part where getting any reviewers interested is the hard part.
+- python37Packages.jsonstreams
+- python38Packages.jsonstreams
+- python39Packages.jsonstreams
