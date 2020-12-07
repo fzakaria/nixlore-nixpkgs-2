@@ -1,31 +1,31 @@
-From: "iamdenchik" <iamdenchik@users.noreply.github.com>
+From: "iamdenchik" <bazukajo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] IPMIView: update src hash
-Date: Mon, 07 Dec 2020 11:18:23 +0000
-Message-ID: <106164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update sha
+Date: Mon, 07 Dec 2020 11:18:24 +0000
+Message-ID: <106164.patch.40da8761537b@nixpkgs.nixlore.dev>
+In-Reply-To: <106164@nixpkgs.nixlore.dev>
+References: <106164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106164/commits/40da8761537b6a5466ea77064bb89fe94a53e8b8
 X-GitHub-Login: iamdenchik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106164
-base-commit: 58e11d7b5d6a9c060147c524a19d4de11486b269
+ pkgs/applications/misc/ipmiview/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/ipmiview/default.nix b/pkgs/applications/misc/ipmiview/default.nix
+index 851022899d9f..4b740a943c07 100644
+--- a/pkgs/applications/misc/ipmiview/default.nix
++++ b/pkgs/applications/misc/ipmiview/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://www.supermicro.com/wftp/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
+-    sha256 = "0ba0694krj2q77zwdn22v2qzjdy52a7ryhgc3m51s7p17ahigz97";
++    sha256 = "1k2cjpq73j2d4vnjj7q9b38pbccjmls1qp1zy2vb1iv2yh2d76z6";
+   };
+ 
+   nativeBuildInputs = [ patchelf makeWrapper ];
