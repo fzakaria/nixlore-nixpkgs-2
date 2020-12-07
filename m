@@ -1,31 +1,27 @@
-From: "Jack Cummings" <jack@mudshark.org>
+From: "wildsebastian" <wildsebastian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] syntax
-Date: Mon, 07 Dec 2020 17:55:42 +0000
-Message-ID: <106263.patch.6d0b287364fe@nixpkgs.nixlore.dev>
-In-Reply-To: <106263@nixpkgs.nixlore.dev>
-References: <106263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add patiencediff python library
+Date: Mon, 07 Dec 2020 17:58:32 +0000
+Message-ID: <106100.rc537711270@nixpkgs.nixlore.dev>
+In-Reply-To: <106100.rc537706555@nixpkgs.nixlore.dev>
+References: <106100@nixpkgs.nixlore.dev> <106100.rc537706555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106263/commits/6d0b287364fe50e84db0151ffc3d737843e535db
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106100#discussion_r537711270
+X-GitHub-Login: wildsebastian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/patiencediff/default.nix b/pkgs/development/python-modules/patiencediff/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +  # too complicated to setup
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "This package contains the implementation of the patiencediff algorithm";
+> +    homepage = "https://www.breezy-vcs.org/";
+> +  };
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index 317e736a54f8..7413e9cd8fa3 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-   # which is done by dlopening $out/lib/security/pam_foo.so
-   # $out/etc was also missed: pam_env(login:session): Unable to open config file
- 
--  preConfigure = 
-+  preConfigure = ''
-       # the unix_chkpwd binary needs to be suid to check /etc/shadow. NixOS
-       # builds a suid wrapper in /run/wrappers/bin/ for unix_chkpwd, use that
-       # instead of trying to use the one installed into the store.
+Sure thing!
