@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 20.09 upgrade error, may be related to matplotlib
-Date: Mon, 07 Dec 2020 16:31:03 +0000
-Message-ID: <106178.c740028739@nixpkgs.nixlore.dev>
-In-Reply-To: <106178@nixpkgs.nixlore.dev>
-References: <106178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 0.22.5 -> 0.22.6
+Date: Mon, 07 Dec 2020 16:35:20 +0000
+Message-ID: <106240.c740031457@nixpkgs.nixlore.dev>
+In-Reply-To: <106240@nixpkgs.nixlore.dev>
+References: <106240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106178#issuecomment-740028739
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106240#issuecomment-740031457
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like an issue with https://github.com/nix-community/home-manager/pull/1595
+Result of `nixpkgs-review pr 106240` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dolt
