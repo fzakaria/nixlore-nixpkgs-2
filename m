@@ -1,15 +1,23 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] octoprint: 1.4.2 -> 1.5.1
-Date: Mon, 07 Dec 2020 14:05:39 +0000
-Message-ID: <105913.c739938732@nixpkgs.nixlore.dev>
-In-Reply-To: <105913@nixpkgs.nixlore.dev>
-References: <105913@nixpkgs.nixlore.dev>
+Subject: Re: Firefox won't let me install add-ons. Now what?
+Date: Mon, 07 Dec 2020 14:24:52 +0000
+Message-ID: <105987.c739950400@nixpkgs.nixlore.dev>
+In-Reply-To: <105987@nixpkgs.nixlore.dev>
+References: <105987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105913#issuecomment-739938732
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-739950400
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I have fixed various issue that prevented building octoprint on the current master, and now it builds again.
+> Well, prohibiting Nix users from installing any and all add-ons with Firefox is a pretty authoritarian move. That's a controversial decision, to put it mildly, even if it hadn't resulted in everyone's installation being destroyed as an unintended consequence. I'm kinda surprised that this change got past the reviewers at all.
+
+I agree. I also admit I misinterpreted the history of PRs, comments & reviews in https://github.com/NixOS/nixpkgs/pull/91724. It goes like this:
+
+1. https://github.com/NixOS/nixpkgs/pull/91724#event-4066069639 was merged.
+2. On the same day [@taku0 commented](https://github.com/NixOS/nixpkgs/pull/91724#issuecomment-738017791) that it's problematic that existing extensions will be removed for ever for users not aware of this change.
+3. 2 Days ago the fix was merged: https://github.com/NixOS/nixpkgs/pull/105796#event-4073604843
+
+And we have fallen right in the middle :/. Tough luck I guess for us, but indeed there is a lesson to learn.
