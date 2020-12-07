@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 97: postgresql-12.4: 2 advisories [8.8]
-Date: Mon, 07 Dec 2020 14:24:38 +0000
-Message-ID: <106230@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 97: postgresql-9.5.23: 2 advisories [8.8]
+Date: Mon, 07 Dec 2020 14:24:39 +0000
+Message-ID: <106231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106231
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Cc @ocharles
 Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106230
+GitHub: https://github.com/NixOS/nixpkgs/issues/106231
