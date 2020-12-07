@@ -1,44 +1,45 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.Logger: init at 0.037
-Date: Mon, 07 Dec 2020 22:19:02 +0000
-Message-ID: <106291.patch.55b8c6e2172e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] perlPackages.HTTPTinyCache: init at 0.002
+Date: Mon, 07 Dec 2020 22:19:03 +0000
+Message-ID: <106291.patch.2fc7e6ffab01@nixpkgs.nixlore.dev>
 In-Reply-To: <106291@nixpkgs.nixlore.dev>
 References: <106291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106291/commits/55b8c6e2172e65042e5ddf6a47694b67307de700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106291/commits/2fc7e6ffab011a3cc12d531711bedc37df954588
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3c31ceb549e3..c6869f676403 100644
+index c6869f676403..bdcece18adce 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11547,6 +11547,21 @@ let
-     buildInputs = [ PathTiny TestWarn ];
+@@ -9900,6 +9900,22 @@ let
+      };
    };
  
-+  Logger = buildPerlPackage {
-+    pname = "Log-ger";
-+    version = "0.037";
++  HTTPTinyCache = buildPerlPackage {
++    pname = "HTTP-Tiny-Cache";
++    version = "0.002";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PE/PERLANCAR/Log-ger-0.037.tar.gz";
-+      sha256 = "0f5078g8lkyw09ijpz7dna5xw6yvpd0m283fdrw3s152xmr43qn2";
++      url = "mirror://cpan/authors/id/P/PE/PERLANCAR/HTTP-Tiny-Cache-0.002.tar.gz";
++      sha256 = "08c6274x7fxl9r7cw1yiq21wv2mjgxw7db0wv5r80dyw377vfzbk";
 +    };
++    propagatedBuildInputs = [ FileUtilTempdir Logger ];
 +    meta = {
-+      homepage = "https://metacpan.org/release/Log-ger";
-+      description = "A lightweight, flexible logging framework";
++      homepage = "https://metacpan.org/release/HTTP-Tiny-Cache";
++      description = "Cache HTTP::Tiny responses";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.sgo ];
 +    };
 +  };
 +
-   LogHandler = buildPerlModule {
-     pname = "Log-Handler";
-     version = "0.90";
+   HTTPTinyish = buildPerlPackage {
+     pname = "HTTP-Tinyish";
+     version = "0.17";
