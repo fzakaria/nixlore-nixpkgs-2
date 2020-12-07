@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kore:_3.3.1_=E2=86=92_4.0.1?=
-Date: Mon, 07 Dec 2020 10:21:28 +0000
-Message-ID: <106158.rc537389777@nixpkgs.nixlore.dev>
-In-Reply-To: <106158.patch.48c9cc16594e@nixpkgs.nixlore.dev>
-References: <106158@nixpkgs.nixlore.dev> <106158.patch.48c9cc16594e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.py-air-control-exporter: 0.1.4 -> 0.1.5
+Date: Mon, 07 Dec 2020 10:23:59 +0000
+Message-ID: <106148.r546011265@nixpkgs.nixlore.dev>
+In-Reply-To: <106148@nixpkgs.nixlore.dev>
+References: <106148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106158#discussion_r537389777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106148#pullrequestreview-546011265
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/kore/default.nix b/pkgs/development/web/kore/default.nix
-> @@ -1,19 +1,30 @@
-> [...]
-> -  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-> +  makeFlags = [
-> +    "PREFIX=${placeholder "out"}"
-> +    "ACME=1"
-> +    "TASKS=1"
-> +    "PGSQL=1"
-> +    "JSONRPC=1"
-> +    "DEBUG=1"
+Approved.
 
-You are sure we want to enable DEBUG?
+Reviewed-by: urbas <urbas@users.noreply.github.com>
