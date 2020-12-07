@@ -1,52 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
-Date: Mon, 07 Dec 2020 19:53:22 +0000
-Message-ID: <105354.c740143290@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2020 21:39:59 +0000
+Message-ID: <105354.c740196197@nixpkgs.nixlore.dev>
 In-Reply-To: <105354@nixpkgs.nixlore.dev>
 References: <105354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-740143290
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-740196197
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about starting nscd before the rest? Nscd will be ready after `systemctl start` because it forks and only exits the parent once the socket has been opened.
+This is what I proposed originally and personally I think combined with making `nscd` an early-boot service (order before `sysinit.target`) it would solve all the issues.
 
-```diff
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index b82d69b3bb8..a41fa70b62c 100644
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -349,6 +349,7 @@ sub filterUnits {
- my @unitsToStopFiltered = filterUnits(\%unitsToStop);
- my @unitsToStartFiltered = filterUnits(\%unitsToStart);
- 
-+my $startNscd = delete $unitsToStart{nscd.service};
- 
- # Show dry-run actions.
- if ($action eq "dry-activate") {
-@@ -359,6 +360,7 @@ sub filterUnits {
-     print STDERR "would restart systemd\n" if $restartSystemd;
-     print STDERR "would restart the following units: ", join(", ", sort(keys %unitsToRestart)), "\n"
-         if scalar(keys %unitsToRestart) > 0;
-+    print STDERR "would start nscd\n" if $startNscd;
-     print STDERR "would start the following units: ", join(", ", @unitsToStartFiltered), "\n"
-         if scalar @unitsToStartFiltered;
-     print STDERR "would reload the following units: ", join(", ", sort(keys %unitsToReload)), "\n"
-@@ -434,6 +436,13 @@ sub filterUnits {
-     unlink($restartListFile);
- }
- 
-+
-+# Services depending on DynamicUser needs nscd to resolve users/groups
-+if $startNscd {
-+    print STDERR "starting the nscd\n";
-+    system("@systemd@/bin/systemctl", "start", "nscd.service") == 0 or $res = 4;
-+}
-+
- # Start all active targets, as well as changed units we stopped above.
- # The latter is necessary because some may not be dependencies of the
- # targets (i.e., they were manually started).  FIXME: detect units
-```
+> For now; perhaps we should make sure in our activation script that nscd is always restarted before any other services; instead of adding this direct dependency everywhere? It's also not a very attractive solution. I wish systemd would just be able to do the right thing for us here.
+
+But @flokli and @symphorien seem to disagree it's the right approach.
+
+I still think it's the better approach though. The direct dependency on `nscd.service` feels wrong to me because `nscd` will always be started up early enough if we have it ordered before `sysinit.target` .    that `systemctl stop/start` does not take into account those indirect dependencies is a shame; but it's a bug in systemd and/or our activation script; not in the systemd units.
+
+I'm ok with making this change to `switch-to-configuration.pl` combined with the above-mentioned patch to add `nscd` to `sysinit.target`
