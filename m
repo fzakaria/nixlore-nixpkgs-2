@@ -1,33 +1,31 @@
-From: "archseer" <archseer@users.noreply.github.com>
+From: =?utf-8?q?Bla=C5=BE_Hrastnik?= <blaz@mxxn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thermald: Fix systemd service definition.
-Date: Mon, 07 Dec 2020 23:29:47 +0000
-Message-ID: <106297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thermald: Fix systemd service definition.
+Date: Mon, 07 Dec 2020 23:29:48 +0000
+Message-ID: <106297.patch.920c439915e8@nixpkgs.nixlore.dev>
+In-Reply-To: <106297@nixpkgs.nixlore.dev>
+References: <106297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106297/commits/920c439915e81da38be34381c6deed870d857a47
 X-GitHub-Login: archseer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
- Fixes the thermald systemd unit. I broke it in my previous PR (#105745).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106297
-base-commit: f0c414d510a6de41e02979c76bf2fa631df7be34
+ nixos/modules/services/hardware/thermald.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
+index 241490c5aae7..6be255cebf1d 100644
+--- a/nixos/modules/services/hardware/thermald.nix
++++ b/nixos/modules/services/hardware/thermald.nix
+@@ -39,7 +39,7 @@ in {
+             --no-daemon \
+             ${optionalString cfg.debug "--loglevel=debug"} \
+             ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
+-            --dbus-enable
++            --dbus-enable \
+             --adaptive
+         '';
+       };
