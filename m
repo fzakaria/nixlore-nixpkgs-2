@@ -1,15 +1,22 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.25.0 -> 0.25.1
-Date: Mon, 07 Dec 2020 14:07:48 +0000
-Message-ID: <106171.merged.1607350068@nixpkgs.nixlore.dev>
-In-Reply-To: <106171@nixpkgs.nixlore.dev>
-References: <106171@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 97: archiver-3.3.2: 1 advisory [5.5]
+Date: Mon, 07 Dec 2020 14:17:22 +0000
+Message-ID: <106179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106171
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106179
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ca5f781e2ab8827ac7bf8dcb24fd5591fbcf036.
+[search](https://search.nix.gsc.io/?q=archiver&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=archiver+in%3Apath&type=Code)
+
+* [ ] [CVE-2019-10743](https://nvd.nist.gov/vuln/detail/CVE-2019-10743) CVSSv3=5.5 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 50c8d1e0deb.
+
+Cc @kalbasit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106179
