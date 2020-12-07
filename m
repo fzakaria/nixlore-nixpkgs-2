@@ -1,27 +1,15 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] conjure: set branch to master; add vim-oscyank, nvim-scrollview
-Date: Mon, 07 Dec 2020 21:03:32 +0000
-Message-ID: <106281.c740178603@nixpkgs.nixlore.dev>
-In-Reply-To: <106281@nixpkgs.nixlore.dev>
-References: <106281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add patiencediff python library
+Date: Mon, 07 Dec 2020 21:10:10 +0000
+Message-ID: <106100.merged.1607375410@nixpkgs.nixlore.dev>
+In-Reply-To: <106100@nixpkgs.nixlore.dev>
+References: <106100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106281#issuecomment-740178603
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106100
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106281` [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- vimPlugins.coc-nvim
-- vimPlugins.fzf-vim
-- vimPlugins.julia-vim
-- vimPlugins.nerdtree-git-plugin
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-treesitter
-- vimPlugins.vim-clap
-- vimPlugins.vim-oscyank
-- vimPlugins.vimtex
+Merged into master as 6acae29481875a93f1b0c7c443a0349ac4e7428d.
