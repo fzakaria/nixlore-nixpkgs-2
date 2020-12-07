@@ -1,33 +1,33 @@
-From: "Sebastien Braun" <sebastien@sebbraun.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlangR23: 23.1.2 -> 23.1.4
-Date: Mon, 07 Dec 2020 12:36:50 +0000
-Message-ID: <106167.patch.348bb38fb80e@nixpkgs.nixlore.dev>
-In-Reply-To: <106167@nixpkgs.nixlore.dev>
-References: <106167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starboard: 0.7.0 -> 0.7.1
+Date: Mon, 07 Dec 2020 12:39:50 +0000
+Message-ID: <106168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106167/commits/348bb38fb80e4680132737580ddfa12c154904f3
-X-GitHub-Login: braunse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106168
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R23.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/erlang/R23.nix b/pkgs/development/interpreters/erlang/R23.nix
-index 3ad55d806a57..53d1b49c3756 100644
---- a/pkgs/development/interpreters/erlang/R23.nix
-+++ b/pkgs/development/interpreters/erlang/R23.nix
-@@ -3,8 +3,8 @@
- # How to obtain `sha256`:
- # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
- mkDerivation {
--  version = "23.1.2";
--  sha256 = "06dp2sw486khy2lc34cw5dca58ii5jvi26dpchiqxnmyvd6995z0";
-+  version = "23.1.4";
-+  sha256 = "16ssxmrgjgvzg06aa1l4wz9rrdjfy39k22amgabxwb5if1g8bg8z";
- 
-   prePatch = ''
-     substituteInPlace make/configure.in --replace '`sw_vers -productVersion`' "''${MACOSX_DEPLOYMENT_TARGET:-10.12}"
+Bump starboard to `0.7.1`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106168
+base-commit: a817ce3adac8057216fa27326bf8c36e19a04fa6
