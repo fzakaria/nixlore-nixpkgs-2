@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix vim-slime branch, add telescope-vim plugin
-Date: Mon, 07 Dec 2020 01:19:37 +0000
-Message-ID: <106125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins.vim-slime: set branch to main
+Date: Mon, 07 Dec 2020 01:19:38 +0000
+Message-ID: <106125.patch.f0b39d88e18f@nixpkgs.nixlore.dev>
+In-Reply-To: <106125@nixpkgs.nixlore.dev>
+References: <106125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106125/commits/f0b39d88e18f1248fb890bdb765b805ab0800f4c
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106125
-base-commit: 4d20dc5e87a79e9367b577b9263515932c87f513
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index a0c48d8f3aec..2a5074f56197 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -198,7 +198,7 @@ jonbri/vim-colorstepper
+ jonsmithers/vim-html-template-literals
+ joonty/vim-xdebug
+ joshdick/onedark.vim
+-jpalardy/vim-slime
++jpalardy/vim-slime@main
+ jparise/vim-graphql
+ jparise/vim-phabricator
+ jreybert/vimagit
