@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Sat, 05 Dec 2020 16:58:45 +0000
-Message-ID: <100774.rc536822720@nixpkgs.nixlore.dev>
-In-Reply-To: <100774.rc536405287@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev> <100774.rc536405287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netevent: init at 20201018
+Date: Mon, 07 Dec 2020 18:55:49 +0000
+Message-ID: <101019.c740112055@nixpkgs.nixlore.dev>
+In-Reply-To: <101019@nixpkgs.nixlore.dev>
+References: <101019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#discussion_r536822720
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101019#issuecomment-740112055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -638,6 +638,7 @@ self: super:
->        if (!isDarwin)
->        then {
->          outputs = [ "out" "dev" ];
-> +        patches = [ ./dont-create-logdir.patch ];
+Result of `nixpkgs-review pr 101019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@Atemu This should be explained in the code, not the commit message:
+  1 package built:
 
-1. Understanding the new state of the code in isolation should be in code comments
-2. Understanding the new state in relation to the old state should be in the commit message.
-
-This cases falls into case 1, because someone can wonder what the patch is for at any point. Only answers to questions like "I understand the new and old way of doing things, but why is the new way better?" go in commit messages.
+- netevent
