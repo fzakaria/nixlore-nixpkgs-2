@@ -1,17 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 4.32.1 -> 4.33.0
-Date: Mon, 07 Dec 2020 17:02:35 +0000
-Message-ID: <106259.r546349770@nixpkgs.nixlore.dev>
-In-Reply-To: <106259@nixpkgs.nixlore.dev>
-References: <106259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csvs-to-sqlite: 1.1 -> 1.2
+Date: Mon, 07 Dec 2020 17:07:45 +0000
+Message-ID: <106177.c740052031@nixpkgs.nixlore.dev>
+In-Reply-To: <106177@nixpkgs.nixlore.dev>
+References: <106177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106259#pullrequestreview-546349770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106177#issuecomment-740052031
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 106177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  2 packages built:
+
+- csvs-to-sqlite (python38Packages.csvs-to-sqlite)
+- python37Packages.csvs-to-sqlite
