@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: 23.1.2 -> 23.1.4
-Date: Mon, 07 Dec 2020 15:31:48 +0000
-Message-ID: <106167.merged.1607355108@nixpkgs.nixlore.dev>
-In-Reply-To: <106167@nixpkgs.nixlore.dev>
-References: <106167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove myself from maintainers sets
+Date: Mon, 07 Dec 2020 15:32:37 +0000
+Message-ID: <106241.rc537599871@nixpkgs.nixlore.dev>
+In-Reply-To: <106241.rc537597173@nixpkgs.nixlore.dev>
+References: <106241@nixpkgs.nixlore.dev> <106241.rc537597173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106167
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106241#discussion_r537599871
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0976335799fdd2900c7959c986d5d26af1291dbe.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6529,12 +6529,6 @@
+>      githubId = 3359345;
+>      name = "obadz";
+>    };
+> -  ocharles = {
+
+No
