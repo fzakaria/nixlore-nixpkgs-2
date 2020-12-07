@@ -1,40 +1,73 @@
-From: "mingmingrr" <mingmingrr@gmail.com>
+From: "ishan" <ishan365.ia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] pythonPackages.hydrus: 413 -> 420
-Date: Mon, 07 Dec 2020 01:54:37 +0000
-Message-ID: <106129.patch.e423dac36e38@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] wayfire: init 0.6.1
+Date: Mon, 07 Dec 2020 01:54:38 +0000
+Message-ID: <106129.patch.e3d8961e4183@nixpkgs.nixlore.dev>
 In-Reply-To: <106129@nixpkgs.nixlore.dev>
 References: <106129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106129/commits/e423dac36e387c586fbfd002e6cefa36ae7b3222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106129/commits/e3d8961e41838a67bbbc8e7205376c803557f35e
 X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/hydrus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../window-managers/wayfire/default.nix       | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wayfire/default.nix
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 556e5e30f3a4..8e9998dde393 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -10,14 +10,14 @@
- 
- pythonPackages.buildPythonPackage {
-   pname = "hydrus";
--  version = "413";
-+  version = "420";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
--    rev = "9fbed11bef499e01a6799b298bea7d0967d30430";
--    sha256 = "1dl7qpzmlxl376lzm0chmwvf4nl55wz6fwcsw0ikb33rm8r33gq4";
-+    rev = "067c4862a0ed8dd9264b464c69975b520139809f";
-+    sha256 = "12x0rv2yxsczdaxvpb5ggf4jwzjd1vd7ml0r61s4342zwvjrhji9";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+new file mode 100644
+index 000000000000..21f7af1469ff
+--- /dev/null
++++ b/pkgs/applications/window-managers/wayfire/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, fetchFromGitHub
++, meson, pkg-config, ninja
++, wayland, wayland-protocols
++, cairo, glm, wlroots
++, libevdev, freetype, libinput
++, pixman, libxkbcommon, libdrm
++, libjpeg, libpng, libav
++, libGL, mesa, wf-config
++, libcap, xcbutilerrors, xcbutilwm, libxml2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wayfire";
++  version = "ee9c9d708065f6b17df4fa454e6741bed10899d4";
++
++  src = fetchFromGitHub {
++    owner = "WayfireWM";
++    repo = "wayfire";
++    rev = version;
++    sha256 = "sha256-zKaZr/tBTeMUeqgxSLKe+/rW+JGon+MzBzP3mnZh96E=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ pkg-config meson ninja ];
++  buildInputs = [
++    wayland wayland-protocols
++    cairo glm libav wlroots
++    libevdev freetype libinput
++    pixman libxkbcommon libdrm
++    libjpeg libpng
++    libGL mesa wf-config
++    libcap xcbutilerrors xcbutilwm libxml2
++  ];
++  mesonFlags = [
++    "-Duse_system_wlroots=enabled"
++    "-Duse_system_wfconfig=enabled"
++    "-Dwlroots:logind-provider=systemd"
++    "-Dwlroots:libseat=disabled"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "3D wayland compositor";
++    homepage    = "https://wayfire.org/";
++    license     = licenses.mit;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ ishan ];
++  };
++}
