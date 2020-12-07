@@ -1,15 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.16.2291 -> 0.16.2347
-Date: Mon, 07 Dec 2020 22:28:48 +0000
-Message-ID: <106282.merged.1607380128@nixpkgs.nixlore.dev>
-In-Reply-To: <106282@nixpkgs.nixlore.dev>
-References: <106282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.poetry: Apply patch to fix failing tests
+Date: Mon, 07 Dec 2020 22:29:48 +0000
+Message-ID: <106292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106282
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106292
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e688c5dda060514598926027e4670f92d26f35a.
+###### Motivation for this change
+The poetry package does not build currently since it is incompatible with our current version of `pytest-mock`. This incompatibility is addressed upstream in https://github.com/python-poetry/poetry/pull/3457
+
+To fix the issue temporarily in nixpkgs I applied the patch from this PR to the current version in nixpkgs an left a comment with regards to the purpose of the patch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106292
+base-commit: 1e688c5dda060514598926027e4670f92d26f35a
