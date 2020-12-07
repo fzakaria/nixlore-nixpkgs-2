@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: generate deterministic manifest
-Date: Mon, 07 Dec 2020 21:41:21 +0000
-Message-ID: <106284.rc537853389@nixpkgs.nixlore.dev>
-In-Reply-To: <106284.patch.b909a333ad95@nixpkgs.nixlore.dev>
-References: <106284@nixpkgs.nixlore.dev> <106284.patch.b909a333ad95@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2020 21:43:47 +0000
+Message-ID: <106284.rc537854782@nixpkgs.nixlore.dev>
+In-Reply-To: <106284.rc537853389@nixpkgs.nixlore.dev>
+References: <106284@nixpkgs.nixlore.dev> <106284.rc537853389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106284#discussion_r537853389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106284#discussion_r537854782
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      mv $m .
 > +      sort $(basename $m)> $out/lib/rustlib/$(basename $m)
 
-```suggestion
-      sort --output=$m < $m
-```
+Might be also interesting to bring up this fact upstream.
