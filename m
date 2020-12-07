@@ -1,39 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] csvs-to-sqlite: 1.1 -> 1.2
-Date: Mon, 07 Dec 2020 13:35:44 +0000
-Message-ID: <106177.patch.7bd27add2a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pygmt: Mark as broken on darwin
+Date: Mon, 07 Dec 2020 13:35:45 +0000
+Message-ID: <106177.patch.a13d912bdf77@nixpkgs.nixlore.dev>
 In-Reply-To: <106177@nixpkgs.nixlore.dev>
 References: <106177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106177/commits/7bd27add2a7bd0401a4091ef61dc3efb5c46d384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106177/commits/a13d912bdf7758ec8988580492c35916c2c16eab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/csvs-to-sqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygmt/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/csvs-to-sqlite/default.nix b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
-index 19d0fa4f7bbc..4105d981386d 100644
---- a/pkgs/development/python-modules/csvs-to-sqlite/default.nix
-+++ b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/pygmt/default.nix b/pkgs/development/python-modules/pygmt/default.nix
+index 378419cc835b..28e7db2a99ea 100644
+--- a/pkgs/development/python-modules/pygmt/default.nix
++++ b/pkgs/development/python-modules/pygmt/default.nix
+@@ -1,4 +1,4 @@
+-{ lib
++{ stdenv
+ , pythonOlder
+ , buildPythonPackage
+ , fetchFromGitHub
+@@ -36,10 +36,12 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "csvs-to-sqlite";
--  version = "1.1";
-+  version = "1.2";
-   disabled = !isPy3k;
+   pythonImportsCheck = [ "pygmt" ];
  
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = pname;
-     rev = version;
--    sha256 = "1xi9d8l1sf9vixzvqpz8lvhl6yqmz9x5659nvpsxinl317qzmc8m";
-+    sha256 = "0p99cg76d3s7jxvigh5ad04dzhmr6g62qzzh4i6h7x9aiyvdhvk4";
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "A Python interface for the Generic Mapping Tools";
+     homepage = "https://github.com/GenericMappingTools/pygmt";
+     license = licenses.bsd3;
++    # pygmt.exceptions.GMTCLibNotFoundError: Error loading the GMT shared library '/nix/store/r3xnnqgl89vrnq0kzxx0bmjwzks45mz8-gmt-6.1.1/lib/libgmt.dylib'
++    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ sikmir ];
    };
- 
-   postPatch = ''
+ }
