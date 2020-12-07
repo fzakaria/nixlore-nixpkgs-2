@@ -1,15 +1,17 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hoist-error: not broken
-Date: Mon, 07 Dec 2020 02:38:20 +0000
-Message-ID: <106130.c739627859@nixpkgs.nixlore.dev>
-In-Reply-To: <106130@nixpkgs.nixlore.dev>
-References: <106130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] gpsd: 3.16 -> 3.21
+Date: Mon, 07 Dec 2020 02:49:54 +0000
+Message-ID: <106095.r545797818@nixpkgs.nixlore.dev>
+In-Reply-To: <106095@nixpkgs.nixlore.dev>
+References: <106095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106130#issuecomment-739627859
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106095#pullrequestreview-545797818
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully this is going to the right branch. Will rebase if not.
+Approved.
+
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
