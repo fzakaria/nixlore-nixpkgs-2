@@ -1,20 +1,22 @@
-From: "LaloHao" <LaloHao@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.binary-search: unbreak and patch
-Date: Mon, 07 Dec 2020 21:46:49 +0000
-Message-ID: <104426.c740199329@nixpkgs.nixlore.dev>
-In-Reply-To: <104426@nixpkgs.nixlore.dev>
-References: <104426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
+Date: Mon, 07 Dec 2020 22:00:45 +0000
+Message-ID: <104419.rc537865205@nixpkgs.nixlore.dev>
+In-Reply-To: <104419.rc537709811@nixpkgs.nixlore.dev>
+References: <104419@nixpkgs.nixlore.dev> <104419.rc537709811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104426#issuecomment-740199329
-X-GitHub-Login: LaloHao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r537865205
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up adding compiler flags instead of overriding the whole main, it seems so keep working for old ghc versions + the new ones who used to break
-https://github.com/LaloHao/binary-search/tree/fix/ghc882
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6563,6 +6563,12 @@
+>      githubId = 111265;
+>      name = "Ozan Sener";
+>    };
+> +  otavio = {
 
-But there seems to be a a request already on the original repo https://github.com/nushio3/binary-search/pull/3, from September 29
-
-Should we wait?
+This is already in a specific commit; I reworked the commit log as you suggested.
