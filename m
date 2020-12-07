@@ -1,15 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.llfuse: downgrade pytest version
-Date: Mon, 07 Dec 2020 19:34:28 +0000
-Message-ID: <106270.c740133084@nixpkgs.nixlore.dev>
-In-Reply-To: <106270@nixpkgs.nixlore.dev>
-References: <106270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openrgb: 0.4 -> 0.5
+Date: Mon, 07 Dec 2020 19:35:23 +0000
+Message-ID: <106264.rc537776702@nixpkgs.nixlore.dev>
+In-Reply-To: <106264.rc537739991@nixpkgs.nixlore.dev>
+References: <106264@nixpkgs.nixlore.dev> <106264.rc537739991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106270#issuecomment-740133084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106264#discussion_r537776702
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python39 is still broken at build time, but this PR is still an improvement
+> diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+> @@ -1,35 +1,25 @@
+> -{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi, pkg-config, fetchpatch }:
+> +{ stdenv, lib, fetchFromGitLab, qt5, libusb1, hidapi, pkg-config }:
+
+to build this with a local checkout, all you need to do is:
+```
+nix-build -A openrgb
+```
