@@ -1,10 +1,12 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: generate deterministic manifest
-Date: Mon, 07 Dec 2020 21:31:38 +0000
-Message-ID: <106284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: generate deterministic manifest
+Date: Mon, 07 Dec 2020 21:31:39 +0000
+Message-ID: <106284.patch.b909a333ad95@nixpkgs.nixlore.dev>
+In-Reply-To: <106284@nixpkgs.nixlore.dev>
+References: <106284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106284/commits/b909a333ad95dac6361fcd5ef7e09d33cd73509d
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,24 @@ The order of the entries in the manifest generated while installing
 rustc depends on the (parallel) build, so let's sort it to make it
 deterministic. Also remove install.log from the output.
 
-###### Motivation for this change
-
-Having packages be bit-for-bit reproducible makes it easier to audit
-them.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-Authored-By: Jörg Thalheim <joerg@thalheim.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106284
-base-commit: a474f0d1e6b4418e9ca91f33db3ac414459f6572
+ pkgs/development/compilers/rust/rustc.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 65d8920c4a4c..0b6266b9e674 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -141,6 +141,11 @@ in stdenv.mkDerivation rec {
+     python x.py dist rustc-dev
+     tar xf build/dist/rustc-dev*tar.gz
+     cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
++    rm $out/lib/rustlib/install.log
++    for m in $out/lib/rustlib/manifest-rust*
++    do
++      sort --output=$m < $m
++    done
+ 
+   '' + ''
+     # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
