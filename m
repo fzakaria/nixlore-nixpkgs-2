@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genann: init at 1.0.0
-Date: Mon, 07 Dec 2020 16:28:56 +0000
-Message-ID: <106123.merged.1607358536@nixpkgs.nixlore.dev>
-In-Reply-To: <106123@nixpkgs.nixlore.dev>
-References: <106123@nixpkgs.nixlore.dev>
+Subject: Re: Nixos 20.09 upgrade error, may be related to matplotlib
+Date: Mon, 07 Dec 2020 16:31:03 +0000
+Message-ID: <106178.c740028739@nixpkgs.nixlore.dev>
+In-Reply-To: <106178@nixpkgs.nixlore.dev>
+References: <106178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106123
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106178#issuecomment-740028739
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f724249ca0c0eb64aa78520c5bc356d071a120.
+Seems like an issue with https://github.com/nix-community/home-manager/pull/1595
