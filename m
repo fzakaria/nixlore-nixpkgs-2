@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbs2: 0.1.6 -> 0.2.2
-Date: Mon, 07 Dec 2020 11:01:22 +0000
-Message-ID: <106133.c739844552@nixpkgs.nixlore.dev>
-In-Reply-To: <106133@nixpkgs.nixlore.dev>
-References: <106133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.45.5 -> 1.45.6
+Date: Mon, 07 Dec 2020 11:02:03 +0000
+Message-ID: <106157.c739844979@nixpkgs.nixlore.dev>
+In-Reply-To: <106157@nixpkgs.nixlore.dev>
+References: <106157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106133#issuecomment-739844552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106157#issuecomment-739844979
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kbs2
+@GrahamcOfBorg build e2fsprogs
