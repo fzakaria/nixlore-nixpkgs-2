@@ -1,24 +1,38 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 97: nomad-0.12.7: 1 advisory [6.5]
-Date: Mon, 07 Dec 2020 14:24:22 +0000
-Message-ID: <106216@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 97: opencv-2.4.13.7: 19 advisories [8.8]
+Date: Mon, 07 Dec 2020 14:24:23 +0000
+Message-ID: <106217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106217
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=nomad&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nomad+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=opencv&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=opencv+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-28348](https://nvd.nist.gov/vuln/detail/CVE-2020-28348) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2017-12597](https://nvd.nist.gov/vuln/detail/CVE-2017-12597) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12598](https://nvd.nist.gov/vuln/detail/CVE-2017-12598) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12599](https://nvd.nist.gov/vuln/detail/CVE-2017-12599) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12601](https://nvd.nist.gov/vuln/detail/CVE-2017-12601) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12603](https://nvd.nist.gov/vuln/detail/CVE-2017-12603) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12604](https://nvd.nist.gov/vuln/detail/CVE-2017-12604) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12605](https://nvd.nist.gov/vuln/detail/CVE-2017-12605) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12606](https://nvd.nist.gov/vuln/detail/CVE-2017-12606) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12862](https://nvd.nist.gov/vuln/detail/CVE-2017-12862) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12863](https://nvd.nist.gov/vuln/detail/CVE-2017-12863) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-12864](https://nvd.nist.gov/vuln/detail/CVE-2017-12864) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2017-1000450](https://nvd.nist.gov/vuln/detail/CVE-2017-1000450) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2019-14491](https://nvd.nist.gov/vuln/detail/CVE-2019-14491) CVSSv3=8.2 (nixos-unstable)
+* [ ] [CVE-2017-12600](https://nvd.nist.gov/vuln/detail/CVE-2017-12600) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2017-12602](https://nvd.nist.gov/vuln/detail/CVE-2017-12602) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2019-14492](https://nvd.nist.gov/vuln/detail/CVE-2019-14492) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2019-14493](https://nvd.nist.gov/vuln/detail/CVE-2019-14493) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2019-19624](https://nvd.nist.gov/vuln/detail/CVE-2019-19624) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2019-15939](https://nvd.nist.gov/vuln/detail/CVE-2019-15939) CVSSv3=5.9 (nixos-unstable)
 
 Scanned versions: nixos-unstable: 83cbad92d73.
 
-Cc @endocrimes
-Cc @pradeepchhetri
-Cc @rushmorem
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106216
+GitHub: https://github.com/NixOS/nixpkgs/issues/106217
