@@ -1,33 +1,51 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fedora-backgrounds: use stdenvNoCC
-Date: Mon, 07 Dec 2020 08:55:25 +0000
-Message-ID: <106149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fedora-backgrounds: use stdenvNoCC
+Date: Mon, 07 Dec 2020 08:55:26 +0000
+Message-ID: <106149.patch.86117cb073a6@nixpkgs.nixlore.dev>
+In-Reply-To: <106149@nixpkgs.nixlore.dev>
+References: <106149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106149/commits/86117cb073a692b9aebce38e4967831b92c6f46c
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 No need for a C build environment when copying some backgrounds.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106149
-base-commit: 2eb20aa8ce7265c5348e1e234f65a09fc260ead3
+ pkgs/data/misc/fedora-backgrounds/generic.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/misc/fedora-backgrounds/generic.nix b/pkgs/data/misc/fedora-backgrounds/generic.nix
+index 25043c34e5d9..e191dd027e8f 100644
+--- a/pkgs/data/misc/fedora-backgrounds/generic.nix
++++ b/pkgs/data/misc/fedora-backgrounds/generic.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ stdenvNoCC
+ , coreutils
+ }:
+ 
+@@ -7,10 +7,10 @@
+ , patches ? [ ]
+ }:
+ 
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   inherit patches src version;
+ 
+-  pname = "fedora${stdenv.lib.versions.major version}-backgrounds";
++  pname = "fedora${stdenvNoCC.lib.versions.major version}-backgrounds";
+ 
+   dontBuild = true;
+ 
+@@ -32,7 +32,7 @@ stdenv.mkDerivation {
+     "DESTDIR=$(out)"
+   ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with stdenvNoCC.lib; {
+     homepage = "https://github.com/fedoradesign/backgrounds";
+     description = "A set of default and supplemental wallpapers for Fedora";
+     license = licenses.cc-by-sa-40;
