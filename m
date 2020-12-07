@@ -1,19 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox won't let me install add-ons. Now what?
-Date: Mon, 07 Dec 2020 14:51:51 +0000
-Message-ID: <105987.c739966647@nixpkgs.nixlore.dev>
-In-Reply-To: <105987@nixpkgs.nixlore.dev>
-References: <105987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compress-man-pages: symlink compressed manpages deterministically
+Date: Mon, 07 Dec 2020 15:23:12 +0000
+Message-ID: <105818.rc537592318@nixpkgs.nixlore.dev>
+In-Reply-To: <105818.rc535683167@nixpkgs.nixlore.dev>
+References: <105818@nixpkgs.nixlore.dev> <105818.rc535683167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-739966647
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105818#discussion_r537592318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Well, prohibiting Nix users from installing any and all add-ons with Firefox is a pretty authoritarian move.
+> diff --git a/pkgs/build-support/setup-hooks/compress-man-pages.sh b/pkgs/build-support/setup-hooks/compress-man-pages.sh
+> @@ -21,6 +21,7 @@ compressManPages() {
+>  
+>      # Point symlinks to compressed manpages.
+>      find "$dir"/share/man/ -type l -a '!' -regex '.*\.\(bz2\|gz\)$' -print0 \
+> +        | sort -z
 
-Well, forcing the installation of add-ons to go through Nix-level cofiguration is not, and while still controversial, way less out of character for what is oftten done in Nixpkgs.
-
-(I am not saying that mispredicting the interactions with existing installations is a desirable outcome)
+I thought it wasn't because the eval error mislead me.
