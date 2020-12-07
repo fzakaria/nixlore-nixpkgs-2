@@ -1,35 +1,69 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: 15.2.6 -> 15.2.7
-Date: Mon, 07 Dec 2020 19:04:33 +0000
-Message-ID: <106271.patch.2f91bade9600@nixpkgs.nixlore.dev>
-In-Reply-To: <106271@nixpkgs.nixlore.dev>
-References: <106271@nixpkgs.nixlore.dev>
+Subject: chromedriver hash is incorrect
+Date: Mon, 07 Dec 2020 19:04:53 +0000
+Message-ID: <106272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106271/commits/2f91bade96003be574da92f70bbfcb2379514efb
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106272
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ceph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Installing the `chromedriver` package fails due to a hash mismatch:
+```
+$ nix-env -iA nixos.chromedriver
+installing 'chromedriver-87.0.4280.88'
+these derivations will be built:
+  /nix/store/3qaakg47py0dq6pzvfjaakpbicm4nj1j-chromedriver_linux64.zip.drv
+  /nix/store/q9zb853brn6djydv1bmjr9386j8iqp6p-chromedriver-87.0.4280.88.drv
+building '/nix/store/3qaakg47py0dq6pzvfjaakpbicm4nj1j-chromedriver_linux64.zip.drv'...
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index b75a902681e5..1a43d792ad3e 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -122,10 +122,10 @@ let
-   ]);
-   sitePackages = ceph-python-env.python.sitePackages;
- 
--  version = "15.2.6";
-+  version = "15.2.7";
-   src = fetchurl {
-     url = "http://download.ceph.com/tarballs/ceph-${version}.tar.gz";
--    sha256 = "093pphgqrkrbv3484ayl0vac6a6s53zxa01yad0cbvnx0kyj55hh";
-+    sha256 = "082lpx1rsifjh636zypxy6ccs6nfkcm9azxp5ghvr5mvx9chmyrj";
-   };
- in rec {
-   ceph = stdenv.mkDerivation {
+trying https://chromedriver.storage.googleapis.com/87.0.4280.88/chromedriver_linux64.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 5978k  100 5978k    0     0  4083k      0  0:00:01  0:00:01 --:--:-- 4080k
+hash mismatch in fixed-output derivation '/nix/store/xssshmydphnbbc2hc0r4gmn9ixsf3byx-chromedriver_linux64.zip':
+  wanted: sha256:141mr2jiy3nslwd3s43m4i6plkv9wv5fgi78cn7mz0ac9x6fpcgx
+  got:    sha256:11plh2hs2zpa14ymlbnj92pa58krl28yw4c0s55wk8qsxvzvl02m
+cannot build derivation '/nix/store/q9zb853brn6djydv1bmjr9386j8iqp6p-chromedriver-87.0.4280.88.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/q9zb853brn6djydv1bmjr9386j8iqp6p-chromedriver-87.0.4280.88.drv' failed
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Simply run `nix-env -iA nixos.chromedriver`
+
+**Expected behavior**
+It should build and install successfully.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@cillianderoiste @marsam @primeos 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.12, NixOS, 21.03pre257339.83cbad92d73 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(sumner): `"home-manager"`
+ - channels(root): `"nixos-21.03pre257339.83cbad92d73, nixpkgs-21.03pre251181.dd1b7e377f6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  chromedriver
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106272
