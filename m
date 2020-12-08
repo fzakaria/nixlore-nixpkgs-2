@@ -1,72 +1,139 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evan.stoll@rjginc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vncdo: 0.11.2 -> 0.12.0
-Date: Tue, 08 Dec 2020 20:30:21 +0000
-Message-ID: <106380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vncdo: 0.11.2 -> 0.12.0
+Date: Tue, 08 Dec 2020 20:30:22 +0000
+Message-ID: <106380.patch.2d086a1002fe@nixpkgs.nixlore.dev>
+In-Reply-To: <106380@nixpkgs.nixlore.dev>
+References: <106380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380/commits/2d086a1002fef210aad916e94b7555eef7784aba
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed this in a project that uses vncdotool but it seems we've only supported the Python 2 variant since f8df74be4b4be4e9ddff6292c6600983357fbd54
+* Use pythonPackages instead of python2Packages
 
-Not sure if there are any functional differences or how well it works now, but the project I needed this for did stop complaining about missing imports for `vncdotool` and both Python 2 and Python 3 variants did build successfully.
-
-Tests seemed to work fine with Python 3, but I wasn't able to get them working with Python 2, though I figure that's not too important now that Python 2 is EOL, etc.
-
-`nixpkgs-review` seems to be happy?
-
-`nixpkgs review rev HEAD`
-```
-vncdo/python2-and-3-support [$] ❯ nixpkgs-review rev HEAD
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
-remote: Enumerating objects: 69, done.
-remote: Counting objects: 100% (54/54), done.
-remote: Compressing objects: 100% (13/13), done.
-remote: Total 30 (delta 22), reused 18 (delta 14), pack-reused 0
-Unpacking objects: 100% (30/30), 3.39 KiB | 267.00 KiB/s, done.
-From https://github.com/NixOS/nixpkgs
-   3c535791c86..4a7bcab1d0a  master     -> refs/nixpkgs-review/0
-$ git worktree add /home/evanjs/.cache/nixpkgs-review/rev-02860258e93460653967450b38fc6750f85b6ae1/nixpkgs 4a7bcab1d0a61d69688156376d5cdb38d81edff2
-Preparing worktree (detached HEAD 4a7bcab1d0a)
-Updating files: 100% (23482/23482), done.
-HEAD is now at 4a7bcab1d0a flask-appbuilder: fix flask-babel dep
-$ nix-env -f /home/evanjs/.cache/nixpkgs-review/rev-02860258e93460653967450b38fc6750f85b6ae1/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit 02860258e93460653967450b38fc6750f85b6ae1
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /home/evanjs/.cache/nixpkgs-review/rev-02860258e93460653967450b38fc6750f85b6ae1/nixpkgs -qaP --xml --out-path --show-trace --meta
-3 packages added:
-python37Packages.vncdo (init at 0.12.0) python38Packages.vncdo (init at 0.12.0) python39Packages.vncdo (init at 0.12.0)
-
-1 package updated:
-vncdo (0.11.2 → 0.12.0)
-
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/evanjs/.cache/nixpkgs-review/rev-02860258e93460653967450b38fc6750f85b6ae1/build.nix
-3 packages built:
-python37Packages.vncdo vncdo python39Packages.vncdo
-
-$ nix-shell /home/evanjs/.cache/nixpkgs-review/rev-02860258e93460653967450b38fc6750f85b6ae1/shell.nix
-these 4 paths will be fetched (0.51 MiB download, 2.47 MiB unpacked):
-  /nix/store/63fv8bz35y6nkyif07mym7646n6qk4ns-bash-interactive-4.4-p23-dev
-  /nix/store/82lxhlys1kvkvk9xlf8qd3ri6lwa43d3-bash-interactive-4.4-p23-info
-  /nix/store/ab516d4hzp1z7nq8wqq3igzgagmnrc8j-bash-interactive-4.4-p23-doc
-  /nix/store/l5pjvli9ln63yvnib9cmwvnq53sg5rby-bash-interactive-4.4-p23-man
-copying path '/nix/store/ab516d4hzp1z7nq8wqq3igzgagmnrc8j-bash-interactive-4.4-p23-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/82lxhlys1kvkvk9xlf8qd3ri6lwa43d3-bash-interactive-4.4-p23-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/l5pjvli9ln63yvnib9cmwvnq53sg5rby-bash-interactive-4.4-p23-man' from 'https://cache.nixos.org'...
-copying path '/nix/store/63fv8bz35y6nkyif07mym7646n6qk4ns-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
-```
-###### Things done
-* Use `pythonPackages` instead of `python2Packages`
-
-* Add `vncdo` to `top-level/python-packages` so the library can be used by
+* Add vncdo to top-level/python-packages so the library can be used by
 other Python programs
-* Use `toPythonApplication` for vnc in `top-level/all-packages`
+* Use toPythonApplication for vnc in top-level/all-packages
 * run tests if using Python 3+
-
+* move expression to development/python-modules
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106380
-base-commit: 253de1fcdb3b82a74a0bf128a7ae2a7b2fed0932
+ .../python-modules/vncdo/default.nix          | 38 +++++++++++++++++++
+ pkgs/tools/admin/vncdo/default.nix            | 33 ----------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 41 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/python-modules/vncdo/default.nix
+ delete mode 100644 pkgs/tools/admin/vncdo/default.nix
+
+diff --git a/pkgs/development/python-modules/vncdo/default.nix b/pkgs/development/python-modules/vncdo/default.nix
+new file mode 100644
+index 000000000000..ffc01906f459
+--- /dev/null
++++ b/pkgs/development/python-modules/vncdo/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub
++, buildPythonPackage, isPy27
++, pillow
++, twisted
++, pexpect
++, nose
++, ptyprocess
++}:
++buildPythonPackage rec {
++  pname = "vncdo";
++  version = "0.12.0";
++
++  src = fetchFromGitHub {
++    owner = "sibson";
++    repo = "vncdotool";
++    rev = "v${version}";
++    sha256 = "0h3ccr8zi7xpgn6hz43x1045x5l4bhha7py8x00g8bv6gaqlbwxn";
++  };
++
++  propagatedBuildInputs = [
++    pillow
++    twisted
++    pexpect
++    nose
++    ptyprocess
++  ];
++
++  doCheck = !isPy27;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/sibson/vncdotool";
++    description = "A command line VNC client and python library";
++    license = licenses.mit;
++    maintainers = with maintainers; [ elitak ];
++    platforms = with platforms; linux ++ darwin;
++  };
++
++}
+diff --git a/pkgs/tools/admin/vncdo/default.nix b/pkgs/tools/admin/vncdo/default.nix
+deleted file mode 100644
+index 5ca633a944b2..000000000000
+--- a/pkgs/tools/admin/vncdo/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ stdenv, fetchFromGitHub
+-, python2Packages
+-}:
+-python2Packages.buildPythonPackage {
+-  pname = "vncdo";
+-  version = "0.11.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "sibson";
+-    repo = "vncdotool";
+-    rev = "5c03a82dcb5a3bd9e8f741f8a8d0c1ce082f2834";
+-    sha256 = "0k03b09ipsz8vp362x7sx7z68mxgqw9qzvkii2f8j9vx2y79rjsh";
+-  };
+-
+-  propagatedBuildInputs = with python2Packages; [
+-    pillow
+-    twisted
+-    pexpect
+-    nose
+-    ptyprocess
+-  ];
+-
+-  doCheck = false;
+-
+-  meta = with stdenv.lib; {
+-    homepage = "https://github.com/sibson/vncdotool";
+-    description = "A command line VNC client and python library";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ elitak ];
+-    platforms = with platforms; linux ++ darwin;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e198d3ca5d16..3e0572a4cf49 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8340,7 +8340,7 @@ in
+ 
+   vmtouch = callPackage ../tools/misc/vmtouch { };
+ 
+-  vncdo = callPackage ../tools/admin/vncdo { };
++  vncdo = with python3Packages; toPythonApplication vncdo;
+ 
+   volumeicon = callPackage ../tools/audio/volumeicon { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a316cc2ce91c..a6d4843e972f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7690,6 +7690,8 @@ in {
+ 
+   vmprof = callPackage ../development/python-modules/vmprof { };
+ 
++  vncdo = callPackage ../development/python-modules/vncdo { };
++
+   vobject = callPackage ../development/python-modules/vobject { };
+ 
+   voluptuous = callPackage ../development/python-modules/voluptuous { };
