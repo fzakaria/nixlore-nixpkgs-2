@@ -1,67 +1,69 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "Kovacsics Robert" <rmk35@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] improve things shellcheck complains about
-Date: Tue, 08 Dec 2020 04:41:38 +0000
-Message-ID: <106321.patch.05fa0f1a2ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] guile: setup hook, use compiled files
+Date: Tue, 08 Dec 2020 04:41:39 +0000
+Message-ID: <106321.patch.612ec252564d@nixpkgs.nixlore.dev>
 In-Reply-To: <106321@nixpkgs.nixlore.dev>
 References: <106321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/05fa0f1a2ec5ad455e16a72bdb304f7c0e098b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/612ec252564dd38bc29fb99e0cdfb042001d7dfa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Often packages install the compiled files to
+`$(libdir)/guile/$(GUILE_EFFECTIVE_VERSION)/ccache` (e.g. see
+guile-opengl). This path is not explicitly given in the info page, but
+is used in a couple of places, and is also part of `%load-compiled-path`
+variable in guile (for `"${guile}/lib/guile/2.2/ccache`).
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index f51f016c334d..49e84f84ceb3 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -57,7 +57,6 @@ populateCacheWithRecursiveDeps() {
-     local so found foundso
-     for so in "${autoPatchelfCachedDeps[@]}"; do
-         for found in $(getDepsFromSo "$so"); do
--            local libdir="${found%/*}"
-             local base="${found##*/}"
-             local soname="${base%.so*}"
-             for foundso in "${found%/*}/$soname".so*; do
-@@ -113,7 +112,8 @@ findDependency() {
- autoPatchelfFile() {
-     local dep rpath="" toPatch="$1"
+Similarly, the site-ccache is also part of `%load-compiled-path` in
+guile.
+---
+ pkgs/development/interpreters/guile/setup-hook-2.0.sh | 10 ++++++++++
+ pkgs/development/interpreters/guile/setup-hook-2.2.sh | 10 ++++++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/pkgs/development/interpreters/guile/setup-hook-2.0.sh b/pkgs/development/interpreters/guile/setup-hook-2.0.sh
+index 6bb3910aaff4..288f7e242f98 100644
+--- a/pkgs/development/interpreters/guile/setup-hook-2.0.sh
++++ b/pkgs/development/interpreters/guile/setup-hook-2.0.sh
+@@ -8,6 +8,16 @@ addGuileLibPath () {
+         export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
+         export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site"
+     fi
++
++    if test -d "$1/lib/guile/2.0/ccache"
++    then
++        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.0/ccache"
++    fi
++
++    if test -d "$1/lib/guile/2.0/site-ccache"
++    then
++        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.0/site-ccache"
++    fi
+ }
  
--    local interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
-+    local interpreter
-+    interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
-     if isExecutable "$toPatch"; then
-         runPatchelf --set-interpreter "$interpreter" "$toPatch"
-         if [ -n "$runtimeDependencies" ]; then
-@@ -129,7 +129,8 @@ autoPatchelfFile() {
-     # clear the RPATH first.
-     runPatchelf --remove-rpath "$toPatch"
+ addEnvHooks "$hostOffset" addGuileLibPath
+diff --git a/pkgs/development/interpreters/guile/setup-hook-2.2.sh b/pkgs/development/interpreters/guile/setup-hook-2.2.sh
+index 4b3541fcc7f0..1430dbe07205 100644
+--- a/pkgs/development/interpreters/guile/setup-hook-2.2.sh
++++ b/pkgs/development/interpreters/guile/setup-hook-2.2.sh
+@@ -8,6 +8,16 @@ addGuileLibPath () {
+         export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
+         export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site"
+     fi
++
++    if test -d "$1/lib/guile/2.2/ccache"
++    then
++        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.2/ccache"
++    fi
++
++    if test -d "$1/lib/guile/2.2/site-ccache"
++    then
++        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.2/site-ccache"
++    fi
+ }
  
--    local missing="$(
-+    local missing
-+    missing="$(
-         ldd "$toPatch" 2> /dev/null | \
-             sed -n -e 's/^[\t ]*\([^ ]\+\) => not found.*/\1/p'
-     )"
-@@ -137,7 +138,6 @@ autoPatchelfFile() {
-     # This ensures that we get the output of all missing dependencies instead
-     # of failing at the first one, because it's more useful when working on a
-     # new package where you don't yet know its dependencies.
--    local -i depNotFound=0
- 
-     for dep in $missing; do
-         echo -n "  $dep -> " >&2
-@@ -220,7 +220,7 @@ autoPatchelf() {
-       # Jump file if patchelf is unable to parse it
-       # Some programs contain binary blobs for testing,
-       # which are identified as ELF but fail to be parsed by patchelf
--      patchelf $file || continue
-+      patchelf "$file" || continue
-       autoPatchelfFile "$file"
-     done < <(find "$@" ${norecurse:+-maxdepth 1} -type f -print0)
- 
+ addEnvHooks "$hostOffset" addGuileLibPath
