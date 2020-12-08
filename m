@@ -1,19 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kore:_3.3.1_=E2=86=92_4.0.1?=
-Date: Tue, 08 Dec 2020 04:11:05 +0000
-Message-ID: <106158.c740362766@nixpkgs.nixlore.dev>
-In-Reply-To: <106158@nixpkgs.nixlore.dev>
-References: <106158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: 1.18.1 -> 1.18.2
+Date: Tue, 08 Dec 2020 04:11:16 +0000
+Message-ID: <106124.r546731508@nixpkgs.nixlore.dev>
+In-Reply-To: <106124@nixpkgs.nixlore.dev>
+References: <106124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106158#issuecomment-740362766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106124#pullrequestreview-546731508
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- kore
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
