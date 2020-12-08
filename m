@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidcheck: refactor `postInstall` to install all extras
-Date: Tue, 08 Dec 2020 23:46:19 +0000
-Message-ID: <106376.r547727751@nixpkgs.nixlore.dev>
-In-Reply-To: <106376@nixpkgs.nixlore.dev>
-References: <106376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mskelton.one-dark-theme: init at 1.7.2
+Date: Tue, 08 Dec 2020 23:46:38 +0000
+Message-ID: <106398.c741251878@nixpkgs.nixlore.dev>
+In-Reply-To: <106398@nixpkgs.nixlore.dev>
+References: <106398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106376#pullrequestreview-547727751
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106398#issuecomment-741251878
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 106398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.mskelton.one-dark-theme
