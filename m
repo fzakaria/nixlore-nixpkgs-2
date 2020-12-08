@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] ocamlPackages.eliom: 6.12.1 -> 6.12.4
-Date: Tue, 08 Dec 2020 04:41:48 +0000
-Message-ID: <106321.patch.fe0e6737df38@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] elementary-planner: 2.5.4 -> 2.5.7
+Date: Tue, 08 Dec 2020 04:41:49 +0000
+Message-ID: <106321.patch.3fef582e8a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <106321@nixpkgs.nixlore.dev>
 References: <106321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/fe0e6737df38bbe5c2bdbd7961de02d24cd84f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/3fef582e8a9a599c96215c699a6777aa27d06d3b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/eliom/default.nix | 4 ++--
+ pkgs/applications/office/elementary-planner/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
-index 4734d83d55f7..de2955e57c92 100644
---- a/pkgs/development/ocaml-modules/eliom/default.nix
-+++ b/pkgs/development/ocaml-modules/eliom/default.nix
-@@ -14,11 +14,11 @@ else
- stdenv.mkDerivation rec
- {
-   pname = "eliom";
--  version = "6.12.1";
-+  version = "6.12.4";
+diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
+index 671613ddd32e..acade32d744d 100644
+--- a/pkgs/applications/office/elementary-planner/default.nix
++++ b/pkgs/applications/office/elementary-planner/default.nix
+@@ -21,13 +21,13 @@
  
-   src = fetchzip {
-     url = "https://github.com/ocsigen/eliom/archive/${version}.tar.gz";
--    sha256 = "04c1sz113015gyhj3w7flw7l4bv0v50q6n04kk8dybcravzy2xgx";
-+    sha256 = "00m6v2k4mg8705dy41934lznl6gj91i6dk7p1nkaccm51nna25kz";
+ stdenv.mkDerivation rec {
+   pname = "elementary-planner";
+-  version = "2.5.4";
++  version = "2.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "alainm23";
+     repo = "planner";
+     rev = version;
+-    sha256 = "0q5zmjh0d1mapgqb2a38spss280jkkc2n835kc7grzvs9jgq1k1k";
++    sha256 = "0s2f9q7i31c2splflfnaiqviwnxbsp2zvibr70xafhbhnkmzlrsk";
    };
  
-   buildInputs = [ ocaml which findlib js_of_ocaml-ocamlbuild js_of_ocaml-ppx_deriving_json opaline
+   nativeBuildInputs = [
