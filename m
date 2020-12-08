@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_4.12.0~?= =?utf-8?q?=CE=B11_=E2=86=92_4.12.0~=CE=B12?=
-Date: Tue, 08 Dec 2020 15:37:43 +0000
-Message-ID: <105664.merged.1607441863@nixpkgs.nixlore.dev>
-In-Reply-To: <105664@nixpkgs.nixlore.dev>
-References: <105664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] libass: 0.14.0 -> 0.15.0
+Date: Tue, 08 Dec 2020 16:52:37 +0000
+Message-ID: <105597.merged.1607446357@nixpkgs.nixlore.dev>
+In-Reply-To: <105597@nixpkgs.nixlore.dev>
+References: <105597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105664
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105597
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4a7c4268b2f6a4382bdd5e17265c7df145139f0.
+Merged into staging-20.09 as 5969999341d268b8f9a7b8aeed9d45f97997cf5b.
