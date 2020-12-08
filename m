@@ -1,41 +1,25 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gdk-pixbuf:_2.42.0_=E2=86=92_2.42.2?=
-Date: Tue, 08 Dec 2020 00:24:40 +0000
-Message-ID: <106302.patch.3141ee4b6ed0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk-pixbuf:_2.42.0_=E2=86=92_2.42.2?=
+Date: Tue, 08 Dec 2020 00:29:11 +0000
+Message-ID: <106302.c740266537@nixpkgs.nixlore.dev>
 In-Reply-To: <106302@nixpkgs.nixlore.dev>
 References: <106302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106302/commits/3141ee4b6ed0c3142d33ddbb03c9e8395fefc945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106302#issuecomment-740266537
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-29385
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.2.news) look okay:
 
-https://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.2.news
----
- pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 2d6fae915f8c..f95818b399c9 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gdk-pixbuf";
--  version = "2.42.0";
-+  version = "2.42.2";
- 
-   outputs = [ "out" "dev" "man" "devdoc" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1ixfmmamgv67is7snzighfr7c9y2maq3q4a075xdq0d9s4w16i3k";
-+    sha256 = "05ggmzwvrxq9w4zcvmrnnd6qplsmb4n95lj4q607c7arzlf6mil3";
-   };
- 
-   patches = [
+> 2.42.2 (stable)
+> ===
+> 
+>  - Requre Meson 0.55.3
+>  - Improve the PNG save operation
+>  - Fix leak in the error path of the XPM loader
+>  - Fix loading GIF without a GCE rendering color 0 [Robert Ancell, [#162](https://gitlab.gnome.org/GNOME/gdk-pixbuf/issues/162)]
+>  - Fix invalid LZW codes in the GIF loader [Robert Ancell, [#164](https://gitlab.gnome.org/GNOME/gdk-pixbuf/issues/164), CVE-2020-29385]
+>
