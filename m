@@ -1,52 +1,104 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] xorg.xrandr: 1.5.0 -> 1.5.1
-Date: Tue, 08 Dec 2020 04:42:45 +0000
-Message-ID: <106321.patch.88fcd687d0de@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] libcap: fix static build
+Date: Tue, 08 Dec 2020 04:42:46 +0000
+Message-ID: <106321.patch.4fe23ed6cae5@nixpkgs.nixlore.dev>
 In-Reply-To: <106321@nixpkgs.nixlore.dev>
 References: <106321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/88fcd687d0defd1aee87733780667a7de6c3c3e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/4fe23ed6cae572b295d0595ad4a4b39021a1468a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2019-August/003018.html
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+This makes the build correct when cap==null
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 27a2b47387ff..42b2c69f688e 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2744,11 +2744,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
+It also patches the Makefiles so that shared libraries aren't built during the install phase
+---
+ pkgs/os-specific/linux/libcap/default.nix     | 12 ++++++----
+ .../linux/libcap/no-shared-lib.patch          | 22 +++++++++++++++++++
+ pkgs/top-level/static.nix                     |  2 ++
+ 3 files changed, 32 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/libcap/no-shared-lib.patch
+
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index 7931e35a8441..713c4b5d13d9 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, buildPackages, fetchurl, attr, perl, pam }:
++{ stdenv, lib, buildPackages, fetchurl, attr, perl, pam
++, static ? stdenv.targetPlatform.isStatic }:
  
-   xrandr = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, xorgproto, libXrandr, libXrender }: stdenv.mkDerivation {
--    name = "xrandr-1.5.0";
-+    name = "xrandr-1.5.1";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/app/xrandr-1.5.0.tar.bz2";
--      sha256 = "1kaih7rmzxr1vp5a5zzjhm5x7dn9mckya088sqqw026pskhx9ky1";
-+      url = "mirror://xorg/individual/app/xrandr-1.5.1.tar.xz";
-+      sha256 = "0ql75s1n3dm2m3g1ilb9l6hqh15r0v709bgghpwazy3jknpnvivv";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index d4773075a251..4fc3f3304e13 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -61,7 +61,7 @@ mirror://xorg/individual/app/xmodmap-1.0.10.tar.bz2
- mirror://xorg/individual/app/xmore-1.0.3.tar.bz2
- mirror://xorg/individual/app/xpr-1.0.5.tar.bz2
- mirror://xorg/individual/app/xprop-1.2.5.tar.bz2
--mirror://xorg/individual/app/xrandr-1.5.0.tar.bz2
-+mirror://xorg/individual/app/xrandr-1.5.1.tar.xz
- mirror://xorg/individual/app/xrdb-1.2.0.tar.bz2
- mirror://xorg/individual/app/xrefresh-1.0.6.tar.bz2
- mirror://xorg/individual/app/xset-1.2.4.tar.bz2
+ stdenv.mkDerivation rec {
+   pname = "libcap";
+@@ -9,7 +10,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1qf80lifygbnxwvqjf8jz5j24n6fqqx4ixnkbf76xs2vrmcq664j";
+   };
+ 
+-  outputs = [ "out" "dev" "lib" "man" "doc" "pam" ];
++  patches = lib.optional static ./no-shared-lib.patch;
++
++  outputs = [ "out" "dev" "lib" "man" "doc" ]
++    ++ lib.optional (pam != null) "pam";
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ perl ];
+@@ -20,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "lib=lib"
+-    "PAM_CAP=yes"
++    "PAM_CAP=${if pam == null then "no" else "yes"}"
+     "BUILD_CC=$(CC_FOR_BUILD)"
+     "CC:=$(CC)"
+   ];
+@@ -44,7 +48,7 @@ stdenv.mkDerivation rec {
+   installFlags = [ "RAISE_SETFCAP=no" ];
+ 
+   postInstall = ''
+-    rm "$lib"/lib/*.a
++    ${lib.optionalString (!static) ''rm "$lib"/lib/*.a''}
+     mkdir -p "$doc/share/doc/${pname}-${version}"
+     cp License "$doc/share/doc/${pname}-${version}/"
+   '' + stdenv.lib.optionalString (pam != null) ''
+diff --git a/pkgs/os-specific/linux/libcap/no-shared-lib.patch b/pkgs/os-specific/linux/libcap/no-shared-lib.patch
+new file mode 100644
+index 000000000000..73dc7de063d4
+--- /dev/null
++++ b/pkgs/os-specific/linux/libcap/no-shared-lib.patch
+@@ -0,0 +1,22 @@
++diff --git a/libcap/Makefile b/libcap/Makefile
++index de6a28d..7e4d8ac 100644
++--- a/libcap/Makefile
+++++ b/libcap/Makefile
++@@ -22,7 +22,7 @@ MAJLIBNAME=$(LIBNAME).$(VERSION)
++ MINLIBNAME=$(MAJLIBNAME).$(MINOR)
++ GPERF_OUTPUT = _caps_output.gperf
++ 
++-all: $(MINLIBNAME) $(STACAPLIBNAME) pcs $(STAPSXLIBNAME)
+++all: $(STACAPLIBNAME) pcs $(STAPSXLIBNAME)
++ 
++ pcs: libcap.pc libpsx.pc
++ 
++@@ -93,7 +93,7 @@ cap_test: cap_test.c libcap.h
++ test: cap_test
++ 	./cap_test
++ 
++-install: install-static install-shared
+++install: install-static
++ 
++ install-static: install-static-cap install-static-psx
++ 
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index b3851ba20f09..7fb5aef5f1c5 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -314,4 +314,6 @@ in {
+       configureFlags = attrs.configureFlags ++ [ "--disable-shared" ];
+     });
+   });
++
++  libcap = super.libcap.override { pam = null; };
+ }
