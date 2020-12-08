@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.caffeine: 2020-03-13 -> 37
-Date: Tue, 08 Dec 2020 04:13:03 +0000
-Message-ID: <106254.merged.1607400783@nixpkgs.nixlore.dev>
-In-Reply-To: <106254@nixpkgs.nixlore.dev>
-References: <106254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.poetry: Apply patch to fix failing tests
+Date: Tue, 08 Dec 2020 04:13:20 +0000
+Message-ID: <106292.merged.1607400800@nixpkgs.nixlore.dev>
+In-Reply-To: <106292@nixpkgs.nixlore.dev>
+References: <106292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106292
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 224023d4e7b76b207246bc25028e47a052c68bac.
+Merged into master as 908896c273074263f646523437ab49f852cdf45a.
