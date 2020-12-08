@@ -1,15 +1,23 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: 1.4.0 -> 1.4.2
-Date: Tue, 08 Dec 2020 02:48:04 +0000
-Message-ID: <106298.merged.1607395684@nixpkgs.nixlore.dev>
-In-Reply-To: <106298@nixpkgs.nixlore.dev>
-References: <106298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbgopy: 0.1.1 -> 0.2.0
+Date: Tue, 08 Dec 2020 02:48:19 +0000
+Message-ID: <106312.r546704618@nixpkgs.nixlore.dev>
+In-Reply-To: <106312@nixpkgs.nixlore.dev>
+References: <106312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106298
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106312#pullrequestreview-546704618
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06ed343227fd8dda7d3cb759913458f5d12ed376.
+Approved.
+
+Result of `nixpkgs-review pr 106312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pbgopy
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
