@@ -1,31 +1,41 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.serayuzgur.crates: init at 0.5.3
-Date: Tue, 08 Dec 2020 23:26:29 +0000
-Message-ID: <106397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.serayuzgur.crates: init at 0.5.3
+Date: Tue, 08 Dec 2020 23:26:30 +0000
+Message-ID: <106397.patch.fe94a5745e42@nixpkgs.nixlore.dev>
+In-Reply-To: <106397@nixpkgs.nixlore.dev>
+References: <106397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106397/commits/fe94a5745e42398b2f6c39e89fc8016b24822c28
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106397
-base-commit: 90e7feef795073eb3c11bfd5aab43583c41c2c92
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index b80fcb25a855..19ee7391423e 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -214,6 +214,18 @@ let
+         };
+       };
+ 
++      serayuzgur.crates = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "crates";
++          publisher = "serayuzgur";
++          version = "0.5.3";
++          sha256 = "1xk7ayv590hsm3scqpyh6962kvgdlinnpkx0vapr7vs4y08dx72f";
++        };
++        meta = {
++          license = stdenv.lib.licenses.mit;
++        };
++      };
++
+       skyapps.fish-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "fish-vscode";
