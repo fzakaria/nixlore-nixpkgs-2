@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into staging-next
-Date: Tue, 08 Dec 2020 04:43:12 +0000
-Message-ID: <106321.patch.43f457500895@nixpkgs.nixlore.dev>
-In-Reply-To: <106321@nixpkgs.nixlore.dev>
-References: <106321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kore:_3.3.1_=E2=86=92_4.0.1?=
+Date: Tue, 08 Dec 2020 04:48:08 +0000
+Message-ID: <106158.c740372990@nixpkgs.nixlore.dev>
+In-Reply-To: <106158@nixpkgs.nixlore.dev>
+References: <106158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/43f457500895f2cfe8de7db1e0de4acd8debf3af
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106158#issuecomment-740372990
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 43f457500895f2cfe8de7db1e0de4acd8debf3af is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 106158` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kore
