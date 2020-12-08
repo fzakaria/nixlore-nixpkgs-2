@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nscd: start in early boot
-Date: Tue, 08 Dec 2020 09:41:31 +0000
-Message-ID: <106336.rc538184485@nixpkgs.nixlore.dev>
-In-Reply-To: <106336.patch.18b07c43043f@nixpkgs.nixlore.dev>
-References: <106336@nixpkgs.nixlore.dev> <106336.patch.18b07c43043f@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2020 09:42:11 +0000
+Message-ID: <106336.rc538185151@nixpkgs.nixlore.dev>
+In-Reply-To: <106336.rc538184485@nixpkgs.nixlore.dev>
+References: <106336@nixpkgs.nixlore.dev> <106336.rc538184485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106336#discussion_r538184485
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106336#discussion_r538185151
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        wantedBy = [
 > +          "sysinit.target" "nss-lookup.target" "nss-user-lookup.target"
 
-@arianvp  do we even need "nss-lookup.target" "nss-user-lookup.target"?
-
-```suggestion
-          "sysinit.target"
-```
+ I think we can drop them now.   as `sysinit.target` definitely is earlier than both those units
