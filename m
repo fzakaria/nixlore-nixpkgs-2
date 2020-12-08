@@ -1,104 +1,35 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "tsmanner" <tsmanner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.9.12 -> 5.9.13
-Date: Tue, 08 Dec 2020 19:12:56 +0000
-Message-ID: <106349.c740877044@nixpkgs.nixlore.dev>
-In-Reply-To: <106349@nixpkgs.nixlore.dev>
-References: <106349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rapidcheck: refactor `postInstall` to install all extras
+Date: Tue, 08 Dec 2020 19:14:20 +0000
+Message-ID: <106376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106349#issuecomment-740877044
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106376
+X-GitHub-Login: tsmanner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+RapidCheck's extras were not accessible through the package, with the exception of boost_test, which was being copied directly into the core include directory.  [RapidTest's documentation](https://github.com/emil-e/rapidcheck/blob/master/doc/boost_test.md#usage) for that module says to add the `extras/boost_test/include` directory to your include path, but the nixpkgs derivation for it puts the file in `$out/include/rapidtest`.
 
-  8 packages marked as broken and skipped:
+> This support is available through the `extras/boost_test` module. You can either directly add the `extras/boost_test/include` directory to your include path or link against the `rapidcheck_boost_test` target in your `CMakeLists.txt`. You can then simply `#include <rapidcheck/boost_test.h>`. Note that `rapidcheck/boost_test.h` needs to be included after any Boost Test headers.
 
-- linuxPackages_zen.ixgbevf
-- linuxPackages_zen.lttng-modules
-- linuxPackages_zen.ndiswrapper
-- linuxPackages_zen.nvidia_x11_legacy304
-- linuxPackages_zen.phc-intel
-- linuxPackages_zen.rtl8723bs
-- linuxPackages_zen.sch_cake
-- linuxPackages_zen.tbs
+This commit replaces the copy of that one header with an `rsync` of all files, except `CMakeLists.txt`s, from `$src/extras` into `$out/extras` so that the output path matches what the rapidtest documentation expects.  Accessing all extras is now possible by adding `"${pkgs.rapidtest}/extras/<extra>/include"` to your list of include paths.
 
-  18 packages failed to build:
+###### Things done
 
-- linuxPackages_zen.amdgpu-pro
-- linuxPackages_zen.anbox
-- linuxPackages_zen.broadcom_sta
-- linuxPackages_zen.chipsec
-- linuxPackages_zen.cryptodev
-- linuxPackages_zen.dpdk
-- linuxPackages_zen.ena
-- linuxPackages_zen.evdi
-- linuxPackages_zen.mwprocapture
-- linuxPackages_zen.mxu11x0
-- linuxPackages_zen.nvidia_x11_legacy340
-- linuxPackages_zen.nvidia_x11_legacy390
-- linuxPackages_zen.nvidia_x11_vulkan_beta
-- linuxPackages_zen.oci-seccomp-bpf-hook
-- linuxPackages_zen.rtl8814au
-- linuxPackages_zen.rtl8821au
-- linuxPackages_zen.rtl88xxau-aircrack
-- linuxPackages_zen.rtlwifi_new
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  54 packages built:
-
-- linuxPackages_zen.acpi_call
-- linuxPackages_zen.akvcam
-- linuxPackages_zen.asus-wmi-sensors
-- linuxPackages_zen.batman_adv
-- linuxPackages_zen.bbswitch
-- linuxPackages_zen.bcc
-- linuxPackages_zen.bpftrace
-- linuxPackages_zen.can-isotp
-- linuxPackages_zen.cpupower
-- linuxPackages_zen.ddcci-driver
-- linuxPackages_zen.digimend
-- linuxPackages_zen.facetimehd
-- linuxPackages_zen.fwts-efi-runtime
-- linuxPackages_zen.gcadapter-oc-kmod
-- linuxPackages_zen.hyperv-daemons
-- linuxPackages_zen.intel-speed-select
-- linuxPackages_zen.it87
-- linuxPackages_zen.jool
-- linux_zen (linuxPackages_zen.kernel)
-- linuxPackages_zen.mba6x_bl
-- linuxPackages_zen.netatop
-- linuxPackages_zen.nvidia_x11 (linuxPackages_zen.nvidia_x11_beta)
-- linuxPackages_zen.nvidiabl
-- linuxPackages_zen.openafs (linuxPackages_zen.openafs_1_8)
-- linuxPackages_zen.openafs_1_9
-- linuxPackages_zen.openrazer
-- linuxPackages_zen.perf
-- linuxPackages_zen.ply
-- linuxPackages_zen.r8125
-- linuxPackages_zen.r8168
-- linuxPackages_zen.rtl8192eu
-- linuxPackages_zen.rtl8812au
-- linuxPackages_zen.rtl8821ce
-- linuxPackages_zen.rtl8821cu
-- linuxPackages_zen.rtl88x2bu
-- linuxPackages_zen.sysdig
-- linuxPackages_zen.system76
-- linuxPackages_zen.system76-acpi
-- linuxPackages_zen.system76-io
-- linuxPackages_zen.systemtap
-- linuxPackages_zen.tmon
-- linuxPackages_zen.tp_smapi
-- linuxPackages_zen.turbostat
-- linuxPackages_zen.tuxedo-keyboard
-- linuxPackages_zen.usbip
-- linuxPackages_zen.v4l2loopback
-- linuxPackages_zen.v86d
-- linuxPackages_zen.vhba
-- linuxPackages_zen.virtualbox
-- linuxPackages_zen.virtualboxGuestAdditions
-- linuxPackages_zen.x86_energy_perf_policy
-- linuxPackages_zen.xpadneo
-- linuxPackages_zen.zenpower
-- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable ,linuxPackages_zen.zfsUnstable)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106376
+base-commit: 43fbe068192b740b291587f4783c1fe4d6c2ca8f
