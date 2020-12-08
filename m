@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual section on Cleaning the Nix Store is missing useful info
-Date: Tue, 08 Dec 2020 09:06:56 +0000
-Message-ID: <89998.c740487644@nixpkgs.nixlore.dev>
-In-Reply-To: <89998@nixpkgs.nixlore.dev>
-References: <89998@nixpkgs.nixlore.dev>
+Subject: Re: Crash when running as a guest on VirtualBox, after laptop lid reopen
+Date: Tue, 08 Dec 2020 10:07:06 +0000
+Message-ID: <90044.c740521832@nixpkgs.nixlore.dev>
+In-Reply-To: <90044@nixpkgs.nixlore.dev>
+References: <90044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89998#issuecomment-740487644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90044#issuecomment-740521832
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
