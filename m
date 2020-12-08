@@ -1,29 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apk-tools: Mark broken on darwin
-Date: Tue, 08 Dec 2020 11:24:54 +0000
-Message-ID: <106342.patch.b675bbbc5396@nixpkgs.nixlore.dev>
-In-Reply-To: <106342@nixpkgs.nixlore.dev>
-References: <106342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llfuse: 1.3.6 -> 1.3.8-2020-12-04
+Date: Tue, 08 Dec 2020 11:45:51 +0000
+Message-ID: <106337.c740571286@nixpkgs.nixlore.dev>
+In-Reply-To: <106337@nixpkgs.nixlore.dev>
+References: <106337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106342/commits/b675bbbc539631fdd9001935700f05548836d4c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106337#issuecomment-740571286
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/apk-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@bachp sorry, I missed that one while I was working on this one.
 
-diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
-index 33c08636e44d..c1141362f820 100644
---- a/pkgs/tools/package-management/apk-tools/default.nix
-+++ b/pkgs/tools/package-management/apk-tools/default.nix
-@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ qyliss ];
-     license = licenses.gpl2;
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin;
-   };
- }
+#106279 seems cleaner: instead of building from source it's patching only the test issue. Closing this.
