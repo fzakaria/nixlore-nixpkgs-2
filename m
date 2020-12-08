@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctrlr: init at 6.0.36
-Date: Mon, 07 Dec 2020 23:37:40 +0000
-Message-ID: <105047.closed.1607384260@nixpkgs.nixlore.dev>
-In-Reply-To: <105047@nixpkgs.nixlore.dev>
-References: <105047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krew: init at 0.4.0
+Date: Tue, 08 Dec 2020 01:11:11 +0000
+Message-ID: <104910.c740286154@nixpkgs.nixlore.dev>
+In-Reply-To: <104910@nixpkgs.nixlore.dev>
+References: <104910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104910#issuecomment-740286154
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 104910` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- krew
