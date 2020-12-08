@@ -1,36 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_steamPackages.steam-runtime:_0.20200720.0_=E2=86=92?= =?utf-8?q?_0.20201203.1?=
-Date: Tue, 08 Dec 2020 23:02:06 +0000
-Message-ID: <106393.patch.b31e345ea76a@nixpkgs.nixlore.dev>
-In-Reply-To: <106393@nixpkgs.nixlore.dev>
-References: <106393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.tamasfe.even-better-toml: init at 0.9.3
+Date: Tue, 08 Dec 2020 23:03:05 +0000
+Message-ID: <106394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106393/commits/b31e345ea76a4c65bec48ad9d3feb0b57124a71c
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106394
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
-index 19ee34f5ca4b..69e222ab0d66 100644
---- a/pkgs/games/steam/runtime.nix
-+++ b/pkgs/games/steam/runtime.nix
-@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
- 
-   pname = "steam-runtime";
-   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
--  version = "0.20200720.0";
-+  version = "0.20201203.1";
- 
-   src = fetchurl {
-     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
--    sha256 = "03qdlr1xk84jb4c60ilis00vjhj70bxc0bbgk5g5b1883l2frljd";
-+    sha256 = "sha256-hOHfMi0x3K82XM3m/JmGYbVk5RvuHG+m275eAC0MoQc=";
-     name = "scout-runtime-${version}.tar.gz";
-   };
- 
+Even better toml is a vscode extension that provides support for toml files.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106394
+base-commit: 3dd316723dcf77f1e45a0b0806e93384d18c309a
