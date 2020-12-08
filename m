@@ -1,42 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kneitinger" <kneitinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 6.0.1 -> 6.0.2
-Date: Tue, 08 Dec 2020 07:48:47 +0000
-Message-ID: <106328.patch.7a5572b75977@nixpkgs.nixlore.dev>
-In-Reply-To: <106328@nixpkgs.nixlore.dev>
-References: <106328@nixpkgs.nixlore.dev>
+Subject: coin3d 4.0.0 no longer builds on nixos-unstable
+Date: Tue, 08 Dec 2020 08:19:26 +0000
+Message-ID: <106329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106328/commits/7a5572b75977ea7c0799131eb1c5251a838831c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106329
+X-GitHub-Login: kneitinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/topgrade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+When installing the [`coin3d` package](https://github.com/NixOS/nixpkgs/blob/83cbad92d73216bb0d9187c56cce0b91f9121d5a/pkgs/development/libraries/coin3d/default.nix), the build fails with error:
+```
+<PRIOR OUTPUT OMITTED>
+-- Performing Test HAVE_HASH_QUOTING - Success
+-- Performing Test DISABLE_WARNING_TAUTOLOGCOMPARE
+-- Performing Test DISABLE_WARNING_TAUTOLOGCOMPARE - Success
+-- Configuring done
+CMake Error: install(EXPORT "Coin" ...) includes target "Coin" more than once in the export set.
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
 
-diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-index 04a11a922041..6a21bc56789a 100644
---- a/pkgs/tools/misc/topgrade/default.nix
-+++ b/pkgs/tools/misc/topgrade/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "6.0.1";
-+  version = "6.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "r-darwish";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bpq4zki98vw793rvrk9qwgh62f1qwzh0cm4a3h0bif43kg836n0";
-+    sha256 = "1pqf7rs9b8j54rwg8i8alvf65c4jfp5q2hv3yr60aiidfjrawp34";
-   };
- 
--  cargoSha256 = "1486pfiv4lfzdz3hj5z6s7q8lhzrldffji3fsf10z50sm4fhq73q";
-+  cargoSha256 = "1wh7xywp92h3in9a2nr6sia6l3852kw4s688sr1c2wjdf2i58lsg";
- 
-   buildInputs = lib.optional stdenv.isDarwin Foundation;
- 
+    BUILD_TESTING
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_POLICY_DEFAULT_CMP0025
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use `nixos-unstable` channel
+2. `nix-shell -p pkgs.coin3d`, or any other method of build/installation
+
+**Expected behavior**
+`coin3d` can be installed explicitly or as a dependency.
+
+**Additional context**
+I encountered this issue while attempting to install `freecad`.  Curiously, I had installed `freecad` last week with no issues, and neither `coin3d` nor `freecad` have been modified since late September and October, respectively.
+
+**Notify maintainers**
+@gebner @viric
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.12, NixOS, 21.03pre257339.83cbad92d73 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(leaf): `""`
+ - channels(root): `"nixos-21.03pre257339.83cbad92d73, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106329
