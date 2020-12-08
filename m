@@ -1,32 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphviz: enable parallel building
-Date: Tue, 08 Dec 2020 09:36:39 +0000
-Message-ID: <106339.patch.f3b16947daa9@nixpkgs.nixlore.dev>
-In-Reply-To: <106339@nixpkgs.nixlore.dev>
-References: <106339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/uwsgi: run with capabilities instead of root
+Date: Tue, 08 Dec 2020 09:36:50 +0000
+Message-ID: <106082.rc538181057@nixpkgs.nixlore.dev>
+In-Reply-To: <106082.rc537965085@nixpkgs.nixlore.dev>
+References: <106082@nixpkgs.nixlore.dev> <106082.rc537965085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106339/commits/f3b16947daa9e920f0b46d112d2aa477cb14b210
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082#discussion_r538181057
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's autotools so it should be safe
----
- pkgs/tools/graphics/graphviz/base.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
+> @@ -137,31 +150,65 @@ in {
+> [...]
+> +        '';
+>        };
+>      };
+>    };
+> 
+>    config = mkIf cfg.enable {
+> +    systemd.tmpfiles.rules = optional (cfg.runDir != "/run/uwsgi") ''
+> +      d ${cfg.runDir} 775 ${cfg.user} ${cfg.group}
 
-diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
-index a65f5ce455c3..cdec84270052 100644
---- a/pkgs/tools/graphics/graphviz/base.nix
-+++ b/pkgs/tools/graphics/graphviz/base.nix
-@@ -79,6 +79,8 @@ stdenv.mkDerivation {
-       --replace /usr/bin/vimdot $out/bin/vimdot \
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     homepage = "https://graphviz.org";
-     description = "Graph visualization tools";
+I think RuntimeDirectory can only manage directories under `/run/<name>`, can I use it to set up a directory at a user-supplied location?
