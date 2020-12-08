@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: mkDefault over the common config
-Date: Tue, 08 Dec 2020 23:06:27 +0000
-Message-ID: <106395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: mkDefault over the common config
+Date: Tue, 08 Dec 2020 23:06:28 +0000
+Message-ID: <106395.patch.cf3ed55c29e9@nixpkgs.nixlore.dev>
+In-Reply-To: <106395@nixpkgs.nixlore.dev>
+References: <106395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106395/commits/cf3ed55c29e9a4ee78cbcd9ea98ec064f6cae156
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Otherwise the default merging strategy favors enabling options, which
 can be detrimental in the hardened case for instance.
-
-Partially addresses https://github.com/NixOS/nixpkgs/pull/90065
-Before this PR `nix-build -A linux_hardened.configfile` has INET_DIAG enabled (it shouldn't) while with this PR it is indeed disabled.
-
-Ideally I would like to have tests for this, maybe with https://github.com/NixOS/nixpkgs/pull/69013
-@wizeman interested in writing one ?
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106395
-base-commit: 4ce8ce1cc0ab33ec4cb07454a97ffec203fa75f4
+ pkgs/os-specific/linux/kernel/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index dd3050a93eef..ddad5fbb41ed 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -161,7 +161,7 @@ let
+       moduleStructuredConfig = (lib.evalModules {
+         modules = [
+           module
+-          { settings = commonStructuredConfig; _file = "pkgs/os-specific/linux/kernel/common-config.nix"; }
++          { settings = lib.mkDefault commonStructuredConfig; _file = "pkgs/os-specific/linux/kernel/common-config.nix"; }
+           { settings = structuredExtraConfig; _file = "structuredExtraConfig"; }
+         ]
+         ++  structuredConfigFromPatches
