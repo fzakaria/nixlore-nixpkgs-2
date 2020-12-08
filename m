@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] berry: fix missing libXext
-Date: Tue, 08 Dec 2020 20:09:17 +0000
-Message-ID: <106370.merged.1607458157@nixpkgs.nixlore.dev>
-In-Reply-To: <106370@nixpkgs.nixlore.dev>
-References: <106370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.6 -> 3.6.1
+Date: Tue, 08 Dec 2020 20:09:40 +0000
+Message-ID: <106371.c740958804@nixpkgs.nixlore.dev>
+In-Reply-To: <106371@nixpkgs.nixlore.dev>
+References: <106371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106371#issuecomment-740958804
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3db773404d2f5aabf6cc8d516e50ccf0cba6455.
+Result of `nixpkgs-review pr 106371` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- deco
+- feh
+- python37Packages.pywal
+- pywal (python38Packages.pywal)
+- python39Packages.pywal
