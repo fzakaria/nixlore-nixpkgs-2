@@ -1,18 +1,113 @@
-From: "herostrat" <herostrat@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autogen fail to build outside /nix/store
-Date: Tue, 08 Dec 2020 17:18:50 +0000
-Message-ID: <106165.c740776287@nixpkgs.nixlore.dev>
-In-Reply-To: <106165@nixpkgs.nixlore.dev>
-References: <106165@nixpkgs.nixlore.dev>
+Subject: Re: iPXE: enable for aarch64-linux (requires syslinux for aarch-linux as well)
+Date: Tue, 08 Dec 2020 17:19:39 +0000
+Message-ID: <106304.c740776806@nixpkgs.nixlore.dev>
+In-Reply-To: <106304@nixpkgs.nixlore.dev>
+References: <106304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106165#issuecomment-740776287
-X-GitHub-Login: herostrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106304#issuecomment-740776806
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first contact Nix, so I have honestly no idea.
-How could I confirm or fix it?
+I'm just gonna leave this here:
+```nix
+{ stdenv, lib, fetchFromGitHub, perl, cdrkit, syslinux ? null, xz, openssl, gnu-efi, mtools
+, embedScript ? null
+, additionalTargets ? {}
+}:
 
-In the logs at least I cannot find a reference to libopts.so
+let
+  targets = additionalTargets // lib.optionalAttrs stdenv.isx86_64 {
+    "bin-x86_64-efi/ipxe.efi" = null;
+    "bin-x86_64-efi/ipxe.efirom" = null;
+    "bin-x86_64-efi/ipxe.usb" = "ipxe-efi.usb";
+  } // lib.optionalAttrs (stdenv.isi686 || stdenv.isx86_64) {
+    "bin/ipxe.dsk" = null;
+    "bin/ipxe.usb" = null;
+    "bin/ipxe.iso" = null;
+    "bin/ipxe.lkrn" = null;
+    "bin/undionly.kpxe" = null;
+  } // lib.optionalAttrs stdenv.isAarch32 {
+    "bin-arm32-efi/ipxe.efi" = null;
+    "bin-arm32-efi/ipxe.efirom" = null;
+    "bin-arm32-efi/ipxe.usb" = "ipxe-efi.usb";
+  } // lib.optionalAttrs stdenv.isAarch64 {
+    "bin-arm64-efi/ipxe.efi" = null;
+    "bin-arm64-efi/ipxe.efirom" = null;
+    "bin-arm64-efi/ipxe.usb" = "ipxe-efi.usb";
+  };
+in
+
+stdenv.mkDerivation rec {
+  pname = "ipxe";
+  version = "1.20.1";
+
+  nativeBuildInputs = [ perl cdrkit xz openssl gnu-efi mtools ] ++ lib.optional (stdenv.isi686 || stdenv.isx86_64) syslinux;
+
+  src = fetchFromGitHub {
+    owner = "ipxe";
+    repo = "ipxe";
+    rev = "v${version}";
+    sha256 = "0w7h7y97gj9nqvbmsg1zp6zj5mpbbpckqbbx7bpp6k3ahy5fk8zp";
+  };
+
+  # not possible due to assembler code
+  hardeningDisable = [ "pic" "stackprotector" ];
+
+  NIX_CFLAGS_COMPILE = "-Wno-error";
+
+  makeFlags =
+    [ "ECHO_E_BIN_ECHO=echo" "ECHO_E_BIN_ECHO_E=echo" # No /bin/echo here.
+    ] ++ lib.optionals (stdenv.isi686 || stdenv.isx86_64) [
+      "LDLINUX_C32=${syslinux}/share/syslinux/ldlinux.c32"
+      "ISOLINUX_BIN_LIST=${syslinux}/share/syslinux/isolinux.bin"
+    ] ++ lib.optional (embedScript != null) "EMBED=${embedScript}";
+
+
+  enabledOptions = [
+    "PING_CMD"
+    "IMAGE_TRUST_CMD"
+    "DOWNLOAD_PROTO_HTTP"
+    "DOWNLOAD_PROTO_HTTPS"
+  ];
+
+  configurePhase = ''
+    runHook preConfigure
+    for opt in $enabledOptions; do echo "#define $opt" >> src/config/general.h; done
+    sed -i '/cp \''${ISOLINUX_BIN}/s/$/ --no-preserve=mode/' src/util/geniso
+    substituteInPlace src/Makefile.housekeeping --replace '/bin/echo' echo
+    runHook postConfigure
+  '';
+
+  preBuild = "cd src";
+
+  buildFlags = lib.attrNames targets;
+
+  installPhase = ''
+    mkdir -p $out
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (from: to:
+      if to == null
+      then "cp -v ${from} $out"
+      else "cp -v ${from} $out/${to}") targets)}
+
+    # Some PXE constellations especially with dnsmasq are looking for the file with .0 ending
+    # let's provide it as a symlink to be compatible in this case.
+    ln -s undionly.kpxe $out/undionly.kpxe.0
+  '';
+
+  enableParallelBuilding = true;
+
+  meta = with stdenv.lib;
+    { description = "Network boot firmware";
+      homepage = https://ipxe.org/;
+      license = licenses.gpl2;
+      maintainers = with maintainers; [ ehmry ];
+      platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
+    };
+}
+```
+
+I don't remember why I never upstreamed this, but I think this probably still works. Only tested it in qemu, AFAIR.
