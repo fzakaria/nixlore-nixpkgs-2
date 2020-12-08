@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages.janeStreet 0.14.x set
-Date: Tue, 08 Dec 2020 23:27:01 +0000
-Message-ID: <106356.c741222753@nixpkgs.nixlore.dev>
-In-Reply-To: <106356@nixpkgs.nixlore.dev>
-References: <106356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.serayuzgur.crates: init at 0.5.3
+Date: Tue, 08 Dec 2020 23:30:29 +0000
+Message-ID: <106397.c741228031@nixpkgs.nixlore.dev>
+In-Reply-To: <106397@nixpkgs.nixlore.dev>
+References: <106397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106356#issuecomment-741222753
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106397#issuecomment-741228031
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great! I was kinda hoping someone else could do it because I'm not too familiar with the janestreet infrastructure. I'll try to test and review the PR in the next days.
+Result of `nixpkgs-review pr 106397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.serayuzgur.crates
