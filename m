@@ -1,70 +1,81 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.cinaps: init at 0.14.0
-Date: Tue, 08 Dec 2020 13:32:53 +0000
-Message-ID: <106350.patch.c8b50852b869@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.ppxlib-0-20: init at 0.20.0
+Date: Tue, 08 Dec 2020 13:32:54 +0000
+Message-ID: <106350.patch.13d57261b3d7@nixpkgs.nixlore.dev>
 In-Reply-To: <106350@nixpkgs.nixlore.dev>
 References: <106350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106350/commits/c8b50852b8695f1edca1100bb99d9b61f520bf69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106350/commits/13d57261b3d7125961299e19610a2748ef4dbdc6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cinaps/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cinaps/default.nix
+ .../ocaml-modules/ppxlib/0.20.x.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  8 ++++-
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/ocaml-modules/ppxlib/0.20.x.nix
 
-diff --git a/pkgs/development/ocaml-modules/cinaps/default.nix b/pkgs/development/ocaml-modules/cinaps/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppxlib/0.20.x.nix b/pkgs/development/ocaml-modules/ppxlib/0.20.x.nix
 new file mode 100644
-index 000000000000..68efdb7b1075
+index 000000000000..1b9c449c1af1
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/cinaps/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildDunePackage, fetchurl, re, ppx_jane }:
-+
-+let
-+  major = "0.14";
-+in
++++ b/pkgs/development/ocaml-modules/ppxlib/0.20.x.nix
+@@ -0,0 +1,36 @@
++{ lib, fetchFromGitHub, buildDunePackage, ocaml
++, ocaml-compiler-libs, ocaml-migrate-parsetree, ppx_derivers, sexplib0, stdlib-shims
++, stdio, base, cinaps
++}:
 +
 +buildDunePackage rec {
-+  pname = "cinaps";
-+  version = "${major}.0";
++  pname = "ppxlib";
++  version = "0.20.0";
 +
-+  minimumOCamlVersion = "4.07";
-+
-+  src = fetchurl {
-+    url = "https://ocaml.janestreet.com/ocaml-core/v${major}/files/cinaps-v${version}.tar.gz";
-+    sha256 = "1zacmcp97c75r03l1p9wpg81qj9g2r52dhiag7xqhn94q33zklcc";
-+  };
++  minimumOCamlVersion = "4.04.1";
 +
 +  useDune2 = true;
 +
-+  propagatedBuildInputs = [ re ];
++  src = fetchFromGitHub {
++    owner = "ocaml-ppx";
++    repo = pname;
++    rev = version;
++    sha256 = "0nwwvh58hf18wpfh6i5mgsykiaw0rj9vy5id4xmja36s3pm5bcn3";
++  };
 +
-+  doCheck = true;
-+  checkInputs = [ ppx_jane ];
++  propagatedBuildInputs = [
++    ocaml-compiler-libs ocaml-migrate-parsetree ppx_derivers sexplib0 stdlib-shims
++  ];
 +
-+  meta = with lib; {
-+    description = "Trivial Metaprogramming tool using the OCaml toplevel";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.sternenseemann ];
-+    homepage = "https://github.com/ocaml-ppx/cinaps";
++  doCheck = lib.versionAtLeast ocaml.version "4.10";
++  checkInputs = [
++    stdio base cinaps
++  ];
++
++  meta = {
++    description = "Comprehensive ppx tool set";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++    inherit (src.meta) homepage;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6fe157d2ea2b..b41562594b47 100644
+index b41562594b47..1d60c3b6f687 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -129,6 +129,8 @@ let
+@@ -806,7 +806,13 @@ let
  
-     cil = callPackage ../development/ocaml-modules/cil { };
+     ppxfind = callPackage ../development/ocaml-modules/ppxfind { };
  
-+    cinaps = callPackage ../development/ocaml-modules/cinaps { };
+-    ppxlib = callPackage ../development/ocaml-modules/ppxlib { };
++    ppxlib = ppxlib-0-12;
 +
-     cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
++    ppxlib-0-12 = callPackage ../development/ocaml-modules/ppxlib { };
++
++    ppxlib-0-20 = callPackage ../development/ocaml-modules/ppxlib/0.20.x.nix {
++      ocaml-migrate-parsetree = ocaml-migrate-parsetree-2-1;
++    };
  
-     cohttp = callPackage ../development/ocaml-modules/cohttp { };
+     psmt2-frontend = callPackage ../development/ocaml-modules/psmt2-frontend { };
+ 
