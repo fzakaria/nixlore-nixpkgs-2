@@ -1,56 +1,26 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opam-installer: init at 2.0.7
-Date: Tue, 08 Dec 2020 12:32:40 +0000
-Message-ID: <106346.patch.321b661af18e@nixpkgs.nixlore.dev>
-In-Reply-To: <106346@nixpkgs.nixlore.dev>
-References: <106346@nixpkgs.nixlore.dev>
+Subject: micro: add syntax highlighting for nix
+Date: Tue, 08 Dec 2020 12:40:26 +0000
+Message-ID: <106347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106346/commits/321b661af18ede749c5b482b8ec31e3a4341bc24
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106347
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/opam/installer.nix | 17 +++++++++++++++++
- pkgs/top-level/all-packages.nix                 |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/opam/installer.nix
+## Issue description
 
-diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
-new file mode 100644
-index 000000000000..4501ddd63f04
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/opam/installer.nix
-@@ -0,0 +1,17 @@
-+{ lib, unzip, opam, ocamlPackages }:
-+
-+ocamlPackages.buildDunePackage {
-+  pname = "opam-installer";
-+
-+  useDune2 = true;
-+
-+  inherit (opam) version src;
-+  nativeBuildInputs = [ unzip ];
-+
-+  configureFlags = [ "--disable-checks" "--prefix=$out" ];
-+  buildInputs = with ocamlPackages; [ opam-format cmdliner ];
-+
-+  meta = opam.meta // {
-+    description = "Handle (un)installation from opam install files";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 156d0c8afd99..47e156b0f459 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10552,6 +10552,8 @@ in
-     inherit (ocaml-ng.ocamlPackages_4_05) ocaml;
-   };
- 
-+  opam-installer = callPackage ../development/tools/ocaml/opam/installer.nix { };
-+
-   open-watcom-bin = callPackage ../development/compilers/open-watcom-bin { };
- 
-   pforth = callPackage ../development/compilers/pforth {};
+For `nano`, we specifically grab `.nix` syntax highlighting files from somewhere. I wanted to adapt these to `micro` and patch them into our derivation as well, but the repo doesn't have a license specified, so I'm fuzzy on the details there.
+
+### Steps to reproduce
+
+1. Open a `.nix` file in micro
+
+## Technical details
+
+n/a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106347
