@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nice-dcv-client: init at 2020.2.1737-1
-Date: Tue, 08 Dec 2020 07:40:03 +0000
-Message-ID: <103939.rc538103731@nixpkgs.nixlore.dev>
-In-Reply-To: <103939.patch.7e8e71f73e37@nixpkgs.nixlore.dev>
-References: <103939@nixpkgs.nixlore.dev> <103939.patch.7e8e71f73e37@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2020 14:57:10 +0000
+Message-ID: <103939.rc538464409@nixpkgs.nixlore.dev>
+In-Reply-To: <103939.rc538103731@nixpkgs.nixlore.dev>
+References: <103939@nixpkgs.nixlore.dev> <103939.rc538103731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103939#discussion_r538103731
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103939#discussion_r538464409
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rpm2cpio $src | ${cpio}/bin/cpio -idm
 > +    echo "pwd = $(pwd)"
 
-This looks like some left over debugging stuff?
+yep, fixed and force-pushed.
