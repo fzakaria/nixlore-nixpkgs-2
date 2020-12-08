@@ -1,25 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk-pixbuf:_2.42.0_=E2=86=92_2.42.2?=
-Date: Tue, 08 Dec 2020 00:29:11 +0000
-Message-ID: <106302.c740266537@nixpkgs.nixlore.dev>
-In-Reply-To: <106302@nixpkgs.nixlore.dev>
-References: <106302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: umpv desktop file
+Date: Tue, 08 Dec 2020 00:39:24 +0000
+Message-ID: <106303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106302#issuecomment-740266537
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106303
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.2.news) look okay:
+###### Motivation for this change
+Desktop file for the unique instance wrapper script `umpv`. E.g. useful for some application launchers, file managers (nautilus) and other tools if the user wants to enqueue to single instance using those.
 
-> 2.42.2 (stable)
-> ===
-> 
->  - Requre Meson 0.55.3
->  - Improve the PNG save operation
->  - Fix leak in the error path of the XPM loader
->  - Fix loading GIF without a GCE rendering color 0 [Robert Ancell, [#162](https://gitlab.gnome.org/GNOME/gdk-pixbuf/issues/162)]
->  - Fix invalid LZW codes in the GIF loader [Robert Ancell, [#164](https://gitlab.gnome.org/GNOME/gdk-pixbuf/issues/164), CVE-2020-29385]
->
+@AndersonTorres @fpletz @globin @Ma27 @tadeokondrak 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106303
+base-commit: 55324b51e75233180bff70392bd141c1660af513
