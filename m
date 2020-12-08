@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert mkShell from Docbook to CommonMark
-Date: Tue, 08 Dec 2020 00:42:42 +0000
-Message-ID: <105757.c740271618@nixpkgs.nixlore.dev>
-In-Reply-To: <105757@nixpkgs.nixlore.dev>
-References: <105757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setuptools: stable file ordering for sdist
+Date: Tue, 08 Dec 2020 04:28:39 +0000
+Message-ID: <105680.merged.1607401719@nixpkgs.nixlore.dev>
+In-Reply-To: <105680@nixpkgs.nixlore.dev>
+References: <105680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105757#issuecomment-740271618
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105680
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in!
+Merged into staging as 17c840055e86b63267850c95e7acc791fe986eac.
