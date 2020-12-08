@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages.janeStreet 0.14.x set
-Date: Tue, 08 Dec 2020 21:35:28 +0000
-Message-ID: <106356.c741070636@nixpkgs.nixlore.dev>
-In-Reply-To: <106356@nixpkgs.nixlore.dev>
-References: <106356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: add patch: false alarm for non overlapping sections
+Date: Tue, 08 Dec 2020 21:36:51 +0000
+Message-ID: <106340.rc538825535@nixpkgs.nixlore.dev>
+In-Reply-To: <106340.rc538709937@nixpkgs.nixlore.dev>
+References: <106340@nixpkgs.nixlore.dev> <106340.rc538709937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106356#issuecomment-741070636
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106340#discussion_r538825535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#106386 brings JaneStreet packages at version 0.14. Then it should be easier to update `cstruct`, JSoO, etc.
+> diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+> @@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "14npmdxppmh0ci140w8i8cy7zg1pnqg81a1mdsnza711ab7k36k9";
+>    };
+>  
+> +  patches = [
+> +    ./PR230-fix-false-alarm-for-non-overlapping-sections.patch
+
+Oh, good you catched that.
