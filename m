@@ -1,23 +1,19 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: add openjdk15
-Date: Mon, 07 Dec 2020 17:39:30 +0000
-Message-ID: <100403.c740070183@nixpkgs.nixlore.dev>
-In-Reply-To: <100403@nixpkgs.nixlore.dev>
-References: <100403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-exts/ms-dotnettools-csharp: Init at 1.23.2
+Date: Tue, 08 Dec 2020 03:37:57 +0000
+Message-ID: <100181.c740353524@nixpkgs.nixlore.dev>
+In-Reply-To: <100181@nixpkgs.nixlore.dev>
+References: <100181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100403#issuecomment-740070183
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100181#issuecomment-740353524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm not sure we want to maintain the approach of building an ever-growing chain of bootstrap jdks. It might make more sense to e.g. bootstrap with adoptopenjdk.
-> 
-> That is what we do, right? (except on i686 where adoptopenjdk is not available, according to the comment)
+Result of `nixpkgs-review pr 100181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's not what's done in this PR; it just does:
+  1 package built:
 
-```
-openjdk15-bootstrap = openjdk14;
-```
+- vscode-extensions.ms-dotnettools.csharp
