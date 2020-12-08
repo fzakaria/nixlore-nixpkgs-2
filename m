@@ -1,38 +1,33 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nxpmicro-mfgtools: 1.3.191 -> 1.4.43
-Date: Tue, 08 Dec 2020 16:10:23 +0000
-Message-ID: <106357.patch.7d3a211c2407@nixpkgs.nixlore.dev>
-In-Reply-To: <106357@nixpkgs.nixlore.dev>
-References: <106357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added Eclipse IDE for RCP and RAP developer
+Date: Tue, 08 Dec 2020 16:10:37 +0000
+Message-ID: <106358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106357/commits/7d3a211c2407bc8c9a04c0bb5ecafe038f960a9b
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106358
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
-index 58178cde1744..e9259b7156b9 100644
---- a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
-+++ b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nxpmicro-mfgtools";
--  version = "1.3.191";
-+  version = "1.4.43";
- 
-   src = fetchFromGitHub {
-     owner = "NXPmicro";
-     repo = "mfgtools";
-     rev = "uuu_${version}";
--    sha256 = "196blmd7nf5kamvay22rvnkds2v6h7ab8lyl10dknxgy8i8siqq9";
-+    sha256 = "1i1mvr6j0mc33axf6cmmsi83apr5rgq0z0sn23qav9r0izpnnh0w";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+I use the Eclipse IDE for RCP and RAP application, as I am developing a RCP based Eclipse application.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106358
+base-commit: 5f92d1417b8fc875e31beb8d16215ef51e5fdce2
