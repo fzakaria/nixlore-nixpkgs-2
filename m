@@ -1,40 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "petersjt014" <petersjt014@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.6.4 -> 2.6.5
-Date: Tue, 08 Dec 2020 08:40:14 +0000
-Message-ID: <106331.patch.9659da62f6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <106331@nixpkgs.nixlore.dev>
-References: <106331@nixpkgs.nixlore.dev>
+Subject: tlsh output does not include the binary
+Date: Tue, 08 Dec 2020 08:48:18 +0000
+Message-ID: <106332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106331/commits/9659da62f6e7832ac042fd664a7d0f2adaf83b35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106332
+X-GitHub-Login: petersjt014
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Building [tlsh](https://github.com/trendmicro/tlsh) is meant to produce [both a library and an application](https://github.com/trendmicro/tlsh#executables-and-library). The [current definition](https://github.com/NixOS/nixpkgs/blob/20.09/pkgs/development/python-modules/tlsh/default.nix) only does the former.
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index 893f54eedc6e..11c611710cd2 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.6.4";
-+  version = "2.6.5";
- 
-   subPackages = [ "." ];
-   outputs = [ "out" "data" ];
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     owner  = "errata-ai";
-     repo   = "vale";
-     rev    = "v${version}";
--    sha256 = "192w98ghfldxamkx717wqa4v3lsr2imlf8xd6ygjpgx78b5zvvcx";
-+    sha256 = "0rvcxlw8xd7sjcsvr6di04l8ml990im2c8yl3hn8054wkp51yb4l";
-   };
- 
-   vendorSha256 = null;
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p pythonPackages.tlsh` (or `python37Packages` etc)
+2. command `tlsh` is not found
+3. do something jank like `ls -R /nix/store/*python?.?-tlsh*`, confirm that the expected binary is not present.
+
+**Expected behavior**
+`tlsh` can be run as a command.
+
+**Additional context**
+Since it's both an application [and a library](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/diffoscope/default.nix#L55), I don't think the standard `buildPythonApplication` will work.
+
+**Notify maintainers**
+Erm... nobody?
+
+**Metadata**
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.4.77, NixOS, 20.09.2161.214e71a78a9 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2161.214e71a78a9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: don't know
+# a list of nixos modules affected by the problem
+module: don't know
+```
+Diffoscope will affected if the fixed definition does not produce a library.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106332
