@@ -1,35 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pcre2: 10.35 -> 10.36
-Date: Tue, 08 Dec 2020 04:42:49 +0000
-Message-ID: <106321.patch.b46c670ed96b@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] setuptools: stable file ordering for sdist
+Date: Tue, 08 Dec 2020 04:42:50 +0000
+Message-ID: <106321.patch.17c840055e86@nixpkgs.nixlore.dev>
 In-Reply-To: <106321@nixpkgs.nixlore.dev>
 References: <106321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/b46c670ed96b66eede05e9fe5ea7fdc4c3254cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/17c840055e86b63267850c95e7acc791fe986eac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pcre2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We already re-pack the source distribution to make the
+timestamps consistent, but the result is still not
+entirely stable because by default tar does not sort
+the files in the archive deterministically. This PR
+makes sure the entries are sorted by name.
 
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-index b127eb0a31e2..8f06630882c8 100644
---- a/pkgs/development/libraries/pcre2/default.nix
-+++ b/pkgs/development/libraries/pcre2/default.nix
-@@ -2,10 +2,10 @@
+https://github.com/NixOS/nixpkgs/issues/105502
+---
+ pkgs/development/python-modules/setuptools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index f30e8dd5cdb3..987c75ba5a03 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -38,7 +38,7 @@ let
+       # Here we untar the sdist and retar it in order to control the timestamps
+       # of all the files included
+       tar -xzf dist/${pname}-${version}.post0.tar.gz -C dist/
+-      tar -czf dist/${name} -C dist/ --mtime="@$SOURCE_DATE_EPOCH"  ${pname}-${version}.post0
++      tar -czf dist/${name} -C dist/ --mtime="@$SOURCE_DATE_EPOCH" --sort=name ${pname}-${version}.post0
+     '';
  
- stdenv.mkDerivation rec {
-   pname = "pcre2";
--  version = "10.35";
-+  version = "10.36";
-   src = fetchurl {
-     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
--    sha256 = "04s6kmk9qdd4rjz477h547j4bx7hfz0yalpvrm381rqc5ghaijww";
-+    sha256 = "0p3699msps07p40g9426lvxa3b41rg7k2fn7qxl2jm0kh4kkkvx9";
-   };
- 
-   configureFlags = [
+     installPhase = ''
