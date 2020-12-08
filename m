@@ -1,19 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.serayuzgur.crates: init at 0.5.3
-Date: Tue, 08 Dec 2020 23:30:29 +0000
-Message-ID: <106397.c741228031@nixpkgs.nixlore.dev>
-In-Reply-To: <106397@nixpkgs.nixlore.dev>
-References: <106397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_steamPackages.steam-runtime:_0.20200720.0_?= =?utf-8?q?=E2=86=92_0.20201203.1?=
+Date: Tue, 08 Dec 2020 23:37:14 +0000
+Message-ID: <106393.c741238153@nixpkgs.nixlore.dev>
+In-Reply-To: <106393@nixpkgs.nixlore.dev>
+References: <106393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106397#issuecomment-741228031
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106393#issuecomment-741238153
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 106393` [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  5 packages failed to build:
 
-- vscode-extensions.serayuzgur.crates
+- kodiPlugins.steam-launcher
+- lutris
+- steam
+- steam-run
+- steamcmd
