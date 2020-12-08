@@ -1,34 +1,39 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypi-tools: 2020-05-28 -> 2020-11-30
-Date: Tue, 08 Dec 2020 04:12:54 +0000
-Message-ID: <106318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypi-tools: 2020-05-28 -> 2020-11-30
+Date: Tue, 08 Dec 2020 04:12:55 +0000
+Message-ID: <106318.patch.0d3b3bd91e1d@nixpkgs.nixlore.dev>
+In-Reply-To: <106318@nixpkgs.nixlore.dev>
+References: <106318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106318/commits/0d3b3bd91e1dd786ed7295937f676c76710268eb
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed the raspberrypi-tools are slightly out of date.
-
-NOT TESTED on raspberry pi, I found this while setting it up but haven't tested locally. It compiles clean through QEMU for aarch64 on x86-64.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106318
-base-commit: b612010717e22aadb22f01bc1871c73f1d5e8c8b
+ pkgs/os-specific/linux/firmware/raspberrypi/tools.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix b/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix
+index 6c4d49e4e240..d805cc0318e8 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "raspberrypi-tools";
+-  version = "2020-05-28";
++  version = "2020-11-30";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "userland";
+-    rev = "f97b1af1b3e653f9da2c1a3643479bfd469e3b74";
+-    sha256 = "1r7n05rv96hqjq0rn0qzchmfqs0j7vh3p8jalgh66s6l0vms5mwy";
++    rev = "093b30bbc2fd083d68cc3ee07e6e555c6e592d11";
++    sha256 = "0n2psqyxlsic9cc5s8h65g0blblw3xws4czhpbbgjm58px3822d7";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
