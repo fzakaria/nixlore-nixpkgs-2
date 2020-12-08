@@ -1,29 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.llfuse: 1.3.6 -> 1.3.8, fix tests
-Date: Tue, 08 Dec 2020 20:26:55 +0000
-Message-ID: <106279.r547602299@nixpkgs.nixlore.dev>
-In-Reply-To: <106279@nixpkgs.nixlore.dev>
-References: <106279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_14: 0.14.0 -> 0.14.2
+Date: Tue, 08 Dec 2020 20:27:07 +0000
+Message-ID: <106372.c740979779@nixpkgs.nixlore.dev>
+In-Reply-To: <106372@nixpkgs.nixlore.dev>
+References: <106372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106279#pullrequestreview-547602299
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106372#issuecomment-740979779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 106372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/106279
-1 package failed to build:
-s3ql
-
-4 packages built:
-borgbackup python37Packages.llfuse python38Packages.llfuse python39Packages.llfuse
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- terraform_0_14
