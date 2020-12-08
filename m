@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap_ng: 0.7.11 -> 0.8
-Date: Tue, 08 Dec 2020 04:39:02 +0000
-Message-ID: <104169.merged.1607402342@nixpkgs.nixlore.dev>
-In-Reply-To: <104169@nixpkgs.nixlore.dev>
-References: <104169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.vulkan_beta: 450.56.11 -> 455.46.01
+Date: Tue, 08 Dec 2020 05:55:42 +0000
+Message-ID: <104455.rc538055595@nixpkgs.nixlore.dev>
+In-Reply-To: <104455.rc536929051@nixpkgs.nixlore.dev>
+References: <104455@nixpkgs.nixlore.dev> <104455.rc536929051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104169
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104455#discussion_r538055595
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 71184f0cf55e63871f1ebd469c82accc98ff7423.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -33,14 +33,17 @@ rec {
+> [...]
+> +    persistencedVersion = "455.45.01";
+> +    settingsVersion = "455.45.01";
+> +    sha256_64bit = "05y4scg62mrhjnj2c8689m5hdyzqnx5p8vqvdqvv76zy970723l7";
+> +    settingsSha256 = "09v86y2c8xas9ql0bqr7vrjxx3if6javccwjzyly11dzffm02h7g";
+> +    persistencedSha256 = "13s4b73il0lq2hs81q03176n16mng737bfsp3bxnxgnrv3whrayz";
+> +    url =
+> +      let versionNoDots = lib.concatStrings (lib.splitString "." version);
+> +      in "https://developer.nvidia.com/vulkan-beta-${versionNoDots}-linux";
+
+done
