@@ -1,26 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: generate deterministic manifest
-Date: Tue, 08 Dec 2020 09:04:35 +0000
-Message-ID: <106284.rc538157731@nixpkgs.nixlore.dev>
-In-Reply-To: <106284.rc537853389@nixpkgs.nixlore.dev>
-References: <106284@nixpkgs.nixlore.dev> <106284.rc537853389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nscd: start in early boot
+Date: Tue, 08 Dec 2020 09:05:11 +0000
+Message-ID: <106336.rc538158152@nixpkgs.nixlore.dev>
+In-Reply-To: <106336.patch.18b07c43043f@nixpkgs.nixlore.dev>
+References: <106336@nixpkgs.nixlore.dev> <106336.patch.18b07c43043f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106284#discussion_r538157731
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106336#discussion_r538158152
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -141,6 +141,12 @@ in stdenv.mkDerivation rec {
->      python x.py dist rustc-dev
->      tar xf build/dist/rustc-dev*tar.gz
->      cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
-> +    rm $out/lib/rustlib/install.log
-> +    for m in $out/lib/rustlib/manifest-rust*
-> +    do
-> +      mv $m .
-> +      sort $(basename $m)> $out/lib/rustlib/$(basename $m)
+> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+> @@ -66,20 +70,19 @@ in
+> [...]
+> +          Restart = "always";
+> +          ExecReload = [
+> +            "${nscd}/sbin/nscd --invalidate passwd"
+> +            "${nscd}/sbin/nscd --invalidate group"
+> +            "${nscd}/sbin/nscd --invalidate hosts"
+> +          ];
+> +        };
+>        };
 
-Will this work even if the file size exceeds the size of the in memory buffer that `sort` allocates?
+I first added `Before` here after I realized it needs to be outside of serviceConfig.
