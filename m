@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lens-vim: init at 2020-04-24
-Date: Tue, 08 Dec 2020 04:02:17 +0000
-Message-ID: <105810.c740360264@nixpkgs.nixlore.dev>
-In-Reply-To: <105810@nixpkgs.nixlore.dev>
-References: <105810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.12.0 -> 1.13.0
+Date: Tue, 08 Dec 2020 04:22:42 +0000
+Message-ID: <105782.merged.1607401362@nixpkgs.nixlore.dev>
+In-Reply-To: <105782@nixpkgs.nixlore.dev>
+References: <105782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105810#issuecomment-740360264
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105782
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If upstream takes to long you can add your commit with fetchpatches.
+Merged into staging as e8959c4660f53d866c89606b8f64bfb771ad35b4.
