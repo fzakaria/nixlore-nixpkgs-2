@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odafileconverter: 21.7.0.0 -> 21.11.0.0
-Date: Tue, 08 Dec 2020 04:42:38 +0000
-Message-ID: <101848.merged.1607402558@nixpkgs.nixlore.dev>
-In-Reply-To: <101848@nixpkgs.nixlore.dev>
-References: <101848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img-cat: init at 1.2.0
+Date: Tue, 08 Dec 2020 04:51:00 +0000
+Message-ID: <101937.c740373776@nixpkgs.nixlore.dev>
+In-Reply-To: <101937@nixpkgs.nixlore.dev>
+References: <101937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937#issuecomment-740373776
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d01627cb717f8efb4b5ff64daf92e88e5a35c003.
+Result of `nixpkgs-review pr 101937` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- img-cat
