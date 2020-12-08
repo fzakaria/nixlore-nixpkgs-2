@@ -1,21 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_10: cross-compilation support
-Date: Tue, 08 Dec 2020 04:34:34 +0000
-Message-ID: <100574.r546738565@nixpkgs.nixlore.dev>
-In-Reply-To: <100574@nixpkgs.nixlore.dev>
-References: <100574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Startx improvements
+Date: Tue, 08 Dec 2020 18:55:49 +0000
+Message-ID: <100774.c740850623@nixpkgs.nixlore.dev>
+In-Reply-To: <100774@nixpkgs.nixlore.dev>
+References: <100774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100574#pullrequestreview-546738565
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-740850623
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Reminder: Please review!**
 
-useLLVM support still works:
-
-$ nix build github:thefloweringash/nixpkgs\?ref=clang-10-cross-compile#pkgsCross.wasi32.hello
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
