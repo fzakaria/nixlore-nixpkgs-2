@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
-Date: Tue, 08 Dec 2020 19:54:42 +0000
-Message-ID: <105354.c740936459@nixpkgs.nixlore.dev>
-In-Reply-To: <105354@nixpkgs.nixlore.dev>
-References: <105354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc3tools: fix errors due to incorrect hardcoded paths
+Date: Tue, 08 Dec 2020 21:39:57 +0000
+Message-ID: <105522.r547654871@nixpkgs.nixlore.dev>
+In-Reply-To: <105522@nixpkgs.nixlore.dev>
+References: <105522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-740936459
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105522#pullrequestreview-547654871
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh I had not seen this PR does also hack nixos-rebuild. Fine then. Again I would prefer making systemd aware of dependencies rather than working around it, because then bare systemctl restart would work, but do as you wish.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 105522 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- lc3tools
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
