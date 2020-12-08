@@ -1,54 +1,38 @@
-From: "fruit-in" <42092501+fruit-in@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-nong-theme: init at 2020-12-03
-Date: Tue, 08 Dec 2020 21:26:15 +0000
-Message-ID: <106385.patch.098c0152f5fa@nixpkgs.nixlore.dev>
-In-Reply-To: <106385@nixpkgs.nixlore.dev>
-References: <106385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/5]_ocamlPackages.janeStreet:_0.13_=E2=86=92_0.14?=
+Date: Tue, 08 Dec 2020 21:33:56 +0000
+Message-ID: <106386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106385/commits/098c0152f5fac60e47ce794b3404fecd56f27156
-X-GitHub-Login: fruit-in
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106386
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index ef0ee886705b..7652844a68cd 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6051,6 +6051,18 @@ let
-     meta.homepage = "https://github.com/LnL7/vim-nix/";
-   };
- 
-+  vim-nong-theme = buildVimPluginFrom2Nix {
-+    pname = "vim-nong-theme";
-+    version = "2020-12-03";
-+    src = fetchFromGitHub {
-+      owner = "fruit-in";
-+      repo = "vim-nong-theme";
-+      rev = "ea4c8558970b2c6e724483e3031940906420aa7e";
-+      sha256 = "09ws0wj2zldyfn7752rzh0wx24271yi4c390gd9f60d33pkc0s80";
-+    };
-+    meta.homepage = "https://github.com/fruit-in/vim-nong-theme/";
-+  };
-+
-   vim-numbertoggle = buildVimPluginFrom2Nix {
-     pname = "vim-numbertoggle";
-     version = "2017-10-26";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 94ffa17d1112..878fef69c49b 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -121,6 +121,7 @@ flazz/vim-colorschemes
- floobits/floobits-neovim
- freitass/todo.txt-vim
- frigoeu/psc-ide-vim
-+fruit-in/vim-nong-theme
- fsharp/vim-fsharp
- fszymanski/deoplete-emoji
- garbas/vim-snipmate
+#106356
+
+This removes `sqlexpr` as it cannot be built with dune 2.
+
+Closes #106344.
+Closes #102451.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106386
+base-commit: 39c5d116a2967c2121725050bd63bc42505eb62c
