@@ -1,15 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kore:_3.3.1_=E2=86=92_4.0.1?=
+Subject: [PATCH 1/1] rednotebook: 2.20 -> 2.21
 Date: Tue, 08 Dec 2020 04:48:25 +0000
-Message-ID: <106158.merged.1607402905@nixpkgs.nixlore.dev>
-In-Reply-To: <106158@nixpkgs.nixlore.dev>
-References: <106158@nixpkgs.nixlore.dev>
+Message-ID: <106322.patch.1ecb8e72c216@nixpkgs.nixlore.dev>
+In-Reply-To: <106322@nixpkgs.nixlore.dev>
+References: <106322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106158
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106322/commits/1ecb8e72c216ff937e788e50506f0ae09f3088aa
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e135af77ba2a4baca69fdfe151b2a65e49e3076.
+---
+ pkgs/applications/editors/rednotebook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
+index a6e69cf869e9..698eca91a8ba 100644
+--- a/pkgs/applications/editors/rednotebook/default.nix
++++ b/pkgs/applications/editors/rednotebook/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "rednotebook";
+-  version = "2.20";
++  version = "2.21";
+ 
+   src = fetchFromGitHub {
+     owner = "jendrikseipp";
+     repo = "rednotebook";
+     rev = "v${version}";
+-    sha256 = "1n0zwrzrjh6sg8vmb95mgscsqrylhgm51zsirblqmpvs392jxrk3";
++    sha256 = "07zm4q9h583sg82ayhn9d0ra3wbsfaqrl5sfw6a1kwhyxxkwp8ad";
+   };
+ 
+   # We have not packaged tests.
