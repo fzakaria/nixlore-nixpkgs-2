@@ -1,36 +1,35 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] e2fsprogs: 1.45.5 -> 1.45.6
-Date: Tue, 08 Dec 2020 04:42:48 +0000
-Message-ID: <106321.patch.fb51f058c577@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pcre2: 10.35 -> 10.36
+Date: Tue, 08 Dec 2020 04:42:49 +0000
+Message-ID: <106321.patch.b46c670ed96b@nixpkgs.nixlore.dev>
 In-Reply-To: <106321@nixpkgs.nixlore.dev>
 References: <106321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/fb51f058c577cdf2fe6ed283df6b3c94f4b40200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/b46c670ed96b66eede05e9fe5ea7fdc4c3254cb3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ pkgs/development/libraries/pcre2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 469ed6fdf343..f846bf1f2001 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index b127eb0a31e2..8f06630882c8 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -2,10 +2,10 @@
  
  stdenv.mkDerivation rec {
-   pname = "e2fsprogs";
--  version = "1.45.5";
-+  version = "1.45.6";
- 
+   pname = "pcre2";
+-  version = "10.35";
++  version = "10.36";
    src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1n8ffss5044j9382rlvmhyr1f6kmnfjfbv6q4jbbh8gfdwpjmrwi";
-+    sha256 = "sha256-X2SsUKK2C45nxbOCuxN97Dk0QBcQPK/8OmFVRCTy1pM=";
+     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
+-    sha256 = "04s6kmk9qdd4rjz477h547j4bx7hfz0yalpvrm381rqc5ghaijww";
++    sha256 = "0p3699msps07p40g9426lvxa3b41rg7k2fn7qxl2jm0kh4kkkvx9";
    };
  
-   outputs = [ "bin" "dev" "out" "man" "info" ];
+   configureFlags = [
