@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visidata: 2.0.1 -> 2.1
-Date: Tue, 08 Dec 2020 10:11:55 +0000
-Message-ID: <106335.merged.1607422315@nixpkgs.nixlore.dev>
-In-Reply-To: <106335@nixpkgs.nixlore.dev>
-References: <106335@nixpkgs.nixlore.dev>
+Subject: Re: llfuse fails to build
+Date: Tue, 08 Dec 2020 10:16:12 +0000
+Message-ID: <106290.c740526694@nixpkgs.nixlore.dev>
+In-Reply-To: <106290@nixpkgs.nixlore.dev>
+References: <106290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106335
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106290#issuecomment-740526694
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e083265ac03e074b7e916835a0d1bc4147d2735a.
+Possible fixes:
+https://github.com/NixOS/nixpkgs/pull/106279
+https://github.com/NixOS/nixpkgs/pull/106337
