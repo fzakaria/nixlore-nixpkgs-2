@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartgit: 19.1.1 -> 20.1.4
-Date: Tue, 08 Dec 2020 02:04:20 +0000
-Message-ID: <96980.c740311572@nixpkgs.nixlore.dev>
-In-Reply-To: <96980@nixpkgs.nixlore.dev>
-References: <96980@nixpkgs.nixlore.dev>
+Subject: Re: Brave Browser Extensions
+Date: Tue, 08 Dec 2020 06:17:20 +0000
+Message-ID: <96687.c740405136@nixpkgs.nixlore.dev>
+In-Reply-To: <96687@nixpkgs.nixlore.dev>
+References: <96687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96980#issuecomment-740311572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96687#issuecomment-740405136
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This isn't a full solution to the problem, and it's home-manager based instead of NixOS based, but at least for extensions that are in the chrome web store, it should be possible by a minor addition to https://github.com/nix-community/home-manager/blob/master/modules/programs/chromium.nix
