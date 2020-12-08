@@ -1,40 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webhook: 2.7.0 -> 2.8.0
-Date: Tue, 08 Dec 2020 09:14:49 +0000
-Message-ID: <106338.patch.34318b7c4248@nixpkgs.nixlore.dev>
-In-Reply-To: <106338@nixpkgs.nixlore.dev>
-References: <106338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nscd: start in early boot
+Date: Tue, 08 Dec 2020 09:15:05 +0000
+Message-ID: <106336.rc538165161@nixpkgs.nixlore.dev>
+In-Reply-To: <106336.patch.18b07c43043f@nixpkgs.nixlore.dev>
+References: <106336@nixpkgs.nixlore.dev> <106336.patch.18b07c43043f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106338/commits/34318b7c424879c830621fe716fb839921aafa1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106336#discussion_r538165161
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/webhook/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+> @@ -54,6 +54,10 @@ in
+>  
+>          environment = { LD_LIBRARY_PATH = nssModulesPath; };
+>  
+> +        # We need to start nscd early because different systemd services that
+> +        # depend on dynamic users need it to have access to pam_systemd
+> +        before = [ "sysinit.target" ];
 
-diff --git a/pkgs/servers/http/webhook/default.nix b/pkgs/servers/http/webhook/default.nix
-index fe428926704e..0d9fb54396b5 100644
---- a/pkgs/servers/http/webhook/default.nix
-+++ b/pkgs/servers/http/webhook/default.nix
-@@ -2,7 +2,7 @@
+This won't work. Early-boot services need to be marked `DefaultDependencies=false` otherwise systemd will add an implicit dependency `after=sysinit.target`. Early boot-services also need to be more explicit about their relative ordering to other early-boot services so that they do not get started _too early_. 
+
+Please use this patch instead: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-736541980
+
+```diff
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index d720f254b81..5703fd04421 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -79,6 +79,16 @@ in
+                 "${nscd}/sbin/nscd --invalidate hosts"
+               ];
+           };
++
++        # We need system users to be resolveable in late-boot.  nscd is the proxy between
++        # nss-modules in NixOS and thus if you have nss-modules providing system users
++        # (e.g. when using DynamicUser) then nscd needs to be available before late-boot is ready
++        # We add a dependency of sysinit.target to nscd to ensure
++        # these units are started after nscd is fully started.
++        unitConfig.DefaultDependencies = false;
++        wantedBy = [ "sysinit.target" ];
++        before = [ "sysinit.target" "shutdown.target" ];
++        conflicts = [ "shutdown.target" ];
++        wants = [ "local-fs.target" ];
++        after = [ "local-fs.target" ];
+       };
  
- buildGoPackage rec {
-   pname = "webhook";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   goPackagePath = "github.com/adnanh/webhook";
-   excludedPackages = [ "test" ];
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "adnanh";
-     repo = "webhook";
-     rev = version;
--    sha256 = "1spiqjy0z84z96arf57bn6hyvfsd6l8w6nv874mbis6vagifikci";
-+    sha256 = "0n03xkgwpzans0cymmzb0iiks8mi2c76xxdak780dk0jbv6qgp5i";
    };
- 
-   meta = with lib; {
+```
