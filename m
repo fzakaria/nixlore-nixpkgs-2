@@ -1,42 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resvg: 0.11.0 -> 0.12.0
-Date: Tue, 08 Dec 2020 04:58:15 +0000
-Message-ID: <106323.patch.d83c4461e56d@nixpkgs.nixlore.dev>
-In-Reply-To: <106323@nixpkgs.nixlore.dev>
-References: <106323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gdk-pixbuf:_2.42.0_=E2=86=92_2.42.2?=
+Date: Tue, 08 Dec 2020 05:29:04 +0000
+Message-ID: <106302.c740386164@nixpkgs.nixlore.dev>
+In-Reply-To: <106302@nixpkgs.nixlore.dev>
+References: <106302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106323/commits/d83c4461e56d880909f99f1d9c9b57aac3d9ff9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106302#issuecomment-740386164
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/resvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Opened https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/94, can be tested using
 
-diff --git a/pkgs/tools/graphics/resvg/default.nix b/pkgs/tools/graphics/resvg/default.nix
-index ea6a75eb3a55..71df0186068a 100644
---- a/pkgs/tools/graphics/resvg/default.nix
-+++ b/pkgs/tools/graphics/resvg/default.nix
-@@ -2,16 +2,16 @@
+```patch
+diff --git a/nixos/tests/installed-tests/gdk-pixbuf.nix b/nixos/tests/installed-tests/gdk-pixbuf.nix
+index 3d0011a427a..b6e3a9fa225 100644
+--- a/nixos/tests/installed-tests/gdk-pixbuf.nix
++++ b/nixos/tests/installed-tests/gdk-pixbuf.nix
+@@ -1,7 +1,22 @@
+ { pkgs, makeInstalledTest, ... }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "resvg";
--  version = "0.11.0";
-+  version = "0.12.0";
+ makeInstalledTest {
+-  tested = pkgs.gdk-pixbuf;
++  tested = pkgs.gdk-pixbuf.overrideAttrs (attrs: rec {
++    inherit (attrs) pname;
++    version = "2.42.2";
++    src = pkgs.fetchurl {
++      url = "mirror://gnome/sources/${pname}/${pkgs.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++      sha256 = "05ggmzwvrxq9w4zcvmrnnd6qplsmb4n95lj4q607c7arzlf6mil3";
++    };
++    patches = attrs.patches ++ [
++      # Skip tests that are not built.
++      # https://gitlab.gnome.org/GNOME/gdk-pixbuf/merge_requests/94
++      (pkgs.fetchpatch {
++        url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/commit/b7611c4bcb5e728db5dba63f46aa71e4473dc23e.patch";
++        sha256 = "73rmPnUgjVKKN+18vFezPIBV5UZC51Hryc99WEN7uDA=";
++      })
++    ];
++  });
  
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1qaca8wqwi2wqqx1yladjb4clgqdzsm8b7qsiaw0qascddjw1mcc";
-+    sha256 = "0iqlg0wmx9y81ncbw4ihd6pr7ddpfsvk35zmhzsq4plwzbxgp0w1";
-   };
- 
--  cargoSha256 = "1y10xzdf5kxbi9930qfsmryrbrkx1wmc5b216l9wcxq6cd77hxy2";
-+  cargoSha256 = "0jgczhvm5rsv4vwd5wx6gshy6322im4c3wi79klk249czr6vlwsg";
- 
-   doCheck = false;
- 
+   testConfig = {
+     # Tests allocate a lot of memory trying to exploit a CVE
+```
