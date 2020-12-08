@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 3.4.2 -> 3.5.0
-Date: Tue, 08 Dec 2020 18:00:29 +0000
-Message-ID: <106368.patch.50812a34c601@nixpkgs.nixlore.dev>
-In-Reply-To: <106368@nixpkgs.nixlore.dev>
-References: <106368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flask-appbuilder: fix flask-babel dep
+Date: Tue, 08 Dec 2020 18:04:13 +0000
+Message-ID: <106369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106368/commits/50812a34c601d9345143b125a4d0261f0aa98ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106369
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dnscontrol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Should fix this https://hydra.nixos.org/build/131278146
 
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index 4d27ad5361ff..c120ac09642b 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dnscontrol";
--  version = "3.4.2";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0bvvh68k2xjmmwafwdsijf3yb4ff9wbsl2ibad627l1y4js5615z";
-+    sha256 = "0bnsd1kx0ji2s3w1v7sskc3x82avaqjn2arnax55bmh1yjma6z8p";
-   };
- 
--  vendorSha256 = "05nwfxqgkpbv5i0365wpsnnaq528a7srycd1dsdlssz1cy7i0d31";
-+  vendorSha256 = "0ppcrp6jp23ycn70mcgi5bsa0hr20hk7044ldw304krawy2vjgz8";
- 
-   subPackages = [ "." ];
- 
+###### Things done
+Fixed Flask-Babel dependency version condition
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106369
+base-commit: 5e66517178250b00161854ca9aee4713a4dc267f
