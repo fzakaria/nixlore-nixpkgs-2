@@ -1,17 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Tue, 08 Dec 2020 18:55:49 +0000
-Message-ID: <100774.c740850623@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: fix static build
+Date: Tue, 08 Dec 2020 23:39:34 +0000
+Message-ID: <100906.r547724980@nixpkgs.nixlore.dev>
+In-Reply-To: <100906@nixpkgs.nixlore.dev>
+References: <100906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-740850623
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100906#pullrequestreview-547724980
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
