@@ -1,39 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] maestral-qt: 1.3.0 -> 1.3.1
-Date: Tue, 08 Dec 2020 16:20:06 +0000
-Message-ID: <106361.patch.a86498a35551@nixpkgs.nixlore.dev>
-In-Reply-To: <106361@nixpkgs.nixlore.dev>
-References: <106361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbeans: 12.1 -> 12.2
+Date: Tue, 08 Dec 2020 16:20:37 +0000
+Message-ID: <106300.rc538558385@nixpkgs.nixlore.dev>
+In-Reply-To: <106300.patch.a9616e521f6d@nixpkgs.nixlore.dev>
+References: <106300@nixpkgs.nixlore.dev> <106300.patch.a9616e521f6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106361/commits/a86498a355516a5c2b00fbc66195a575734e148d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106300#discussion_r538558385
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/maestral-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+> @@ -19,14 +19,16 @@ stdenv.mkDerivation {
+> [...]
+>    };
+>  
+>    buildCommand = ''
+>      # Unpack and perform some path patching.
+>      unzip $src
+>      patchShebangs .
+>  
+> +    rm netbeans/bin/*.exe
 
-diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-index 7602d59c0abb..41341532637b 100644
---- a/pkgs/applications/networking/maestral-qt/default.nix
-+++ b/pkgs/applications/networking/maestral-qt/default.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "maestral-qt";
--  version = "1.3.0";
-+  version = "1.3.1";
-   disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral-qt";
-     rev = "v${version}";
--    sha256 = "sha256-WkjSIsr048b9iskjx6H36Jmvb+QtUmpW7JsYeVeXnhE=";
-+    sha256 = "sha256-2S2sa2/HVt3IRsE98PT2XwpONjaYENBzYW+ezBFrJYI=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Its generally helpful to add a short comment that explains the "why" for something like this. In this case it's not important enough for another review iteration though.
