@@ -1,34 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform_0_14: 0.14.0 -> 0.14.2
-Date: Tue, 08 Dec 2020 18:24:16 +0000
-Message-ID: <106372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform_0_14: 0.14.0 -> 0.14.2
+Date: Tue, 08 Dec 2020 18:24:17 +0000
+Message-ID: <106372.patch.9b2804b7b3f1@nixpkgs.nixlore.dev>
+In-Reply-To: <106372@nixpkgs.nixlore.dev>
+References: <106372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106372/commits/9b2804b7b3f1efc99036bd5bda6338a680c2f2f1
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-https://github.com/hashicorp/terraform/releases/tag/v0.14.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
++ https://github.com/hashicorp/terraform/releases/tag/v0.14.1
++ https://github.com/hashicorp/terraform/releases/tag/v0.14.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106372
-base-commit: 925b70cd964ceaedee26fde9b19cc4c4f081196a
+ pkgs/applications/networking/cluster/terraform/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index d8c17a89e69b..3477c0de1267 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -42,6 +42,7 @@ let
+         description =
+           "Tool for building, changing, and versioning infrastructure";
+         homepage = "https://www.terraform.io/";
++        changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+         license = licenses.mpl20;
+         maintainers = with maintainers; [
+           Chili-Man
+@@ -165,9 +166,9 @@ in rec {
+   });
+ 
+   terraform_0_14 = pluggable (generic {
+-    version = "0.14.0";
+-    sha256 = "0pbglnvb6cx8zrz791lfa67dmjqfsyysbxm2083b1lhlmbybi9ax";
+-    vendorSha256 = "1gxhdj98np482jm76aj6zbbmkn7vfk8b878hzz59iywgbdr1r4m1";
++    version = "0.14.2";
++    sha256 = "0j09bjdl1z836y3zdlgjcdah11wlnvsd5hmsagjsz9am04qlyfya";
++    vendorSha256 = "1iifjrnc79f4liyy4pgjbnarv2fx6vwlaqcv75crmyji40xv0w9s";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
