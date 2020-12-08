@@ -1,38 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] libgphoto2: 2.5.23 -> 2.5.26
-Date: Tue, 08 Dec 2020 04:42:56 +0000
-Message-ID: <106321.patch.a4462a98b3cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] libcap_ng: 0.7.11 -> 0.8
+Date: Tue, 08 Dec 2020 04:42:57 +0000
+Message-ID: <106321.patch.71184f0cf55e@nixpkgs.nixlore.dev>
 In-Reply-To: <106321@nixpkgs.nixlore.dev>
 References: <106321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/a4462a98b3cfba0faf2d37f1b613aebf2f76464d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106321/commits/71184f0cf55e63871f1ebd469c82accc98ff7423
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgphoto2/default.nix | 4 ++--
+ pkgs/os-specific/linux/libcap-ng/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-index 93c98bb1f121..89bca2ee75fb 100644
---- a/pkgs/development/libraries/libgphoto2/default.nix
-+++ b/pkgs/development/libraries/libgphoto2/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
+index cfcaea694e51..27f4ddcce18d 100644
+--- a/pkgs/os-specific/linux/libcap-ng/default.nix
++++ b/pkgs/os-specific/linux/libcap-ng/default.nix
+@@ -6,11 +6,11 @@ stdenv.mkDerivation rec {
+   pname = "libcap-ng";
+   # When updating make sure to test that the version with
+   # all of the python bindings still works
+-  version = "0.7.11";
++  version = "0.8";
  
- stdenv.mkDerivation rec {
-   pname = "libgphoto2";
--  version = "2.5.23";
-+  version = "2.5.26";
- 
-   src = fetchFromGitHub {
-     owner = "gphoto";
-     repo = "libgphoto2";
-     rev = "libgphoto2-${builtins.replaceStrings [ "." ] [ "_" ] version}-release";
--    sha256 = "1sc2ycx11khf0qzp1cqxxx1qymv6bjfbkx3vvbwz6wnbyvsigxz2";
-+    sha256 = "0lnlxflj04ng9a0hm2nb2067kqs4kp9kx1z4gg395cgbfd7lx6j6";
+   src = fetchurl {
+     url = "${meta.homepage}/${pname}-${version}.tar.gz";
+-    sha256 = "1s8akhnnazk0b5c6z5i3x54rjb26p8pz2wdl1m21ml3231qmr0c5";
++    sha256 = "08cy59iassiwbmfxa5v0kb374r80290vv32f5q1mnip11av26kgi";
    };
  
-   patches = [];
+   nativeBuildInputs = [ swig ];
