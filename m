@@ -1,33 +1,57 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman: 2.2.0 -> 2.2.1
-Date: Tue, 08 Dec 2020 19:39:10 +0000
-Message-ID: <106378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: 2.2.0 -> 2.2.1
+Date: Tue, 08 Dec 2020 19:39:11 +0000
+Message-ID: <106378.patch.cfbc1af189d8@nixpkgs.nixlore.dev>
+In-Reply-To: <106378@nixpkgs.nixlore.dev>
+References: <106378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106378/commits/cfbc1af189d81d7026b0fedf6439209aff232c27
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/podman/releases/tag/v2.2.1
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106378
-base-commit: 60c15a17c21d3735af0b853c3eb1ecc237a6a991
+ nixos/tests/podman.nix                              | 6 ------
+ pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
+index dd28563dc4c1..bccd2de7c9b9 100644
+--- a/nixos/tests/podman.nix
++++ b/nixos/tests/podman.nix
+@@ -61,12 +61,6 @@ import ./make-test-python.nix (
+           podman.succeed("podman stop sleeping")
+           podman.succeed("podman rm sleeping")
+ 
+-
+-      podman.succeed(
+-          "mkdir -p /tmp/podman-run-1000/libpod && chown alice -R /tmp/podman-run-1000"
+-      )
+-
+-
+       with subtest("Run container rootless with crun"):
+           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+           podman.succeed(
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index dd56efe60f83..cd32c80f74eb 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule rec {
+   pname = "podman";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     rev = "v${version}";
+-    sha256 = "13na6ms0dapcmfb4pg8z3sds9nprr1lyyjs0v2izqifcyb1r1c00";
++    sha256 = "166ch73pqx76ppfkhfg3zqxr71jf5pk5asl5bb5rwhyzf7f057q5";
+   };
+ 
+   vendorSha256 = null;
