@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/pending-set.yml: failed -> pending
-Date: Sun, 06 Dec 2020 04:05:18 +0000
-Message-ID: <96707.closed.1607227518@nixpkgs.nixlore.dev>
-In-Reply-To: <96707@nixpkgs.nixlore.dev>
-References: <96707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartgit: 19.1.1 -> 20.1.4
+Date: Tue, 08 Dec 2020 02:04:20 +0000
+Message-ID: <96980.c740311572@nixpkgs.nixlore.dev>
+In-Reply-To: <96980@nixpkgs.nixlore.dev>
+References: <96980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96707
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96980#issuecomment-740311572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
