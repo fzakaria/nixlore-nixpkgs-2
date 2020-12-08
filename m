@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docbook to CommonMark Best Practices
-Date: Tue, 08 Dec 2020 05:46:04 +0000
-Message-ID: <105243.c740392751@nixpkgs.nixlore.dev>
-In-Reply-To: <105243@nixpkgs.nixlore.dev>
-References: <105243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gromacs: fix SIMD flags, and OpenMP
+Date: Tue, 08 Dec 2020 08:00:33 +0000
+Message-ID: <105133.r546832631@nixpkgs.nixlore.dev>
+In-Reply-To: <105133@nixpkgs.nixlore.dev>
+References: <105133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105243#issuecomment-740392751
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105133#pullrequestreview-546832631
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmlb That sounds interesting but we have a pretty-printer now. Doing the wrapping manually is just too much of a pain.
+Approved.
+
+No objection! Great improvements, thanx!
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
