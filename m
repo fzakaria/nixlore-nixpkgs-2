@@ -1,15 +1,15 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "alexanderwatanabe" <alexanderwatanabe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veusz: init at 3.3.1
-Date: Fri, 04 Dec 2020 12:26:52 +0000
-Message-ID: <93897.c738757050@nixpkgs.nixlore.dev>
-In-Reply-To: <93897@nixpkgs.nixlore.dev>
-References: <93897@nixpkgs.nixlore.dev>
+Subject: Re: Package DaVinci Resolve
+Date: Tue, 08 Dec 2020 11:57:15 +0000
+Message-ID: <94032.c740576166@nixpkgs.nixlore.dev>
+In-Reply-To: <94032@nixpkgs.nixlore.dev>
+References: <94032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93897#issuecomment-738757050
-X-GitHub-Login: laikq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-740576166
+X-GitHub-Login: alexanderwatanabe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I implemented your changes and rebased onto master. `nixpkgs-review pr 93897` works without any errors on my x86_64 machine.
+nothing to add, just could really use this!
