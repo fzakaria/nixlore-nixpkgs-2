@@ -1,63 +1,68 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.wrapio: init at 0.3.8
-Date: Tue, 08 Dec 2020 16:20:01 +0000
-Message-ID: <106361.patch.21f615785c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.survey: init at 3.1.1
+Date: Tue, 08 Dec 2020 16:20:02 +0000
+Message-ID: <106361.patch.48b2d18ff6db@nixpkgs.nixlore.dev>
 In-Reply-To: <106361@nixpkgs.nixlore.dev>
 References: <106361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106361/commits/21f615785c19a0357415518560e28f72cd823879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106361/commits/48b2d18ff6dbbdc60e84641ed8f4fdfe2f440b70
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wrapio/default.nix         | 24 +++++++++++++++++++
+ .../python-modules/survey/default.nix         | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/wrapio/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/survey/default.nix
 
-diff --git a/pkgs/development/python-modules/wrapio/default.nix b/pkgs/development/python-modules/wrapio/default.nix
+diff --git a/pkgs/development/python-modules/survey/default.nix b/pkgs/development/python-modules/survey/default.nix
 new file mode 100644
-index 000000000000..4289c2020727
+index 000000000000..1f5438140e2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/wrapio/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/survey/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, wrapio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wrapio";
-+  version = "0.3.8";
++  pname = "survey";
++  version = "3.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-jGupLh+xzwil+VBtAjIG+ZYT+dy+QaZOTIfipTQeyWo";
++    sha256 = "sha256-R/PfXW/CnqYiOWbCxPAYwneg6j6CLvdIpITZ2eIXn+M=";
 +  };
 +
++  propagatedBuildInputs = [
++    wrapio
++  ];
++
 +  doCheck = false;
-+  pythonImportsCheck = [ "wrapio" ];
++  pythonImportsCheck = [ "survey" ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/Exahilosys/wrapio";
-+    description = "Handling event-based streams";
++    homepage = "https://github.com/Exahilosys/survey";
++    description = "A simple library for creating beautiful interactive prompts";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ sfrijters ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a316cc2ce91c..4eb3c689df7f 100644
+index 4eb3c689df7f..1077312cf802 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7801,6 +7801,8 @@ in {
+@@ -7113,6 +7113,8 @@ in {
  
-   wptserve = callPackage ../development/python-modules/wptserve { };
+   sure = callPackage ../development/python-modules/sure { };
  
-+  wrapio = callPackage ../development/python-modules/wrapio { };
++  survey = callPackage ../development/python-modules/survey { };
 +
-   wrapt = callPackage ../development/python-modules/wrapt { };
+   suseapi = callPackage ../development/python-modules/suseapi { };
  
-   wrf-python = callPackage ../development/python-modules/wrf-python { };
+   svg2tikz = callPackage ../development/python-modules/svg2tikz { };
