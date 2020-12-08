@@ -1,15 +1,21 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: remove unneeded flag
-Date: Sat, 05 Dec 2020 23:15:05 +0000
-Message-ID: <96192.c739428895@nixpkgs.nixlore.dev>
-In-Reply-To: <96192@nixpkgs.nixlore.dev>
-References: <96192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slackcat: init at 1.6
+Date: Tue, 08 Dec 2020 02:05:36 +0000
+Message-ID: <96222.rc537976650@nixpkgs.nixlore.dev>
+In-Reply-To: <96222.patch.661129cb45da@nixpkgs.nixlore.dev>
+References: <96222@nixpkgs.nixlore.dev> <96222.patch.661129cb45da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96192#issuecomment-739428895
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222#discussion_r537976650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I almost had a heart attack when I updated and all my instances weren't there. Thank god for github otherwise I would be very sad :(
+> diff --git a/pkgs/tools/networking/slackcat/default.nix b/pkgs/tools/networking/slackcat/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+
+Please use buildGoModule which does not require use to use a deps.nix.
