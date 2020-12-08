@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: 8.2.0 -> 8.2.1
-Date: Tue, 08 Dec 2020 21:40:51 +0000
-Message-ID: <106383.merged.1607463651@nixpkgs.nixlore.dev>
-In-Reply-To: <106383@nixpkgs.nixlore.dev>
-References: <106383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gerbera: revert fmt to supported version
+Date: Tue, 08 Dec 2020 21:43:41 +0000
+Message-ID: <106387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106383
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106387
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d84bd749392097a976eda01896635e627254d648.
+###### Motivation for this change
+https://hydra.nixos.org/build/131263502, gerbera doesn't build
+
+###### Things done
+Bisected fmt to find which commit introduced a build failure. (Took a bit of time but hopefully I could reduce the build failure testing build with a restricted payload command : only building the few files concerned). This is the failing commit https://github.com/fmtlib/fmt/commit/a2c4fed9819340b8ab3604d36e2579ced7c586ee.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106387
+base-commit: 2959bb702852f707e6eacc16c9c5bbc919cc58ea
