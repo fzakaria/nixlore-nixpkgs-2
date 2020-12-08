@@ -1,31 +1,40 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.a5huynh.vscode-ron: init at 0.9.0
-Date: Tue, 08 Dec 2020 23:52:24 +0000
-Message-ID: <106399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-ron: init at 0.9.0
+Date: Tue, 08 Dec 2020 23:52:25 +0000
+Message-ID: <106399.patch.a8d7d5de0e3b@nixpkgs.nixlore.dev>
+In-Reply-To: <106399@nixpkgs.nixlore.dev>
+References: <106399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106399/commits/a8d7d5de0e3bdf240849218edf2b6a03f073b962
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106399
-base-commit: f38256e2ebc81776492d1f19260a6b7fc521fead
+ pkgs/misc/vscode-extensions/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index b80fcb25a855..6e72fed9d2a5 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -12,6 +12,17 @@ let
+   #
+   baseExtensions = self: stdenv.lib.mapAttrs (_n: stdenv.lib.recurseIntoAttrs)
+     {
++      a5huynh.vscode-ron = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-ron";
++          publisher = "a5huynh";
++          version = "0.9.0";
++          sha256 = "0d3p50mhqp550fmj662d3xklj14gvzvhszm2hlqvx4h28v222z97";
++        };
++        meta = {
++          license = stdenv.lib.licenses.mit;
++        };
++      };
+ 
+       alanz.vscode-hie-server = buildVscodeMarketplaceExtension {
+         mktplcRef = {
