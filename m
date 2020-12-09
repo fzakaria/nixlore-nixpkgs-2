@@ -1,32 +1,32 @@
-From: "Xottab-DUTY" <Xottab-DUTY@users.noreply.github.com>
+From: "Xottab_DUTY" <Xottab-DUTY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openxray: update package description
-Date: Wed, 09 Dec 2020 11:58:22 +0000
-Message-ID: <106439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openxray: update package description
+Date: Wed, 09 Dec 2020 11:58:23 +0000
+Message-ID: <106439.patch.3414ae7dfcc5@nixpkgs.nixlore.dev>
+In-Reply-To: <106439@nixpkgs.nixlore.dev>
+References: <106439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106439/commits/3414ae7dfcc50e7f61018929e61513c43b377f72
 X-GitHub-Login: Xottab-DUTY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 To correspond the current project description.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106439
-base-commit: 95042a58fba9a1471da344bdbb7ce377d2b4205a
+ pkgs/games/openxray/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
+index 304a810c3db2..33a0ae105973 100644
+--- a/pkgs/games/openxray/default.nix
++++ b/pkgs/games/openxray/default.nix
+@@ -66,7 +66,7 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "X-Ray Engine 1.6 expansion. Original version was used in S.T.A.L.K.E.R.: Call of Pripyat";
++    description = "Improved version of the X-Ray Engine, the game engine used in the world-famous S.T.A.L.K.E.R. game series by GSC Game World";
+     homepage = src.meta.homepage;
+     license = licenses.unfree // {
+       url = "https://github.com/OpenXRay/xray-16/blob/xd_dev/License.txt";
