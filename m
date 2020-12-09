@@ -1,19 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maestral-gui: 1.2.1 -> 1.3.1
-Date: Wed, 09 Dec 2020 00:48:22 +0000
-Message-ID: <106361.c741341155@nixpkgs.nixlore.dev>
-In-Reply-To: <106361@nixpkgs.nixlore.dev>
-References: <106361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: revert fmt to supported version
+Date: Wed, 09 Dec 2020 00:52:12 +0000
+Message-ID: <106387.rc538920624@nixpkgs.nixlore.dev>
+In-Reply-To: <106387.patch.7cfe87b8319b@nixpkgs.nixlore.dev>
+References: <106387@nixpkgs.nixlore.dev> <106387.patch.7cfe87b8319b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106361#issuecomment-741341155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106387#discussion_r538920624
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-python38Packages.wrapio.log                                                                                                                                                                 109:Ran 0 tests in 0.000s                                                                                                                                                                                                                                                                                                                                                               python39Packages.wrapio.log                                                                                                                                                                 109:Ran 0 tests in 0.000s                                                                                                                                                                                                                                                                                                                                                               python38Packages.survey.log                                                                                                                                                                 131:Ran 0 tests in 0.000s                                                                                                                                                                                                                                                                                                                                                               python37Packages.survey.log                                                                                                                                                                 131:Ran 0 tests in 0.000s                                                                                                                                                                                                                                                                                                                                                               python39Packages.survey.log                                                                                                                                                                 131:Ran 0 tests in 0.000s                                                                                                                                                                                                                                                                                                                                                               python37Packages.wrapio.log                                                                                                                                                                 109:Ran 0 tests in 0.000s  
-```
+> diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
+> @@ -1,7 +1,7 @@
+>  { stdenv, fetchFromGitHub
+>  , cmake, pkg-config
+>  # required
+> -, libupnp, libuuid, pugixml, libiconv, sqlite, zlib, spdlog, fmt
+> +, libupnp, libuuid, pugixml, libiconv, sqlite, zlib, spdlog, fmt_7_0_1
 
-Please add ``doCheck = false;`` and pythonImportsCheck.
+```suggestion
+, libupnp, libuuid, pugixml, libiconv, sqlite, zlib, spdlog, fmt_7_0
+```
