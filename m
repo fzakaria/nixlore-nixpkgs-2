@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tldextract: add filelock dependency
-Date: Wed, 09 Dec 2020 10:12:25 +0000
-Message-ID: <106431.c741672678@nixpkgs.nixlore.dev>
-In-Reply-To: <106431@nixpkgs.nixlore.dev>
-References: <106431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
+Date: Wed, 09 Dec 2020 10:13:13 +0000
+Message-ID: <106427.r548028915@nixpkgs.nixlore.dev>
+In-Reply-To: <106427@nixpkgs.nixlore.dev>
+References: <106427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106431#issuecomment-741672678
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#pullrequestreview-548028915
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a duplicate of #106420
+Approved.
+
+LGTM, thanks for clarifying the minimality of changes to math-comp packages.
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
