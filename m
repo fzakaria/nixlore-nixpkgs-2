@@ -1,27 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.soco: fixup and adopt
-Date: Wed, 09 Dec 2020 19:11:37 +0000
-Message-ID: <106405.rc539574154@nixpkgs.nixlore.dev>
-In-Reply-To: <106405.rc538995038@nixpkgs.nixlore.dev>
-References: <106405@nixpkgs.nixlore.dev> <106405.rc538995038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: 4.0.6 -> 4.0.7
+Date: Wed, 09 Dec 2020 19:14:38 +0000
+Message-ID: <106459.c741989114@nixpkgs.nixlore.dev>
+In-Reply-To: <106459@nixpkgs.nixlore.dev>
+References: <106459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106405#discussion_r539574154
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106459#issuecomment-741989114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
-> @@ -1,29 +1,54 @@
-> [...]
-> +  # running linting and coverage tests, but alas
-> +  postPatch = ''
-> +    sed -i "/black/d" ./requirements-dev.txt
-> +    sed -i "/pylint/d" ./requirements-dev.txt
-> +    sed -i "/pytest-cov/d" ./requirements-dev.txt
-> +  '';
-> +
->    propagatedBuildInputs = [ xmltodict requests toml ];
+Result of `nixpkgs-review pr 106459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, I see, done!
+  1 package built:
+
+- electrum
