@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 1.4.20 -> 1.4.21
-Date: Wed, 09 Dec 2020 20:41:38 +0000
-Message-ID: <106424.merged.1607546498@nixpkgs.nixlore.dev>
-In-Reply-To: <106424@nixpkgs.nixlore.dev>
-References: <106424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blis: 0.7.3 -> 0.7.4
+Date: Wed, 09 Dec 2020 20:42:02 +0000
+Message-ID: <106429.c742036724@nixpkgs.nixlore.dev>
+In-Reply-To: <106429@nixpkgs.nixlore.dev>
+References: <106429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106429#issuecomment-742036724
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190a081d5da7f2024b873daf4139ea4d4c71acb5.
+Result of `nixpkgs-review pr 106429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python37Packages.blis
+- python37Packages.spacy
+- python37Packages.textacy
+- python37Packages.thinc
+- python38Packages.blis
+- python38Packages.spacy
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.blis
+- python39Packages.spacy
+- python39Packages.textacy
+- python39Packages.thinc
