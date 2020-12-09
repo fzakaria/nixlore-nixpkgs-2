@@ -1,15 +1,15 @@
-From: "tapayne88" <tapayne88@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpp: fix python2 replace command and add python3 replace command
-Date: Tue, 08 Dec 2020 11:03:22 +0000
-Message-ID: <90485.closed.1607425402@nixpkgs.nixlore.dev>
-In-Reply-To: <90485@nixpkgs.nixlore.dev>
-References: <90485@nixpkgs.nixlore.dev>
+Subject: Re: buildPythonPackage: use python-build instead of pip in build phase
+Date: Wed, 09 Dec 2020 08:32:30 +0000
+Message-ID: <90132.c741619180@nixpkgs.nixlore.dev>
+In-Reply-To: <90132@nixpkgs.nixlore.dev>
+References: <90132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90485
-X-GitHub-Login: tapayne88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90132#issuecomment-741619180
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
