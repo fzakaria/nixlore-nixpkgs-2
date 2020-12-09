@@ -1,24 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/py-air-control: init
-Date: Wed, 09 Dec 2020 21:03:29 +0000
-Message-ID: <106067.c742049511@nixpkgs.nixlore.dev>
-In-Reply-To: <106067@nixpkgs.nixlore.dev>
-References: <106067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: mkDefault over the common config
+Date: Wed, 09 Dec 2020 21:03:36 +0000
+Message-ID: <106395.c742049618@nixpkgs.nixlore.dev>
+In-Reply-To: <106395@nixpkgs.nixlore.dev>
+References: <106395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106067#issuecomment-742049511
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106395#issuecomment-742049618
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added tests. They will fail until the `py-air-control-exporter` package is updated to 0.2.0.
-
-Edit: the package was updated and the tests now pass.
-
-@WilliButz: Is there a way to trigger these new tests in CI?
-
-Here's the way I ran them:
-```
-nix-build -vA pkgs.nixosTests.prometheus-exporters.py-air-control
-```
+I rebased on staging sry for the notifications. This has the potential to break some custom kernel configs or change the behavior of the system (like IDIAG not being enabled anymore etc). So if you see this, adjust your kernel config to the new (better) behavior.
