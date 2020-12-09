@@ -1,46 +1,38 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hass-nabucasa doesn't build
-Date: Wed, 09 Dec 2020 22:27:14 +0000
-Message-ID: <106497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdlog: use nixpkgs' fmt instead of bundled one
+Date: Wed, 09 Dec 2020 22:30:41 +0000
+Message-ID: <106480.c742104478@nixpkgs.nixlore.dev>
+In-Reply-To: <106480@nixpkgs.nixlore.dev>
+References: <106480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106497
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106480#issuecomment-742104478
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+This patch fixes the ``pythonPackages.qiskit*`` builds. ``pythonPackages.qasm2image`` is broken on master.
+
 ```
-building '/nix/store/57mm6v0a7kmhqxn315pzbpmg86pp7lfb-python3.8-hass-nabucasa-0.37.2.drv'...
-
-...
-
-ERROR: Could not find a version that satisfies the requirement attrs<20.3,>=19.3 (from hass-nabucasa)
-ERROR: No matching distribution found for attrs<20.3,>=19.3
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index 57d89b55711..e5eb877b6b2 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -8,6 +8,7 @@
+ , catch2
+ , cmake
+ , cython
++, fmt
+ , muparserx
+ , ninja
+ , nlohmann_json
+@@ -47,6 +48,7 @@ buildPythonPackage rec {
+   buildInputs = [
+     blas
+     catch2
++    fmt
+     muparserx
+     nlohmann_json
+     spdlog
 ```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `services.home-assistant.enable = true;`
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-@Scriptkiddi
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.12, NixOS, 21.03pre257339.83cbad92d73 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201201_5a6ddb3`
- - channels(wmertens): `"home-manager, nixpkgs-21.03pre257733.3537ea7a835"`
- - channels(root): `"nixos-21.03pre257339.83cbad92d73, nixos-hardware"`
- - nixpkgs: `/home/wmertens/.nix-defexpr/channels/nixpkgs`
-
-(nixos-unstable channel)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/106497
