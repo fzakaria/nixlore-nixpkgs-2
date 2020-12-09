@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "archseer" <archseer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kernel: Switch to ZSTD compression & manual-config.nix improvements
-Date: Wed, 09 Dec 2020 08:05:55 +0000
-Message-ID: <105777.rc539088353@nixpkgs.nixlore.dev>
-In-Reply-To: <105777.patch.24506e1fdfcb@nixpkgs.nixlore.dev>
-References: <105777@nixpkgs.nixlore.dev> <105777.patch.24506e1fdfcb@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2020 08:14:02 +0000
+Message-ID: <105777.rc539094537@nixpkgs.nixlore.dev>
+In-Reply-To: <105777.rc539088353@nixpkgs.nixlore.dev>
+References: <105777@nixpkgs.nixlore.dev> <105777.rc539088353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#discussion_r539088353
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#discussion_r539094537
+X-GitHub-Login: archseer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      # zstd is not available in stdenv
 > +      ++ optional  (config.isEnabled "KERNEL_ZSTD")  zstd
 
-For some reason evaluation complaints that it cannot find `isEnabled` here. Also see: https://gist.github.com/GrahamcOfBorg/0ba6e5ff2c94322237673ab02f299518
+Ah okay, `isEnabled` is available only within drvAttrs...
+
+https://github.com/NixOS/nixpkgs/blob/43d8486456d558fdbba77896d301541506d2c685/pkgs/os-specific/linux/kernel/manual-config.nix#L82 
+
+Not sure what the cleanest solution is, moving this one level up? It redefines `config` though so it might break something else.
