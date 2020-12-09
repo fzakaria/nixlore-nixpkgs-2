@@ -1,36 +1,33 @@
-From: "Samir Hafez" <me@samirhafez.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaml-language-server: Fails to start due to missing `prettier` dependency
-Date: Wed, 09 Dec 2020 13:59:47 +0000
-Message-ID: <106449.patch.449100b24a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <106449@nixpkgs.nixlore.dev>
-References: <106449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbc: 1.4 -> 1.5
+Date: Wed, 09 Dec 2020 14:02:09 +0000
+Message-ID: <106450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106449/commits/449100b24a9db5f276b7ad066acc096d0918e836
-X-GitHub-Login: SamirHafez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106450
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index c8694a46bd14..ea105b452ad5 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -258,5 +258,13 @@ let
-         echo /var/lib/thelounge > $out/lib/node_modules/thelounge/.thelounge_home
-       '';
-     };
-+
-+    yaml-language-server = super.yaml-language-server.override {
-+      nativeBuildInputs = [ pkgs.makeWrapper ];
-+      postInstall = ''
-+        wrapProgram "$out/bin/yaml-language-server" \
-+        --prefix NODE_PATH : ${self.prettier}/lib/node_modules
-+      '';
-+    };
-   };
- in self
+New upstream version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106450
+base-commit: ec4aef3d17512640065856efd4fad2ee94dee407
