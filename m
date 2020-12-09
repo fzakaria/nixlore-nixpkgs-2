@@ -1,35 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: 0.8.4 -> 0.8.5
-Date: Wed, 09 Dec 2020 21:20:19 +0000
-Message-ID: <106417.c742067645@nixpkgs.nixlore.dev>
-In-Reply-To: <106417@nixpkgs.nixlore.dev>
-References: <106417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] m4: Link against compiler-rt when builing with clang
+Date: Wed, 09 Dec 2020 21:23:49 +0000
+Message-ID: <106487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106417#issuecomment-742067645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106487
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106417` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+When compiling with clang, the build fails with
+```
+ undefined reference to `__muloti4'
+```
+That is because clang expects those symbols in `compiler-rt` but because it is a composable tool chain,
+it does not link against it in by itself.
 
-- python39Packages.scikit-tda
+###### Things done
 
-  13 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- hal-hardware-analyzer
-- igraph
-- python37Packages.cozy
-- python37Packages.kmapper
-- python37Packages.python-igraph
-- python37Packages.scikit-tda
-- python38Packages.cozy
-- python38Packages.kmapper
-- python38Packages.python-igraph
-- python38Packages.scikit-tda
-- python39Packages.cozy
-- python39Packages.kmapper
-- python39Packages.python-igraph
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106487
+base-commit: 4ce8ce1cc0ab33ec4cb07454a97ffec203fa75f4
