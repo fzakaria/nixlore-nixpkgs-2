@@ -1,33 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keystone: also build shared library
-Date: Wed, 09 Dec 2020 18:45:23 +0000
-Message-ID: <106472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keystone: also build shared library
+Date: Wed, 09 Dec 2020 18:45:24 +0000
+Message-ID: <106472.patch.bc8ef7264064@nixpkgs.nixlore.dev>
+In-Reply-To: <106472@nixpkgs.nixlore.dev>
+References: <106472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106472/commits/bc8ef726406405932d9d0219f02de94a5d97c18f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-the library was also installed in a weird prefix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106472
-base-commit: ace2457eafa8169ed9495251d28371b37eb71fa5
+ pkgs/development/libraries/keystone/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/keystone/default.nix b/pkgs/development/libraries/keystone/default.nix
+index dc83209c1479..869d7ae1b02d 100644
+--- a/pkgs/development/libraries/keystone/default.nix
++++ b/pkgs/development/libraries/keystone/default.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+     sha256 = "020d1l1aqb82g36l8lyfn2j8c660mm6sh1nl4haiykwgdl9xnxfa";
+   };
+ 
++  cmakeFlags = [
++    "-DBUILD_SHARED_LIBS=ON"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     cmake
