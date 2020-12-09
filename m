@@ -1,17 +1,17 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] IPMIView: 2.17.0 -> 2.18.0
-Date: Wed, 09 Dec 2020 20:58:41 +0000
-Message-ID: <106428.r548603211@nixpkgs.nixlore.dev>
-In-Reply-To: <106428@nixpkgs.nixlore.dev>
-References: <106428@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
+Date: Wed, 09 Dec 2020 21:01:45 +0000
+Message-ID: <106427.c742047837@nixpkgs.nixlore.dev>
+In-Reply-To: <106427@nixpkgs.nixlore.dev>
+References: <106427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106428#pullrequestreview-548603211
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#issuecomment-742047837
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I agree that ten versions of Coq might be too much. In particular compatibility across versions is much better than what it used to be.
 
-Reviewed-by: vlaci <vlaci@users.noreply.github.com>
+How many of them should we keep? And which ones?
