@@ -1,33 +1,25 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffpdf: fix icon
-Date: Wed, 09 Dec 2020 21:45:53 +0000
-Message-ID: <106491.patch.5456ab02d991@nixpkgs.nixlore.dev>
-In-Reply-To: <106491@nixpkgs.nixlore.dev>
-References: <106491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Second attempt at adding PeerTube package
+Date: Wed, 09 Dec 2020 21:50:47 +0000
+Message-ID: <106492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106491/commits/5456ab02d991ea789bf7c6c7248f71f4b40d7c42
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492
+X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing an icon file in `share/icons` (and not a subdirectory) prevents GNOME from display the icon.
+Closes https://github.com/NixOS/nixpkgs/issues/46987.
 
-The icon is now installed only in `share/pixmaps`.
+So there was an attempt at packaging PeerTube here: https://github.com/NixOS/nixpkgs/pull/84189. I squashed that attempt into a single commit, just in order to preserve its content.
+
+I'm totally new to making Nix packages (been using NixOS as a user for a while), so I've been trying to learn things over the past weekend. It seems that https://github.com/NixOS/nixpkgs/pull/84189 is hand-rolling the building of PeerTube as a Yarn package instead of using the yarn tooling like `mkYarnPackage`.
+
+However, it seems that the yarn tooling is unable to build the yarn package anyway.
+
+I'm looking into what's causing this by making modifications to the yarn tooling.
+
 ---
- pkgs/applications/misc/diffpdf/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/diffpdf/default.nix b/pkgs/applications/misc/diffpdf/default.nix
-index 17dfd08f90b2..bce224f21b2f 100644
---- a/pkgs/applications/misc/diffpdf/default.nix
-+++ b/pkgs/applications/misc/diffpdf/default.nix
-@@ -34,7 +34,6 @@ mkDerivation rec {
-     install -dpm755 $out/share/doc/${pname}-${version} $out/share/licenses/${pname}-${version} $out/share/icons $out/share/pixmaps $out/share/applications
-     install -Dpm644 CHANGES README help.html $out/share/doc/${pname}-${version}/
-     install -Dpm644 gpl-2.0.txt $out/share/licenses/${pname}-${version}/
--    install -Dpm644 images/icon.png $out/share/icons/diffpdf.png
-     install -Dpm644 images/icon.png $out/share/pixmaps/diffpdf.png
- 
-     cat > $out/share/applications/diffpdf.desktop <<EOF
+GitHub: https://github.com/NixOS/nixpkgs/pull/106492
+base-commit: 42a2ad0f44516b8c74b229442a5196c0ca4ea376
