@@ -1,28 +1,31 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Faulty hashes in openjdk8 prevent build of bazel
-Date: Wed, 09 Dec 2020 10:31:35 +0000
-Message-ID: <106381.c741682854@nixpkgs.nixlore.dev>
-In-Reply-To: <106381@nixpkgs.nixlore.dev>
-References: <106381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.thinc: 7.4.3 -> 7.4.4
+Date: Wed, 09 Dec 2020 10:32:31 +0000
+Message-ID: <106434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106381#issuecomment-741682854
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106434
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we usw something else than the file hash? It seems that the hash from tagged revision changes from time to time since it seems the archive is generated on the fly.
+###### Motivation for this change
 
-On 9 December 2020 11:11:27 CET, Philipp Hausmann <notifications@github.com> wrote:
->This looks related:
->https://github.com/NixOS/nixpkgs/pull/103171
->https://discourse.nixos.org/t/hash-mismatch-building-jre-on-release-20-09/9898/5
->
->--
->You are receiving this because you were mentioned.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/issues/106381#issuecomment-741672013
+###### Things done
 
---
-Sent from my Android device with K-9 Mail. Please excuse my brevity.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106434
+base-commit: ace04464b6a055d50e621447a7ae5580eed3a669
