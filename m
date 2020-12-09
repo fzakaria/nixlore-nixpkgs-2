@@ -1,27 +1,26 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-ci: init at 0.1.0
-Date: Wed, 09 Dec 2020 19:43:48 +0000
-Message-ID: <106468.rc539595265@nixpkgs.nixlore.dev>
-In-Reply-To: <106468.rc539586922@nixpkgs.nixlore.dev>
-References: <106468@nixpkgs.nixlore.dev> <106468.rc539586922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amsn: add alias
+Date: Wed, 09 Dec 2020 19:44:39 +0000
+Message-ID: <106478.rc539595829@nixpkgs.nixlore.dev>
+In-Reply-To: <106478.patch.a6d2adf9c871@nixpkgs.nixlore.dev>
+References: <106478@nixpkgs.nixlore.dev> <106478.patch.a6d2adf9c871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106468#discussion_r539595265
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106478#discussion_r539595829
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/arduino/arduino-ci/default.nix b/pkgs/development/arduino/arduino-ci/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "CI for Arduino Libraries";
-> +    homepage = src.meta.homepage;
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ryantm ];
-> +    platforms = stdenv.lib.platforms.unix;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -44,6 +44,7 @@ mapAliases ({
+>    aleth = throw "aleth (previously packaged as cpp_ethereum) has been removed; abandoned upstream."; # added 2020-11-30
+>    amazon-glacier-cmd-interface = throw "amazon-glacier-cmd-interface has been removed due to it being unmaintained."; # added 2020-10-30
+>    ammonite-repl = ammonite; # added 2017-05-02
+> +  amsn = throw "amsn has been removed due to it being unmaintained."; # added 2020-12-09
 
-fixed; thanks!
+```suggestion
+  amsn = throw "amsn has been removed due to being unmaintained."; # added 2020-12-09
+```
+
+Not sure which one is correct.
