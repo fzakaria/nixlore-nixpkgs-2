@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: mkDefault over the common config
-Date: Wed, 09 Dec 2020 21:03:36 +0000
-Message-ID: <106395.c742049618@nixpkgs.nixlore.dev>
-In-Reply-To: <106395@nixpkgs.nixlore.dev>
-References: <106395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: use jdk11
+Date: Wed, 09 Dec 2020 21:06:07 +0000
+Message-ID: <106462.c742052092@nixpkgs.nixlore.dev>
+In-Reply-To: <106462@nixpkgs.nixlore.dev>
+References: <106462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106395#issuecomment-742049618
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106462#issuecomment-742052092
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on staging sry for the notifications. This has the potential to break some custom kernel configs or change the behavior of the system (like IDIAG not being enabled anymore etc). So if you see this, adjust your kernel config to the new (better) behavior.
+@SuperSandro2000 lumo error can be https://github.com/NixOS/nixpkgs/pull/104190#issuecomment-730234044 again?
+As I mentioned in https://github.com/NixOS/nixpkgs/pull/102272#issuecomment-723430051, I think we should remove lumo sooner than later
