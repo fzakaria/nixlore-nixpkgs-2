@@ -1,32 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [20.09] nomad: 0.11.4 -> 0.11.8, 0.12.2 -> 0.12.9
-Date: Wed, 09 Dec 2020 04:37:32 +0000
-Message-ID: <106416@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nomad: 0.12.2 -> 0.12.3
+Date: Wed, 09 Dec 2020 04:37:33 +0000
+Message-ID: <106416.patch.47198a5e5877@nixpkgs.nixlore.dev>
+In-Reply-To: <106416@nixpkgs.nixlore.dev>
+References: <106416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106416/commits/47198a5e5877c0356df25fbcc4096674e88aa7be
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes: https://github.com/NixOS/nixpkgs/issues/106213
-closes: https://github.com/NixOS/nixpkgs/issues/106215
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 168a85b122b2c425099ceeef89516f18a7845918)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106416
-base-commit: 882ff2d9977e59063469bc221171b08189e58b72
+ pkgs/applications/networking/cluster/nomad/0.12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/0.12.nix b/pkgs/applications/networking/cluster/nomad/0.12.nix
+index ae131702df6e..b39748e9eba0 100644
+--- a/pkgs/applications/networking/cluster/nomad/0.12.nix
++++ b/pkgs/applications/networking/cluster/nomad/0.12.nix
+@@ -1,6 +1,6 @@
+ { callPackage }:
+ 
+ callPackage ./generic.nix {
+-  version = "0.12.2";
+-  sha256 = "1gc286ag6plk5kxw7jzr32cp3n5rwydj1z7rds1rfd0fyq7an404";
++  version = "0.12.3";
++  sha256 = "100ynhc4nm4mmjxx1jhq2kjbqshxvi5x8y482520j8gsyn40g6zc";
+ }
