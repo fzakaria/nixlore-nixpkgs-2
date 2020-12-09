@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `disabledModules` usage can cause NixOS manual build failures in combination with `documentation.nixos.includeAllModules`
+Subject: Re: extlinux doesn't install from nixos-rebuild
 Date: Wed, 09 Dec 2020 21:49:44 +0000
-Message-ID: <90124.c742084626@nixpkgs.nixlore.dev>
-In-Reply-To: <90124@nixpkgs.nixlore.dev>
-References: <90124@nixpkgs.nixlore.dev>
+Message-ID: <90182.c742084619@nixpkgs.nixlore.dev>
+In-Reply-To: <90182@nixpkgs.nixlore.dev>
+References: <90182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90124#issuecomment-742084626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90182#issuecomment-742084619
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
