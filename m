@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: 2.2.24 -> 2.2.25
-Date: Tue, 08 Dec 2020 23:56:59 +0000
-Message-ID: <106400.patch.df2e3d96de05@nixpkgs.nixlore.dev>
-In-Reply-To: <106400@nixpkgs.nixlore.dev>
-References: <106400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pandas: 1.1.4 -> 1.1.5
+Date: Wed, 09 Dec 2020 00:06:12 +0000
+Message-ID: <106401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106400/commits/df2e3d96de05fe6f38c2556cbe49d3977eac8457
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106401
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnupg/22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://pandas.pydata.org/docs/whatsnew/v1.1.5.html
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 9acd64a2c86e..d6c96798b5e6 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
- stdenv.mkDerivation rec {
-   pname = "gnupg";
- 
--  version = "2.2.24";
-+  version = "2.2.25";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
--    sha256 = "0ilcp7m1dvwnri3i7q9wanf5pvhwxk7h106pd62g0d5fz80b944h";
-+    sha256 = "02n3klqbyzxyil13sg4wa0pcwr7vs7zjaslis926yjxg8yr0fly5";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106401
+base-commit: f38256e2ebc81776492d1f19260a6b7fc521fead
