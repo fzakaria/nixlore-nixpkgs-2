@@ -1,15 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: fix icon
-Date: Wed, 09 Dec 2020 18:58:43 +0000
-Message-ID: <106466.merged.1607540323@nixpkgs.nixlore.dev>
-In-Reply-To: <106466@nixpkgs.nixlore.dev>
-References: <106466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/clamav-unofficial-sigs: init at 7.2
+Date: Wed, 09 Dec 2020 19:00:44 +0000
+Message-ID: <106453.rc539567258@nixpkgs.nixlore.dev>
+In-Reply-To: <106453.patch.7603e2c6b80d@nixpkgs.nixlore.dev>
+References: <106453@nixpkgs.nixlore.dev> <106453.patch.7603e2c6b80d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106466
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#discussion_r539567258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2959bb702852f707e6eacc16c9c5bbc919cc58ea.
+> diff --git a/pkgs/tools/security/clamav-unofficial-sigs.nix b/pkgs/tools/security/clamav-unofficial-sigs.nix
+> @@ -0,0 +1,47 @@
+> +{ stdenv, lib, fetchFromGitHub, makeWrapper, clamav, rsync, coreutils, gnutar, curl, gzip, dnsutils, gnupg, glibc, gawk, diffutils, bind }:
+
+```suggestion
+{ stdenv, fetchFromGitHub, makeWrapper, clamav, rsync, coreutils, gnutar, curl, gzip, dnsutils, gnupg, glibc, gawk, diffutils, bind }:
+```
