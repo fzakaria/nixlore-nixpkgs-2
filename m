@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.9.12 -> 5.9.13
-Date: Wed, 09 Dec 2020 14:42:06 +0000
-Message-ID: <106349.c741815767@nixpkgs.nixlore.dev>
-In-Reply-To: <106349@nixpkgs.nixlore.dev>
-References: <106349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vncdo: 0.11.2 -> 0.12.0
+Date: Wed, 09 Dec 2020 14:43:42 +0000
+Message-ID: <106380.c741816814@nixpkgs.nixlore.dev>
+In-Reply-To: <106380@nixpkgs.nixlore.dev>
+References: <106380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106349#issuecomment-741815767
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380#issuecomment-741816814
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those modules are broken on any 5.9 kernel and, in most cases, even earlier versions; we just slacked marking them as such during upgrades.
+Please see "15.19.2.2.3. toPythonApplication function" in the Nixpkgs manual. I got confused with the diffs and see you've done this now, so ignore my other comment, my apologies!
 
-@jonringer and I have marked most of them on 20.09 https://github.com/NixOS/nixpkgs/pull/102209 but I haven't gotten around to doing the same on master because finding out what's broken and what isn't is a fairly tedious manual process and I wanted to automate detection of wrongly marked modules (both ways).
+What's left is to move the expression under `pkgs/development/python-modules.nix`.
