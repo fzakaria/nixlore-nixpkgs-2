@@ -1,51 +1,31 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.transformers: 4.0.0 -> 4.0.1
-Date: Wed, 09 Dec 2020 19:01:38 +0000
-Message-ID: <106474.patch.0b6fe8688cf7@nixpkgs.nixlore.dev>
-In-Reply-To: <106474@nixpkgs.nixlore.dev>
-References: <106474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/clamav-unofficial-sigs: init at 7.2
+Date: Wed, 09 Dec 2020 19:01:48 +0000
+Message-ID: <106453.rc539567963@nixpkgs.nixlore.dev>
+In-Reply-To: <106453.patch.7603e2c6b80d@nixpkgs.nixlore.dev>
+References: <106453@nixpkgs.nixlore.dev> <106453.patch.7603e2c6b80d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106474/commits/0b6fe8688cf7eeb22ef735f6115bbfe5b5581030
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#discussion_r539567963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release has some fixes:
+> diff --git a/pkgs/tools/security/clamav-unofficial-sigs.nix b/pkgs/tools/security/clamav-unofficial-sigs.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/etc/clamav-unofficial-sigs
+> +    mkdir -p $out/bin
+> +
+> +    cp clamav-unofficial-sigs.sh $out/bin
 
-https://github.com/huggingface/transformers/releases/tag/v4.0.1
----
- pkgs/development/python-modules/transformers/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+```suggestion
+    cp clamav-unofficial-sigs $out/bin
+```
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 39fd7a11d0df..49fbd953d536 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -1,7 +1,7 @@
- { buildPythonPackage
- , stdenv
- , fetchFromGitHub
--, boto3
-+, isPy39
- , cookiecutter
- , filelock
- , regex
-@@ -18,13 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.0.0";
-+  version = "4.0.1";
-+  disabled = isPy39;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "17djq32pq8d6vqip7i9pda0ldigmzckbbcd278llmpxdriqd4llg";
-+    sha256 = "1h53a3n6fdrx3ns1h1ip273hzd9pkm9m1qh41si75csb8mi1dq3d";
-   };
- 
-   propagatedBuildInputs = [
+Executables under /bin should not have extensions like .sh or .py.
