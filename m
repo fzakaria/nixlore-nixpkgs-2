@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.23.0 -> 1.24.0, element-*: 1.7.14 -> 1.7.15
-Date: Wed, 09 Dec 2020 18:48:14 +0000
-Message-ID: <106436.c741974503@nixpkgs.nixlore.dev>
-In-Reply-To: <106436@nixpkgs.nixlore.dev>
-References: <106436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: use jdk11
+Date: Wed, 09 Dec 2020 18:49:27 +0000
+Message-ID: <106462.rc539559851@nixpkgs.nixlore.dev>
+In-Reply-To: <106462.patch.eaa116a8dbd3@nixpkgs.nixlore.dev>
+References: <106462@nixpkgs.nixlore.dev> <106462.patch.eaa116a8dbd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106436#issuecomment-741974503
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106462#discussion_r539559851
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as bed79c367dc7609fd011a73b3e09f27140f5c861, 6dd112c0377035507fc651431bcf9d76c030a8ab, e9140b19642d7a70150b2fbed4d9ebb4e945c720.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10322,7 +10322,9 @@ in
+>    clisp = callPackage ../development/interpreters/clisp { };
+>    clisp-tip = callPackage ../development/interpreters/clisp/hg.nix { };
+>  
+> -  clojure = callPackage ../development/interpreters/clojure { };
+> +  clojure = callPackage ../development/interpreters/clojure {
+> +    jdk = jdk11;
+
+```suggestion
+    # set this to an LTS version of java
+    jdk = jdk11;
+```
