@@ -1,39 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Packages.phpstan: 0.12.58 -> 0.12.59
-Date: Wed, 09 Dec 2020 22:39:27 +0000
-Message-ID: <106498.patch.0fbbcb30579c@nixpkgs.nixlore.dev>
-In-Reply-To: <106498@nixpkgs.nixlore.dev>
-References: <106498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft: fix JAVA_HOME
+Date: Wed, 09 Dec 2020 22:49:14 +0000
+Message-ID: <106065.c742112493@nixpkgs.nixlore.dev>
+In-Reply-To: <106065@nixpkgs.nixlore.dev>
+References: <106065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106498/commits/0fbbcb30579cc265b697dc6b7bbaf62ceac490e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106065#issuecomment-742112493
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phpstan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index 7ac33ab3c158..6bd3fb00c4e5 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, pkgs, lib, php }:
- let
-   pname = "phpstan";
--  version = "0.12.58";
-+  version = "0.12.59";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = pkgs.fetchurl {
-     url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
--    sha256 = "1509z783rhrnlx32a3yg58sy81971dv1sf8nzs8am2m9qnpmdcll";
-+    sha256 = "0lp25d9b7w8lk4ffrd17mjw93i234qnfpwz42k8lww1lrk5abnfa";
-   };
- 
-   phases = [ "installPhase" ];
+I also can't reproduce this issue, with a clean $HOME (no .minecraft) and no java on the system. And I confirm that it runs for me without JAVA_HOME set. Digging some more, I see that this was introduced in a8edf35af8, and from the commit log it looks like it was added to improve purity, not because it was needed.
+For bonus, I tried to remove java from the PATH in the wrapper, and it fails to start unless I apply your change :)
+So while I agree that your fix is valid, it would be nice to understand why only you seem to require it. Can you double check your environment? Are you using some kind of modding that might affect this?
