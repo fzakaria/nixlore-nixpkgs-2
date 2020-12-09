@@ -1,29 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.colorize_nicks: init at 27
-Date: Wed, 09 Dec 2020 17:36:45 +0000
-Message-ID: <105633.rc539509337@nixpkgs.nixlore.dev>
-In-Reply-To: <105633.patch.87ee41b762bf@nixpkgs.nixlore.dev>
-References: <105633@nixpkgs.nixlore.dev> <105633.patch.87ee41b762bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: accept plugins without extraRuntimeDependencies
+Date: Wed, 09 Dec 2020 23:04:22 +0000
+Message-ID: <105741.r548687158@nixpkgs.nixlore.dev>
+In-Reply-To: <105741@nixpkgs.nixlore.dev>
+References: <105741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105633#discussion_r539509337
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105741#pullrequestreview-548687158
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/scripts/colorize_nicks/default.nix b/pkgs/applications/networking/irc/weechat/scripts/colorize_nicks/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  passthru = {
-> +    scripts = [ "colorize_nicks.py" ];
-> +  };
-> +
-> +  meta = with lib; {
-> +    inherit (weechat.meta) platforms;
-> +    description = "Use the weechat nick colors in the chat area";
-> +    licenses = licenses.gpl2Plus;
+Approved.
 
-```suggestion
-    license = licenses.gpl2Plus;
-```
+Reviewed-by: cpages <cpages@users.noreply.github.com>
