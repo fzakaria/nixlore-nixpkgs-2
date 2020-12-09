@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vncdo: 0.11.2 -> 0.12.0
-Date: Wed, 09 Dec 2020 14:56:51 +0000
-Message-ID: <106380.r548267641@nixpkgs.nixlore.dev>
-In-Reply-To: <106380@nixpkgs.nixlore.dev>
-References: <106380@nixpkgs.nixlore.dev>
+Subject: Re: BAP fails to evaluate
+Date: Wed, 09 Dec 2020 14:57:16 +0000
+Message-ID: <106365.c741824853@nixpkgs.nixlore.dev>
+In-Reply-To: <106365@nixpkgs.nixlore.dev>
+References: <106365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380#pullrequestreview-548267641
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106365#issuecomment-741824853
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+You can check whether this PR fits your needs:  #106386
