@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some node packages broken with `npm ERR! Maximum call stack size exceeded`
-Date: Tue, 08 Dec 2020 08:39:41 +0000
-Message-ID: <100077.c740472800@nixpkgs.nixlore.dev>
-In-Reply-To: <100077@nixpkgs.nixlore.dev>
-References: <100077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-exts/ms-dotnettools-csharp: Init at 1.23.2
+Date: Wed, 09 Dec 2020 00:57:40 +0000
+Message-ID: <100181.c741354141@nixpkgs.nixlore.dev>
+In-Reply-To: <100181@nixpkgs.nixlore.dev>
+References: <100181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100077#issuecomment-740472800
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100181#issuecomment-741354141
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that this issue is no longer present on the master branch.
+@SuperSandro2000: Is anything wrong with `nixpkgs-review pr 100181`'s output? Running the command locally does not fail.
