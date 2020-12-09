@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-driver: 20.4.2 -> 20.4.3
-Date: Wed, 09 Dec 2020 02:44:19 +0000
-Message-ID: <106407.patch.d3eddf88a74d@nixpkgs.nixlore.dev>
-In-Reply-To: <106407@nixpkgs.nixlore.dev>
-References: <106407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 3.4.2066.90-1 -> 3.5.2115.73-1
+Date: Wed, 09 Dec 2020 02:46:15 +0000
+Message-ID: <106408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106407/commits/d3eddf88a74d94fa7aefd1abf780d3bbbe6a55f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106408
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Vivaldi release of 3.5.
 
-diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
-index 43dbe6765699..ada25e10d503 100644
---- a/pkgs/development/libraries/intel-media-driver/default.nix
-+++ b/pkgs/development/libraries/intel-media-driver/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-driver";
--  version = "20.4.2";
-+  version = "20.4.3";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "media-driver";
-     rev    = "intel-media-${version}";
--    sha256 = "1nz0f2chfm3rr8aggb7md0cmikwpd9159ql1rc59208nvl2fshrb";
-+    sha256 = "04a0hcw9f8fr96xpc1inc19mncssqzxmjba9cdvvh71n8j7n3yyw";
-   };
- 
-   cmakeFlags = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106408
+base-commit: 09a757ddf49f4d657ce34ed0765ace27033a7121
