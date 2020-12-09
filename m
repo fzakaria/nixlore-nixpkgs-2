@@ -1,32 +1,36 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pandas: 1.1.4 -> 1.1.5
-Date: Wed, 09 Dec 2020 00:06:12 +0000
-Message-ID: <106401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pandas: 1.1.4 -> 1.1.5
+Date: Wed, 09 Dec 2020 00:06:13 +0000
+Message-ID: <106401.patch.547376fe0e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <106401@nixpkgs.nixlore.dev>
+References: <106401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106401/commits/547376fe0e3df14f6e9a1f680ead7d325844ea73
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://pandas.pydata.org/docs/whatsnew/v1.1.5.html
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106401
-base-commit: f38256e2ebc81776492d1f19260a6b7fc521fead
+ pkgs/development/python-modules/pandas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 9d2d32d428af..46348deca8d6 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -33,11 +33,11 @@ let
+ 
+ in buildPythonPackage rec {
+   pname = "pandas";
+-  version = "1.1.4";
++  version = "1.1.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a979d0404b135c63954dea79e6246c45dd45371a88631cdbb4877d844e6de3b6";
++    sha256 = "06vhk75hmzgv1sfbjzgnsw9x10h7y6bd6s6z7d6lfnn7wcgc83zi";
+   };
+ 
+   nativeBuildInputs = [ cython ];
