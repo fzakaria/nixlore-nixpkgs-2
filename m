@@ -1,17 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] milkytracker: install .desktop, .appdata and icon files
-Date: Wed, 09 Dec 2020 21:54:53 +0000
-Message-ID: <106438.c742087105@nixpkgs.nixlore.dev>
-In-Reply-To: <106438@nixpkgs.nixlore.dev>
-References: <106438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-fever: Init at 2.2.0
+Date: Wed, 09 Dec 2020 21:54:55 +0000
+Message-ID: <106493.c742087113@nixpkgs.nixlore.dev>
+In-Reply-To: <106493@nixpkgs.nixlore.dev>
+References: <106493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106438#issuecomment-742087105
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106493#issuecomment-742087113
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 106438` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-Should I worry about this?
+Supersedes #65532
