@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] brave: 1.15.76 -> 1.17.73
-Date: Wed, 09 Dec 2020 14:36:02 +0000
-Message-ID: <103658.c741812071@nixpkgs.nixlore.dev>
-In-Reply-To: <103658@nixpkgs.nixlore.dev>
-References: <103658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.18?= =?utf-8?q?.2?=
+Date: Wed, 09 Dec 2020 16:33:55 +0000
+Message-ID: <103818.c741890554@nixpkgs.nixlore.dev>
+In-Reply-To: <103818@nixpkgs.nixlore.dev>
+References: <103818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103658#issuecomment-741812071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818#issuecomment-741890554
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/296
+python packages are pretty "cheap" in general. so <500 rebuilds is usually good
