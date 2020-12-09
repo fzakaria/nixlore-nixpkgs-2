@@ -1,12 +1,12 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.23.0 -> 1.24.0, element-*: 1.7.14 -> 1.7.15
-Date: Wed, 09 Dec 2020 17:58:36 +0000
-Message-ID: <106436.r548451395@nixpkgs.nixlore.dev>
-In-Reply-To: <106436@nixpkgs.nixlore.dev>
-References: <106436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: 4.0.6 -> 4.0.7
+Date: Wed, 09 Dec 2020 18:03:34 +0000
+Message-ID: <106459.r548455532@nixpkgs.nixlore.dev>
+In-Reply-To: <106459@nixpkgs.nixlore.dev>
+References: <106459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106436#pullrequestreview-548451395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106459#pullrequestreview-548455532
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,9 @@ Approved.
 * [x] Builds via ``nix-review``:
 
 ```
-https://github.com/NixOS/nixpkgs/pull/106436
-2 packages built:
-element-desktop matrix-synapse
+https://github.com/NixOS/nixpkgs/pull/106459
+1 package built:
+electrum
 ```
 
 Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
