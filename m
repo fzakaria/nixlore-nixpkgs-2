@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-exts/ms-dotnettools-csharp: Init at 1.23.2
-Date: Wed, 09 Dec 2020 03:39:48 +0000
-Message-ID: <100181.c741506010@nixpkgs.nixlore.dev>
-In-Reply-To: <100181@nixpkgs.nixlore.dev>
-References: <100181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: add openjdk15
+Date: Wed, 09 Dec 2020 09:48:16 +0000
+Message-ID: <100403.c741659495@nixpkgs.nixlore.dev>
+In-Reply-To: <100403@nixpkgs.nixlore.dev>
+References: <100403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100181#issuecomment-741506010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100403#issuecomment-741659495
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000: Is anything wrong with `nixpkgs-review pr 100181`'s output? Running the command locally does not fail.
+> > > I'm not sure we want to maintain the approach of building an ever-growing chain of bootstrap jdks. It might make more sense to e.g. bootstrap with adoptopenjdk.
+> > 
+> > 
+> > That is what we do, right? (except on i686 where adoptopenjdk is not available, according to the comment)
+> 
+> It's not what's done in this PR; it just does:
+> 
+> ```
+> openjdk15-bootstrap = openjdk14;
+> ```
 
-Nope but I am not sure if this is all packaged correctly and it is a very big diff so I decided to not merge it.
+Ah, you're quite right, I was looking at the wrong one.
+
+Anyway, I see adoptopenjdk 15 has made it into nixpkgs since, which is sufficient for my use case so I'll close this one.
