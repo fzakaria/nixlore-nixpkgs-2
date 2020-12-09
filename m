@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2020.21 -> 1.2020.22
-Date: Wed, 09 Dec 2020 22:16:19 +0000
-Message-ID: <106496.patch.0694bb942107@nixpkgs.nixlore.dev>
-In-Reply-To: <106496@nixpkgs.nixlore.dev>
-References: <106496@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-notifyd is not started by dbus
+Date: Wed, 09 Dec 2020 22:20:14 +0000
+Message-ID: <106494.c742099790@nixpkgs.nixlore.dev>
+In-Reply-To: <106494@nixpkgs.nixlore.dev>
+References: <106494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106496/commits/0694bb94210773edb64594d55db9fe5c5389ede3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106494#issuecomment-742099790
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated channel, problem still appears.
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index b5eba51a5d8f..742e62230d28 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2020.21";
-+  version = "1.2020.22";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "0hf2s3k6v57d51k72jjciakdmlgdrdg4aa7z5hchy74gchsp3x17";
-+    sha256 = "10s2a5z903k1nhq6zdvj4wfms5ma4ldhq9330nnnkdzhbxdp14yx";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```
+λ /nix/store/ nix-shell -p nix-info --run "nix-info -m"                                                                                            /nix/store
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.12, NixOS, 20.09.2190.78dc359abf8 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(dminuoso): `"nixos-unstable-21.03pre253635.2247d824fe0, nixpkgs-unstable-21.03pre250093.0da76dab4c2, nixpkgs-20.09beta992.7badbf18c45, nixpkgs-static"`
+ - channels(root): `"nixos-20.09.2190.78dc359abf8, nixos-hardware, home-manager, nixos-unstable-21.03pre250162.34ad166a830, nixpkgs-unstable-21.03pre250093.0da76dab4c2"`
+ - nixpkgs: `/home/dminuoso/.nix-defexpr/channels/nixpkgs`
+
+```
+
+I also see the following message in the dbus-daemon journal:
+```
+Dec 09 23:17:19 Verleihnix dbus-daemon[2148]: [session uid=1000 pid=2148] Activation via systemd failed for unit 'xfce4-notifyd.service': Unit xfce4-notifyd.service not found.
+```
