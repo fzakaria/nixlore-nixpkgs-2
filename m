@@ -1,38 +1,48 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osm2pgsql: 1.3.0 -> 1.4.0
-Date: Wed, 09 Dec 2020 13:26:13 +0000
-Message-ID: <106446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osm2pgsql: 1.3.0 -> 1.4.0
+Date: Wed, 09 Dec 2020 13:26:14 +0000
+Message-ID: <106446.patch.66f90ae97abf@nixpkgs.nixlore.dev>
+In-Reply-To: <106446@nixpkgs.nixlore.dev>
+References: <106446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106446/commits/66f90ae97abf2c05cf87febc24d84d662b148fbb
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- [Upstream release](https://github.com/openstreetmap/osm2pgsql/releases/tag/1.4.0) ([news entry](https://osm2pgsql.org/news/2020/12/07/release-1.4.0.html) on new website https://osm2pgsql.org)
-- new project website https://osm2pgsql.org
-
-###### Note on upstream man page build changes
-
-The man page is now [maintained in Markdown](https://github.com/openstreetmap/osm2pgsql/blob/1.4.0/docs/osm2pgsql.md) and converted with Pandoc, but as the [compiled version of the man page is checked into the repo](https://github.com/openstreetmap/osm2pgsql/blob/1.4.0/docs/osm2pgsql.1) by upstream, we don't need to do that conversion as part of our build and the derivation doesn't have to depend on Pandoc. See README.md of [upstream's `docs/` subdir](https://github.com/openstreetmap/osm2pgsql/tree/1.4.0/docs).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+and set meta.homepage to new website URL
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106446
-base-commit: 35d4f19991da017e993912d05be51fb07edc574f
+ pkgs/tools/misc/osm2pgsql/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
+index ebe99eca8cf9..0d5adcdb5243 100644
+--- a/pkgs/tools/misc/osm2pgsql/default.nix
++++ b/pkgs/tools/misc/osm2pgsql/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "osm2pgsql";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openstreetmap";
+     repo = pname;
+     rev = version;
+-    sha256 = "1dsyhcifixmcw05qxjald02pml0zfdij81pgy9yh8p00v0rqq57x";
++    sha256 = "1if76vw9jkc9jn4v0vvgwnpscjckk2cap93a8iqah8mqzx233y8s";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "OpenStreetMap data to PostgreSQL converter";
+-    homepage = "https://github.com/openstreetmap/osm2pgsql";
++    homepage = "https://osm2pgsql.org";
+     license = licenses.gpl2;
+     platforms = with platforms; linux ++ darwin;
+     maintainers = with maintainers; [ jglukasik das-g ];
