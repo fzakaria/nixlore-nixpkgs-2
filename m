@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use makeScope for building Erlang packages
-Date: Wed, 09 Dec 2020 07:15:58 +0000
-Message-ID: <106260.c741583854@nixpkgs.nixlore.dev>
-In-Reply-To: <106260@nixpkgs.nixlore.dev>
-References: <106260@nixpkgs.nixlore.dev>
+Subject: Re: BAP fails to evaluate
+Date: Wed, 09 Dec 2020 07:21:13 +0000
+Message-ID: <106365.c741586159@nixpkgs.nixlore.dev>
+In-Reply-To: <106365@nixpkgs.nixlore.dev>
+References: <106365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106260#issuecomment-741583854
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106365#issuecomment-741586159
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If cross-compilation matters, then the recently introduced `makeScopeWithSplicing` should be used.
+Notice that [latest version of BAP](https://github.com/BinaryAnalysisPlatform/bap/releases/tag/v2.2.0) works with `core_kernel` at version 0.14, which should soon be available  in `nixpkgs`, allowing to update BAP in nixpkgs and fix the evaluation (and build) of `ocamlPackages.bap`.
