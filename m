@@ -1,37 +1,40 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] http-getter: unstable-2018-06-06 -> unstable-2020-12-08
-Date: Wed, 09 Dec 2020 05:08:31 +0000
-Message-ID: <106419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] http-getter: unstable-2018-06-06 -> unstable-2020-12-08
+Date: Wed, 09 Dec 2020 05:08:32 +0000
+Message-ID: <106419.patch.fb0f4a282d76@nixpkgs.nixlore.dev>
+In-Reply-To: <106419@nixpkgs.nixlore.dev>
+References: <106419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106419/commits/fb0f4a282d768139607fa23165e03c7d95d529df
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes build on darwin. No functional changes.
-
-Diff: https://github.com/tohojo/http-getter/compare/79bcccce721825a745f089d0c347bbaf2e6e12f4...0b20f08133206aaf225946814ceb6b85ab37e136
-
-Can be backported to 20.09.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106419
-base-commit: 40a7c98c1c56ff646cc03e938d980423483b2641
+ pkgs/applications/networking/flent/http-getter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/flent/http-getter.nix b/pkgs/applications/networking/flent/http-getter.nix
+index a38ac8511c23..2a3d294c5ca6 100644
+--- a/pkgs/applications/networking/flent/http-getter.nix
++++ b/pkgs/applications/networking/flent/http-getter.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "http-getter";
+-  version = "unstable-2018-06-06";
++  version = "unstable-2020-12-08";
+ 
+   src = fetchFromGitHub {
+     owner = "tohojo";
+     repo = "http-getter";
+-    rev = "79bcccce721825a745f089d0c347bbaf2e6e12f4";
+-    sha256 = "1zxk52s1h5qx62idil237zdpj8agrry0w1xwkfx05wvv9sw4ld35";
++    rev = "0b20f08133206aaf225946814ceb6b85ab37e136";
++    sha256 = "0plyqqwfm9bysichda0w3akbdxf6279wd4mx8mda0c4mxd4xy9nl";
+   };
+ 
+   buildInputs = [ cmake pkgconfig curl ];
