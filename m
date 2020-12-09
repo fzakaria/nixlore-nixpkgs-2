@@ -1,33 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krank: build statically
-Date: Wed, 09 Dec 2020 14:04:26 +0000
-Message-ID: <106451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krank: build statically
+Date: Wed, 09 Dec 2020 14:04:27 +0000
+Message-ID: <106451.patch.d820baba5681@nixpkgs.nixlore.dev>
+In-Reply-To: <106451@nixpkgs.nixlore.dev>
+References: <106451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106451/commits/d820baba568153e4870bc0d2d9afad1dd64e0c16
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Avoid pulling all of GHC just to run krank
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106451
-base-commit: 35d4f19991da017e993912d05be51fb07edc574f
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d4fab92a523..3e8abd0984ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9389,6 +9389,8 @@ in
+   stack = haskell.lib.justStaticExecutables haskellPackages.stack;
+   hlint = haskell.lib.justStaticExecutables haskellPackages.hlint;
+ 
++  krank = haskell.lib.justStaticExecutables haskellPackages.krank;
++
+   # We use a version built with an older compiler because of https://github.com/pikajude/stylish-cabal/issues/12.
+   stylish-cabal = haskell.lib.justStaticExecutables haskell.packages.ghc865.stylish-cabal;
+ 
