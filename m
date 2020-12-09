@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cstruct: 5.0.0 -> 6.0.0
-Date: Wed, 09 Dec 2020 16:13:03 +0000
-Message-ID: <106463.patch.3d2b32327aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <106463@nixpkgs.nixlore.dev>
-References: <106463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.[psautohint, afdko]: disable slow & failing tests
+Date: Wed, 09 Dec 2020 16:13:29 +0000
+Message-ID: <106464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106463/commits/3d2b32327aa405f113cc2e192678a4d5d34053da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106464
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cstruct/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
-index acd5d83e4f1e..6504d6cd8702 100644
---- a/pkgs/development/ocaml-modules/cstruct/default.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "cstruct";
--  version = "5.0.0";
-+  version = "6.0.0";
- 
-   useDune2 = true;
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-cstruct/releases/download/v${version}/cstruct-v${version}.tbz";
--    sha256 = "1z403q2nkgz5x07j0ypy6q0mk2yxgqbp1jlqkngbajna7124x2pb";
-+    sha256 = "0xi6cj85z033fqrqdkwac6gg07629vzdhx03c3lhiwwc4lpnv8bq";
-   };
- 
-   propagatedBuildInputs = [ bigarray-compat ];
+When building a NixOS build on Raspberry Pi, found that ``python3Packages.psautohint`` was taking FAR too long to build (~5 mins for native x86 build). This disables the slowest tests and fixes up a few minor issues.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106464
+base-commit: 219301713a6fe47c920040d48e776acba7a22cd2
