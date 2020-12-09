@@ -1,15 +1,377 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xorg.xorgserver: 1.20.8 -> 1.20.10 [20.09]
-Date: Wed, 09 Dec 2020 13:52:54 +0000
-Message-ID: <103552.c741784710@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2020 14:41:56 +0000
+Message-ID: <103552.c741815662@nixpkgs.nixlore.dev>
 In-Reply-To: <103552@nixpkgs.nixlore.dev>
 References: <103552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103552#issuecomment-741784710
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103552#issuecomment-741815662
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TredwellGit Can you review this?
+Result of `nixpkgs-review pr 103552` [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages marked as broken and skipped:
+
+- jucipp
+- kmymoney
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- rabbitvcs
+- vimiv
+- xfce.xfce4-vala-panel-appmenu-plugin
+- xorg.xf86videoark
+- xorg.xf86videogeode
+- xorg.xf86videoglide
+- xorg.xf86videoi128
+- xorg.xf86videonewport
+- xorg.xf86videos3virge
+- xorg.xf86videosavage
+- xorg.xf86videotga
+- xorg.xf86videov4l
+- xorg.xf86videovoodoo
+- xorg.xf86videowsfb
+
+  1 package failed to build:
+
+- ib-controller
+
+  331 packages built:
+
+- adapta-gtk-theme
+- akira-unstable
+- almanah
+- amtk
+- autokey
+- autotiling
+- balsa
+- bamf
+- bonzomatic
+- bumblebee
+- caffeine-ng
+- cage
+- calls
+- chrome-gnome-shell
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cinnamon-settings-daemon
+- compcert
+- contrast
+- coqPackages.contribs.zorns-lemma
+- coq_8_10
+- coq_8_11
+- coq_8_12
+- crowbar
+- denemo
+- dockbarx
+- empathy (gnome3.empathy)
+- ephemeral
+- epiphany (gnome3.epiphany)
+- eql
+- flashfocus
+- flatpak
+- flatpak-builder
+- flent
+- fractal
+- framac
+- frame
+- gImageReader
+- gajim
+- geis
+- genxword
+- girara
+- gitg (gnome3.gitg)
+- gjs (gnome3.gjs)
+- glom
+- gnome-builder
+- gnome-latex
+- gnome-photos (gnome3.gnome-photos)
+- gnome-podcasts
+- gnome-usage (gnome3.gnome-usage)
+- gnome3.accerciser
+- gnome3.anjuta
+- gnome3.bijiben (gnome3.gnome-notes)
+- gnome3.cheese
+- gnome3.devhelp
+- gnome3.gdm
+- gnome3.geary
+- gnome3.gedit
+- gnome3.gnome-applets
+- gnome3.gnome-books
+- gnome3.gnome-calculator
+- gnome3.gnome-calendar
+- gnome3.gnome-characters
+- gnome3.gnome-clocks
+- gnome3.gnome-contacts
+- gnome3.gnome-control-center (gnome3.gnome_control_center)
+- gnome3.gnome-documents
+- gnome3.gnome-flashback
+- gnome3.gnome-initial-setup
+- gnome3.gnome-maps
+- gnome3.gnome-music
+- gnome3.gnome-panel
+- gnome3.gnome-session (gnome3.gnome_session)
+- gnome3.gnome-shell (gnome3.gnome_shell)
+- gnome3.gnome-software
+- gnome3.gnome-sound-recorder
+- gnome3.gnome-terminal (gnome3.gnome_terminal)
+- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
+- gnome3.gnome-weather
+- gnome3.gpaste
+- gtksourceview (gnome3.gtksourceview ,gtksourceview3 ,xfce.gtksourceview)
+- gtksourceview4 (gnome3.gtksourceview4)
+- gtksourceviewmm (gnome3.gtksourceviewmm)
+- libdazzle (gnome3.libdazzle)
+- meld (gnome3.meld)
+- gnome3.mutter
+- pantheon.mutter (gnome3.mutter334)
+- nemiver (gnome3.nemiver)
+- gnome3.polari
+- gnome3.pomodoro
+- gnome3.seahorse
+- gnome3.sushi
+- gnome3.totem
+- gnomeExtensions.drop-down-terminal
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- gnomeExtensions.system-monitor
+- gobby5
+- grail
+- gscan2pdf
+- gtg
+- gtkd
+- gtkpod
+- gtksourceviewmm4
+- gtranslator
+- gummi
+- gupnp-tools
+- haskellPackages.gi-gtksource
+- haskellPackages.gi-ostree
+- i3
+- i3-gaps
+- i3-layout-manager
+- i3-wk-switch
+- jellyfin-mpv-shim
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- libhandy
+- plasma5.discover (libsForQt5.discover)
+- plasma5.kde-cli-tools (libsForQt5.kde-cli-tools)
+- plasma5.kdeplasma-addons (libsForQt5.kdeplasma-addons)
+- plasma5.khotkeys (libsForQt5.khotkeys)
+- plasma5.kmenuedit (libsForQt5.kmenuedit)
+- libsForQt5.krohnkite (libsForQt515.krohnkite)
+- plasma5.kwin (libsForQt5.kwin)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling)
+- plasma5.plasma-desktop (libsForQt5.plasma-desktop)
+- plasma5.plasma-workspace (libsForQt5.plasma-workspace)
+- plasma5.powerdevil (libsForQt5.powerdevil)
+- plasma5.systemsettings (libsForQt5.systemsettings)
+- libsForQt512.discover
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdeplasma-addons
+- libsForQt512.khotkeys
+- libsForQt512.kmenuedit
+- libsForQt512.krohnkite
+- libsForQt512.kwin
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt514.discover
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdeplasma-addons
+- libsForQt514.khotkeys
+- libsForQt514.kmenuedit
+- libsForQt514.krohnkite
+- libsForQt514.kwin
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
+- lutris
+- lutris-free
+- lutris-unwrapped
+- lxqt.lxqt-config
+- malcontent-ui
+- mate.mate-applets
+- mate.pluma
+- minder
+- minishift
+- monitor
+- nasc
+- neap
+- newsflash
+- notejot
+- notes-up
+- ocaml-top
+- ostree
+- pa_applet
+- pantheon.appcenter
+- pantheon.elementary-code
+- pantheon.elementary-dock
+- pantheon.elementary-files
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-onboarding
+- pantheon.elementary-session-settings
+- pantheon.gala
+- pantheon.notes-up
+- pantheon.sideload
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- paperwork
+- perl530Packages.OpenGL
+- perl532Packages.OpenGL
+- ping
+- plank
+- plover.dev
+- plover.stable
+- polybarFull
+- powerline (python38Packages.powerline)
+- pspp
+- python27Packages.ewmh
+- python27Packages.pynput
+- python27Packages.pystray
+- python27Packages.xlib
+- python27Packages.xvfbwrapper
+- python37Packages.dogtail
+- python37Packages.ewmh
+- python37Packages.heudiconv
+- python37Packages.i3ipc
+- python37Packages.liblarch
+- python37Packages.nipype
+- python37Packages.powerline
+- python37Packages.py3status
+- python37Packages.pynput
+- python37Packages.pystray
+- python37Packages.pywebview
+- python37Packages.ueberzug
+- python37Packages.xlib
+- python37Packages.xvfbwrapper
+- python38Packages.dogtail
+- python38Packages.ewmh
+- python38Packages.i3ipc
+- python38Packages.liblarch
+- python38Packages.nipype
+- python38Packages.py3status
+- python38Packages.pynput
+- python38Packages.pystray
+- python38Packages.pywebview
+- ueberzug (python38Packages.ueberzug)
+- python38Packages.xlib
+- python38Packages.xvfbwrapper
+- pytrainer
+- quilter
+- raiseorlaunch
+- rednotebook
+- remarkable-mouse
+- rpm-ostree
+- run-scaled
+- safeeyes
+- satallax
+- selinux-sandbox
+- sequeler
+- setzer
+- shortwave
+- slic3r
+- sway-contrib.inactive-windows-transparency
+- sysprof
+- tepl
+- tigervnc
+- tilix
+- touchegg
+- vdrPlugins.vaapidevice
+- virt-manager
+- wacomtablet
+- weston
+- why3
+- x11docker
+- x2goserver
+- xdg-desktop-portal
+- xdg-desktop-portal-gtk
+- xdummy
+- xf86_input_cmt
+- xf86_input_wacom
+- xf86_video_nested
+- xfce.mousepad
+- xfce.xfce4-dockbarx-plugin (xfce.xfce4_dockbarx_plugin)
+- xfce.xfce4settings (xfce.xfce4-settings)
+- xmonad_log_applet
+- xorg.xf86inputevdev
+- xorg.xf86inputjoystick
+- xorg.xf86inputkeyboard
+- xorg.xf86inputlibinput
+- xorg.xf86inputmouse
+- xorg.xf86inputsynaptics
+- xorg.xf86inputvmmouse
+- xorg.xf86inputvoid
+- xorg.xf86videoamdgpu
+- xorg.xf86videoapm
+- xorg.xf86videoast
+- xorg.xf86videoati
+- xorg.xf86videochips
+- xorg.xf86videocirrus
+- xorg.xf86videodummy
+- xorg.xf86videofbdev
+- xorg.xf86videoglint
+- xorg.xf86videoi740
+- xorg.xf86videointel
+- xorg.xf86videomach64
+- xorg.xf86videomga
+- xorg.xf86videoneomagic
+- xorg.xf86videonouveau
+- xorg.xf86videonv
+- xorg.xf86videoomap
+- xorg.xf86videoopenchrome
+- xorg.xf86videoqxl
+- xorg.xf86videor128
+- xorg.xf86videorendition
+- xorg.xf86videosiliconmotion
+- xorg.xf86videosis
+- xorg.xf86videosisusb
+- xorg.xf86videosuncg6
+- xorg.xf86videosunffb
+- xorg.xf86videosunleo
+- xorg.xf86videotdfx
+- xorg.xf86videotrident
+- xorg.xf86videovboxvideo
+- xorg.xf86videovesa
+- xorg.xf86videovmware
+- xorg.xf86videoxgi
+- xorg.xinit
+- xorg.xorgserver
+- xpad
+- xpra
+- xrdp
+- xvfb_run
+- xwayland
+- zathura
