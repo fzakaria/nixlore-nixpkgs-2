@@ -1,22 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.soco: fixup and adopt
-Date: Wed, 09 Dec 2020 00:35:38 +0000
-Message-ID: <106405.c741323130@nixpkgs.nixlore.dev>
-In-Reply-To: <106405@nixpkgs.nixlore.dev>
-References: <106405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alpine-make-vm-image: 0.6.0 -> 0.7.0
+Date: Wed, 09 Dec 2020 00:35:47 +0000
+Message-ID: <106342.c741323318@nixpkgs.nixlore.dev>
+In-Reply-To: <106342@nixpkgs.nixlore.dev>
+References: <106342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106405#issuecomment-741323130
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106342#issuecomment-741323318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 106342` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package failed to build:
 
-- beets
-- python37Packages.soco
-- python38Packages.soco
-- python39Packages.soco
+- alpine-make-vm-image
