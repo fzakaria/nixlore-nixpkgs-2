@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tldextract: add missing dependency
-Date: Wed, 09 Dec 2020 09:54:53 +0000
-Message-ID: <106420.r548013210@nixpkgs.nixlore.dev>
-In-Reply-To: <106420@nixpkgs.nixlore.dev>
-References: <106420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maestral-gui: 1.2.1 -> 1.3.1
+Date: Wed, 09 Dec 2020 09:55:31 +0000
+Message-ID: <106361.c741663358@nixpkgs.nixlore.dev>
+In-Reply-To: <106361@nixpkgs.nixlore.dev>
+References: <106361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106420#pullrequestreview-548013210
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106361#issuecomment-741663358
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+@SuperSandro2000 Done, rebased the changes into the init commits.
