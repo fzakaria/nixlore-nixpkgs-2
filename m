@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: use jdk11
-Date: Wed, 09 Dec 2020 22:08:26 +0000
-Message-ID: <106462.merged.1607551706@nixpkgs.nixlore.dev>
-In-Reply-To: <106462@nixpkgs.nixlore.dev>
-References: <106462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] STALE-BOT.md: Mention github not notifying
+Date: Wed, 09 Dec 2020 22:10:15 +0000
+Message-ID: <106484.r548655368@nixpkgs.nixlore.dev>
+In-Reply-To: <106484@nixpkgs.nixlore.dev>
+References: <106484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106462
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106484#pullrequestreview-548655368
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0543b71c11ee109c11d4da8d75ddf285a3fc6700.
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
