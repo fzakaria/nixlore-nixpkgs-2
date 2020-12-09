@@ -1,41 +1,46 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] element-web: 1.7.14 -> 1.7.15
-Date: Wed, 09 Dec 2020 11:45:40 +0000
-Message-ID: <106436.patch.0d5608d9b5e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] matrix-synapse: 1.23.0 -> 1.24.0
+Date: Wed, 09 Dec 2020 11:45:41 +0000
+Message-ID: <106436.patch.917cac466318@nixpkgs.nixlore.dev>
 In-Reply-To: <106436@nixpkgs.nixlore.dev>
 References: <106436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106436/commits/0d5608d9b5e407c72708f3c7a8dd739bbf45a5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106436/commits/917cac46631803099c9ff414ac77964eee615365
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.7.15
+ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.24.0
 
-Also had to replace `riot` with `element` in the download URL now as the
-artifacts were renamed in this release.
+This release contains two security advisories:
+
+* CVE-2020-26257[1]: possible DDoS in the federation API.
+* CVE-2020-1971[2]: to be fixed in #106362[3].
+
+[1] https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-26257
+[2] https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-1971
+[3] https://github.com/NixOS/nixpkgs/pull/106362
 ---
- .../networking/instant-messengers/element/element-web.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 46ac18af9ee5..44233d464758 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -12,11 +12,11 @@ let
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index e6266268a935..39e1952e1e83 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -10,11 +10,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.23.0";
++  version = "1.24.0";
  
- in stdenv.mkDerivation rec {
-   pname = "element-web";
--  version = "1.7.14";
-+  version = "1.7.15";
- 
-   src = fetchurl {
--    url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
--    sha256 = "1wyk1si0dmlcskf25zmbijpz6505yzjxa7pvd3g2k9kxc49vi20j";
-+    url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
-+    sha256 = "sha256-ZSi0OLA5dyPXn1NlZkkhCmWhrSryfyj/O6Ux1lO12ns=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "18an6nvxq2g21rq5ph3xlnkl75dmilcrz4ykdydz37hs09z6q1al";
++    sha256 = "sha256-yxcdFd7iVXbDIUx1lW73FKLy+BZfSspz60LKw7BCtl4=";
    };
  
-   installPhase = ''
+   patches = [
