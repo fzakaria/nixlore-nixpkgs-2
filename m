@@ -1,19 +1,17 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vncdo: 0.11.2 -> 0.12.0
-Date: Wed, 09 Dec 2020 14:44:40 +0000
-Message-ID: <106380.c741817345@nixpkgs.nixlore.dev>
-In-Reply-To: <106380@nixpkgs.nixlore.dev>
-References: <106380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.23.0 -> 1.24.0, element-*: 1.7.14 -> 1.7.15
+Date: Wed, 09 Dec 2020 14:53:22 +0000
+Message-ID: <106436.r548263862@nixpkgs.nixlore.dev>
+In-Reply-To: <106436@nixpkgs.nixlore.dev>
+References: <106436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380#issuecomment-741817345
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106436#pullrequestreview-548263862
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please see "15.19.2.2.3. toPythonApplication function" in the Nixpkgs manual. I got confused with the diffs and see you've done this now, so ignore my other comment, my apologies!
-> 
-> What's left is to move the expression under `pkgs/development/python-modules.nix`.
+Approved.
 
-Good call, I should do that now that it's a library!
+Reviewed-by: bachp <bachp@users.noreply.github.com>
