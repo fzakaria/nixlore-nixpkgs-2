@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-scripts is broken in master
-Date: Wed, 09 Dec 2020 01:12:21 +0000
-Message-ID: <106253.c741374812@nixpkgs.nixlore.dev>
-In-Reply-To: <106253@nixpkgs.nixlore.dev>
-References: <106253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.pkief.material-icon-theme: init at 4.4.0
+Date: Wed, 09 Dec 2020 01:19:11 +0000
+Message-ID: <106390.c741384418@nixpkgs.nixlore.dev>
+In-Reply-To: <106390@nixpkgs.nixlore.dev>
+References: <106390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106253#issuecomment-741374812
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106390#issuecomment-741384418
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://status.nixos.org/ , nixpkgs-unstable is up-to-date and nixos-unstable randomly (#104642) failed the last time it started.
+Result of `nixpkgs-review pr 106390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.pkief.material-icon-theme
