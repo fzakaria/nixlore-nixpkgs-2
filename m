@@ -1,19 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen: 2.3.1 -> 2.4.17
-Date: Wed, 09 Dec 2020 14:08:30 +0000
-Message-ID: <106435.r548217684@nixpkgs.nixlore.dev>
-In-Reply-To: <106435@nixpkgs.nixlore.dev>
-References: <106435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alephone-infinity: 20190331 -> 20200904
+Date: Wed, 09 Dec 2020 14:09:50 +0000
+Message-ID: <106444.c741794491@nixpkgs.nixlore.dev>
+In-Reply-To: <106444@nixpkgs.nixlore.dev>
+References: <106444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106435#pullrequestreview-548217684
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106444#issuecomment-741794491
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Staging?
 
-LGTM. New url is the redirect target of the previous one.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+Hmmph. Seems like sometimes r-ryantm gets the # of rebuilds wrong.
