@@ -1,29 +1,31 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Wed, 09 Dec 2020 16:24:24 +0000
-Message-ID: <106465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openconnect: fix homepage
+Date: Wed, 09 Dec 2020 16:24:25 +0000
+Message-ID: <106465.patch.ab1213627a31@nixpkgs.nixlore.dev>
+In-Reply-To: <106465@nixpkgs.nixlore.dev>
+References: <106465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465/commits/ab1213627a31fd6eb96bdfb1d211200d9c01e3c5
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106465
-base-commit: 3045b009def9f9eb7ebaa7620419df9420bf7736
+ pkgs/tools/networking/openconnect/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+index 8afe546c4593..dd826be5b28c 100644
+--- a/pkgs/tools/networking/openconnect/default.nix
++++ b/pkgs/tools/networking/openconnect/default.nix
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "VPN Client for Cisco's AnyConnect SSL VPN";
+-    homepage = "http://www.infradead.org/openconnect/";
++    homepage = "https://www.infradead.org/openconnect/";
+     license = licenses.lgpl21Only;
+     maintainers = with maintainers; [ pradeepchhetri tricktron ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
