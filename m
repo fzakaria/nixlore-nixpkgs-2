@@ -1,23 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc3tools: fix errors due to incorrect hardcoded paths
-Date: Tue, 08 Dec 2020 21:39:57 +0000
-Message-ID: <105522.r547654871@nixpkgs.nixlore.dev>
-In-Reply-To: <105522@nixpkgs.nixlore.dev>
-References: <105522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcomix3: manpage location, app icon
+Date: Wed, 09 Dec 2020 03:18:37 +0000
+Message-ID: <105450.rc538974659@nixpkgs.nixlore.dev>
+In-Reply-To: <105450.patch.aee55259f9a4@nixpkgs.nixlore.dev>
+References: <105450@nixpkgs.nixlore.dev> <105450.patch.aee55259f9a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105522#pullrequestreview-547654871
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105450#discussion_r538974659
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+> @@ -55,20 +57,22 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    postInstall = ''
+>      rmdir $libdir/mcomix/mcomix
+> -    cp man/* $out/share/man/man1/
+> +    installManPage man/*
+> +    mv $out/share/man/man1/mcomix.1 $out/share/man/man1/${pname}.1
 
-LGTM
+```suggestion
+    mv man/mcomix.1 man/${pname}.1
+    installManPage man/*
+```
 
-Result of nixpkgs-review pr 105522 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- lc3tools
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I am not sure if this messes with compression or anything else.
