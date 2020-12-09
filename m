@@ -1,17 +1,33 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.3.3 -> 3.5.11
-Date: Wed, 09 Dec 2020 16:34:48 +0000
-Message-ID: <106392.c741891095@nixpkgs.nixlore.dev>
-In-Reply-To: <106392@nixpkgs.nixlore.dev>
-References: <106392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gqrx: fix icon
+Date: Wed, 09 Dec 2020 16:57:27 +0000
+Message-ID: <106466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106392#issuecomment-741891095
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106466
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that resolves the error, thanks @tasmo!
+###### Motivation for this change
 
-When starting this new version I was told I needed to grant standardnotes access to the system keyring (libsecret) and provided some steps that weren't very helpful without a 'software store' or the 'snap' command, i.e., `snap connect standard-notes:password-manager-service`. I'll probably just store unencrypted which is also an option as I'm not sure how to give it permission. Doesn't sound like it would be safe to provide that permission by default even if there was a way, but would be curious how to enable that so as not to have passwords in plaintext.
+The icon is a single file, so it should be placed in `pixmaps` instead of `icons`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106466
+base-commit: de8b28918c31a2304cd2ecb5f0d59ff1c188b8fd
