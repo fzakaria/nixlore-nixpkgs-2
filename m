@@ -1,15 +1,48 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: Add staging workflow diagram
-Date: Wed, 09 Dec 2020 04:34:09 +0000
-Message-ID: <105986.merged.1607488449@nixpkgs.nixlore.dev>
-In-Reply-To: <105986@nixpkgs.nixlore.dev>
-References: <105986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildbot: 2.8.4-> 2.9.2
+Date: Wed, 09 Dec 2020 06:13:18 +0000
+Message-ID: <105935.c741555817@nixpkgs.nixlore.dev>
+In-Reply-To: <105935@nixpkgs.nixlore.dev>
+References: <105935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105986
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105935#issuecomment-741555817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc7013c3736e182dd3cfbd9600794fa2d2d0e2ba.
+Result of `nixpkgs-review pr 105935` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  30 packages built:
+
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- buildbot-worker (python38Packages.buildbot-worker)
+- python37Packages.buildbot
+- python37Packages.buildbot-full
+- python37Packages.buildbot-pkg
+- python37Packages.buildbot-plugins.console-view
+- python37Packages.buildbot-plugins.grid-view
+- python37Packages.buildbot-plugins.waterfall-view
+- python37Packages.buildbot-plugins.wsgi-dashboards
+- python37Packages.buildbot-plugins.www
+- python37Packages.buildbot-ui
+- python37Packages.buildbot-worker
+- python37Packages.pypugjs
+- python38Packages.buildbot-pkg
+- python38Packages.buildbot-plugins.console-view
+- python38Packages.buildbot-plugins.grid-view
+- python38Packages.buildbot-plugins.waterfall-view
+- python38Packages.buildbot-plugins.wsgi-dashboards
+- python38Packages.buildbot-plugins.www
+- python38Packages.pypugjs
+- python39Packages.buildbot-pkg
+- python39Packages.buildbot-plugins.console-view
+- python39Packages.buildbot-plugins.grid-view
+- python39Packages.buildbot-plugins.waterfall-view
+- python39Packages.buildbot-plugins.wsgi-dashboards
+- python39Packages.buildbot-plugins.www
+- python39Packages.buildbot-worker
+- python39Packages.pypugjs
