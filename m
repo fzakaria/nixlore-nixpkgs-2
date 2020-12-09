@@ -1,15 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Literate: 2019-01-08 -> 2020-09-02
-Date: Wed, 09 Dec 2020 20:12:29 +0000
-Message-ID: <96978.c742020628@nixpkgs.nixlore.dev>
-In-Reply-To: <96978@nixpkgs.nixlore.dev>
-References: <96978@nixpkgs.nixlore.dev>
+Subject: Re: kodi-pdfreader 2.01
+Date: Wed, 09 Dec 2020 21:34:57 +0000
+Message-ID: <96647.c742077412@nixpkgs.nixlore.dev>
+In-Reply-To: <96647@nixpkgs.nixlore.dev>
+References: <96647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96978#issuecomment-742020628
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96647#issuecomment-742077412
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflicts.
+@spiderbit how do you install `kodi`? I'm guessing something like ...
+```
+environment.systemPackages = [ pkgs.kodi ];
+```
+
+Can you try this:
+```
+environment.systemPackages = with pkgs; [
+  (kodi.override {
+    plugins = [ kodiPlugins.pdfreader (pythonPackages.pillow // { extraRuntimeDependencies = []; }) ];
+  })
+];
+```
+
+:thinking:
