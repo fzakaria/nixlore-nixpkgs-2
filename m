@@ -1,27 +1,31 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] IPMIView: 2.17.0 -> 2.18.0
-Date: Wed, 09 Dec 2020 08:56:23 +0000
-Message-ID: <106428.rc539121861@nixpkgs.nixlore.dev>
-In-Reply-To: <106428.patch.9d22a8b60c00@nixpkgs.nixlore.dev>
-References: <106428@nixpkgs.nixlore.dev> <106428.patch.9d22a8b60c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.blis: 0.7.3 -> 0.7.4
+Date: Wed, 09 Dec 2020 09:01:00 +0000
+Message-ID: <106429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106428#discussion_r539121861
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106429
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ipmiview/default.nix b/pkgs/applications/misc/ipmiview/default.nix
-> @@ -13,12 +13,12 @@
-> [...]
-> -  buildVersion = "200505";
-> +  version = "2.18.0";
-> +  buildVersion = "201007";
->  
->    src = fetchurl {
->      url = "https://www.supermicro.com/wftp/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
-> -    sha256 = "0ba0694krj2q77zwdn22v2qzjdy52a7ryhgc3m51s7p17ahigz97";
-> +    sha256 = "14cl9jhp2wvv5dgv4akkp75nqjz21f6j9pi6743s3rp298rpj095";
+###### Motivation for this change
 
-The hash is still incorrect
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106429
+base-commit: d183736d699bf65c1fbf5b3b7bbfac2f28d726cd
