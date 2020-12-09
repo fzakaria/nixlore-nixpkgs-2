@@ -1,48 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] buildbot: 2.8.4-> 2.9.2
-Date: Wed, 09 Dec 2020 06:13:18 +0000
-Message-ID: <105935.c741555817@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2020 06:18:04 +0000
+Message-ID: <105935.c741557812@nixpkgs.nixlore.dev>
 In-Reply-To: <105935@nixpkgs.nixlore.dev>
 References: <105935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105935#issuecomment-741555817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105935#issuecomment-741557812
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105935` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  30 packages built:
-
-- buildbot (python38Packages.buildbot)
-- buildbot-full (python38Packages.buildbot-full)
-- buildbot-ui (python38Packages.buildbot-ui)
-- buildbot-worker (python38Packages.buildbot-worker)
-- python37Packages.buildbot
-- python37Packages.buildbot-full
-- python37Packages.buildbot-pkg
-- python37Packages.buildbot-plugins.console-view
-- python37Packages.buildbot-plugins.grid-view
-- python37Packages.buildbot-plugins.waterfall-view
-- python37Packages.buildbot-plugins.wsgi-dashboards
-- python37Packages.buildbot-plugins.www
-- python37Packages.buildbot-ui
-- python37Packages.buildbot-worker
-- python37Packages.pypugjs
-- python38Packages.buildbot-pkg
-- python38Packages.buildbot-plugins.console-view
-- python38Packages.buildbot-plugins.grid-view
-- python38Packages.buildbot-plugins.waterfall-view
-- python38Packages.buildbot-plugins.wsgi-dashboards
-- python38Packages.buildbot-plugins.www
-- python38Packages.pypugjs
-- python39Packages.buildbot-pkg
-- python39Packages.buildbot-plugins.console-view
-- python39Packages.buildbot-plugins.grid-view
-- python39Packages.buildbot-plugins.waterfall-view
-- python39Packages.buildbot-plugins.wsgi-dashboards
-- python39Packages.buildbot-plugins.www
-- python39Packages.buildbot-worker
-- python39Packages.pypugjs
+One more update, pypugjs 5.9.8 allows us to fetch from PyPI. All of the issues I ran into with pypugjs have now been resolved upstream and released.
