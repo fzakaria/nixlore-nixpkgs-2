@@ -1,24 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.HTTPTinyCache: init at 0.002
-Date: Wed, 09 Dec 2020 02:21:46 +0000
-Message-ID: <106291.c741472397@nixpkgs.nixlore.dev>
-In-Reply-To: <106291@nixpkgs.nixlore.dev>
-References: <106291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgen: init at 1.33
+Date: Wed, 09 Dec 2020 02:21:51 +0000
+Message-ID: <106359.rc538954568@nixpkgs.nixlore.dev>
+In-Reply-To: <106359.rc538918427@nixpkgs.nixlore.dev>
+References: <106359@nixpkgs.nixlore.dev> <106359.rc538918427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106291#issuecomment-741472397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106359#discussion_r538954568
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/emulators/dgen-sdl/default.nix b/pkgs/misc/emulators/dgen-sdl/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      - VGM dumping
+> +    '';
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ AndersonTorres ];
+> +    platforms = with platforms; unix;
+> +  };
+> +}
+> +# TODO: handle configure options
 
-  6 packages built:
+`dgen` has some interesting options, as building debuggers and emulating some extra processors.
 
-- perl530Packages.FileUtilTempdir
-- perl530Packages.HTTPTinyCache
-- perl530Packages.Logger
-- perl532Packages.FileUtilTempdir
-- perl532Packages.HTTPTinyCache
-- perl532Packages.Logger
+I don know what is the better approach here: using a `config` parameter (with many `enable` subparameters) or directly listing possibilites as `enableDebugger, enableCoProcessor` etc.
+
+Anyway, at least it runs Sonic!
