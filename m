@@ -1,17 +1,15 @@
-From: "phile314" <phile314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Faulty hashes in openjdk8 prevent build of bazel
-Date: Wed, 09 Dec 2020 10:11:10 +0000
-Message-ID: <106381.c741672013@nixpkgs.nixlore.dev>
-In-Reply-To: <106381@nixpkgs.nixlore.dev>
-References: <106381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tldextract: add filelock dependency
+Date: Wed, 09 Dec 2020 10:12:25 +0000
+Message-ID: <106431.c741672678@nixpkgs.nixlore.dev>
+In-Reply-To: <106431@nixpkgs.nixlore.dev>
+References: <106431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106381#issuecomment-741672013
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106431#issuecomment-741672678
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks related:
-https://github.com/NixOS/nixpkgs/pull/103171
-https://discourse.nixos.org/t/hash-mismatch-building-jre-on-release-20-09/9898/5
+Looks like a duplicate of #106420
