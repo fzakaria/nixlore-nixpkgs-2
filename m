@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: fix paradox launchers, and electron apps
-Date: Wed, 09 Dec 2020 03:35:53 +0000
-Message-ID: <106409.c741505016@nixpkgs.nixlore.dev>
-In-Reply-To: <106409@nixpkgs.nixlore.dev>
-References: <106409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soco: fixup and adopt
+Date: Wed, 09 Dec 2020 03:38:31 +0000
+Message-ID: <106405.rc538981358@nixpkgs.nixlore.dev>
+In-Reply-To: <106405.patch.13b73ddeb0e9@nixpkgs.nixlore.dev>
+References: <106405@nixpkgs.nixlore.dev> <106405.patch.13b73ddeb0e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106409#issuecomment-741505016
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106405#discussion_r538981358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I get those warnings all the time, does it actually prevent a launch?
+> diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
+> @@ -1,29 +1,54 @@
+> [...]
+> +    sed -i "/pylint/d" ./requirements-dev.txt
+> +    sed -i "/pytest-cov/d" ./requirements-dev.txt
+> +  '';
+> +
+>    propagatedBuildInputs = [ xmltodict requests toml ];
+>    checkInputs = [
+> -    pytest pytestcov coveralls pylint flake8 graphviz mock sphinx
+> +    pytest
+
+Can we use pytestCheckHook here?
