@@ -1,19 +1,20 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Cassandra passthru tests
-Date: Wed, 09 Dec 2020 21:08:03 +0000
-Message-ID: <106441.r548609924@nixpkgs.nixlore.dev>
-In-Reply-To: <106441@nixpkgs.nixlore.dev>
-References: <106441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: use jdk11
+Date: Wed, 09 Dec 2020 21:09:36 +0000
+Message-ID: <106462.c742055568@nixpkgs.nixlore.dev>
+In-Reply-To: <106462@nixpkgs.nixlore.dev>
+References: <106462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106441#pullrequestreview-548609924
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106462#issuecomment-742055568
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't comment on ``nixos/lib/testing-python.nix`` changes at all, so this is the rest:
+Result of `nixpkgs-review pr 106462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` & NixOS tests pass: ``nix-build ./nixpkgs/nixos/tests/cassandra.nix``
+  2 packages built:
+
+- clojure
+- lumo
