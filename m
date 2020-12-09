@@ -1,33 +1,40 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tldextract: add filelock dependency
-Date: Wed, 09 Dec 2020 09:56:38 +0000
-Message-ID: <106431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tldextract: add filelock dependency
+Date: Wed, 09 Dec 2020 09:56:39 +0000
+Message-ID: <106431.patch.5a46b2a2fd98@nixpkgs.nixlore.dev>
+In-Reply-To: <106431@nixpkgs.nixlore.dev>
+References: <106431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106431/commits/5a46b2a2fd985ef672c94fd1c9f73e8de86774a1
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #106388
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106431
-base-commit: d183736d699bf65c1fbf5b3b7bbfac2f28d726cd
+ pkgs/development/python-modules/tldextract/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tldextract/default.nix b/pkgs/development/python-modules/tldextract/default.nix
+index 02359ce67a59..f5c6d22db5d0 100644
+--- a/pkgs/development/python-modules/tldextract/default.nix
++++ b/pkgs/development/python-modules/tldextract/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchPypi, buildPythonPackage, setuptools_scm
+ , requests, requests-file, idna, pytest
+-, responses
++, responses, filelock
+ }:
+ 
+ buildPythonPackage rec {
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     sha256 = "cfae9bc8bda37c3e8c7c8639711ad20e95dc85b207a256b60b0b23d7ff5540ea";
+   };
+ 
+-  propagatedBuildInputs = [ requests requests-file idna ];
++  propagatedBuildInputs = [ requests requests-file idna filelock ];
+   checkInputs = [ pytest responses ];
+   nativeBuildInputs = [ setuptools_scm ];
+ 
