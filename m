@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.pkief.material-icon-theme: init at 4.4.0
-Date: Wed, 09 Dec 2020 01:19:11 +0000
-Message-ID: <106390.c741384418@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2020 01:21:50 +0000
+Message-ID: <106390.merged.1607476910@nixpkgs.nixlore.dev>
 In-Reply-To: <106390@nixpkgs.nixlore.dev>
 References: <106390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106390#issuecomment-741384418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106390
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vscode-extensions.pkief.material-icon-theme
+Merged into master as 5835680d29e46d5edb492f5032704a2984bd5541.
