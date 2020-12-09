@@ -1,34 +1,35 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cassandra: Remove version assertion
-Date: Wed, 09 Dec 2020 19:36:11 +0000
-Message-ID: <106477.patch.eb6b46c0e06f@nixpkgs.nixlore.dev>
-In-Reply-To: <106477@nixpkgs.nixlore.dev>
-References: <106477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amsn: add alias
+Date: Wed, 09 Dec 2020 19:36:49 +0000
+Message-ID: <106478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106477/commits/eb6b46c0e06f9492ba64f5f7db87aa80312856d3
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106478
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 20.09 does not support passthru on tests.
----
- pkgs/servers/nosql/cassandra/generic.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index fc8bdf26e907..5968e9611a54 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -92,9 +92,7 @@ stdenv.mkDerivation rec {
-       let
-         test = nixosTests."cassandra_${generation}";
-       in {
--        nixos =
--          assert test.testPackage.version == version;
--          test;
-+        nixos = test;
-       };
-   };
- 
+To complete #106432
+
+cc @aanderse @SuperSandro2000
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106478
+base-commit: 08586b5fa98f18f62c9463844c62911848485b5d
