@@ -1,22 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: fix paradox launchers, and electron apps
-Date: Wed, 09 Dec 2020 18:21:07 +0000
-Message-ID: <106409.c741959677@nixpkgs.nixlore.dev>
-In-Reply-To: <106409@nixpkgs.nixlore.dev>
-References: <106409@nixpkgs.nixlore.dev>
+Subject: License of package versus license of source/project and propagation of licenses
+Date: Wed, 09 Dec 2020 18:26:18 +0000
+Message-ID: <106471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106409#issuecomment-741959677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101 Civ 5 looks related to https://bbs.archlinux.org/viewtopic.php?id=182875
+**Describe the bug**
+In the `meta.license` of a package we typically state the licenses that apply to the source, not the licenses that apply to the built project.
 
-```
-$ ./result/bin/steam-run ~/.steam/steam/steamapps/common/Sid\ Meier\'s\ Civilization\ V/Civ5XP
-/home/jon//.steam/steam/steamapps/common/Sid Meier's Civilization V/Civ5XP: error while loading shared libraries: libMiles.so: cannot open shared object file: No such file or directory
-```
+**Additional context**
+The actual licenses that apply to the built package can be different. Exactly which apply is difficult to say as it depends entirely on the licenses of the source, as well as other (native) build inputs. This makes it impossible to reason about at evaluation time and near impossible by inspecting build artifacts.
 
-then I get a few more issues, in that ~/.local/share/Steam/ubuntu_32/ isnt' on LD_LIBRARY_PATH, so those are being ignored, and a few other issues.
+Even so, it is possible to take a cautious approach by propagating licenses. This allows for example organizations to block software that *may* be GPL-licensed.
+
+In my opinion `meta.licenses` as we have now should be part of the `src` derivation, and `meta.license` of a package should be taken from there by default. Additionally, I think we could have a `config.meta.propagateLicenses` to propagate licenses of all build inputs. I think there could be an additional switch for native build inputs.
+
+I imagine this could need an RFC.
+
+**Notify maintainers**
+Note I have no need for this myself and merely wrote this because it again [came up on IRC](https://logs.nix.samueldr.com/nixos/2020-12-09#4344676;).
+
+**Related issues**
+- default value for packages that have no license https://github.com/NixOS/nixpkgs/issues/43231
+- building of `unfreeRedistributable` packages https://github.com/NixOS/nixpkgs/issues/83884
+
+**Considerations**
+- propagating licenses may impact evaluation severely
+- not propagating licenses of build tools will encourage the users of this feature to fix separation of native versus non-native inputs which is also good for cross-compilation
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106471
