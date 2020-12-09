@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.aniso8601: 8.0.0 -> 8.1.0
-Date: Wed, 09 Dec 2020 07:04:49 +0000
-Message-ID: <106111.r547890728@nixpkgs.nixlore.dev>
-In-Reply-To: <106111@nixpkgs.nixlore.dev>
-References: <106111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cocotb: 1.3.2 -> 1.4.0
+Date: Wed, 09 Dec 2020 07:05:01 +0000
+Message-ID: <106114.r547890828@nixpkgs.nixlore.dev>
+In-Reply-To: <106114@nixpkgs.nixlore.dev>
+References: <106114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106111#pullrequestreview-547890728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106114#pullrequestreview-547890828
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,10 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/106111
-5 packages failed to build:
-flexget python37Packages.flask-restx python38Packages.flask-restx python39Packages.WSME python39Packages.flask-restx
+Result of nixpkgs-review pr 106114 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-14 packages built:
-python37Packages.WSME python37Packages.aniso8601 python37Packages.flask-restful python37Packages.flask-restplus python37Packages.ihatemoney python38Packages.WSME python38Packages.aniso8601 python38Packages.flask-restful python38Packages.flask-restplus python38Packages.ihatemoney python39Packages.aniso8601 python39Packages.flask-restful python39Packages.flask-restplus python39Packages.ihatemoney
-```
+- python37Packages.cocotb
+- python38Packages.cocotb
+- python39Packages.cocotb
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
