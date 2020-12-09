@@ -1,48 +1,39 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmodplug: Fix build on darwin
-Date: Wed, 09 Dec 2020 09:15:55 +0000
-Message-ID: <106430.patch.144e9c79e5ff@nixpkgs.nixlore.dev>
-In-Reply-To: <106430@nixpkgs.nixlore.dev>
-References: <106430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] IPMIView: 2.17.0 -> 2.18.0
+Date: Wed, 09 Dec 2020 09:18:30 +0000
+Message-ID: <106428.r547963058@nixpkgs.nixlore.dev>
+In-Reply-To: <106428@nixpkgs.nixlore.dev>
+References: <106428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106430/commits/144e9c79e5ff747a5815e0589138aae000084ba0
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106428#pullrequestreview-547963058
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* removing the `-mmacosx-version-min` flag makes the build work again
-* also fix the path to the `file` command in the configure script
-  to fix the warning
+Changes requested.
 
-```
-./configure: line 7754: /usr/bin/file: No such file or directory
-```
----
- pkgs/development/libraries/libmodplug/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+The package still doesn't build for me because the hash is not correct and the patchelf issue needs to be resolved. See my comments in https://github.com/NixOS/nixpkgs/pull/106164. It's okay if you don't know how to fix the libIKVM patching issue by yourself, I can help you if you'd like.
 
-diff --git a/pkgs/development/libraries/libmodplug/default.nix b/pkgs/development/libraries/libmodplug/default.nix
-index 231f18377e48..2d38a5021e51 100644
---- a/pkgs/development/libraries/libmodplug/default.nix
-+++ b/pkgs/development/libraries/libmodplug/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, file }:
- 
- let
-   version = "0.8.9.0";
-@@ -6,6 +6,12 @@ in stdenv.mkDerivation rec {
-   pname = "libmodplug";
-   inherit version;
- 
-+  preConfigure = ''
-+     substituteInPlace configure \
-+        --replace ' -mmacosx-version-min=10.5' "" \
-+        --replace /usr/bin/file ${file}/bin/file
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "MOD playing library";
-     homepage    = "http://modplug-xmms.sourceforge.net/";
+You can try building the derivation yourself via issueing the following command in the root of your nixpkgs git checkout:
+```terminal
+$ nix-build . -A ipmiview
+these derivations will be built:
+  /nix/store/lig12cvpbjmm74h4nkid9brhk2fq7bgx-IPMIView_2.18.0_build.201007_bundleJRE_Linux_x64.tar.gz.drv
+  /nix/store/wffdmz8m03552z4625f0r0xk04hq7s3h-IPMIView-2.18.0.drv
+these paths will be fetched (0.00 MiB download, 0.01 MiB unpacked):
+  /nix/store/1l18i82158dndfx7mdg6wxqjb476lfqg-mirrors-list
+copying path '/nix/store/1l18i82158dndfx7mdg6wxqjb476lfqg-mirrors-list' from 'https://cache.nixos.org'...
+building '/nix/store/lig12cvpbjmm74h4nkid9brhk2fq7bgx-IPMIView_2.18.0_build.201007_bundleJRE_Linux_x64.tar.gz.drv'...
+
+trying https://www.supermicro.com/wftp/utility/IPMIView/Linux/IPMIView_2.18.0_build.201007_bundleJRE_Linux_x64.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  103M  100  103M    0     0  9475k      0  0:00:11  0:00:11 --:--:-- 11.0M
+hash mismatch in fixed-output derivation '/nix/store/4mx1wp32ijww8w33znjxnvrv33wr1kz9-IPMIView_2.18.0_build.201007_bundleJRE_Linux_x64.tar.gz':
+  wanted: sha256:14cl9jhp2wvv5dgv4akkp75nqjz21f6j9pi6743s3rp298rpj095
+  got:    sha256:10cv63yhh81gjxahsg4y3zp4mjivc217m4z1vcpwvvnds46c65h8
+cannot build derivation '/nix/store/wffdmz8m03552z4625f0r0xk04hq7s3h-IPMIView-2.18.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/wffdmz8m03552z4625f0r0xk04hq7s3h-IPMIView-2.18.0.drv' failed
+```
