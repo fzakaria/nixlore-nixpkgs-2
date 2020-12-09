@@ -1,17 +1,18 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
-Date: Wed, 09 Dec 2020 09:22:26 +0000
-Message-ID: <104889.c741645298@nixpkgs.nixlore.dev>
-In-Reply-To: <104889@nixpkgs.nixlore.dev>
-References: <104889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
+Date: Wed, 09 Dec 2020 11:42:54 +0000
+Message-ID: <105010.c741718867@nixpkgs.nixlore.dev>
+In-Reply-To: <105010@nixpkgs.nixlore.dev>
+References: <105010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#issuecomment-741645298
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-741718867
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stigtsp: I don't have any outstanding items, so +1 from me.
+> Ah I see this is going to 2.15.1!
 
-(Of course, I may be a bit biased :)  But I provide ZooKeeper support professionally, am a committer on the Apache project, and am planning to stick around for a while.)
+@cpcloud I updates to the latest pulumi fix 2.15.4 and update most of the plugins
+post rebase conflicts should be fixed
