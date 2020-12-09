@@ -1,31 +1,50 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_hll: 2.15 -> 2.15.1
-Date: Wed, 09 Dec 2020 03:43:25 +0000
-Message-ID: <106414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_hll: 2.15 -> 2.15.1
+Date: Wed, 09 Dec 2020 03:43:26 +0000
+Message-ID: <106414.patch.2ca80a9baa59@nixpkgs.nixlore.dev>
+In-Reply-To: <106414@nixpkgs.nixlore.dev>
+References: <106414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106414/commits/2ca80a9baa59101fdfb929dbd80f9f5c5987db78
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106414
-base-commit: d275ac8aa4ac912ef4f5074b0f1895ed8cacced8
+ pkgs/servers/sql/postgresql/ext/pg_hll.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_hll.nix b/pkgs/servers/sql/postgresql/ext/pg_hll.nix
+index 28e3947f4b37..ab80cd1748c5 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_hll.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_hll.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pg_hll";
+-  version = "2.15";
++  version = "2.15.1";
+ 
+   buildInputs = [ postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "citusdata";
+     repo   = "postgresql-hll";
+     rev    = "refs/tags/v${version}";
+-    sha256 = "19d50cvp3byjyr2dc5rjmyrlp97bb19mz0ykr3w4iyc6qi5d5qj2";
++    sha256 = "17lg05rw7299fvfhdzvznr692c21s5qar1wzzvgwfv7afv6xzr3y";
+   };
+ 
+   installPhase = ''
+@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "HyperLogLog for PostgreSQL";
+-    homepage    = "https://www.citusdata.com/";
++    homepage    = "https://github.com/citusdata/postgresql-hll";
++    changelog   = "https://github.com/citusdata/postgresql-hll/blob/v${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ thoughtpolice ];
+     platforms   = postgresql.meta.platforms;
+     license     = licenses.asl20;
