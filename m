@@ -1,37 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: License of package versus license of source/project and propagation of licenses
-Date: Wed, 09 Dec 2020 18:26:18 +0000
-Message-ID: <106471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keystone: also build shared library
+Date: Wed, 09 Dec 2020 18:45:23 +0000
+Message-ID: <106472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106472
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-In the `meta.license` of a package we typically state the licenses that apply to the source, not the licenses that apply to the built project.
+###### Motivation for this change
 
-**Additional context**
-The actual licenses that apply to the built package can be different. Exactly which apply is difficult to say as it depends entirely on the licenses of the source, as well as other (native) build inputs. This makes it impossible to reason about at evaluation time and near impossible by inspecting build artifacts.
+the library was also installed in a weird prefix.
 
-Even so, it is possible to take a cautious approach by propagating licenses. This allows for example organizations to block software that *may* be GPL-licensed.
+###### Things done
 
-In my opinion `meta.licenses` as we have now should be part of the `src` derivation, and `meta.license` of a package should be taken from there by default. Additionally, I think we could have a `config.meta.propagateLicenses` to propagate licenses of all build inputs. I think there could be an additional switch for native build inputs.
-
-I imagine this could need an RFC.
-
-**Notify maintainers**
-Note I have no need for this myself and merely wrote this because it again [came up on IRC](https://logs.nix.samueldr.com/nixos/2020-12-09#4344676;).
-
-**Related issues**
-- default value for packages that have no license https://github.com/NixOS/nixpkgs/issues/43231
-- building of `unfreeRedistributable` packages https://github.com/NixOS/nixpkgs/issues/83884
-
-**Considerations**
-- propagating licenses may impact evaluation severely
-- not propagating licenses of build tools will encourage the users of this feature to fix separation of native versus non-native inputs which is also good for cross-compilation
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106471
+GitHub: https://github.com/NixOS/nixpkgs/pull/106472
+base-commit: ace2457eafa8169ed9495251d28371b37eb71fa5
