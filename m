@@ -1,19 +1,33 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.453 -> 32.0.0.465
-Date: Wed, 09 Dec 2020 15:09:11 +0000
-Message-ID: <106442.r548280908@nixpkgs.nixlore.dev>
-In-Reply-To: <106442@nixpkgs.nixlore.dev>
-References: <106442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feedparser: keep 5.2.1 available for python-2.7
+Date: Wed, 09 Dec 2020 15:10:25 +0000
+Message-ID: <106457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106442#pullrequestreview-548280908
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106457
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM -- builds, binaries execute.
+Fix python-2.7 packages that depend on feedparser (calibre-py2 being the case that interests me), as recorded in #106448
 
-Reviewed-by: charles-dyfis-net <charles-dyfis-net@users.noreply.github.com>
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106457
+base-commit: db99b2549a180d1285f30d079493922d22d59391
