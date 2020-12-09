@@ -1,16 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: use jdk11
-Date: Wed, 09 Dec 2020 21:06:07 +0000
-Message-ID: <106462.c742052092@nixpkgs.nixlore.dev>
-In-Reply-To: <106462@nixpkgs.nixlore.dev>
-References: <106462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Cassandra passthru tests
+Date: Wed, 09 Dec 2020 21:08:03 +0000
+Message-ID: <106441.r548609924@nixpkgs.nixlore.dev>
+In-Reply-To: <106441@nixpkgs.nixlore.dev>
+References: <106441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106462#issuecomment-742052092
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106441#pullrequestreview-548609924
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 lumo error can be https://github.com/NixOS/nixpkgs/pull/104190#issuecomment-730234044 again?
-As I mentioned in https://github.com/NixOS/nixpkgs/pull/102272#issuecomment-723430051, I think we should remove lumo sooner than later
+I can't comment on ``nixos/lib/testing-python.nix`` changes at all, so this is the rest:
+
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` & NixOS tests pass: ``nix-build ./nixpkgs/nixos/tests/cassandra.nix``
