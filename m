@@ -1,12 +1,12 @@
 From: "Red Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] cassandra_2_2: 2.2.14 -> 2.2.19
-Date: Wed, 09 Dec 2020 19:36:07 +0000
-Message-ID: <106477.patch.e8a9922502aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] cassandra_3_0: 3.0.17 -> 3.0.23
+Date: Wed, 09 Dec 2020 19:36:08 +0000
+Message-ID: <106477.patch.3ede26bf06b0@nixpkgs.nixlore.dev>
 In-Reply-To: <106477@nixpkgs.nixlore.dev>
 References: <106477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106477/commits/e8a9922502aa13d36941a1144229b61cba3e5544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106477/commits/3ede26bf06b0ab8b4e0d7a4d4034cbd4e19eaddc
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +24,23 @@ the JMX interface and perform unauthorised operations.
 Users should also be aware of CVE-2019-2684, a JRE vulnerability that enables
 this issue to be exploited remotely.
 
-2.2.x users should upgrade to 2.2.18
+3.0.x users should upgrade to 3.0.22
 
-(cherry picked from commit ee1b13dd13ef956b01a290f4da2b13e37830cd25)
+(cherry picked from commit 1431c3cc601df3f2f10389e2a8fc4869ebb3bdd5)
 ---
- pkgs/servers/nosql/cassandra/2.2.nix | 4 ++--
+ pkgs/servers/nosql/cassandra/3.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/cassandra/2.2.nix b/pkgs/servers/nosql/cassandra/2.2.nix
-index f9966b1ccd5b..919fb44ee2e7 100644
---- a/pkgs/servers/nosql/cassandra/2.2.nix
-+++ b/pkgs/servers/nosql/cassandra/2.2.nix
+diff --git a/pkgs/servers/nosql/cassandra/3.0.nix b/pkgs/servers/nosql/cassandra/3.0.nix
+index a1aad75ce3f6..bb81d0ca7917 100644
+--- a/pkgs/servers/nosql/cassandra/3.0.nix
++++ b/pkgs/servers/nosql/cassandra/3.0.nix
 @@ -1,6 +1,6 @@
  { callPackage, ... } @ args:
  
  callPackage ./generic.nix (args // {
--  version = "2.2.14";
--  sha256 = "1b2x3q1ach44qg07sh8wr7d8a10n36w5522drd3p35djbiwa3d9q";
-+  version = "2.2.19";
-+  sha256 = "1f8axpxxpmzlb22k3lqsnw3096qjp6xd36brvq5xbdk698jw15jl";
+-  version = "3.0.17";
+-  sha256 = "0568r5xdy78pl29zby5g4m9qngf29cb9222sc1q1wisapb7zkl2p";
++  version = "3.0.23";
++  sha256 = "0cbia20bggq85q2p6gsybw045qdfqxd5xv8ihppq1hwl21sb2klz";
  })
