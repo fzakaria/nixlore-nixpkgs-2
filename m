@@ -1,15 +1,31 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.19.2+k3s1 -> 1.19.4+k3s2
-Date: Wed, 09 Dec 2020 08:06:29 +0000
-Message-ID: <106423.c741605927@nixpkgs.nixlore.dev>
-In-Reply-To: <106423@nixpkgs.nixlore.dev>
-References: <106423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vscode-extensions.redhat.vscode-yaml:_0.5.3_?= =?utf-8?q?=E2=86=92_0.13.0?=
+Date: Wed, 09 Dec 2020 08:10:20 +0000
+Message-ID: <106425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106423#issuecomment-741605927
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106425
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `nixos/tests/k3s.nix` fails on this pr, but it also fails in the same way on master. It passes again on this PR if I merge in https://github.com/NixOS/nixpkgs/pull/101739 too
+###### Motivation for this change
+[Changelog](https://github.com/redhat-developer/vscode-yaml/blob/master/CHANGELOG.md)
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106425
+base-commit: d183736d699bf65c1fbf5b3b7bbfac2f28d726cd
