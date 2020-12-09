@@ -1,25 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-cdn: 5.1.0 -> 5.2.0
-Date: Wed, 09 Dec 2020 05:35:16 +0000
-Message-ID: <106101.r547849100@nixpkgs.nixlore.dev>
-In-Reply-To: <106101@nixpkgs.nixlore.dev>
-References: <106101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: 1.3.191 -> 1.4.43
+Date: Wed, 09 Dec 2020 05:49:28 +0000
+Message-ID: <106357.c741544711@nixpkgs.nixlore.dev>
+In-Reply-To: <106357@nixpkgs.nixlore.dev>
+References: <106357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106101#pullrequestreview-547849100
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106357#issuecomment-741544711
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 106357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Result of nixpkgs-review pr 106101 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- azure-cli
-- python37Packages.azure-mgmt-cdn
-- python38Packages.azure-mgmt-cdn
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- nxpmicro-mfgtools
