@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-synapse-compress-state: init at 0.1.0
-Date: Wed, 09 Dec 2020 21:27:39 +0000
-Message-ID: <106315.merged.1607549259@nixpkgs.nixlore.dev>
-In-Reply-To: <106315@nixpkgs.nixlore.dev>
-References: <106315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] milkytracker: install .desktop, .appdata and icon files
+Date: Wed, 09 Dec 2020 21:27:54 +0000
+Message-ID: <106438.c742074025@nixpkgs.nixlore.dev>
+In-Reply-To: <106438@nixpkgs.nixlore.dev>
+References: <106438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106315
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106438#issuecomment-742074025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d12bf304bcf3c90d8dd79ba10c8e30fd96dffe7.
+Result of `nixpkgs-review pr 106438` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
