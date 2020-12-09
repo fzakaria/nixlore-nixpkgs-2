@@ -1,17 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
-Date: Wed, 09 Dec 2020 21:01:45 +0000
-Message-ID: <106427.c742047837@nixpkgs.nixlore.dev>
-In-Reply-To: <106427@nixpkgs.nixlore.dev>
-References: <106427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/py-air-control: init
+Date: Wed, 09 Dec 2020 21:03:29 +0000
+Message-ID: <106067.c742049511@nixpkgs.nixlore.dev>
+In-Reply-To: <106067@nixpkgs.nixlore.dev>
+References: <106067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#issuecomment-742047837
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106067#issuecomment-742049511
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that ten versions of Coq might be too much. In particular compatibility across versions is much better than what it used to be.
+Added tests. They will fail until the `py-air-control-exporter` package is updated to 0.2.0.
 
-How many of them should we keep? And which ones?
+Edit: the package was updated and the tests now pass.
+
+@WilliButz: Is there a way to trigger these new tests in CI?
+
+Here's the way I ran them:
+```
+nix-build -vA pkgs.nixosTests.prometheus-exporters.py-air-control
+```
