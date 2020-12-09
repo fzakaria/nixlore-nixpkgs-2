@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
-Date: Tue, 08 Dec 2020 19:51:41 +0000
-Message-ID: <97023.c740932581@nixpkgs.nixlore.dev>
-In-Reply-To: <97023@nixpkgs.nixlore.dev>
-References: <97023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: init at v0.0.25
+Date: Wed, 09 Dec 2020 19:59:15 +0000
+Message-ID: <96854.c742013576@nixpkgs.nixlore.dev>
+In-Reply-To: <96854@nixpkgs.nixlore.dev>
+References: <96854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-740932581
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96854#issuecomment-742013576
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this change myself a bit more, and I couldn't find anything that wasn't working.
-
-Unless there are any complaints, or unless somebody is quicker than me, I'll merge this soon :)
+Please fix merge conflicts.
