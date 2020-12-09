@@ -1,31 +1,47 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad_1_0: init at 1.0.1
-Date: Wed, 09 Dec 2020 14:44:09 +0000
-Message-ID: <106454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad_1_0: init at 1.0.1
+Date: Wed, 09 Dec 2020 14:44:10 +0000
+Message-ID: <106454.patch.bd84125082c1@nixpkgs.nixlore.dev>
+In-Reply-To: <106454@nixpkgs.nixlore.dev>
+References: <106454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454/commits/bd84125082c1a957f179556b637da8bd34eef63a
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106454
-base-commit: 9a6d2ba1c5bd613625cfa74568815118d5997a0f
+ pkgs/applications/networking/cluster/nomad/1.0.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                    | 3 +++
+ 2 files changed, 10 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/nomad/1.0.nix
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
+new file mode 100644
+index 000000000000..4b0b62400193
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/nomad/1.0.nix
+@@ -0,0 +1,7 @@
++{ callPackage, buildGoPackage }:
++
++callPackage ./generic.nix {
++  inherit buildGoPackage;
++  version = "1.0.1";
++  sha256 = "07k81csyxhgc7bgn297zlqyvc55qb5fmiavi7dk81rdpg5m2zjvv";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90c133809a2a..9be013d9e6b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6054,6 +6054,9 @@ in
+   nomad_0_12 = callPackage ../applications/networking/cluster/nomad/0.12.nix {
+     buildGoPackage = buildGo114Package;
+   };
++  nomad_1_0 = callPackage ../applications/networking/cluster/nomad/1.0.nix {
++    buildGoPackage = buildGo115Package;
++  };
+ 
+   notable = callPackage ../applications/misc/notable { };
+ 
