@@ -1,25 +1,35 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "Steven Roose" <steven@stevenroose.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Second attempt at adding PeerTube package
-Date: Wed, 09 Dec 2020 21:50:47 +0000
-Message-ID: <106492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add Steven Roose
+Date: Wed, 09 Dec 2020 21:50:48 +0000
+Message-ID: <106492.patch.616453e6df26@nixpkgs.nixlore.dev>
+In-Reply-To: <106492@nixpkgs.nixlore.dev>
+References: <106492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492/commits/616453e6df268d4c0c19fb9f8069b729360ffc4e
 X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/46987.
-
-So there was an attempt at packaging PeerTube here: https://github.com/NixOS/nixpkgs/pull/84189. I squashed that attempt into a single commit, just in order to preserve its content.
-
-I'm totally new to making Nix packages (been using NixOS as a user for a while), so I've been trying to learn things over the past weekend. It seems that https://github.com/NixOS/nixpkgs/pull/84189 is hand-rolling the building of PeerTube as a Yarn package instead of using the yarn tooling like `mkYarnPackage`.
-
-However, it seems that the yarn tooling is unable to build the yarn package anyway.
-
-I'm looking into what's causing this by making modifications to the yarn tooling.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106492
-base-commit: 42a2ad0f44516b8c74b229442a5196c0ca4ea376
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d122346fca5..1a2db2c0619c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8941,6 +8941,12 @@
+     githubId = 1181362;
+     name = "Stefan Junker";
+   };
++  stevenroose = {
++    email = "github@stevenroose.org";
++    github = "stevenroose";
++    githubId = 853468;
++    name = "Steven Roose";
++  };
+   stianlagstad = {
+     email = "stianlagstad@gmail.com";
+     github = "stianlagstad";
