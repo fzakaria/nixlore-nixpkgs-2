@@ -1,34 +1,48 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Cassandra passthru tests
-Date: Wed, 09 Dec 2020 12:18:02 +0000
-Message-ID: <106441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/lib/testing-python.nix: Wire up passthru
+Date: Wed, 09 Dec 2020 12:18:03 +0000
+Message-ID: <106441.patch.72a53016101c@nixpkgs.nixlore.dev>
+In-Reply-To: <106441@nixpkgs.nixlore.dev>
+References: <106441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106441/commits/72a53016101c2cd8e43fe27cbd270aeaecfc6a41
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- - Automate cassandra testing via ofborg.
- - Support passthru in NixOS tests (may have other uses)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date - **doesn't seem worth writing down. It just works, if you need it. Need is rare, so avoid noise in docs.**
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106441
-base-commit: 48929049d775271381737ef908cbcbe5439180b0
+ nixos/lib/testing-python.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 13abfb9a111d..6192be1cd053 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -67,6 +67,8 @@ rec {
+ 
+           LOGFILE=/dev/null tests='exec(os.environ["testScript"])' ${driver}/bin/nixos-test-driver
+         '';
++
++      passthru = driver.passthru;
+     };
+ 
+ 
+@@ -76,6 +78,7 @@ rec {
+     , name ? "unnamed"
+       # Skip linting (mainly intended for faster dev cycles)
+     , skipLint ? false
++    , passthru ? {}
+     , ...
+     } @ t:
+     let
+@@ -137,7 +140,7 @@ rec {
+             testScript = testScript';
+             preferLocalBuild = true;
+             testName = name;
+-            passthru = {
++            passthru = passthru // {
+               inherit nodes;
+             };
+           }
