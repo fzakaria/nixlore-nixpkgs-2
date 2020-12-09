@@ -1,21 +1,31 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: fix paradox launchers, and electron apps
-Date: Wed, 09 Dec 2020 15:04:10 +0000
-Message-ID: <106409.r548275526@nixpkgs.nixlore.dev>
-In-Reply-To: <106409@nixpkgs.nixlore.dev>
-References: <106409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diylc: init at 4.15.1
+Date: Wed, 09 Dec 2020 15:05:40 +0000
+Message-ID: <106456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106409#pullrequestreview-548275526
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106456
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I don't own or play games affected by this change, but the diff looks good.
+###### Things done
 
-The only way to find out whether this breaks things or not is to have it on people's machines.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106456
+base-commit: 31eeb468edc92bf78f42ec3c1dcbe934daf76f54
