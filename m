@@ -1,15 +1,35 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added Eclipse IDE for RCP and RAP developer
-Date: Wed, 09 Dec 2020 21:43:52 +0000
-Message-ID: <106358.c742081783@nixpkgs.nixlore.dev>
-In-Reply-To: <106358@nixpkgs.nixlore.dev>
-References: <106358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffpdf: fix icon
+Date: Wed, 09 Dec 2020 21:45:52 +0000
+Message-ID: <106491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106358#issuecomment-742081783
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106491
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Merged to master.
+###### Motivation for this change
+
+Installing an icon file in `share/icons` (and not a subdirectory) prevents GNOME from display the icon.
+
+The icon is now installed only in `share/pixmaps`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106491
+base-commit: d955d0ad3395459f35bda34ab58a228f8d463785
