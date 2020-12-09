@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mirage: 0.5.2 -> 0.6.4
-Date: Wed, 09 Dec 2020 03:42:16 +0000
-Message-ID: <99121.c741506613@nixpkgs.nixlore.dev>
-In-Reply-To: <99121@nixpkgs.nixlore.dev>
-References: <99121@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2020 04:52:18 +0000
+Message-ID: <99121.rc539004494@nixpkgs.nixlore.dev>
+In-Reply-To: <99121.patch.8ca98c71cdca@nixpkgs.nixlore.dev>
+References: <99121@nixpkgs.nixlore.dev> <99121.patch.8ca98c71cdca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121#issuecomment-741506613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121#discussion_r539004494
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99121` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/mirage/default.nix b/pkgs/applications/networking/instant-messengers/mirage/default.nix
+> @@ -1,7 +1,8 @@
+> -{ lib, mkDerivation, fetchFromGitHub
+> +{ lib, mkDerivation, fetchFromGitHub, stdenv
 
-  1 package marked as broken and skipped:
+```suggestion
+{ stdenv, mkDerivation, fetchFromGitHub
+```
 
-- mirage-im
+Also update meta with to stdenv.lib.
