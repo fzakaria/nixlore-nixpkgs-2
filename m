@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mycli: fix build with sqlparse 0.4.x
-Date: Wed, 09 Dec 2020 05:00:56 +0000
-Message-ID: <106334.merged.1607490056@nixpkgs.nixlore.dev>
-In-Reply-To: <106334@nixpkgs.nixlore.dev>
-References: <106334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vncdo: 0.11.2 -> 0.12.0
+Date: Wed, 09 Dec 2020 05:02:17 +0000
+Message-ID: <106380.rc539007601@nixpkgs.nixlore.dev>
+In-Reply-To: <106380.rc538934929@nixpkgs.nixlore.dev>
+References: <106380@nixpkgs.nixlore.dev> <106380.rc538934929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380#discussion_r539007601
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40a7c98c1c56ff646cc03e938d980423483b2641.
+> diff --git a/pkgs/tools/admin/vncdo/default.nix b/pkgs/tools/admin/vncdo/default.nix
+> @@ -1,26 +1,26 @@
+> [...]
+>      twisted
+>      pexpect
+>      nose
+>      ptyprocess
+>    ];
+>  
+> -  doCheck = false;
+> +  doCheck = !isPy27;
+
+We actually can't because this mixes python 2 and python 3. Please remove that functionality or do not pass in pythonPackages.
