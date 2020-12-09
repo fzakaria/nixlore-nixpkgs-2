@@ -1,15 +1,27 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BAP fails to evaluate
-Date: Wed, 09 Dec 2020 14:38:07 +0000
-Message-ID: <106365.c741813350@nixpkgs.nixlore.dev>
-In-Reply-To: <106365@nixpkgs.nixlore.dev>
-References: <106365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vncdo: 0.11.2 -> 0.12.0
+Date: Wed, 09 Dec 2020 14:38:15 +0000
+Message-ID: <106380.rc539359456@nixpkgs.nixlore.dev>
+In-Reply-To: <106380.rc538934929@nixpkgs.nixlore.dev>
+References: <106380@nixpkgs.nixlore.dev> <106380.rc538934929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106365#issuecomment-741813350
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106380#discussion_r539359456
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was looking to do that, but wasn't too sure on how to update `janestreet`'s related packages...
+> diff --git a/pkgs/tools/admin/vncdo/default.nix b/pkgs/tools/admin/vncdo/default.nix
+> @@ -1,26 +1,26 @@
+> [...]
+>      twisted
+>      pexpect
+>      nose
+>      ptyprocess
+>    ];
+>  
+> -  doCheck = false;
+> +  doCheck = !isPy27;
+
+There is more I noticed now, I'll continue in the main thread.
