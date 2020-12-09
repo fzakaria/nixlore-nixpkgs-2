@@ -1,53 +1,38 @@
-From: "badly-drawn-wizards" <badly-drawn-wizards@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-github fails to install
-Date: Wed, 09 Dec 2020 20:01:03 +0000
-Message-ID: <106482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: init at 0.5.0
+Date: Wed, 09 Dec 2020 20:03:30 +0000
+Message-ID: <106483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106482
-X-GitHub-Login: badly-drawn-wizards
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106483
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Cannot install nix-prefetch-github
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run `nix profile install nixpkgs#nix-prefetch-github`
-2. Build fails with
-```
-builder for '/nix/store/xqiwgavy93n96g387gp3fxbn74z0xrm3-python3.8-nix-prefetch-github-4.0.2.drv' failed with exit code 1; last 10 log lines:
-  FAILED nix_prefetch_github/core/__init__.py::ISORT - isort.exceptions.Unsuppo...
-  FAILED nix_prefetch_github/core/directory.py::ISORT - isort.exceptions.Unsupp...
-  FAILED nix_prefetch_github/core/effects.py::ISORT - isort.exceptions.Unsuppor...
-  FAILED nix_prefetch_github/core/error.py::ISORT - isort.exceptions.Unsupporte...
-  FAILED nix_prefetch_github/core/hash.py::ISORT - isort.exceptions.Unsupported...
-  FAILED nix_prefetch_github/core/list_remote.py::ISORT - isort.exceptions.Unsu...
-  FAILED nix_prefetch_github/core/prefetch.py::ISORT - isort.exceptions.Unsuppo...
-  FAILED nix_prefetch_github/core/repository.py::ISORT - isort.exceptions.Unsup...
-  FAILED nix_prefetch_github/core/revision.py::ISORT - isort.exceptions.Unsuppo...
-  ============================== 37 failed in 3.64s ==============================
-```
+###### Motivation for this change
 
-**Expected behavior**
-nix-prefetch-github to be installed on my user profile
+Add [fluxcd](https://fluxcd.io/)
 
-**Notify maintainers**
-@seppeljordan 
+This is flux v2. There is also [fluxctl](https://github.com/NixOS/nixpkgs/blob/dfe13f9152d67dee707c1ac67dbd4c7197ce470e/pkgs/applications/networking/cluster/fluxctl/default.nix) (flux v1). v1 is in maintenance
+mode, and it will be deprecated at some point, but some people may still
+depend on v1.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.4pre20201201_5a6ddb3, channels(reuben): "", channels(root): "nixos-20.03.3310.9518fac712c", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nix-prefetch-git
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106482
+GitHub: https://github.com/NixOS/nixpkgs/pull/106483
+base-commit: 0a907ad84884de0d6a65dba8484fb95d302d4b46
