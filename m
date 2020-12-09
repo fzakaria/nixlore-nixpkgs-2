@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: fix icon
-Date: Wed, 09 Dec 2020 18:58:18 +0000
-Message-ID: <106466.r548510342@nixpkgs.nixlore.dev>
-In-Reply-To: <106466@nixpkgs.nixlore.dev>
-References: <106466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: improve error message for invalid `dbpassFile`
+Date: Wed, 09 Dec 2020 18:58:21 +0000
+Message-ID: <106473.c741980224@nixpkgs.nixlore.dev>
+In-Reply-To: <106473@nixpkgs.nixlore.dev>
+References: <106473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106466#pullrequestreview-548510342
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106473#issuecomment-741980224
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+https://discourse.nixos.org/t/nixops-deploy-secrets-to-nextcloud/10414/5
