@@ -1,15 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildbot: 2.8.4-> 2.9.2
-Date: Wed, 09 Dec 2020 03:18:06 +0000
-Message-ID: <105935.c741499626@nixpkgs.nixlore.dev>
-In-Reply-To: <105935@nixpkgs.nixlore.dev>
-References: <105935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update idevicerestore to 1.0.0 (+ required libraries to latest stable releases)
+Date: Wed, 09 Dec 2020 03:37:40 +0000
+Message-ID: <105846.c741505467@nixpkgs.nixlore.dev>
+In-Reply-To: <105846@nixpkgs.nixlore.dev>
+References: <105846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105935#issuecomment-741499626
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105846#issuecomment-741505467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated this PR to include pypugjs 5.9.7 and buildbot 2.9.2.
+> to first test the PR itself to exclude that something new in master is the actual failure reason.
+
+If something in master failed breaks the PR than it is broken after we merged it and we did not gain anything and maybe even broke master.
