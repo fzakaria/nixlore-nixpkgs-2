@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-20.09] mesa bugfix releases
-Date: Wed, 09 Dec 2020 19:59:58 +0000
-Message-ID: <105936.c742014000@nixpkgs.nixlore.dev>
-In-Reply-To: <105936@nixpkgs.nixlore.dev>
-References: <105936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: set NUM_JOBS to NIX_BUILD_CORES
+Date: Wed, 09 Dec 2020 21:26:26 +0000
+Message-ID: <105787.r548623116@nixpkgs.nixlore.dev>
+In-Reply-To: <105787@nixpkgs.nixlore.dev>
+References: <105787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105936#issuecomment-742014000
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105787#pullrequestreview-548623116
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-⬆️  I tried: desktop stuff, glxgears + glxinfo.  I don't normally use this notebook, so no big testing.
+Not approving b/c I don't know enough about the Rust infrastructure or why this was limited, but the rest of this evaluates the details of the PR. I think this is a positive change, though.
+
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [ ] Didn't attempt build
