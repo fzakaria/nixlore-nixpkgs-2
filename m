@@ -1,15 +1,31 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "iamdenchik" <iamdenchik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: nextcloud-19.0.4: 2 advisories [8.1]
-Date: Wed, 09 Dec 2020 08:26:19 +0000
-Message-ID: <106212.c741616191@nixpkgs.nixlore.dev>
-In-Reply-To: <106212@nixpkgs.nixlore.dev>
-References: <106212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] IPMIView: 2.17.0 -> 2.18.0
+Date: Wed, 09 Dec 2020 08:31:37 +0000
+Message-ID: <106428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106212#issuecomment-741616191
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106428
+X-GitHub-Login: iamdenchik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feed a bit uneasy about Nextcloud's product update policy but this is nothing NixOS can change
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106428
+base-commit: 35d4f19991da017e993912d05be51fb07edc574f
