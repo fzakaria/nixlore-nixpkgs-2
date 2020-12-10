@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_0_11: 0.11.6 -> 0.11.7
-Date: Thu, 10 Dec 2020 01:39:28 +0000
-Message-ID: <106418.merged.1607564368@nixpkgs.nixlore.dev>
-In-Reply-To: <106418@nixpkgs.nixlore.dev>
-References: <106418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blis: 0.7.3 -> 0.7.4
+Date: Thu, 10 Dec 2020 01:39:41 +0000
+Message-ID: <106429.c742176469@nixpkgs.nixlore.dev>
+In-Reply-To: <106429@nixpkgs.nixlore.dev>
+References: <106429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106429#issuecomment-742176469
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb2a4ea8af0483a524b41631668c61e6be0753fd.
+Result of `nixpkgs-review pr 106429` [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python37Packages.blis
+- python37Packages.spacy
+- python37Packages.textacy
+- python37Packages.thinc
+- python38Packages.blis
+- python38Packages.spacy
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.blis
+- python39Packages.spacy
+- python39Packages.textacy
+- python39Packages.thinc
