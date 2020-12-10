@@ -1,13 +1,13 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nomad: init
-Date: Thu, 10 Dec 2020 15:18:21 +0000
-Message-ID: <105739.rc540252883@nixpkgs.nixlore.dev>
-In-Reply-To: <105739.patch.1f8d0d771c27@nixpkgs.nixlore.dev>
-References: <105739@nixpkgs.nixlore.dev> <105739.patch.1f8d0d771c27@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2020 22:17:19 +0000
+Message-ID: <105739.rc540537897@nixpkgs.nixlore.dev>
+In-Reply-To: <105739.rc540252883@nixpkgs.nixlore.dev>
+References: <105739@nixpkgs.nixlore.dev> <105739.rc540252883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105739#discussion_r540252883
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105739#discussion_r540537897
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
 > +        ExecStart = "${cfg.package}/bin/nomad agent -config=/etc/nomad.json";
 
-I think we need the config directory option as well here so that an application can add additional config without having to change the unit.
+Ideally the `switch-to-configuration.pl` script will automatically handle the for you...
+
+ping @flokli to discuss this over winter break.
