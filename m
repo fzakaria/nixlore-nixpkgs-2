@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
-Date: Thu, 10 Dec 2020 19:40:22 +0000
-Message-ID: <106118.c742750507@nixpkgs.nixlore.dev>
-In-Reply-To: <106118@nixpkgs.nixlore.dev>
-References: <106118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
+Date: Thu, 10 Dec 2020 19:42:39 +0000
+Message-ID: <106546.c742751873@nixpkgs.nixlore.dev>
+In-Reply-To: <106546@nixpkgs.nixlore.dev>
+References: <106546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-742750507
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#issuecomment-742751873
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have re-built `qt515` and the only failure was `qtwebkit`, which was failing before. At this point, I think any other failures can be fixed in the staging stabilization period. Unless there is any objection from @NixOS/qt-kde, I will rebase this onto staging and merge. (I will wait at least 24 hours for objections, but I feel like the risk is low because it has to go into staging.)
+ > I'm not sure why `podman` and `cri-o` can get away with `cni-plugins` just being arguments & not even in the PATH.
+
+Both get `cni-plugins` from their module, the wrappers are only used for things they can find in `$PATH` without needing to set any config. We could set the path to `cni-plugins` in the wrapper but neither of them will work without enabling the module (or doing some manual setup on non-NixOS) anyway.
