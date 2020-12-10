@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xorgserver: 1.20.8 -> 1.20.10 [20.09]
-Date: Wed, 09 Dec 2020 19:53:24 +0000
-Message-ID: <103552.c742010364@nixpkgs.nixlore.dev>
-In-Reply-To: <103552@nixpkgs.nixlore.dev>
-References: <103552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inxi: add pciutils
+Date: Thu, 10 Dec 2020 16:51:55 +0000
+Message-ID: <103104.c742647809@nixpkgs.nixlore.dev>
+In-Reply-To: <103104@nixpkgs.nixlore.dev>
+References: <103104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103552#issuecomment-742010364
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103104#issuecomment-742647809
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why revert?  I added the second trivial merge.
+i think i messed that up?
+will try to fix later
