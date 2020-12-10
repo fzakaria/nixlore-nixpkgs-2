@@ -1,38 +1,35 @@
-From: "reyman" <reyman@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
-Date: Thu, 10 Dec 2020 16:59:13 +0000
-Message-ID: <106563.c742652587@nixpkgs.nixlore.dev>
-In-Reply-To: <106563@nixpkgs.nixlore.dev>
-References: <106563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/amazonImageZfs: init
+Date: Thu, 10 Dec 2020 17:05:28 +0000
+Message-ID: <106574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742652587
-X-GitHub-Login: reyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok i found a weird way to get `gpg --card-status` working : 
+###### Motivation for this change
 
-1 - connect to remote initrd ssh 
-2 - remove all socket `~/crypt-ramfs/.gnupg`
-2 - `pkill gpg-agent`
-2 - disconnect
-3 - reconnect
-4 - search the good gpg package with `which gpg`
-5 - run the gpg with good homedir : 
+Create an AWS AMI which uses ZFS as its root filesystem. Submitting a PR for initial review. I'm expecting significant changes to this before merging. A big thanks to Clever's examples and help with this.
 
-` /nix/store/gf17pa61cwvf41xggq3q8cv6wrw46jaq-extra-utils/bin/gpg --homedir /crypt-ramfs/.gnupg --card-status`
+_This PR was implemented for Flox._
 
-Each time you need to `pkill gpg-agent` and `rm /crypt-ramfs/gnupg/S*` , disconnect, reconnect when you re running this command... If you don't do that, you have this error : 
+###### Things done
 
-```
-~ #  /nix/store/gf17pa61cwvf41xggq3q8cv6wrw46jaq-extra-utils/bin/gpg --homedir /crypt-ramfs/.gnupg --card-status
-gpg: failed to start agent '/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnupg-2.2.23/bin/gpg-agent': No such file or directory
-gpg: can't connect to the agent: No such file or directory
-gpg: OpenPGP card not available: No agent running
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-
-Works manually to decrypt passphrase, 
-**but don't resolve the problem of "No gpg Card to appear...." during initrd boot.**
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106574
+base-commit: 6248814b6892af7dc0cf973b49690fd102088e02
