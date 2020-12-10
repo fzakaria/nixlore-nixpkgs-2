@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.21.0 -> 1.22.0
-Date: Thu, 10 Dec 2020 15:34:45 +0000
-Message-ID: <106566.patch.4cbd8d1e0ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <106566@nixpkgs.nixlore.dev>
-References: <106566@nixpkgs.nixlore.dev>
+Subject: ICU should not be split into several outputs
+Date: Thu, 10 Dec 2020 15:40:40 +0000
+Message-ID: <106567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106566/commits/4cbd8d1e0ca7cf8934449a3c17b85b68962e5dfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106567
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Right now `icu` is split to several outputs: `out` and `dev`. This breaks software that relies on icu-config to get the configuration.
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index 36a1cf97a146..c2e6a4479aea 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.21.0";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "12z5mbw7yzhyhzl6499xlhzpgysarjql4qlrpmwfpb8ij1hk8q6i";
-+    sha256 = "1hxr5w8cd6f967cvhgqd3pvl8dlx2hb0pvjslzzbrs65djf8zh3k";
-   };
- 
-   goPackagePath = "github.com/exoscale/cli";
+The `icu-config` states that everything is located inside the same prefix:
+
+```
+# The PREFIX is the base of where ICU is installed.
+# Inside this directory you should find  bin, lib, include/unicode, 
+# etc.  If ICU is not installed in this directory, you must change the
+# following line.  There should exist /nix/store/7flw8mxs28mk2r1wsnyas1y59j4hjr7a-icu4c-67.1-dev/include/unicode/utypes.h
+# for example.
+default_prefix="/nix/store/wn2hcvdk7dzc7l3f340sva6lhkbmmsgd-icu4c-67.1"
+```
+
+And other software relies on this. For example, `rust_icu`: https://github.com/google/rust_icu/blob/master/rust_icu_sys/build.rs#L431
+
+Splitting `icu` into several outputs does not allow to build `rust_icu` on NixOS.
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106567
