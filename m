@@ -1,31 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] emacsPackages: mark some packages as broken
-Date: Thu, 10 Dec 2020 22:20:13 +0000
-Message-ID: <106607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] emacsPackages.magit-stgit: mark broken
+Date: Thu, 10 Dec 2020 22:20:14 +0000
+Message-ID: <106607.patch.4300a94d2fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <106607@nixpkgs.nixlore.dev>
+References: <106607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106607/commits/4300a94d2fd1af127f57d0439bf725ec8dd3115a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106607
-base-commit: a0aba95515a22a985857ea967035e29d80e2dd53
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index 03e9923f737a..041ca03cdb2e 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -252,12 +252,6 @@ let
+             (attrs.nativeBuildInputs or [ ]) ++ [ external.git ];
+         });
+ 
+-        magit-stgit = super.magit-stgit.overrideAttrs (attrs: {
+-          # searches for Git at build time
+-          nativeBuildInputs =
+-            (attrs.nativeBuildInputs or [ ]) ++ [ external.git ];
+-        });
+-
+         magit-tbdiff = super.magit-tbdiff.overrideAttrs (attrs: {
+           # searches for Git at build time
+           nativeBuildInputs =
+@@ -432,6 +426,9 @@ let
+         # upstream issue: missing file header
+         maxframe = markBroken super.maxframe;
+ 
++        # upstream issue: doesn't build
++        magit-stgit = markBroken super.magit-stgit;
++
+         # upstream issue: doesn't build
+         eterm-256color = markBroken super.eterm-256color;
+ 
