@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
-Date: Thu, 10 Dec 2020 22:54:11 +0000
-Message-ID: <106546.rc540557226@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2020 22:55:28 +0000
+Message-ID: <106546.rc540558260@nixpkgs.nixlore.dev>
 In-Reply-To: <106546.rc540447152@nixpkgs.nixlore.dev>
 References: <106546@nixpkgs.nixlore.dev> <106546.rc540447152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#discussion_r540557226
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#discussion_r540558260
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-X github.com/AkihiroSuda/nerdctl/pkg/version.Version=v${version}"
 > +    "-X github.com/AkihiroSuda/nerdctl/pkg/version.Revision=${commitSha}"
 
-Yes, that's correct. Currently there isn't an easy way to get the git hash without setting it manually which then gets overlooked.
+:+1: I'm happy to leave it empty so it falls back to it's default value (`<unknown>`) but I can put `src.rev` if you'd prefer
