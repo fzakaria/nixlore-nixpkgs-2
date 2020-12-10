@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Packages.php-cs-fixer: 2.16.7 -> 2.17.0
-Date: Thu, 10 Dec 2020 00:16:18 +0000
-Message-ID: <106502.patch.fd3fe4bd2c72@nixpkgs.nixlore.dev>
-In-Reply-To: <106502@nixpkgs.nixlore.dev>
-References: <106502@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-notifyd is not started by dbus
+Date: Thu, 10 Dec 2020 00:17:55 +0000
+Message-ID: <106494.c742146597@nixpkgs.nixlore.dev>
+In-Reply-To: <106494@nixpkgs.nixlore.dev>
+References: <106494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106502/commits/fd3fe4bd2c726354e2ecb65c56831b1a01660a3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106494#issuecomment-742146597
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/php-cs-fixer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If xfce4-notifyd is explicitly added to dbus.packages, there's an appropriate `.service` file in the system:
 
-diff --git a/pkgs/development/php-packages/php-cs-fixer/default.nix b/pkgs/development/php-packages/php-cs-fixer/default.nix
-index de8e17f8f235..76465a77fd40 100644
---- a/pkgs/development/php-packages/php-cs-fixer/default.nix
-+++ b/pkgs/development/php-packages/php-cs-fixer/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, pkgs, lib, php }:
- let
-   pname = "php-cs-fixer";
--  version = "2.16.7";
-+  version = "2.17.0";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--    sha256 = "1azivqvgqy224g2ch9v9qgi31w4ml7fph3bsk8c304yvbvvfv5nh";
-+    sha256 = "163wz5y5ik7g1p7n0v3ckyawqjhg8d18cwx8a5c6fr1fkwb4mb12";
-   };
- 
-   phases = [ "installPhase" ];
+```
+lrwxrwxrwx 1 root root 130 Jan  1  1970 /nix/store/h7yby2r3csqhnq7napknal3yplm2hwhn-system-path/share/dbus-1/services/org.xfce.xfce4-notifyd.Notifications.service -> /nix/store/j7kzylhr7ms7ph9ihndm8bwxl5ak4i0b-xfce4-notifyd-0.6.1/share/dbus-1/services/org.xfce.xfce4-notifyd.Notifications.service
+```
