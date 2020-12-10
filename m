@@ -1,55 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beanstalkd: install manpage
-Date: Thu, 10 Dec 2020 11:50:40 +0000
-Message-ID: <106544.patch.1a069a9104fb@nixpkgs.nixlore.dev>
-In-Reply-To: <106544@nixpkgs.nixlore.dev>
-References: <106544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Convert Eclipse from Docbook to CommonMark
+Date: Thu, 10 Dec 2020 11:53:32 +0000
+Message-ID: <106532.rc540107611@nixpkgs.nixlore.dev>
+In-Reply-To: <106532.rc540059408@nixpkgs.nixlore.dev>
+References: <106532@nixpkgs.nixlore.dev> <106532.rc540059408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106544/commits/1a069a9104fbad6e74f1da3376f2c3a7a228ebf7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106532#discussion_r540107611
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/beanstalkd/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/doc/builders/packages/eclipse.section.md b/doc/builders/packages/eclipse.section.md
+> @@ -0,0 +1,101 @@
+> [...]
+> +`{ eclipse, plugins ? [], jvmArgs ? [] }` where `eclipse` is a one of
+> +the Eclipse packages described above, `plugins` is a list of plugin
+> +derivations, and `jvmArgs` is a list of arguments given to the JVM
+> +running the Eclipse. For example, say you wish to install the latest
+> +Eclipse Platform with the popular Eclipse Color Theme plugin and also
+> +allow Eclipse to use more RAM. You could then add
+> +
+> +```ShellSession
 
-diff --git a/pkgs/servers/beanstalkd/default.nix b/pkgs/servers/beanstalkd/default.nix
-index aa5f79ff8f1b..d81feb3b72ef 100644
---- a/pkgs/servers/beanstalkd/default.nix
-+++ b/pkgs/servers/beanstalkd/default.nix
-@@ -1,10 +1,9 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, installShellFiles }:
-+
- stdenv.mkDerivation rec {
-   version = "1.12";
-   pname = "beanstalkd";
- 
--  installPhase=''make install "PREFIX=$out"'';
--
-   src = fetchurl {
-     url = "https://github.com/kr/beanstalkd/archive/v${version}.tar.gz";
-     sha256 = "0gw8aygysnjzzfjgfzivy5vajla9adg2zcr4h8rrdf0xyykpwfpl";
-@@ -12,6 +11,14 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "fortify" ];
- 
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage doc/beanstalkd.1
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = "http://kr.github.io/beanstalkd/";
-     description = "A simple, fast work queue";
-@@ -20,4 +27,3 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-   };
- }
--
+Yes. And same for the other Nix code.
