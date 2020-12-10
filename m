@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
-Date: Thu, 10 Dec 2020 16:38:38 +0000
-Message-ID: <106563.c742637545@nixpkgs.nixlore.dev>
-In-Reply-To: <106563@nixpkgs.nixlore.dev>
-References: <106563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-commenter: add darwin platform
+Date: Thu, 10 Dec 2020 16:46:18 +0000
+Message-ID: <106556.rc540327232@nixpkgs.nixlore.dev>
+In-Reply-To: <106556.rc540252449@nixpkgs.nixlore.dev>
+References: <106556@nixpkgs.nixlore.dev> <106556.rc540252449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742637545
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106556#discussion_r540327232
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/github-commenter/default.nix b/pkgs/development/tools/github-commenter/default.nix
+> @@ -20,6 +20,6 @@ buildGoPackage rec {
+>      license = licenses.asl20;
+>      homepage = "https://github.com/cloudposse/github-commenter";
+>      maintainers = [ maintainers.mmahut ];
+> -    platforms = platforms.linux;
+> +    platforms = with platforms; linux ++ darwin;
 
-https://discourse.nixos.org/t/yubikey-smartcard-challenge-mode-usable-on-remote-ssh/8936/32
+yeah, I've already done that in my other contributions
