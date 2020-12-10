@@ -1,73 +1,37 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] amazon images: extend the image-info.json to have a disks object
-Date: Thu, 10 Dec 2020 17:05:31 +0000
-Message-ID: <106574.patch.71b3d1818197@nixpkgs.nixlore.dev>
-In-Reply-To: <106574@nixpkgs.nixlore.dev>
-References: <106574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
+Date: Thu, 10 Dec 2020 17:07:38 +0000
+Message-ID: <106574.rc540343674@nixpkgs.nixlore.dev>
+In-Reply-To: <106574.patch.bd38b059eae0@nixpkgs.nixlore.dev>
+References: <106574@nixpkgs.nixlore.dev> <106574.patch.bd38b059eae0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574/commits/71b3d18181974523ef7264106a4bf213a3103439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r540343674
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having a disks object with a dictionary of all the disks and their
-properties makes it easier to process multi-disk images.
+> diff --git a/nixos/maintainers/scripts/ec2/amazon-image-zfs.nix b/nixos/maintainers/scripts/ec2/amazon-image-zfs.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +      "device" = "tank/local/nix";
+> +      "fsType" = "zfs";
+> +    };
+> +    "/var" = {
+> +      "device" = "tank/system/var";
+> +      "fsType" = "zfs";
+> +    };
+> +  };
 
-Note the rename of `label` to `system_label` is because `$label`i
-is something of a special token to jq.
----
- .../maintainers/scripts/ec2/amazon-image.nix  | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+This is a bit weird, it is embedding this config with the idea that it matches `make-zfs-image`'s default datasets:
 
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index cb9fbfd86039..6942b58f236e 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -102,14 +102,20 @@ in {
-         echo "file ${cfg.format} $rootDisk" >> $out/nix-support/hydra-build-products
- 
-        ${pkgs.jq}/bin/jq -n \
--         --arg label ${lib.escapeShellArg config.system.nixos.label} \
-+         --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
-          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
-          --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg root "$rootDisk" \
-          --arg boot "$bootDisk" \
--         '$ARGS.named' \
--         > $out/nix-support/image-info.json
-+        '{}
-+          | .label = $system_label
-+          | .system = $system
-+          | .disks.boot.logical_bytes = $boot_logical_bytes
-+          | .disks.boot.file = $boot
-+          | .disks.root.logical_bytes = $root_logical_bytes
-+          | .disks.root.file = $root
-+          ' > $out/nix-support/image-info.json
-       '';
-     };
- 
-@@ -136,12 +142,18 @@ in {
-         echo "file ${cfg.format} $diskImage" >> $out/nix-support/hydra-build-products
- 
-        ${pkgs.jq}/bin/jq -n \
--         --arg label ${lib.escapeShellArg config.system.nixos.label} \
-+         --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
-          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
-          --arg logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$diskImage" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg file "$diskImage" \
--         '$ARGS.named' \
--         > $out/nix-support/image-info.json
-+          '{}
-+          | .label = $system_label
-+          | .system = $system
-+          | .logical_bytes = $logical_bytes
-+          | .file = $file
-+          | .disks.root.logical_bytes = $logical_bytes
-+          | .disks.root.file = $file
-+          ' > $out/nix-support/image-info.json
-       '';
-     };
-   in if config.ec2.zfs.enable then zfsBuilder else extBuilder;
+```
+
+  datasets ? {
+    "system/root".mount = "/";
+    "system/var".mount = "/var";
+    "local/nix".mount = "/nix";
+    "user/home".mount = "/home";
+  }
+```
