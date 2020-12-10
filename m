@@ -1,19 +1,19 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumpver: 2020.1107 -> 2020.1108
-Date: Thu, 10 Dec 2020 13:12:24 +0000
-Message-ID: <106551.c742512431@nixpkgs.nixlore.dev>
-In-Reply-To: <106551@nixpkgs.nixlore.dev>
-References: <106551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmapi: 0.0.12 -> 0.0.13
+Date: Thu, 10 Dec 2020 13:16:23 +0000
+Message-ID: <106552.c742514550@nixpkgs.nixlore.dev>
+In-Reply-To: <106552@nixpkgs.nixlore.dev>
+References: <106552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106551#issuecomment-742512431
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106552#issuecomment-742514550
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106551` [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 106552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- bumpver
+- rmapi
