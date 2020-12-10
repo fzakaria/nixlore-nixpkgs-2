@@ -1,22 +1,20 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.mac_alias: 2.1.1 -> 2.2.0
-Date: Thu, 10 Dec 2020 12:25:30 +0000
-Message-ID: <106518.c742489743@nixpkgs.nixlore.dev>
-In-Reply-To: <106518@nixpkgs.nixlore.dev>
-References: <106518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
+Date: Thu, 10 Dec 2020 12:31:22 +0000
+Message-ID: <106546.c742492502@nixpkgs.nixlore.dev>
+In-Reply-To: <106546@nixpkgs.nixlore.dev>
+References: <106546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106518#issuecomment-742489743
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#issuecomment-742492502
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, ok on Darwin as well:
+Result of `nixpkgs-review pr 106546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-https://github.com/NixOS/nixpkgs/pull/106518
+  2 packages built:
 
-3 packages built:
-python37Packages.mac_alias python38Packages.mac_alias python39Packages.mac_alias
-```
+- nerdctl
+- nerdctl-unwrapped
