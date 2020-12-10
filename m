@@ -1,33 +1,37 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ICU should not be split into several outputs
-Date: Thu, 10 Dec 2020 15:40:40 +0000
-Message-ID: <106567@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_cryptoverif:_2.03pl1_=E2=86=92_2.04?=
+Date: Thu, 10 Dec 2020 16:06:55 +0000
+Message-ID: <106568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106567
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106568
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now `icu` is split to several outputs: `out` and `dev`. This breaks software that relies on icu-config to get the configuration.
+###### Motivation for this change
 
-The `icu-config` states that everything is located inside the same prefix:
+The patch to fix the path to the standard library does not work.
 
-```
-# The PREFIX is the base of where ICU is installed.
-# Inside this directory you should find  bin, lib, include/unicode, 
-# etc.  If ICU is not installed in this directory, you must change the
-# following line.  There should exist /nix/store/7flw8mxs28mk2r1wsnyas1y59j4hjr7a-icu4c-67.1-dev/include/unicode/utypes.h
-# for example.
-default_prefix="/nix/store/wn2hcvdk7dzc7l3f340sva6lhkbmmsgd-icu4c-67.1"
-```
+The update brings fixes & improvements.
 
-And other software relies on this. For example, `rust_icu`: https://github.com/google/rust_icu/blob/master/rust_icu_sys/build.rs#L431
+cc maintainer @thoughtpolice
 
-Splitting `icu` into several outputs does not allow to build `rust_icu` on NixOS.
+###### Things done
 
-cc @vcunat
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106567
+GitHub: https://github.com/NixOS/nixpkgs/pull/106568
+base-commit: d25e1ac42605ad063b895d3c8cead3b5a5ae428e
