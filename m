@@ -1,25 +1,31 @@
-From: "bjpbakker" <bjpbakker@users.noreply.github.com>
+From: "tasmo" <tasmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: fix JAVA_HOME
-Date: Thu, 10 Dec 2020 08:12:02 +0000
-Message-ID: <106065.c742357109@nixpkgs.nixlore.dev>
-In-Reply-To: <106065@nixpkgs.nixlore.dev>
-References: <106065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix standardnotes 3.5.11
+Date: Thu, 10 Dec 2020 08:16:18 +0000
+Message-ID: <106521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106065#issuecomment-742357109
-X-GitHub-Login: bjpbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106521
+X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also can't reproduce this issue, with a clean $HOME (no .minecraft) and no java on the system. And I confirm that it runs for me without JAVA_HOME set.
+###### Motivation for this change
 
-Been doing some more investigation on this. Normally I run minecraft in a sandbox (with `firejail`), and it turns out it's due to firejail restrictions that the launcher cannot use java from the path. It does some weird logic for finding a java install (rather than just running `java`) and that is blocked by `firejail`.
+###### Things done
 
-Sorry for not testing it unsandboxed before, I could have figured this out earlier.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> So while I agree that your fix is valid, it would be nice to understand why only you seem to require it.
-
-Agreed. For purity the patch makes sense. As a bonus for me it runs in a sandbox with this patch too :)
-
-Again sorry for not realizing this earlier on. Thank you all for helping trace this in the end.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106521
+base-commit: 10a27d6d5296619de1a05538cd1d5b81b612b225
