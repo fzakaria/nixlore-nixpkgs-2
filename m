@@ -1,19 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dbus-next: 0.2.1 -> 0.2.2
-Date: Thu, 10 Dec 2020 10:10:22 +0000
-Message-ID: <106522.r549040642@nixpkgs.nixlore.dev>
-In-Reply-To: <106522@nixpkgs.nixlore.dev>
-References: <106522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.21.0 -> 0.22.0
+Date: Thu, 10 Dec 2020 10:16:23 +0000
+Message-ID: <106530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106522#pullrequestreview-549040642
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106530
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-It all builds and maestral(-gui) runs fine for me.
+###### Motivation for this change
+https://github.com/terraform-linters/tflint/releases/tag/v0.22.0
 
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106530
+base-commit: 16e71256fb1760eb2e7fe7365f5db9aa5b9575b0
