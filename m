@@ -1,35 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Haskell shell completion
-Date: Thu, 10 Dec 2020 19:57:45 +0000
-Message-ID: <106591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskell.lib.generateOptparseApplicativeCompletion: support separate bin
+Date: Thu, 10 Dec 2020 19:57:46 +0000
+Message-ID: <106591.patch.7380b0791078@nixpkgs.nixlore.dev>
+In-Reply-To: <106591@nixpkgs.nixlore.dev>
+References: <106591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591/commits/7380b07910786cc4b55f0f72be1db0e21e9557be
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make shell completion work for more haskell commands.
-
-`niv` and `ormolu` require the "support separate bin" commit. Otherwise, it doesn't work when `niv.bin` is used, which is how `pkgs.niv` is defined (as opposed to `haskellPackages.niv`).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106591
-base-commit: 4e56bd1d4329e72ade3c88ce2edb49e8f0082a62
+ pkgs/development/haskell-modules/lib.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index 6bcc563164eb..964c179fb65b 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -414,13 +414,13 @@ rec {
+   */
+   generateOptparseApplicativeCompletion = exeName: pkg: overrideCabal pkg (drv: {
+     postInstall = (drv.postInstall or "") + ''
+-      bashCompDir="$out/share/bash-completion/completions"
+-      zshCompDir="$out/share/zsh/vendor-completions"
+-      fishCompDir="$out/share/fish/vendor_completions.d"
++      bashCompDir="''${!outputBin}/share/bash-completion/completions"
++      zshCompDir="''${!outputBin}/share/zsh/vendor-completions"
++      fishCompDir="''${!outputBin}/share/fish/vendor_completions.d"
+       mkdir -p "$bashCompDir" "$zshCompDir" "$fishCompDir"
+-      "$out/bin/${exeName}" --bash-completion-script "$out/bin/${exeName}" >"$bashCompDir/${exeName}"
+-      "$out/bin/${exeName}" --zsh-completion-script "$out/bin/${exeName}" >"$zshCompDir/_${exeName}"
+-      "$out/bin/${exeName}" --fish-completion-script "$out/bin/${exeName}" >"$fishCompDir/${exeName}.fish"
++      "''${!outputBin}/bin/${exeName}" --bash-completion-script "''${!outputBin}/bin/${exeName}" >"$bashCompDir/${exeName}"
++      "''${!outputBin}/bin/${exeName}" --zsh-completion-script "''${!outputBin}/bin/${exeName}" >"$zshCompDir/_${exeName}"
++      "''${!outputBin}/bin/${exeName}" --fish-completion-script "''${!outputBin}/bin/${exeName}" >"$fishCompDir/${exeName}.fish"
+ 
+       # Sanity check
+       grep -F ${exeName} <$bashCompDir/${exeName} >/dev/null || {
