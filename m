@@ -1,37 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cddlib: 0.94l -> 0.94m
-Date: Thu, 10 Dec 2020 13:22:36 +0000
-Message-ID: <106553.patch.b2b45d937474@nixpkgs.nixlore.dev>
-In-Reply-To: <106553@nixpkgs.nixlore.dev>
-References: <106553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 7.3.4 -> 7.3.5
+Date: Thu, 10 Dec 2020 13:30:30 +0000
+Message-ID: <106554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106553/commits/b2b45d937474a262e38758c2f35975db50bf06a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106554
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cddlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/grafana/grafana/releases/tag/v7.3.5
 
-diff --git a/pkgs/development/libraries/cddlib/default.nix b/pkgs/development/libraries/cddlib/default.nix
-index f286c881e46c..cebe6fb2bf6a 100644
---- a/pkgs/development/libraries/cddlib/default.nix
-+++ b/pkgs/development/libraries/cddlib/default.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cddlib";
--  version = "0.94l";
-+  version = "0.94m";
-   src = fetchFromGitHub {
-     owner = "cddlib";
-     repo = "cddlib";
-     rev = version;
--    sha256 = "0934a0i2m2bamlibi4cbrf1md1pz7dp35jbfamb0k7x644sayl4k";
-+    sha256 = "09s8323h5w9j6mpl1yc6lm770dkskfxd2ayyafkcjllmnncxzfa0";
-   };
-   buildInputs = [gmp];
-   nativeBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106554
+base-commit: 4c5b28bd8add3af145eb4276c9f4e2a4cbfd429f
