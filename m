@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: fix siteVersionDir path
-Date: Thu, 10 Dec 2020 12:18:44 +0000
-Message-ID: <106547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: fix siteVersionDir path
+Date: Thu, 10 Dec 2020 12:18:45 +0000
+Message-ID: <106547.patch.755670f5e4d5@nixpkgs.nixlore.dev>
+In-Reply-To: <106547@nixpkgs.nixlore.dev>
+References: <106547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106547/commits/755670f5e4d5356e4a3d4864cb3173890d1b0dae
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,23 +23,21 @@ $out/var was no longer necessary, since nothing has been put there
 since ac23a7c459d8 ("emacs: 25.3 → 26.1") -- it would now only be
 created if we set the --with-gameuser configure option, which we
 don't.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106547
-base-commit: 1f65211aa37adfc5a28c4849bbe73dcb2d2d1e2b
+ pkgs/applications/editors/emacs/generic.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 0e09b0c20ee0..a84cb41bf30f 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -141,8 +141,7 @@ in stdenv.mkDerivation {
+ 
+     siteVersionDir=`ls $out/share/emacs | grep -v site-lisp | head -n 1`
+ 
+-    rm -rf $out/var
+-    rm -rf $siteVersionDir
++    rm -r $out/share/emacs/$siteVersionDir/site-lisp
+   '' + lib.optionalString withCsrc ''
+     for srcdir in src lisp lwlib ; do
+       dstdir=$out/share/emacs/$siteVersionDir/$srcdir
