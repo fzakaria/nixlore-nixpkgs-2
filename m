@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monero-gui: 0.17.1.5 -> 0.17.1.6
-Date: Thu, 10 Dec 2020 20:41:05 +0000
-Message-ID: <106596.patch.eb851979623c@nixpkgs.nixlore.dev>
-In-Reply-To: <106596@nixpkgs.nixlore.dev>
-References: <106596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: init at 1.6.0-git
+Date: Thu, 10 Dec 2020 20:42:01 +0000
+Message-ID: <106576.rc540482460@nixpkgs.nixlore.dev>
+In-Reply-To: <106576.patch.624acc829daf@nixpkgs.nixlore.dev>
+References: <106576@nixpkgs.nixlore.dev> <106576.patch.624acc829daf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106596/commits/eb851979623c2353a942532c1b402b7c77223457
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106576#discussion_r540482460
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/monero-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/imhex/default.nix b/pkgs/applications/editors/imhex/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  };
+> +
+> +  hardeningDisable = [ "format" ];
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig ];
+> +  buildInputs = [ nlohmann_json capstone file glfw3 glm jsoncpp llvm_9 openssl python38 ];
+> +
+> +  patches = [ ./default-db.patch ];
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 16f4aefe349e..fb6753f79a50 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -27,13 +27,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.17.1.5";
-+  version = "0.17.1.6";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "0qlcqli0wvrjfy89mbgh1hpmk60dxgn5sws93h8lhgyfwx557iw0";
-+    sha256 = "0kn5wvx2psbdaqmy1cxlbf5l1mdpvh0b6hh9drah3s7nj3654a3r";
-   };
- 
-   nativeBuildInputs = [
+please submit the patch upstream, and fetch the corresponding commit (in your fork) with fetchpatch.
