@@ -1,55 +1,50 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vimPlugins.telescope-fzy-native-nvim: init at 2020-12-08
-Date: Thu, 10 Dec 2020 19:58:21 +0000
-Message-ID: <106592.patch.d9db7cd26417@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vimPlugins.telescope-fzy-native-nvim: build libraries instead of using precompiled ones
+Date: Thu, 10 Dec 2020 19:58:22 +0000
+Message-ID: <106592.patch.977be54aecd4@nixpkgs.nixlore.dev>
 In-Reply-To: <106592@nixpkgs.nixlore.dev>
 References: <106592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106592/commits/d9db7cd2641783d51ffda7796749e517f54401bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106592/commits/977be54aecd46f19d28799f577bc23f3c5a1d242
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 13 +++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 14 insertions(+)
+ pkgs/misc/vim-plugins/overrides.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4f24e88ca9e6..34f7a87d8b54 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3768,6 +3768,19 @@ let
-     meta.homepage = "https://github.com/tomtom/tcomment_vim/";
-   };
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 17d5dd925eb2..477e6bc9ec04 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv
+-, python, cmake, meson, vim, ruby
++, python, gnumake, cmake, gcc, meson, vim, ruby
+ , which, fetchFromGitHub, fetchgit, fetchurl, fetchzip, fetchpatch
+ , llvmPackages, rustPlatform, buildGoModule
+ , pkgconfig, curl, openssl, libgit2, libiconv
+@@ -579,6 +579,20 @@ self: super: {
+     dependencies = with super; [ bclose-vim ];
+   });
  
-+  telescope-fzy-native-nvim = buildVimPluginFrom2Nix {
-+    pname = "telescope-fzy-native-nvim";
-+    version = "2020-12-08";
-+    src = fetchFromGitHub {
-+      owner = "nvim-telescope";
-+      repo = "telescope-fzy-native.nvim";
-+      rev = "62bd7dc48ea9caf8c2b847b3d6e246a02efb90f7";
-+      sha256 = "0z8133054z0imw245n8w08dn3nxdsfir13sq6911mssfzb5z4wfd";
-+      fetchSubmodules = true;
-+    };
-+    meta.homepage = "https://github.com/nvim-telescope/telescope-fzy-native.nvim/";
-+  };
++  telescope-fzy-native-nvim = super.telescope-fzy-native-nvim.overrideAttrs(old: {
++    # it already contains precompiled libraries
++    # rm them and build our own
++    preFixup = ''
++      cd deps/fzy-lua-native
++      rm -rf static/*
++      ${gnumake}/bin/make
++      '';
 +
-   telescope-nvim = buildVimPluginFrom2Nix {
-     pname = "telescope-nvim";
-     version = "2021-01-05";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 237f7faacf30..48886361121a 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -395,6 +395,7 @@ nvim-lua/diagnostic-nvim
- nvim-lua/lsp_extensions.nvim
- nvim-lua/plenary.nvim
- nvim-lua/popup.nvim
-+nvim-telescope/telescope-fzy-native.nvim
- nvim-telescope/telescope.nvim
- nvim-treesitter/completion-treesitter
- nvim-treesitter/nvim-treesitter
++    buildInputs = [ gcc ];
++
++    meta.platforms = stdenv.lib.platforms.all;
++  });
++
+   vim-stylish-haskell = super.vim-stylish-haskell.overrideAttrs (old: {
+     postPatch = old.postPatch or "" + ''
+       substituteInPlace ftplugin/haskell/stylish-haskell.vim --replace \
