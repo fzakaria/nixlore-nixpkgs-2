@@ -1,111 +1,125 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gnss-sdr: Refactor to use gnuradio.pkgs.mkDerivation
-Date: Thu, 10 Dec 2020 21:03:07 +0000
-Message-ID: <106599.patch.b944ca935012@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] qradiolink: 0.5.0 -> 0.8.5-2
+Date: Thu, 10 Dec 2020 21:03:08 +0000
+Message-ID: <106599.patch.fea0ac887eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <106599@nixpkgs.nixlore.dev>
 References: <106599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599/commits/b944ca935012fb48c7f801fcc5edd745ad1639da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599/commits/fea0ac887eaa649dfc0d45cf58cb37d767f5071e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the same dependencies that gnuradio uses, thanks to gnuradio's
-`mkDerivation`. Add `gnuradio.pkgs.osmosdr` as dependency.
+Use gnuradio.pkgs.mkDerivation (gnuradio 3.8) and updated deps.
 ---
- pkgs/applications/radio/gnss-sdr/default.nix | 30 ++++++++++++--------
- pkgs/top-level/all-packages.nix              |  5 +---
- 2 files changed, 19 insertions(+), 16 deletions(-)
+ pkgs/applications/radio/gnuradio/default.nix  |  1 -
+ .../applications/radio/qradiolink/default.nix | 48 ++++++++++++-------
+ 2 files changed, 31 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/radio/gnss-sdr/default.nix b/pkgs/applications/radio/gnss-sdr/default.nix
-index f48a21db75e7..13636cf4415d 100644
---- a/pkgs/applications/radio/gnss-sdr/default.nix
-+++ b/pkgs/applications/radio/gnss-sdr/default.nix
-@@ -1,15 +1,16 @@
--{ lib, stdenv, fetchFromGitHub
-+{ lib
-+, fetchFromGitHub
- , armadillo
--, boost
- , cmake
-+, gmp
- , glog
- , gmock
- , openssl
- , gflags
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+index fc7890299c53..4ba1782bfabb 100644
+--- a/pkgs/applications/radio/gnuradio/default.nix
++++ b/pkgs/applications/radio/gnuradio/default.nix
+@@ -222,7 +222,6 @@ let
+     buildInputs
+     disallowedReferences
+     stripDebugList
+-    passthru
+     doCheck
+     dontWrapPythonPrograms
+     dontWrapQtApps
+diff --git a/pkgs/applications/radio/qradiolink/default.nix b/pkgs/applications/radio/qradiolink/default.nix
+index 1688d0010fe2..db459eb3bb34 100644
+--- a/pkgs/applications/radio/qradiolink/default.nix
++++ b/pkgs/applications/radio/qradiolink/default.nix
+@@ -1,57 +1,71 @@
+ { lib
+-, mkDerivation
+ , fetchFromGitHub
+ , libpulseaudio
+ , libconfig
++# Needs a gnuradio built with qt gui support
  , gnuradio
-+, libpcap
- , orc
- , pkg-config
--, pythonPackages
- , uhd
- , log4cpp
- , blas, lapack
-@@ -18,7 +19,7 @@
+-, gnuradioPackages
++# Not gnuradioPackages'
++, codec2
++, log4cpp
++, gmp
+ , gsm
+ , libopus
+ , libjpeg
++, libsndfile
++, libftdi
  , protobuf
- }:
+ , speex
+-, qmake4Hook
+-} :
++, speexdsp
++}:
  
--stdenv.mkDerivation rec {
+-let
+-  version = "0.5.0";
+-
+-in mkDerivation {
 +gnuradio.pkgs.mkDerivation rec {
-   pname = "gnss-sdr";
-   version = "0.0.13";
+   pname = "qradiolink";
+-  inherit version;
++  version = "0.8.5-2";
  
-@@ -29,27 +30,32 @@ stdenv.mkDerivation rec {
-     sha256 = "0a3k47fl5dizzhbqbrbmckl636lznyjby2d2nz6fz21637hvrnby";
+   src = fetchFromGitHub {
+-    owner = "kantooon";
++    owner = "qradiolink";
+     repo = "qradiolink";
+     rev = version;
+-    sha256 = "0xhg5zhjznmls5m3rhpk1qx0dipxmca12s85w15d0i7qwva2f1gi";
++    sha256 = "MgHfKR3AJW3pIN9oCBr4BWxk1fGSCpLmMzjxvuTmuFA=";
    };
  
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+    gnuradio.unwrapped.python
-+    gnuradio.unwrapped.python.pkgs.Mako
-+    gnuradio.unwrapped.python.pkgs.six
-+  ];
-+
+   preBuild = ''
+-    cd ext
++    cd src/ext
+     protoc --cpp_out=. Mumble.proto
+     protoc --cpp_out=. QRadioLink.proto
+-    cd ..
++    cd ../..
+     qmake
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp qradiolink $out/bin
++    install -D qradiolink $out/bin/qradiolink
++    install -Dm644 src/res/icon.png $out/share/pixmaps/qradiolink.png
++    install -Dm644 qradiolink.desktop $out/share/applications/qradiolink.desktop
+   '';
+ 
    buildInputs = [
-+    gmp
-     armadillo
--    boost.dev
 +    gnuradio.unwrapped.boost
-     glog
-     gmock
--    openssl.dev
-+    openssl
-     gflags
--    gnuradio
-     orc
--    pythonPackages.Mako
--    pythonPackages.six
--
-     # UHD support is optional, but gnuradio is built with it, so there's
-     # nothing to be gained by leaving it out.
--    uhd
-+    gnuradio.unwrapped.uhd
-     log4cpp
-     blas lapack
-     matio
-     pugixml
-     protobuf
++    codec2
++    log4cpp
++    gmp
+     libpulseaudio
+     libconfig
+     gsm
+-    gnuradioPackages.osmosdr
 +    gnuradio.pkgs.osmosdr
-+    libpcap
+     libopus
+     libjpeg
+     speex
++    speexdsp
++    gnuradio.qt.qtbase
++    gnuradio.qt.qtmultimedia
++    libftdi
++    libsndfile
++    gnuradio.qwt
+   ];
+   nativeBuildInputs = [
+     protobuf
+-    qmake4Hook
++    gnuradio.qt.qmake
++    gnuradio.qt.wrapQtAppsHook
    ];
  
-   cmakeFlags = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a6fe9410cc3..bee79ffc8d0b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22325,10 +22325,7 @@ in
- 
-   gksu = callPackage ../applications/misc/gksu { };
- 
--  gnss-sdr = callPackage ../applications/radio/gnss-sdr {
--    boost = boost166;
--    gnuradio = gnuradio3_7.unwrapped;
--  };
-+  gnss-sdr = callPackage ../applications/radio/gnss-sdr { };
- 
-   gnuradio = callPackage ../applications/radio/gnuradio/wrapper.nix {
-     unwrapped = callPackage ../applications/radio/gnuradio {
+   enableParallelBuilding = true;
