@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
-Date: Thu, 10 Dec 2020 17:11:38 +0000
-Message-ID: <106563.c742660545@nixpkgs.nixlore.dev>
-In-Reply-To: <106563@nixpkgs.nixlore.dev>
-References: <106563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
+Date: Thu, 10 Dec 2020 17:12:25 +0000
+Message-ID: <106574.r549417074@nixpkgs.nixlore.dev>
+In-Reply-To: <106574@nixpkgs.nixlore.dev>
+References: <106574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742660545
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#pullrequestreview-549417074
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/yubikey-smartcard-challenge-mode-usable-on-remote-ssh/8936/33
+Just calling out weird things about what is going on here for purposes of discussion.
