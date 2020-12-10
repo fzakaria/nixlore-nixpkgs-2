@@ -1,29 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.[psautohint, afdko]: disable slow & failing tests
-Date: Thu, 10 Dec 2020 11:37:37 +0000
-Message-ID: <106464.c742466965@nixpkgs.nixlore.dev>
-In-Reply-To: <106464@nixpkgs.nixlore.dev>
-References: <106464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Convert Eclipse from Docbook to CommonMark
+Date: Thu, 10 Dec 2020 11:38:23 +0000
+Message-ID: <106532.rc540098690@nixpkgs.nixlore.dev>
+In-Reply-To: <106532.rc540059408@nixpkgs.nixlore.dev>
+References: <106532@nixpkgs.nixlore.dev> <106532.rc540059408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106464#issuecomment-742466965
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106532#discussion_r540098690
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/builders/packages/eclipse.section.md b/doc/builders/packages/eclipse.section.md
+> @@ -0,0 +1,101 @@
+> [...]
+> +`{ eclipse, plugins ? [], jvmArgs ? [] }` where `eclipse` is a one of
+> +the Eclipse packages described above, `plugins` is a list of plugin
+> +derivations, and `jvmArgs` is a list of arguments given to the JVM
+> +running the Eclipse. For example, say you wish to install the latest
+> +Eclipse Platform with the popular Eclipse Color Theme plugin and also
+> +allow Eclipse to use more RAM. You could then add
+> +
+> +```ShellSession
 
-  11 packages built:
+Sorry. I am no markdown specialist.
 
-- noto-fonts-emoji
-- python37Packages.afdko
-- python37Packages.nototools
-- python37Packages.psautohint
-- python38Packages.afdko
-- python38Packages.nototools
-- python38Packages.psautohint
-- python39Packages.afdko
-- python39Packages.nototools
-- python39Packages.psautohint
-- twitter-color-emoji
+Should I replace ShellSession by nix?
