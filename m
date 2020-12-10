@@ -1,19 +1,17 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "pltanton" <pltanton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/kubernetes: add extraSANs to kubelet TLS cert.
-Date: Thu, 10 Dec 2020 10:58:26 +0000
-Message-ID: <104408.r549079960@nixpkgs.nixlore.dev>
-In-Reply-To: <104408@nixpkgs.nixlore.dev>
-References: <104408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.11.0
+Date: Thu, 10 Dec 2020 12:07:25 +0000
+Message-ID: <104383.c742480936@nixpkgs.nixlore.dev>
+In-Reply-To: <104383@nixpkgs.nixlore.dev>
+References: <104383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104408#pullrequestreview-549079960
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104383#issuecomment-742480936
+X-GitHub-Login: pltanton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jonringer have I got any chance to merge it to upstream? :)
 
-@saschagrunert I'm good with this. You? :)
-
-Reviewed-by: johanot <johanot@users.noreply.github.com>
+I hope it didn't sound rude (due to lack of my knowledge of English). But I can't find a recommended workflow for maintaining PRs for nixpkgs repository. Should I ping package maintainers or just wait for a several moth being sure, that it will be approved or declined someday?
