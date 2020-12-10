@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-commenter: add darwin platform
-Date: Thu, 10 Dec 2020 17:30:14 +0000
-Message-ID: <106556.r549436671@nixpkgs.nixlore.dev>
-In-Reply-To: <106556@nixpkgs.nixlore.dev>
-References: <106556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bomi: remove
+Date: Thu, 10 Dec 2020 17:32:08 +0000
+Message-ID: <106564.c742673285@nixpkgs.nixlore.dev>
+In-Reply-To: <106564@nixpkgs.nixlore.dev>
+References: <106564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106556#pullrequestreview-549436671
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106564#issuecomment-742673285
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+FWIW, #106495 is in a similar vein.
