@@ -1,69 +1,43 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.sqlparse: install manpage
-Date: Thu, 10 Dec 2020 11:35:59 +0000
-Message-ID: <106541.patch.97cbfe18015c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] litecli: fix build
+Date: Thu, 10 Dec 2020 11:36:00 +0000
+Message-ID: <106541.patch.baeb4eb1b17c@nixpkgs.nixlore.dev>
 In-Reply-To: <106541@nixpkgs.nixlore.dev>
 References: <106541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106541/commits/97cbfe18015c4df1334302920a8aaeffbfdb332a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106541/commits/baeb4eb1b17cc6820f0b96ea2633a02dd5c15774
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlparse/default.nix       | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/tools/database/litecli/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
-index 635111b95d9e..3ee59c391f88 100644
---- a/pkgs/development/python-modules/sqlparse/default.nix
-+++ b/pkgs/development/python-modules/sqlparse/default.nix
-@@ -1,7 +1,8 @@
--{ stdenv
-+{ lib
- , buildPythonPackage
- , fetchPypi
--, pytest
-+, installShellFiles
-+, pytestCheckHook
- , isPy3k
- }:
+diff --git a/pkgs/development/tools/database/litecli/default.nix b/pkgs/development/tools/database/litecli/default.nix
+index 3d24ac34b3eb..163926f0e585 100644
+--- a/pkgs/development/tools/database/litecli/default.nix
++++ b/pkgs/development/tools/database/litecli/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages }:
++{ lib, python3Packages, fetchpatch }:
  
-@@ -9,20 +10,22 @@ buildPythonPackage rec {
-   pname = "sqlparse";
-   version = "0.4.1";
- 
-+  disabled = !isPy3k;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0f91fd2e829c44362cbcfab3e9ae12e22badaa8a29ad5ff599f9ec109f0454e8";
+ python3Packages.buildPythonApplication rec {
+   pname = "litecli";
+@@ -13,6 +13,14 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "FARWjtbS5zi/XQDyAVImUmArLj8xATz1jZ4jnXFdq1w=";
    };
  
--  checkInputs = [ pytest ];
--  checkPhase = ''
--    py.test
--  '';
-+  nativeBuildInputs = [ installShellFiles ];
- 
--  # Package supports 3.x, but tests are clearly 2.x only.
--  doCheck = !isPy3k;
-+  checkInputs = [ pytestCheckHook ];
- 
--  meta = with stdenv.lib; {
-+  postInstall = ''
-+    installManPage docs/sqlformat.1
-+  '';
++  patches = [
++    # Fix compatibility with sqlparse >= 0.4.0. Remove with the next release
++    (fetchpatch {
++      url = "https://github.com/dbcli/litecli/commit/37957e401d22f88800bbdec2c690e731f2cc13bd.patch";
++      sha256 = "1x82s2h1rzflyiahyd8pfya30rzs6yx6ij4a4s16f8iix5x35zv9";
++    })
++  ];
 +
-+  meta = with lib; {
-     description = "Non-validating SQL parser for Python";
-     longDescription = ''
-       Provides support for parsing, splitting and formatting SQL statements.
-@@ -30,5 +33,4 @@ buildPythonPackage rec {
-     homepage = "https://github.com/andialbrecht/sqlparse";
-     license = licenses.bsd3;
-   };
--
- }
+   propagatedBuildInputs = with python3Packages; [
+     cli-helpers
+     click
