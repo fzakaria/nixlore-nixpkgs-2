@@ -1,125 +1,80 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] qradiolink: 0.5.0 -> 0.8.5-2
-Date: Thu, 10 Dec 2020 21:03:08 +0000
-Message-ID: <106599.patch.fea0ac887eaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] gqrx: Refactor to use gnuradioMinimal.pkgs.mkDerivation
+Date: Thu, 10 Dec 2020 21:03:09 +0000
+Message-ID: <106599.patch.99c3bdb9b610@nixpkgs.nixlore.dev>
 In-Reply-To: <106599@nixpkgs.nixlore.dev>
 References: <106599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599/commits/fea0ac887eaa649dfc0d45cf58cb37d767f5071e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599/commits/99c3bdb9b610b8782abca17c36c7be51d28c9d30
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use gnuradio.pkgs.mkDerivation (gnuradio 3.8) and updated deps.
+- Use gnuradio's `mkDerivation` which includes most of the deps needed.
+- Always enable pulseaudio support as that's part of gnuradio's deps
+anyway.
+- Use gnuradioMinimal.pkgs.osmosdr - not from the alias gr-osmosdr.
 ---
- pkgs/applications/radio/gnuradio/default.nix  |  1 -
- .../applications/radio/qradiolink/default.nix | 48 ++++++++++++-------
- 2 files changed, 31 insertions(+), 18 deletions(-)
+ pkgs/applications/radio/gqrx/default.nix | 36 ++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index fc7890299c53..4ba1782bfabb 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -222,7 +222,6 @@ let
-     buildInputs
-     disallowedReferences
-     stripDebugList
--    passthru
-     doCheck
-     dontWrapPythonPrograms
-     dontWrapQtApps
-diff --git a/pkgs/applications/radio/qradiolink/default.nix b/pkgs/applications/radio/qradiolink/default.nix
-index 1688d0010fe2..db459eb3bb34 100644
---- a/pkgs/applications/radio/qradiolink/default.nix
-+++ b/pkgs/applications/radio/qradiolink/default.nix
-@@ -1,57 +1,71 @@
- { lib
+diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
+index 217818f67c29..9514ce2e936b 100644
+--- a/pkgs/applications/radio/gqrx/default.nix
++++ b/pkgs/applications/radio/gqrx/default.nix
+@@ -1,13 +1,23 @@
+-{ lib, fetchFromGitHub, cmake, qtbase, qtsvg, gnuradio, boost, gr-osmosdr
 -, mkDerivation
- , fetchFromGitHub
- , libpulseaudio
- , libconfig
-+# Needs a gnuradio built with qt gui support
- , gnuradio
--, gnuradioPackages
-+# Not gnuradioPackages'
-+, codec2
++{ lib
++, fetchFromGitHub
++, cmake
++, pkg-config
++, qt5
++, gnuradioMinimal
 +, log4cpp
-+, gmp
- , gsm
- , libopus
- , libjpeg
-+, libsndfile
-+, libftdi
- , protobuf
- , speex
--, qmake4Hook
--} :
-+, speexdsp
-+}:
++, mpir
++, fftwFloat
++, alsaLib
++, libjack2
+ # drivers (optional):
+-, rtl-sdr, hackrf
++, rtl-sdr
++, hackrf
+ , pulseaudioSupport ? true, libpulseaudio
+ }:
  
--let
--  version = "0.5.0";
--
--in mkDerivation {
-+gnuradio.pkgs.mkDerivation rec {
-   pname = "qradiolink";
--  inherit version;
-+  version = "0.8.5-2";
+ assert pulseaudioSupport -> libpulseaudio != null;
  
-   src = fetchFromGitHub {
--    owner = "kantooon";
-+    owner = "qradiolink";
-     repo = "qradiolink";
-     rev = version;
--    sha256 = "0xhg5zhjznmls5m3rhpk1qx0dipxmca12s85w15d0i7qwva2f1gi";
-+    sha256 = "MgHfKR3AJW3pIN9oCBr4BWxk1fGSCpLmMzjxvuTmuFA=";
+-mkDerivation rec {
++gnuradioMinimal.pkgs.mkDerivation rec {
+   pname = "gqrx";
+   version = "2.14.4";
+ 
+@@ -18,9 +28,23 @@ mkDerivation rec {
+     sha256 = "sha256-mMaxu0jq2GaNLWjLsJQXx+zCxtyiCAZQJJZ8GJtnllQ=";
    };
  
-   preBuild = ''
--    cd ext
-+    cd src/ext
-     protoc --cpp_out=. Mumble.proto
-     protoc --cpp_out=. QRadioLink.proto
--    cd ..
-+    cd ../..
-     qmake
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    cp qradiolink $out/bin
-+    install -D qradiolink $out/bin/qradiolink
-+    install -Dm644 src/res/icon.png $out/share/pixmaps/qradiolink.png
-+    install -Dm644 qradiolink.desktop $out/share/applications/qradiolink.desktop
-   '';
- 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt5.wrapQtAppsHook
++  ];
    buildInputs = [
-+    gnuradio.unwrapped.boost
-+    codec2
+-    qtbase qtsvg gnuradio boost gr-osmosdr rtl-sdr hackrf
 +    log4cpp
-+    gmp
-     libpulseaudio
-     libconfig
-     gsm
--    gnuradioPackages.osmosdr
-+    gnuradio.pkgs.osmosdr
-     libopus
-     libjpeg
-     speex
-+    speexdsp
-+    gnuradio.qt.qtbase
-+    gnuradio.qt.qtmultimedia
-+    libftdi
-+    libsndfile
-+    gnuradio.qwt
-   ];
-   nativeBuildInputs = [
-     protobuf
--    qmake4Hook
-+    gnuradio.qt.qmake
-+    gnuradio.qt.wrapQtAppsHook
-   ];
++    mpir
++    fftwFloat
++    alsaLib
++    libjack2
++    gnuradioMinimal.unwrapped.boost
++    qt5.qtbase
++    qt5.qtsvg
++    gnuradioMinimal.pkgs.osmosdr
++    rtl-sdr
++    hackrf
+   ] ++ lib.optionals pulseaudioSupport [ libpulseaudio ];
  
-   enableParallelBuilding = true;
+   postInstall = ''
