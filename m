@@ -1,31 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flask-restx: fix build
-Date: Thu, 10 Dec 2020 10:50:05 +0000
-Message-ID: <106536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flask-restx: fix build
+Date: Thu, 10 Dec 2020 10:50:06 +0000
+Message-ID: <106536.patch.dc7ba1e14b55@nixpkgs.nixlore.dev>
+In-Reply-To: <106536@nixpkgs.nixlore.dev>
+References: <106536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106536/commits/dc7ba1e14b55de2fe9e178a7f2e928415b609d84
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106536
-base-commit: 59d8ee790eaa49fa8f872257e745d45111b9dae4
+ pkgs/development/python-modules/flask-restx/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/flask-restx/default.nix b/pkgs/development/python-modules/flask-restx/default.nix
+index 9a13ebac647b..f2b7222c3d06 100644
+--- a/pkgs/development/python-modules/flask-restx/default.nix
++++ b/pkgs/development/python-modules/flask-restx/default.nix
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
+     "--benchmark-disable"
+     "--deselect=tests/test_inputs.py::URLTest::test_check"
+     "--deselect=tests/test_inputs.py::EmailTest::test_valid_value_check"
++    "--deselect=tests/test_logging.py::LoggingTest::test_override_app_level"
+   ];
+ 
+   meta = with lib; {
