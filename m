@@ -1,15 +1,19 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmapi: 0.0.12 -> 0.0.13
-Date: Thu, 10 Dec 2020 14:42:23 +0000
-Message-ID: <106552.merged.1607611343@nixpkgs.nixlore.dev>
-In-Reply-To: <106552@nixpkgs.nixlore.dev>
-References: <106552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.[psautohint, afdko]: disable slow & failing tests
+Date: Thu, 10 Dec 2020 14:42:45 +0000
+Message-ID: <106464.c742563689@nixpkgs.nixlore.dev>
+In-Reply-To: <106464@nixpkgs.nixlore.dev>
+References: <106464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106552
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106464#issuecomment-742563689
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed76c77acc05a1111f2dd1cf45c53293a2a040c.
+Makes sense!  The build process of `noto-fonts-emoji` (and `twitter-color-emoji` as a matter of fact) are extremely slow indeed.
+
+Concerning the test suites: As said I don't really have an opinion on whether we should disable tests to reduce build time. As I don't have push access I'm automatically relieved of this decision at least :) 
+
+We should however definitely disable `test_hashmap_old_version` in `psautohint`.
