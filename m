@@ -1,17 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
-Date: Thu, 10 Dec 2020 22:01:14 +0000
-Message-ID: <106546.c742827309@nixpkgs.nixlore.dev>
-In-Reply-To: <106546@nixpkgs.nixlore.dev>
-References: <106546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/clamav-unofficial-sigs: init at 7.2
+Date: Thu, 10 Dec 2020 22:25:23 +0000
+Message-ID: <106453.rc540542123@nixpkgs.nixlore.dev>
+In-Reply-To: <106453.patch.b26cb68b4781@nixpkgs.nixlore.dev>
+References: <106453@nixpkgs.nixlore.dev> <106453.patch.b26cb68b4781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#issuecomment-742827309
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#discussion_r540542123
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So if I understand correctly the binary itself during normal use doesn't require it but it's the module which starts the daemon that then points to the cni-plugins dir?
+> diff --git a/nixos/modules/services/security/clamav-unofficial-sigs.nix b/nixos/modules/services/security/clamav-unofficial-sigs.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      description = "Extra configuration files to include";
+> +      default = [];
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.tmpfiles.rules = [
+> +      "d /var/lib/secrets/clamav-unofficial-sigs 0700 ${cfg.user} ${cfg.group} -"
 
-In this case with `nerdctl` I belive it needs the cni-plugins itself regardless of whether containerd is using them so adding it via the wrapper looks like the right choice
+Where is this directory used? I don't see any references.
