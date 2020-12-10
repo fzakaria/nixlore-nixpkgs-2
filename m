@@ -1,17 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.py-air-control-exporter: 0.1.5 -> 0.2.0
-Date: Thu, 10 Dec 2020 09:00:31 +0000
-Message-ID: <106524.r548977209@nixpkgs.nixlore.dev>
-In-Reply-To: <106524@nixpkgs.nixlore.dev>
-References: <106524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdlog: use nixpkgs' fmt instead of bundled one
+Date: Thu, 10 Dec 2020 09:07:16 +0000
+Message-ID: <106480.c742385248@nixpkgs.nixlore.dev>
+In-Reply-To: <106480@nixpkgs.nixlore.dev>
+References: <106480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106524#pullrequestreview-548977209
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106480#issuecomment-742385248
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urbas <urbas@users.noreply.github.com>
+Don't think I have the processing power to test and build all of them. But seems like it's mostly a matter of adding fmt to the buildInputs (instead of using the one from spdlog)
