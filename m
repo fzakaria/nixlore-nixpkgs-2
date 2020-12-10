@@ -1,52 +1,96 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.21.0 -> 0.22.0
-Date: Thu, 10 Dec 2020 10:16:24 +0000
-Message-ID: <106530.patch.bb73b04f9f5f@nixpkgs.nixlore.dev>
-In-Reply-To: <106530@nixpkgs.nixlore.dev>
-References: <106530@nixpkgs.nixlore.dev>
+Subject: dmd fails to compile on nixpkgs master
+Date: Thu, 10 Dec 2020 10:25:33 +0000
+Message-ID: <106531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106530/commits/bb73b04f9f5f377bbd08c1fcf8978f174404e4f0
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106531
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terraform-linters/tflint/releases/tag/v0.22.0
----
- pkgs/development/tools/analysis/tflint/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index 32c1fca634b6..1011bcb5cc0c 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gdv2l10v19mjskv0f0aphxbzvdx6py0w6n9yg4wn6g7j7c61szd";
-+    sha256 = "0wbxlh2lwgdhhw902lqy6p2vh8adfq4yaa507js8an3byy26ls3d";
-   };
- 
--  vendorSha256 = "0s5ingyl0m939k1qxc1qiyhiabi3ml0qz33s3rbd4hmcg907yjga";
-+  vendorSha256 = "0yk9xsb0s4kymfb3p14irks6b30b53r0mz7irgcmx9jxz8vyffqg";
- 
-   doCheck = false;
- 
-@@ -20,7 +20,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Terraform linter focused on possible errors, best practices, and so on";
-     homepage = "https://github.com/terraform-linters/tflint";
--    changelog = "https://github.com/terraform-linters/tflint/releases/tag/v${version}";
-+    changelog = "https://github.com/terraform-linters/tflint/blob/v${version}/CHANGELOG.md";
-     license = licenses.mpl20;
-     maintainers = [ maintainers.marsam ];
-   };
+I have never used d in any way, but when running nixpkgs-review I found its tests are broken.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build -I nixpkgs_overlays=/ -A dmd`
+
+**Expected behavior**
+
+It builds
+
+**Screenshots**
+
+```
+ ... runnable/gdb1.d                -g -fPIC ()                                                                                                                                                                                       [11/6207]
+Test runnable/gdb1.d failed.  The logged output:
+/build/dmd/generated/linux/release/64/dmd -conf= -m64 -Irunnable -g -fPIC  -odtest_results/runnable -oftest_results/runnable/gdb1_0  runnable/gdb1.d
+gdb test_results/runnable/gdb1_0 --batch -x test_results/runnable/gdb1_0.gdb
+Breakpoint 1 at 0x401147: file ../../druntime/import/core/internal/entrypoint.d, line 29.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/9l06v7fc38c1x3r2iydl15ksgz0ysb82-glibc-2.32/lib/libthread_db.so.1".
+
+Breakpoint 1, main (argc=3, argv=0x7fffffffbba8) at ../../druntime/import/core/internal/entrypoint.d:29
+29                  return _d_run_main(argc, argv, &_Dmain);
+RESULT=test_results/runnable/gdb1_0.gdb:5: Error in sourced command file:
+No symbol "args" in current context.
+
+
+==============================
+Test runnable/gdb1.d failed: expected rc == 0, exited with rc == 1
+
+make[1]: *** [Makefile:156: test_results/runnable/gdb1.d.out] Error 1
+make[1]: *** Waiting for unfinished jobs....
+ ... runnable/gdb14225.d            -g -fPIC ()
+Test runnable/gdb14225.d failed.  The logged output:
+/build/dmd/generated/linux/release/64/dmd -conf= -m64 -Irunnable -g -fPIC  -odtest_results/runnable -oftest_results/runnable/gdb14225_0  runnable/gdb14225.d
+gdb test_results/runnable/gdb14225_0 --batch -x test_results/runnable/gdb14225_0.gdb
+Breakpoint 1 at 0x4011b4: file ../../druntime/import/object.d, line 2944.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/9l06v7fc38c1x3r2iydl15ksgz0ysb82-glibc-2.32/lib/libthread_db.so.1".
+
+Breakpoint 1, object.dup!(char).dup(const(char)[]) (a=...) at ../../druntime/import/object.d:2944
+2944            return _trustedDup!(const(T), T)(a);
+RESULT=test_results/runnable/gdb14225_0.gdb:5: Error in sourced command file:
+No symbol "lok" in current context.
+
+
+==============================
+Test runnable/gdb14225.d failed: expected rc == 0, exited with rc == 1
+
+make[1]: *** [Makefile:156: test_results/runnable/gdb14225.d.out] Error 1
+ ... runnable/gdb10311.d            -g -fPIC ()
+Test runnable/gdb10311.d failed.  The logged output:
+/build/dmd/generated/linux/release/64/dmd -conf= -m64 -Irunnable -g -fPIC  -odtest_results/runnable -oftest_results/runnable/gdb10311_0  runnable/gdb10311.d
+gdb test_results/runnable/gdb10311_0 --batch -x test_results/runnable/gdb10311_0.gdb
+Breakpoint 1 at 0x4011bb: file ../../druntime/import/core/internal/entrypoint.d, line 29.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/9l06v7fc38c1x3r2iydl15ksgz0ysb82-glibc-2.32/lib/libthread_db.so.1".
+
+Breakpoint 1, main (argc=1, argv=0x7fffffffbbb8) at ../../druntime/import/core/internal/entrypoint.d:29
+29                  return _d_run_main(argc, argv, &_Dmain);
+RESULT=test_results/runnable/gdb10311_0.gdb:5: Error in sourced command file:
+No symbol "x" in current context.
+
+
+==============================
+Test runnable/gdb10311.d failed: expected rc == 0, exited with rc == 1
+
+make[1]: *** [Makefile:156: test_results/runnable/gdb10311.d.out] Error 1
+ ... runnable/foreach3.d            -fPIC (-inline -release -g -O)
+ ... runnable/functype.d            -fPIC (-inline -release -g -O)
+ ... runnable/foreach5.d            -fPIC (-inline -release -g -O)
+ ... runnable/funclit.d             -fPIC (-inline -release -g -O)
+ ... runnable/foreach4.d            -fPIC (-inline -release -g -O)
+make: *** [Makefile:188: start_runnable_tests] Error 2
+make: Leaving directory '/build/dmd/test'
+```
+
+**Notify maintainers**
+@ThomasMader @lionello
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106531
