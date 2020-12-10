@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 3.4.0 -> 4.0.0
-Date: Thu, 10 Dec 2020 14:17:41 +0000
-Message-ID: <106176.c742548653@nixpkgs.nixlore.dev>
-In-Reply-To: <106176@nixpkgs.nixlore.dev>
-References: <106176@nixpkgs.nixlore.dev>
+Subject: Re: weechat multiline.pl broken due to legacy Pod::Select being remove from perl
+Date: Thu, 10 Dec 2020 14:22:33 +0000
+Message-ID: <106506.c742551437@nixpkgs.nixlore.dev>
+In-Reply-To: <106506@nixpkgs.nixlore.dev>
+References: <106506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176#issuecomment-742548653
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106506#issuecomment-742551437
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106176` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kube3d
+This script should probably be packaged for nixpkgs so it can have a proper `perl` environment. @stigtsp any thoughts on that? You wouldn't happen to be a `weechat` user, would you?
