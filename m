@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] emacsPackages.instapaper: mark broken
-Date: Thu, 10 Dec 2020 22:20:16 +0000
-Message-ID: <106607.patch.75bd46846865@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] emacsPackages.per-buffer-theme: mark broken
+Date: Thu, 10 Dec 2020 22:20:17 +0000
+Message-ID: <106607.patch.322ee87a104c@nixpkgs.nixlore.dev>
 In-Reply-To: <106607@nixpkgs.nixlore.dev>
 References: <106607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106607/commits/75bd468468651f637c16e06386361473337cc6dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106607/commits/322ee87a104c7728cb1b65b98d45b2acf197e6f9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index a3615e622bf9..b4210a3aa0e8 100644
+index b4210a3aa0e8..cc8ac4b81ab8 100644
 --- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
 +++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -420,6 +420,9 @@ let
-         # upstream issue: missing file header
-         initsplit = markBroken super.initsplit;
+@@ -438,6 +438,9 @@ let
+         # upstream issue: doesn't build
+         eterm-256color = markBroken super.eterm-256color;
  
-+        # upstream issue: missing file header
-+        instapaper = markBroken super.instapaper;
++        # upstream issue: doesn't build
++        per-buffer-theme = markBroken super.per-buffer-theme;
 +
          # upstream issue: missing file header
-         jsfmt = markBroken super.jsfmt;
+         qiita = markBroken super.qiita;
  
