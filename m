@@ -1,33 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tflint: 0.21.0 -> 0.22.0
-Date: Thu, 10 Dec 2020 10:16:23 +0000
-Message-ID: <106530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tflint: 0.21.0 -> 0.22.0
+Date: Thu, 10 Dec 2020 10:16:24 +0000
+Message-ID: <106530.patch.bb73b04f9f5f@nixpkgs.nixlore.dev>
+In-Reply-To: <106530@nixpkgs.nixlore.dev>
+References: <106530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106530/commits/bb73b04f9f5f377bbd08c1fcf8978f174404e4f0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/terraform-linters/tflint/releases/tag/v0.22.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106530
-base-commit: 16e71256fb1760eb2e7fe7365f5db9aa5b9575b0
+ pkgs/development/tools/analysis/tflint/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
+index 32c1fca634b6..1011bcb5cc0c 100644
+--- a/pkgs/development/tools/analysis/tflint/default.nix
++++ b/pkgs/development/tools/analysis/tflint/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "tflint";
+-  version = "0.21.0";
++  version = "0.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0gdv2l10v19mjskv0f0aphxbzvdx6py0w6n9yg4wn6g7j7c61szd";
++    sha256 = "0wbxlh2lwgdhhw902lqy6p2vh8adfq4yaa507js8an3byy26ls3d";
+   };
+ 
+-  vendorSha256 = "0s5ingyl0m939k1qxc1qiyhiabi3ml0qz33s3rbd4hmcg907yjga";
++  vendorSha256 = "0yk9xsb0s4kymfb3p14irks6b30b53r0mz7irgcmx9jxz8vyffqg";
+ 
+   doCheck = false;
+ 
+@@ -20,7 +20,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Terraform linter focused on possible errors, best practices, and so on";
+     homepage = "https://github.com/terraform-linters/tflint";
+-    changelog = "https://github.com/terraform-linters/tflint/releases/tag/v${version}";
++    changelog = "https://github.com/terraform-linters/tflint/blob/v${version}/CHANGELOG.md";
+     license = licenses.mpl20;
+     maintainers = [ maintainers.marsam ];
+   };
