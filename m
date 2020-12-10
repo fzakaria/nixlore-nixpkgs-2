@@ -1,32 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] emacsPackages.sql-presto: mark broken
-Date: Thu, 10 Dec 2020 22:20:18 +0000
-Message-ID: <106607.patch.609843b47837@nixpkgs.nixlore.dev>
-In-Reply-To: <106607@nixpkgs.nixlore.dev>
-References: <106607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.melpaPackages: HTTPS for homepages
+Date: Thu, 10 Dec 2020 22:20:40 +0000
+Message-ID: <106608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106607/commits/609843b47837252ff51d6e4c24113c2da7f65695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106608
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs-modes/melpa-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index cc8ac4b81ab8..5a02c97b6d01 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -447,6 +447,9 @@ let
-         # upstream issue: missing file header
-         speech-tagger = markBroken super.speech-tagger;
- 
-+        # upstream issue: missing file header
-+        sql-presto = markBroken super.sql-presto;
-+
-         # upstream issue: missing file header
-         textmate = markBroken super.textmate;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106608
+base-commit: a0aba95515a22a985857ea967035e29d80e2dd53
