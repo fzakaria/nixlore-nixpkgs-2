@@ -1,22 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
-Date: Thu, 10 Dec 2020 17:10:38 +0000
-Message-ID: <106574.rc540345825@nixpkgs.nixlore.dev>
-In-Reply-To: <106574.patch.bd38b059eae0@nixpkgs.nixlore.dev>
-References: <106574@nixpkgs.nixlore.dev> <106574.patch.bd38b059eae0@nixpkgs.nixlore.dev>
+Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
+Date: Thu, 10 Dec 2020 17:11:38 +0000
+Message-ID: <106563.c742660545@nixpkgs.nixlore.dev>
+In-Reply-To: <106563@nixpkgs.nixlore.dev>
+References: <106563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r540345825
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742660545
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release.nix b/nixos/release.nix
-> @@ -222,6 +222,20 @@ in rec {
->      }).config.system.build.amazonImage)
->  
->    );
-> +  amazonImageZfs = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (system:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is a bit misleading, I have not even tried this on aarch64.
+https://discourse.nixos.org/t/yubikey-smartcard-challenge-mode-usable-on-remote-ssh/8936/33
