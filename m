@@ -1,22 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.[psautohint, afdko]: disable slow & failing tests
-Date: Thu, 10 Dec 2020 22:40:48 +0000
-Message-ID: <106464.c742845692@nixpkgs.nixlore.dev>
-In-Reply-To: <106464@nixpkgs.nixlore.dev>
-References: <106464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft: fix JAVA_HOME
+Date: Thu, 10 Dec 2020 22:51:35 +0000
+Message-ID: <106065.merged.1607640695@nixpkgs.nixlore.dev>
+In-Reply-To: <106065@nixpkgs.nixlore.dev>
+References: <106065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106464#issuecomment-742845692
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106065
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Alternatively, you CAN override ``pytestCheckHook``:
-
-```nix
-{
-  checkInputs = [ (pytestCheckHook.override{ pytest = pytest_5; }) pytestcov pytest_xdist ];
-}
-```
-Builds cleanly for me. Can confirm that it passes with the "test_hashmap_old_version" test enabled.
+Merged into master as 219301713a6fe47c920040d48e776acba7a22cd2.
