@@ -1,20 +1,42 @@
-From: "reyman" <reyman@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
-Date: Thu, 10 Dec 2020 21:32:16 +0000
-Message-ID: <106563.c742813049@nixpkgs.nixlore.dev>
-In-Reply-To: <106563@nixpkgs.nixlore.dev>
-References: <106563@nixpkgs.nixlore.dev>
+Subject: acme: wrong permssions for .well-known/acme-challenge/* / 403
+Date: Thu, 10 Dec 2020 21:34:53 +0000
+Message-ID: <106603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742813049
-X-GitHub-Login: reyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106603
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And to reiterate, again, `gpg --card-status` **is not meant or expected to work with a forwarded gpg socket**.
+**Describe the bug**
+Since 20.09, renewing Let's Encrypt-certificates fail with lighttpd.
 
-Hum, **i'm only talking about the `initrd first stage`** and only that, so using a specific env (initrd stage) with **very limited capacity**, before classic and normal nixos environment with gpg normally configured. To be more clear, this **radically different** from nixos final stage.
+The problem is, that:
+- the files created below `.well-known/acme-challenge/` are not world-readable anymore (This is the bug.)
+- lighttpd only serves world-readable files (for security reasons)
+- so, trying to read the acme-challenge via http(s) results in 403, and the certificate creation fails: 
+  log message: `acme: error: 403 :: urn:ietf:params:acme:error:unauthorized :: Invalid response from https://DOMAIN/.well-known/acme-challenge/...`
 
-Sorry about that, like multiple people, i'm trying, and i'm not alone. 
-`gpg --card-status` with `gpg-agent.socket` forwarding (and not the limited `gpg-agent-extra.socket`) seems possible, and there are multiple post on web explaining that, for example : https://blog.alt255.com/post/gpg_forwarding/
+This is probably caused by #91121, line `UMask = 0027;`, this should probably be `UMask = 0022;`
+
+Workaround:
+- "Manually" fix the permissions during certificate-renewal, e.g. by running the following as root: 
+  `while true; do ll */.well-known/acme-challenge/; chmod a+r */.well-known/acme-challenge/*; sleep 0.05; done`
+- restart all renewal-services: `systemctl restart acme-DOMAIN.service`
+- repeat each time new certificates are necessary, until this bug is fixed
+
+(Note: This problem is indpendent from #101445)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. run lighttpd
+2. add an acme-configuration for a domain, which is served by lighttpd
+3. try to renew a certificate
+
+**Notify maintainers**
+@m1cr0man @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106603
