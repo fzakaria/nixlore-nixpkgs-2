@@ -1,36 +1,49 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [staging] wafHook: Don't wrap Python 2
-Date: Thu, 10 Dec 2020 10:37:45 +0000
-Message-ID: <106533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] wafHook: Don't wrap python2
+Date: Thu, 10 Dec 2020 10:37:46 +0000
+Message-ID: <106533.patch.cfc4f6347f58@nixpkgs.nixlore.dev>
+In-Reply-To: <106533@nixpkgs.nixlore.dev>
+References: <106533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106533/commits/cfc4f6347f58f357dfd6b9dbb824cda934c15416
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Python 2 is dead, and just replacing it in the hook will most likely break builds that are not yet migrated to Python 3 (looking at you, gaia).
-
-Closes #104701 
-Related to #69310
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106533
-base-commit: 5b8d5f23f87def951ede3282357cdb87233a377d
+ nixos/doc/manual/release-notes/rl-2103.xml                | 6 ++++++
+ pkgs/development/tools/build-managers/wafHook/default.nix | 3 +--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index 2b0144a69c22..2cc96ea86a57 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -287,6 +287,12 @@
+        This avoids that the password gets exposed in the nix store.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       The <literal>wafHook</literal> hook does not wrap Python anymore.
++       Packages depending on <literal>wafHook</literal> need to include any Python into their <literal>nativeBuildInputs</literal>.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/pkgs/development/tools/build-managers/wafHook/default.nix b/pkgs/development/tools/build-managers/wafHook/default.nix
+index 4184bd5fe8cd..2131caede3c8 100644
+--- a/pkgs/development/tools/build-managers/wafHook/default.nix
++++ b/pkgs/development/tools/build-managers/wafHook/default.nix
+@@ -1,7 +1,6 @@
+-{ lib, stdenv, pkgs, python, makeSetupHook, waf }:
++{ lib, stdenv, pkgs, makeSetupHook, waf }:
+ 
+ makeSetupHook {
+-  deps = [ python ];
+   substitutions = {
+     inherit waf;
+     crossFlags = lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system)
