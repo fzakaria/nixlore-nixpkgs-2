@@ -1,17 +1,22 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
-Date: Thu, 10 Dec 2020 12:22:28 +0000
-Message-ID: <106427.c742488284@nixpkgs.nixlore.dev>
-In-Reply-To: <106427@nixpkgs.nixlore.dev>
-References: <106427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.mac_alias: 2.1.1 -> 2.2.0
+Date: Thu, 10 Dec 2020 12:25:30 +0000
+Message-ID: <106518.c742489743@nixpkgs.nixlore.dev>
+In-Reply-To: <106518@nixpkgs.nixlore.dev>
+References: <106518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#issuecomment-742488284
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106518#issuecomment-742489743
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How many of them should we keep? And which ones?
+LGTM, ok on Darwin as well:
 
-How does this selection work in other languages? I think for OCaml we also keep all the versions in a given range (currently, we have 13, from OCaml 4.00 to OCaml 4.12). Are there examples of language compilers for which some intermediate versions are dropped from nixpkgs?
+```
+https://github.com/NixOS/nixpkgs/pull/106518
+
+3 packages built:
+python37Packages.mac_alias python38Packages.mac_alias python39Packages.mac_alias
+```
