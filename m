@@ -1,31 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
-Date: Thu, 10 Dec 2020 19:42:44 +0000
-Message-ID: <106546.rc540447152@nixpkgs.nixlore.dev>
-In-Reply-To: <106546.patch.01e683b0d075@nixpkgs.nixlore.dev>
-References: <106546@nixpkgs.nixlore.dev> <106546.patch.01e683b0d075@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: nextcloud-19.0.4: 2 advisories [8.1]
+Date: Thu, 10 Dec 2020 19:51:08 +0000
+Message-ID: <106212.c742756986@nixpkgs.nixlore.dev>
+In-Reply-To: <106212@nixpkgs.nixlore.dev>
+References: <106212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#discussion_r540447152
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106212#issuecomment-742756986
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  vendorSha256 = "0scywhllxk1m6456wggdmn7sgvy5x3gz2xnyfq9jnvvzap8byr2v";
-> +
-> +  buildFlagsArray = [
-> +    "-ldflags="
-> +    "-w"
-> +    "-s"
-> +    "-X github.com/AkihiroSuda/nerdctl/pkg/version.Version=v${version}"
-> +    "-X github.com/AkihiroSuda/nerdctl/pkg/version.Revision=${commitSha}"
+OK, apparently I'm not the only one who was a bit confused by their way of handling these issues: https://help.nextcloud.com/t/fixes-for-cve-2020-8259-cve-2020-8152-in-nextcloud-18-19/98289 :D 
 
-A commit hash that hasn't been updated in a version bump often gets overlooked in reviews, the bot won't update it and if the revision is overridden it will be incorrect unless it is also updated to match. I'd suggest just using `src.rev`.
-
-```suggestion
-    "-X github.com/AkihiroSuda/nerdctl/pkg/version.Revision=${src.rev}"
-```
+Will file an update PR now. Since https://nvd.nist.gov/vuln/detail/CVE-2020-8259 is rated as "High" (in contrast to their website where the impact is rated as "Low") and I just checked that the affected encryption feature actually works on NixOS, I guess I'll mark v19 as insecure.
