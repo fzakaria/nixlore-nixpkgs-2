@@ -1,29 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bomi: remove
-Date: Thu, 10 Dec 2020 17:29:12 +0000
-Message-ID: <106564.r549436167@nixpkgs.nixlore.dev>
-In-Reply-To: <106564@nixpkgs.nixlore.dev>
-References: <106564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-commenter: add darwin platform
+Date: Thu, 10 Dec 2020 17:29:45 +0000
+Message-ID: <106556.rc540359467@nixpkgs.nixlore.dev>
+In-Reply-To: <106556.patch.e02a8cf4731c@nixpkgs.nixlore.dev>
+References: <106556@nixpkgs.nixlore.dev> <106556.patch.e02a8cf4731c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106564#pullrequestreview-549436167
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106556#discussion_r540359467
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/github-commenter/default.nix b/pkgs/development/tools/github-commenter/default.nix
+> @@ -1,16 +1,18 @@
+> [...]
+> +    sha256 = "HgiCgyig+49g275G6zZ0kGTxt1TSfFK8kt+SOf4ei74=";
+>    };
+>  
+> +  vendorSha256 = "Gw+cR5sA5MGuclcvur8olmRtK04LDP5vKJ5k7yZO3B0=";
+> +
+>    goPackagePath = "github.com/cloudposse/${pname}";
+>  
+>    goDeps = ./deps.nix;
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``:
-
-```
-1 package removed:
-bomi (†0.9.11)
-
-Nothing to be built.
-https://github.com/NixOS/nixpkgs/pull/106564
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+You can drop this line and remove the file `deps.nix` - these are not needed when using Go modules
