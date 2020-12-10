@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquibase: 4.2.1 -> 4.2.2
-Date: Thu, 10 Dec 2020 19:43:36 +0000
-Message-ID: <106588.patch.33a94e1c6929@nixpkgs.nixlore.dev>
-In-Reply-To: <106588@nixpkgs.nixlore.dev>
-References: <106588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] molotov: 4.2.2 -> 4.4.0
+Date: Thu, 10 Dec 2020 19:49:12 +0000
+Message-ID: <106589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106588/commits/33a94e1c69293ff59199971ad5e76a245858a6d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106589
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/liquibase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-index bdb2f8cbd757..6eb24a812aaa 100644
---- a/pkgs/development/tools/database/liquibase/default.nix
-+++ b/pkgs/development/tools/database/liquibase/default.nix
-@@ -10,11 +10,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "liquibase";
--  version = "4.2.1";
-+  version = "4.2.2";
- 
-   src = fetchurl {
-     url = "https://github.com/liquibase/liquibase/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "1fv92f71p7pk3r4aj88kgaiblfii3z4fjbchyj1c9k6br0gwbw8b";
-+    sha256 = "0k3vrz12dgfirz9p4ckgk2swr42w8fl50hdgg8pwc7yh2jsz8zl0";
-   };
- 
-   buildInputs = [ jre makeWrapper ];
+Upstream update
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106589
+base-commit: a7b60e6bdfb578404be012b0f2296fb49c3b93a6
