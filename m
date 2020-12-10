@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: fix siteVersionDir path
-Date: Thu, 10 Dec 2020 23:19:22 +0000
-Message-ID: <106547.merged.1607642362@nixpkgs.nixlore.dev>
-In-Reply-To: <106547@nixpkgs.nixlore.dev>
-References: <106547@nixpkgs.nixlore.dev>
+Subject: Re: tldextract 3.1.0: No matching distribution found for filelock>=3.0.8
+Date: Thu, 10 Dec 2020 23:31:02 +0000
+Message-ID: <106388.c742867180@nixpkgs.nixlore.dev>
+In-Reply-To: <106388@nixpkgs.nixlore.dev>
+References: <106388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106547
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106388#issuecomment-742867180
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9fe36cd0b4c434d5bee590f5d3b746e307b4ca5.
+This is being worked on in #106420
