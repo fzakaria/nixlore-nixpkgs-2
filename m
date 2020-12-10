@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [staging] wafHook: Don't wrap Python 2
-Date: Thu, 10 Dec 2020 15:17:14 +0000
-Message-ID: <106533.rc540251986@nixpkgs.nixlore.dev>
-In-Reply-To: <106533.patch.cfc4f6347f58@nixpkgs.nixlore.dev>
-References: <106533@nixpkgs.nixlore.dev> <106533.patch.cfc4f6347f58@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2020 15:19:07 +0000
+Message-ID: <106533.rc540253513@nixpkgs.nixlore.dev>
+In-Reply-To: <106533.rc540251986@nixpkgs.nixlore.dev>
+References: <106533@nixpkgs.nixlore.dev> <106533.rc540251986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106533#discussion_r540251986
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106533#discussion_r540253513
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 >  makeSetupHook {
 > -  deps = [ python ];
 
-Something to mention in changelogs?
+Good idea, but I'm going to target staging soon and I was told that PRs to staging should not include changelog to prevent annoying conflicts
