@@ -1,42 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "reyman" <reyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-chromecast: 0.2.5 -> 0.2.6
-Date: Thu, 10 Dec 2020 16:57:59 +0000
-Message-ID: <106573.patch.8e3c875879b5@nixpkgs.nixlore.dev>
-In-Reply-To: <106573@nixpkgs.nixlore.dev>
-References: <106573@nixpkgs.nixlore.dev>
+Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
+Date: Thu, 10 Dec 2020 16:59:13 +0000
+Message-ID: <106563.c742652587@nixpkgs.nixlore.dev>
+In-Reply-To: <106563@nixpkgs.nixlore.dev>
+References: <106563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106573/commits/8e3c875879b557476fcc2fe7e20411a1145bfceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-742652587
+X-GitHub-Login: reyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/go-chromecast/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ok i found a weird way to get `gpg --card-status` working : 
 
-diff --git a/pkgs/applications/video/go-chromecast/default.nix b/pkgs/applications/video/go-chromecast/default.nix
-index 89c2eb425ce6..8dd10fff89a4 100644
---- a/pkgs/applications/video/go-chromecast/default.nix
-+++ b/pkgs/applications/video/go-chromecast/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-chromecast";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "vishen";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0y1zwy1bxnjz409vdhqwykvfjhrsyy4j503v3rjrrhkcca6vfbyg";
-+    sha256 = "0frvj1van1qn7hi96m0l7pzm4jf0v49xl4r4fi2lh1yqzgsgzy9f";
-   };
- 
--  vendorSha256 = "04mgm3afgczq0an6ys8bilxv1hgzfwvgjx21fyl82yxd573rsf5r";
-+  vendorSha256 = "0vgbmgk07kqmhhmcssy1ibr2hzk07hf32kkdyj2b9jqj9sb49p49";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version} -X main.commit=${src.rev} -X main.date=unknown" ];
- 
+1 - connect to remote initrd ssh 
+2 - remove all socket `~/crypt-ramfs/.gnupg`
+2 - `pkill gpg-agent`
+2 - disconnect
+3 - reconnect
+4 - search the good gpg package with `which gpg`
+5 - run the gpg with good homedir : 
+
+` /nix/store/gf17pa61cwvf41xggq3q8cv6wrw46jaq-extra-utils/bin/gpg --homedir /crypt-ramfs/.gnupg --card-status`
+
+Each time you need to `pkill gpg-agent` and `rm /crypt-ramfs/gnupg/S*` , disconnect, reconnect when you re running this command... If you don't do that, you have this error : 
+
+```
+~ #  /nix/store/gf17pa61cwvf41xggq3q8cv6wrw46jaq-extra-utils/bin/gpg --homedir /crypt-ramfs/.gnupg --card-status
+gpg: failed to start agent '/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnupg-2.2.23/bin/gpg-agent': No such file or directory
+gpg: can't connect to the agent: No such file or directory
+gpg: OpenPGP card not available: No agent running
+
+```
+
+Works manually to decrypt passphrase, 
+**but don't resolve the problem of "No gpg Card to appear...." during initrd boot.**
