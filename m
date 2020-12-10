@@ -1,35 +1,33 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.base: 0.13.1 -> 0.13.2
-Date: Thu, 10 Dec 2020 23:17:33 +0000
-Message-ID: <106613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.base: 0.13.1 -> 0.13.2
+Date: Thu, 10 Dec 2020 23:17:34 +0000
+Message-ID: <106613.patch.4c540ef159b1@nixpkgs.nixlore.dev>
+In-Reply-To: <106613@nixpkgs.nixlore.dev>
+References: <106613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106613/commits/4c540ef159b15c7bdcf83fdec56b2064d0c16f50
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update base to the latest version, 0.13.2.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I noticed, when running `nixpkgs-review rev HEAD`, that irmin-http, irmin-unix, and torch failed to build.  torch doesn't build for me in master anyway.  irmin-http and irmin-unix build fine for me if I just run `nix build -f .` at the tip of this PR.  🤷
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106613
-base-commit: 1ad3b14759c0fceeb7d9ebfff3318e9272ec69be
+ pkgs/development/ocaml-modules/janestreet/0.13.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.13.nix b/pkgs/development/ocaml-modules/janestreet/0.13.nix
+index 9ab45aa5b30d..82173933f04d 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.13.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.13.nix
+@@ -26,8 +26,8 @@ rec {
+ 
+   base = janePackage {
+     pname = "base";
+-    version = "0.13.1";
+-    hash = "08a5aymcgr5svvm8v0v20msd5cad64m6maakfbhz4172g7kd9jzw";
++    version = "0.13.2";
++    hash = "0x6r37a8j9z9kvx9syg6qkm7zgmjg41m40hfshls98h61zlzp3gv";
+     meta.description = "Full standard library replacement for OCaml";
+     propagatedBuildInputs = [ sexplib0 ];
+   };
