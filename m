@@ -1,42 +1,30 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] haskell.lib.generateOptparseApplicativeCompletion: support separate bin
-Date: Thu, 10 Dec 2020 19:57:46 +0000
-Message-ID: <106591.patch.7380b0791078@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] niv: Add shell completion
+Date: Thu, 10 Dec 2020 19:57:47 +0000
+Message-ID: <106591.patch.557d203bb660@nixpkgs.nixlore.dev>
 In-Reply-To: <106591@nixpkgs.nixlore.dev>
 References: <106591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591/commits/7380b07910786cc4b55f0f72be1db0e21e9557be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591/commits/557d203bb660d175a50d4db2be519e5c1851e5a4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/lib.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 6bcc563164eb..964c179fb65b 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -414,13 +414,13 @@ rec {
-   */
-   generateOptparseApplicativeCompletion = exeName: pkg: overrideCabal pkg (drv: {
-     postInstall = (drv.postInstall or "") + ''
--      bashCompDir="$out/share/bash-completion/completions"
--      zshCompDir="$out/share/zsh/vendor-completions"
--      fishCompDir="$out/share/fish/vendor_completions.d"
-+      bashCompDir="''${!outputBin}/share/bash-completion/completions"
-+      zshCompDir="''${!outputBin}/share/zsh/vendor-completions"
-+      fishCompDir="''${!outputBin}/share/fish/vendor_completions.d"
-       mkdir -p "$bashCompDir" "$zshCompDir" "$fishCompDir"
--      "$out/bin/${exeName}" --bash-completion-script "$out/bin/${exeName}" >"$bashCompDir/${exeName}"
--      "$out/bin/${exeName}" --zsh-completion-script "$out/bin/${exeName}" >"$zshCompDir/_${exeName}"
--      "$out/bin/${exeName}" --fish-completion-script "$out/bin/${exeName}" >"$fishCompDir/${exeName}.fish"
-+      "''${!outputBin}/bin/${exeName}" --bash-completion-script "''${!outputBin}/bin/${exeName}" >"$bashCompDir/${exeName}"
-+      "''${!outputBin}/bin/${exeName}" --zsh-completion-script "''${!outputBin}/bin/${exeName}" >"$zshCompDir/_${exeName}"
-+      "''${!outputBin}/bin/${exeName}" --fish-completion-script "''${!outputBin}/bin/${exeName}" >"$fishCompDir/${exeName}.fish"
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index bebe24229e5d..1482036ca18a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -951,6 +951,7 @@ self: super: {
  
-       # Sanity check
-       grep -F ${exeName} <$bashCompDir/${exeName} >/dev/null || {
+   # Generate shell completion.
+   cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
++  niv = generateOptparseApplicativeCompletion "niv" super.niv;
+   stack = generateOptparseApplicativeCompletion "stack" super.stack;
+ 
+   # musl fixes
