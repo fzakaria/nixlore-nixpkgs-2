@@ -1,19 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.17.1.5 -> 0.17.1.6
-Date: Thu, 10 Dec 2020 21:37:11 +0000
-Message-ID: <106596.r549622759@nixpkgs.nixlore.dev>
-In-Reply-To: <106596@nixpkgs.nixlore.dev>
-References: <106596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.8.0 -> 1.8.1
+Date: Thu, 10 Dec 2020 21:42:17 +0000
+Message-ID: <106583.r549626123@nixpkgs.nixlore.dev>
+In-Reply-To: <106583@nixpkgs.nixlore.dev>
+References: <106583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106596#pullrequestreview-549622759
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106583#pullrequestreview-549626123
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me. I'll wait a bit for others to review before merging.
+Works fine on macOS 11.0.1 (20B50)
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
