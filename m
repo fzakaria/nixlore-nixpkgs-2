@@ -1,37 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_cryptoverif:_2.03pl1_=E2=86=92_2.04?=
-Date: Thu, 10 Dec 2020 16:06:55 +0000
-Message-ID: <106568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cryptoverif: fix search for default library
+Date: Thu, 10 Dec 2020 16:06:56 +0000
+Message-ID: <106568.patch.598d3957f67b@nixpkgs.nixlore.dev>
+In-Reply-To: <106568@nixpkgs.nixlore.dev>
+References: <106568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106568/commits/598d3957f67b689b917c5d574406f5d36b13e4a1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The patch to fix the path to the standard library does not work.
-
-The update brings fixes & improvements.
-
-cc maintainer @thoughtpolice
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106568
-base-commit: d25e1ac42605ad063b895d3c8cead3b5a5ae428e
+ pkgs/applications/science/logic/cryptoverif/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/cryptoverif/default.nix b/pkgs/applications/science/logic/cryptoverif/default.nix
+index 28295ea28922..98d0a2637a7e 100644
+--- a/pkgs/applications/science/logic/cryptoverif/default.nix
++++ b/pkgs/applications/science/logic/cryptoverif/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   ** from under $out/libexec. By default, it expects to find the files
+   ** in $CWD which doesn't work. */
+   patchPhase = ''
+-    substituteInPlace ./src/settings.ml \
++    substituteInPlace ./src/syntax.ml \
+       --replace \"default\" \"$out/libexec/default\"
+   '';
+ 
