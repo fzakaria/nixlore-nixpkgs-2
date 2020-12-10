@@ -1,15 +1,23 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops not installable
-Date: Thu, 10 Dec 2020 10:33:41 +0000
-Message-ID: <106275.closed.1607596421@nixpkgs.nixlore.dev>
-In-Reply-To: <106275@nixpkgs.nixlore.dev>
-References: <106275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Convert Eclipse from Docbook to CommonMark
+Date: Thu, 10 Dec 2020 10:36:26 +0000
+Message-ID: <106532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106275
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106532
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+Converted xml docs to md docs as per issue #105251
+
+###### Things done
+
+Converted xml to md and updated index.xml to reference it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106532
+base-commit: 5f0583b08b326ae5768a8b66c478abf839822355
