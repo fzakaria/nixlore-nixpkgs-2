@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam can't run Cyberpunk 2077 via Proton 5.13 (even though it should)
-Date: Thu, 10 Dec 2020 19:00:05 +0000
-Message-ID: <106571.c742727467@nixpkgs.nixlore.dev>
-In-Reply-To: <106571@nixpkgs.nixlore.dev>
-References: <106571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draco: 1.4.0 -> 1.4.1
+Date: Thu, 10 Dec 2020 19:07:29 +0000
+Message-ID: <106560.r549516108@nixpkgs.nixlore.dev>
+In-Reply-To: <106560@nixpkgs.nixlore.dev>
+References: <106560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106571#issuecomment-742727467
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106560#pullrequestreview-549516108
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt If you want to play Among Us, use Proton 3.16-9. Also works with Wayland
+Approved.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
