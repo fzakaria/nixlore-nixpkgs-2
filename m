@@ -1,33 +1,15 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] talloc: Remove python from wafHook's inputs
-Date: Thu, 10 Dec 2020 10:37:53 +0000
-Message-ID: <106533.patch.279c5943fe4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [staging] wafHook: Don't wrap Python 2
+Date: Thu, 10 Dec 2020 10:38:03 +0000
+Message-ID: <106533.c742436854@nixpkgs.nixlore.dev>
 In-Reply-To: <106533@nixpkgs.nixlore.dev>
 References: <106533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106533/commits/279c5943fe4b664cea610d5703cc9c2cbd941f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106533#issuecomment-742436854
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af3acb1dea81..998bccd751ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16203,9 +16203,7 @@ in
- 
-   taglib-sharp = callPackage ../development/libraries/taglib-sharp { };
- 
--  talloc = callPackage ../development/libraries/talloc {
--    wafHook = wafHook.override { python = python3; };
--  };
-+  talloc = callPackage ../development/libraries/talloc { };
- 
-   tclap = callPackage ../development/libraries/tclap {};
- 
+This is a draft until `nixpkgs-review` is done building and the broken builds are fixed.
