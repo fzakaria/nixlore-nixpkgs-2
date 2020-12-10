@@ -1,49 +1,27 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: ld segfaults in the steam-run environment
-Date: Thu, 10 Dec 2020 07:46:09 +0000
-Message-ID: <106519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: 2.1.2 -> 2.1.3
+Date: Thu, 10 Dec 2020 07:52:29 +0000
+Message-ID: <106433.c742334124@nixpkgs.nixlore.dev>
+In-Reply-To: <106433@nixpkgs.nixlore.dev>
+References: <106433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106519
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106433#issuecomment-742334124
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-in `steam-run`, `ld` segfaults.
+> Fails to build on darwin:
+> 
+> ```
+> FAILED: src/CMakeFiles/SMESH.dir/SMESH/SMESH_MeshEditor.cpp.o
+> ...
+> builder for '/nix/store/gf8zlz8whvc4jlvrjcs1bylmkl3kshf1-smesh-6.7.6.drv' failed with exit code 1
+> cannot build derivation '/nix/store/mshms86si8b8vwawivga0lw1lvhkk4bw-pythonocc-core-0.18.1.drv': 1 dependencies couldn't be built
+> cannot build derivation '/nix/store/64v56fc0z0jnmbv57hwps8dzfh8pdnrj-python3.8-enamlx-0.4.3.drv': 1 dependencies couldn't be built
+> cannot build derivation '/nix/store/m4bnq34jlbg03qp9mqfqq5p7v7ijirb8-inkcut-2.1.3.drv': 1 dependencies couldn't be built
+> error: build of '/nix/store/m4bnq34jlbg03qp9mqfqq5p7v7ijirb8-inkcut-2.1.3.drv' failed
+> ```
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `steam-run ld`
--> `[1]    16117 segmentation fault (core dumped)  steam-run ld`
-
-**Expected behavior**
-`ld` runs and allows loading dynamically linked executables
-
-**Additional context**
-Latest unstable-small.
-
-**Notify maintainers**
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.12, NixOS, 21.03pre257794.b8936e55235 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-21.03pre257794.b8936e55235, home-manager"`
- - channels(anna): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/106519
+That's a failure with an upstream dependency (smesh) unrelated to this PR AFAICS.
