@@ -1,70 +1,103 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/62] imatix_gsl: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:07 +0000
-Message-ID: <106625.patch.961997904f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/62] inav: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:08 +0000
+Message-ID: <106625.patch.26e217081e09@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/961997904f32d67f45ec1375eae7f434c4cf1080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/26e217081e09c5ead3d7af9d5553b4eb62ff0a2b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5ee52f9d4e620c908a733070b2e9fab668678f4a by xeji on 2018-04-10 (commited on 2018-04-12)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/development/tools/imatix_gsl/default.nix | 30 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 32 deletions(-)
- delete mode 100644 pkgs/development/tools/imatix_gsl/default.nix
+ pkgs/development/misc/stm32/inav/default.nix | 60 --------------------
+ pkgs/top-level/all-packages.nix              |  5 --
+ 2 files changed, 65 deletions(-)
+ delete mode 100644 pkgs/development/misc/stm32/inav/default.nix
 
-diff --git a/pkgs/development/tools/imatix_gsl/default.nix b/pkgs/development/tools/imatix_gsl/default.nix
+diff --git a/pkgs/development/misc/stm32/inav/default.nix b/pkgs/development/misc/stm32/inav/default.nix
 deleted file mode 100644
-index edba0d686dbb..000000000000
---- a/pkgs/development/tools/imatix_gsl/default.nix
+index 8ff8b45f06d4..000000000000
+--- a/pkgs/development/misc/stm32/inav/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitHub, pcre } :
+@@ -1,60 +0,0 @@
+-{ stdenv, fetchFromGitHub
+-, gcc-arm-embedded, binutils-arm-embedded, ruby
+-}:
 -
--stdenv.mkDerivation {
--  pname = "imatix_gsl";
--  version = "4.1";
+-let
+-
+-  version = "2.0.0-rc2";
+-
+-in stdenv.mkDerivation rec {
+-
+-  pname = "inav";
+-  inherit version;
 -
 -  src = fetchFromGitHub {
--    owner = "imatix";
--    repo = "gsl";
--    rev = "72192d0d9de17de08d9379602d6482b4e5d402d0";
--    sha256 = "1apy11avgqc27xlczyjh15y10qjdyqsqab1wrl2067qgpdiy58w7";
+-    owner = "iNavFlight";
+-    repo = "inav";
+-    rev = "a8415e89c2956d133d8175827c079bcf3bc3766c"; # Always use a commit id here!
+-    sha256 = "15zai8qf43b06fmws1sbkmdgip51zp7gkfj7pp9b6gi8giarzq3y";
 -  };
 -
--  buildInputs = [ pcre ];
+-  nativeBuildInputs = [
+-    gcc-arm-embedded binutils-arm-embedded
+-    ruby
+-  ];
 -
--  CCNAME = "cc";
+-  postPatch = ''
+-    sed -ri "s/REVISION.*=.*shell git.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
+-    sed -ri "s/-j *[0-9]+//" Makefile # Eliminate parallel build args in submakes
+-    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
 -
--  postPatch = "sed -e 's,/usr/bin/install,install,g' -i src/Makefile";
--  preBuild = "cd src";
--  installFlags = [ "DESTDIR=$(out)" ];
+-    substituteInPlace Makefile \
+-      --replace "--specs=nano.specs" ""
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  preBuild = ''
+-    buildFlagsArray=(
+-      all
+-    )
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp obj/*.hex $out
+-
+-    runHook postInstall
+-  '';
 -
 -  meta = with stdenv.lib; {
--    license = licenses.gpl3Plus;
--    homepage = "https://github.com/imatix/gsl/";
--    description = "A universal code generator";
--    platforms = platforms.unix;
--    maintainers = [ maintainers.moosingin3space ];
--    broken = stdenv.isLinux; # 2018-04-10
+-    description = "Navigation-enabled flight control software";
+-    homepage = "https://inavflight.github.io";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ elitak ];
+-    broken = true;
 -  };
+-
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f16daf229ffa..adf26b279f61 100644
+index adf26b279f61..c1f2e5a9e925 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28588,8 +28588,6 @@ in
+@@ -10831,11 +10831,6 @@ in
+     guile = guile_2_0;
+   };
  
-   tomboy = callPackage ../applications/misc/tomboy { };
- 
--  imatix_gsl = callPackage ../development/tools/imatix_gsl {};
+-  inav = callPackage ../development/misc/stm32/inav {
+-    gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
+-    binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+-  };
 -
-   sccache = callPackage ../development/tools/misc/sccache { };
+   msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
  
-   sequeler = callPackage ../applications/misc/sequeler { };
+   msp430Newlib      = callPackage ../development/misc/msp430/newlib.nix { };
