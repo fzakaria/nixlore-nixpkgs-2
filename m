@@ -1,12 +1,12 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nodePackages.coc-clangd: init at 0.6.0
-Date: Fri, 11 Dec 2020 02:26:51 +0000
-Message-ID: <106621.patch.ec870f88d7dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nodePackages.coc-cmake: init at 0.0.3
+Date: Fri, 11 Dec 2020 02:26:52 +0000
+Message-ID: <106621.patch.27a1af2fddc3@nixpkgs.nixlore.dev>
 In-Reply-To: <106621@nixpkgs.nixlore.dev>
 References: <106621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106621/commits/ec870f88d7dcc096047923f6f449f1f1ee8a4649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106621/commits/27a1af2fddc3dfd35bb04f361353676593bba836
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,38 +18,38 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 19 insertions(+)
 
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 2982b6446846..ffc49ad89714 100644
+index ffc49ad89714..0f3e33844a1d 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -20,6 +20,7 @@
- , "castnow"
+@@ -21,6 +21,7 @@
  , "clean-css-cli"
  , "clubhouse-cli"
-+, "coc-clangd"
+ , "coc-clangd"
++, "coc-cmake"
  , "coc-css"
  , "coc-diagnostic"
  , "coc-emmet"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index aaf011d5e955..ef47416c0517 100644
+index ef47416c0517..60f24c73aad4 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -64557,6 +64557,24 @@ in
+@@ -64575,6 +64575,24 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
-+  coc-clangd = nodeEnv.buildNodePackage {
-+    name = "coc-clangd";
-+    packageName = "coc-clangd";
-+    version = "0.6.0";
++  coc-cmake = nodeEnv.buildNodePackage {
++    name = "coc-cmake";
++    packageName = "coc-cmake";
++    version = "0.0.3";
 +    src = fetchurl {
-+      url = "https://registry.npmjs.org/coc-clangd/-/coc-clangd-0.6.0.tgz";
-+      sha512 = "yfeBgBa9z85G2uRAETocfdvFTuPhHemG/VBza9zQZJ1bqu/OsxRVb2o7Lf9ccob62cjE0ReF3qW0JrICFarv3w==";
++      url = "https://registry.npmjs.org/coc-cmake/-/coc-cmake-0.0.3.tgz";
++      sha512 = "srXsVZZkGZ0jXsD9vgGU31jLspex0wgN5Kka8ym+J26KzXmIAngi5PNkHIe9MOprvqYXqIQBsEK6kRfNf95eQg==";
 +    };
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "clangd extension for coc.nvim";
-+      homepage = "https://github.com/clangd/coc-clangd#readme";
-+      license = "Apache-2.0 WITH LLVM-exception";
++      description = "coc.nvim extension for cmake language";
++      homepage = "https://github.com/voldikss/coc-cmake#readme";
++      license = "MIT";
 +    };
 +    production = true;
 +    bypassCache = true;
