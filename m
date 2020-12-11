@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.12.05 -> 2020.12.07
-Date: Fri, 11 Dec 2020 16:29:06 +0000
-Message-ID: <106087.c743292973@nixpkgs.nixlore.dev>
-In-Reply-To: <106087@nixpkgs.nixlore.dev>
-References: <106087@nixpkgs.nixlore.dev>
+Subject: Re: tldextract 3.1.0: No matching distribution found for filelock>=3.0.8
+Date: Fri, 11 Dec 2020 16:32:32 +0000
+Message-ID: <106388.c743294962@nixpkgs.nixlore.dev>
+In-Reply-To: <106388@nixpkgs.nixlore.dev>
+References: <106388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106087#issuecomment-743292973
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106388#issuecomment-743294962
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the change didn't apply and I backported both of them. Also, the new version wasn't out back when this was merged, so I don't understand why that's a reason.
+PR got merged, this can be closed.
