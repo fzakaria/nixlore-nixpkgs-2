@@ -1,66 +1,70 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/62] nix-exec: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:26 +0000
-Message-ID: <106625.patch.24ac3c4c5efd@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/62] notbit: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:27 +0000
+Message-ID: <106625.patch.e3048a5f628e@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/24ac3c4c5efdf9dcb4d2596b53655687e51a4c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e3048a5f628e6599387d596bbf28b440490859cd
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit d202a0ce6721eebcaedf5af0c40ded5b62beac8f by Orivej Desh on 2017-11-29 (commited on 2017-11-29)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- .../interpreters/nix-exec/default.nix         | 24 -------------------
- pkgs/top-level/all-packages.nix               |  4 ----
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/interpreters/nix-exec/default.nix
+ .../networking/mailreaders/notbit/default.nix | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/notbit/default.nix
 
-diff --git a/pkgs/development/interpreters/nix-exec/default.nix b/pkgs/development/interpreters/nix-exec/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/notbit/default.nix b/pkgs/applications/networking/mailreaders/notbit/default.nix
 deleted file mode 100644
-index 0c976f2f0b05..000000000000
---- a/pkgs/development/interpreters/nix-exec/default.nix
+index 868037c33c1a..000000000000
+--- a/pkgs/applications/networking/mailreaders/notbit/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, nix, git }: let
--  version = "4.1.6";
--in stdenv.mkDerivation {
--  pname = "nix-exec";
--  inherit version;
+@@ -1,30 +0,0 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig,
+-  gettext, openssl
+-}:
 -
--  src = fetchurl {
--    url = "https://github.com/shlevy/nix-exec/releases/download/v${version}/nix-exec-${version}.tar.xz";
--    sha256 = "0slpsnzzzdkf5d9za7j4kr15jr4mn1k9klfsxibzy47b2bx1vkar";
+-with stdenv.lib;
+-
+-stdenv.mkDerivation {
+-  pname = "notbit";
+-  version = "2018-01-09";
+-
+-  src = fetchFromGitHub {
+-    owner  = "bpeel";
+-    repo   = "notbit";
+-    rev    = "8b5d3d2da8ce54abae2536b4d97641d2c798cff3";
+-    sha256 = "1623n0lvx42mamvb2vwin5i38hh0nxpxzmkr5188ss2x7m20lmii";
 -  };
 -
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ nix git ];
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
 -
--  NIX_CFLAGS_COMPILE = "-std=c++1y";
+-  buildInputs = [ openssl gettext ];
 -
 -  meta = {
--    description = "Run programs defined in nix expressions";
--    homepage = "https://github.com/shlevy/nix-exec";
--    license = stdenv.lib.licenses.mit;
--    platforms = nix.meta.platforms;
+-    description = "A minimal Bitmessage client";
+-    homepage = "https://github.com/bpeel/notbit";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ mog ];
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a6fabaf4ffc7..8643ea839a03 100644
+index 8643ea839a03..dc6e88debed8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10480,10 +10480,6 @@ in
+@@ -23048,8 +23048,6 @@ in
  
-   mujs = callPackage ../development/interpreters/mujs { };
+   notepadqq = libsForQt514.callPackage ../applications/editors/notepadqq { };
  
--  nix-exec = callPackage ../development/interpreters/nix-exec {
--    git = gitMinimal;
--  };
+-  notbit = callPackage ../applications/networking/mailreaders/notbit { };
 -
-   octave = callPackage ../development/interpreters/octave {
-     python = python3;
-     mkDerivation = stdenv.mkDerivation;
+   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
+     gmime = gmime3;
+     pythonPackages = python3Packages;
