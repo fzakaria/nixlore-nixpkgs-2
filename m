@@ -1,164 +1,100 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/62] fakenes: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:54 +0000
-Message-ID: <106625.patch.e2f5449a7386@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/62] fedpkg: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:55 +0000
+Message-ID: <106625.patch.5707eb2d55b6@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e2f5449a7386b992b3e11a2a287a5a009003ce34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/5707eb2d55b60d6af5689b658fe8e133c7d021fd
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 9aae605fe78cd6cf7d5e33e4adfa11509508ab19 by Yegor Timoshenko on 2017-09-28 (commited on 2017-09-28)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/misc/emulators/fakenes/build.patch | 84 -------------------------
- pkgs/misc/emulators/fakenes/default.nix | 32 ----------
- pkgs/top-level/all-packages.nix         |  2 -
- 3 files changed, 118 deletions(-)
- delete mode 100644 pkgs/misc/emulators/fakenes/build.patch
- delete mode 100644 pkgs/misc/emulators/fakenes/default.nix
+ pkgs/development/tools/fedpkg/default.nix     | 36 -------------------
+ pkgs/development/tools/fedpkg/fix-paths.patch | 16 ---------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/development/tools/fedpkg/default.nix
+ delete mode 100644 pkgs/development/tools/fedpkg/fix-paths.patch
 
-diff --git a/pkgs/misc/emulators/fakenes/build.patch b/pkgs/misc/emulators/fakenes/build.patch
+diff --git a/pkgs/development/tools/fedpkg/default.nix b/pkgs/development/tools/fedpkg/default.nix
 deleted file mode 100644
-index 90799d977a14..000000000000
---- a/pkgs/misc/emulators/fakenes/build.patch
+index 4fbecc2d58d0..000000000000
+--- a/pkgs/development/tools/fedpkg/default.nix
 +++ /dev/null
-@@ -1,84 +0,0 @@
--diff --git a/build/openal.cbd b/build/openal.cbd
--index d18e62d..74af061 100644
----- a/build/openal.cbd
--+++ b/build/openal.cbd
--@@ -23,7 +23,7 @@ CFLAGS += ' -DUSE_OPENAL'
-- # --
-- 
-- do ifplat unix
---   LDFLAGS += ' `openal-config --libs`'
--+   LDFLAGS += ' -lopenal'
-- else
--    LDFLAGS += ' -lOpenAL32'
-- done
--diff --git a/build/alleggl.cbd b/build/alleggl.cbd
--index e2708ff..e826371 100644
----- a/build/alleggl.cbd
--+++ b/build/alleggl.cbd
--@@ -22,7 +22,7 @@ CFLAGS += ' -DUSE_ALLEGROGL'
-- 
-- # --
-- 
---LIBAGL = agl
--+LIBAGL = alleggl
-- 
-- ifopt debug LIBAGL = 'agld'
+@@ -1,36 +0,0 @@
+-{ stdenv, buildPythonApplication, buildPythonPackage, isPy3k, fetchurl, rpkg, offtrac, urlgrabber, pyopenssl, python_fedora }:
 -
--diff --git a/src/apu.cpp b/src/apu.cpp
--index af59f1c..893a798 100644
----- a/src/apu.cpp
--+++ b/src/apu.cpp
--@@ -1930,7 +1930,7 @@ static void amplify(real& sample)
--          gain -= releaseRate;
--       }
-- 
---      real output = (1.0 / max(gain, EPSILON));
--+      real output = (1.0 / MAX(gain, EPSILON));
--       output = fixf(output, apu_agc_gain_floor, apu_agc_gain_ceiling);
--       sample *= output;
--    }
--diff --git a/src/audio.cpp b/src/audio.cpp
--index b9650dc..c21c05e 100644
----- a/src/audio.cpp
--+++ b/src/audio.cpp
--@@ -7,6 +7,7 @@
--    You must read and accept the license prior to use. */
-- 
-- #include <allegro.h>
--+#include <cstdio>
-- #include <cstdlib>
-- #include <cstring>
-- #include <vector>
--@@ -234,7 +235,7 @@ void audio_update(void)
--          const unsigned queuedFrames = (audioQueue.size() / audio_channels);
--          if(queuedFrames > 0) {
--             // Determine how many frames we want to make room for.
---            const unsigned framesToAdd = min(queuedFrames, audio_buffer_size_frames);
--+            const unsigned framesToAdd = MIN(queuedFrames, audio_buffer_size_frames);
--             // Make room for the frames in the buffer.
--             const unsigned framesToMove = (audioBufferedFrames - framesToAdd);
--             if(framesToMove > 0) {
--@@ -258,7 +259,7 @@ void audio_update(void)
--          // Determine how many frames are available in the buffer.
--          const unsigned bufferableFrames = (audio_buffer_size_frames - audioBufferedFrames);
--          // Determine the number of frames to copy to the buffer.
---         const unsigned framesToCopy = min(queuedFrames, bufferableFrames);
--+         const unsigned framesToCopy = MIN(queuedFrames, bufferableFrames);
-- 
--          // Copy frames to the buffer.
--          for(unsigned frame = 0; frame < framesToCopy; frame++) {
--diff --git a/src/include/common.h b/src/include/common.h
--index be28795..e2d21d1 100644
----- a/src/include/common.h
--+++ b/src/include/common.h
--@@ -41,8 +41,10 @@ extern "C" {
-- #define true   TRUE
-- #define false  FALSE
-- 
--+/*
-- #define min(x,y)   MIN((x),(y))
-- #define max(x,y)   MAX((x),(y))
--+*/
-- 
-- #define true_or_false(x)   ((x) ? true : false)
-- 
-diff --git a/pkgs/misc/emulators/fakenes/default.nix b/pkgs/misc/emulators/fakenes/default.nix
-deleted file mode 100644
-index d7c8a185a090..000000000000
---- a/pkgs/misc/emulators/fakenes/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{stdenv, fetchurl, allegro, openal, libGLU, libGL, zlib, hawknl, freeglut, libX11,
--  libXxf86vm, libXcursor, libXpm }:
+-let
+-  fedora_cert = buildPythonPackage rec {
+-    name = "fedora-cert";
+-    version = "0.6.0.2";
+-    format = "other";
 -
--stdenv.mkDerivation {
--  name = "fakenes-0.5.9b3";
--  src = fetchurl {
--    url = "mirror://sourceforge/fakenes/fakenes-0.5.9-beta3.tar.gz";
--    sha256 = "026h67s4pzc1vma59pmzk02iy379255qbai2q74wln9bxqcpniy4";
+-    src = fetchurl {
+-      url = "https://releases.pagure.org/fedora-packager/fedora-packager-${version}.tar.bz2";
+-      sha256 = "02f22072wx1zg3rhyfw6gbxryzcbh66s92nb98mb9kdhxixv6p0z";
+-    };
+-    propagatedBuildInputs = [ python_fedora pyopenssl ];
+-    doCheck = false;
 -  };
+-in buildPythonApplication rec {
+-  pname = "fedpkg";
+-  version = "1.29";
 -
--  buildInputs = [ allegro openal libGLU libGL zlib hawknl freeglut libX11
--    libXxf86vm libXcursor libXpm ];
+-  disabled = isPy3k;
 -
--  hardeningDisable = [ "format" ];
+-  src = fetchurl {
+-    url = "https://releases.pagure.org/fedpkg/${pname}-${version}.tar.bz2";
+-    sha256 = "1cpy5p1rp7w52ighz3ynvhyw04z86y8phq3n8563lj6ayr8pw631";
+-  };
+-  patches = [ ./fix-paths.patch ];
+-  propagatedBuildInputs = [ rpkg offtrac urlgrabber fedora_cert ];
 -
--  installPhase = ''
--    mkdir -p $out/bin
--    cp fakenes $out/bin
--  '';
--
--  NIX_LDFLAGS = "-lX11 -lXxf86vm -lXcursor -lXpm";
--
--  patches = [ ./build.patch ];
--
--  meta = {
--    homepage = "http://fakenes.sourceforge.net/";
--    license = stdenv.lib.licenses.gpl2Plus;
--    description = "Portable Open Source NES Emulator";
--    platforms = stdenv.lib.platforms.linux;
+-  meta = with stdenv.lib; {
+-    description = "Subclass of the rpkg project for dealing with rpm packaging";
+-    homepage = "https://pagure.io/fedpkg";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ ];
 -    broken = true;
 -  };
 -}
+diff --git a/pkgs/development/tools/fedpkg/fix-paths.patch b/pkgs/development/tools/fedpkg/fix-paths.patch
+deleted file mode 100644
+index 1831337a5851..000000000000
+--- a/pkgs/development/tools/fedpkg/fix-paths.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+---- orig/setup.py
+-+++ new/setup.py
+-@@ -27,10 +27,10 @@
+-         'bin/fedpkg',
+-         'bin/fedpkg-stage',
+-     ],
+--    data_files=[(bash_completion_dir(), ['conf/bash-completion/fedpkg.bash']),
+--                ('/etc/rpkg', ['conf/etc/rpkg/fedpkg.conf',
+-+    data_files=[('share/bash-completion/completions', ['conf/bash-completion/fedpkg.bash']),
+-+                ('etc/rpkg', ['conf/etc/rpkg/fedpkg.conf',
+-                                'conf/etc/rpkg/fedpkg-stage.conf']),
+--                ('/usr/share/zsh/site-functions', ['conf/zsh-completion/_fedpkg']),
+-+                ('share/zsh/site-functions', ['conf/zsh-completion/_fedpkg']),
+-                 ],
+- 
+-     tests_require=['nose', 'mock'],
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6cdb8f8bf0a..29a1f15b3117 100644
+index 29a1f15b3117..48d1cc6c4c27 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27542,8 +27542,6 @@ in
+@@ -11477,8 +11477,6 @@ in
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
  
-   glee = callPackage ../tools/graphics/glee { };
- 
--  fakenes = callPackage ../misc/emulators/fakenes { };
+-  fedpkg = pythonPackages.callPackage ../development/tools/fedpkg { };
 -
-   faust = res.faust2;
+   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
+   flex = callPackage ../development/tools/parsing/flex { };
  
-   faust1 = callPackage ../applications/audio/faust/faust1.nix { };
