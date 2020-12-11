@@ -1,113 +1,84 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/62] myserver: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:22 +0000
-Message-ID: <106625.patch.c9ecb2363469@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/62] namazu: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:23 +0000
+Message-ID: <106625.patch.f0ef36a573c8@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/c9ecb23634696f6048d16150ace0326e66870ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/f0ef36a573c812d0be78635c72935069c3aab0f2
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 8a7f3c36185ddb801372b3461ff65109978ab46b by Eelco Dolstra on 2014-08-08 (commited on 2014-08-08)
+It was marked in commit 04d4d0000f7b6eb6b06bbab5eb608798dd4544e1 by Luca Bruno on 2016-03-30 (commited on 2016-03-30)
 ---
- pkgs/servers/http/myserver/default.nix        | 53 -------------------
- .../disable-dns-lookup-in-chroot.patch        | 12 -----
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 67 deletions(-)
- delete mode 100644 pkgs/servers/http/myserver/default.nix
- delete mode 100644 pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch
+ pkgs/tools/text/namazu/default.nix | 44 ------------------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 2 files changed, 46 deletions(-)
+ delete mode 100644 pkgs/tools/text/namazu/default.nix
 
-diff --git a/pkgs/servers/http/myserver/default.nix b/pkgs/servers/http/myserver/default.nix
+diff --git a/pkgs/tools/text/namazu/default.nix b/pkgs/tools/text/namazu/default.nix
 deleted file mode 100644
-index be659114d470..000000000000
---- a/pkgs/servers/http/myserver/default.nix
+index 93fc9dc75de7..000000000000
+--- a/pkgs/tools/text/namazu/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
--{ lib, fetchurl, stdenv, libgcrypt, libevent, libidn, gnutls
--, libxml2, zlib, guile, texinfo, cppunit, killall }:
--
--let version = "0.11"; in
+@@ -1,44 +0,0 @@
+-{ fetchurl, stdenv, perl }:
 -
 -stdenv.mkDerivation rec {
--  pname = "myserver";
--  inherit version;
+-  name = "namazu-2.0.21";
 -
 -  src = fetchurl {
--    url = "mirror://gnu/myserver/${version}/${pname}-${version}.tar.xz";
--    sha256 = "02y3vv4hxpy5h710y79s8ipzshhc370gbz1wm85x0lnq5nqxj2ax";
+-    url = "http://namazu.org/stable/${name}.tar.gz";
+-    sha256 = "1xvi7hrprdchdpzhg3fvk4yifaakzgydza5c0m50h1yvg6vay62w";
 -  };
 -
--  patches =
--    [ ./disable-dns-lookup-in-chroot.patch ];
+-  buildInputs = [ perl ];
 -
--  buildInputs = [
--    libgcrypt libevent libidn gnutls libxml2 zlib guile texinfo
--  ];
+-  # First install the `File::MMagic' Perl module.
+-  preConfigure = ''
+-    ( cd File-MMagic &&                              \
+-      perl Makefile.PL                               \
+-        LIB="$out/${perl.libPrefix}/${perl.version}" \
+-        INSTALLSITEMAN3DIR="$out/man" &&             \
+-      make && make install )
+-    export PERL5LIB="$out/${perl.libPrefix}/${perl.version}:$PERL5LIB"
+-  '';
 -
--  checkInputs = [ cppunit ];
--
--  makeFlags = [ "V=1" ];
--
--  doCheck = true;
--
--  enableParallelBuilding = true;
--
--  # On GNU/Linux the `test_suite' process sometimes stays around, so
--  # forcefully terminate it.
--  postCheck = "${killall}/bin/killall test_suite || true";
+-  # FIXME: The `tests/namazu-6' test fails on GNU/Linux, presumably because
+-  # phrase searching is broken somehow.  However, it doesn't fail on other
+-  # platforms.
+-  doCheck = !stdenv.isLinux;
 -
 -  meta = {
--    description = "GNU MyServer, a powerful and easy to configure web server";
+-    description = "Full-text search engine";
 -
 -    longDescription = ''
--      GNU MyServer is a powerful and easy to configure web server.  Its
--      multi-threaded architecture makes it extremely scalable and usable in
--      large scale sites as well as in small networks, it has a lot of
--      built-in features.  Share your files in minutes!
+-      Namazu is a full-text search engine intended for easy use.  Not
+-      only does it work as a small or medium scale Web search engine,
+-      but also as a personal search system for email or other files.
 -    '';
 -
--    homepage = "https://www.gnu.org/software/myserver/";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    homepage = "http://namazu.org/";
 -
--    license = lib.licenses.gpl3Plus;
--
--    # libevent fails to build on Cygwin and Guile has troubles on Darwin.
--    platforms = lib.platforms.gnu ++ lib.platforms.linux;
--
--    broken = true; # needs patch for gets()
+-    platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.linux;  # arbitrary choice
+-    maintainers = [ ];
+-    broken = true; # File-MMagic is not compatible with our Perl version
 -  };
 -}
-diff --git a/pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch b/pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch
-deleted file mode 100644
-index 31b24915c4da..000000000000
---- a/pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--Disable this test because it attempts to do a DNS lookup, which fails
--in a chroot.
--
----- myserver-0.10/tests/test_socket.cpp	2010-10-19 00:12:59.000000000 +0200
--+++ myserver-0.10/tests/test_socket.cpp	2010-10-19 00:13:07.000000000 +0200
--@@ -56,7 +56,6 @@ class TestSocket : public CppUnit::TestF
-- 
--   CPPUNIT_TEST (testGethostname);
--   CPPUNIT_TEST (testRecv);
---  CPPUNIT_TEST (testGetLocalIPsList);
-- 
--   CPPUNIT_TEST_SUITE_END ();
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f2e1ad39fd94..1c14b3ef462f 100644
+index 1c14b3ef462f..3459017c45b8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17140,8 +17140,6 @@ in
+@@ -5858,8 +5858,6 @@ in
  
-   mumsi = callPackage ../servers/mumsi { };
+   nahid-fonts = callPackage ../data/fonts/nahid-fonts { };
  
--  myserver = callPackage ../servers/http/myserver { };
+-  namazu = callPackage ../tools/text/namazu { };
 -
-   nas = callPackage ../servers/nas { };
+   nasty = callPackage ../tools/security/nasty { };
  
-   nats-streaming-server = callPackage ../servers/nats-streaming-server { };
+   nat-traverse = callPackage ../tools/networking/nat-traverse { };
