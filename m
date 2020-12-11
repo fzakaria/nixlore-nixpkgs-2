@@ -1,31 +1,37 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform provider updates
-Date: Fri, 11 Dec 2020 12:54:35 +0000
-Message-ID: <106657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.aws: 3.15.0 -> 3.20.0
+Date: Fri, 11 Dec 2020 12:54:36 +0000
+Message-ID: <106657.patch.e1c709b87bae@nixpkgs.nixlore.dev>
+In-Reply-To: <106657@nixpkgs.nixlore.dev>
+References: <106657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106657/commits/e1c709b87bae7522de9b2e230a32f5b44f97b86e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few terraform provider updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106657
-base-commit: 8006772a054ce57ca18c5955dcd6ec9a62577473
+ .../networking/cluster/terraform-providers/providers.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index bb2a7ab582b9..e40c9c32b95f 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -70,10 +70,10 @@
+     "owner": "hashicorp",
+     "provider-source-address": "registry.terraform.io/hashicorp/aws",
+     "repo": "terraform-provider-aws",
+-    "rev": "v3.15.0",
+-    "sha256": "0rxpdxg5p478sipbhq2x347gs5wrlwz4ggy9z007cbp34yhb2wka",
+-    "vendorSha256": "0vapfnd4c8jb15pdjnnb97vgsvfakjvl1czccbfy0znhdk2ynz02",
+-    "version": "3.15.0"
++    "rev": "v3.20.0",
++    "sha256": "18zccjkdxzcprhpv3cn3b9fbp0h81pkj0dsygfz2islclljc3x17",
++    "vendorSha256": "0lalcp3wwjbwhp1rwidpndjmilfsc7cb79diicn02a207y277gji",
++    "version": "3.20.0"
+   },
+   "azuread": {
+     "owner": "terraform-providers",
