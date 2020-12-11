@@ -1,19 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: fix binary permissions
-Date: Fri, 11 Dec 2020 05:51:47 +0000
-Message-ID: <105149.c742986822@nixpkgs.nixlore.dev>
-In-Reply-To: <105149@nixpkgs.nixlore.dev>
-References: <105149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r2mod_cli: init at 1.0.5
+Date: Fri, 11 Dec 2020 05:54:42 +0000
+Message-ID: <105391.c742987922@nixpkgs.nixlore.dev>
+In-Reply-To: <105391@nixpkgs.nixlore.dev>
+References: <105391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105149#issuecomment-742986822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105391#issuecomment-742987922
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105149` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> What's wrong with just overwriting phases?
 
-  1 package built:
-
-- tabnine
+Some hooks expect phases to contain certain code and overwriting them breaks the hooks.
