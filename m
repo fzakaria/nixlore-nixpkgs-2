@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-tweaks: 3.34.0 -> 3.34.1
-Date: Fri, 11 Dec 2020 23:40:27 +0000
-Message-ID: <106692.patch.e351248e2c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <106692@nixpkgs.nixlore.dev>
-References: <106692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gpsbabel: 1.6.0 -> 1.7.0
+Date: Fri, 11 Dec 2020 23:43:16 +0000
+Message-ID: <106693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106692/commits/e351248e2c1fc51225c3a18d52581501e44ccfd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106693
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix b/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-index a042ce134a94..b6a12fca1334 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-@@ -20,13 +20,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-tweaks";
--  version = "3.34.0";
-+  version = "3.34.1";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0l2j42ba7v866iknygamnkiq7igh0fjvq92r93cslvvfnkx2ccq0";
-+    sha256 = "19y62dj4n5i6v4zpjllxl51dch6ndy8xs45v5aqmmq9xyfrqk5yq";
-   };
- 
-   nativeBuildInputs = [
+Switch to `libsForQt5` for  #104474.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106693
+base-commit: 8f546be8e2a474f4124c20a12e9bddd3e9977752
