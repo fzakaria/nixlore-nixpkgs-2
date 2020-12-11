@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchMavenArtifact: switch mirrors to https
-Date: Fri, 11 Dec 2020 10:56:12 +0000
-Message-ID: <106650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchMavenArtifact: switch mirrors to https
+Date: Fri, 11 Dec 2020 10:56:13 +0000
+Message-ID: <106650.patch.f0568c22282c@nixpkgs.nixlore.dev>
+In-Reply-To: <106650@nixpkgs.nixlore.dev>
+References: <106650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106650/commits/f0568c22282c9fdb56172597225bb54bb75afaff
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +19,44 @@ I don't know of any plans by sonatype, but it seems like a matter
 of time.
 
 https://www.lightbend.com/blog/lightbend-to-require-https-on-repos-starting-august-5-2020
-
-###### Motivation for this change
-
- - Fix fetchMavenArtifact for the typesafe repo.
- - Make the other mirrors future proof
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106650
-base-commit: 2abae8433e0748c2295e6a8b83bfcb5ed1b1346f
+ pkgs/build-support/fetchmavenartifact/default.nix         | 8 ++++----
+ pkgs/development/interpreters/clojurescript/lumo/deps.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/fetchmavenartifact/default.nix b/pkgs/build-support/fetchmavenartifact/default.nix
+index 42ad7603a8f7..b1482a3578b2 100644
+--- a/pkgs/build-support/fetchmavenartifact/default.nix
++++ b/pkgs/build-support/fetchmavenartifact/default.nix
+@@ -3,10 +3,10 @@
+ { fetchurl, stdenv }:
+ let
+   defaultRepos = [
+-    "http://repo1.maven.org/maven2"
+-    "http://oss.sonatype.org/content/repositories/releases"
+-    "http://oss.sonatype.org/content/repositories/public"
+-    "http://repo.typesafe.com/typesafe/releases"
++    "https://repo1.maven.org/maven2"
++    "https://oss.sonatype.org/content/repositories/releases"
++    "https://oss.sonatype.org/content/repositories/public"
++    "https://repo.typesafe.com/typesafe/releases"
+   ];
+ in
+ 
+diff --git a/pkgs/development/interpreters/clojurescript/lumo/deps.nix b/pkgs/development/interpreters/clojurescript/lumo/deps.nix
+index 4f3beff3b819..50f1c4af2118 100644
+--- a/pkgs/development/interpreters/clojurescript/lumo/deps.nix
++++ b/pkgs/development/interpreters/clojurescript/lumo/deps.nix
+@@ -4,9 +4,9 @@
+ let repos = [
+       "https://repo.clojars.org/"
+       "https://repo1.maven.org/"
+-      "http://oss.sonatype.org/content/repositories/releases/"
+-      "http://oss.sonatype.org/content/repositories/public/"
+-      "http://repo.typesafe.com/typesafe/releases/"
++      "https://oss.sonatype.org/content/repositories/releases/"
++      "https://oss.sonatype.org/content/repositories/public/"
++      "https://repo.typesafe.com/typesafe/releases/"
+     ];
+ 
+ in rec {
