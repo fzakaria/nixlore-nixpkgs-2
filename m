@@ -1,120 +1,136 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/62] hawkthorne: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:03 +0000
-Message-ID: <106625.patch.623d470263a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/62] hhvm: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:04 +0000
+Message-ID: <106625.patch.f6dac4c3ce90@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/623d470263a73825eed9ef38a5c033d9a0f14a97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/f6dac4c3ce90678b49d86cd8707aecd58c15df10
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit b5ad5c3d809a99a047af47e6bea7c9888d28645f by Robin Gloster on 2017-03-30 (commited on 2017-03-30)
+It was marked in commit f23c7658271e83d3ba903c8bd9655737ee959b39 by Vincent Laporte on 2018-08-29 (commited on 2018-08-29)
 ---
- pkgs/games/hawkthorne/default.nix    | 39 ----------------------------
- pkgs/games/hawkthorne/makefile.patch | 33 -----------------------
- pkgs/top-level/all-packages.nix      |  2 --
- 3 files changed, 74 deletions(-)
- delete mode 100644 pkgs/games/hawkthorne/default.nix
- delete mode 100644 pkgs/games/hawkthorne/makefile.patch
+ pkgs/development/compilers/hhvm/default.nix   | 68 -------------------
+ .../hhvm/flexible-array-members-gcc6.patch    | 20 ------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 90 deletions(-)
+ delete mode 100644 pkgs/development/compilers/hhvm/default.nix
+ delete mode 100644 pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
 
-diff --git a/pkgs/games/hawkthorne/default.nix b/pkgs/games/hawkthorne/default.nix
+diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
 deleted file mode 100644
-index 819845309927..000000000000
---- a/pkgs/games/hawkthorne/default.nix
+index 08ba9e468147..000000000000
+--- a/pkgs/development/compilers/hhvm/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
--{ fetchgit, stdenv, love, curl, zip }:
+@@ -1,68 +0,0 @@
+-{ stdenv, fetchgit, cmake, pkgconfig, boost, libunwind, libmemcached
+-, pcre, libevent, gd, curl, libxml2, icu, flex, bison, openssl, zlib, php
+-, expat, libcap, oniguruma, libdwarf, libmcrypt, tbb, gperftools, glog, libkrb5
+-, bzip2, openldap, readline, libelf, uwimap, binutils, cyrus_sasl, pam, libpng
+-, libxslt, freetype, gdb, git, perl, libmysqlclient, gmp, libyaml, libedit
+-, libvpx, imagemagick, fribidi, gperf, which, ocamlPackages
+-}:
 -
--stdenv.mkDerivation {
--  version = "0.12.1";
--  pname = "hawkthorne";
+-stdenv.mkDerivation rec {
+-  pname = "hhvm";
+-  version = "3.23.2";
 -
+-  # use git version since we need submodules
 -  src = fetchgit {
--    url = "https://github.com/hawkthorne/hawkthorne-journey.git";
--    rev = "610b9b3907b2a1b21da2ae926e4c7c4c9e19959b";
--    sha256 = "013smhdf9sh91153fpk2bwhhnpg6pn7kfrpw77jmf0v48i3q44h2";
+-    url    = "https://github.com/facebook/hhvm.git";
+-    rev    = "HHVM-${version}";
+-    sha256 = "1nic49j8nghx82lgvz0b95r78sqz46qaaqv4nx48p8yrj9ysnd7i";
+-    fetchSubmodules = true;
 -  };
 -
--  buildInputs = [
--    love curl zip
--  ];
+-  buildInputs =
+-    [ cmake pkgconfig boost libunwind libmysqlclient libmemcached pcre gdb git perl
+-      libevent gd curl libxml2 icu flex bison openssl zlib php expat libcap
+-      oniguruma libdwarf libmcrypt tbb gperftools bzip2 openldap readline
+-      libelf uwimap binutils cyrus_sasl pam glog libpng libxslt libkrb5
+-      gmp libyaml libedit libvpx imagemagick fribidi gperf which
+-      ocamlPackages.ocaml ocamlPackages.ocamlbuild
+-    ];
 -
 -  patches = [
--    ./makefile.patch
+-    ./flexible-array-members-gcc6.patch
 -  ];
 -
 -  enableParallelBuilding = true;
+-  dontUseCmakeBuildDir = true;
+-  NIX_LDFLAGS = "-lpam -L${pam}/lib";
+-
+-  # work around broken build system
+-  NIX_CFLAGS_COMPILE = "-I${freetype.dev}/include/freetype2";
+-
+-  # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+-  # (setting it to an absolute path causes include files to go to $out/$out/include,
+-  #  because the absolute path is interpreted with root at $out).
+-  cmakeFlags = [ "-DCMAKE_INSTALL_INCLUDEDIR=include" ];
+-
+-  prePatch = ''
+-    substituteInPlace ./configure \
+-      --replace "/usr/bin/env bash" ${stdenv.shell}
+-    substituteInPlace ./third-party/ocaml/CMakeLists.txt \
+-      --replace "/bin/bash" ${stdenv.shell}
+-    perl -pi -e 's/([ \t(])(isnan|isinf)\(/$1std::$2(/g' \
+-      hphp/runtime/base/*.cpp \
+-      hphp/runtime/ext/std/*.cpp \
+-      hphp/runtime/ext_zend_compat/php-src/main/*.cpp \
+-      hphp/runtime/ext_zend_compat/php-src/main/*.h
+-    sed '1i#include <functional>' -i third-party/mcrouter/src/mcrouter/lib/cycles/Cycles.h
+-    patchShebangs .
+-  '';
 -
 -  meta = {
--    description = "Journey to the Center of Hawkthorne - A fan-made retro-style game based on the show Community";
--    longDescription = ''
--      Journey to the Center of Hawkthorne is an open source game written in Love2D.
--      It's based on the show Community, starring Jim Rash and Joel McHale as
--      the primary will-they-or-won't-they relationship.
--
--      This game has been entirely developed by fans of the show, who were inspired
--      to bring to life the video game used to determine the winner of Pierce
--      Hawthorne's inheritance.
--    '';
--    homepage = "https://www.reddit.com/r/hawkthorne";
--    license = stdenv.lib.licenses.mit;
--    maintainers = with stdenv.lib.maintainers; [ campadrenalin ];
--    broken = true;
+-    description = "High-performance JIT compiler for PHP/Hack";
+-    homepage    = "https://hhvm.com";
+-    license     = "PHP/Zend";
+-    platforms   = [ "x86_64-linux" ];
+-    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
+-    broken = true; # Since 2018-04-21, see https://hydra.nixos.org/build/73059373
 -  };
 -}
-diff --git a/pkgs/games/hawkthorne/makefile.patch b/pkgs/games/hawkthorne/makefile.patch
+diff --git a/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch b/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
 deleted file mode 100644
-index 16a79683149d..000000000000
---- a/pkgs/games/hawkthorne/makefile.patch
+index 61b6e5e8d8c3..000000000000
+--- a/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
 +++ /dev/null
-@@ -1,33 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 55eb817..f3406aa 100644
----- a/Makefile
--+++ b/Makefile
--@@ -18,10 +18,14 @@ endif
+@@ -1,20 +0,0 @@
+-diff --git a/third-party/re2/src/re2/dfa.cc b/third-party/re2/src/re2/dfa.cc
+-index 483f678..3aa3610 100644
+---- a/third-party/re2/src/re2/dfa.cc
+-+++ b/third-party/re2/src/re2/dfa.cc
+-@@ -101,8 +101,13 @@ class DFA {
+-     uint flag_;         // Empty string bitfield flags in effect on the way
+-                         // into this state, along with kFlagMatch if this
+-                         // is a matching state.
+--    std::atomic<State*> next_[];    // Outgoing arrows from State,
+--                        // one per input byte class
+-+// Work around the bug affecting flexible array members in GCC 6.1 and 6.2.
+-+// (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70932)
+-+#if !defined(__clang__) && defined(__GNUC__) && __GNUC__ == 6 && __GNUC_MINOR__ >= 1
+-+    std::atomic<State*> next_[0];   // Outgoing arrows from State, one per input byte class
+-+#else
+-+    std::atomic<State*> next_[];    // Outgoing arrows from State, one per input byte class
+-+#endif
+-   };
 -
-- tilemaps := $(patsubst %.tmx,%.lua,$(wildcard src/maps/*.tmx))
--
---maps: $(tilemaps)
---
-- love: build/hawkthorne.love
--
--+shebang: build/hawkthorne.love
--+	cat <(echo '#!/usr/bin/env love') build/hawkthorne.love > build/hawkthorne
--+	chmod +x build/hawkthorne
--+
--+maps: $(tilemaps)
--+
-- build/hawkthorne.love: $(tilemaps) src/*
-- 	mkdir -p build
-- 	cd src && zip --symlinks -q -r ../build/hawkthorne.love . -x ".*" \
--@@ -30,6 +34,12 @@ build/hawkthorne.love: $(tilemaps) src/*
-- run: $(tilemaps) $(LOVE)
-- 	$(LOVE) src
--
--+check: test
--+
--+install: shebang
--+	mkdir -p $(out)/bin
--+	cp build/hawkthorne $(out)/bin
--+
-- src/maps/%.lua: src/maps/%.tmx bin/tmx2lua
-- 	bin/tmx2lua $<
+-   enum {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6086e3f77035..1add8183e2ad 100644
+index 1add8183e2ad..1f8ec0f5e773 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25649,8 +25649,6 @@ in
+@@ -9414,8 +9414,6 @@ in
+   haxePackages = recurseIntoAttrs (callPackage ./haxe-packages.nix { });
+   inherit (haxePackages) hxcpp;
  
-   harmonist = callPackage ../games/harmonist { };
- 
--  hawkthorne = callPackage ../games/hawkthorne { love = love_0_9; };
+-  hhvm = callPackage ../development/compilers/hhvm { };
 -
-   hedgewars = libsForQt514.callPackage ../games/hedgewars {
-     inherit (haskellPackages) ghcWithPackages;
-   };
+   hop = callPackage ../development/compilers/hop { };
+ 
+   falcon = callPackage ../development/interpreters/falcon { };
