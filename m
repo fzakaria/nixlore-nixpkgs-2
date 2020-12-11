@@ -1,50 +1,31 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libhandy_1: init at 1.0.2 (backport)
-Date: Fri, 11 Dec 2020 20:51:05 +0000
-Message-ID: <106680.c743420615@nixpkgs.nixlore.dev>
-In-Reply-To: <106680@nixpkgs.nixlore.dev>
-References: <106680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijul: 1.0.0-alpha.17 -> 1.0.0-alpha.21
+Date: Fri, 11 Dec 2020 20:59:25 +0000
+Message-ID: <106683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106680#issuecomment-743420615
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106683
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  32 packages built:
+###### Things done
 
-- adapta-gtk-theme
-- calls
-- chrome-gnome-shell
-- contrast
-- epiphany
-- fractal
-- gnome-podcasts
-- gnome3.bijiben
-- gnome3.geary
-- gnome3.gnome-calendar
-- gnome3.gnome-clocks
-- gnome3.gnome-contacts
-- gnome3.gnome-control-center
-- gnome3.gnome-session
-- gnome3.gnome-shell
-- gnome3.gnome-terminal
-- gnome3.gnome-tweak-tool
-- gnome3.pomodoro
-- gnome3.seahorse
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- libhandy
-- libhandy_0
-- newsflash
-- pantheon.appcenter
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- shortwave
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106683
+base-commit: a7b60e6bdfb578404be012b0f2296fb49c3b93a6
