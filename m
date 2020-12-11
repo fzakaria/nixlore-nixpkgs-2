@@ -1,35 +1,37 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: 2.36 -> 2.36.1
-Date: Fri, 11 Dec 2020 03:42:48 +0000
-Message-ID: <106626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: 2.36 -> 2.36.1
+Date: Fri, 11 Dec 2020 03:42:49 +0000
+Message-ID: <106626.patch.244cdae98041@nixpkgs.nixlore.dev>
+In-Reply-To: <106626@nixpkgs.nixlore.dev>
+References: <106626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106626/commits/244cdae9804120db28c70e4c49e069216d6f6d04
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.36/v2.36.1-ReleaseNotes
-
-cc @grahamc since you recently renamed this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106626
-base-commit: b583611cec83bfd1f1cc3a87285d785af0d2b8b0
+ pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index ac6ad8a4bb76..4f8f7cae7f8a 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "util-linux";
+-  version = "2.36";
++  version = "2.36.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1cg0m4psswg71v6wrqc2bngcw20fsp01vbijxdzvdf8kxdkiqjwy";
++    sha256 = "1vbyydl1b13lx73di4bhc4br9ih24hcqv7bky0kyrn1c2x1c5yh9";
+   };
+ 
+   patches = [
