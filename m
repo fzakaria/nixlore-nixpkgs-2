@@ -1,15 +1,17 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/locate: Fix sshfs exclusion
-Date: Thu, 10 Dec 2020 21:01:52 +0000
-Message-ID: <104727.c742796790@nixpkgs.nixlore.dev>
-In-Reply-To: <104727@nixpkgs.nixlore.dev>
-References: <104727@nixpkgs.nixlore.dev>
+Subject: Re: AppImage fails with fSpy
+Date: Fri, 11 Dec 2020 03:29:04 +0000
+Message-ID: <104614.c742942795@nixpkgs.nixlore.dev>
+In-Reply-To: <104614@nixpkgs.nixlore.dev>
+References: <104614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104727#issuecomment-742796790
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104614#issuecomment-742942795
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/tests/all-tests.nix entry added.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cant-run-an-appimage-app/10443/1
