@@ -1,33 +1,36 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpsbabel: 1.6.0 -> 1.7.0
-Date: Fri, 11 Dec 2020 23:43:16 +0000
-Message-ID: <106693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpsbabel: use `libsForQt5`
+Date: Fri, 11 Dec 2020 23:43:17 +0000
+Message-ID: <106693.patch.3b8c7da94166@nixpkgs.nixlore.dev>
+In-Reply-To: <106693@nixpkgs.nixlore.dev>
+References: <106693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106693/commits/3b8c7da94166e56be081a98585226cf0604664e0
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Switch to `libsForQt5` for  #104474.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106693
-base-commit: 8f546be8e2a474f4124c20a12e9bddd3e9977752
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce0db353bc8d..dcadb0ab14b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21740,11 +21740,11 @@ in
+ 
+   gosmore = callPackage ../applications/misc/gosmore { };
+ 
+-  gpsbabel = libsForQt514.callPackage ../applications/misc/gpsbabel {
++  gpsbabel = libsForQt5.callPackage ../applications/misc/gpsbabel {
+     inherit (darwin) IOKit;
+   };
+ 
+-  gpsbabel-gui = libsForQt514.callPackage ../applications/misc/gpsbabel/gui.nix { };
++  gpsbabel-gui = libsForQt5.callPackage ../applications/misc/gpsbabel/gui.nix { };
+ 
+   gpscorrelate = callPackage ../applications/misc/gpscorrelate { };
+ 
