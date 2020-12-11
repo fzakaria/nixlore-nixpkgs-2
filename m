@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages_10: cross-compilation support
-Date: Wed, 09 Dec 2020 00:15:14 +0000
-Message-ID: <100574.rc538906702@nixpkgs.nixlore.dev>
-In-Reply-To: <100574.patch.a9f3aa88d7f7@nixpkgs.nixlore.dev>
-References: <100574@nixpkgs.nixlore.dev> <100574.patch.a9f3aa88d7f7@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2020 02:53:24 +0000
+Message-ID: <100574.rc540652158@nixpkgs.nixlore.dev>
+In-Reply-To: <100574.rc538906702@nixpkgs.nixlore.dev>
+References: <100574@nixpkgs.nixlore.dev> <100574.rc538906702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100574#discussion_r538906702
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100574#discussion_r540652158
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,12 @@ Content-Transfer-Encoding: 8bit
 > +        nativeCC = pkgsBuildBuild.stdenv.cc;
 > +        nativeBintools = nativeCC.bintools.bintools;
 
-Did you mean to use the unwrapped tools?
+I needed the tools that provide `ar`, `strip` and `ranlib`. The wrapped tools only provide the tools that are actually wrapped:
+```
+$ ls $(nix-build --no-out-link -A stdenv.cc.bintools)/bin
+as  ld  ld.bfd  ld.gold
+
+$ ls $(nix-build --no-out-link -A stdenv.cc.bintools.bintools)/bin
+addr2line  as       dwp      gprof  ld.bfd   nm       objdump  readelf  strings
+ar         c++filt  elfedit  ld     ld.gold  objcopy  ranlib   size     strip
+```
