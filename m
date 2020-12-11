@@ -1,81 +1,90 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/62] pants: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:36 +0000
-Message-ID: <106625.patch.783babd3ff3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/62] pbpst: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:37 +0000
+Message-ID: <106625.patch.726f1553e5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/783babd3ff3a781aa3a10f45ea95da0be0c602bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/726f1553e5f4546b9681ef4a2eb8ff0a4915379a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 9dc262c65964f481fe22b2651f5a2e79072c6a90 by Frederik Rietdijk on 2019-02-16 (commited on 2019-02-17)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- .../tools/build-managers/pants/default.nix    | 41 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 43 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/pants/default.nix
+ pkgs/applications/misc/pbpst/default.nix | 50 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 2 files changed, 52 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pbpst/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/pants/default.nix b/pkgs/development/tools/build-managers/pants/default.nix
+diff --git a/pkgs/applications/misc/pbpst/default.nix b/pkgs/applications/misc/pbpst/default.nix
 deleted file mode 100644
-index 9757d8cda8d1..000000000000
---- a/pkgs/development/tools/build-managers/pants/default.nix
+index c1fd6c5d7cb8..000000000000
+--- a/pkgs/applications/misc/pbpst/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ stdenv, pythonPackages }:
+@@ -1,50 +0,0 @@
+-{ llvmPackages, stdenv, fetchFromGitHub
+-, python36Packages, which, pkgconfig, curl, git, gettext, jansson
 -
--with stdenv.lib;
--with pythonPackages;
+-# Optional overrides
+-, maxFileSize ? 64 # in MB
+-, provider ? "https://ptpb.pw/"
+-}:
 -
--buildPythonApplication rec {
--  pname = "pantsbuild.pants";
--  version = "1.7.0";
+-llvmPackages.stdenv.mkDerivation rec {
+-  version = "unstable-2018-01-11";
+-  name = "pbpst-${version}";
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1d7ff1383287c8e72f2c9855cfef982d362274a64e2707a93c070f988ba80a37";
+-  src = fetchFromGitHub {
+-    owner = "HalosGhost";
+-    repo = "pbpst";
+-    rev = "ecbe08a0b72a6e4212f09fc6cf52a73506992346";
+-    sha256 = "0dwhmw1dg4hg75nlvk5kmvv3slz2n3b9x65q4ig16agwqfsp4mdm";
 -  };
 -
--  # No tests
--  doCheck = false;
+-  nativeBuildInputs = [
+-    python36Packages.sphinx
+-    which
+-    pkgconfig
+-    curl
+-    git
+-    gettext
+-  ];
+-  buildInputs = [ curl jansson ];
 -
--  prePatch = ''
--    sed -E -i "s/'([[:alnum:].-]+)[=><][[:digit:]=><.,]*'/'\\1'/g" setup.py
--    substituteInPlace setup.py --replace "requests[security]<2.19,>=2.5.0" "requests[security]<2.22,>=2.5.0"
+-  patchPhase = ''
+-    patchShebangs ./configure
+-
+-    # Remove hardcoded check for libs in /usr/lib/
+-    sed -e '64,67d' -i ./configure
 -  '';
 -
--  # Unnecessary, and causes some really weird behavior around .class files, which
--  # this package bundles. See https://github.com/NixOS/nixpkgs/issues/22520.
--  dontStrip = true;
--
--  propagatedBuildInputs = [
--    twitter-common-collections setproctitle ansicolors packaging pathspec
--    scandir twitter-common-dirutil psutil requests pystache pex docutils
--    markdown pygments twitter-common-confluence fasteners pywatchman
--    futures cffi subprocess32 contextlib2 faulthandler pyopenssl wheel
+-  configureFlags = [
+-    "--file-max=${toString (maxFileSize * 1024 * 1024)}" # convert to bytes
+-    "--provider=${provider}"
 -  ];
 -
--  meta = {
--    description = "A build system for software projects in a variety of languages";
--    homepage    = "https://www.pantsbuild.org/";
--    license     = licenses.asl20;
--    maintainers = with maintainers; [ copumpkin ];
+-  meta = with stdenv.lib; {
+-    description = "A command-line libcurl C client for pb deployments";
+-    inherit (src.meta) homepage;
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ tmplt ];
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f86658fb5c83..1d1fb74e1518 100644
+index 1d1fb74e1518..d4b78f6ec84f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11776,8 +11776,6 @@ in
+@@ -2512,8 +2512,6 @@ in
  
-   panopticon = callPackage ../development/tools/analysis/panopticon {};
+   pbgopy = callPackage ../tools/text/pbgopy { };
  
--  pants = callPackage ../development/tools/build-managers/pants {};
+-  pbpst = callPackage ../applications/misc/pbpst { };
 -
-   parinfer-rust = callPackage ../development/tools/parinfer-rust {};
+   pbzx = callPackage ../tools/compression/pbzx { };
  
-   parse-cli-bin = callPackage ../development/tools/parse-cli-bin { };
+   persepolis = python3Packages.callPackage ../tools/networking/persepolis {
