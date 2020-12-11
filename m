@@ -1,19 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.2.1 -> 3.3.1
-Date: Fri, 11 Dec 2020 17:27:24 +0000
-Message-ID: <106549.r550331288@nixpkgs.nixlore.dev>
-In-Reply-To: <106549@nixpkgs.nixlore.dev>
-References: <106549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.73.0 -> 7.74.0
+Date: Fri, 11 Dec 2020 17:30:59 +0000
+Message-ID: <106452.merged.1607707859@nixpkgs.nixlore.dev>
+In-Reply-To: <106452@nixpkgs.nixlore.dev>
+References: <106452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106549#pullrequestreview-550331288
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106452
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I rebuilt my personal system with this.
-
-Reviewed-by: TredwellGit <TredwellGit@users.noreply.github.com>
+Merged into staging as 4c5d46c1f2f2f2028b5dcf37da751ad574dbbe04.
