@@ -1,111 +1,98 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/62] betaflight: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:50 +0000
-Message-ID: <106625.patch.0465de645ce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/62] bitkeeper: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:51 +0000
+Message-ID: <106625.patch.4cc41bb04014@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/0465de645ce91eab0925136b41ac1f5bf40a9ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/4cc41bb040146ceccf365a0125294c5b852367bc
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit e04772230b0c02819d52fac6fc7be8938d2f8314 by Franz Pletz on 2017-08-27 (commited on 2017-08-28)
 ---
- .../misc/stm32/betaflight/default.nix         | 68 -------------------
- pkgs/top-level/all-packages.nix               |  5 --
- 2 files changed, 73 deletions(-)
- delete mode 100644 pkgs/development/misc/stm32/betaflight/default.nix
+ .../version-management/bitkeeper/default.nix  | 56 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 2 files changed, 60 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/bitkeeper/default.nix
 
-diff --git a/pkgs/development/misc/stm32/betaflight/default.nix b/pkgs/development/misc/stm32/betaflight/default.nix
+diff --git a/pkgs/applications/version-management/bitkeeper/default.nix b/pkgs/applications/version-management/bitkeeper/default.nix
 deleted file mode 100644
-index dee5f51b290d..000000000000
---- a/pkgs/development/misc/stm32/betaflight/default.nix
+index 78f62ebcf25c..000000000000
+--- a/pkgs/applications/version-management/bitkeeper/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
--{ stdenv, fetchFromGitHub
--, gcc-arm-embedded, binutils-arm-embedded, python2
--, skipTargets ? [
--  # These targets do not build, for the reasons listed, along with the last version checked.
--  # Probably all of the issues with these targets need to be addressed upstream.
--  "AG3X"       # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
--  "ALIENWHOOP" # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
--  "FURYF3"     # 3.4.0-rc4: flash region overflow
--  "OMNINXT"    # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
--]}:
+@@ -1,56 +0,0 @@
+-{ stdenv, fetchurl, perl, gperf, bison, groff
+-, pkgconfig, libXft, pcre
+-, libtomcrypt, libtommath, lz4 }:
 -
--let
+-stdenv.mkDerivation rec {
+-  pname = "bitkeeper";
+-  version = "7.3.1ce";
 -
--  version = "3.4.0-rc4";
--
--in stdenv.mkDerivation rec {
--
--  pname = "betaflight";
--  inherit version;
--
--  src = fetchFromGitHub {
--    owner = "betaflight";
--    repo = "betaflight";
--    rev = "8e9e7574481b1abba9354b24f41eb31054943785"; # Always use a commit id here!
--    sha256 = "1wyp23p876xbfi9z6gm4xn1nwss3myvrjjjq9pd3s0vf5gkclkg5";
+-  src = fetchurl {
+-    url = "https://www.bitkeeper.org/downloads/${version}/bk-${version}.src.tar.gz";
+-    sha256 = "0l6jwvcg4s1q00vb01hdv58jgv03l8x5mhjl73cwgfiff80zx147";
 -  };
 -
--  nativeBuildInputs = [
--    gcc-arm-embedded binutils-arm-embedded
--    python2
--  ];
--
--  postPatch = ''
--    sed -ri "s/REVISION.*=.*git log.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
--    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
--
--    substituteInPlace Makefile \
--      --replace "--specs=nano.specs" ""
--  '';
+-  hardeningDisable = [ "fortify" ];
 -
 -  enableParallelBuilding = true;
 -
--  preBuild = ''
--    buildFlagsArray=(
--      "NOBUILD_TARGETS=${toString skipTargets}"
--      "GCC_REQUIRED_VERSION=$(arm-none-eabi-gcc -dumpversion)"
--      all
--    )
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [
+-    perl gperf bison groff libXft
+-    pcre libtomcrypt libtommath lz4
+-  ];
+-
+-  postPatch = ''
+-        substituteInPlace port/unix_platform.sh \
+-                --replace /bin/rm rm
+-        substituteInPlace ./undo.c \
+-                --replace /bin/cat cat
+-  '';
+-
+-  sourceRoot = "bk-${version}/src";
+-  buildPhase = ''
+-    make -j6 V=1 p
+-    make image
 -  '';
 -
 -  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp obj/*.hex $out
--
--    runHook postInstall
+-    ./utils/bk-* $out/bitkeeper
+-    mkdir -p $out/bin
+-    $out/bitkeeper/bk links $out/bin
+-    chmod g-w $out
 -  '';
 -
--  meta = with stdenv.lib; {
--    description = "Flight controller software (firmware) used to fly multi-rotor craft and fixed wing craft";
--    homepage = "https://github.com/betaflight/betaflight";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ elitak ];
--    broken = true;
+-  meta = {
+-    description     = "A distributed version control system";
+-    longDescription = ''
+-      BitKeeper is a fast, enterprise-ready, distributed SCM that
+-      scales up to very large projects and down to tiny ones.
+-    '';
+-    homepage    = "https://www.bitkeeper.org/";
+-    license     = stdenv.lib.licenses.asl20;
+-    platforms   = stdenv.lib.platforms.linux;
+-    maintainers = with stdenv.lib.maintainers; [ wscott thoughtpolice ];
+-    broken      = true; # seems to fail on recent glibc versions
 -  };
--
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 849e55bf52da..693e64239788 100644
+index 693e64239788..e1c8b9f5d5d1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10809,11 +10809,6 @@ in
+@@ -20424,10 +20424,6 @@ in
+     glew = glew110;
+   };
  
-   avr8burnomat = callPackage ../development/misc/avr8-burn-omat { };
- 
--  betaflight = callPackage ../development/misc/stm32/betaflight {
--    gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
--    binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+-  bitkeeper = callPackage ../applications/version-management/bitkeeper {
+-    gperf = gperf_3_0;
 -  };
 -
-   sourceFromHead = callPackage ../build-support/source-from-head-fun.nix {};
+   bitlbee = callPackage ../applications/networking/instant-messengers/bitlbee { };
+   bitlbee-plugins = callPackage ../applications/networking/instant-messengers/bitlbee/plugins.nix { };
  
-   jruby = callPackage ../development/interpreters/jruby { };
