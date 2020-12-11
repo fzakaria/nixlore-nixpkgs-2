@@ -1,29 +1,37 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnutar: reproducible by default?
-Date: Fri, 11 Dec 2020 09:26:40 +0000
-Message-ID: <106643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libseccomp: make pythonsrc reproducible
+Date: Fri, 11 Dec 2020 09:28:53 +0000
+Message-ID: <106644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106644
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a number of places where we pass options to gnutar to make the output reproducible:
+###### Motivation for this change
 
-* NixOS system tarball
-* bazel packages
-* docker tools
-* kernel headers
-* bootstrap tools
-* python setuptools sdist
+makes the pythonsrc reproducible by making the file date and
+ordering static.
 
-Perhaps we should consider adding a setuphook to gnutar to make this the default behavior:
+A more general solution to this problem has been proposed in
+https://github.com/NixOS/nixpkgs/issues/106643
 
-    TAR_OPTIONS="--mtime="@$SOURCE_DATE_EPOCH" --sort=name ${TAR_OPTIONS:-}"
+###### Things done
 
-(as discussed in https://github.com/NixOS/nixpkgs/pull/105680)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106643
+GitHub: https://github.com/NixOS/nixpkgs/pull/106644
+base-commit: cd8b36411a930e3824f7b7746f317b42d364ad3a
