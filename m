@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spdlog: use nixpkgs' fmt instead of bundled one
-Date: Fri, 11 Dec 2020 15:58:50 +0000
-Message-ID: <106480.c743276897@nixpkgs.nixlore.dev>
-In-Reply-To: <106480@nixpkgs.nixlore.dev>
-References: <106480@nixpkgs.nixlore.dev>
+Subject: Re: Steam games fail to start with "Couldn't find matching GLX visual"
+Date: Fri, 11 Dec 2020 16:08:26 +0000
+Message-ID: <106503.c743281894@nixpkgs.nixlore.dev>
+In-Reply-To: <106503@nixpkgs.nixlore.dev>
+References: <106503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106480#issuecomment-743276897
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106503#issuecomment-743281894
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Mic92, I disagree. `lizardfs` seems to be related to old `fmt` API references, that aren't in the newer, non-bundled version:
->
-> See error from above, shortened for readability
->
-> > ```
-> > /nix/store/...-glibc-2.32-dev/include/bits/string_fortified.h:34: undefined reference to `fmt::v7::detail::basic_data<void>::digits'
-> > /nix/store/...-binutils-2.31.1/bin/ld: CMakeFiles/lizardfs.dir/file_info.cc.o:/nix/store/...-glibc-2.32-dev/include/bits/string_fortified.h:34: more undefined references to `fmt::v7::detail::basic_data<void>::digits' follow
-> > ```
-oh sorry, do you have an idea how this can be fixed?
+A better fix is to right-click on the game, go to properties, and put
+`LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/run/opengl-driver-32/lib" %command%` in the launch options.
+Its a steam issue since it only started to happen to me when steam updated and not with any system updates.
