@@ -1,32 +1,26 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] anki-bin: force x11
-Date: Fri, 11 Dec 2020 08:10:37 +0000
-Message-ID: <106638.patch.847b317a95f1@nixpkgs.nixlore.dev>
-In-Reply-To: <106638@nixpkgs.nixlore.dev>
-References: <106638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Haskell shell completion
+Date: Fri, 11 Dec 2020 08:13:44 +0000
+Message-ID: <106591.rc540764195@nixpkgs.nixlore.dev>
+In-Reply-To: <106591.rc540631174@nixpkgs.nixlore.dev>
+References: <106591@nixpkgs.nixlore.dev> <106591.rc540631174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638/commits/847b317a95f13572146fbdc43067a5abd8dcc3a6
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591#discussion_r540764195
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Vika <vika@fireburn.ru>
----
- pkgs/games/anki/bin.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+> @@ -414,13 +414,13 @@ rec {
+>    */
+>    generateOptparseApplicativeCompletion = exeName: pkg: overrideCabal pkg (drv: {
+>      postInstall = (drv.postInstall or "") + ''
+> -      bashCompDir="$out/share/bash-completion/completions"
+> -      zshCompDir="$out/share/zsh/vendor-completions"
+> -      fishCompDir="$out/share/fish/vendor_completions.d"
+> +      bashCompDir="''${!outputBin}/share/bash-completion/completions"
 
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 043a9e040dba..1a642c90d2ec 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -38,6 +38,8 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
-   name = "anki";
- 
-   runScript = writeShellScript "anki-wrapper.sh" ''
-+    # Wayland support is broken, disable via ENV variable
-+    export QT_QPA_PLATFORM=xcb
-     exec ${unpacked}/bin/anki
-   '';
- 
+`$outputBin` [is `"bin"` or `"out"`](https://nixos.org/manual/nixpkgs/stable/#multiple-output-file-type-groups).
+`${!x}` is a double lookup of `x`, so `${!outputBin}` evaluates to either `$bin` or `$out`.
