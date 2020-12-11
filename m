@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
-Date: Fri, 11 Dec 2020 08:43:21 +0000
-Message-ID: <106546.c743058292@nixpkgs.nixlore.dev>
-In-Reply-To: <106546@nixpkgs.nixlore.dev>
-References: <106546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: 2.1.2 -> 2.1.3
+Date: Fri, 11 Dec 2020 08:53:53 +0000
+Message-ID: <106433.c743062892@nixpkgs.nixlore.dev>
+In-Reply-To: <106433@nixpkgs.nixlore.dev>
+References: <106433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#issuecomment-743058292
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106433#issuecomment-743062892
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So if I understand correctly the binary itself during normal use doesn't require it but it's the module which starts the daemon that then points to the cni-plugins dir?
+> > That's a failure with an upstream dependency (smesh) unrelated to this PR AFAICS.
+> 
+> Can you mark it broken on darwin?
 
-Neither will work at all without the module or the user doing manual setup. Besides `cni-plugins` they require config files hardcoded to `etc/containers`.
+I'm pretty sure this problem already exists on master, right? Since it is unrelated to this PR I'd prefer not to mark it broken on this PR. That said, perhaps we can do even better: #106641 (tested compiling with clang on linux, I don't have a darwin machine)
