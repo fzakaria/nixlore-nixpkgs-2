@@ -1,19 +1,17 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME Combination of rate limit and "account not registered"
-Date: Fri, 11 Dec 2020 22:38:25 +0000
-Message-ID: <106565.c743463672@nixpkgs.nixlore.dev>
-In-Reply-To: <106565@nixpkgs.nixlore.dev>
-References: <106565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: Fix wait_for_window() when X is running as non-root
+Date: Fri, 11 Dec 2020 22:40:20 +0000
+Message-ID: <106686.c743464347@nixpkgs.nixlore.dev>
+In-Reply-To: <106686@nixpkgs.nixlore.dev>
+References: <106686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106565#issuecomment-743463672
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106686#issuecomment-743464347
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah the account limit (of 5) persists for 24 hours or a week, I can't remember which right now.
+Ok, it's fixed now.  I switched from sddm to lightdm as the representative for `XAUTHORITY=/home/alice/.Xauthority`.
 
-3 hours, so not the biggest issue :)
-
-@m1cr0man Now I understand what's going wrong! Maybe you want a `.target` for the account creation, separate from the cert generation?
+sddm seems to have some unrelated problem on master where it stops the session before it finishes starting up.  I don't want to block this wait_for_window() fix on figuring out what's wrong with sddm at the moment.
