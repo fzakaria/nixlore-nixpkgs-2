@@ -1,21 +1,19 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox won't let me install add-ons. Now what?
-Date: Fri, 11 Dec 2020 11:27:58 +0000
-Message-ID: <105987.c743140079@nixpkgs.nixlore.dev>
-In-Reply-To: <105987@nixpkgs.nixlore.dev>
-References: <105987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-copy-id: init at 8.4p1
+Date: Fri, 11 Dec 2020 11:43:58 +0000
+Message-ID: <105896.c743147006@nixpkgs.nixlore.dev>
+In-Reply-To: <105896@nixpkgs.nixlore.dev>
+References: <105896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-743140079
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105896#issuecomment-743147006
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest, the whole process is just plain wrong and #91724 should be reverted.
+macOS doesn't come preinstalled with ssh-copy-id so people install it through package managers.  For what it's worth, it ranks 271 on the list of popular packages in Homebrew so it's a somewhat popular package on macOS [1].
 
-Extensions are managed in profiles. Each user can have multiple profiles for multiple purposes and those profiles have different add-ons that are required/wanted. Just because the regular user only uses firefox with one profile, does not mean that this is the default for everyone.
+On the other hand, for the alias approach to work, the nix profile path would have to come after `/usr/bin` which I believe is uncommon as it's not the default. I think it's best if people could install ssh-copy-id directly.
 
-So this whole change was breaking, broke working configurations, caused users to use settings on machines that are not managed by nixos. I think this is what a lessons learned should be for and in the future the approvers of a PR for a complex application like firefox should really consider the impact of those changes before pushing them.
-
-If you have an application that has a built in support for handling different profiles and you submit a change that will affect all of the profiles and those profiles even might be synced as well, this is probably a bad idea.
+[1]: https://formulae.brew.sh/analytics/install-on-request/365d/
