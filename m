@@ -1,91 +1,180 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/62] tlspool: drop after its dependency gnutls-kdh has been marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:01 +0000
-Message-ID: <106625.patch.0d7f5ffcc538@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/62] gtkmathview: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:02 +0000
+Message-ID: <106625.patch.9f4117d1f22b@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/0d7f5ffcc53887fc4b7ed06499fe75884b9ad399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/9f4117d1f22bf556af2daf9bcbdbce72a639b57e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was marked in commit 43a8ce0f5eebf351d720612d22c207dc6eb3404a by Kirill Boltaev on 2016-09-12 (commited on 2016-09-12)
 ---
- pkgs/tools/networking/tlspool/default.nix | 52 -----------------------
- pkgs/top-level/all-packages.nix           |  2 -
- 2 files changed, 54 deletions(-)
- delete mode 100644 pkgs/tools/networking/tlspool/default.nix
+ .../libraries/gtkmathview/default.nix         | 29 --------
+ .../gtkmathview/gcc-4.3-build-fixes.patch     | 74 -------------------
+ .../gtkmathview/gcc-4.4-build-fixes.patch     | 21 ------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 126 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gtkmathview/default.nix
+ delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+ delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
 
-diff --git a/pkgs/tools/networking/tlspool/default.nix b/pkgs/tools/networking/tlspool/default.nix
+diff --git a/pkgs/development/libraries/gtkmathview/default.nix b/pkgs/development/libraries/gtkmathview/default.nix
 deleted file mode 100644
-index c91c703f28fb..000000000000
---- a/pkgs/tools/networking/tlspool/default.nix
+index 0c72f8501cc2..000000000000
+--- a/pkgs/development/libraries/gtkmathview/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
--{ stdenv, fetchFromGitHub
--, cmake, pkgconfig, arpa2cm
--, openldap, p11-kit, unbound, libtasn1, db, openssl, quickder, libkrb5, ldns, gnutls-kdh
--, softhsm
--}:
+@@ -1,29 +0,0 @@
+-{stdenv, fetchurl, pkgconfig, gtk2, t1lib, glib, libxml2, popt, gmetadom ? null }:
 -
 -let
--  pname = "tlspool";
--  version = "20180227";
+-  pname = "gtkmathview";
+-  version = "0.8.0";
 -in
 -
 -stdenv.mkDerivation {
 -  name = "${pname}-${version}";
--  src = fetchFromGitHub {
--    owner = "arpa2";
--    repo = "tlspool";
--    rev = "b4459637d71c7602e94d455e23c74f3973b9cf30";
--    sha256 = "0x78f2bdsiglwicwn3injm5ysfjlfa0yzdpnc0r3iw4z0n89rj2r";
+-
+-  src = fetchurl {
+-    url = "http://helm.cs.unibo.it/mml-widget/sources/${pname}-${version}.tar.gz";
+-    sha256 = "0hwcamf5fi35frg7q6kgisc9v0prqbhsplb2gl55cg3av9sh3hqx";
 -  };
 -
--  nativeBuildInputs = [
--    cmake pkgconfig arpa2cm
--  ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ t1lib glib gmetadom libxml2 popt];
+-  propagatedBuildInputs = [gtk2 t1lib];
 -
--  buildInputs = [
--    openldap p11-kit unbound libtasn1 db openssl quickder libkrb5 ldns gnutls-kdh
--  ];
+-  patches = [ ./gcc-4.3-build-fixes.patch ./gcc-4.4-build-fixes.patch ];
 -
--  postPatch = ''
--    # CMake is probably confused because the current version isn't 1.2.6, but 1.2-6
--    substituteInPlace CMakeLists.txt \
--      --replace "Quick-DER 1.2.4" "Quick-DER 1.2"
--    substituteInPlace etc/tlspool.conf \
--      --replace "dnssec_rootkey ../etc/root.key" "dnssec_rootkey $out/etc/root.key" \
--      --replace "pkcs11_path /usr/local/lib/softhsm/libsofthsm2.so" "pkcs11_path ${softhsm}/lib/softhsm/libsofthsm2.so"
--  '';
--
--  postInstall = ''
--    mkdir -p $out/include/${pname}/pulleyback $out/etc/tlspool
--    cp -R $src/etc/* $out/etc/tlspool/
--    cp $src/include/tlspool/*.h $out/include/${pname}
--    cp $src/pulleyback/*.h $out/include/${pname}/pulleyback/
--    cp $src/src/*.h $out/include/${pname}
--  '';
--
--  meta = with stdenv.lib; {
--    description = "A supercharged TLS daemon that allows for easy, strong and consistent deployment";
--    license = licenses.gpl3;
--    homepage = "http://www.tlspool.org";
--    maintainers = with maintainers; [ leenaars qknight ];
+-  meta = {
+-    homepage = "http://helm.cs.unibo.it/mml-widget/";
+-    description = "C++ rendering engine for MathML documents";
+-    license = stdenv.lib.licenses.lgpl3Plus;
+-    maintainers = [ stdenv.lib.maintainers.roconnor ];
+-    broken = true;
 -  };
 -}
+diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+deleted file mode 100644
+index 14ad594b38b8..000000000000
+--- a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
++++ /dev/null
+@@ -1,74 +0,0 @@
+-From: Stefano Zacchiroli <zack@upsilon.cc>
+-Date: Fri, 11 Dec 2009 12:58:56 +0100
+-Subject: [PATCH] gcc 4.3 build fixes
+-
+----
+- mathmlps/main.cc                    |    1 +
+- mathmlsvg/SMS.cc                    |    1 +
+- mathmlsvg/main.cc                   |    1 +
+- src/backend/ps/T1_FontDataBase.cc   |    2 +-
+- src/engine/mathml/mathVariantAux.cc |    1 +
+- 5 files changed, 5 insertions(+), 1 deletions(-)
+-
+-diff --git a/mathmlps/main.cc b/mathmlps/main.cc
+-index cc6cd1c..48339af 100644
+---- a/mathmlps/main.cc
+-+++ b/mathmlps/main.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <cassert>
+-+#include <cstring>
+- #include <fstream>
+- 
+- #include <popt.h>
+-diff --git a/mathmlsvg/SMS.cc b/mathmlsvg/SMS.cc
+-index a76266e..be7add8 100644
+---- a/mathmlsvg/SMS.cc
+-+++ b/mathmlsvg/SMS.cc
+-@@ -18,6 +18,7 @@
+- 
+- #include <config.h>
+- 
+-+#include <cstring>
+- #include <sstream>
+- #include "defs.h"
+- #include "AbstractLogger.hh"
+-diff --git a/mathmlsvg/main.cc b/mathmlsvg/main.cc
+-index 259d67e..c49e8ac 100644
+---- a/mathmlsvg/main.cc
+-+++ b/mathmlsvg/main.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <cassert>
+-+#include <cstring>
+- #include <fstream>
+- 
+- #include <popt.h>
+-diff --git a/src/backend/ps/T1_FontDataBase.cc b/src/backend/ps/T1_FontDataBase.cc
+-index b6490eb..3dd436c 100644
+---- a/src/backend/ps/T1_FontDataBase.cc
+-+++ b/src/backend/ps/T1_FontDataBase.cc
+-@@ -19,7 +19,7 @@
+- #include <t1lib.h>
+- #include <config.h>
+- #include <map>
+--#include <string>
+-+#include <cstring>
+- #include <stdlib.h>
+- #include <iostream>
+- #include <list>
+-diff --git a/src/engine/mathml/mathVariantAux.cc b/src/engine/mathml/mathVariantAux.cc
+-index 736acc1..dcf1826 100644
+---- a/src/engine/mathml/mathVariantAux.cc
+-+++ b/src/engine/mathml/mathVariantAux.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <cassert>
+-+#include <cstring>
+- 
+- #include "mathVariantAux.hh"
+- 
+--- 
+diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
+deleted file mode 100644
+index 0ebd31ef2a78..000000000000
+--- a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-From: Stefano Zacchiroli <zack@upsilon.cc>
+-Date: Fri, 11 Dec 2009 13:26:26 +0100
+-Subject: [PATCH] gcc 4.4 build fixes
+-
+----
+- src/common/AbstractLogger.cc |    1 +
+- 1 files changed, 1 insertions(+), 0 deletions(-)
+-
+-diff --git a/src/common/AbstractLogger.cc b/src/common/AbstractLogger.cc
+-index 6f638fb..c5b7e3d 100644
+---- a/src/common/AbstractLogger.cc
+-+++ b/src/common/AbstractLogger.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <stdarg.h>
+-+#include <stdio.h>
+- 
+- #include "AbstractLogger.hh"
+- 
+--- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ead3ff29fcb2..d88973920d95 100644
+index d88973920d95..6086e3f77035 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7724,8 +7724,6 @@ in
+@@ -13212,8 +13212,6 @@ in
  
-   tldr-hs = haskellPackages.tldr;
+   gtkimageview = callPackage ../development/libraries/gtkimageview { };
  
--  tlspool = callPackage ../tools/networking/tlspool { };
+-  gtkmathview = callPackage ../development/libraries/gtkmathview { };
 -
-   tmate = callPackage ../tools/misc/tmate { };
- 
-   tmate-ssh-server = callPackage ../servers/tmate-ssh-server { };
+   glib = callPackage ../development/libraries/glib (let
+     glib-untested = glib.override { doCheck = false; };
+   in {
