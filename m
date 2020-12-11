@@ -1,33 +1,44 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smesh: fix building with clang
-Date: Fri, 11 Dec 2020 08:53:00 +0000
-Message-ID: <106641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smesh: fix building with clang
+Date: Fri, 11 Dec 2020 08:53:01 +0000
+Message-ID: <106641.patch.ce9c9f0fe0ad@nixpkgs.nixlore.dev>
+In-Reply-To: <106641@nixpkgs.nixlore.dev>
+References: <106641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106641/commits/ce9c9f0fe0ad4094a47be2341b0c5073f777eb4f
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 so the darwin build has a chance of succeeding again
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106641
-base-commit: e68a4f856edd8500e8b0e99e841f2aeeceeadbb8
+ pkgs/development/libraries/smesh/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/smesh/default.nix b/pkgs/development/libraries/smesh/default.nix
+index 529f910c35ae..9a52c42c9397 100644
+--- a/pkgs/development/libraries/smesh/default.nix
++++ b/pkgs/development/libraries/smesh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, ninja, opencascade }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, ninja, opencascade }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "smesh";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1b07j3bw3lnxk8dk3x1kkl2mbsmfwi98si84054038lflaaijzi0";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-build-with-clang.patch";
++      url = "https://github.com/tpaviot/smesh/commit/e32c430f526f1637ec5973c9723acbc5be571ae3.patch";
++      sha256 = "0s4j5rb70g3jvvkgfbrxv7q52wk6yjyjiaya61gy2j64khplcjlb";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ninja ];
+   buildInputs = [ opencascade ];
+ 
