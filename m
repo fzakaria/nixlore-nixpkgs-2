@@ -1,46 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.5.3 -> 0.5.4
-Date: Fri, 11 Dec 2020 10:41:43 +0000
-Message-ID: <106649.patch.04de674c5ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <106649@nixpkgs.nixlore.dev>
-References: <106649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchMavenArtifact: switch mirrors to https
+Date: Fri, 11 Dec 2020 10:56:12 +0000
+Message-ID: <106650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106649/commits/04de674c5ebd481d0a7cbdb71e9ef3a57bf016a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106650
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bottom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Maven repositories are disabling HTTP support for security.
+Even though Nix adds some security with its own hash validation,
+broken mirrors are a, well, suboptimal experience.
+I don't know of any plans by sonatype, but it seems like a matter
+of time.
 
-diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
-index 8c5e2833212c..c7835c5989cc 100644
---- a/pkgs/tools/system/bottom/default.nix
-+++ b/pkgs/tools/system/bottom/default.nix
-@@ -2,20 +2,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bottom";
--  version = "0.5.3";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Gc2bL7KqDqab0hCCOi2rtEw+5r0bSETzTipLLdX/ipk=";
-+    sha256 = "1rpwgwgl05n0s89mhyvabzvsa33ibkd1msyrwfll4wbcbsn0ish7";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
- 
--  cargoSha256 = "sha256-Bdkq3cTuziTQ7/BkvuBHbfuxRIXnz4h2OadoAGNTBc0=";
-+  cargoSha256 = "0ykl66gs7k49vfjpw5i8xsbc1blmqm79vrsci2irsl5w642lbig5";
- 
-   doCheck = false;
- 
+https://www.lightbend.com/blog/lightbend-to-require-https-on-repos-starting-august-5-2020
+
+###### Motivation for this change
+
+ - Fix fetchMavenArtifact for the typesafe repo.
+ - Make the other mirrors future proof
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106650
+base-commit: 2abae8433e0748c2295e6a8b83bfcb5ed1b1346f
