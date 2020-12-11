@@ -1,103 +1,76 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/62] photivo: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:38 +0000
-Message-ID: <106625.patch.e7c193b85fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/62] plm: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:39 +0000
+Message-ID: <106625.patch.2e728c75d7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e7c193b85fb592f940d7ccecdc0e71c82b94c0ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/2e728c75d7c6072ed724c7febc37bbf8afa163b9
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit e186ad5c31739f69d083412dbf22d5e9959f9a6d by worldofpeace on 2019-06-27 (commited on 2019-06-27)
+It was marked in commit ee54f1f8173e99018027706a58255714df483827 by Markus Kowalewski on 2018-09-02 (commited on 2018-09-02)
 ---
- .../applications/graphics/photivo/default.nix | 42 -------------------
- pkgs/applications/graphics/photivo/gcc6.patch | 13 ------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 57 deletions(-)
- delete mode 100644 pkgs/applications/graphics/photivo/default.nix
- delete mode 100644 pkgs/applications/graphics/photivo/gcc6.patch
+ .../science/programming/plm/default.nix       | 36 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 38 deletions(-)
+ delete mode 100644 pkgs/applications/science/programming/plm/default.nix
 
-diff --git a/pkgs/applications/graphics/photivo/default.nix b/pkgs/applications/graphics/photivo/default.nix
+diff --git a/pkgs/applications/science/programming/plm/default.nix b/pkgs/applications/science/programming/plm/default.nix
 deleted file mode 100644
-index 09b5bd378397..000000000000
---- a/pkgs/applications/graphics/photivo/default.nix
+index ebfb6471c632..000000000000
+--- a/pkgs/applications/science/programming/plm/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{ stdenv, fetchhg, fetchpatch, cmake, qt4, fftw, graphicsmagick_q16,
--  lcms2, lensfun, pkgconfig, libjpeg, exiv2, liblqr1 }:
+@@ -1,36 +0,0 @@
+-{stdenv, fetchurl, makeWrapper, jre, gcc, valgrind}:
+-# gcc and valgrind are not strict dependencies, they could be made
+-# optional. They are here because plm can only help you learn C if you
+-# have them installed.
+-stdenv.mkDerivation rec {
+-  major = "2";
+-  minor = "5";
+-  version = "${major}-${minor}";
+-  pname = "plm";
 -
--stdenv.mkDerivation {
--  name = "photivo-2014-01-25";
--
--  src = fetchhg {
--    url = "http://code.google.com/p/photivo/";
--    rev = "d687864489da";
--    sha256 = "0f6y18k7db2ci6xn664zcwm1g1k04sdv7gg1yd5jk41bndjb7z8h";
+-  src = fetchurl {
+-    url = "http://webloria.loria.fr/~quinson/Teaching/PLM/plm-${major}_${minor}.jar";
+-    sha256 = "0m17cxa3nxi2cbswqvlfzp0mlfi3wrkw8ry2xhkxy6aqzm2mlgcc";
+-    name = "${pname}-${version}.jar";
 -  };
 -
--  patches = [
--    # Patch fixing build with lensfun >= 0.3, taken from
--    # https://www.linuxquestions.org/questions/slackware-14/photivo-4175530230/#post5296578
--    (fetchpatch {
--      url = "https://www.linuxquestions.org/questions/attachment.php?attachmentid=17287&d=1420577220";
--      name = "lensfun-0.3.patch";
--      sha256 = "0ys45x4r4bjjlx0zpd5d56rgjz7k8gxili4r4k8zx3zfka4a3zwv";
--    })
--    ./gcc6.patch
--  ];
+-  buildInputs = [ makeWrapper jre gcc valgrind ];
 -
--  postPatch = '' # kinda icky
--    sed -e '/("@INSTALL@")/d' \
--        -e s,@INSTALL@,$out/share/photivo, \
--        -i Sources/ptSettings.cpp
--    sed '1i#include <math.h>' -i Sources/filters/ptFilter_StdCurve.cpp
+-  phases = [ "installPhase" ];
+-
+-  installPhase = ''
+-    mkdir -p "$prefix/bin"
+-
+-    makeWrapper ${jre}/bin/java $out/bin/plm \
+-      --add-flags "-jar $src" \
+-      --prefix PATH : "$PATH"
 -  '';
 -
--  nativeBuildInputs = [ cmake pkgconfig ];
--
--  buildInputs = [ qt4 fftw graphicsmagick_q16 lcms2 lensfun libjpeg exiv2 liblqr1 ];
--
--  enableParallelBuilding = true;
--
 -  meta = with stdenv.lib; {
--    platforms = platforms.linux;
+-    description = "Free cross-platform programming exerciser";
 -    license = licenses.gpl3;
--    broken = true; # exiv2 0.27.1 FTBFS
+-    maintainers = [ ];
+-    platforms = stdenv.lib.platforms.all;
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/applications/graphics/photivo/gcc6.patch b/pkgs/applications/graphics/photivo/gcc6.patch
-deleted file mode 100644
-index e2eb795fc8e2..000000000000
---- a/pkgs/applications/graphics/photivo/gcc6.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git c/Sources/ptImage.cpp i/Sources/ptImage.cpp
--index 9c95093..623c157 100755
----- c/Sources/ptImage.cpp
--+++ i/Sources/ptImage.cpp
--@@ -5291,7 +5291,7 @@ ptImage* ptImage::Box(const uint16_t MaxRadius, float* Mask) {
--         NewRow = NewRow < 0? -NewRow : NewRow > Height1? Height1_2-NewRow : NewRow ;
--         NewRow *= m_Width;
--         for(j = -IntRadius; j <= IntRadius; j++) {
---          if (Dist[abs(i)][abs(j)] < Radius) {
--+          if (Dist[int16_t(abs(i))][int16_t(abs(j))] < Radius) {
--             NewCol = Col+j;
--             NewCol = NewCol < 0? -NewCol : NewCol > Width1? Width1_2-NewCol : NewCol ;
-- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4b78f6ec84f..4a9ff9fca530 100644
+index 4a9ff9fca530..3e2121abb334 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21270,8 +21270,6 @@ in
+@@ -26800,8 +26800,6 @@ in
  
-   gjay = callPackage ../applications/audio/gjay { };
+   groove = callPackage ../applications/science/programming/groove { };
  
--  photivo = callPackage ../applications/graphics/photivo { };
+-  plm = callPackage ../applications/science/programming/plm { };
 -
-   rhythmbox = callPackage ../applications/audio/rhythmbox { };
+   scyther = callPackage ../applications/science/programming/scyther { };
  
-   gradio = callPackage ../applications/audio/gradio { };
+   ### SCIENCE/LOGIC
