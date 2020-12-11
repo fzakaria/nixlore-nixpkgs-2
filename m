@@ -1,36 +1,45 @@
-From: "pkern" <pkern@users.noreply.github.com>
+From: "Philipp Kern" <pkern@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinfinity: 0.7.1 -> 0.7.2
-Date: Fri, 11 Dec 2020 23:17:13 +0000
-Message-ID: <106690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinfinity: 0.7.1 -> 0.7.2
+Date: Fri, 11 Dec 2020 23:17:14 +0000
+Message-ID: <106690.patch.4499917302c9@nixpkgs.nixlore.dev>
+In-Reply-To: <106690@nixpkgs.nixlore.dev>
+References: <106690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106690/commits/4499917302c901a2b7a3b003d64322ac6ffdfeb4
 X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update libinfinity with the most recent upstream release
-
-This contains an important stability fix with recent glib versions that might cause a desync by ensuring that the user table is in a consistent order.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - Tested gobby5 specifically
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106690
-base-commit: c60bf872c4adf69f6e675903cda0de95abbd74f2
+ pkgs/development/libraries/libinfinity/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinfinity/default.nix b/pkgs/development/libraries/libinfinity/default.nix
+index e018c1a9f5ea..15d9b05ebd48 100644
+--- a/pkgs/development/libraries/libinfinity/default.nix
++++ b/pkgs/development/libraries/libinfinity/default.nix
+@@ -13,10 +13,10 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "libinfinity";
+-    version = "0.7.1";
++    version = "0.7.2";
+     src = fetchurl {
+-      url = "http://releases.0x539.de/libinfinity/${pname}-${version}.tar.gz";
+-      sha256 = "1jw2fhrcbpyz99bij07iyhy9ffyqdn87vl8cb1qz897y3f2f0vk2";
++      url = "https://github.com/gobby/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
++      sha256 = "17i3g61hxz9pzl3ryd1yr15142r25m06jfzjrpdy7ic1b8vjjw3f";
+     };
+ 
+     outputs = [ "bin" "out" "dev" "man" "devdoc" ];
+@@ -43,7 +43,7 @@ let
+     };
+ 
+     meta = {
+-      homepage = "http://gobby.0x539.de/";
++      homepage = "https://gobby.github.io/";
+       description = "An implementation of the Infinote protocol written in GObject-based C";
+       license = stdenv.lib.licenses.lgpl2Plus;
+       maintainers = [ stdenv.lib.maintainers.phreedom ];
