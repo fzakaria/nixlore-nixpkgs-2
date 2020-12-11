@@ -1,17 +1,50 @@
-From: "chpio" <chpio@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.17.1.5 -> 0.17.1.6
-Date: Fri, 11 Dec 2020 20:47:04 +0000
-Message-ID: <106596.c743418845@nixpkgs.nixlore.dev>
-In-Reply-To: <106596@nixpkgs.nixlore.dev>
-References: <106596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libhandy_1: init at 1.0.2 (backport)
+Date: Fri, 11 Dec 2020 20:51:05 +0000
+Message-ID: <106680.c743420615@nixpkgs.nixlore.dev>
+In-Reply-To: <106680@nixpkgs.nixlore.dev>
+References: <106680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106596#issuecomment-743418845
-X-GitHub-Login: chpio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106680#issuecomment-743420615
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wouldn't it make sense to also update the actual "monero" (daemon)?
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
 
-is there a monero flake?
+  32 packages built:
+
+- adapta-gtk-theme
+- calls
+- chrome-gnome-shell
+- contrast
+- epiphany
+- fractal
+- gnome-podcasts
+- gnome3.bijiben
+- gnome3.geary
+- gnome3.gnome-calendar
+- gnome3.gnome-clocks
+- gnome3.gnome-contacts
+- gnome3.gnome-control-center
+- gnome3.gnome-session
+- gnome3.gnome-shell
+- gnome3.gnome-terminal
+- gnome3.gnome-tweak-tool
+- gnome3.pomodoro
+- gnome3.seahorse
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- libhandy
+- libhandy_0
+- newsflash
+- pantheon.appcenter
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-onboarding
+- pantheon.elementary-session-settings
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- shortwave
