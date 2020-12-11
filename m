@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crash when running as a guest on VirtualBox, after laptop lid reopen
-Date: Tue, 08 Dec 2020 10:07:06 +0000
-Message-ID: <90044.c740521832@nixpkgs.nixlore.dev>
-In-Reply-To: <90044@nixpkgs.nixlore.dev>
-References: <90044@nixpkgs.nixlore.dev>
+Subject: Re: Add documentation for `writePython3` and friends
+Date: Fri, 11 Dec 2020 02:48:55 +0000
+Message-ID: <89759.c742930468@nixpkgs.nixlore.dev>
+In-Reply-To: <89759@nixpkgs.nixlore.dev>
+References: <89759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90044#issuecomment-740521832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89759#issuecomment-742930468
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
