@@ -1,15 +1,25 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.9.24 -> 1.9.25
-Date: Fri, 11 Dec 2020 09:45:51 +0000
-Message-ID: <106640.merged.1607679951@nixpkgs.nixlore.dev>
-In-Reply-To: <106640@nixpkgs.nixlore.dev>
-References: <106640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 19.0.4 -> 19.0.6, 20.0.1 -> 20.0.3, mark v19 as insecure
+Date: Fri, 11 Dec 2020 09:48:19 +0000
+Message-ID: <106598.rc540821142@nixpkgs.nixlore.dev>
+In-Reply-To: <106598.patch.520b10453f65@nixpkgs.nixlore.dev>
+References: <106598@nixpkgs.nixlore.dev> <106598.patch.520b10453f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106640
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106598#discussion_r540821142
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b57adc97be7552c3539d1c44f8a6eacfc5b0a69d.
+> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+> @@ -1,7 +1,10 @@
+>  { stdenv, fetchurl, nixosTests }:
+>  
+>  let
+> -  generic = { version, sha256, insecure ? false }: stdenv.mkDerivation rec {
+> +  generic = {
+> +    version, sha256,
+> +    insecure ? false, extraVulnerabilities ? []
+
+Shouldn't we maybe rename `insecure` to `eol`? Since the meaning of this flag has been shifted with this PR
