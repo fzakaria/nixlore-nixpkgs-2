@@ -1,37 +1,42 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: omit build id
-Date: Fri, 11 Dec 2020 09:51:45 +0000
-Message-ID: <106648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: omit build id
+Date: Fri, 11 Dec 2020 09:51:46 +0000
+Message-ID: <106648.patch.bfffb512faeb@nixpkgs.nixlore.dev>
+In-Reply-To: <106648@nixpkgs.nixlore.dev>
+References: <106648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106648/commits/bfffb512faeb81e97f79728ceabfb04b34bf0b05
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Don't include an ​NT_GNU_BUILD_ID (that is randomly generated
 at build time).
 
-This improves the kernel reproducibility (though there is
-still some other remaining problems)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This improves the kernel reproducibility: when also disabling
+the MOUDLE_SIG and SECURITY_LOCKDOWN_LSM options the build
+is bit-by-bit reproducible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106648
-base-commit: 35aea2bff587b681754f90d6ba5b39d62ae0f96d
+ pkgs/os-specific/linux/kernel/manual-config.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3bdb8c4f2973..9edc0ced4120 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -113,6 +113,13 @@ let
+             sed -i "$mf" -e 's|/usr/bin/||g ; s|/bin/||g ; s|/sbin/||g'
+         done
+         sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
++
++        # Don't include a (random) NT_GNU_BUILD_ID, to make the build more deterministic.
++        # This way kernels can be bit-by-bit reproducible depending on settings
++        # (e.g. MODULE_SIG and SECURITY_LOCKDOWN_LSM need to be disabled).
++        # See also https://kernelnewbies.org/BuildId
++        sed -i Makefile -e 's|--build-id|--build-id=none|'
++
+         sed -i scripts/ld-version.sh -e "s|/usr/bin/awk|${buildPackages.gawk}/bin/awk|"
+       '';
+ 
