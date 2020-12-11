@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/62] proglodyte-wasm: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:41 +0000
-Message-ID: <106625.patch.2b6e89eeaa1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/62] qmc2: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:42 +0000
+Message-ID: <106625.patch.09944901dcf3@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/2b6e89eeaa1f8fe15819db3c1fa4d607d450831d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/09944901dcf31be241c1e8f8d074f4d0c4faf554
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,87 +14,68 @@ Content-Transfer-Encoding: 8bit
 
 It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- .../interpreters/proglodyte-wasm/default.nix  | 60 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 62 deletions(-)
- delete mode 100644 pkgs/development/interpreters/proglodyte-wasm/default.nix
+ pkgs/misc/emulators/qmc2/default.nix | 41 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/misc/emulators/qmc2/default.nix
 
-diff --git a/pkgs/development/interpreters/proglodyte-wasm/default.nix b/pkgs/development/interpreters/proglodyte-wasm/default.nix
+diff --git a/pkgs/misc/emulators/qmc2/default.nix b/pkgs/misc/emulators/qmc2/default.nix
 deleted file mode 100644
-index 8ebbf6cf5012..000000000000
---- a/pkgs/development/interpreters/proglodyte-wasm/default.nix
+index 5a813c5d2efe..000000000000
+--- a/pkgs/misc/emulators/qmc2/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake, clang, python, v8, coreutils }:
+@@ -1,41 +0,0 @@
+-{ stdenv
+-, fetchurl, qttools, pkgconfig
+-, minizip, zlib
+-, qtbase, qtsvg, qtmultimedia, qtwebkit, qttranslations, qtxmlpatterns
+-, rsync, SDL2, xwininfo
+-, util-linux
+-, xorg
+-}:
 -
--let
--  sexpr_wasm_prototype = stdenv.mkDerivation {
--    name = "sexpr_wasm_prototype";
--    src = fetchFromGitHub {
--      owner = "WebAssembly";
--      repo = "sexpr-wasm-prototype";
--      rev = "1347a367c34876bfe92562f244a8c8b770372479";
--      sha256 = "1v1mph5fp1rffhvh8bbx937gpjqjrdgm7yhffdxzdn4pih9d0grn";
--    };
+-stdenv.mkDerivation rec {
+-  pname = "qmc2";
+-  version = "0.195";
 -
--    configurePhase = ''
--      # set this to nonempty string to disable default cmake configure
--    '';
--
--    buildInputs = [ cmake clang python ];
--
--    buildPhase = "make clang-debug-no-tests";
--
--    hardeningDisable = [ "format" ];
--
--    installPhase = ''
--      mkdir -p $out/bin
--      cp out/clang/Debug/no-tests/sexpr-wasm $out/bin
--    '';
+-  src = fetchurl {
+-      url = "mirror://sourceforge/project/qmc2/qmc2/${version}/${pname}-${version}.tar.gz";
+-      sha256 = "1dzmjlfk8pdspns6zg1jmd5fqzg8igd4q38cz4a1vf39lx74svns";
 -  };
 -
--in
--
--stdenv.mkDerivation {
--  name = "wasm-0.0.1";
--
--  src = fetchFromGitHub {
--    owner = "proglodyte";
--    repo = "wasm";
--    rev = "650188eecaaf4b64f12b341986b4e89e5fdb3bbe";
--    sha256 = "1f5mdl0l2448lx7h36b4bdr541a4q1wapn1kdwrd4z7s94n7a5gq";
--  };
--
--  configurePhase = ''
--    sed -i -e "s|sudo ||g" Makefile
+-  preBuild = ''
+-    patchShebangs scripts
 -  '';
 -
--  installPhase = ''
--    export DESTDIR=$out
--    export MKTEMPDIR=${coreutils}/bin
--    export D8DIR=${v8}/bin
--    export SWDIR=${sexpr_wasm_prototype}/bin
--    make install
--  '';
+-  nativeBuildInputs = [ qttools pkgconfig ];
+-  buildInputs = [ minizip qtbase qtsvg qtmultimedia qtwebkit
+-                  qttranslations qtxmlpatterns rsync SDL2
+-                  xwininfo zlib util-linux xorg.libxcb ];
+-
+-  makeFlags = [ "DESTDIR=$(out)"
+-                "PREFIX=/"
+-                "DATADIR=/share/"
+-                "SYSCONFDIR=/etc" ];
 -
 -  meta = with stdenv.lib; {
--    description = "wasm runs WebAssembly from the command line";
--    maintainers = with maintainers; [ proglodyte ];
+-    description = "A Qt frontend for MAME/MESS";
+-    homepage = "https://qmc2.batcom-it.net";
+-    license = licenses.gpl2;
+-    maintainers = [ ];
 -    platforms = platforms.linux;
--    license = licenses.asl20;
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91d3ed3a0d4d..6fd61484f897 100644
+index 6fd61484f897..cd666a89c2e9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10750,8 +10750,6 @@ in
+@@ -19910,8 +19910,6 @@ in
  
-   wasm = ocamlPackages.wasm;
+   qgo = libsForQt5.callPackage ../games/qgo { };
  
--  proglodyte-wasm = callPackage ../development/interpreters/proglodyte-wasm { };
+-  qmc2 = libsForQt514.callPackage ../misc/emulators/qmc2 { };
 -
+   quattrocento = callPackage ../data/fonts/quattrocento {};
  
-   ### DEVELOPMENT / MISC
- 
+   quattrocento-sans = callPackage ../data/fonts/quattrocento-sans {};
