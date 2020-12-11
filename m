@@ -1,25 +1,37 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Haskell shell completion
-Date: Fri, 11 Dec 2020 09:36:00 +0000
-Message-ID: <106591.rc540813122@nixpkgs.nixlore.dev>
-In-Reply-To: <106591.rc540631174@nixpkgs.nixlore.dev>
-References: <106591@nixpkgs.nixlore.dev> <106591.rc540631174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] talloc: remove python2 as a build dependency
+Date: Fri, 11 Dec 2020 09:44:48 +0000
+Message-ID: <106646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591#discussion_r540813122
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106646
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-> @@ -414,13 +414,13 @@ rec {
->    */
->    generateOptparseApplicativeCompletion = exeName: pkg: overrideCabal pkg (drv: {
->      postInstall = (drv.postInstall or "") + ''
-> -      bashCompDir="$out/share/bash-completion/completions"
-> -      zshCompDir="$out/share/zsh/vendor-completions"
-> -      fishCompDir="$out/share/fish/vendor_completions.d"
-> +      bashCompDir="''${!outputBin}/share/bash-completion/completions"
+###### Motivation for this change
 
-To clarify: My naive expectations would be that $bin = $out/bin
+This makes sure waf, which is used to build talloc, is ran
+with python3 rather than python2.
+
+(another option would be to make this the default for
+wafHook, see https://github.com/NixOS/nixpkgs/pull/104701)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106646
+base-commit: 8915ddba911aa6573b12376598947649f69b38d3
