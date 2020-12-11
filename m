@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Fri, 11 Dec 2020 19:44:30 +0000
-Message-ID: <104712.rc541211368@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/locate: Fix sshfs exclusion
+Date: Fri, 11 Dec 2020 19:51:55 +0000
+Message-ID: <104727.c743394404@nixpkgs.nixlore.dev>
+In-Reply-To: <104727@nixpkgs.nixlore.dev>
+References: <104727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r541211368
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104727#issuecomment-743394404
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/seclists.nix b/pkgs/tools/security/wordlists/seclists.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "sha256-EoLX4LmftkUZXbwGHLigbgC5bj23UL72k4li42YRzSs=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/SecLists
-> +    cp -R Discovery Fuzzing IOCs Miscellaneous Passwords Pattern-Matching Payloads Usernames Web-Shells \
-> +      $out/share/SecLists
-> +    find $out/share/SecLists -name "*.md" -exec rm '{}' \;
-
-```suggestion
-    find $out/share/SecLists -name "*.md" -delete
-```
+@grahamcofborg test locate
