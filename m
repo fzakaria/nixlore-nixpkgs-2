@@ -1,22 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksmoothdock: qt514 -> qt515 (fix build)
-Date: Fri, 11 Dec 2020 19:27:48 +0000
-Message-ID: <106678.rc541195395@nixpkgs.nixlore.dev>
-In-Reply-To: <106678.patch.dcab5b7d5732@nixpkgs.nixlore.dev>
-References: <106678@nixpkgs.nixlore.dev> <106678.patch.dcab5b7d5732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofimoji: unbreak
+Date: Fri, 11 Dec 2020 19:30:00 +0000
+Message-ID: <106636.r550518461@nixpkgs.nixlore.dev>
+In-Reply-To: <106636@nixpkgs.nixlore.dev>
+References: <106636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106678#discussion_r541195395
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106636#pullrequestreview-550518461
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ksmoothdock/default.nix b/pkgs/applications/misc/ksmoothdock/default.nix
-> @@ -25,6 +25,7 @@ mkDerivation rec {
->        url = "https://github.com/dangvd/ksmoothdock/commit/00799bef8a1c1fe61ef9274866267d9fe9194041.patch";
->        sha256 = "1nmb7gf1ggzicxz8k4fd67xhwjy404myqzjpgjym66wqxm0arni4";
->      })
-> +    ./qt515.patch
+Approved.
 
-Where does this patch come from? Please use `git format-patch`.
+LGTM
+
+Result of nixpkgs-review pr 106636 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- rofimoji
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
