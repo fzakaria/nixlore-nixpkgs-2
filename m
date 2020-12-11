@@ -1,15 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: init at 0.5.0
-Date: Fri, 11 Dec 2020 13:01:16 +0000
-Message-ID: <106483.c743179792@nixpkgs.nixlore.dev>
-In-Reply-To: <106483@nixpkgs.nixlore.dev>
-References: <106483@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: nextcloud-19.0.4: 2 advisories [8.1]
+Date: Fri, 11 Dec 2020 13:30:29 +0000
+Message-ID: <106212.closed.1607693429@nixpkgs.nixlore.dev>
+In-Reply-To: <106212@nixpkgs.nixlore.dev>
+References: <106212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106483#issuecomment-743179792
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106212
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@glittershark please review.
+Closed.
