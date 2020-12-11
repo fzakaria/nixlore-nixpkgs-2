@@ -1,31 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] snowmachine: init at 1.0.1
-Date: Fri, 11 Dec 2020 08:23:41 +0000
-Message-ID: <105895.rc540769565@nixpkgs.nixlore.dev>
-In-Reply-To: <105895.patch.6a3c77774b4c@nixpkgs.nixlore.dev>
-References: <105895@nixpkgs.nixlore.dev> <105895.patch.6a3c77774b4c@nixpkgs.nixlore.dev>
+Subject: Re: Firefox won't let me install add-ons. Now what?
+Date: Fri, 11 Dec 2020 11:27:58 +0000
+Message-ID: <105987.c743140079@nixpkgs.nixlore.dev>
+In-Reply-To: <105987@nixpkgs.nixlore.dev>
+References: <105987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105895#discussion_r540769565
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105987#issuecomment-743140079
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/snowmachine/default.nix b/pkgs/applications/snowmachine/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1v385hhxy2a8vx5p0fhn0di8l4qfpb0a86j6nwsg0aw6ngb09qf1";
-> +  };
-> +
-> +  buildInputs = [ setuptools-git ];
-> +  propagatedBuildInputs = [ click colorama ];
-> +
+To be honest, the whole process is just plain wrong and #91724 should be reverted.
 
-```suggestion
-  doCheck = false;
-```
+Extensions are managed in profiles. Each user can have multiple profiles for multiple purposes and those profiles have different add-ons that are required/wanted. Just because the regular user only uses firefox with one profile, does not mean that this is the default for everyone.
 
-Does the package contain tests? Can we do an pythonImportsCheck?
+So this whole change was breaking, broke working configurations, caused users to use settings on machines that are not managed by nixos. I think this is what a lessons learned should be for and in the future the approvers of a PR for a complex application like firefox should really consider the impact of those changes before pushing them.
+
+If you have an application that has a built in support for handling different profiles and you submit a change that will affect all of the profiles and those profiles even might be synced as well, this is probably a bad idea.
