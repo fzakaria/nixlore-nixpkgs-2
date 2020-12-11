@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python27Packages.pytestpep8: remove due to pytest v6 incompatibility
-Date: Fri, 11 Dec 2020 02:06:25 +0000
-Message-ID: <106579.reopened.1607652385@nixpkgs.nixlore.dev>
-In-Reply-To: <106579@nixpkgs.nixlore.dev>
-References: <106579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumb-init: 1.2.3 -> 1.2.4
+Date: Fri, 11 Dec 2020 02:08:20 +0000
+Message-ID: <106562.merged.1607652500@nixpkgs.nixlore.dev>
+In-Reply-To: <106562@nixpkgs.nixlore.dev>
+References: <106562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106579
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106562
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 565bff8b1b5c562e0c47a301ba476399dd2fd6ed.
