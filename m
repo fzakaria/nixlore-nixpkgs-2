@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/59] libcryptui: use autoconf 2.69
-Date: Fri, 11 Dec 2020 14:39:57 +0000
-Message-ID: <106663.patch.7787b860b993@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/59] parcellite: use autoconf 2.69
+Date: Fri, 11 Dec 2020 14:39:58 +0000
+Message-ID: <106663.patch.7ea2c6c9fbd6@nixpkgs.nixlore.dev>
 In-Reply-To: <106663@nixpkgs.nixlore.dev>
 References: <106663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106663/commits/7787b860b99391f3cd18e2c9c1bf892682cc21ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106663/commits/7ea2c6c9fbd69b835979cd78b68677e0c5f1efb9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc249e48c474..477d0f990fed 100644
+index 477d0f990fed..269f7b497f87 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5176,7 +5176,9 @@ in
-     autoconf = autoconf269;
-   };
+@@ -6428,7 +6428,9 @@ in
  
--  libcryptui = callPackage ../development/libraries/libcryptui { };
-+  libcryptui = callPackage ../development/libraries/libcryptui {
+   parastoo-fonts = callPackage ../data/fonts/parastoo-fonts { };
+ 
+-  parcellite = callPackage ../tools/misc/parcellite { };
++  parcellite = callPackage ../tools/misc/parcellite {
 +    autoreconfHook = autoreconfHook269;
 +  };
  
-   libsmi = callPackage ../development/libraries/libsmi { };
+   patchutils = callPackage ../tools/text/patchutils { };
  
