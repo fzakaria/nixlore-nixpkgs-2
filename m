@@ -1,40 +1,19 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.2.8 -> 1.2.10
-Date: Fri, 11 Dec 2020 16:14:05 +0000
-Message-ID: <106668.patch.3adf80329528@nixpkgs.nixlore.dev>
-In-Reply-To: <106668@nixpkgs.nixlore.dev>
-References: <106668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/62] [treewide]: drop some packages that have been broken for over a year
+Date: Fri, 11 Dec 2020 16:17:03 +0000
+Message-ID: <106625.c743286522@nixpkgs.nixlore.dev>
+In-Reply-To: <106625@nixpkgs.nixlore.dev>
+References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106668/commits/3adf803295288eac0c9f5d1ea6c25e58cba41d01
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625#issuecomment-743286522
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Before merging this, someone should maybe check if any of these packages haven open PRs that fix them, that just got stuck.
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index a32f8115e273..18803636a0db 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.2.8";
--  tagHash = "37adb62a35d818f4af638924d3fc1526bdeaf215"; # from `git rev-parse v1.2.7`
-+  version = "1.2.10";
-+  tagHash = "4b3581abed6c2db79b61eb1b53e29645df12a833"; # from `git rev-parse v1.2.10`
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "0305n5gwp2w36z3yh0w8x3ma8a074zr913cx3y73szln56jz88hg";
-+    sha256 = "09m4xhnjpnkic9jy5dwnmpl40r92xa8fcx4xhpadv6hjpx9k4xx5";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I assume and hope that this is not the case, but it should probably be done anyways.
+
+Oh and I forgot to mention that this is actually a relatively conservative estimate/implementation. It only handles packages for which `.meta.position` returns something useful and I generally tried to err on the side of caution.
