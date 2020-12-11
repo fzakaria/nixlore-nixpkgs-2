@@ -1,32 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autoconf: license is GPLv3+
-Date: Fri, 11 Dec 2020 21:59:11 +0000
-Message-ID: <106688.patch.bbaed0d6d546@nixpkgs.nixlore.dev>
-In-Reply-To: <106688@nixpkgs.nixlore.dev>
-References: <106688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bacula: fix for #89057 - systemd and bacula fight
+Date: Fri, 11 Dec 2020 22:11:03 +0000
+Message-ID: <106689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106688/commits/bbaed0d6d546104b1f52eafb490f718536ba4588
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106689
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.64 was the last GPLv2+ release.
----
- pkgs/development/tools/misc/autoconf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The application's hard-coded working directory was set to /var/lib/bacula.
+Thie directory is also used by systemd which changes the ownership
+of that direction to root meaning the application can't write to it.
 
-diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
-index 93add837290b..936cc9a14545 100644
---- a/pkgs/development/tools/misc/autoconf/default.nix
-+++ b/pkgs/development/tools/misc/autoconf/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-       can use, in the form of M4 macro calls.
-     '';
- 
--    license = stdenv.lib.licenses.gpl2Plus;
-+    license = stdenv.lib.licenses.gpl3Plus;
- 
-     platforms = stdenv.lib.platforms.all;
-   };
+This fix provides an additional configuration option which allows our
+configuration to specify a new working directory.
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106689
+base-commit: da89a252ca1e8b8f2003582c9e0577d41f3a226a
