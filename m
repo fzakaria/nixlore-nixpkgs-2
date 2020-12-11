@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Terraform hcloud provider moved
-Date: Fri, 11 Dec 2020 12:55:15 +0000
-Message-ID: <95602.closed.1607691315@nixpkgs.nixlore.dev>
-In-Reply-To: <95602@nixpkgs.nixlore.dev>
-References: <95602@nixpkgs.nixlore.dev>
+Subject: Re: Samba fails to start with error: failed to setup guest info
+Date: Fri, 11 Dec 2020 16:26:39 +0000
+Message-ID: <95796.c743291692@nixpkgs.nixlore.dev>
+In-Reply-To: <95796@nixpkgs.nixlore.dev>
+References: <95796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95602
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95796#issuecomment-743291692
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I ran into this today. I had to use `nogroup` instead of `nobody` with the `net groupmap add` command.
