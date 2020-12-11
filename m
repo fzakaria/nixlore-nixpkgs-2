@@ -1,146 +1,114 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/62] aliceml: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:45 +0000
-Message-ID: <106625.patch.0ddf92a72cb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/62] alliance: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:46 +0000
+Message-ID: <106625.patch.bb5244724e01@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/0ddf92a72cb5cf09007086e0b0f706361ad1c548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/bb5244724e018359ba0591d438e5a0e7d25a9782
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit ad902fbba1b6720fb37664b5726184d9586334c3 by Joachim Fasting on 2017-03-30 (commited on 2017-03-30)
+It was marked in commit 99e74e95096a1afd19a23c5561a1177a4902e44b by Jörg Thalheim on 2017-03-06 (commited on 2017-03-06)
 ---
- .../development/compilers/aliceml/default.nix | 57 -------------------
- pkgs/development/compilers/aliceml/make.patch | 20 -------
- pkgs/development/compilers/aliceml/seam.patch | 13 -----
+ .../science/electronics/alliance/default.nix  | 74 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 92 deletions(-)
- delete mode 100644 pkgs/development/compilers/aliceml/default.nix
- delete mode 100644 pkgs/development/compilers/aliceml/make.patch
- delete mode 100644 pkgs/development/compilers/aliceml/seam.patch
+ 2 files changed, 76 deletions(-)
+ delete mode 100644 pkgs/applications/science/electronics/alliance/default.nix
 
-diff --git a/pkgs/development/compilers/aliceml/default.nix b/pkgs/development/compilers/aliceml/default.nix
+diff --git a/pkgs/applications/science/electronics/alliance/default.nix b/pkgs/applications/science/electronics/alliance/default.nix
 deleted file mode 100644
-index d3208b12dd68..000000000000
---- a/pkgs/development/compilers/aliceml/default.nix
+index 861f6cea0b4b..000000000000
+--- a/pkgs/applications/science/electronics/alliance/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
--{stdenv, gcc, glibc, fetchurl, fetchgit, libtool, autoconf, automake, file, gnumake, which, zsh, m4, pkg-config, perl, gnome2, gtk2, pango, sqlite, libxml2, zlib, gmp, smlnj }:
+@@ -1,74 +0,0 @@
+-{ stdenv, fetchurl
+-, xorgproto, motif, libX11, libXt, libXpm, bison
+-, flex, automake, autoconf, libtool, runtimeShell
+-}:
 -
--stdenv.mkDerivation {
--  name = "aliceml-1.4-7d44dc8e";
+-stdenv.mkDerivation rec {
+-  pname = "alliance";
+-  version = "5.1.1";
 -
--  src = fetchgit {
--    url = "https://github.com/aliceml/aliceml";
--    rev = "7d44dc8e4097c6f85888bbf4ff86d51fe05b0a08";
--    sha256 = "1xpvia00cpig0i7qvz29sx7xjic6kd472ng722x4rapz8mjnf8bk";
--    fetchSubmodules = true;
+-  src = fetchurl {
+-    url = "http://www-asim.lip6.fr/pub/alliance/distribution/5.0/${pname}-${version}.tar.bz2";
+-    sha256 = "046c9qwl1vbww0ljm4xyxf5jpz9nq62b2q0wdz9xjimgh4c207w1";
 -  };
 -
--  gecodeSrc = fetchurl {
--    url = "http://www.gecode.org/download/gecode-1.3.1.tar.gz";
--    sha256 = "0mgc6llbq166jmlq3alvagqsg3730670zvbwwkdgsqklw70v9355";
--  };
 -
--  buildInputs = [
--    stdenv gcc glibc
--    libtool gnumake autoconf automake
--    file which zsh m4 gtk2 zlib gmp
--    gnome2.libgnomecanvas pango sqlite
--    libxml2 pkg-config perl smlnj
+-  nativeBuildInputs = [ libtool automake autoconf flex ];
+-  buildInputs = [ xorgproto motif libX11 libXt libXpm bison ];
+-
+-  sourceRoot = "alliance/src/";
+-
+-  configureFlags = [
+-    "--prefix=$(out)"
 -  ];
 -
--  makePatch = ./make.patch;
--  seamPatch = ./seam.patch;
+-  preConfigure = ''
+-    mkdir -p $out/etc
 -
--  phases = [ "unpackPhase" "patchPhase" "configurePhase" "buildPhase" ];
+-    #texlive for docs seems extreme
+-    mkdir -p $out/share/alliance
+-    mv ./documentation $out/share/alliance
+-    substituteInPlace autostuff \
+-      --replace "$newdirs documentation" "$newdirs" \
+-      --replace documentation Solaris
 -
--  patchPhase = ''
--    sed -i -e "s@wget ..GECODE_URL. -O - | tar xz@tar xf $gecodeSrc@" make/Makefile
--    patch -p1 <$makePatch
--    patch -p1 <$seamPatch
+-    substituteInPlace sea/src/DEF_grammar_lex.l \
+-      --replace "ifndef FLEX_BETA" "if (YY_FLEX_MAJOR_VERSION <= 2) && (YY_FLEX_MINOR_VERSION < 6)"
+-    ./autostuff
 -  '';
 -
--  configurePhase = ''
--    make -C make setup PREFIX="$out"
+-  allianceInstaller = ''
+-    #!${runtimeShell}
+-    cp -v -r -n --no-preserve=mode  $out/etc/* /etc/ > /etc/alliance-install.log
 -  '';
 -
--  buildPhase = ''
--    gmp="${gmp.dev}" zlib="${zlib.dev}" PATH=$PATH:`pwd`/seam-support/install/bin make -C make all PREFIX="$out"
+-  allianceUnInstaller = ''
+-    #!${runtimeShell}
+-    awk '{print \$3}' /etc/alliance-install.log | xargs rm
+-    awk '{print \$3}' /etc/alliance-install.log | xargs rmdir
+-    rm /etc/alliance-install.log
 -  '';
 -
--  meta = {
--    description = "Functional programming language based on Standard ML";
--    longDescription = ''
--      Alice ML is a functional programming language based on Standard ML,
--      extended with rich support for concurrent, distributed, and constraint
--      programming.
--    '';
--    homepage = "https://www.ps.uni-saarland.de/alice/";
--    license = stdenv.lib.licenses.mit;
--    maintainers = [ stdenv.lib.maintainers.doublec ];
+-  postInstall = ''
+-    sed -i "s|ALLIANCE_TOP|$out|" distrib/*.desktop
+-    mkdir -p $out/share/applications
+-    cp -p distrib/*.desktop $out/share/applications/
+-    mkdir -p $out/icons/hicolor/48x48/apps/
+-    cp -p distrib/*.png $out/icons/hicolor/48x48/apps/
+-
+-    echo "${allianceInstaller}" > $out/bin/alliance-install
+-    chmod +x $out/bin/alliance-install
+-
+-    echo "${allianceUnInstaller}" > $out/bin/alliance-uninstall
+-    chmod +x $out/bin/alliance-uninstall
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Complete set of free CAD tools and portable libraries for VLSI design";
+-    homepage = "http://www-asim.lip6.fr/recherche/alliance/";
+-    license = with licenses; gpl2Plus;
+-    maintainers = with maintainers; [ ];
+-    platforms = with platforms; linux;
 -    broken = true;
 -  };
 -}
-diff --git a/pkgs/development/compilers/aliceml/make.patch b/pkgs/development/compilers/aliceml/make.patch
-deleted file mode 100644
-index 78e2b28974e8..000000000000
---- a/pkgs/development/compilers/aliceml/make.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 6a55b06..84a6000 100644
----- a/make/Makefile
--+++ b/make/Makefile
--@@ -387,6 +387,7 @@ configure-seam-linux64:
-- 	 ../sources/configure \
-- 		--prefix='$(PREFIX)' \
-- 		--with-warnings=yes \
--+		--with-zlib='$(zlib)' \
-- 		--disable-lightning)
-- 
-- .PHONY: configure-seam-darwin64
--@@ -434,6 +435,7 @@ configure-alice-ll-linux:
-- 	(cd $(PWD)/alice/build && \
-- 	 ../sources/vm-seam/configure \
-- 		--prefix='$(PREFIX)' \
--+		--with-gmp='$(gmp)' \
-- 		--with-warnings=yes)
-- 
-- .PHONY:	rebuild-alice-ll
-diff --git a/pkgs/development/compilers/aliceml/seam.patch b/pkgs/development/compilers/aliceml/seam.patch
-deleted file mode 100644
-index d489037fef4a..000000000000
---- a/pkgs/development/compilers/aliceml/seam.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/Makefile.cvs b/Makefile.cvs
--index b59434a..cd1316f 100644
----- a/seam/sources/Makefile.cvs
--+++ b/seam/sources/Makefile.cvs
--@@ -32,7 +32,7 @@ autotools:
-- 	aclocal -I .
-- 	autoconf
-- 	automake --add-missing
---	cd libltdl; aclocal; autoconf; automake --add-missing
--+	cd libltdl; chmod +w *; aclocal; autoconf; automake --add-missing
-- 
-- lightning:
-- 	rm -rf lightning
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fbadf645bc93..ef1b64b9b59f 100644
+index ef1b64b9b59f..cb7d26a1493a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8817,8 +8817,6 @@ in
-     jdk = jdk8;
-   };
+@@ -26502,8 +26502,6 @@ in
  
--  aliceml = callPackage ../development/compilers/aliceml { };
+   ### SCIENCE/BIOLOGY
+ 
+-  alliance = callPackage ../applications/science/electronics/alliance { };
 -
-   arachne-pnr = callPackage ../development/compilers/arachne-pnr { };
- 
-   asciigraph = callPackage ../tools/text/asciigraph { };
+   ants = callPackage ../applications/science/biology/ants {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
