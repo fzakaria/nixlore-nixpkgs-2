@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
-Date: Fri, 11 Dec 2020 11:21:58 +0000
-Message-ID: <106427.c743137386@nixpkgs.nixlore.dev>
-In-Reply-To: <106427@nixpkgs.nixlore.dev>
-References: <106427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
+Date: Fri, 11 Dec 2020 11:40:59 +0000
+Message-ID: <106118.c743145753@nixpkgs.nixlore.dev>
+In-Reply-To: <106118@nixpkgs.nixlore.dev>
+References: <106118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#issuecomment-743137386
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-743145753
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let’s merge this so that we can update 8.12 to 8.12.2 and avoid merge conflicts.
+> I didn't read it carefully enough and overlooked the "24 hours" part, sorry about that.
+
+Don't worry about it, I was mostly waiting to see if anyone would point out some problem I hadn't noticed, and most of the people who would do that have already commented here. :sweat_smile: 
+
+> Should we put the qtwebkit fix to staging as well to prevent any merge conflicts later or put it on master because it's not a mass rebuild and not directly related to this change?
+
+I think we should go ahead and merge the qtwebkit changes to master. There are many packages which can probably be upgraded from Qt 5.14 to Qt 5.15 now, so it would be good if those package maintainers could start testing as soon as possible.
