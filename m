@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] flashplayer: 32.0.0.453 -> 32.0.0.465
-Date: Fri, 11 Dec 2020 14:26:32 +0000
-Message-ID: <106654.merged.1607696792@nixpkgs.nixlore.dev>
-In-Reply-To: <106654@nixpkgs.nixlore.dev>
-References: <106654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamerpresenter: 0.1.2 -> 0.1.3
+Date: Fri, 11 Dec 2020 14:27:15 +0000
+Message-ID: <106645.merged.1607696835@nixpkgs.nixlore.dev>
+In-Reply-To: <106645@nixpkgs.nixlore.dev>
+References: <106645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106654
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106645
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 23e7ed9d49a15dff17d99377fbbd9a8bfe165778.
+Merged into master as 3de07a6a1d20452fd91987b156dabe83feb9a4c3.
