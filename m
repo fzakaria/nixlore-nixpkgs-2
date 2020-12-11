@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform provider updates
-Date: Fri, 11 Dec 2020 13:11:39 +0000
-Message-ID: <106657.merged.1607692299@nixpkgs.nixlore.dev>
-In-Reply-To: <106657@nixpkgs.nixlore.dev>
-References: <106657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-commenter: add darwin platform
+Date: Fri, 11 Dec 2020 13:18:52 +0000
+Message-ID: <106556.merged.1607692732@nixpkgs.nixlore.dev>
+In-Reply-To: <106556@nixpkgs.nixlore.dev>
+References: <106556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106657
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106556
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b09b16cab4857ed76682c8c8c03b74f121d55d2.
+Merged into master as 36b6b3a9f7dfc5d63b4184e0905ae9ca3260e332.
