@@ -1,22 +1,17 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksmoothdock: qt514 -> qt515 (fix build)
-Date: Fri, 11 Dec 2020 19:39:55 +0000
-Message-ID: <106678.rc541207030@nixpkgs.nixlore.dev>
-In-Reply-To: <106678.rc541195395@nixpkgs.nixlore.dev>
-References: <106678@nixpkgs.nixlore.dev> <106678.rc541195395@nixpkgs.nixlore.dev>
+Subject: Re: gnutar: reproducible by default?
+Date: Fri, 11 Dec 2020 19:49:01 +0000
+Message-ID: <106643.c743393020@nixpkgs.nixlore.dev>
+In-Reply-To: <106643@nixpkgs.nixlore.dev>
+References: <106643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106678#discussion_r541207030
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106643#issuecomment-743393020
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ksmoothdock/default.nix b/pkgs/applications/misc/ksmoothdock/default.nix
-> @@ -25,6 +25,7 @@ mkDerivation rec {
->        url = "https://github.com/dangvd/ksmoothdock/commit/00799bef8a1c1fe61ef9274866267d9fe9194041.patch";
->        sha256 = "1nmb7gf1ggzicxz8k4fd67xhwjy404myqzjpgjym66wqxm0arni4";
->      })
-> +    ./qt515.patch
+> it will impact users of nix-shell
 
-I wrote it
+Is the impact negative? I have a hard time imagining someone relying on tar putting files out of order in archives.
