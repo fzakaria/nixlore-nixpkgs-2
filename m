@@ -1,76 +1,120 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/62] lean2: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:13 +0000
-Message-ID: <106625.patch.e55387e42fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/62] lobster-two: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:14 +0000
+Message-ID: <106625.patch.517c907eb21d@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e55387e42fd2e3d7debc9f5543db8c2db2ac54b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/517c907eb21dfc1c65d2db2813d24cef57bd0624
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit c9eb44eab323aa43913b85af9a9a7f9e01f5e882 by volth on 2019-05-13 (commited on 2019-05-13)
 ---
- .../science/logic/lean2/default.nix           | 37 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/lean2/default.nix
+ pkgs/data/fonts/lobster-two/default.nix | 80 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 2 files changed, 82 deletions(-)
+ delete mode 100644 pkgs/data/fonts/lobster-two/default.nix
 
-diff --git a/pkgs/applications/science/logic/lean2/default.nix b/pkgs/applications/science/logic/lean2/default.nix
+diff --git a/pkgs/data/fonts/lobster-two/default.nix b/pkgs/data/fonts/lobster-two/default.nix
 deleted file mode 100644
-index 612c9d6f92a2..000000000000
---- a/pkgs/applications/science/logic/lean2/default.nix
+index d5a46b43fb49..000000000000
+--- a/pkgs/data/fonts/lobster-two/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake, gmp, mpfr, python
--, gperftools, ninja, makeWrapper }:
+@@ -1,80 +0,0 @@
+-{stdenv, fetchurl}:
 -
--stdenv.mkDerivation {
--  pname = "lean2";
--  version = "2017-07-22";
+-let
 -
--  src = fetchFromGitHub {
--    owner  = "leanprover";
--    repo   = "lean2";
--    rev    = "34dbd6c3ae612186b8f0f80d12fbf5ae7a059ec9";
--    sha256 = "1xv3j487zhh1zf2b4v19xzw63s2sgjhg8d62a0kxxyknfmdf3khl";
--  };
+-  # HG revision in which this version of the font can be fount.
+-  rev = "8e98053718f9a15184c93d6530885791be71b756";
 -
--  buildInputs = [ gmp mpfr cmake python gperftools ninja makeWrapper ];
--  enableParallelBuilding = true;
+-  urlBase = "https://googlefontdirectory.googlecode.com/hg-history/${rev}/ofl/lobstertwo";
 -
--  preConfigure = ''
--    patchShebangs bin/leantags
--    cd src
--  '';
+-  # Just a small convenience function.
+-  fetch = {name, path ? "/src", sha256}:
+-    {
+-      inherit name;
+-      file = fetchurl {
+-        url = "${urlBase}${path}/${name}";
+-        inherit sha256;
+-      };
+-    };
 -
--  cmakeFlags = [ "-GNinja" ];
+-  fontlog =
+-    fetch {
+-      name = "FONTLOG.txt";
+-      path = "";
+-      sha256 = "0n405i8m70q95y8w43gzr5yvkj7gx7rd3xa4rx6y8qcqv5g7v9if";
+-    };
 -
--  postInstall = ''
--    wrapProgram $out/bin/linja --prefix PATH : $out/bin:${ninja}/bin
--  '';
+-  bold =
+-    fetch {
+-      name = "LobsterTwo-Bold.otf";
+-      sha256 = "0gkayn96vvgngs9xnmcyyf16q4payk79ghvl354rl93ayb3gf7x0";
+-    };
 -
--  meta = with stdenv.lib; {
--    description = "Automatic and interactive theorem prover (version with HoTT support)";
--    homepage    = "http://leanprover.github.io";
--    license     = licenses.asl20;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice gebner ];
--    broken = true;
--  };
--}
+-  boldItalic =
+-    fetch {
+-      name = "LobsterTwo-BoldItalic.otf";
+-      sha256 = "0wznqkvwjqi9s4bg10fpp2345by3nxa0m0w6b3al3zaqyx2p1dxp";
+-    };
+-
+-  italic =
+-    fetch {
+-      name = "LobsterTwo-Italic.otf";
+-      sha256 = "0lpnzwgwl5fm6gqy8bylbryz0hy94mf1mp615y5sh0wikdvk570z";
+-    };
+-
+-  regular =
+-    fetch {
+-      name = "LobsterTwo-Regular.otf";
+-      sha256 = "147m3sa3sqqbkbw1hgjdwnw8w0y37x58g5p09s7q2vm74flcpbq1";
+-    };
+-in
+-
+-  stdenv.mkDerivation rec {
+-    pname = "lobstertwo";
+-    version = "1.006";
+-
+-    phases = ["installPhase"];
+-
+-    installPhase = ''
+-      mkdir -p $out/share/fonts/opentype
+-      mkdir -p $out/share/doc/${pname}-${version}
+-      cp -v ${fontlog.file} $out/share/doc/${pname}-${version}/${fontlog.name}
+-      cp -v ${bold.file} $out/share/fonts/opentype/${bold.name}
+-      cp -v ${boldItalic.file} $out/share/fonts/opentype/${boldItalic.name}
+-      cp -v ${italic.file} $out/share/fonts/opentype/${italic.name}
+-      cp -v ${regular.file} $out/share/fonts/opentype/${regular.name}
+-    '';
+-
+-    outputHashAlgo = "sha256";
+-    outputHashMode = "recursive";
+-    outputHash = "0if9l8pzwgfnbdjg5yblcy08dwn9yj3wzz29l0fycia46xlzd4ym";
+-
+-    meta = with stdenv.lib; {
+-      homepage = "https://github.com/librefonts/lobstertwo";
+-      description = "Script font with many ligatures";
+-      license = licenses.ofl;
+-      platforms = platforms.all;
+-      maintainers = [maintainers.rycee];
+-      broken = true; # googlecode.com RIP; can be built from sources
+-    };
+-  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79b6140444a6..f3fc4f96137c 100644
+index f3fc4f96137c..5dffb1c2cccd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26951,7 +26951,6 @@ in
-   key = callPackage ../applications/science/logic/key { };
+@@ -19676,8 +19676,6 @@ in
  
-   lean = callPackage ../applications/science/logic/lean {};
--  lean2 = callPackage ../applications/science/logic/lean2 {};
-   lean3 = lean;
-   elan = callPackage ../applications/science/logic/elan {};
-   mathlibtools = with python3Packages; toPythonApplication mathlibtools;
+   lmodern = callPackage ../data/fonts/lmodern { };
+ 
+-  lobster-two = callPackage ../data/fonts/lobster-two {};
+-
+   logitech-udev-rules = callPackage ../os-specific/linux/logitech-udev-rules {};
+ 
+   # lohit-fonts.assamese lohit-fonts.bengali lohit-fonts.devanagari lohit-fonts.gujarati lohit-fonts.gurmukhi
