@@ -1,38 +1,92 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/62] [treewide]: drop some packages that have been broken for over a year
-Date: Fri, 11 Dec 2020 03:28:43 +0000
-Message-ID: <106625@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/62] aldor: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:44 +0000
+Message-ID: <106625.patch.f49f00d152e2@nixpkgs.nixlore.dev>
+In-Reply-To: <106625@nixpkgs.nixlore.dev>
+References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/f49f00d152e204f559a6ebf29ec853cfde2d2105
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These have not been working for over a year, so why keep carrying them around?
-
-If anyone ever needs them again, they can revert the respective commit.
-
-cc @Mic92
-
-These do not have entries in aliases.nix yet. If there is a consensus that they are needed, I can add them.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It was marked in commit 893ab31159486b260e0ede4ab876ea9cdf935fbc by zimbatm on 2016-06-25 (commited on 2016-06-25)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106625
-base-commit: 32bf00445b2d1a7ad01eee7b1050ec4e1b3287b1
+ pkgs/development/compilers/aldor/default.nix | 52 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 2 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/development/compilers/aldor/default.nix
+
+diff --git a/pkgs/development/compilers/aldor/default.nix b/pkgs/development/compilers/aldor/default.nix
+deleted file mode 100644
+index 09ccf9510bbd..000000000000
+--- a/pkgs/development/compilers/aldor/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ fetchgit, stdenv, gmp, which, flex, bison, makeWrapper
+-, autoconf, automake, libtool, jdk, perl }:
+-
+-stdenv.mkDerivation {
+-  name = "aldor-1.2.0";
+-
+-  src = fetchgit {
+-    url = "https://github.com/pippijn/aldor";
+-    sha256 = "19v07ffq4r1gjnmg7a8ifgjkwan9a3rwbj0qjz8fycwy221844m6";
+-    rev = "15471e75f3d65b93150f414ebcaf59a03054b68d";
+-  };
+-
+-  buildInputs = [ gmp which flex bison makeWrapper autoconf automake libtool
+-                  jdk perl ];
+-
+-  preConfigure = ''
+-    cd aldor ;
+-    ./autogen.sh ;
+-  '';
+-
+-  postInstall = ''
+-    for prog in aldor unicl javagen ;
+-    do
+-      wrapProgram $out/bin/$prog --set ALDORROOT $out \
+-        --prefix PATH : ${jdk}/bin \
+-        --prefix PATH : ${stdenv.cc}/bin ;
+-    done
+-  '';
+-
+-  meta = {
+-    # Please become a maintainer to fix this package
+-    broken = true;
+-    homepage = "http://www.aldor.org/";
+-    description = "Programming language with an expressive type system";
+-    license = stdenv.lib.licenses.asl20;
+-
+-    longDescription = ''
+-      Aldor is a programming language with an expressive type system well-suited
+-      for mathematical computing and which has been used to develop a number of
+-      computer algebra libraries. Originally known as A#, Aldor was conceived as
+-      an extension language for the Axiom system, but is now used more in other settings.
+-      In Aldor, types and functions are first class values that can be constructed
+-      and manipulated within programs. Pervasive support for dependent types allows
+-      static checking of dynamic objects. What does this mean for a normal user? Aldor
+-      solves many difficulties encountered in widely-used object-oriented programming
+-      languages. It allows programs to use a natural style, combining the more attractive
+-      and powerful properties of functional, object-oriented and aspect-oriented styles.
+-    '';
+-
+-    platforms = stdenv.lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index db335fb5a22f..fbadf645bc93 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8817,8 +8817,6 @@ in
+     jdk = jdk8;
+   };
+ 
+-  aldor = callPackage ../development/compilers/aldor { };
+-
+   aliceml = callPackage ../development/compilers/aliceml { };
+ 
+   arachne-pnr = callPackage ../development/compilers/arachne-pnr { };
