@@ -1,146 +1,164 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/62] clfswm: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:53 +0000
-Message-ID: <106625.patch.e50c381c6b3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/62] fakenes: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:54 +0000
+Message-ID: <106625.patch.e2f5449a7386@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e50c381c6b3c859ceb315824ebb0d166ff5eea38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e2f5449a7386b992b3e11a2a287a5a009003ce34
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 9ae0e6633edb0ac53edaa6d3970b7cacc1db7834 by Joachim Fasting on 2016-03-18 (commited on 2016-03-19)
-
-Also drop the module, which was not evaluated anymore since
-e891e509466fb83f860c4c51199c9617e9b1ddc1 in 2016
+It was marked in commit 9aae605fe78cd6cf7d5e33e4adfa11509508ab19 by Yegor Timoshenko on 2017-09-28 (commited on 2017-09-28)
 ---
- .../services/x11/window-managers/clfswm.nix   | 24 ---------
- .../window-managers/clfswm/default.nix        | 50 -------------------
- .../window-managers/clfswm/require-clx.patch  | 13 -----
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 89 deletions(-)
- delete mode 100644 nixos/modules/services/x11/window-managers/clfswm.nix
- delete mode 100644 pkgs/applications/window-managers/clfswm/default.nix
- delete mode 100644 pkgs/applications/window-managers/clfswm/require-clx.patch
+ pkgs/misc/emulators/fakenes/build.patch | 84 -------------------------
+ pkgs/misc/emulators/fakenes/default.nix | 32 ----------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 118 deletions(-)
+ delete mode 100644 pkgs/misc/emulators/fakenes/build.patch
+ delete mode 100644 pkgs/misc/emulators/fakenes/default.nix
 
-diff --git a/nixos/modules/services/x11/window-managers/clfswm.nix b/nixos/modules/services/x11/window-managers/clfswm.nix
+diff --git a/pkgs/misc/emulators/fakenes/build.patch b/pkgs/misc/emulators/fakenes/build.patch
 deleted file mode 100644
-index 176c1f461271..000000000000
---- a/nixos/modules/services/x11/window-managers/clfswm.nix
+index 90799d977a14..000000000000
+--- a/pkgs/misc/emulators/fakenes/build.patch
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{ config, lib, pkgs, ... }:
+@@ -1,84 +0,0 @@
+-diff --git a/build/openal.cbd b/build/openal.cbd
+-index d18e62d..74af061 100644
+---- a/build/openal.cbd
+-+++ b/build/openal.cbd
+-@@ -23,7 +23,7 @@ CFLAGS += ' -DUSE_OPENAL'
+- # --
+- 
+- do ifplat unix
+--   LDFLAGS += ' `openal-config --libs`'
+-+   LDFLAGS += ' -lopenal'
+- else
+-    LDFLAGS += ' -lOpenAL32'
+- done
+-diff --git a/build/alleggl.cbd b/build/alleggl.cbd
+-index e2708ff..e826371 100644
+---- a/build/alleggl.cbd
+-+++ b/build/alleggl.cbd
+-@@ -22,7 +22,7 @@ CFLAGS += ' -DUSE_ALLEGROGL'
+- 
+- # --
+- 
+--LIBAGL = agl
+-+LIBAGL = alleggl
+- 
+- ifopt debug LIBAGL = 'agld'
 -
--with lib;
--
--let
--  cfg = config.services.xserver.windowManager.clfswm;
--in
--
--{
--  options = {
--    services.xserver.windowManager.clfswm.enable = mkEnableOption "clfswm";
--  };
--
--  config = mkIf cfg.enable {
--    services.xserver.windowManager.session = singleton {
--      name = "clfswm";
--      start = ''
--        ${pkgs.clfswm}/bin/clfswm &
--        waitPID=$!
--      '';
--    };
--    environment.systemPackages = [ pkgs.clfswm ];
--  };
--}
-diff --git a/pkgs/applications/window-managers/clfswm/default.nix b/pkgs/applications/window-managers/clfswm/default.nix
+-diff --git a/src/apu.cpp b/src/apu.cpp
+-index af59f1c..893a798 100644
+---- a/src/apu.cpp
+-+++ b/src/apu.cpp
+-@@ -1930,7 +1930,7 @@ static void amplify(real& sample)
+-          gain -= releaseRate;
+-       }
+- 
+--      real output = (1.0 / max(gain, EPSILON));
+-+      real output = (1.0 / MAX(gain, EPSILON));
+-       output = fixf(output, apu_agc_gain_floor, apu_agc_gain_ceiling);
+-       sample *= output;
+-    }
+-diff --git a/src/audio.cpp b/src/audio.cpp
+-index b9650dc..c21c05e 100644
+---- a/src/audio.cpp
+-+++ b/src/audio.cpp
+-@@ -7,6 +7,7 @@
+-    You must read and accept the license prior to use. */
+- 
+- #include <allegro.h>
+-+#include <cstdio>
+- #include <cstdlib>
+- #include <cstring>
+- #include <vector>
+-@@ -234,7 +235,7 @@ void audio_update(void)
+-          const unsigned queuedFrames = (audioQueue.size() / audio_channels);
+-          if(queuedFrames > 0) {
+-             // Determine how many frames we want to make room for.
+--            const unsigned framesToAdd = min(queuedFrames, audio_buffer_size_frames);
+-+            const unsigned framesToAdd = MIN(queuedFrames, audio_buffer_size_frames);
+-             // Make room for the frames in the buffer.
+-             const unsigned framesToMove = (audioBufferedFrames - framesToAdd);
+-             if(framesToMove > 0) {
+-@@ -258,7 +259,7 @@ void audio_update(void)
+-          // Determine how many frames are available in the buffer.
+-          const unsigned bufferableFrames = (audio_buffer_size_frames - audioBufferedFrames);
+-          // Determine the number of frames to copy to the buffer.
+--         const unsigned framesToCopy = min(queuedFrames, bufferableFrames);
+-+         const unsigned framesToCopy = MIN(queuedFrames, bufferableFrames);
+- 
+-          // Copy frames to the buffer.
+-          for(unsigned frame = 0; frame < framesToCopy; frame++) {
+-diff --git a/src/include/common.h b/src/include/common.h
+-index be28795..e2d21d1 100644
+---- a/src/include/common.h
+-+++ b/src/include/common.h
+-@@ -41,8 +41,10 @@ extern "C" {
+- #define true   TRUE
+- #define false  FALSE
+- 
+-+/*
+- #define min(x,y)   MIN((x),(y))
+- #define max(x,y)   MAX((x),(y))
+-+*/
+- 
+- #define true_or_false(x)   ((x) ? true : false)
+- 
+diff --git a/pkgs/misc/emulators/fakenes/default.nix b/pkgs/misc/emulators/fakenes/default.nix
 deleted file mode 100644
-index e3864319f7bb..000000000000
---- a/pkgs/applications/window-managers/clfswm/default.nix
+index d7c8a185a090..000000000000
+--- a/pkgs/misc/emulators/fakenes/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
--{ stdenv, fetchgit, autoconf, sbcl, lispPackages, xdpyinfo, texinfo4
--, makeWrapper }:
+@@ -1,32 +0,0 @@
+-{stdenv, fetchurl, allegro, openal, libGLU, libGL, zlib, hawknl, freeglut, libX11,
+-  libXxf86vm, libXcursor, libXpm }:
 -
 -stdenv.mkDerivation {
--  name = "clfswm";
--
--  src = fetchgit {
--    url = "https://gitlab.common-lisp.net/clfswm/clfswm.git";
--    rev = "refs/heads/master";
--    sha256 = "0hynzh3a1zr719cxfb0k4cvh5lskzs616hwn7p942isyvhwzhynd";
+-  name = "fakenes-0.5.9b3";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/fakenes/fakenes-0.5.9-beta3.tar.gz";
+-    sha256 = "026h67s4pzc1vma59pmzk02iy379255qbai2q74wln9bxqcpniy4";
 -  };
 -
--  buildInputs = [
--    texinfo4 makeWrapper autoconf
--    sbcl
--    lispPackages.clx
--    lispPackages.cl-ppcre
--    xdpyinfo
--  ];
+-  buildInputs = [ allegro openal libGLU libGL zlib hawknl freeglut libX11
+-    libXxf86vm libXcursor libXpm ];
 -
--  patches = [ ./require-clx.patch ];
--
--  # Stripping destroys the generated SBCL image
--  dontStrip = true;
--
--  configurePhase = ''
--    substituteInPlace load.lisp --replace \
--      ";; (setf *contrib-dir* \"/usr/local/lib/clfswm/\")" \
--      "(setf *contrib-dir* \"$out/lib/clfswm/\")"
--  '';
+-  hardeningDisable = [ "format" ];
 -
 -  installPhase = ''
--    mkdir -pv $out/bin
--    make DESTDIR=$out install
--
--    # Paths in the compressed image $out/bin/clfswm are not
--    # recognized by Nix. Add explicit reference here.
--    mkdir $out/nix-support
--    echo ${xdpyinfo} ${lispPackages.clx} ${lispPackages.cl-ppcre} > $out/nix-support/depends
+-    mkdir -p $out/bin
+-    cp fakenes $out/bin
 -  '';
 -
--  meta = with stdenv.lib; {
--    description = "A(nother) Common Lisp FullScreen Window Manager";
--    homepage    = "https://common-lisp.net/project/clfswm/";
--    license     = licenses.gpl3;
--    maintainers = with maintainers; [ robgssp ];
--    platforms   = platforms.linux;
--    broken      = true;
+-  NIX_LDFLAGS = "-lX11 -lXxf86vm -lXcursor -lXpm";
+-
+-  patches = [ ./build.patch ];
+-
+-  meta = {
+-    homepage = "http://fakenes.sourceforge.net/";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    description = "Portable Open Source NES Emulator";
+-    platforms = stdenv.lib.platforms.linux;
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/applications/window-managers/clfswm/require-clx.patch b/pkgs/applications/window-managers/clfswm/require-clx.patch
-deleted file mode 100644
-index ae2234461d25..000000000000
---- a/pkgs/applications/window-managers/clfswm/require-clx.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/load.lisp b/load.lisp
--index c8c4cf0..8c9ca2e 100644
----- a/load.lisp
--+++ b/load.lisp
--@@ -111,6 +111,8 @@ from $XDG_CONFIG_HOME/clfswm/clfswmrc")
-- ;;;------------------
-- (load-info "Requiring CLX")
-- 
--+(require 'clx)
--+
-- ;;; Loading clisp dynamic module. This part needs clisp >= 2.50
-- ;;#+(AND CLISP (not CLX))
-- ;;(when (fboundp 'require)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6800abe2a2f8..f6cdb8f8bf0a 100644
+index f6cdb8f8bf0a..29a1f15b3117 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20617,8 +20617,6 @@ in
-     inherit (xorg) libSM;
-   };
+@@ -27542,8 +27542,6 @@ in
  
--  clfswm = callPackage ../applications/window-managers/clfswm { };
+   glee = callPackage ../tools/graphics/glee { };
+ 
+-  fakenes = callPackage ../misc/emulators/fakenes { };
 -
-   clickshare-csc1 = callPackage ../applications/video/clickshare-csc1 { };
+   faust = res.faust2;
  
-   cligh = python3Packages.callPackage ../development/tools/github/cligh {};
+   faust1 = callPackage ../applications/audio/faust/faust1.nix { };
