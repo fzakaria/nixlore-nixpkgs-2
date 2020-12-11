@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: 1.5.0 -> 1.5.1
-Date: Fri, 11 Dec 2020 13:38:11 +0000
-Message-ID: <106652.r550103491@nixpkgs.nixlore.dev>
-In-Reply-To: <106652@nixpkgs.nixlore.dev>
-References: <106652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 19.0.4 -> 19.0.6, 20.0.1 -> 20.0.3, mark v19 as insecure
+Date: Fri, 11 Dec 2020 13:42:26 +0000
+Message-ID: <106598.c743199110@nixpkgs.nixlore.dev>
+In-Reply-To: <106598@nixpkgs.nixlore.dev>
+References: <106598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106652#pullrequestreview-550103491
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106598#issuecomment-743199110
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Ported to stable as e2966b593cc211f5be1406fc57811cea9ed92736.
