@@ -1,100 +1,104 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/62] fedpkg: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:55 +0000
-Message-ID: <106625.patch.5707eb2d55b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/62] flashtool: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:56 +0000
+Message-ID: <106625.patch.ffaa2b950585@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/5707eb2d55b60d6af5689b658fe8e133c7d021fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/ffaa2b950585846e151a7cf8488fea84c0e91841
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit de0517642dd29ac2907474cf3b02befdcdae61c8 by Piotr Bogdan on 2017-12-23 (commited on 2017-12-23)
 ---
- pkgs/development/tools/fedpkg/default.nix     | 36 -------------------
- pkgs/development/tools/fedpkg/fix-paths.patch | 16 ---------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 54 deletions(-)
- delete mode 100644 pkgs/development/tools/fedpkg/default.nix
- delete mode 100644 pkgs/development/tools/fedpkg/fix-paths.patch
+ pkgs/development/mobile/flashtool/default.nix | 62 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 2 files changed, 66 deletions(-)
+ delete mode 100644 pkgs/development/mobile/flashtool/default.nix
 
-diff --git a/pkgs/development/tools/fedpkg/default.nix b/pkgs/development/tools/fedpkg/default.nix
+diff --git a/pkgs/development/mobile/flashtool/default.nix b/pkgs/development/mobile/flashtool/default.nix
 deleted file mode 100644
-index 4fbecc2d58d0..000000000000
---- a/pkgs/development/tools/fedpkg/default.nix
+index 84c42c895ce1..000000000000
+--- a/pkgs/development/mobile/flashtool/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, buildPythonApplication, buildPythonPackage, isPy3k, fetchurl, rpkg, offtrac, urlgrabber, pyopenssl, python_fedora }:
+@@ -1,62 +0,0 @@
+-{ stdenv, requireFile, p7zip, jre, libusb1, platform-tools, gtk2, glib, libXtst }:
 -
--let
--  fedora_cert = buildPythonPackage rec {
--    name = "fedora-cert";
--    version = "0.6.0.2";
--    format = "other";
+-# TODO:
+-#
+-#   The FlashTool and FlashToolConsole scripts are messy and should probably we
+-#   replaced entirely. All these scripts do is try to guess the environment in
+-#   which to run the Java binary (and they guess wrong on NixOS).
+-#
+-#   The FlashTool scripts run 'chmod' on the binaries installed in the Nix
+-#   store. These commands fail, naturally, because the Nix story is (hopefully)
+-#   mounted read-only. This doesn't matter, though, because the build
+-#   instructions fix the executable bits already.
 -
--    src = fetchurl {
--      url = "https://releases.pagure.org/fedora-packager/fedora-packager-${version}.tar.bz2";
--      sha256 = "02f22072wx1zg3rhyfw6gbxryzcbh66s92nb98mb9kdhxixv6p0z";
--    };
--    propagatedBuildInputs = [ python_fedora pyopenssl ];
--    doCheck = false;
+-stdenv.mkDerivation rec {
+-  name = "flashtool-0.9.14.0";
+-
+-  src = requireFile {
+-    url = "http://dfiles.eu/files/n8c1c3pgc";
+-    name = "flashtool-0.9.14.0-linux.tar.7z";
+-    sha256 = "0mfjdjj7clz2dhkg7lzy1m8hk8ngla7zgcryf51aki1gnpbb2zc1";
 -  };
--in buildPythonApplication rec {
--  pname = "fedpkg";
--  version = "1.29";
 -
--  disabled = isPy3k;
+-  buildInputs = [ p7zip jre ];
 -
--  src = fetchurl {
--    url = "https://releases.pagure.org/fedpkg/${pname}-${version}.tar.bz2";
--    sha256 = "1cpy5p1rp7w52ighz3ynvhyw04z86y8phq3n8563lj6ayr8pw631";
--  };
--  patches = [ ./fix-paths.patch ];
--  propagatedBuildInputs = [ rpkg offtrac urlgrabber fedora_cert ];
+-  unpackPhase = ''
+-    7z e ${src}
+-    tar xf ${name}-linux.tar
+-    sourceRoot=FlashTool
+-  '';
 -
--  meta = with stdenv.lib; {
--    description = "Subclass of the rpkg project for dealing with rpm packaging";
--    homepage = "https://pagure.io/fedpkg";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ ];
+-  buildPhase = ''
+-    ln -s ${platform-tools}/libexec/android-sdk/platform-tools/adb x10flasher_lib/adb.linux
+-    ln -s ${platform-tools}/libexec/android-sdk/platform-tools/fastboot x10flasher_lib/fastboot.linux
+-    ln -s ${libusb1.out}/lib/libusb-1.0.so.0 ./x10flasher_lib/linux/lib32/libusbx-1.0.so
+-
+-    chmod +x x10flasher_lib/unyaffs.linux.x86 x10flasher_lib/bin2elf x10flasher_lib/bin2sin
+-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" x10flasher_lib/unyaffs.linux.x86
+-    ln -sf unyaffs.linux.x86 x10flasher_lib/unyaffs.linux
+-
+-    ln -s swt32.jar x10flasher_lib/swtlin/swt.jar
+-
+-    sed -i \
+-      -e 's|$(uname -m)|i686|' \
+-      -e 's|export JAVA_HOME=.*|export JAVA_HOME=${jre}|' \
+-      -e 's|export LD_LIBRARY_PATH=.*|export LD_LIBRARY_PATH=${stdenv.lib.makeLibraryPath [ libXtst glib gtk2 ]}:./x10flasher_lib/linux/lib32|' \
+-      FlashTool FlashToolConsole
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out
+-    mv * $out/
+-  '';
+-
+-  meta = {
+-    homepage = "http://www.flashtool.net/";
+-    description = "S1 flashing software for Sony phones from X10 to Xperia Z Ultra";
+-    license = stdenv.lib.licenses.unfreeRedistributableFirmware;
+-    platforms = [ "i686-linux" ];
+-    hydraPlatforms = stdenv.lib.platforms.none;
 -    broken = true;
 -  };
 -}
-diff --git a/pkgs/development/tools/fedpkg/fix-paths.patch b/pkgs/development/tools/fedpkg/fix-paths.patch
-deleted file mode 100644
-index 1831337a5851..000000000000
---- a/pkgs/development/tools/fedpkg/fix-paths.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
----- orig/setup.py
--+++ new/setup.py
--@@ -27,10 +27,10 @@
--         'bin/fedpkg',
--         'bin/fedpkg-stage',
--     ],
---    data_files=[(bash_completion_dir(), ['conf/bash-completion/fedpkg.bash']),
---                ('/etc/rpkg', ['conf/etc/rpkg/fedpkg.conf',
--+    data_files=[('share/bash-completion/completions', ['conf/bash-completion/fedpkg.bash']),
--+                ('etc/rpkg', ['conf/etc/rpkg/fedpkg.conf',
--                                'conf/etc/rpkg/fedpkg-stage.conf']),
---                ('/usr/share/zsh/site-functions', ['conf/zsh-completion/_fedpkg']),
--+                ('share/zsh/site-functions', ['conf/zsh-completion/_fedpkg']),
--                 ],
-- 
--     tests_require=['nose', 'mock'],
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29a1f15b3117..48d1cc6c4c27 100644
+index 48d1cc6c4c27..417c65b7ab6a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11477,8 +11477,6 @@ in
-     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
+@@ -3933,10 +3933,6 @@ in
  
--  fedpkg = pythonPackages.callPackage ../development/tools/fedpkg { };
+   flamerobin = callPackage ../applications/misc/flamerobin { };
+ 
+-  flashtool = pkgsi686Linux.callPackage ../development/mobile/flashtool {
+-    inherit (androidenv.androidPkgs_9_0) platform-tools;
+-  };
 -
-   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
-   flex = callPackage ../development/tools/parsing/flex { };
+   flashrom = callPackage ../tools/misc/flashrom { };
  
+   flent = python3Packages.callPackage ../applications/networking/flent { };
