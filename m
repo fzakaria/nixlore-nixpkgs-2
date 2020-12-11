@@ -1,38 +1,91 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thanos: 0.17.1 -> 0.17.2
-Date: Fri, 11 Dec 2020 03:42:59 +0000
-Message-ID: <106627.patch.9908e2f2cc16@nixpkgs.nixlore.dev>
-In-Reply-To: <106627@nixpkgs.nixlore.dev>
-References: <106627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages: add more coc-nvim extensions
+Date: Fri, 11 Dec 2020 03:59:47 +0000
+Message-ID: <106621.c742952889@nixpkgs.nixlore.dev>
+In-Reply-To: <106621@nixpkgs.nixlore.dev>
+References: <106621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106627/commits/9908e2f2cc16c020479fb457e5a3a21e7295f5a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106621#issuecomment-742952889
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/thanos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 106621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
-index 8d1441489757..f6415ca89852 100644
---- a/pkgs/servers/monitoring/thanos/default.nix
-+++ b/pkgs/servers/monitoring/thanos/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "thanos";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "thanos-io";
-     repo = "thanos";
--    sha256 = "07814hk6nmvvkf7xklrin24vp17wm6nby358gk20ri4man822q8c";
-+    sha256 = "1zxx6vyf0fhrz8yqnlakszwziyq20k3kprshh414qxdpqfj9jax6";
-   };
- 
-   vendorSha256 = "1j3gnzas0hpb5dljf5m97nw2v4r1bp3l99z36gbqkm6lqzr6hqk8";
+  1 package marked as broken and skipped:
+
+- rambox-pro
+
+  1 package failed to build:
+
+- matrix-recorder
+
+  65 packages built:
+
+- antora
+- base16-builder
+- bitwarden-cli
+- castnow
+- commitizen
+- create-cycle-app
+- emojione
+- epgstation
+- etcher
+- flood
+- gtop
+- image_optim
+- iosevka
+- joplin
+- lumo
+- mastodon-bot
+- mirakurun
+- n8n
+- netlify-cli
+- newman
+- parity-ui
+- pm2
+- postcss-cli
+- python37Packages.batchspawner
+- python37Packages.dockerspawner
+- python37Packages.jupyterhub
+- python37Packages.jupyterhub-ldapauthenticator
+- python37Packages.jupyterhub-systemdspawner
+- python37Packages.jupyterhub-tmpauthenticator
+- python37Packages.oauthenticator
+- python38Packages.batchspawner
+- python38Packages.dockerspawner
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.oauthenticator
+- python39Packages.batchspawner
+- python39Packages.dockerspawner
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.oauthenticator
+- redoc-cli
+- ripcord
+- slack
+- sloc
+- teleprompter
+- thelounge
+- twemoji-color-font
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tslint
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-vetur
+- vimPlugins.coc-yaml
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
+- wasm-text-gen
+- yaml-language-server
