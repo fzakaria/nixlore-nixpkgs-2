@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
-Date: Fri, 11 Dec 2020 06:45:41 +0000
-Message-ID: <106118.c743008689@nixpkgs.nixlore.dev>
-In-Reply-To: <106118@nixpkgs.nixlore.dev>
-References: <106118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 0.9.6 -> 0.9.7
+Date: Fri, 11 Dec 2020 07:03:19 +0000
+Message-ID: <106426.merged.1607670199@nixpkgs.nixlore.dev>
+In-Reply-To: <106426@nixpkgs.nixlore.dev>
+References: <106426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-743008689
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petabyteboy the maintainer wrote to wait with merging
-
-(oh wait we're maintainers as well)
+Merged into master as 9df5f33e7217bcdb13bb74a5e510c33e0eb3b690.
