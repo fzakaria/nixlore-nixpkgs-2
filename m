@@ -1,95 +1,83 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages: add more coc-nvim extensions
-Date: Fri, 11 Dec 2020 05:35:06 +0000
-Message-ID: <106621.c742980930@nixpkgs.nixlore.dev>
-In-Reply-To: <106621@nixpkgs.nixlore.dev>
-References: <106621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/62] [treewide]: drop some packages that have been broken for over a year
+Date: Fri, 11 Dec 2020 05:41:35 +0000
+Message-ID: <106625.c742983188@nixpkgs.nixlore.dev>
+In-Reply-To: <106625@nixpkgs.nixlore.dev>
+References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106621#issuecomment-742980930
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625#issuecomment-742983188
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This could be used for automatic remove aliases:
 
-  2 packages marked as broken and skipped:
+```
+$ git diff HEAD..f49f00d152e204f559a6ebf29ec853cfde2d2105 pkgs/top-level/all-packages.nix | grep '^+.*= .*callPackage' | awk '{print $2}'
+```
 
-- dat
-- remarkjs
-
-  1 package failed to build:
-
-- matrix-recorder
-
-  68 packages built:
-
-- airfield
-- antora
-- base16-builder
-- bitwarden-cli
-- castnow
-- commitizen
-- create-cycle-app
-- emojione
-- epgstation
-- etcher
-- flood
-- google-clasp
-- gtop
-- image_optim
-- iosevka
-- joplin
-- lumo
-- mastodon-bot
-- mirakurun
-- n8n
-- netlify-cli
-- newman
-- nixui
-- parity-ui
-- pm2
-- postcss-cli
-- python37Packages.batchspawner
-- python37Packages.dockerspawner
-- python37Packages.jupyterhub
-- python37Packages.jupyterhub-ldapauthenticator
-- python37Packages.jupyterhub-systemdspawner
-- python37Packages.jupyterhub-tmpauthenticator
-- python37Packages.oauthenticator
-- python38Packages.batchspawner
-- python38Packages.dockerspawner
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.oauthenticator
-- python39Packages.batchspawner
-- python39Packages.dockerspawner
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.oauthenticator
-- redoc-cli
-- ripcord
-- slack (slack-dark)
-- sloc
-- teleprompter
-- thelounge
-- twemoji-color-font
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-snippets
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vimPlugins.coc-yaml
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-text-gen
-- yaml-language-server
+```
+mht2htm
+pbpst
+bareos
+ori
+flashtool
+gnokii
+i-score
+kippo
+mbox
+meo
+namazu
+openmvs
+openmodelica
+screencloud
+tlspool
+chaps
+aliceml
+hhvm
+metaocaml_3_09
+love_0_9
+nix-exec
+proglodyte-wasm
+betaflight
+inav
+fedpkg
+jamomacore
+pants
+gnutls-kdh
+gtkmathview
+gdata-sharp
+ilixi
+qxt
+myserver
+openfire
+ofp
+lobster-two
+qmc2
+r3rs
+avxsynth
+bitkeeper
+clfswm
+foo-yc20
+photivo
+mi2ly
+monodevelop
+natron
+notbit
+beret
+hawkthorne
+privateer
+alliance
+ncbi_tools
+plm
+hol
+jonprl
+lean2
+opensmt
+otter
+openspace
+fakenes
+imatix_gsl
+```
