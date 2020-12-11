@@ -1,72 +1,70 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/62] ilixi: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:06 +0000
-Message-ID: <106625.patch.e7f7008437cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/62] imatix_gsl: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:07 +0000
+Message-ID: <106625.patch.961997904f32@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e7f7008437cbfc151559a8577a0794b10665bfc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/961997904f32d67f45ec1375eae7f434c4cf1080
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit f6d4d5907ec6f1dafff3b14d262f16f96f8ed6a0 by Bjørn Forsman on 2014-09-13 (commited on 2014-09-13)
+It was marked in commit 5ee52f9d4e620c908a733070b2e9fab668678f4a by xeji on 2018-04-10 (commited on 2018-04-12)
 ---
- pkgs/development/libraries/ilixi/default.nix | 32 --------------------
- pkgs/top-level/all-packages.nix              |  2 --
- 2 files changed, 34 deletions(-)
- delete mode 100644 pkgs/development/libraries/ilixi/default.nix
+ pkgs/development/tools/imatix_gsl/default.nix | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/tools/imatix_gsl/default.nix
 
-diff --git a/pkgs/development/libraries/ilixi/default.nix b/pkgs/development/libraries/ilixi/default.nix
+diff --git a/pkgs/development/tools/imatix_gsl/default.nix b/pkgs/development/tools/imatix_gsl/default.nix
 deleted file mode 100644
-index 6f789174ec07..000000000000
---- a/pkgs/development/libraries/ilixi/default.nix
+index edba0d686dbb..000000000000
+--- a/pkgs/development/tools/imatix_gsl/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, directfb, libsigcxx, libxml2, fontconfig }:
+@@ -1,30 +0,0 @@
+-{ stdenv, fetchFromGitHub, pcre } :
 -
--# TODO: optional deps: baresip, FusionDale, FusionSound, SaWMan, doxygen,
--# Reflex, Wnn, NLS
+-stdenv.mkDerivation {
+-  pname = "imatix_gsl";
+-  version = "4.1";
 -
--stdenv.mkDerivation rec {
--  name = "ilixi-1.0.0";
--
--  src = fetchurl {
--    url = "http://www.directfb.org/downloads/Libs/${name}.tar.gz";
--    sha256 = "1kmdmqf68jiv7y6as41bhbgdy70yy2i811a3l6kccbazlzpif34v";
+-  src = fetchFromGitHub {
+-    owner = "imatix";
+-    repo = "gsl";
+-    rev = "72192d0d9de17de08d9379602d6482b4e5d402d0";
+-    sha256 = "1apy11avgqc27xlczyjh15y10qjdyqsqab1wrl2067qgpdiy58w7";
 -  };
 -
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ directfb libsigcxx libxml2 fontconfig ];
+-  buildInputs = [ pcre ];
 -
--  configureFlags = [
--    "--enable-log-debug"
--    "--enable-debug"
--    "--enable-trace"
--    "--with-examples"
--  ];
+-  CCNAME = "cc";
+-
+-  postPatch = "sed -e 's,/usr/bin/install,install,g' -i src/Makefile";
+-  preBuild = "cd src";
+-  installFlags = [ "DESTDIR=$(out)" ];
 -
 -  meta = with stdenv.lib; {
--    description = "Lightweight C++ GUI toolkit for embedded Linux systems";
--    homepage = "https://github.com/ilixi/ilixi";
--    license = licenses.lgpl3;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
--    broken = true; # broken by the directfb 1.6.3 -> 1.7.6 update
+-    license = licenses.gpl3Plus;
+-    homepage = "https://github.com/imatix/gsl/";
+-    description = "A universal code generator";
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.moosingin3space ];
+-    broken = stdenv.isLinux; # 2018-04-10
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e604f757c24..f16daf229ffa 100644
+index f16daf229ffa..adf26b279f61 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13478,8 +13478,6 @@ in
+@@ -28588,8 +28588,6 @@ in
  
-   ilbc = callPackage ../development/libraries/ilbc { };
+   tomboy = callPackage ../applications/misc/tomboy { };
  
--  ilixi = callPackage ../development/libraries/ilixi { };
+-  imatix_gsl = callPackage ../development/tools/imatix_gsl {};
 -
-   ilmbase = callPackage ../development/libraries/ilmbase { };
+   sccache = callPackage ../development/tools/misc/sccache { };
  
-   imlib = callPackage ../development/libraries/imlib {
+   sequeler = callPackage ../applications/misc/sequeler { };
