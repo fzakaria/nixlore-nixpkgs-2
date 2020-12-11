@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
-Date: Fri, 11 Dec 2020 10:56:46 +0000
-Message-ID: <104674.c743126143@nixpkgs.nixlore.dev>
-In-Reply-To: <104674@nixpkgs.nixlore.dev>
-References: <104674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
+Date: Fri, 11 Dec 2020 13:45:15 +0000
+Message-ID: <105010.c743200366@nixpkgs.nixlore.dev>
+In-Reply-To: <105010@nixpkgs.nixlore.dev>
+References: <105010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-743126143
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-743200366
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- deno
+can somebody please merge into the master?
