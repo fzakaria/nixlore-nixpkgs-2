@@ -1,79 +1,294 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/62] jonprl: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:11 +0000
-Message-ID: <106625.patch.00ac946cff46@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/62] kippo: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:12 +0000
+Message-ID: <106625.patch.3dd570a1065b@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/00ac946cff46d0b74841c275e1d7ea4005d115f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/3dd570a1065bd3e05b8942e828922dc7b424dcc5
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
----
- .../science/logic/jonprl/default.nix          | 35 -------------------
- pkgs/top-level/all-packages.nix               |  6 ----
- 2 files changed, 41 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/jonprl/default.nix
+It was marked in commit 19d1daedd0565381aa0270fba4eeca9f50f889d2 by Uli Baum on 2018-09-13 (commited on 2018-09-13)
 
-diff --git a/pkgs/applications/science/logic/jonprl/default.nix b/pkgs/applications/science/logic/jonprl/default.nix
+Also drop corresponding module.
+---
+ nixos/modules/misc/ids.nix                  |   2 +-
+ nixos/modules/module-list.nix               |   1 -
+ nixos/modules/services/networking/kippo.nix | 117 --------------------
+ pkgs/servers/kippo/default.nix              | 100 -----------------
+ pkgs/top-level/all-packages.nix             |   2 -
+ 5 files changed, 1 insertion(+), 221 deletions(-)
+ delete mode 100644 nixos/modules/services/networking/kippo.nix
+ delete mode 100644 pkgs/servers/kippo/default.nix
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index cf0198d7b93d..d76e95dc1b16 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -144,7 +144,7 @@ in
+       dictd = 105;
+       couchdb = 106;
+       searx = 107;
+-      kippo = 108;
++      # kippo = 108; # unused
+       jenkins = 109;
+       systemd-journal-gateway = 110;
+       #notbit = 111; # unused
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 33d2bc3decc6..875e61239118 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -662,7 +662,6 @@
+   ./services/networking/jitsi-videobridge.nix
+   ./services/networking/keepalived/default.nix
+   ./services/networking/keybase.nix
+-  ./services/networking/kippo.nix
+   ./services/networking/knot.nix
+   ./services/networking/kresd.nix
+   ./services/networking/lambdabot.nix
+diff --git a/nixos/modules/services/networking/kippo.nix b/nixos/modules/services/networking/kippo.nix
 deleted file mode 100644
-index 3ee05a478bc2..000000000000
---- a/pkgs/applications/science/logic/jonprl/default.nix
+index 553415a2f329..000000000000
+--- a/nixos/modules/services/networking/kippo.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ fetchgit, stdenv, smlnj, which }:
+@@ -1,117 +0,0 @@
+-# NixOS module for kippo honeypot ssh server
+-# See all the options for configuration details.
+-#
+-# Default port is 2222. Recommend using something like this for port redirection to default SSH port:
+-# networking.firewall.extraCommands = ''
+-#      iptables -t nat -A PREROUTING -i IN_IFACE -p tcp --dport 22 -j REDIRECT --to-port 2222'';
+-#
+-# Lastly: use this service at your own risk. I am working on a way to run this inside a VM.
+-{ config, lib, pkgs, ... }:
+-with lib;
+-let
+-  cfg = config.services.kippo;
+-in
+-{
+-  options = {
+-    services.kippo = {
+-      enable = mkOption {
+-        default = false;
+-        type = types.bool;
+-        description = ''Enable the kippo honeypot ssh server.'';
+-      };
+-      port = mkOption {
+-        default = 2222;
+-        type = types.int;
+-        description = ''TCP port number for kippo to bind to.'';
+-      };
+-      hostname = mkOption {
+-        default = "nas3";
+-        type = types.str;
+-        description = ''Hostname for kippo to present to SSH login'';
+-      };
+-      varPath = mkOption {
+-        default = "/var/lib/kippo";
+-        type = types.path;
+-        description = ''Path of read/write files needed for operation and configuration.'';
+-      };
+-      logPath = mkOption {
+-        default = "/var/log/kippo";
+-        type = types.path;
+-        description = ''Path of log files needed for operation and configuration.'';
+-      };
+-      pidPath = mkOption {
+-        default = "/run/kippo";
+-        type = types.path;
+-        description = ''Path of pid files needed for operation.'';
+-      };
+-      extraConfig = mkOption {
+-        default = "";
+-        type = types.lines;
+-        description = ''Extra verbatim configuration added to the end of kippo.cfg.'';
+-      };
+-    };
 -
--stdenv.mkDerivation rec {
--  pname = "jonprl";
--  version = "0.1.0";
--
--  src = fetchgit {
--    url = "https://github.com/jonsterling/JonPRL.git";
--    deepClone = true;
--    rev = "refs/tags/v${version}";
--    sha256 = "0czs13syvnw8fz24d075n4pmsyfs8rs8c7ksmvd7cgb3h55fvp4p";
 -  };
+-  config = mkIf cfg.enable {
+-    environment.systemPackages = with pkgs.pythonPackages; [
+-      python pkgs.kippo.twisted pycrypto pyasn1 ];
 -
--  buildInputs = [ smlnj which ];
--
--  installPhase = ''
--    mkdir -p "$out/bin"
--    cp bin/.heapimg.* "$out/bin/"
--    build/mkexec.sh "${smlnj}/bin/sml" "$out" jonprl
--  '';
--
--  meta = {
--    description = "Proof Refinement Logic - Computational Type Theory";
--    longDescription = ''
--      An proof refinement logic for computational type theory
--      based on Brouwer-realizability & meaning explanations.
--      Inspired by Nuprl
+-    environment.etc."kippo.cfg".text = ''
+-        # Automatically generated by NixOS.
+-        # See ${pkgs.kippo}/src/kippo.cfg for details.
+-        [honeypot]
+-        log_path = ${cfg.logPath}
+-        download_path = ${cfg.logPath}/dl
+-        filesystem_file = ${cfg.varPath}/honeyfs
+-        filesystem_file = ${cfg.varPath}/fs.pickle
+-        data_path = ${cfg.varPath}/data
+-        txtcmds_path = ${cfg.varPath}/txtcmds
+-        public_key = ${cfg.varPath}/keys/public.key
+-        private_key = ${cfg.varPath}/keys/private.key
+-        ssh_port = ${toString cfg.port}
+-        hostname = ${cfg.hostname}
+-        ${cfg.extraConfig}
 -    '';
--    homepage = "https://github.com/jonsterling/JonPRL";
--    license = stdenv.lib.licenses.mit;
--    maintainers = with stdenv.lib.maintainers; [ puffnfresh ];
--    platforms = stdenv.lib.platforms.linux;
--    broken = true;
+-
+-    users.users.kippo = {
+-      description = "kippo web server privilege separation user";
+-      uid = 108; # why does config.ids.uids.kippo give an error?
+-    };
+-    users.groups.kippo.gid = 108;
+-
+-    systemd.services.kippo = with pkgs; {
+-      description = "Kippo Web Server";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+-      environment.PYTHONPATH = "${pkgs.kippo}/src/:${pkgs.pythonPackages.pycrypto}/lib/python2.7/site-packages/:${pkgs.pythonPackages.pyasn1}/lib/python2.7/site-packages/:${pkgs.pythonPackages.python}/lib/python2.7/site-packages/:${pkgs.kippo.twisted}/lib/python2.7/site-packages/:.";
+-      preStart = ''
+-        if [ ! -d ${cfg.varPath}/ ] ; then
+-            mkdir -p ${cfg.logPath}/tty
+-            mkdir -p ${cfg.logPath}/dl
+-            mkdir -p ${cfg.varPath}/keys
+-            cp ${pkgs.kippo}/src/honeyfs ${cfg.varPath} -r
+-            cp ${pkgs.kippo}/src/fs.pickle ${cfg.varPath}/fs.pickle
+-            cp ${pkgs.kippo}/src/data ${cfg.varPath} -r
+-            cp ${pkgs.kippo}/src/txtcmds ${cfg.varPath} -r
+-
+-            chmod u+rw ${cfg.varPath} -R
+-            chown kippo.kippo ${cfg.varPath} -R
+-            chown kippo.kippo ${cfg.logPath} -R
+-            chmod u+rw ${cfg.logPath} -R
+-        fi
+-        if [ ! -d ${cfg.pidPath}/ ] ; then
+-            mkdir -p ${cfg.pidPath}
+-            chmod u+rw ${cfg.pidPath}
+-            chown kippo.kippo ${cfg.pidPath}
+-        fi
+-      '';
+-
+-      serviceConfig.ExecStart = "${pkgs.kippo.twisted}/bin/twistd -y ${pkgs.kippo}/src/kippo.tac --syslog --rundir=${cfg.varPath}/ --pidfile=${cfg.pidPath}/kippo.pid --prefix=kippo -n";
+-      serviceConfig.PermissionsStartOnly = true;
+-      serviceConfig.User = "kippo";
+-      serviceConfig.Group = "kippo";
+-    };
+-};
+-}
+-
+-
+diff --git a/pkgs/servers/kippo/default.nix b/pkgs/servers/kippo/default.nix
+deleted file mode 100644
+index e91c35538a25..000000000000
+--- a/pkgs/servers/kippo/default.nix
++++ /dev/null
+@@ -1,100 +0,0 @@
+-# This is the installation portion of kippo.
+-# This is somewhat jumbled together. There is no "easy_install" for kippo,
+-# and there isn't a way to regenerate the twistd plugin cache.
+-#
+-# Use the services.kippo options to properly configure if on NixOS.
+-# On other platforms there is a problem with hardcoded paths.
+-# Your best bet is to change kippo source to customise
+-# or manually copy the proper filesystems.
+-# At a minimum the following are required in  /var/lib/kippo:
+-#     honeyfs/
+-#     fs.pickle
+-#     data/
+-#     txtcmds/
+-#
+-# There is also benefit in preparing /var/log/kippo
+-#     tty/
+-#     dl/
+-#
+-# Most of these files need read/write permissions.
+-#
+-# Read only files: kippo.tac and kippo.cfg
+-#
+-# Execution may look like this:
+-# twistd -y kippo.tac --syslog --pidfile=kippo.pid
+-#
+-# Use this package at your own risk.
+-
+-{stdenv, fetchurl, pythonPackages }:
+-
+-let
+-
+-  twisted_13 = pythonPackages.buildPythonPackage rec {
+-    # NOTE: When updating please check if new versions still cause issues
+-    # to packages like carbon (http://stackoverflow.com/questions/19894708/cant-start-carbon-12-04-python-error-importerror-cannot-import-name-daem)
+-    disabled = pythonPackages.isPy3k;
+-
+-    name = "Twisted-13.2.0";
+-    src = fetchurl {
+-      url = "mirror://pypi/T/Twisted/${name}.tar.bz2";
+-      sha256 = "1wrcqv5lvgwk2aq83qb2s2ng2vx14hbjjk2gc30cg6h1iiipal89";
+-    };
+-
+-    propagatedBuildInputs = with pythonPackages; [ zope_interface ];
+-
+-    # Generate Twisted's plug-in cache.  Twited users must do it as well.  See
+-    # http://twistedmatrix.com/documents/current/core/howto/plugin.html#auto3
+-    # and http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=477103 for
+-    # details.
+-    postInstall = "$out/bin/twistd --help > /dev/null";
+-
+-    meta = with stdenv.lib; {
+-      homepage = "https://twistedmatrix.com/";
+-      description = "Twisted, an event-driven networking engine written in Python";
+-      longDescription = ''
+-        Twisted is an event-driven networking engine written in Python
+-        and licensed under the MIT license.
+-      '';
+-      license = licenses.mit;
+-    };
 -  };
+-
+-in stdenv.mkDerivation rec {
+-    pname = "kippo";
+-    version = "0.8";
+-    src = fetchurl {
+-      url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/kippo/${pname}-${version}.tar.gz";
+-      sha256 = "0rd2mk36d02qd24z8s4xyy64fy54rzpar4379iq4dcjwg7l7f63d";
+-    };
+-    buildInputs = with pythonPackages; [ pycrypto pyasn1 twisted_13 ];
+-    installPhase = ''
+-        substituteInPlace ./kippo.tac --replace "kippo.cfg" "$out/src/kippo.cfg"
+-        substituteInPlace ./kippo.cfg --replace "log_path = log" "log_path = /var/log/kippo" \
+-            --replace "download_path = dl" "download_path = /var/log/kippo/dl" \
+-            --replace "contents_path = honeyfs" "filesystem_file = /var/lib/kippo/honeyfs" \
+-            --replace "filesystem_file = fs.pickle" "filesystem_file = /var/lib/kippo/fs.pickle" \
+-            --replace "data_path = data" "data_path = /var/lib/kippo/data" \
+-            --replace "txtcmds_path = txtcmds" "txtcmds_path = /var/lib/kippo/txtcmds" \
+-            --replace "public_key = public.key" "public_key = /var/lib/kippo/keys/public.key" \
+-            --replace "private_key = private.key" "private_key = /var/lib/kippo/keys/private.key"
+-        mkdir -p $out/bin
+-        mkdir -p $out/src
+-        mv ./* $out/src
+-        mv $out/src/utils/* $out/bin
+-        '';
+-
+-    passthru.twisted = twisted_13;
+-
+-    meta = with stdenv.lib; {
+-      homepage = "https://github.com/desaster/kippo";
+-      description = "SSH Honeypot";
+-      longDescription = ''
+-        Default port is 2222. Recommend using something like this for port redirection to default SSH port:
+-        networking.firewall.extraCommands = '''
+-        iptables -t nat -A PREROUTING -i IN_IFACE -p tcp --dport 22 -j REDIRECT --to-port 2222''' '';
+-      license = licenses.bsd3;
+-      platforms = platforms.linux;
+-      maintainers = with maintainers; [ tomberek ];
+-      broken = true; # 2018-09-12, failed on hydra since 2017-12-11
+-    };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 203b1525c153..1a54096af9ce 100644
+index 1a54096af9ce..79b6140444a6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26950,12 +26950,6 @@ in
+@@ -5206,8 +5206,6 @@ in
  
-   iprover = callPackage ../applications/science/logic/iprover { };
+   kdbg = libsForQt5.callPackage ../development/tools/misc/kdbg { };
  
--  jonprl = callPackage ../applications/science/logic/jonprl {
--    smlnj = if stdenv.isDarwin
--      then smlnjBootstrap
--      else smlnj;
--  };
+-  kippo = callPackage ../servers/kippo { };
 -
-   key = callPackage ../applications/science/logic/key { };
+   kristall = libsForQt5.callPackage ../applications/networking/browsers/kristall { };
  
-   lean = callPackage ../applications/science/logic/lean {};
+   kzipmix = pkgsi686Linux.callPackage ../tools/compression/kzipmix { };
