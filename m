@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxsqlite3: 4.6.1 -> 4.6.2
-Date: Fri, 11 Dec 2020 06:03:17 +0000
-Message-ID: <106633.patch.55c47785a571@nixpkgs.nixlore.dev>
-In-Reply-To: <106633@nixpkgs.nixlore.dev>
-References: <106633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] kubernetes: 1.19.4 -> 1.19.5
+Date: Fri, 11 Dec 2020 06:33:02 +0000
+Message-ID: <106634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106633/commits/55c47785a571a7e9ef634b6b3264e245085ee154
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106634
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wxsqlite3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 8cbf5337dc95c2a28fc609f19c562b702b744ad4)
+Backport of #106538
 
-diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
-index 7bfc96fbf47c..db5e91b74d66 100644
---- a/pkgs/development/libraries/wxsqlite3/default.nix
-+++ b/pkgs/development/libraries/wxsqlite3/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wxsqlite3";
--  version = "4.6.1";
-+  version = "4.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "utelle";
-     repo = "wxsqlite3";
-     rev = "v${version}";
--    sha256 = "0q5glzr49rjnpp6iqrx7zr9bz4n2ca0q0i0phk7y27rmxzrgpxk1";
-+    sha256 = "10jlb4p3ahck9apcy2c2mrrjynv4c1dfwwbf1vwd8dl17pgv4kgs";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106634
+base-commit: a5705f73d1da9ba520f8a3dc940d20870f1a9b15
