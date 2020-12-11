@@ -1,124 +1,79 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/62] i-score: drop after its dependency jamomacore has been marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:10 +0000
-Message-ID: <106625.patch.867036896deb@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/62] jonprl: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:11 +0000
+Message-ID: <106625.patch.00ac946cff46@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/867036896debb35c40098e93fad4a139329582a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/00ac946cff46d0b74841c275e1d7ea4005d115f2
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/applications/audio/i-score/default.nix | 85 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 2 files changed, 87 deletions(-)
- delete mode 100644 pkgs/applications/audio/i-score/default.nix
+ .../science/logic/jonprl/default.nix          | 35 -------------------
+ pkgs/top-level/all-packages.nix               |  6 ----
+ 2 files changed, 41 deletions(-)
+ delete mode 100644 pkgs/applications/science/logic/jonprl/default.nix
 
-diff --git a/pkgs/applications/audio/i-score/default.nix b/pkgs/applications/audio/i-score/default.nix
+diff --git a/pkgs/applications/science/logic/jonprl/default.nix b/pkgs/applications/science/logic/jonprl/default.nix
 deleted file mode 100644
-index daedb9b98206..000000000000
---- a/pkgs/applications/audio/i-score/default.nix
+index 3ee05a478bc2..000000000000
+--- a/pkgs/applications/science/logic/jonprl/default.nix
 +++ /dev/null
-@@ -1,85 +0,0 @@
--{
--  alsaLib,
--  boost,
--  cln,
--  cmake,
--  fetchFromGitHub,
--  gcc,
--  ginac,
--  jamomacore,
--  kdnssd,
--  libsndfile,
--  ninja,
--  portaudio,
--  portmidi,
--  qtbase,
--  qtdeclarative,
--  qtimageformats,
--  qtmultimedia,
--  qtquickcontrols2,
--  qtserialport,
--  qtsvg,
--  qttools,
--  qtwebsockets,
--  rtaudio,
--  stdenv
--}:
+@@ -1,35 +0,0 @@
+-{ fetchgit, stdenv, smlnj, which }:
 -
 -stdenv.mkDerivation rec {
--  version = "1.0.0-b31";
--  pname = "i-score";
+-  pname = "jonprl";
+-  version = "0.1.0";
 -
--  src = fetchFromGitHub {
--    owner = "OSSIA";
--    repo = "i-score";
--    rev = "v${version}";
--    sha256 = "0g7s6n11w3wflrv5i2047dxx56lryms7xj0mznnlk5bii7g8dxzb";
--    fetchSubmodules = true;
+-  src = fetchgit {
+-    url = "https://github.com/jonsterling/JonPRL.git";
+-    deepClone = true;
+-    rev = "refs/tags/v${version}";
+-    sha256 = "0czs13syvnw8fz24d075n4pmsyfs8rs8c7ksmvd7cgb3h55fvp4p";
 -  };
 -
--  buildInputs = [
--    alsaLib
--    boost
--    cln
--    cmake
--    ginac
--    gcc
--    jamomacore
--    kdnssd
--    libsndfile
--    ninja
--    portaudio
--    portmidi
--    qtbase
--    qtdeclarative
--    qtimageformats
--    qtmultimedia
--    qtquickcontrols2
--    qtserialport
--    qtsvg
--    qttools
--    qtwebsockets
--    rtaudio
--  ];
+-  buildInputs = [ smlnj which ];
 -
--  cmakeFlags = [
--    "-GNinja"
--    "-DISCORE_CONFIGURATION=static-release"
--    "-DISCORE_ENABLE_LTO=OFF"
--    "-DISCORE_BUILD_FOR_PACKAGE_MANAGER=True"
--  ];
--
--  preConfigure = ''
--    export CMAKE_PREFIX_PATH="''${CMAKE_PREFIX_PATH-}:$(echo "${jamomacore}/jamoma/share/cmake/Jamoma")"
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    cp bin/.heapimg.* "$out/bin/"
+-    build/mkexec.sh "${smlnj}/bin/sml" "$out" jonprl
 -  '';
 -
--  postInstall = ''rm $out/bin/i-score.sh'';
--
 -  meta = {
--    description = "An interactive sequencer for the intermedia arts";
--    homepage = "http://i-score.org/";
--    license = stdenv.lib.licenses.cecill20;
--    maintainers = [ stdenv.lib.maintainers.magnetophon ];
+-    description = "Proof Refinement Logic - Computational Type Theory";
+-    longDescription = ''
+-      An proof refinement logic for computational type theory
+-      based on Brouwer-realizability & meaning explanations.
+-      Inspired by Nuprl
+-    '';
+-    homepage = "https://github.com/jonsterling/JonPRL";
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = with stdenv.lib.maintainers; [ puffnfresh ];
 -    platforms = stdenv.lib.platforms.linux;
+-    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20b0d7c70ca4..203b1525c153 100644
+index 203b1525c153..1a54096af9ce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4739,8 +4739,6 @@ in
+@@ -26950,12 +26950,6 @@ in
  
-   i2pd = callPackage ../tools/networking/i2pd { };
+   iprover = callPackage ../applications/science/logic/iprover { };
  
--  i-score = libsForQt514.callPackage ../applications/audio/i-score { };
+-  jonprl = callPackage ../applications/science/logic/jonprl {
+-    smlnj = if stdenv.isDarwin
+-      then smlnjBootstrap
+-      else smlnj;
+-  };
 -
-   iasl = callPackage ../development/compilers/iasl { };
+   key = callPackage ../applications/science/logic/key { };
  
-   iannix = libsForQt514.callPackage ../applications/audio/iannix { };
+   lean = callPackage ../applications/science/logic/lean {};
