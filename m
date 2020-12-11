@@ -1,21 +1,17 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME Combination of rate limit and "account not registered"
-Date: Fri, 11 Dec 2020 23:07:42 +0000
-Message-ID: <106565.c743472376@nixpkgs.nixlore.dev>
-In-Reply-To: <106565@nixpkgs.nixlore.dev>
-References: <106565@nixpkgs.nixlore.dev>
+Subject: Re: Update python3Packages.apache-airflow >= 1.10.13
+Date: Fri, 11 Dec 2020 23:13:38 +0000
+Message-ID: <106671.c743474054@nixpkgs.nixlore.dev>
+In-Reply-To: <106671@nixpkgs.nixlore.dev>
+References: <106671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106565#issuecomment-743472376
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106671#issuecomment-743474054
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yeah the account limit (of 5) persists for 24 hours or a week, I can't remember which right now.
-> 
-> 3 hours, so not the biggest issue :)
-> 
-> @m1cr0man Now I understand what's going wrong! Maybe you want a `.target` for the account creation, separate from the cert generation?
+> Almost done with this, though not maintainer. Had to add several packages. Since I'm not the maintainer of `apache-airflow` (and honestly never have/will use it, just fixed it once b/c it was erroring some of my PRs), I don't really want to be responsible for maintaining its dependencies...
 
-Ah yes that's a lot less time 😅 . Hm and the .target is a good suggestion. I suppose it could be done. This was suggested in the past, and my problem with it was figuring out what cert to use for account creation (you can't _just_ create an account with lego, has to be done as part of cert retrieval). I could just take the first cert associated for each account. Yeah I'll try doing that this weekend :)
+Yeah, looked at the amount of relaxed dependencies and decided to poke potential users. :grin:
