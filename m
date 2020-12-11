@@ -1,120 +1,74 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/62] lobster-two: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:14 +0000
-Message-ID: <106625.patch.517c907eb21d@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/62] love_0_9: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:15 +0000
+Message-ID: <106625.patch.cf6d5dec3c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/517c907eb21dfc1c65d2db2813d24cef57bd0624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/cf6d5dec3c4d9bf6f659199505a7ba7f85538694
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit c9eb44eab323aa43913b85af9a9a7f9e01f5e882 by volth on 2019-05-13 (commited on 2019-05-13)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/data/fonts/lobster-two/default.nix | 80 -------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 2 files changed, 82 deletions(-)
- delete mode 100644 pkgs/data/fonts/lobster-two/default.nix
+ pkgs/development/interpreters/love/0.9.nix | 35 ----------------------
+ pkgs/top-level/all-packages.nix            |  1 -
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/love/0.9.nix
 
-diff --git a/pkgs/data/fonts/lobster-two/default.nix b/pkgs/data/fonts/lobster-two/default.nix
+diff --git a/pkgs/development/interpreters/love/0.9.nix b/pkgs/development/interpreters/love/0.9.nix
 deleted file mode 100644
-index d5a46b43fb49..000000000000
---- a/pkgs/data/fonts/lobster-two/default.nix
+index 79b83f0643f1..000000000000
+--- a/pkgs/development/interpreters/love/0.9.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
--{stdenv, fetchurl}:
+@@ -1,35 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig
+-, SDL2, libGLU, libGL, openal, luajit
+-, libdevil, freetype, physfs
+-, libmodplug, mpg123, libvorbis, libogg
+-}:
 -
--let
+-stdenv.mkDerivation rec {
+-  name = "love-0.9.1";
+-  src = fetchurl {
+-    url = "https://bitbucket.org/rude/love/downloads/${name}-linux-src.tar.gz";
+-    sha256 = "1pikd0bzb44r4bf0jbgn78whz1yswpq1n5jc8nf87v42pm30kp84";
+-  };
 -
--  # HG revision in which this version of the font can be fount.
--  rev = "8e98053718f9a15184c93d6530885791be71b756";
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [
+-    SDL2 libGLU libGL openal luajit
+-    libdevil freetype physfs libmodplug mpg123 libvorbis libogg
+-  ];
 -
--  urlBase = "https://googlefontdirectory.googlecode.com/hg-history/${rev}/ofl/lobstertwo";
+-  configureFlags = [
+-    "--with-lua=luajit"
+-  ];
 -
--  # Just a small convenience function.
--  fetch = {name, path ? "/src", sha256}:
--    {
--      inherit name;
--      file = fetchurl {
--        url = "${urlBase}${path}/${name}";
--        inherit sha256;
--      };
--    };
+-  NIX_CFLAGS_COMPILE = [ "-DluaL_reg=luaL_Reg" ]; # needed since luajit-2.1.0-beta3
 -
--  fontlog =
--    fetch {
--      name = "FONTLOG.txt";
--      path = "";
--      sha256 = "0n405i8m70q95y8w43gzr5yvkj7gx7rd3xa4rx6y8qcqv5g7v9if";
--    };
+-  meta = {
+-    homepage = "http://love2d.org";
+-    description = "A Lua-based 2D game engine/scripting language";
+-    license = stdenv.lib.licenses.zlib;
 -
--  bold =
--    fetch {
--      name = "LobsterTwo-Bold.otf";
--      sha256 = "0gkayn96vvgngs9xnmcyyf16q4payk79ghvl354rl93ayb3gf7x0";
--    };
--
--  boldItalic =
--    fetch {
--      name = "LobsterTwo-BoldItalic.otf";
--      sha256 = "0wznqkvwjqi9s4bg10fpp2345by3nxa0m0w6b3al3zaqyx2p1dxp";
--    };
--
--  italic =
--    fetch {
--      name = "LobsterTwo-Italic.otf";
--      sha256 = "0lpnzwgwl5fm6gqy8bylbryz0hy94mf1mp615y5sh0wikdvk570z";
--    };
--
--  regular =
--    fetch {
--      name = "LobsterTwo-Regular.otf";
--      sha256 = "147m3sa3sqqbkbw1hgjdwnw8w0y37x58g5p09s7q2vm74flcpbq1";
--    };
--in
--
--  stdenv.mkDerivation rec {
--    pname = "lobstertwo";
--    version = "1.006";
--
--    phases = ["installPhase"];
--
--    installPhase = ''
--      mkdir -p $out/share/fonts/opentype
--      mkdir -p $out/share/doc/${pname}-${version}
--      cp -v ${fontlog.file} $out/share/doc/${pname}-${version}/${fontlog.name}
--      cp -v ${bold.file} $out/share/fonts/opentype/${bold.name}
--      cp -v ${boldItalic.file} $out/share/fonts/opentype/${boldItalic.name}
--      cp -v ${italic.file} $out/share/fonts/opentype/${italic.name}
--      cp -v ${regular.file} $out/share/fonts/opentype/${regular.name}
--    '';
--
--    outputHashAlgo = "sha256";
--    outputHashMode = "recursive";
--    outputHash = "0if9l8pzwgfnbdjg5yblcy08dwn9yj3wzz29l0fycia46xlzd4ym";
--
--    meta = with stdenv.lib; {
--      homepage = "https://github.com/librefonts/lobstertwo";
--      description = "Script font with many ligatures";
--      license = licenses.ofl;
--      platforms = platforms.all;
--      maintainers = [maintainers.rycee];
--      broken = true; # googlecode.com RIP; can be built from sources
--    };
--  }
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.raskin ];
+-    broken = true;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3fc4f96137c..5dffb1c2cccd 100644
+index 5dffb1c2cccd..8ea66f6f4f15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19676,8 +19676,6 @@ in
+@@ -10445,7 +10445,6 @@ in
  
-   lmodern = callPackage ../data/fonts/lmodern { };
- 
--  lobster-two = callPackage ../data/fonts/lobster-two {};
--
-   logitech-udev-rules = callPackage ../os-specific/linux/logitech-udev-rules {};
- 
-   # lohit-fonts.assamese lohit-fonts.bengali lohit-fonts.devanagari lohit-fonts.gujarati lohit-fonts.gurmukhi
+   love_0_7 = callPackage ../development/interpreters/love/0.7.nix { lua=lua5_1; };
+   love_0_8 = callPackage ../development/interpreters/love/0.8.nix { lua=lua5_1; };
+-  love_0_9 = callPackage ../development/interpreters/love/0.9.nix { };
+   love_0_10 = callPackage ../development/interpreters/love/0.10.nix { };
+   love_11 = callPackage ../development/interpreters/love/11.1.nix { };
+   love = love_0_10;
