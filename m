@@ -1,42 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagref: 1.3.3 -> 1.4.1
-Date: Fri, 11 Dec 2020 03:09:16 +0000
-Message-ID: <106624.patch.6f4ad1cf7336@nixpkgs.nixlore.dev>
-In-Reply-To: <106624@nixpkgs.nixlore.dev>
-References: <106624@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/62] [treewide]: drop some packages that have been broken for over a year
+Date: Fri, 11 Dec 2020 03:28:43 +0000
+Message-ID: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106624/commits/6f4ad1cf7336c3dcb1b9bf0e96e80abc7e67f139
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tagref/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+These have not been working for over a year, so why keep carrying them around?
 
-diff --git a/pkgs/tools/misc/tagref/default.nix b/pkgs/tools/misc/tagref/default.nix
-index 64870e07a3d3..43a91eaca529 100644
---- a/pkgs/tools/misc/tagref/default.nix
-+++ b/pkgs/tools/misc/tagref/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, lib, fetchFromGitHub, rustPlatform }:
- rustPlatform.buildRustPackage rec {
-   pname = "tagref";
--  version = "1.3.3";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "stepchowfun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3R6vhevSld9IjJMsGl5Rwv0ADMjm94NeZxvl8eYHR2Y=";
-+    sha256 = "0y1c0v2zjpav1n72pgf3kpqdz6ixp2mjhcvvza4gzfp865c236nc";
-   };
- 
--  cargoSha256 = "sha256-pLugAT8QlgxawkR2y+LIacRh4nB59qpKLJjxc81CNDY=";
-+  cargoSha256 = "06ljy213x9lhvqjysz9cjhrrg0ns07qkz27pxd8rih0mk6cck45g";
- 
-   meta = with lib; {
-     description = "Tagref helps you refer to other locations in your codebase.";
+If anyone ever needs them again, they can revert the respective commit.
+
+cc @Mic92
+
+These do not have entries in aliases.nix yet. If there is a consensus that they are needed, I can add them.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106625
+base-commit: 32bf00445b2d1a7ad01eee7b1050ec4e1b3287b1
