@@ -1,104 +1,69 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/62] flashtool: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:56 +0000
-Message-ID: <106625.patch.ffaa2b950585@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/62] foo-yc20: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:57 +0000
+Message-ID: <106625.patch.a4b781629c04@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/ffaa2b950585846e151a7cf8488fea84c0e91841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/a4b781629c04f4b0a2e8b26ba06aad44428e0a19
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit de0517642dd29ac2907474cf3b02befdcdae61c8 by Piotr Bogdan on 2017-12-23 (commited on 2017-12-23)
+It was marked in commit f63c179b0b0eb08cd06adf5deb973370da80314c by Bart Brouns on 2016-11-07 (commited on 2016-11-07)
 ---
- pkgs/development/mobile/flashtool/default.nix | 62 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 2 files changed, 66 deletions(-)
- delete mode 100644 pkgs/development/mobile/flashtool/default.nix
+ pkgs/applications/audio/foo-yc20/default.nix | 29 --------------------
+ pkgs/top-level/all-packages.nix              |  2 --
+ 2 files changed, 31 deletions(-)
+ delete mode 100644 pkgs/applications/audio/foo-yc20/default.nix
 
-diff --git a/pkgs/development/mobile/flashtool/default.nix b/pkgs/development/mobile/flashtool/default.nix
+diff --git a/pkgs/applications/audio/foo-yc20/default.nix b/pkgs/applications/audio/foo-yc20/default.nix
 deleted file mode 100644
-index 84c42c895ce1..000000000000
---- a/pkgs/development/mobile/flashtool/default.nix
+index 4ec69c62b1ae..000000000000
+--- a/pkgs/applications/audio/foo-yc20/default.nix
 +++ /dev/null
-@@ -1,62 +0,0 @@
--{ stdenv, requireFile, p7zip, jre, libusb1, platform-tools, gtk2, glib, libXtst }:
+@@ -1,29 +0,0 @@
+-{ stdenv, fetchFromGitHub,  libjack2, gtk2, lv2, faust, pkgconfig }:
 -
--# TODO:
--#
--#   The FlashTool and FlashToolConsole scripts are messy and should probably we
--#   replaced entirely. All these scripts do is try to guess the environment in
--#   which to run the Java binary (and they guess wrong on NixOS).
--#
--#   The FlashTool scripts run 'chmod' on the binaries installed in the Nix
--#   store. These commands fail, naturally, because the Nix story is (hopefully)
--#   mounted read-only. This doesn't matter, though, because the build
--#   instructions fix the executable bits already.
--
--stdenv.mkDerivation rec {
--  name = "flashtool-0.9.14.0";
--
--  src = requireFile {
--    url = "http://dfiles.eu/files/n8c1c3pgc";
--    name = "flashtool-0.9.14.0-linux.tar.7z";
--    sha256 = "0mfjdjj7clz2dhkg7lzy1m8hk8ngla7zgcryf51aki1gnpbb2zc1";
+-stdenv.mkDerivation {
+-  version = "git-2015-05-21";
+-  pname = "foo-yc20";
+-  src = fetchFromGitHub {
+-    owner = "sampov2";
+-    repo = "foo-yc20";
+-    rev = "edd9d14c91229429b14270a181743e1046160ca8";
+-    sha256 = "0i8261n95n4xic766h70xkrpbvw3sag96n1883ahmg6h7yb94avq";
 -  };
 -
--  buildInputs = [ p7zip jre ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ libjack2 gtk2 lv2 faust ];
 -
--  unpackPhase = ''
--    7z e ${src}
--    tar xf ${name}-linux.tar
--    sourceRoot=FlashTool
--  '';
+-  makeFlags = [ "PREFIX=$(out)" ];
 -
--  buildPhase = ''
--    ln -s ${platform-tools}/libexec/android-sdk/platform-tools/adb x10flasher_lib/adb.linux
--    ln -s ${platform-tools}/libexec/android-sdk/platform-tools/fastboot x10flasher_lib/fastboot.linux
--    ln -s ${libusb1.out}/lib/libusb-1.0.so.0 ./x10flasher_lib/linux/lib32/libusbx-1.0.so
+-  # remove lv2 until https://github.com/sampov2/foo-yc20/issues/6 is resolved
+-  postInstallFixup = "rm -rf $out/lib/lv2";
 -
--    chmod +x x10flasher_lib/unyaffs.linux.x86 x10flasher_lib/bin2elf x10flasher_lib/bin2sin
--    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" x10flasher_lib/unyaffs.linux.x86
--    ln -sf unyaffs.linux.x86 x10flasher_lib/unyaffs.linux
--
--    ln -s swt32.jar x10flasher_lib/swtlin/swt.jar
--
--    sed -i \
--      -e 's|$(uname -m)|i686|' \
--      -e 's|export JAVA_HOME=.*|export JAVA_HOME=${jre}|' \
--      -e 's|export LD_LIBRARY_PATH=.*|export LD_LIBRARY_PATH=${stdenv.lib.makeLibraryPath [ libXtst glib gtk2 ]}:./x10flasher_lib/linux/lib32|' \
--      FlashTool FlashToolConsole
--  '';
--
--  installPhase = ''
--    mkdir -p $out
--    mv * $out/
--  '';
--
--  meta = {
--    homepage = "http://www.flashtool.net/";
--    description = "S1 flashing software for Sony phones from X10 to Xperia Z Ultra";
--    license = stdenv.lib.licenses.unfreeRedistributableFirmware;
--    platforms = [ "i686-linux" ];
--    hydraPlatforms = stdenv.lib.platforms.none;
--    broken = true;
+-  meta = with stdenv.lib; {
+-    broken = true; # see: https://github.com/sampov2/foo-yc20/issues/7
+-    description = "A Faust implementation of a 1969 designed Yamaha combo organ, the YC-20";
+-    homepage = "https://github.com/sampov2/foo-yc20";
+-    license     = with licenses; [ bsd3 lgpl21 mpl11 ] ;
+-    maintainers = [ maintainers.magnetophon ];
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 48d1cc6c4c27..417c65b7ab6a 100644
+index 417c65b7ab6a..b2425f2ad1d4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3933,10 +3933,6 @@ in
+@@ -21150,8 +21150,6 @@ in
  
-   flamerobin = callPackage ../applications/misc/flamerobin { };
+   fontpreview = callPackage ../applications/misc/fontpreview { };
  
--  flashtool = pkgsi686Linux.callPackage ../development/mobile/flashtool {
--    inherit (androidenv.androidPkgs_9_0) platform-tools;
--  };
+-  foo-yc20 = callPackage ../applications/audio/foo-yc20 { };
 -
-   flashrom = callPackage ../tools/misc/flashrom { };
+   fossil = callPackage ../applications/version-management/fossil { };
  
-   flent = python3Packages.callPackage ../applications/networking/flent { };
+   freebayes = callPackage ../applications/science/biology/freebayes { };
