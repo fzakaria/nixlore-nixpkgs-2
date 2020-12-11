@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmapshack: 1.15.1 -> 1.15.2
-Date: Fri, 11 Dec 2020 00:19:45 +0000
-Message-ID: <106615.patch.104f43c9b16b@nixpkgs.nixlore.dev>
-In-Reply-To: <106615@nixpkgs.nixlore.dev>
-References: <106615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] promscale: 0.1.2 -> 0.1.3
+Date: Fri, 11 Dec 2020 00:27:17 +0000
+Message-ID: <106616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106615/commits/104f43c9b16b335cb904a9af170242e48a77b3ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106616
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qmapshack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade to [0.1.3](https://github.com/timescale/promscale/releases/tag/0.1.3).
 
-diff --git a/pkgs/applications/gis/qmapshack/default.nix b/pkgs/applications/gis/qmapshack/default.nix
-index bc7d888e2c15..ef036fb71b04 100644
---- a/pkgs/applications/gis/qmapshack/default.nix
-+++ b/pkgs/applications/gis/qmapshack/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "qmapshack";
--  version = "1.15.1";
-+  version = "1.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "Maproom";
-     repo = pname;
-     rev = "V_${version}";
--    sha256 = "1q8qczp9bgk3dzdswb1x64fcn3xg339s0yx31nablb518hcb8jkr";
-+    sha256 = "1l1j2axf94pdqwirwwhwy3y6k8v1aix78ifqbv6j8sv131h2j7y7";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106616
+base-commit: f1f9a55fb4b1d5adeebfff6c5ec58ce445bf5e84
