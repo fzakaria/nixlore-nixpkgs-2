@@ -1,103 +1,65 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/62] inav: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:08 +0000
-Message-ID: <106625.patch.26e217081e09@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/62] jamomacore: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:09 +0000
+Message-ID: <106625.patch.ddb32d5e124e@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/26e217081e09c5ead3d7af9d5553b4eb62ff0a2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/ddb32d5e124e033abdd360557c39c83402d64ec1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit 68c15ceaa8305ff11f110b226679fa6776782cb7 by xeji on 2018-04-11 (commited on 2018-04-12)
 ---
- pkgs/development/misc/stm32/inav/default.nix | 60 --------------------
- pkgs/top-level/all-packages.nix              |  5 --
- 2 files changed, 65 deletions(-)
- delete mode 100644 pkgs/development/misc/stm32/inav/default.nix
+ .../libraries/audio/jamomacore/default.nix    | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/development/libraries/audio/jamomacore/default.nix
 
-diff --git a/pkgs/development/misc/stm32/inav/default.nix b/pkgs/development/misc/stm32/inav/default.nix
+diff --git a/pkgs/development/libraries/audio/jamomacore/default.nix b/pkgs/development/libraries/audio/jamomacore/default.nix
 deleted file mode 100644
-index 8ff8b45f06d4..000000000000
---- a/pkgs/development/misc/stm32/inav/default.nix
+index 7c9b3ef67c9b..000000000000
+--- a/pkgs/development/libraries/audio/jamomacore/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
--{ stdenv, fetchFromGitHub
--, gcc-arm-embedded, binutils-arm-embedded, ruby
--}:
+@@ -1,25 +0,0 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, alsaLib, portaudio, portmidi, libsndfile, cmake, libxml2 }:
 -
--let
--
--  version = "2.0.0-rc2";
--
--in stdenv.mkDerivation rec {
--
--  pname = "inav";
--  inherit version;
+-stdenv.mkDerivation rec {
+-  version = "1.0-beta.1";
+-  pname = "JamomaCore";
 -
 -  src = fetchFromGitHub {
--    owner = "iNavFlight";
--    repo = "inav";
--    rev = "a8415e89c2956d133d8175827c079bcf3bc3766c"; # Always use a commit id here!
--    sha256 = "15zai8qf43b06fmws1sbkmdgip51zp7gkfj7pp9b6gi8giarzq3y";
+-    owner = "jamoma";
+-    repo = "JamomaCore";
+-    rev = "v${version}";
+-    sha256 = "1hb9b6qc18rsvzvixgllknn756m6zwcn22c79rdibbyz1bhrcnln";
 -  };
 -
--  nativeBuildInputs = [
--    gcc-arm-embedded binutils-arm-embedded
--    ruby
--  ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ alsaLib portaudio portmidi libsndfile cmake libxml2 ];
 -
--  postPatch = ''
--    sed -ri "s/REVISION.*=.*shell git.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
--    sed -ri "s/-j *[0-9]+//" Makefile # Eliminate parallel build args in submakes
--    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
--
--    substituteInPlace Makefile \
--      --replace "--specs=nano.specs" ""
--  '';
--
--  enableParallelBuilding = true;
--
--  preBuild = ''
--    buildFlagsArray=(
--      all
--    )
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp obj/*.hex $out
--
--    runHook postInstall
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Navigation-enabled flight control software";
--    homepage = "https://inavflight.github.io";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ elitak ];
--    broken = true;
+-  meta = {
+-    description = "A C++ platform for building dynamic and reflexive systems with an emphasis on audio and media";
+-    homepage = "http://www.jamoma.org";
+-    license = stdenv.lib.licenses.bsd3;
+-    maintainers = [ stdenv.lib.maintainers.magnetophon ];
+-    platforms = stdenv.lib.platforms.linux;
+-    broken = true; # 2018-04-10
 -  };
--
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adf26b279f61..c1f2e5a9e925 100644
+index c1f2e5a9e925..20b0d7c70ca4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10831,11 +10831,6 @@ in
-     guile = guile_2_0;
-   };
+@@ -11602,8 +11602,6 @@ in
  
--  inav = callPackage ../development/misc/stm32/inav {
--    gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
--    binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
--  };
+   jam = callPackage ../development/tools/build-managers/jam { };
+ 
+-  jamomacore = callPackage ../development/libraries/audio/jamomacore { };
 -
-   msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
+   jbake = callPackage ../development/tools/jbake { };
  
-   msp430Newlib      = callPackage ../development/misc/msp430/newlib.nix { };
+   jikespg = callPackage ../development/tools/parsing/jikespg { };
