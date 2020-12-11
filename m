@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.19.4 -> 1.19.5
-Date: Fri, 11 Dec 2020 06:30:34 +0000
-Message-ID: <106538.merged.1607668234@nixpkgs.nixlore.dev>
-In-Reply-To: <106538@nixpkgs.nixlore.dev>
-References: <106538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
+Date: Fri, 11 Dec 2020 06:45:41 +0000
+Message-ID: <106118.c743008689@nixpkgs.nixlore.dev>
+In-Reply-To: <106118@nixpkgs.nixlore.dev>
+References: <106118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106538
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-743008689
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4ca0b58cba1a36b7c0fb9b47a89010a7e70845.
+@petabyteboy the maintainer wrote to wait with merging
+
+(oh wait we're maintainers as well)
