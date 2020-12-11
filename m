@@ -1,12 +1,12 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thanos: 0.17.1 -> 0.17.2
-Date: Fri, 11 Dec 2020 17:27:49 +0000
-Message-ID: <106627.r550332014@nixpkgs.nixlore.dev>
-In-Reply-To: <106627@nixpkgs.nixlore.dev>
-References: <106627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.36 -> 2.36.1
+Date: Fri, 11 Dec 2020 17:28:21 +0000
+Message-ID: <106626.r550332780@nixpkgs.nixlore.dev>
+In-Reply-To: <106626@nixpkgs.nixlore.dev>
+References: <106626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106627#pullrequestreview-550332014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106626#pullrequestreview-550332780
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
