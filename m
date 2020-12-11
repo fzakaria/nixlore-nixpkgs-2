@@ -1,38 +1,56 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.153 -> 0.0.154
-Date: Fri, 11 Dec 2020 18:32:02 +0000
-Message-ID: <106676.patch.42c1f577bb02@nixpkgs.nixlore.dev>
-In-Reply-To: <106676@nixpkgs.nixlore.dev>
-References: <106676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk_9: qt514 -> qt515
+Date: Fri, 11 Dec 2020 18:32:21 +0000
+Message-ID: <106677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106676/commits/42c1f577bb020db763964e7d903ca83b3d67e550
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106677
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 72525a9808f7..63d60547bec0 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.153";
-+  version = "0.0.154";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "1an6j4bv9ib5rn78dbn8h1pdkw3fcd3fdrymhvr6909pvcz7bbgy";
-+    sha256 = "0hf33jm0ph4a79jg9irz0ynvdyah942cm5hb6j04hmg24x1037jm";
-   };
- 
-   preBuild = ''
+As requested in #104474
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+❯ nix-shell -p nixpkgs-review --run "nixpkgs-review wip"                                                                
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+remote: Enumerating objects: 50, done.
+remote: Counting objects: 100% (50/50), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 54 (delta 43), reused 44 (delta 38), pack-reused 4
+Unpacking objects: 100% (54/54), 9.88 KiB | 1.65 MiB/s, done.
+From https://github.com/NixOS/nixpkgs
+   0a907ad8488..1f8ef6970a1  master     -> refs/nixpkgs-review/0
+$ git worktree add /home/thiago/.cache/nixpkgs-review/rev-0a907ad84884de0d6a65dba8484fb95d302d4b46-dirty-2/nixpkgs 1f8ef6970a146c49a601bec2a7750c3f560e1206
+Preparing worktree (detached HEAD 1f8ef6970a1)
+HEAD is now at 1f8ef6970a1 linux: 5.9.12 -> 5.9.14
+$ nix-env -f /home/thiago/.cache/nixpkgs-review/rev-0a907ad84884de0d6a65dba8484fb95d302d4b46-dirty-2/nixpkgs -qaP --xml --out-path --show-trace
+Applying `nixpkgs` diff...
+$ nix-env -f /home/thiago/.cache/nixpkgs-review/rev-0a907ad84884de0d6a65dba8484fb95d302d4b46-dirty-2/nixpkgs -qaP --xml --out-path --show-trace --meta
+2 packages updated:
+f3d vtk
+
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/thiago/.cache/nixpkgs-review/rev-0a907ad84884de0d6a65dba8484fb95d302d4b46-dirty-2/build.nix
+2 packages built:
+f3d vtk_9
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106677
+base-commit: 53301ab31b7ff2ccb93934e3427f13a7d5aa9801
