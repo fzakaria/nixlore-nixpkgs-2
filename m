@@ -1,39 +1,34 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.19.4 -> 1.19.5
-Date: Fri, 11 Dec 2020 06:33:03 +0000
-Message-ID: <106634.patch.d6b25e6072f4@nixpkgs.nixlore.dev>
-In-Reply-To: <106634@nixpkgs.nixlore.dev>
-References: <106634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorch-bin: 1.7.0 -> 1.7.1
+Date: Fri, 11 Dec 2020 06:37:52 +0000
+Message-ID: <106635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106634/commits/d6b25e6072f48f5fc89a5a594536dc2719a72f3c
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106635
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8cbf5337dc95c2a28fc609f19c562b702b744ad4)
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 9a8bbe09a508..f8791b64c59b 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -15,13 +15,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "kubernetes";
--  version = "1.19.4";
-+  version = "1.19.5";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "05gisihrklkzsdsrrmvmqlfwfdx73jbwd5668n5wa5hp432qyvwi";
-+    sha256 = "15bv620fj4x731f2z2a9dcdss18rk379kc40g49bpqsdn42jjx2z";
-   };
- 
-   nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
+Changelog:
+https://github.com/pytorch/pytorch/releases/tag/v1.7.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106635
+base-commit: f1e3b5160e654c45aa0cde05d546ae03fe038513
