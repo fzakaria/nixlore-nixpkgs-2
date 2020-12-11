@@ -1,15 +1,23 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam games fail to start with "Couldn't find matching GLX visual"
-Date: Fri, 11 Dec 2020 23:34:23 +0000
-Message-ID: <106503.c743481504@nixpkgs.nixlore.dev>
-In-Reply-To: <106503@nixpkgs.nixlore.dev>
-References: <106503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
+Date: Fri, 11 Dec 2020 23:34:42 +0000
+Message-ID: <106454.rc541414616@nixpkgs.nixlore.dev>
+In-Reply-To: <106454.rc541278821@nixpkgs.nixlore.dev>
+References: <106454@nixpkgs.nixlore.dev> <106454.rc541278821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106503#issuecomment-743481504
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#discussion_r541414616
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is also affecting all proton games, adding "/run/opengl-driver/lib:/run/opengl-driver-32/lib" fixes everything
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6026,6 +6026,9 @@ in
+>    nomad_0_12 = callPackage ../applications/networking/cluster/nomad/0.12.nix {
+>      buildGoPackage = buildGo114Package;
+>    };
+> +  nomad_1_0 = callPackage ../applications/networking/cluster/nomad/1.0.nix {
+> +    buildGoPackage = buildGo114Package;
+
+Done. Thanks for the feedback.
