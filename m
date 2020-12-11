@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-copy-id: init at 8.4p1
-Date: Fri, 11 Dec 2020 07:32:20 +0000
-Message-ID: <105896.c743027366@nixpkgs.nixlore.dev>
-In-Reply-To: <105896@nixpkgs.nixlore.dev>
-References: <105896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafka: remove old versions
+Date: Fri, 11 Dec 2020 07:41:50 +0000
+Message-ID: <105781.c743030869@nixpkgs.nixlore.dev>
+In-Reply-To: <105781@nixpkgs.nixlore.dev>
+References: <105781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105896#issuecomment-743027366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105781#issuecomment-743030869
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Replacing that with openssh upstream would break existing workflows for many users.
+> Having aliases is probably quite dangerous because one needs to perform some manual steps when upgrading.
 
-But why do you need copy-id then? Can't you just use the system one or add an alias for copy-id to the nix copy id one?
+I would still prefer if we add aliases for those and warn about the upgrade steps.
