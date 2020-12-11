@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build, blocks 20.09 and unstable
-Date: Fri, 11 Dec 2020 10:07:20 +0000
-Message-ID: <103070.closed.1607681240@nixpkgs.nixlore.dev>
-In-Reply-To: <103070@nixpkgs.nixlore.dev>
-References: <103070@nixpkgs.nixlore.dev>
+Subject: Re: Ferdi: missing dependency
+Date: Fri, 11 Dec 2020 12:51:19 +0000
+Message-ID: <103440.c743175300@nixpkgs.nixlore.dev>
+In-Reply-To: <103440@nixpkgs.nixlore.dev>
+References: <103440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103070
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103440#issuecomment-743175300
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+After my last update on NixOS the application is back up and running! :D
+
+With the @davidtwco snippet the features that were broken are also ok, however for the use of WhatsApp I had to use the solution of that issue: getferdi/sponsors-only#702
