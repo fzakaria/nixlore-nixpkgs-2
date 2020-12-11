@@ -1,136 +1,128 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/62] hhvm: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:04 +0000
-Message-ID: <106625.patch.f6dac4c3ce90@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/62] hol: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:05 +0000
+Message-ID: <106625.patch.0c3ee49adfba@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/f6dac4c3ce90678b49d86cd8707aecd58c15df10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/0c3ee49adfbad7696e0efc874f9469c08aa3f2d0
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit f23c7658271e83d3ba903c8bd9655737ee959b39 by Vincent Laporte on 2018-08-29 (commited on 2018-08-29)
+It was marked in commit f70a896094025aa0a1129f368d3a380c69ca1d59 by Robin Gloster on 2017-03-14 (commited on 2017-03-14)
 ---
- pkgs/development/compilers/hhvm/default.nix   | 68 -------------------
- .../hhvm/flexible-array-members-gcc6.patch    | 20 ------
+ .../science/logic/hol/default.nix             | 88 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 90 deletions(-)
- delete mode 100644 pkgs/development/compilers/hhvm/default.nix
- delete mode 100644 pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
+ 2 files changed, 90 deletions(-)
+ delete mode 100644 pkgs/applications/science/logic/hol/default.nix
 
-diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
+diff --git a/pkgs/applications/science/logic/hol/default.nix b/pkgs/applications/science/logic/hol/default.nix
 deleted file mode 100644
-index 08ba9e468147..000000000000
---- a/pkgs/development/compilers/hhvm/default.nix
+index dbafee7d6000..000000000000
+--- a/pkgs/applications/science/logic/hol/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
--{ stdenv, fetchgit, cmake, pkgconfig, boost, libunwind, libmemcached
--, pcre, libevent, gd, curl, libxml2, icu, flex, bison, openssl, zlib, php
--, expat, libcap, oniguruma, libdwarf, libmcrypt, tbb, gperftools, glog, libkrb5
--, bzip2, openldap, readline, libelf, uwimap, binutils, cyrus_sasl, pam, libpng
--, libxslt, freetype, gdb, git, perl, libmysqlclient, gmp, libyaml, libedit
--, libvpx, imagemagick, fribidi, gperf, which, ocamlPackages
--}:
+@@ -1,88 +0,0 @@
+-{stdenv, pkgs, fetchurl, graphviz, fontconfig, liberation_ttf,
+- experimentalKernel ? true}:
 -
--stdenv.mkDerivation rec {
--  pname = "hhvm";
--  version = "3.23.2";
+-let
+-  pname = "hol4";
+-  vnum = "10";
+-in
 -
--  # use git version since we need submodules
--  src = fetchgit {
--    url    = "https://github.com/facebook/hhvm.git";
--    rev    = "HHVM-${version}";
--    sha256 = "1nic49j8nghx82lgvz0b95r78sqz46qaaqv4nx48p8yrj9ysnd7i";
--    fetchSubmodules = true;
+-let
+-  version = "k.${vnum}";
+-  longVersion = "kananaskis-${vnum}";
+-  holsubdir = "hol-${longVersion}";
+-  kernelFlag = if experimentalKernel then "-expk" else "-stdknl";
+-in
+-
+-let
+-  polymlEnableShared = with pkgs; lib.overrideDerivation polyml (attrs: {
+-    configureFlags = [ "--enable-shared" ];
+-  });
+-in
+-
+-stdenv.mkDerivation {
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/hol/hol/${longVersion}/${holsubdir}.tar.gz";
+-    sha256 = "0x2wxksr305h1lrbklf6p42lp09rbhb4rsh74g0l70sgapyiac9b";
 -  };
 -
--  buildInputs =
--    [ cmake pkgconfig boost libunwind libmysqlclient libmemcached pcre gdb git perl
--      libevent gd curl libxml2 icu flex bison openssl zlib php expat libcap
--      oniguruma libdwarf libmcrypt tbb gperftools bzip2 openldap readline
--      libelf uwimap binutils cyrus_sasl pam glog libpng libxslt libkrb5
--      gmp libyaml libedit libvpx imagemagick fribidi gperf which
--      ocamlPackages.ocaml ocamlPackages.ocamlbuild
--    ];
+-  buildInputs = [polymlEnableShared graphviz fontconfig liberation_ttf];
 -
--  patches = [
--    ./flexible-array-members-gcc6.patch
--  ];
+-  buildCommand = ''
 -
--  enableParallelBuilding = true;
--  dontUseCmakeBuildDir = true;
--  NIX_LDFLAGS = "-lpam -L${pam}/lib";
+-    mkdir chroot-fontconfig
+-    cat ${fontconfig.out}/etc/fonts/fonts.conf > chroot-fontconfig/fonts.conf
+-    sed -e 's@</fontconfig>@@' -i chroot-fontconfig/fonts.conf
+-    echo "<dir>${liberation_ttf}</dir>" >> chroot-fontconfig/fonts.conf
+-    echo "</fontconfig>" >> chroot-fontconfig/fonts.conf
 -
--  # work around broken build system
--  NIX_CFLAGS_COMPILE = "-I${freetype.dev}/include/freetype2";
+-    export FONTCONFIG_FILE=$(pwd)/chroot-fontconfig/fonts.conf
 -
--  # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
--  # (setting it to an absolute path causes include files to go to $out/$out/include,
--  #  because the absolute path is interpreted with root at $out).
--  cmakeFlags = [ "-DCMAKE_INSTALL_INCLUDEDIR=include" ];
+-    mkdir -p "$out/src"
+-    cd  "$out/src"
 -
--  prePatch = ''
--    substituteInPlace ./configure \
--      --replace "/usr/bin/env bash" ${stdenv.shell}
--    substituteInPlace ./third-party/ocaml/CMakeLists.txt \
--      --replace "/bin/bash" ${stdenv.shell}
--    perl -pi -e 's/([ \t(])(isnan|isinf)\(/$1std::$2(/g' \
--      hphp/runtime/base/*.cpp \
--      hphp/runtime/ext/std/*.cpp \
--      hphp/runtime/ext_zend_compat/php-src/main/*.cpp \
--      hphp/runtime/ext_zend_compat/php-src/main/*.h
--    sed '1i#include <functional>' -i third-party/mcrouter/src/mcrouter/lib/cycles/Cycles.h
--    patchShebangs .
+-    tar -xzf "$src"
+-    cd ${holsubdir}
+-
+-    substituteInPlace tools/Holmake/Holmake_types.sml \
+-      --replace "\"/bin/mv\"" "\"mv\"" \
+-      --replace "\"/bin/cp\"" "\"cp\""
+-
+-    for f in tools/buildutils.sml help/src-sml/DOT;
+-    do
+-      substituteInPlace $f --replace "\"/usr/bin/dot\"" "\"${graphviz}/bin/dot\""
+-    done
+-
+-    #sed -ie "/compute/,999 d" tools/build-sequence # for testing
+-
+-    poly < tools/smart-configure.sml
+-
+-    bin/build ${kernelFlag} -symlink
+-
+-    mkdir -p "$out/bin"
+-    ln -st $out/bin  $out/src/${holsubdir}/bin/*
+-    # ln -s $out/src/hol4.${version}/bin $out/bin
 -  '';
 -
--  meta = {
--    description = "High-performance JIT compiler for PHP/Hack";
--    homepage    = "https://hhvm.com";
--    license     = "PHP/Zend";
--    platforms   = [ "x86_64-linux" ];
--    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
--    broken = true; # Since 2018-04-21, see https://hydra.nixos.org/build/73059373
+-  meta = with stdenv.lib; {
+-    description = "Interactive theorem prover based on Higher-Order Logic";
+-    longDescription = ''
+-      HOL4 is the latest version of the HOL interactive proof
+-      assistant for higher order logic: a programming environment in
+-      which theorems can be proved and proof tools
+-      implemented. Built-in decision procedures and theorem provers
+-      can automatically establish many simple theorems (users may have
+-      to prove the hard theorems themselves!) An oracle mechanism
+-      gives access to external programs such as SMT and BDD
+-      engines. HOL4 is particularly suitable as a platform for
+-      implementing combinations of deduction, execution and property
+-      checking.
+-    '';
+-    homepage = "http://hol.sourceforge.net/";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ mudri ];
+-    platforms = with platforms; linux;
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch b/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
-deleted file mode 100644
-index 61b6e5e8d8c3..000000000000
---- a/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/third-party/re2/src/re2/dfa.cc b/third-party/re2/src/re2/dfa.cc
--index 483f678..3aa3610 100644
----- a/third-party/re2/src/re2/dfa.cc
--+++ b/third-party/re2/src/re2/dfa.cc
--@@ -101,8 +101,13 @@ class DFA {
--     uint flag_;         // Empty string bitfield flags in effect on the way
--                         // into this state, along with kFlagMatch if this
--                         // is a matching state.
---    std::atomic<State*> next_[];    // Outgoing arrows from State,
---                        // one per input byte class
--+// Work around the bug affecting flexible array members in GCC 6.1 and 6.2.
--+// (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70932)
--+#if !defined(__clang__) && defined(__GNUC__) && __GNUC__ == 6 && __GNUC_MINOR__ >= 1
--+    std::atomic<State*> next_[0];   // Outgoing arrows from State, one per input byte class
--+#else
--+    std::atomic<State*> next_[];    // Outgoing arrows from State, one per input byte class
--+#endif
--   };
--
--   enum {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1add8183e2ad..1f8ec0f5e773 100644
+index 1f8ec0f5e773..7e604f757c24 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9414,8 +9414,6 @@ in
-   haxePackages = recurseIntoAttrs (callPackage ./haxe-packages.nix { });
-   inherit (haxePackages) hxcpp;
+@@ -26942,8 +26942,6 @@ in
+   glucose = callPackage ../applications/science/logic/glucose { };
+   glucose-syrup = callPackage ../applications/science/logic/glucose/syrup.nix { };
  
--  hhvm = callPackage ../development/compilers/hhvm { };
+-  hol = callPackage ../applications/science/logic/hol { };
 -
-   hop = callPackage ../development/compilers/hop { };
+   inherit (ocamlPackages) hol_light;
  
-   falcon = callPackage ../development/interpreters/falcon { };
+   hologram = callPackage ../tools/security/hologram { };
