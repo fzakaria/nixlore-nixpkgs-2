@@ -1,69 +1,82 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/62] foo-yc20: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:57 +0000
-Message-ID: <106625.patch.a4b781629c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/62] gdata-sharp: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:58 +0000
+Message-ID: <106625.patch.645b6a767212@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/a4b781629c04f4b0a2e8b26ba06aad44428e0a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/645b6a76721262d5058c91f51f129d115e3d034b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit f63c179b0b0eb08cd06adf5deb973370da80314c by Bart Brouns on 2016-11-07 (commited on 2016-11-07)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/applications/audio/foo-yc20/default.nix | 29 --------------------
- pkgs/top-level/all-packages.nix              |  2 --
- 2 files changed, 31 deletions(-)
- delete mode 100644 pkgs/applications/audio/foo-yc20/default.nix
+ .../libraries/gdata-sharp/default.nix         | 42 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 44 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gdata-sharp/default.nix
 
-diff --git a/pkgs/applications/audio/foo-yc20/default.nix b/pkgs/applications/audio/foo-yc20/default.nix
+diff --git a/pkgs/development/libraries/gdata-sharp/default.nix b/pkgs/development/libraries/gdata-sharp/default.nix
 deleted file mode 100644
-index 4ec69c62b1ae..000000000000
---- a/pkgs/applications/audio/foo-yc20/default.nix
+index 893fc4f8d27c..000000000000
+--- a/pkgs/development/libraries/gdata-sharp/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{ stdenv, fetchFromGitHub,  libjack2, gtk2, lv2, faust, pkgconfig }:
+@@ -1,42 +0,0 @@
+-{ stdenv, fetchsvn, pkgconfig, mono, dotnetPackages }:
 -
--stdenv.mkDerivation {
--  version = "git-2015-05-21";
--  pname = "foo-yc20";
--  src = fetchFromGitHub {
--    owner = "sampov2";
--    repo = "foo-yc20";
--    rev = "edd9d14c91229429b14270a181743e1046160ca8";
--    sha256 = "0i8261n95n4xic766h70xkrpbvw3sag96n1883ahmg6h7yb94avq";
+-let
+-  newtonsoft-json = dotnetPackages.NewtonsoftJson;
+-in stdenv.mkDerivation {
+-  pname = "gdata-sharp";
+-  version = "2.2.0.0";
+-
+-  src = fetchsvn {
+-    url = "http://google-gdata.googlecode.com/svn/trunk/";
+-    rev = "1217";
+-    sha256 = "0b0rvgg3xsbbg2fdrpz0ywsy9rcahlyfskndaagd3yzm83gi6bhk";
 -  };
 -
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libjack2 gtk2 lv2 faust ];
+-  buildInputs = [ mono newtonsoft-json ];
+-
+-  sourceRoot = "svn-r1217/clients/cs";
+-
+-  dontStrip = true;
+-
+-  postPatch = ''
+-    sed -i -e 's#^\(DEFINES=.*\)\(.\)#\1 /r:third_party/Newtonsoft.Json.dll\2#' Makefile
+-    #             carriage return ^
+-  '';
 -
 -  makeFlags = [ "PREFIX=$(out)" ];
 -
--  # remove lv2 until https://github.com/sampov2/foo-yc20/issues/6 is resolved
--  postInstallFixup = "rm -rf $out/lib/lv2";
--
 -  meta = with stdenv.lib; {
--    broken = true; # see: https://github.com/sampov2/foo-yc20/issues/7
--    description = "A Faust implementation of a 1969 designed Yamaha combo organ, the YC-20";
--    homepage = "https://github.com/sampov2/foo-yc20";
--    license     = with licenses; [ bsd3 lgpl21 mpl11 ] ;
--    maintainers = [ maintainers.magnetophon ];
+-    homepage = "https://code.google.com/archive/p/google-gdata/";
+-
+-    description = "The Google Data APIs";
+-    longDescription = ''
+-      The Google Data APIs provide a simple protocol for reading and writing
+-      data on the web.
+-    '';
+-
+-    license = licenses.asl20;
 -    platforms = platforms.linux;
+-    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 417c65b7ab6a..b2425f2ad1d4 100644
+index b2425f2ad1d4..b5631d551517 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21150,8 +21150,6 @@ in
+@@ -13266,8 +13266,6 @@ in
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   };
  
-   fontpreview = callPackage ../applications/misc/fontpreview { };
- 
--  foo-yc20 = callPackage ../applications/audio/foo-yc20 { };
+-  gdata-sharp = callPackage ../development/libraries/gdata-sharp { };
 -
-   fossil = callPackage ../applications/version-management/fossil { };
+   gdk-pixbuf = callPackage ../development/libraries/gdk-pixbuf { };
  
-   freebayes = callPackage ../applications/science/biology/freebayes { };
+   gdk-pixbuf-xlib = callPackage ../development/libraries/gdk-pixbuf/xlib.nix { };
