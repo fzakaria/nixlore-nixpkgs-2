@@ -1,33 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hass-nabucasa: 0.37.2 -> 0.39.0
-Date: Fri, 11 Dec 2020 02:57:55 +0000
-Message-ID: <106623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hass-nabucasa: 0.37.2 -> 0.39.0
+Date: Fri, 11 Dec 2020 02:57:56 +0000
+Message-ID: <106623.patch.db9875370255@nixpkgs.nixlore.dev>
+In-Reply-To: <106623@nixpkgs.nixlore.dev>
+References: <106623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106623/commits/db9875370255287f6fd84f54ba5d4d289fda3edb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix https://github.com/NixOS/nixpkgs/issues/106497
-cc: @wmertens
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106623
-base-commit: 2341270330ca96f420fd33a8bf2b42f0a34a463c
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 1739183c3a81..0d5937a6becd 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch
++{ lib, buildPythonPackage, fetchFromGitHub
+ , acme, aiohttp, snitun, attrs, pycognito, warrant
+-, pytest-aiohttp, asynctest, atomicwrites, pytest, pythonOlder }:
++, pytest-aiohttp, asynctest, atomicwrites, pytest }:
+ 
+ buildPythonPackage rec {
+   pname = "hass-nabucasa";
+-  version = "0.37.2";
++  version = "0.39.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nabucasa";
+     repo = pname;
+     rev = version;
+-    sha256 = "0gv8p9nba7269qhc05ds0i79wz4419qjfhn7k9kcngfj1yngb6dm";
++    sha256 = "1bsvwxddpp4dsq3k2320qrx5x9lscqzffzz1zj6fbwgc4741f01w";
+   };
+ 
+   postPatch = ''
