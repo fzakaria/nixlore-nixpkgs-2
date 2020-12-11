@@ -1,137 +1,111 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/62] beret: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:49 +0000
-Message-ID: <106625.patch.e6ded2151816@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/62] betaflight: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:50 +0000
+Message-ID: <106625.patch.0465de645ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/e6ded21518169b83b88322ab73cb3a8b7cdd3257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/0465de645ce91eab0925136b41ac1f5bf40a9ee1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 3ddd19959c4d0dbf6a233fa8a47492fdc7ca8411 by Vladimír Čunát on 2015-12-21 (commited on 2015-12-21)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/games/beret/default.nix        | 41 ------------------------
- pkgs/games/beret/use-home-dir.patch | 48 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 91 deletions(-)
- delete mode 100644 pkgs/games/beret/default.nix
- delete mode 100644 pkgs/games/beret/use-home-dir.patch
+ .../misc/stm32/betaflight/default.nix         | 68 -------------------
+ pkgs/top-level/all-packages.nix               |  5 --
+ 2 files changed, 73 deletions(-)
+ delete mode 100644 pkgs/development/misc/stm32/betaflight/default.nix
 
-diff --git a/pkgs/games/beret/default.nix b/pkgs/games/beret/default.nix
+diff --git a/pkgs/development/misc/stm32/betaflight/default.nix b/pkgs/development/misc/stm32/betaflight/default.nix
 deleted file mode 100644
-index f640e2c6aefa..000000000000
---- a/pkgs/games/beret/default.nix
+index dee5f51b290d..000000000000
+--- a/pkgs/development/misc/stm32/betaflight/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ stdenv, fetchurl, SDL, SDL_image, SDL_ttf, SDL_mixer }:
+@@ -1,68 +0,0 @@
+-{ stdenv, fetchFromGitHub
+-, gcc-arm-embedded, binutils-arm-embedded, python2
+-, skipTargets ? [
+-  # These targets do not build, for the reasons listed, along with the last version checked.
+-  # Probably all of the issues with these targets need to be addressed upstream.
+-  "AG3X"       # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
+-  "ALIENWHOOP" # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
+-  "FURYF3"     # 3.4.0-rc4: flash region overflow
+-  "OMNINXT"    # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
+-]}:
 -
--stdenv.mkDerivation {
--  name = "beret-1.2.0";
+-let
 -
--  buildInputs = [ SDL SDL_image SDL_ttf SDL_mixer ];
+-  version = "3.4.0-rc4";
 -
--  NIX_CFLAGS_COMPILE = "-I${SDL.dev}/include/SDL";
--  NIX_CFLAGS_LINK = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin
--    "-framework CoreFoundation -framework OpenGL -framework Cocoa";
+-in stdenv.mkDerivation rec {
 -
--  patches = [ ./use-home-dir.patch ];
+-  pname = "betaflight";
+-  inherit version;
 -
--  postPatch = ''
--    sed -i 's@RESOURCE_PATH ""@RESOURCE_PATH "'$out'/share/"@' game.c
--  '';
--
--  src = fetchurl {
--    url = "https://gitorious.org/beret/beret/archive-tarball/ae029777";
--    name = "beret-1.2.0.tar.gz";
--    sha256 = "1rx9z72id1810fgv8mizk8qxwd1kh5xi07fdhmjc62mh3fn38szc";
+-  src = fetchFromGitHub {
+-    owner = "betaflight";
+-    repo = "betaflight";
+-    rev = "8e9e7574481b1abba9354b24f41eb31054943785"; # Always use a commit id here!
+-    sha256 = "1wyp23p876xbfi9z6gm4xn1nwss3myvrjjjq9pd3s0vf5gkclkg5";
 -  };
 -
+-  nativeBuildInputs = [
+-    gcc-arm-embedded binutils-arm-embedded
+-    python2
+-  ];
+-
+-  postPatch = ''
+-    sed -ri "s/REVISION.*=.*git log.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
+-    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
+-
+-    substituteInPlace Makefile \
+-      --replace "--specs=nano.specs" ""
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  preBuild = ''
+-    buildFlagsArray=(
+-      "NOBUILD_TARGETS=${toString skipTargets}"
+-      "GCC_REQUIRED_VERSION=$(arm-none-eabi-gcc -dumpversion)"
+-      all
+-    )
+-  '';
+-
 -  installPhase = ''
--    mkdir -p $out/bin
--    install -v -m755 beret $out/bin
--    mkdir -p $out/share
--    cp -av tahoma.ttf images music rooms sfx $out/share
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp obj/*.hex $out
+-
+-    runHook postInstall
 -  '';
 -
 -  meta = with stdenv.lib; {
--    description = "A 2D puzzle-platformer game about a scientist with telekinetic abilities";
--    homepage    = "http://kiwisauce.com/beret/";
--    license     = licenses.lgpl2;
--    maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.all;
--    broken = true; # source won't download, and no replacement is visible
+-    description = "Flight controller software (firmware) used to fly multi-rotor craft and fixed wing craft";
+-    homepage = "https://github.com/betaflight/betaflight";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ elitak ];
+-    broken = true;
 -  };
--}
 -
-diff --git a/pkgs/games/beret/use-home-dir.patch b/pkgs/games/beret/use-home-dir.patch
-deleted file mode 100644
-index c8597a0303b8..000000000000
---- a/pkgs/games/beret/use-home-dir.patch
-+++ /dev/null
-@@ -1,48 +0,0 @@
--diff -Naur beret-beret-orig/game.c beret-beret/game.c
----- beret-beret-orig/game.c	2011-12-17 18:51:32.000000000 -0500
--+++ beret-beret/game.c	2011-12-21 13:16:37.047511020 -0500
--@@ -10,12 +10,10 @@
-- #include <stdlib.h>
-- #include <stdio.h>
-- #include <string.h>
---#ifdef __APPLE__
-- #include <sys/stat.h>
-- #include <unistd.h>
-- #include <errno.h>
-- #include <pwd.h>
---#endif
-- 
-- #define CAMSCROLL 15
-- #define SCR_WIDTH 780
--@@ -88,12 +86,8 @@
-- #define DIRSEP "/"
-- #endif
-- 
---#ifdef __APPLE__
---#define SUPPORT_PATH "Library/Application Support/Beret/"
---#define RESOURCE_PATH "Beret.app/Contents/Resources/"
---#else
--+#define SUPPORT_PATH ".beret"
-- #define RESOURCE_PATH ""
---#endif
-- 
-- #define QUITMOD_WIN KMOD_ALT
-- #define QUITKEY_WIN SDLK_F4
--@@ -812,7 +806,6 @@
-- 
-- int init() {
-- 
---  #ifdef __APPLE__
--   char filestr[512];
--   // Get the home directory of the user.
--   struct passwd *pwd = getpwuid(getuid());
--@@ -827,9 +820,6 @@
--     sprintf(filestr, "%s/saves", support_path);
--     mkdir(filestr, S_IRWXU);
--   }
---  #else
---  sprintf(support_path, "");
---  #endif
-- 
--   if (SDL_Init(SDL_INIT_EVERYTHING) == -1) {
--     printf("Error: couldn't initialize SDL\n");
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 811450b4496e..849e55bf52da 100644
+index 849e55bf52da..693e64239788 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25424,8 +25424,6 @@ in
+@@ -10809,11 +10809,6 @@ in
  
-   bench = haskell.lib.justStaticExecutables haskellPackages.bench;
+   avr8burnomat = callPackage ../development/misc/avr8-burn-omat { };
  
--  beret = callPackage ../games/beret { };
+-  betaflight = callPackage ../development/misc/stm32/betaflight {
+-    gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
+-    binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+-  };
 -
-   bitsnbots = callPackage ../games/bitsnbots {
-     lua = lua5;
-   };
+   sourceFromHead = callPackage ../build-support/source-from-head-fun.nix {};
+ 
+   jruby = callPackage ../development/interpreters/jruby { };
