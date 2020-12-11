@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppImage fails with fSpy
-Date: Fri, 11 Dec 2020 03:29:04 +0000
-Message-ID: <104614.c742942795@nixpkgs.nixlore.dev>
-In-Reply-To: <104614@nixpkgs.nixlore.dev>
-References: <104614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: 1.18.150 -> 1.18.185
+Date: Fri, 11 Dec 2020 07:16:09 +0000
+Message-ID: <104816.c743021322@nixpkgs.nixlore.dev>
+In-Reply-To: <104816@nixpkgs.nixlore.dev>
+References: <104816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104614#issuecomment-742942795
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104816#issuecomment-743021322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-run-an-appimage-app/10443/1
+@lovek323 Please fix the merge conflict.
