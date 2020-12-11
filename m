@@ -1,180 +1,120 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/62] gtkmathview: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:02 +0000
-Message-ID: <106625.patch.9f4117d1f22b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/62] hawkthorne: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:29:03 +0000
+Message-ID: <106625.patch.623d470263a7@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/9f4117d1f22bf556af2daf9bcbdbce72a639b57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/623d470263a73825eed9ef38a5c033d9a0f14a97
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 43a8ce0f5eebf351d720612d22c207dc6eb3404a by Kirill Boltaev on 2016-09-12 (commited on 2016-09-12)
+It was marked in commit b5ad5c3d809a99a047af47e6bea7c9888d28645f by Robin Gloster on 2017-03-30 (commited on 2017-03-30)
 ---
- .../libraries/gtkmathview/default.nix         | 29 --------
- .../gtkmathview/gcc-4.3-build-fixes.patch     | 74 -------------------
- .../gtkmathview/gcc-4.4-build-fixes.patch     | 21 ------
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 126 deletions(-)
- delete mode 100644 pkgs/development/libraries/gtkmathview/default.nix
- delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
- delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
+ pkgs/games/hawkthorne/default.nix    | 39 ----------------------------
+ pkgs/games/hawkthorne/makefile.patch | 33 -----------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 74 deletions(-)
+ delete mode 100644 pkgs/games/hawkthorne/default.nix
+ delete mode 100644 pkgs/games/hawkthorne/makefile.patch
 
-diff --git a/pkgs/development/libraries/gtkmathview/default.nix b/pkgs/development/libraries/gtkmathview/default.nix
+diff --git a/pkgs/games/hawkthorne/default.nix b/pkgs/games/hawkthorne/default.nix
 deleted file mode 100644
-index 0c72f8501cc2..000000000000
---- a/pkgs/development/libraries/gtkmathview/default.nix
+index 819845309927..000000000000
+--- a/pkgs/games/hawkthorne/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{stdenv, fetchurl, pkgconfig, gtk2, t1lib, glib, libxml2, popt, gmetadom ? null }:
--
--let
--  pname = "gtkmathview";
--  version = "0.8.0";
--in
+@@ -1,39 +0,0 @@
+-{ fetchgit, stdenv, love, curl, zip }:
 -
 -stdenv.mkDerivation {
--  name = "${pname}-${version}";
+-  version = "0.12.1";
+-  pname = "hawkthorne";
 -
--  src = fetchurl {
--    url = "http://helm.cs.unibo.it/mml-widget/sources/${pname}-${version}.tar.gz";
--    sha256 = "0hwcamf5fi35frg7q6kgisc9v0prqbhsplb2gl55cg3av9sh3hqx";
+-  src = fetchgit {
+-    url = "https://github.com/hawkthorne/hawkthorne-journey.git";
+-    rev = "610b9b3907b2a1b21da2ae926e4c7c4c9e19959b";
+-    sha256 = "013smhdf9sh91153fpk2bwhhnpg6pn7kfrpw77jmf0v48i3q44h2";
 -  };
 -
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ t1lib glib gmetadom libxml2 popt];
--  propagatedBuildInputs = [gtk2 t1lib];
+-  buildInputs = [
+-    love curl zip
+-  ];
 -
--  patches = [ ./gcc-4.3-build-fixes.patch ./gcc-4.4-build-fixes.patch ];
+-  patches = [
+-    ./makefile.patch
+-  ];
+-
+-  enableParallelBuilding = true;
 -
 -  meta = {
--    homepage = "http://helm.cs.unibo.it/mml-widget/";
--    description = "C++ rendering engine for MathML documents";
--    license = stdenv.lib.licenses.lgpl3Plus;
--    maintainers = [ stdenv.lib.maintainers.roconnor ];
+-    description = "Journey to the Center of Hawkthorne - A fan-made retro-style game based on the show Community";
+-    longDescription = ''
+-      Journey to the Center of Hawkthorne is an open source game written in Love2D.
+-      It's based on the show Community, starring Jim Rash and Joel McHale as
+-      the primary will-they-or-won't-they relationship.
+-
+-      This game has been entirely developed by fans of the show, who were inspired
+-      to bring to life the video game used to determine the winner of Pierce
+-      Hawthorne's inheritance.
+-    '';
+-    homepage = "https://www.reddit.com/r/hawkthorne";
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = with stdenv.lib.maintainers; [ campadrenalin ];
 -    broken = true;
 -  };
 -}
-diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+diff --git a/pkgs/games/hawkthorne/makefile.patch b/pkgs/games/hawkthorne/makefile.patch
 deleted file mode 100644
-index 14ad594b38b8..000000000000
---- a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+index 16a79683149d..000000000000
+--- a/pkgs/games/hawkthorne/makefile.patch
 +++ /dev/null
-@@ -1,74 +0,0 @@
--From: Stefano Zacchiroli <zack@upsilon.cc>
--Date: Fri, 11 Dec 2009 12:58:56 +0100
--Subject: [PATCH] gcc 4.3 build fixes
+@@ -1,33 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index 55eb817..f3406aa 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -18,10 +18,14 @@ endif
 -
-----
-- mathmlps/main.cc                    |    1 +
-- mathmlsvg/SMS.cc                    |    1 +
-- mathmlsvg/main.cc                   |    1 +
-- src/backend/ps/T1_FontDataBase.cc   |    2 +-
-- src/engine/mathml/mathVariantAux.cc |    1 +
-- 5 files changed, 5 insertions(+), 1 deletions(-)
+- tilemaps := $(patsubst %.tmx,%.lua,$(wildcard src/maps/*.tmx))
 -
--diff --git a/mathmlps/main.cc b/mathmlps/main.cc
--index cc6cd1c..48339af 100644
----- a/mathmlps/main.cc
--+++ b/mathmlps/main.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <cassert>
--+#include <cstring>
-- #include <fstream>
-- 
-- #include <popt.h>
--diff --git a/mathmlsvg/SMS.cc b/mathmlsvg/SMS.cc
--index a76266e..be7add8 100644
----- a/mathmlsvg/SMS.cc
--+++ b/mathmlsvg/SMS.cc
--@@ -18,6 +18,7 @@
-- 
-- #include <config.h>
-- 
--+#include <cstring>
-- #include <sstream>
-- #include "defs.h"
-- #include "AbstractLogger.hh"
--diff --git a/mathmlsvg/main.cc b/mathmlsvg/main.cc
--index 259d67e..c49e8ac 100644
----- a/mathmlsvg/main.cc
--+++ b/mathmlsvg/main.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <cassert>
--+#include <cstring>
-- #include <fstream>
-- 
-- #include <popt.h>
--diff --git a/src/backend/ps/T1_FontDataBase.cc b/src/backend/ps/T1_FontDataBase.cc
--index b6490eb..3dd436c 100644
----- a/src/backend/ps/T1_FontDataBase.cc
--+++ b/src/backend/ps/T1_FontDataBase.cc
--@@ -19,7 +19,7 @@
-- #include <t1lib.h>
-- #include <config.h>
-- #include <map>
---#include <string>
--+#include <cstring>
-- #include <stdlib.h>
-- #include <iostream>
-- #include <list>
--diff --git a/src/engine/mathml/mathVariantAux.cc b/src/engine/mathml/mathVariantAux.cc
--index 736acc1..dcf1826 100644
----- a/src/engine/mathml/mathVariantAux.cc
--+++ b/src/engine/mathml/mathVariantAux.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <cassert>
--+#include <cstring>
-- 
-- #include "mathVariantAux.hh"
-- 
---- 
-diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
-deleted file mode 100644
-index 0ebd31ef2a78..000000000000
---- a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--From: Stefano Zacchiroli <zack@upsilon.cc>
--Date: Fri, 11 Dec 2009 13:26:26 +0100
--Subject: [PATCH] gcc 4.4 build fixes
+--maps: $(tilemaps)
+--
+- love: build/hawkthorne.love
 -
-----
-- src/common/AbstractLogger.cc |    1 +
-- 1 files changed, 1 insertions(+), 0 deletions(-)
+-+shebang: build/hawkthorne.love
+-+	cat <(echo '#!/usr/bin/env love') build/hawkthorne.love > build/hawkthorne
+-+	chmod +x build/hawkthorne
+-+
+-+maps: $(tilemaps)
+-+
+- build/hawkthorne.love: $(tilemaps) src/*
+- 	mkdir -p build
+- 	cd src && zip --symlinks -q -r ../build/hawkthorne.love . -x ".*" \
+-@@ -30,6 +34,12 @@ build/hawkthorne.love: $(tilemaps) src/*
+- run: $(tilemaps) $(LOVE)
+- 	$(LOVE) src
 -
--diff --git a/src/common/AbstractLogger.cc b/src/common/AbstractLogger.cc
--index 6f638fb..c5b7e3d 100644
----- a/src/common/AbstractLogger.cc
--+++ b/src/common/AbstractLogger.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <stdarg.h>
--+#include <stdio.h>
-- 
-- #include "AbstractLogger.hh"
-- 
---- 
+-+check: test
+-+
+-+install: shebang
+-+	mkdir -p $(out)/bin
+-+	cp build/hawkthorne $(out)/bin
+-+
+- src/maps/%.lua: src/maps/%.tmx bin/tmx2lua
+- 	bin/tmx2lua $<
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d88973920d95..6086e3f77035 100644
+index 6086e3f77035..1add8183e2ad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13212,8 +13212,6 @@ in
+@@ -25649,8 +25649,6 @@ in
  
-   gtkimageview = callPackage ../development/libraries/gtkimageview { };
+   harmonist = callPackage ../games/harmonist { };
  
--  gtkmathview = callPackage ../development/libraries/gtkmathview { };
+-  hawkthorne = callPackage ../games/hawkthorne { love = love_0_9; };
 -
-   glib = callPackage ../development/libraries/glib (let
-     glib-untested = glib.override { doCheck = false; };
-   in {
+   hedgewars = libsForQt514.callPackage ../games/hedgewars {
+     inherit (haskellPackages) ghcWithPackages;
+   };
