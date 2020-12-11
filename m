@@ -1,82 +1,66 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/62] gdata-sharp: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:58 +0000
-Message-ID: <106625.patch.645b6a767212@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/62] gnokii: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:59 +0000
+Message-ID: <106625.patch.3ad9526096ef@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/645b6a76721262d5058c91f51f129d115e3d034b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/3ad9526096eff6dbdd5324491708243184ac4593
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit 96cf58abf4647a272eb3aa5906ca4d3eefd51522 by xeji on 2018-04-10 (commited on 2018-04-12)
 ---
- .../libraries/gdata-sharp/default.nix         | 42 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/development/libraries/gdata-sharp/default.nix
+ pkgs/tools/misc/gnokii/default.nix | 26 --------------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/tools/misc/gnokii/default.nix
 
-diff --git a/pkgs/development/libraries/gdata-sharp/default.nix b/pkgs/development/libraries/gdata-sharp/default.nix
+diff --git a/pkgs/tools/misc/gnokii/default.nix b/pkgs/tools/misc/gnokii/default.nix
 deleted file mode 100644
-index 893fc4f8d27c..000000000000
---- a/pkgs/development/libraries/gdata-sharp/default.nix
+index 25c316661917..000000000000
+--- a/pkgs/tools/misc/gnokii/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{ stdenv, fetchsvn, pkgconfig, mono, dotnetPackages }:
+@@ -1,26 +0,0 @@
+-{ stdenv, fetchurl, intltool, perl, gettext, libusb-compat-0_1, pkgconfig, bluez
+-, readline, pcsclite, libical, gtk2, glib, libXpm }:
 -
--let
--  newtonsoft-json = dotnetPackages.NewtonsoftJson;
--in stdenv.mkDerivation {
--  pname = "gdata-sharp";
--  version = "2.2.0.0";
+-stdenv.mkDerivation rec {
+-  pname = "gnokii";
+-  version = "0.6.31";
 -
--  src = fetchsvn {
--    url = "http://google-gdata.googlecode.com/svn/trunk/";
--    rev = "1217";
--    sha256 = "0b0rvgg3xsbbg2fdrpz0ywsy9rcahlyfskndaagd3yzm83gi6bhk";
+-  src = fetchurl {
+-    sha256 = "0sjjhm40662bj6j0jh3sd25b8nww54nirpwamz618rg6pb5hjwm8";
+-    url = "https://www.gnokii.org/download/gnokii/${pname}-${version}.tar.gz";
 -  };
 -
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ mono newtonsoft-json ];
+-  buildInputs = [
+-    perl intltool gettext libusb-compat-0_1
+-    glib gtk2 pkgconfig bluez readline
+-    libXpm pcsclite libical
+-  ];
 -
--  sourceRoot = "svn-r1217/clients/cs";
--
--  dontStrip = true;
--
--  postPatch = ''
--    sed -i -e 's#^\(DEFINES=.*\)\(.\)#\1 /r:third_party/Newtonsoft.Json.dll\2#' Makefile
--    #             carriage return ^
--  '';
--
--  makeFlags = [ "PREFIX=$(out)" ];
--
--  meta = with stdenv.lib; {
--    homepage = "https://code.google.com/archive/p/google-gdata/";
--
--    description = "The Google Data APIs";
--    longDescription = ''
--      The Google Data APIs provide a simple protocol for reading and writing
--      data on the web.
--    '';
--
--    license = licenses.asl20;
--    platforms = platforms.linux;
--    broken = true;
+-  meta = {
+-    description = "Cellphone tool";
+-    homepage = "http://www.gnokii.org";
+-    maintainers = [ stdenv.lib.maintainers.raskin ];
+-    platforms = stdenv.lib.platforms.linux;
+-    broken = true; # 2018-04-10
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2425f2ad1d4..b5631d551517 100644
+index b5631d551517..e8db06f25bee 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13266,8 +13266,6 @@ in
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+@@ -4259,8 +4259,6 @@ in
+     gegl = gegl_0_4;
    };
  
--  gdata-sharp = callPackage ../development/libraries/gdata-sharp { };
+-  gnokii = callPackage ../tools/misc/gnokii { };
 -
-   gdk-pixbuf = callPackage ../development/libraries/gdk-pixbuf { };
+   gnuapl = callPackage ../development/interpreters/gnu-apl { };
  
-   gdk-pixbuf-xlib = callPackage ../development/libraries/gdk-pixbuf/xlib.nix { };
+   gnu-cobol = callPackage ../development/compilers/gnu-cobol { };
