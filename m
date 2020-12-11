@@ -1,33 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: init at 0.2.0
-Date: Fri, 11 Dec 2020 09:11:17 +0000
-Message-ID: <106546.rc540797235@nixpkgs.nixlore.dev>
-In-Reply-To: <106546.rc540793412@nixpkgs.nixlore.dev>
-References: <106546@nixpkgs.nixlore.dev> <106546.rc540793412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
+Date: Fri, 11 Dec 2020 09:25:54 +0000
+Message-ID: <106427.c743080465@nixpkgs.nixlore.dev>
+In-Reply-To: <106427@nixpkgs.nixlore.dev>
+References: <106427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106546#discussion_r540797235
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#issuecomment-743080465
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  buildFlagsArray = [
-> +    "-ldflags="
-> +    "-w"
-> +    "-s"
-> +    "-X github.com/AkihiroSuda/nerdctl/pkg/version.Version=v${version}"
-> +  ];
-> +
+Terraform is probably not the best comparison because it's not a language compiler. In nixpkgs, language compilers tend to have many more versions than 3. I gave the OCaml example (with its 13 versions) because this is the example I know the most, but I'd be interested in other examples. Python for instance has 2.7, 3.6, 3.7, 3.8, 3.9.
 
-Well if you dont need networking or building containers then the unwrapped version would suffice.
+It seems like a reasonable strategy to drop very old versions (especially when they become a hassle to maintain) but to keep a whole range between the oldest supported and the latest version. Patch-level releases are indeed probably not useful, but not a problem either if they only add one line with a `sha256` to the derivation and nothing else (in particular, they are not exported to the package list).
 
-I guess networking is pretty vital so i could just always wrap the cni plugins in, people could always override it to remove it.
-
-I can either wrap buildkit in by defaut or leave users to install it seperately if they want
-
-What would you recomend?
+Another aspect to take into consideration is the release frequency and the level of compatibility between releases. In the case of Coq, major releases are frequent (every 6 months) and introduce incompatibilities (although not as many as before) that tend to require an update of the packages that depend on Coq.
