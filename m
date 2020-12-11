@@ -1,92 +1,146 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/62] aldor: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:28:44 +0000
-Message-ID: <106625.patch.f49f00d152e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/62] aliceml: remove after being marked broken for over one year
+Date: Fri, 11 Dec 2020 03:28:45 +0000
+Message-ID: <106625.patch.0ddf92a72cb5@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/f49f00d152e204f559a6ebf29ec853cfde2d2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/0ddf92a72cb5cf09007086e0b0f706361ad1c548
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 893ab31159486b260e0ede4ab876ea9cdf935fbc by zimbatm on 2016-06-25 (commited on 2016-06-25)
+It was marked in commit ad902fbba1b6720fb37664b5726184d9586334c3 by Joachim Fasting on 2017-03-30 (commited on 2017-03-30)
 ---
- pkgs/development/compilers/aldor/default.nix | 52 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 2 files changed, 54 deletions(-)
- delete mode 100644 pkgs/development/compilers/aldor/default.nix
+ .../development/compilers/aliceml/default.nix | 57 -------------------
+ pkgs/development/compilers/aliceml/make.patch | 20 -------
+ pkgs/development/compilers/aliceml/seam.patch | 13 -----
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 92 deletions(-)
+ delete mode 100644 pkgs/development/compilers/aliceml/default.nix
+ delete mode 100644 pkgs/development/compilers/aliceml/make.patch
+ delete mode 100644 pkgs/development/compilers/aliceml/seam.patch
 
-diff --git a/pkgs/development/compilers/aldor/default.nix b/pkgs/development/compilers/aldor/default.nix
+diff --git a/pkgs/development/compilers/aliceml/default.nix b/pkgs/development/compilers/aliceml/default.nix
 deleted file mode 100644
-index 09ccf9510bbd..000000000000
---- a/pkgs/development/compilers/aldor/default.nix
+index d3208b12dd68..000000000000
+--- a/pkgs/development/compilers/aliceml/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
--{ fetchgit, stdenv, gmp, which, flex, bison, makeWrapper
--, autoconf, automake, libtool, jdk, perl }:
+@@ -1,57 +0,0 @@
+-{stdenv, gcc, glibc, fetchurl, fetchgit, libtool, autoconf, automake, file, gnumake, which, zsh, m4, pkg-config, perl, gnome2, gtk2, pango, sqlite, libxml2, zlib, gmp, smlnj }:
 -
 -stdenv.mkDerivation {
--  name = "aldor-1.2.0";
+-  name = "aliceml-1.4-7d44dc8e";
 -
 -  src = fetchgit {
--    url = "https://github.com/pippijn/aldor";
--    sha256 = "19v07ffq4r1gjnmg7a8ifgjkwan9a3rwbj0qjz8fycwy221844m6";
--    rev = "15471e75f3d65b93150f414ebcaf59a03054b68d";
+-    url = "https://github.com/aliceml/aliceml";
+-    rev = "7d44dc8e4097c6f85888bbf4ff86d51fe05b0a08";
+-    sha256 = "1xpvia00cpig0i7qvz29sx7xjic6kd472ng722x4rapz8mjnf8bk";
+-    fetchSubmodules = true;
 -  };
 -
--  buildInputs = [ gmp which flex bison makeWrapper autoconf automake libtool
--                  jdk perl ];
+-  gecodeSrc = fetchurl {
+-    url = "http://www.gecode.org/download/gecode-1.3.1.tar.gz";
+-    sha256 = "0mgc6llbq166jmlq3alvagqsg3730670zvbwwkdgsqklw70v9355";
+-  };
 -
--  preConfigure = ''
--    cd aldor ;
--    ./autogen.sh ;
+-  buildInputs = [
+-    stdenv gcc glibc
+-    libtool gnumake autoconf automake
+-    file which zsh m4 gtk2 zlib gmp
+-    gnome2.libgnomecanvas pango sqlite
+-    libxml2 pkg-config perl smlnj
+-  ];
+-
+-  makePatch = ./make.patch;
+-  seamPatch = ./seam.patch;
+-
+-  phases = [ "unpackPhase" "patchPhase" "configurePhase" "buildPhase" ];
+-
+-  patchPhase = ''
+-    sed -i -e "s@wget ..GECODE_URL. -O - | tar xz@tar xf $gecodeSrc@" make/Makefile
+-    patch -p1 <$makePatch
+-    patch -p1 <$seamPatch
 -  '';
 -
--  postInstall = ''
--    for prog in aldor unicl javagen ;
--    do
--      wrapProgram $out/bin/$prog --set ALDORROOT $out \
--        --prefix PATH : ${jdk}/bin \
--        --prefix PATH : ${stdenv.cc}/bin ;
--    done
+-  configurePhase = ''
+-    make -C make setup PREFIX="$out"
+-  '';
+-
+-  buildPhase = ''
+-    gmp="${gmp.dev}" zlib="${zlib.dev}" PATH=$PATH:`pwd`/seam-support/install/bin make -C make all PREFIX="$out"
 -  '';
 -
 -  meta = {
--    # Please become a maintainer to fix this package
--    broken = true;
--    homepage = "http://www.aldor.org/";
--    description = "Programming language with an expressive type system";
--    license = stdenv.lib.licenses.asl20;
--
+-    description = "Functional programming language based on Standard ML";
 -    longDescription = ''
--      Aldor is a programming language with an expressive type system well-suited
--      for mathematical computing and which has been used to develop a number of
--      computer algebra libraries. Originally known as A#, Aldor was conceived as
--      an extension language for the Axiom system, but is now used more in other settings.
--      In Aldor, types and functions are first class values that can be constructed
--      and manipulated within programs. Pervasive support for dependent types allows
--      static checking of dynamic objects. What does this mean for a normal user? Aldor
--      solves many difficulties encountered in widely-used object-oriented programming
--      languages. It allows programs to use a natural style, combining the more attractive
--      and powerful properties of functional, object-oriented and aspect-oriented styles.
+-      Alice ML is a functional programming language based on Standard ML,
+-      extended with rich support for concurrent, distributed, and constraint
+-      programming.
 -    '';
--
--    platforms = stdenv.lib.platforms.linux;
+-    homepage = "https://www.ps.uni-saarland.de/alice/";
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = [ stdenv.lib.maintainers.doublec ];
+-    broken = true;
 -  };
 -}
+diff --git a/pkgs/development/compilers/aliceml/make.patch b/pkgs/development/compilers/aliceml/make.patch
+deleted file mode 100644
+index 78e2b28974e8..000000000000
+--- a/pkgs/development/compilers/aliceml/make.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index 6a55b06..84a6000 100644
+---- a/make/Makefile
+-+++ b/make/Makefile
+-@@ -387,6 +387,7 @@ configure-seam-linux64:
+- 	 ../sources/configure \
+- 		--prefix='$(PREFIX)' \
+- 		--with-warnings=yes \
+-+		--with-zlib='$(zlib)' \
+- 		--disable-lightning)
+- 
+- .PHONY: configure-seam-darwin64
+-@@ -434,6 +435,7 @@ configure-alice-ll-linux:
+- 	(cd $(PWD)/alice/build && \
+- 	 ../sources/vm-seam/configure \
+- 		--prefix='$(PREFIX)' \
+-+		--with-gmp='$(gmp)' \
+- 		--with-warnings=yes)
+- 
+- .PHONY:	rebuild-alice-ll
+diff --git a/pkgs/development/compilers/aliceml/seam.patch b/pkgs/development/compilers/aliceml/seam.patch
+deleted file mode 100644
+index d489037fef4a..000000000000
+--- a/pkgs/development/compilers/aliceml/seam.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Makefile.cvs b/Makefile.cvs
+-index b59434a..cd1316f 100644
+---- a/seam/sources/Makefile.cvs
+-+++ b/seam/sources/Makefile.cvs
+-@@ -32,7 +32,7 @@ autotools:
+- 	aclocal -I .
+- 	autoconf
+- 	automake --add-missing
+--	cd libltdl; aclocal; autoconf; automake --add-missing
+-+	cd libltdl; chmod +w *; aclocal; autoconf; automake --add-missing
+- 
+- lightning:
+- 	rm -rf lightning
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db335fb5a22f..fbadf645bc93 100644
+index fbadf645bc93..ef1b64b9b59f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8817,8 +8817,6 @@ in
      jdk = jdk8;
    };
  
--  aldor = callPackage ../development/compilers/aldor { };
+-  aliceml = callPackage ../development/compilers/aliceml { };
 -
-   aliceml = callPackage ../development/compilers/aliceml { };
- 
    arachne-pnr = callPackage ../development/compilers/arachne-pnr { };
+ 
+   asciigraph = callPackage ../tools/text/asciigraph { };
