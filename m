@@ -1,52 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jbalme" <jbalme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcfly: 0.5.1 -> 0.5.2
-Date: Fri, 11 Dec 2020 04:27:54 +0000
-Message-ID: <106629.patch.d9314167ba11@nixpkgs.nixlore.dev>
-In-Reply-To: <106629@nixpkgs.nixlore.dev>
-References: <106629@nixpkgs.nixlore.dev>
+Subject: Re: steam can't run Cyberpunk 2077 via Proton 5.13 (even though it should)
+Date: Fri, 11 Dec 2020 04:50:54 +0000
+Message-ID: <106571.c742967121@nixpkgs.nixlore.dev>
+In-Reply-To: <106571@nixpkgs.nixlore.dev>
+References: <106571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106629/commits/d9314167ba115239e264b007c215fec997947244
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106571#issuecomment-742967121
+X-GitHub-Login: jbalme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mcfly/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Duplicate of https://github.com/NixOS/nixpkgs/issues/100655.
 
-diff --git a/pkgs/tools/misc/mcfly/default.nix b/pkgs/tools/misc/mcfly/default.nix
-index ef3538321121..68a2b877c912 100644
---- a/pkgs/tools/misc/mcfly/default.nix
-+++ b/pkgs/tools/misc/mcfly/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mcfly";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "cantino";
-     repo = "mcfly";
-     rev = "v${version}";
--    sha256 = "1biahx4bji8kasqcxnixnpmfx3qwwibw1vdd172px3i75pbyybqn";
-+    sha256 = "0a2jff72l5my00pg9lhjdmnwkqfv4hmnl0a9cfbnzsqh39lbklqy";
-   };
- 
-   postInstall = ''
-@@ -20,11 +20,12 @@ rustPlatform.buildRustPackage rec {
-     install -Dm644 -t $out/share/mcfly mcfly.fish
-   '';
- 
--  cargoSha256 = "139pdhrqgl0ai94w2c948aal1j73qw4jxxdd4gxn4apglbnma1xz";
-+  cargoSha256 = "1c8qjkpc8wi095zzmgd05721kdf1knh9la91l081mvwa3inwk6ax";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/cantino/mcfly";
-     description = "An upgraded ctrl-r for Bash whose history results make sense for what you're working on right now";
-+    changelog = "https://github.com/cantino/mcfly/blob/v${version}/CHANGELOG.txt";
-     license = licenses.mit;
-     maintainers = [ maintainers.melkor333 ];
-   };
+Basically, Pressure Vessel (Steam's new container runtime that new versions of Proton are built on) has some incompatibilities with Nix that will require changes on both our end and Pressure Vessel's end.
+
+In the mean time, try Proton 4.x or Proton-GE 5.9 (no later.)
