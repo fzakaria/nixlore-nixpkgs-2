@@ -1,85 +1,70 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] anki-bin: init at 2.1.36
-Date: Fri, 11 Dec 2020 08:10:35 +0000
-Message-ID: <106638.patch.18906f453e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] anki-bin: add darwin support
+Date: Fri, 11 Dec 2020 08:10:36 +0000
+Message-ID: <106638.patch.0769fe271278@nixpkgs.nixlore.dev>
 In-Reply-To: <106638@nixpkgs.nixlore.dev>
 References: <106638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638/commits/18906f453e5f5f4190ed281d6262f50e8b8f8ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638/commits/0769fe271278380429b70f9dc635c93d13c09cec
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works around https://github.com/NixOS/nixpkgs/issues/78449
-
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
 ---
- pkgs/games/anki/bin.nix         | 44 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/games/anki/bin.nix
+ pkgs/games/anki/bin.nix | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-new file mode 100644
-index 000000000000..e0de57fdcab6
---- /dev/null
+index e0de57fdcab6..043a9e040dba 100644
+--- a/pkgs/games/anki/bin.nix
 +++ b/pkgs/games/anki/bin.nix
-@@ -0,0 +1,44 @@
-+{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki }:
+@@ -1,7 +1,8 @@
+-{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki }:
++{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg }:
+ 
+ let
+   pname = "anki-bin";
++  # Update hashes for both Linux and Darwin!
+   version = "2.1.36";
+ 
+   unpacked = stdenv.mkDerivation {
+@@ -28,12 +29,12 @@ let
+ 
+   meta = with lib; {
+     inherit (anki.meta) license homepage description longDescription;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = with maintainers; [ atemu ];
+   };
+ in
+ 
+-buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
++if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+   name = "anki";
+ 
+   runScript = writeShellScript "anki-wrapper.sh" ''
+@@ -41,4 +42,21 @@ buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+   '';
+ 
+   inherit meta;
+-})
++}) else stdenv.mkDerivation {
++  inherit pname version;
 +
-+let
-+  pname = "anki-bin";
-+  version = "2.1.36";
-+
-+  unpacked = stdenv.mkDerivation {
-+    inherit pname version;
-+
-+    src = fetchurl {
-+      url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux.tar.bz2";
-+      sha256 = "01xcjnfs5pfh7v0nkffw2wpl19l6pj9k3kxrcawv3cm42asy0mfz";
-+    };
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      xdg-mime () {
-+        echo Stubbed!
-+      }
-+      export -f xdg-mime
-+
-+      PREFIX=$out bash install.sh
-+
-+      runHook postInstall
-+    '';
++  src = fetchurl {
++    url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac.dmg";
++    sha256 = "1i6iidm5h8r9g801mvqxi2av03qdw3lr28056fv5ixnb5dq2wqim";
 +  };
 +
-+  meta = with lib; {
-+    inherit (anki.meta) license homepage description longDescription;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ atemu ];
-+  };
-+in
++  nativeBuildInputs = [ undmg ];
++  sourceRoot = ".";
 +
-+buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
-+  name = "anki";
-+
-+  runScript = writeShellScript "anki-wrapper.sh" ''
-+    exec ${unpacked}/bin/anki
++  installPhase = ''
++    mkdir -p $out/Applications/
++    cp -a Anki.app $out/Applications/
 +  '';
 +
 +  inherit meta;
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 184632f49246..5de7e7403dcb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25350,6 +25350,7 @@ in
-   anki = python3Packages.callPackage ../games/anki {
-     inherit (darwin.apple_sdk.frameworks) CoreAudio;
-   };
-+  anki-bin = callPackage ../games/anki/bin.nix { buildFHSUserEnv = buildFHSUserEnvBubblewrap; };
- 
-   armagetronad = callPackage ../games/armagetronad { };
- 
++}
