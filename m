@@ -1,21 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F13:_init_at_8.13+=CE=B21?=
-Date: Fri, 11 Dec 2020 05:17:54 +0000
-Message-ID: <106427.c742975106@nixpkgs.nixlore.dev>
-In-Reply-To: <106427@nixpkgs.nixlore.dev>
-References: <106427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdlog: use nixpkgs' fmt instead of bundled one
+Date: Fri, 11 Dec 2020 05:22:45 +0000
+Message-ID: <106480.c742976648@nixpkgs.nixlore.dev>
+In-Reply-To: <106480@nixpkgs.nixlore.dev>
+References: <106480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106427#issuecomment-742975106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106480#issuecomment-742976648
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How many of them should we keep? And which ones?
-> 
-> How does this selection work in other languages? I think for OCaml we also keep all the versions in a given range (currently, we have 13, from OCaml 4.00 to OCaml 4.12). Are there examples of language compilers for which some intermediate versions are dropped from nixpkgs?
+Result of `nixpkgs-review pr 106480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-General rule is 3 versions. I think terrarform is a recent example I have seen.
+  2 packages marked as broken and skipped:
 
-Keeping all patch versions is not required. We can keep different major versions and minor versions of there is a use case.
+- python37Packages.qasm2image
+- python38Packages.qasm2image
+
+  1 package failed to build:
+
+- lizardfs
+
+  21 packages built:
+
+- bear
+- cloudcompare
+- gerbera
+- hal-hardware-analyzer
+- mtxclient
+- nheko
+- pdal
+- python37Packages.qiskit
+- python37Packages.qiskit-aer
+- python37Packages.qiskit-aqua
+- python37Packages.qiskit-ignis
+- python37Packages.tiledb
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ignis
+- python38Packages.tiledb
+- spdlog (spdlog_1)
+- spdlog_0
+- tiledb
+- waybar
