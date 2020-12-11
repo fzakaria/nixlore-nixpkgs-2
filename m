@@ -1,47 +1,35 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/62] r3rs: remove after being marked broken for over one year
-Date: Fri, 11 Dec 2020 03:29:45 +0000
-Message-ID: <106625.patch.df10a0bd8c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <106625@nixpkgs.nixlore.dev>
-References: <106625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] util-linux: 2.36 -> 2.36.1
+Date: Fri, 11 Dec 2020 03:42:48 +0000
+Message-ID: <106626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625/commits/df10a0bd8c1de6f6b55ad7b36d0e7806362e44f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106626
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit d7f3e5a8f0bddc8eaf9e0cffd9183bd28f71e26b by Robin Gloster on 2017-03-29 (commited on 2017-03-30)
----
- pkgs/data/documentation/rnrs/r3rs.nix | 7 -------
- pkgs/top-level/all-packages.nix       | 2 --
- 2 files changed, 9 deletions(-)
- delete mode 100644 pkgs/data/documentation/rnrs/r3rs.nix
 
-diff --git a/pkgs/data/documentation/rnrs/r3rs.nix b/pkgs/data/documentation/rnrs/r3rs.nix
-deleted file mode 100644
-index d252a1680bd7..000000000000
---- a/pkgs/data/documentation/rnrs/r3rs.nix
-+++ /dev/null
-@@ -1,7 +0,0 @@
--{ fetchurl, stdenv, texinfo }:
--
--import ./common.nix {
--  inherit fetchurl stdenv texinfo;
--  revision = 3;
--  sha256 = "0knrpkr74s8yn4xcqxkqpgxmzdmzrvahh1n1csqc1wwd2rb4vnpr";
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf40ddbe43ba..23e30f8ebc59 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19908,8 +19908,6 @@ in
- 
-   quattrocento-sans = callPackage ../data/fonts/quattrocento-sans {};
- 
--  r3rs = callPackage ../data/documentation/rnrs/r3rs.nix { };
--
-   r4rs = callPackage ../data/documentation/rnrs/r4rs.nix { };
- 
-   r5rs = callPackage ../data/documentation/rnrs/r5rs.nix { };
+###### Motivation for this change
+https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.36/v2.36.1-ReleaseNotes
+
+cc @grahamc since you recently renamed this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106626
+base-commit: b583611cec83bfd1f1cc3a87285d785af0d2b8b0
