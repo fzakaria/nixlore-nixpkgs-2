@@ -1,30 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tinc: add myself as maintainer
-Date: Sat, 12 Dec 2020 06:37:37 +0000
-Message-ID: <106715.patch.f341fd2fe081@nixpkgs.nixlore.dev>
-In-Reply-To: <106715@nixpkgs.nixlore.dev>
-References: <106715@nixpkgs.nixlore.dev>
+Subject: Re: rustc: host platform libraries missing when building cross-compiler
+Date: Sat, 12 Dec 2020 06:37:39 +0000
+Message-ID: <106712.c743713096@nixpkgs.nixlore.dev>
+In-Reply-To: <106712@nixpkgs.nixlore.dev>
+References: <106712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106715/commits/f341fd2fe081402d1f4d18f4a11f9f383db921ab
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106712#issuecomment-743713096
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tinc/pre.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/tinc/pre.nix b/pkgs/tools/networking/tinc/pre.nix
-index 85cdd19702fa..a49ab43e55ed 100644
---- a/pkgs/tools/networking/tinc/pre.nix
-+++ b/pkgs/tools/networking/tinc/pre.nix
-@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
-     homepage="http://www.tinc-vpn.org/";
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ fpletz lassulus ];
-+    maintainers = with maintainers; [ fpletz lassulus mic92 ];
-   };
- }
+Or actually https://github.com/rust-lang/rust/pull/76415 looks like it would explain the issue. I think we need to add the host platform to targets as well.
