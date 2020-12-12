@@ -1,15 +1,15 @@
-From: "YuMingLiao" <YuMingLiao@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: attribute 'happy_1_19_5' missing
-Date: Sat, 12 Dec 2020 02:44:29 +0000
-Message-ID: <106660.c743688904@nixpkgs.nixlore.dev>
-In-Reply-To: <106660@nixpkgs.nixlore.dev>
-References: <106660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.brotli{,brotli-streams}: unbreak
+Date: Sat, 12 Dec 2020 02:44:53 +0000
+Message-ID: <106667.c743688948@nixpkgs.nixlore.dev>
+In-Reply-To: <106667@nixpkgs.nixlore.dev>
+References: <106667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106660#issuecomment-743688904
-X-GitHub-Login: YuMingLiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106667#issuecomment-743688948
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. ghc-api-ghcjs-8.6.5 still needs happy >=1.19 && <= 1.19.9.
+Looks good, these both compile for me.  Thanks
