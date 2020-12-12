@@ -1,33 +1,39 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Sylvain Fankhauser" <sylvain.fankhauser@liip.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: associate with element:// links
-Date: Sat, 12 Dec 2020 15:29:58 +0000
-Message-ID: <106750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: associate with element:// links
+Date: Sat, 12 Dec 2020 15:29:59 +0000
+Message-ID: <106750.patch.2ff31f2a4887@nixpkgs.nixlore.dev>
+In-Reply-To: <106750@nixpkgs.nixlore.dev>
+References: <106750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106750/commits/2ff31f2a4887034af6c3815f236896b7cdd86c1f
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-element-web is currently not configured to open `element://` links, which makes it impossible to use it with SSO. Here’s [a similar bug report with a fix on Arch Linux](https://bugs.archlinux.org/task/66324).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106750
-base-commit: da89a252ca1e8b8f2003582c9e0577d41f3a226a
+ .../networking/instant-messengers/element/element-desktop.nix  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index d5dac9655ef4..6f6b335430b8 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -60,7 +60,7 @@ in mkYarnPackage rec {
+   # https://github.com/vector-im/riot-desktop/blob/develop/package.json
+   desktopItem = makeDesktopItem {
+     name = "element-desktop";
+-    exec = executableName;
++    exec = "${executableName} %u";
+     icon = "element";
+     desktopName = "Element (Riot)";
+     genericName = "Matrix Client";
+@@ -68,6 +68,7 @@ in mkYarnPackage rec {
+     categories = "Network;InstantMessaging;Chat;";
+     extraEntries = ''
+       StartupWMClass=element
++      MimeType=x-scheme-handler/element;
+     '';
+   };
+ 
