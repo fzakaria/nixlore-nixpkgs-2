@@ -1,19 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cddlib: 0.94l -> 0.94m
-Date: Sat, 12 Dec 2020 11:37:38 +0000
-Message-ID: <106553.r550712902@nixpkgs.nixlore.dev>
-In-Reply-To: <106553@nixpkgs.nixlore.dev>
-References: <106553@nixpkgs.nixlore.dev>
+Subject: Re: Steam games fail to start with "Couldn't find matching GLX visual"
+Date: Sat, 12 Dec 2020 12:04:34 +0000
+Message-ID: <106503.c743746213@nixpkgs.nixlore.dev>
+In-Reply-To: <106503@nixpkgs.nixlore.dev>
+References: <106503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106553#pullrequestreview-550712902
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106503#issuecomment-743746213
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As this is not limited to TF2, I think we should change the title.
 
-Looks good to me. @omasanori any objections from your side?
-
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+I have the issue with every game in my library that relies on Steam's libraries (whether through proton or not) since 2020-12-08 when Steam rolled out its update. And I can confirm @jerryaldrichiii's workaround is working for all of them.
