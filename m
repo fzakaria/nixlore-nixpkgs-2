@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdev-python: 5.6.0 -> 5.6.1
-Date: Sat, 12 Dec 2020 09:15:44 +0000
-Message-ID: <106724.patch.ba6ae2f08327@nixpkgs.nixlore.dev>
-In-Reply-To: <106724@nixpkgs.nixlore.dev>
-References: <106724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero: 0.17.1.5 -> 0.17.1.6
+Date: Sat, 12 Dec 2020 09:19:59 +0000
+Message-ID: <106725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106724/commits/ba6ae2f083271c2db1ae8ce5af163d0ec99c829a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106725
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kdevelop5/kdev-python.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version bump
 
-diff --git a/pkgs/applications/editors/kdevelop5/kdev-python.nix b/pkgs/applications/editors/kdevelop5/kdev-python.nix
-index 9af12b386a0b..041c25f1728c 100644
---- a/pkgs/applications/editors/kdevelop5/kdev-python.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdev-python.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kdev-python";
--  version = "5.6.0";
-+  version = "5.6.1";
- 
-   src = fetchurl {
-     url = "https://github.com/KDE/${pname}/archive/v${version}.tar.gz";
--    sha256 = "1bm6jk7gkl4vi579x99mja4znrzzp15zk66ss600dn8aq11jrxv2";
-+    sha256 = "1jma7j70imzxlyz8580m79jycif7zphga3zzfmqimn8syzz917hv";
-   };
- 
-   cmakeFlags = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106725
+base-commit: 54e9ee81a4cba4b81d42745ff5482707c04f4055
