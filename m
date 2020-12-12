@@ -1,34 +1,70 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.zigpy: 0.26.0 -> 0.28.2, python3Packages.aiosqlite: 0.12.0 -> 0.16.0, python3Packages.zha-quirks: 0.0.47 -> 0.0.48, fix tests
-Date: Sat, 12 Dec 2020 18:55:19 +0000
-Message-ID: <106778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aiosqlite: 0.12.0 -> 0.16.0
+Date: Sat, 12 Dec 2020 18:55:20 +0000
+Message-ID: <106778.patch.96ad9af555d5@nixpkgs.nixlore.dev>
+In-Reply-To: <106778@nixpkgs.nixlore.dev>
+References: <106778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778/commits/96ad9af555d545dc85bf9305f43905081353ca60
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix zigpy modules
-
-###### Things done
-- Updated zigpy
-- updated aiosqlite
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106778
-base-commit: ad80d12a0cb988ada4033e3a98e533e1c38cbbcb
+ .../python-modules/aiosqlite/default.nix      | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
+index e616a5363477..0b67f30dd503 100644
+--- a/pkgs/development/python-modules/aiosqlite/default.nix
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -1,32 +1,38 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, setuptools
++, typing-extensions
+ , aiounittest
+-, isPy27
+-, pytest
++, coverage
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiosqlite";
+-  version = "0.12.0";
+-  disabled = isPy27;
++  version = "0.16.0";
++  format = "flit";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+-    owner = "jreese";
++    owner = "omnilib";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "090vdv210zfry0bms5b3lmm06yhiyjb8ga96996cqs611l7c2a2j";
++    sha256 = "qdWD3yyN9E+SHecZrpD/MDGWBpsx95/14CY1ElBTbX4=";
+   };
+ 
+-  buildInputs = [
+-    setuptools
++  propagatedBuildInputs = [
++    typing-extensions
+   ];
+ 
+   checkInputs = [
+     aiounittest
++    coverage
+   ];
+ 
++  checkPhase = ''
++    python -m coverage run -m aiosqlite.tests
++  '';
++
+   meta = with lib; {
+     description = "Asyncio bridge to the standard sqlite3 module";
+     homepage = "https://github.com/jreese/aiosqlite";
