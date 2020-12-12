@@ -1,35 +1,33 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-utils: pass native rpcsvc-proto to configureFlag
-Date: Sat, 12 Dec 2020 16:49:10 +0000
-Message-ID: <106763.patch.b991ae0e2811@nixpkgs.nixlore.dev>
-In-Reply-To: <106763@nixpkgs.nixlore.dev>
-References: <106763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clldutils: 3.5.4 -> 3.6.0
+Date: Sat, 12 Dec 2020 16:52:43 +0000
+Message-ID: <106757.c743783174@nixpkgs.nixlore.dev>
+In-Reply-To: <106757@nixpkgs.nixlore.dev>
+References: <106757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106763/commits/b991ae0e2811231fe265a13abcc8cee7e5ecbb37
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106757#issuecomment-743783174
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was passing in the targetPlatform's rpcgen binary which exec format errors of
-course
+The `tts` package fails, I'm investigating.
 
-Co-authored-by: Matthew Bauer <mjbauer95@gmail.com>
----
- pkgs/os-specific/linux/nfs-utils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 106757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index 86b0981c5fa3..63a1a0d8f966 100644
---- a/pkgs/os-specific/linux/nfs-utils/default.nix
-+++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-       "--with-systemd=${placeholder "out"}/etc/systemd/system"
-       "--enable-libmount-mount"
-       "--with-pluginpath=${placeholder "lib"}/lib/libnfsidmap" # this installs libnfsidmap
--      "--with-rpcgen=${rpcsvc-proto}/bin/rpcgen"
-+      "--with-rpcgen=${buildPackages.rpcsvc-proto}/bin/rpcgen"
-     ];
- 
-   patches = lib.optionals stdenv.hostPlatform.isMusl [
+  1 package failed to build:
+
+- tts
+
+  9 packages built:
+
+- python37Packages.clldutils
+- python37Packages.phonemizer
+- python37Packages.segments
+- python38Packages.clldutils
+- python38Packages.phonemizer
+- python38Packages.segments
+- python39Packages.clldutils
+- python39Packages.phonemizer
+- python39Packages.segments
