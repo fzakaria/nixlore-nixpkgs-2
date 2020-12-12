@@ -1,33 +1,51 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] biboumi: 8.5 -> 9.0
-Date: Sat, 12 Dec 2020 17:05:12 +0000
-Message-ID: <106765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] biboumi: 8.5 -> 9.0
+Date: Sat, 12 Dec 2020 17:05:13 +0000
+Message-ID: <106765.patch.efaa8e43f9c0@nixpkgs.nixlore.dev>
+In-Reply-To: <106765@nixpkgs.nixlore.dev>
+References: <106765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106765/commits/efaa8e43f9c0823f05dee32d7ee10e83f0dfb7df
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release of biboumi
-
-###### Things done
-- [X] update `version` and `sha256` attributes.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106765
-base-commit: 8b553055c113191d3bc3973be7dcaccf26231129
+ pkgs/servers/xmpp/biboumi/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/xmpp/biboumi/default.nix b/pkgs/servers/xmpp/biboumi/default.nix
+index 762154f018c8..74d8d9ae5208 100644
+--- a/pkgs/servers/xmpp/biboumi/default.nix
++++ b/pkgs/servers/xmpp/biboumi/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchurl, fetchgit, cmake, libuuid, expat, sqlite, libidn,
+-  libiconv, botan2, systemd, pkg-config, udns, pandoc, coreutils } :
++  libiconv, botan2, systemd, pkg-config, udns, coreutils, python3Packages } :
+ 
+ stdenv.mkDerivation rec {
+   pname = "biboumi";
+-  version = "8.5";
++  version = "9.0";
+ 
+   src = fetchurl {
+     url = "https://git.louiz.org/biboumi/snapshot/biboumi-${version}.tar.xz";
+-    sha256 = "0rn9p99iqdyvxjzjq9w0ra7pkk0mngjy65nlg3hqfdw8kq9mv5qf";
++    sha256 = "1jvygri165aknmvlinx3jb8cclny6cxdykjf8dp0a3l3228rmzqy";
+   };
+ 
+   louiz_catch = fetchgit {
+@@ -18,9 +18,10 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./catch.patch ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config pandoc ];
++  nativeBuildInputs = [ cmake pkg-config python3Packages.sphinx ];
+   buildInputs = [ libuuid expat sqlite libiconv libidn botan2 systemd
+     udns ];
++  buildFlags = [ "all" "man" ];
+ 
+   preConfigure = ''
+     substituteInPlace CMakeLists.txt --replace /etc/biboumi $out/etc/biboumi
