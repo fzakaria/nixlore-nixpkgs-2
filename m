@@ -1,28 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Fri, 11 Dec 2020 23:36:54 +0000
-Message-ID: <104712.rc541416432@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.rc541415659@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.rc541415659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Plasma 5.20
+Date: Sat, 12 Dec 2020 12:05:04 +0000
+Message-ID: <104810.c743746285@nixpkgs.nixlore.dev>
+In-Reply-To: <104810@nixpkgs.nixlore.dev>
+References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r541416432
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-743746285
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28894,5 +28894,9 @@ in
->  
->    lc3tools = callPackage ../development/tools/lc3tools {};
->  
-> +  wordlists = callPackage ../tools/security/wordlists/default.nix {
+> I am not able to open the wallet to connect to wireless networks.
 
-this is later used by pam, which why it's almost a full stdenv rebuild
-
-```
-pkgs/os-specific/linux/pam/default.nix
-1:{ stdenv, buildPackages, fetchurl, fetchpatch, flex, cracklib, db4 }:
-31:  buildInputs = [ cracklib db4 ];
-```
+Actually, this is not true. I can open `kwalletmanager` and open the wallet. I can't connect to a network with `plasma-nm`. I am able to connect with `nmcli`.
