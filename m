@@ -1,17 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spacy: 2.3.4 -> 2.3.5
-Date: Sat, 12 Dec 2020 17:15:51 +0000
-Message-ID: <106731.r550846523@nixpkgs.nixlore.dev>
-In-Reply-To: <106731@nixpkgs.nixlore.dev>
-References: <106731@nixpkgs.nixlore.dev>
+Subject: Re: ZFS autoexpand doesn't work
+Date: Sat, 12 Dec 2020 17:17:42 +0000
+Message-ID: <106745.c743786283@nixpkgs.nixlore.dev>
+In-Reply-To: <106745@nixpkgs.nixlore.dev>
+References: <106745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106731#pullrequestreview-550846523
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106745#issuecomment-743786283
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Clicked wrong button, see comments above
+Ah here is the right test: https://github.com/openzfs/zfs/blob/b2255edcc0099e62ad46a3dd9d64537663c6aee3/tests/zfs-tests/tests/functional/cli_root/zpool_expand/zpool_expand_001_pos.ksh#L111
