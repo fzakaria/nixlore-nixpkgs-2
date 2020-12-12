@@ -1,17 +1,17 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gauche:_0.9.9_=E2=86=92_0.9.10?=
-Date: Sat, 12 Dec 2020 11:39:11 +0000
-Message-ID: <106679.r550712986@nixpkgs.nixlore.dev>
-In-Reply-To: <106679@nixpkgs.nixlore.dev>
-References: <106679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: 027fq67 -> 15hyscf
+Date: Sat, 12 Dec 2020 11:44:10 +0000
+Message-ID: <106705.c743743918@nixpkgs.nixlore.dev>
+In-Reply-To: <106705@nixpkgs.nixlore.dev>
+References: <106705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106679#pullrequestreview-550712986
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106705#issuecomment-743743918
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Agree with all of that! I should have been clearer I didn't have an intention of having this merged asap. It was more that I made the change and though it might be useful for whoever bumps to the next HLS release.
 
-Reviewed-by: mnacamura <mnacamura@users.noreply.github.com>
+Happy for any of the proposed actions.
