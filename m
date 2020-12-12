@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krusader: Unpin qt514 -> qt515
-Date: Sat, 12 Dec 2020 11:56:40 +0000
-Message-ID: <106670.c743745354@nixpkgs.nixlore.dev>
-In-Reply-To: <106670@nixpkgs.nixlore.dev>
-References: <106670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.brotli{,brotli-streams}: unbreak
+Date: Sat, 12 Dec 2020 12:00:46 +0000
+Message-ID: <106667.c743745797@nixpkgs.nixlore.dev>
+In-Reply-To: <106667@nixpkgs.nixlore.dev>
+References: <106667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106670#issuecomment-743745354
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106667#issuecomment-743745797
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Executes without crashing, seems usable
+> would be appreciated if we could regenerate hackage-packages.nix
+
+That happens once a day automatically on the `haskell-updates` branch.
