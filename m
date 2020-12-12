@@ -1,66 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SebastienWae" <SebastienWae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The NixOS SD image cannot be cross-compiled
-Date: Sat, 12 Dec 2020 16:38:25 +0000
-Message-ID: <106759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] broadcom: fix build 5.9
+Date: Sat, 12 Dec 2020 16:40:06 +0000
+Message-ID: <106760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106759
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106760
+X-GitHub-Login: SebastienWae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
+Patch to fix the build error for the 5.9 Linux kernel.
+Related to [github:nixos/nixpkgs#101040](https://github.com/NixOS/nixpkgs/issues/101040)
 
-Neither unstable, nor 20.09 can be cross compiled to armv7. I haven't tested aarch64 recently but, a few weeks back, it was just as broken.
+###### Things done
 
-Packages that don't cross compile anymore:
-
-* [x] libselinux (fixed by https://github.com/NixOS/nixpkgs/pull/98915)
-* [x] btrfs-progs (fixed by https://github.com/NixOS/nixpkgs/pull/98915)
-* [x] cifs-utils (fixed by https://github.com/NixOS/nixpkgs/pull/106761)
-* [x] nfs-utils (fixed by https://github.com/NixOS/nixpkgs/pull/106763)
-* [x] mesa (fixed by https://github.com/NixOS/nixpkgs/pull/106804)
-* [x] spidermonkey_78 (https://github.com/NixOS/nixpkgs/issues/106947)
-* [ ] ~~gobject-introspection (possibly fixed by https://github.com/NixOS/nixpkgs/pull/88222)~~ (still broken but has been removed from the closure)
-* [x] talloc (https://github.com/NixOS/nixpkgs/issues/106953)
-* [ ] [zfs](https://github.com/NixOS/nixpkgs/issues/143872)
-
-**Additional context**
-Add any other context about the problem here.
-
-Simplest configuration.nix you should be able to build:
-```Nix
-{ lib, ... }:
-
-{
-  imports = [
-    <nixpkgs/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix>
-  ];
-
-  nixpkgs = {
-    crossSystem = lib.systems.examples.armv7l-hf-multiplatform;
-    localSystem = { system = "x86_64-linux"; };
-  };
-}
-```
-(Could this become a hydra job?)
-
-**Notify maintainers**
-
-@Ericson2314 @matthewbauer
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106759
+GitHub: https://github.com/NixOS/nixpkgs/pull/106760
+base-commit: f71e439688e4c4b231e0f419f81df6610fdaa231
