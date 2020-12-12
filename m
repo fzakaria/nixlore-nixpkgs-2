@@ -1,15 +1,15 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veusz: init at 3.3.1
-Date: Fri, 11 Dec 2020 19:14:54 +0000
-Message-ID: <93897.c743374510@nixpkgs.nixlore.dev>
-In-Reply-To: <93897@nixpkgs.nixlore.dev>
-References: <93897@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 90: terraform-0.13.0-rc1: 1 advisory [9.8]
+Date: Sat, 12 Dec 2020 22:53:10 +0000
+Message-ID: <94014.c743916506@nixpkgs.nixlore.dev>
+In-Reply-To: <94014@nixpkgs.nixlore.dev>
+References: <94014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93897#issuecomment-743374510
-X-GitHub-Login: laikq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94014#issuecomment-743916506
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated veusz to 3.3.1 and removed astropy as a dependency, as it currently fails to build (it's also an optional dependency, so veusz will still work without astropy). I couldn't run `nixpkgs-review` this time (not enough memory on my machine), but `nix-build` worked fine for me.
+This is a mismatch against the terraform AWS provider.
