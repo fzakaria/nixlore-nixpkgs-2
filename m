@@ -1,34 +1,31 @@
-From: "ryanswrt" <ryanswrt@users.noreply.github.com>
+From: "Ryan Swart" <serjndestroy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger-live-desktop: fix missing gschema settings
-Date: Sat, 12 Dec 2020 06:16:07 +0000
-Message-ID: <106711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger-live-desktop: fix missing gschema settings
+Date: Sat, 12 Dec 2020 06:16:08 +0000
+Message-ID: <106711.patch.1af4b12698e4@nixpkgs.nixlore.dev>
+In-Reply-To: <106711@nixpkgs.nixlore.dev>
+References: <106711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106711/commits/1af4b12698e4f0149db7a7fc7dcf7a6cc94e5512
 X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Similar issue to #89089
-
-###### Motivation for this change
-This package crashes on systems without gtk dependencies otherwise, with a ```(ledger-live-desktop:12516): GLib-GIO-ERROR **: 14:14:57.402: No GSettings schemas are installed on the system ``` error otherwise
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106711
-base-commit: c8f26afbbf45fa28fd024bcbfc06a097aca0ea1c
+ pkgs/applications/blockchains/ledger-live-desktop/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+index 4c64c595fefb..37fc0a1ba834 100644
+--- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
++++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+@@ -9,6 +9,7 @@ let
+     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
+     sha256 = "19sx9n5mij68v07vy65h1c16rgbpll3kagr437cjb7r95k3nk2zn";
+   };
++  extraPkgs = pkgs: with pkgs; [ wrapGAppsHook ];
+ 
+   appimageContents = appimageTools.extractType2 {
+     inherit name src;
