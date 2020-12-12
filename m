@@ -1,34 +1,31 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-gmmlib: remove myself as maintainer
-Date: Sat, 12 Dec 2020 11:02:13 +0000
-Message-ID: <106734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-gmmlib: remove myself as maintainer
+Date: Sat, 12 Dec 2020 11:02:14 +0000
+Message-ID: <106734.patch.76bab4e9a7da@nixpkgs.nixlore.dev>
+In-Reply-To: <106734@nixpkgs.nixlore.dev>
+References: <106734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106734/commits/76bab4e9a7da6cf11000bb897641abce364b4446
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I currently do not have any Intel GPUs hooked up to displays, so it is
 hard to verify changes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106734
-base-commit: 7bb9e5053beb4b7a089f7a40947c4bd1b85ab6a9
+ pkgs/development/libraries/intel-gmmlib/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
+index 8d9a323fa497..30d572853cfd 100644
+--- a/pkgs/development/libraries/intel-gmmlib/default.nix
++++ b/pkgs/development/libraries/intel-gmmlib/default.nix
+@@ -20,6 +20,5 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     description = "Intel Graphics Memory Management Library";
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ danieldk ];
+   };
+ }
