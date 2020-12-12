@@ -1,32 +1,35 @@
-From: "Matej Urbas" <matej.urbas@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sd-image: explicit reference to the gawk package
-Date: Sat, 12 Dec 2020 15:46:01 +0000
-Message-ID: <106751.patch.aa38540423e8@nixpkgs.nixlore.dev>
-In-Reply-To: <106751@nixpkgs.nixlore.dev>
-References: <106751@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.torch:_0.10_=E2=86=92_0.11?=
+Date: Sat, 12 Dec 2020 15:46:03 +0000
+Message-ID: <106752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106751/commits/aa38540423e82e819b048f932eefc78ac6e6a0c2
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106752
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `awk` command is not installed in the standard env. So this command fails if the `awk` command is not installed by some external module.
----
- nixos/modules/installer/cd-dvd/sd-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
-index c8c5a46dfb87..b811ae07eb03 100644
---- a/nixos/modules/installer/cd-dvd/sd-image.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image.nix
-@@ -223,7 +223,7 @@ in
-         # Figure out device names for the boot device and root filesystem.
-         rootPart=$(${pkgs.util-linux}/bin/findmnt -n -o SOURCE /)
-         bootDevice=$(lsblk -npo PKNAME $rootPart)
--        partNum=$(lsblk -npo MAJ:MIN $rootPart | awk -F: '{print $2}')
-+        partNum=$(lsblk -npo MAJ:MIN $rootPart | ${pkgs.gawk}/bin/awk -F: '{print $2}')
- 
-         # Resize the root partition and the filesystem to fit the disk
-         echo ",+," | sfdisk -N$partNum --no-reread $bootDevice
+Fix build (broken since the update of pytorch to 1.7).
+
+cc maintainer @bcdarwin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106752
+base-commit: da89a252ca1e8b8f2003582c9e0577d41f3a226a
