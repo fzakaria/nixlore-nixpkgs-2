@@ -1,33 +1,31 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Migrate qt515
-Date: Sat, 12 Dec 2020 12:49:58 +0000
-Message-ID: <106742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] herqq: migrate to Qt5.15
+Date: Sat, 12 Dec 2020 12:49:59 +0000
+Message-ID: <106742.patch.a643b3a013f6@nixpkgs.nixlore.dev>
+In-Reply-To: <106742@nixpkgs.nixlore.dev>
+References: <106742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742/commits/a643b3a013f6e07501a50226eabf1a57b1210e2a
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Migrate the packages without a maintainer from PR: #104474
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106742
-base-commit: e993afb0c560fed276e0ee31bca43b2c3d9fb7b8
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df1e8fdd0400..f47c9fa28cf0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13601,7 +13601,7 @@ in
+ 
+   hdt = callPackage ../misc/hdt {};
+ 
+-  herqq = libsForQt514.callPackage ../development/libraries/herqq { };
++  herqq = libsForQt5.callPackage ../development/libraries/herqq { };
+ 
+   hidapi = callPackage ../development/libraries/hidapi {
+     # TODO: remove once `udev` is `systemdMinimal` everywhere.
