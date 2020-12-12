@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: extending path to include Python3 for default functionality
-Date: Sat, 12 Dec 2020 19:00:30 +0000
-Message-ID: <106735.c743800636@nixpkgs.nixlore.dev>
-In-Reply-To: <106735@nixpkgs.nixlore.dev>
-References: <106735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krusader: Unpin qt514 -> qt515
+Date: Sat, 12 Dec 2020 19:20:04 +0000
+Message-ID: <106670.merged.1607800804@nixpkgs.nixlore.dev>
+In-Reply-To: <106670@nixpkgs.nixlore.dev>
+References: <106670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106735#issuecomment-743800636
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106670
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it not compatible with `python3`?
+Merged into master as c7469b1ff07a90b909f6285157297ce24d4d75f9.
