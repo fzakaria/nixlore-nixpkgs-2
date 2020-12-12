@@ -1,53 +1,73 @@
 From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] django-extensions: 3.0.8 -> 3.1.0
-Date: Sat, 12 Dec 2020 11:52:18 +0000
-Message-ID: <106736.patch.fc5b50731491@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paperless: Fix build
+Date: Sat, 12 Dec 2020 11:52:19 +0000
+Message-ID: <106736.patch.a5cbf7666591@nixpkgs.nixlore.dev>
 In-Reply-To: <106736@nixpkgs.nixlore.dev>
 References: <106736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106736/commits/fc5b507314913ccfa0e1af84b5c88d7cc6920316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106736/commits/a5cbf76665912fc78648e1c598480c9242fc84a3
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix tests
----
- .../python-modules/django-extensions/default.nix         | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+paperless wasn't building because django-cors-headers didn't
+build anymore with the pinned django version.
 
-diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-index ecf400b21d86..455eeebddde0 100644
---- a/pkgs/development/python-modules/django-extensions/default.nix
-+++ b/pkgs/development/python-modules/django-extensions/default.nix
-@@ -18,13 +18,13 @@
+I tested the paperless service (editd a few documents) and it works
+fine, even with django unpinned.
+---
+ .../applications/office/paperless/default.nix |  6 ------
+ .../paperless/python-modules/default.nix      | 19 -------------------
+ 2 files changed, 25 deletions(-)
+
+diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
+index ebd057da5ce1..499078611fcb 100644
+--- a/pkgs/applications/office/paperless/default.nix
++++ b/pkgs/applications/office/paperless/default.nix
+@@ -111,15 +111,9 @@ let
+     {
+       pyocr = pyocrWithUserTesseract super;
  
- buildPythonPackage rec {
-   pname = "django-extensions";
--  version = "3.0.8";
-+  version = "3.1.0";
+-      # Paperless only supports Django 2.0
+-      django = customPkgs.django_2_0;
+-
+       # Paperless is incompatible with factory_boy >= 3
+       factory_boy = customPkgs.factory_boy_2_12_0;
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1z2si9wpc8irqhi5i2wp4wr05dqxyw4mn2vj3amp0rvsvydws92c";
-+    sha256 = "hZ6GS2VkXH8KfKZuL1rR6JS/nDkx8SfKuUx5XrvTbec=";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
-@@ -49,10 +49,11 @@ buildPythonPackage rec {
-     werkzeug
-   ];
- 
--  # tests not compatible with pip>=20
-+  # remove tests that need network access
-   checkPhase = ''
-     rm tests/management/commands/test_pipchecker.py
--    ${python.interpreter} setup.py test
-+    DJANGO_SETTINGS_MODULE=tests.testapp.settings \
-+      pytest django_extensions tests
-   '';
- 
-   meta = with lib; {
+-      # The current version of django_extensions is incompatible with django 2.0
+-      django_extensions = customPkgs.django_extensions_2_2_8;
+-
+       # These are pre-release versions, hence they are private to this pkg
+       django-filter = self.callPackage ./python-modules/django-filter.nix {};
+       django-crispy-forms = self.callPackage ./python-modules/django-crispy-forms.nix {};
+diff --git a/pkgs/applications/office/paperless/python-modules/default.nix b/pkgs/applications/office/paperless/python-modules/default.nix
+index 4c5510ebb743..e1fb227614fc 100644
+--- a/pkgs/applications/office/paperless/python-modules/default.nix
++++ b/pkgs/applications/office/paperless/python-modules/default.nix
+@@ -1,24 +1,5 @@
+ pyPkgs: fetchFromGitHub:
+ {
+-  django_2_0 = pyPkgs.django_2.overridePythonAttrs (old: rec {
+-    version = "2.0.12";
+-    src = pyPkgs.fetchPypi {
+-      inherit (old) pname;
+-      inherit version;
+-      sha256 = "15s8z54k0gf9brnz06521bikm60ddw5pn6v3nbvnl47j1jjsvwz2";
+-    };
+-  });
+-
+-  django_extensions_2_2_8 = pyPkgs.django_extensions.overridePythonAttrs (old: rec {
+-    version = "2.2.8";
+-    src = fetchFromGitHub {
+-      owner = old.pname;
+-      repo = old.pname;
+-      rev = version;
+-      sha256 = "1gd3nykwzh3azq1p9cvgkc3l5dwrv7y86sfjxd9llbyj8ky71iaj";
+-    };
+-  });
+-
+   factory_boy_2_12_0 = pyPkgs.factory_boy.overridePythonAttrs (old: rec {
+     version = "2.12.0";
+     src = pyPkgs.fetchPypi {
