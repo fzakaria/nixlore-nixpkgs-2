@@ -1,15 +1,24 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops not installable
-Date: Sat, 12 Dec 2020 21:24:52 +0000
-Message-ID: <106275.c743891382@nixpkgs.nixlore.dev>
-In-Reply-To: <106275@nixpkgs.nixlore.dev>
-References: <106275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: 2.1.2 -> 2.1.3
+Date: Sat, 12 Dec 2020 21:29:17 +0000
+Message-ID: <106433.c743895912@nixpkgs.nixlore.dev>
+In-Reply-To: <106433@nixpkgs.nixlore.dev>
+References: <106433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106275#issuecomment-743891382
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106433#issuecomment-743895912
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyOpenSSL 20 wants cryptography>=3.2, we have cryptography 3.2.1 (soon 3.3.1), both packages support Python 2.7, but #94852 has pinned cryptography for py2 to 2.9.2 because 3.* emit an unwarranted warning. We will have to either suppress this warning (in part because it breaks tests of dependent projects) and unpin cryptography, or pin pyOpenSSL for py2 to 19.
+@SuperSandro2000
+
+> Fails to build on darwin:
+>
+> ```
+> ../src/SMESH/SMESH_MeshEditor.cpp:6968:22: error: non-constant-expression cannot be narrowed from type 'std::__1::list<const SMDS_MeshNode *, std::__1::allocator<const SMDS_MeshNode *> >::size_type' (aka 'unsigned long') to 'int' in initializer list [-Wc++11-narrowing]
+> builder for '/nix/store/gf8zlz8whvc4jlvrjcs1bylmkl3kshf1-smesh-6.7.6.drv' failed with exit code 1
+> error: build of '/nix/store/m4bnq34jlbg03qp9mqfqq5p7v7ijirb8-inkcut-2.1.3.drv' failed
+> ```
+Could you test this again, since #106641 has been merged and this PR rebased on that?
