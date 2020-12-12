@@ -1,15 +1,31 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.genanki: 0.10.0 -> 0.10.1
-Date: Sat, 12 Dec 2020 23:42:06 +0000
-Message-ID: <106784.merged.1607816526@nixpkgs.nixlore.dev>
-In-Reply-To: <106784@nixpkgs.nixlore.dev>
-References: <106784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recursive: 1.064 -> 1.069
+Date: Sat, 12 Dec 2020 23:58:13 +0000
+Message-ID: <106794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106794
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffbf8e28f8b45dd0523c0d11db189c5d09b17c31.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106794
+base-commit: 708ffc009c8ba7d97f956de7f7171131b5d808c3
