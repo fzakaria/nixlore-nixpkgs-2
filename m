@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.12.09 -> 2020.12.12
-Date: Sat, 12 Dec 2020 21:22:01 +0000
-Message-ID: <106713.c743888538@nixpkgs.nixlore.dev>
-In-Reply-To: <106713@nixpkgs.nixlore.dev>
-References: <106713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: 4.8 -> 4.9
+Date: Sat, 12 Dec 2020 21:31:09 +0000
+Message-ID: <106710.merged.1607808669@nixpkgs.nixlore.dev>
+In-Reply-To: <106710@nixpkgs.nixlore.dev>
+References: <106710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106713#issuecomment-743888538
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106710
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`20.09`: fb2fa875f9f4a8feba3dc686ba2a51a4eb2056af
+Merged into master as 150ae44d17a70afbeea49307439184988ec0a90a.
