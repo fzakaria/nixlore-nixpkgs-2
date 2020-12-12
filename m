@@ -1,47 +1,69 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qbittorrent: clean-up
-Date: Sat, 12 Dec 2020 11:26:18 +0000
-Message-ID: <106735.patch.79d4fb0862b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qbittorrent: add default trackerSearch option, include python3
+Date: Sat, 12 Dec 2020 11:26:19 +0000
+Message-ID: <106735.patch.b95143179a55@nixpkgs.nixlore.dev>
 In-Reply-To: <106735@nixpkgs.nixlore.dev>
 References: <106735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106735/commits/79d4fb0862b1cea1c7e4466dd1d036845c1df06b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106735/commits/b95143179a5561e20cb735f237be104821ae0a20
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since people regularly open reports about tracker search not working because
+python is not found.
+And since Tracker Search in qBittorrent can not be disabled & at the same time
+the Pythong is needed for it to work - including Python for default
+functionality to work.
 ---
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../networking/p2p/qbittorrent/default.nix        | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 1550bfeb94d9..5efd6910043f 100644
+index 5efd6910043f..cdd96d04affb 100644
 --- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
 +++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -1,13 +1,13 @@
- { mkDerivation, lib, fetchFromGitHub, pkgconfig
+@@ -1,11 +1,13 @@
+-{ mkDerivation, lib, fetchFromGitHub, pkgconfig
++{ mkDerivation, lib, fetchFromGitHub, makeWrapper, pkgconfig
  , boost, libtorrentRasterbar, qtbase, qttools, qtsvg
--, debugSupport ? false # Debugging
--, guiSupport ? true, dbus ? null # GUI (disable to run headless)
-+, debugSupport ? false
-+, guiSupport ? true, dbus ? null # GUI OR headless
+ , debugSupport ? false
+ , guiSupport ? true, dbus ? null # GUI OR headless
  , webuiSupport ? true # WebUI
++, trackerSearch ? true, python3 ? null
  }:
  
  assert guiSupport -> (dbus != null);
--with lib;
++assert trackerSearch -> (python3 != null);
  
-+with lib;
+ with lib;
  mkDerivation rec {
-   pname = "qbittorrent";
-   version = "4.3.1";
-@@ -19,7 +19,6 @@ mkDerivation rec {
+@@ -19,10 +21,11 @@ mkDerivation rec {
      sha256 = "17ih00q7idrpl3b2vgh4smva6lazs5jw06pblriscn1lrwdvrc38";
    };
  
--  # NOTE: 2018-05-31: CMake is working but it is not officially supported
-   nativeBuildInputs = [ pkgconfig ];
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ makeWrapper pkgconfig ];
  
    buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
+-    ++ optional guiSupport dbus; # D(esktop)-Bus depends on GUI support
++    ++ optional guiSupport dbus # D(esktop)-Bus depends on GUI support
++    ++ optional trackerSearch python3;
+ 
+   # Otherwise qm_gen.pri assumes lrelease-qt5, which does not exist.
+   QMAKE_LRELEASE = "lrelease";
+@@ -34,6 +37,12 @@ mkDerivation rec {
+     ++ optional (!webuiSupport) "--disable-webui"
+     ++ optional debugSupport "--enable-debug";
+ 
++  postInstall = "wrapProgram $out/bin/${
++    if guiSupport
++    then "qbittorrent"
++    else "qbittorrent-nox"
++  } --prefix PATH : ${makeBinPath [ python3 ]}";
++
+   enableParallelBuilding = true;
+ 
+   meta = {
