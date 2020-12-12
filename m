@@ -1,12 +1,12 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.sqlalchemy-jsonfield: init at 1.0.0
-Date: Sat, 12 Dec 2020 00:09:51 +0000
-Message-ID: <106696.patch.1ae6d3296bc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.cattrs: init at 1.1.2
+Date: Sat, 12 Dec 2020 00:09:52 +0000
+Message-ID: <106696.patch.af4f42185f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <106696@nixpkgs.nixlore.dev>
 References: <106696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696/commits/1ae6d3296bc9b91f300ae562ddcdf0f535517af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696/commits/af4f42185f7a43b66fb0e67a7b764f4c018fc679
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Dependency of apache-airflow
 ---
- .../sqlalchemy-jsonfield/default.nix          | 39 +++++++++++++++++++
+ .../python-modules/cattrs/default.nix         | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cattrs/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
+diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
 new file mode 100644
-index 000000000000..9ce5bddbb1d7
+index 000000000000..51bba921d4b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/cattrs/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, setuptools_scm
-+, sqlalchemy
-+, typing
-+  # Check Inputs
++, fetchFromGitHub
++, attrs
++# Test inputs
 +, pytestCheckHook
-+, psycopg2
-+, pymysql
++, hypothesis
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sqlalchemy-jsonfield";
-+  version = "1.0.0";
++  pname = "cattrs";
++  version = "1.1.2";
 +
-+  src = fetchPypi {
-+    pname = "SQLAlchemy-JSONField";
-+    inherit version;
-+    sha256 = "766d0b25bdebf53f67ccfaf9975987f921965987b37bae3a95ba6e7855afe98b";
++  src = fetchFromGitHub {
++    owner = "tinche";
++    repo = "cattrs";
++    rev = "v${version}";
++    sha256 = "083d5mi6x7qcl26wlvwwn7gsp5chxlxkh4rp3a41w8cfwwr3h6l8";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools_scm
++  propagatedBuildInputs = [ attrs ];
++
++  checkInputs = [ pytestCheckHook hypothesis ];
++  pytestFlagsArray = [
++    "-v"
++    "--durations=10"
++  ];
++  pythonImportsCheck = [ "cattr" ];
++  disabledTests = [
++    # Disable slowest tests to get build to < 5 mins
++    "test_nested_roundtrip"
++    "test_disambiguation"
++    "test_union_field_roundtrip"
++    "test_attrs_astuple_unstructure"
++    "test_attrs_asdict_unstructure"
++    "test_structure_union"
++    "test_unmodified_generated_structuring"
++    "test_nested_roundtrip"
++    "test_omit_default_roundtrip"
++    "test_structure_union_none"
++    "test_type_overrides"
++    "test_structure_union_explicit"
 +  ];
 +
-+  propagatedBuildInputs = [ sqlalchemy ] ++ lib.optional (pythonOlder "3.7") typing;
-+
-+  checkInputs = [ pytestCheckHook psycopg2 pymysql ];
-+
 +  meta = with lib; {
-+    description = "SQLALchemy JSONField implementation for storing dicts as SQL";
-+    homepage = "https://github.com/penguinolog/sqlalchemy_jsonfield";
-+    changelog = "https://github.com/penguinolog/sqlalchemy_jsonfield/blob/master/CHANGELOG.rst";
-+    license = licenses.asl20;
++    description = "Complex custom class converters for attrs";
++    homepage = "https://cattrs.readthedocs.io/en/latest/";
++    changelog = "https://cattrs.readthedocs.io/en/latest/history.html";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ drewrisinger ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17a9808f66c2..47e7dbde4e26 100644
+index 47e7dbde4e26..e4eadd1522f0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7304,6 +7304,8 @@ in {
+@@ -1157,6 +1157,8 @@ in {
  
-   SQLAlchemy-ImageAttach = callPackage ../development/python-modules/sqlalchemy-imageattach { };
+   catalogue = callPackage ../development/python-modules/catalogue { };
  
-+  sqlalchemy-jsonfield = callPackage ../development/python-modules/sqlalchemy-jsonfield { };
++  cattrs = callPackage ../development/python-modules/cattrs { };
 +
-   sqlalchemy_migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
+   cbeams = callPackage ../misc/cbeams { };
  
-   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
+   cbor2 = callPackage ../development/python-modules/cbor2 { };
