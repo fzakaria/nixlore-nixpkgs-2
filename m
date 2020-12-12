@@ -1,17 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Sat, 12 Dec 2020 16:16:15 +0000
-Message-ID: <106465.c743778610@nixpkgs.nixlore.dev>
-In-Reply-To: <106465@nixpkgs.nixlore.dev>
-References: <106465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: 2019-08-16 -> 2020-12-01
+Date: Sat, 12 Dec 2020 16:27:41 +0000
+Message-ID: <106320.c743779997@nixpkgs.nixlore.dev>
+In-Reply-To: <106320@nixpkgs.nixlore.dev>
+References: <106320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#issuecomment-743778610
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106320#issuecomment-743779997
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, missed the eval issue!  (In fact there was a second one lurking behind the first ...) :facepalm: Fixed now.
-
-I've left the formatting changes on their own branch.  IMO the code reads more clearly without them, but it's obviously a matter of opinion and I'm totally fine if you'd like to merge them (or probably better, squash-merge them).  :)
+Closing this in favor of upcoming PR that upgrades a lot of the raspberry pi-specific packages together, with testing. Will link that here when it's ready.
