@@ -1,31 +1,66 @@
-From: "Simone Mosciatti" <simone.mosciatti@cern.ch>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autogen: fix patchelf invocation to remove generic build path from rpath
-Date: Sat, 12 Dec 2020 16:34:32 +0000
-Message-ID: <106758.patch.268a9aecdcde@nixpkgs.nixlore.dev>
-In-Reply-To: <106758@nixpkgs.nixlore.dev>
-References: <106758@nixpkgs.nixlore.dev>
+Subject: The NixOS SD image cannot be cross-compiled
+Date: Sat, 12 Dec 2020 16:38:25 +0000
+Message-ID: <106759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106758/commits/268a9aecdcde318a2c596c74c1ae60c45aa46be4
-X-GitHub-Login: siscia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106759
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/autogen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
-index 23235499cfbd..e8b084d05e56 100644
---- a/pkgs/development/tools/misc/autogen/default.nix
-+++ b/pkgs/development/tools/misc/autogen/default.nix
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-   '' + stdenv.lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     # remove /build/** from RPATHs
-     for f in "$bin"/bin/*; do
--      local nrp="$(patchelf --print-rpath "$f" | sed -E 's@(:|^)/build/[^:]*:@\1@g')"
-+      local nrp="$(patchelf --print-rpath "$f" | sed -E 's@(:|^)'$TEMP'[^:]*:@\1@g')"
-       patchelf --set-rpath "$nrp" "$f"
-     done
-   '';
+Neither unstable, nor 20.09 can be cross compiled to armv7. I haven't tested aarch64 recently but, a few weeks back, it was just as broken.
+
+Packages that don't cross compile anymore:
+
+* [x] libselinux (fixed by https://github.com/NixOS/nixpkgs/pull/98915)
+* [x] btrfs-progs (fixed by https://github.com/NixOS/nixpkgs/pull/98915)
+* [x] cifs-utils (fixed by https://github.com/NixOS/nixpkgs/pull/106761)
+* [x] nfs-utils (fixed by https://github.com/NixOS/nixpkgs/pull/106763)
+* [x] mesa (fixed by https://github.com/NixOS/nixpkgs/pull/106804)
+* [x] spidermonkey_78 (https://github.com/NixOS/nixpkgs/issues/106947)
+* [ ] ~~gobject-introspection (possibly fixed by https://github.com/NixOS/nixpkgs/pull/88222)~~ (still broken but has been removed from the closure)
+* [x] talloc (https://github.com/NixOS/nixpkgs/issues/106953)
+* [ ] [zfs](https://github.com/NixOS/nixpkgs/issues/143872)
+
+**Additional context**
+Add any other context about the problem here.
+
+Simplest configuration.nix you should be able to build:
+```Nix
+{ lib, ... }:
+
+{
+  imports = [
+    <nixpkgs/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix>
+  ];
+
+  nixpkgs = {
+    crossSystem = lib.systems.examples.armv7l-hf-multiplatform;
+    localSystem = { system = "x86_64-linux"; };
+  };
+}
+```
+(Could this become a hydra job?)
+
+**Notify maintainers**
+
+@Ericson2314 @matthewbauer
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106759
