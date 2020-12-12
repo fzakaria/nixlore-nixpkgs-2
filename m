@@ -1,15 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpsbabel: 1.6.0 -> 1.7.0
-Date: Sat, 12 Dec 2020 12:34:34 +0000
-Message-ID: <106693.c743749493@nixpkgs.nixlore.dev>
-In-Reply-To: <106693@nixpkgs.nixlore.dev>
-References: <106693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailspring: Disable trackerSupport for it's gtk3
+Date: Sat, 12 Dec 2020 12:34:47 +0000
+Message-ID: <106740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106693#issuecomment-743749493
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106740
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just looked up in hydra and noticed gpsbabel has been broken on darwin for ages, and you should probably ignore me.
+I'd be delighted to know why this works. Asked @jtojnar for a review because you authored https://github.com/NixOS/nixpkgs/pull/101537 .
+
+###### Motivation for this change
+
+Fix this error:
+```
+mailspring: ../src/workers/open.cc:28: virtual void OpenWorker::Execute(): Assertion `sqlite3_db_mutex(db->db_handle) == __null' failed.
+```
+It's a (mostly) closed source software so perhaps it's not going to be easy to explain this.
+
+Close #106732 .
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106740
+base-commit: 9f8670c2069172773ea3d5a1780015cd4485ed99
