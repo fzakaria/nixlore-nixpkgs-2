@@ -1,37 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faac: 1.29.9.2 -> 1.30
-Date: Sat, 12 Dec 2020 07:34:38 +0000
-Message-ID: <106720.patch.8402f88878f8@nixpkgs.nixlore.dev>
-In-Reply-To: <106720@nixpkgs.nixlore.dev>
-References: <106720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mpd: conditionally provision required directories with StateDirectory
+Date: Sat, 12 Dec 2020 08:18:02 +0000
+Message-ID: <106697.c743722523@nixpkgs.nixlore.dev>
+In-Reply-To: <106697@nixpkgs.nixlore.dev>
+References: <106697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106720/commits/8402f88878f82211d18b4c45ee6d1406b2556f3e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106697#issuecomment-743722523
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faac/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+OK I think I got convinced that `StateDirectory` is better for the simple cases of NixOS' modules. Quoting `systemd.exec(1)`:
 
-diff --git a/pkgs/development/libraries/faac/default.nix b/pkgs/development/libraries/faac/default.nix
-index c8ec81f79e51..b2c4d3741e18 100644
---- a/pkgs/development/libraries/faac/default.nix
-+++ b/pkgs/development/libraries/faac/default.nix
-@@ -8,11 +8,11 @@ assert mp4v2Support -> (mp4v2 != null);
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "faac";
--  version = "1.29.9.2";
-+  version = "1.30";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/faac/${pname}-${version}.tar.gz";
--    sha256 = "0wf781vp7rzmxkx5h0w8j2i4xc63iixxikgbvvkdljbwhffj0pyl";
-+    url = "mirror://sourceforge/faac/${pname}-${builtins.replaceStrings ["."] ["_"] version}.tar.gz";
-+    sha256 = "1lmj0dib3mjp84jhxc5ddvydkzzhb0gfrdh3ikcidjlcb378ghxd";
-   };
- 
-   configureFlags = [ ]
+> tmpfiles.d(5) provides functionality that overlaps with these options. Using these options is recommended, because the lifetime of the directories is tied directly to the lifetime of the unit, and it is not necessary to ensure that the tmpfiles.d configuration is executed before the unit is started.
+
+And I also think it won't affect existing users that do nothing besides using the defaults. It didn't even affect me which I was using tmpfiles rules on these directories.
