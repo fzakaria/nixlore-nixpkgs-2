@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slurm/nixos: 20.02.5.1 -> 20.11.0.1, fix module
-Date: Sat, 12 Dec 2020 17:57:31 +0000
-Message-ID: <105369.rc541696245@nixpkgs.nixlore.dev>
-In-Reply-To: <105369.rc541269855@nixpkgs.nixlore.dev>
-References: <105369@nixpkgs.nixlore.dev> <105369.rc541269855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] kodi: 18.9 -> 19.0
+Date: Sat, 12 Dec 2020 23:48:46 +0000
+Message-ID: <105417.c743921596@nixpkgs.nixlore.dev>
+In-Reply-To: <105417@nixpkgs.nixlore.dev>
+References: <105417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105369#discussion_r541696245
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105417#issuecomment-743921596
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -386,23 +383,34 @@ in
-> [...]
-> +        export SLURM_CONF=${configPath}
-> +        ${cfg.package}/bin/slurmdbd
-> +      '';
->  
->        serviceConfig = {
-> +        RuntimeDirectory = "slurmdbd";
->          Type = "forking";
-> -        ExecStart = "${cfg.package}/bin/slurmdbd";
-
-Yes, it resolves to `/run/slurmdbd`.
+I also tested that vaapi is working, as well as using kore as remote. In fact I saw an issue there (seek is not working), but I guess that's a generic issue. @aanderse have you tried to run it under wayland, btw?
