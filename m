@@ -1,15 +1,62 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: associate with element:// links
-Date: Sat, 12 Dec 2020 20:03:00 +0000
-Message-ID: <106750.merged.1607803380@nixpkgs.nixlore.dev>
-In-Reply-To: <106750@nixpkgs.nixlore.dev>
-References: <106750@nixpkgs.nixlore.dev>
+Subject: Re: steam can't run Cyberpunk 2077 via Proton 5.13 (even though it should)
+Date: Sat, 12 Dec 2020 20:15:43 +0000
+Message-ID: <106571.c743817215@nixpkgs.nixlore.dev>
+In-Reply-To: <106571@nixpkgs.nixlore.dev>
+References: <106571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106750
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106571#issuecomment-743817215
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3043fe5b849c48cf242ec59d1ee1cf0778a107e8.
+Cannot confirm:
+```
+>>> Adding process 1238 for game ID 1091500
+«o╫ called in 64-bit code (0x000000007bc2ecd8).└Hâ─`[├╠╠╠╠╠╠╠╠╠╠╠╠╠╠Hâ∞8╢┬IïP Hà╥tï
+Register dump:
+ rip:000000007bc2ecd8 rsp:000000000031ca70 rbp:0000000000000000 eflags:00000202 (   - --  I   - - - )
+ rax:0000000180000100 rbx:000000000031ca90 rcx:000000000031ca90 rdx:0000000142a812e9
+ rsi:00000001437bd88a rdi:00000001437bb2d8  r8:0000000000000000  r9:00000000c0000005 r10:00000001428f16e4
+ r11:0000000000000000 r12:0000000000000000 r13:000000000031cbf0 r14:000000013fff8000 r15:0000000142a811f0
+Stack dump:
+0x000000000031ca70:  000000000031ca90 0000000142a8070f
+0x000000000031ca80:  000000000031cb70 0000000000000000
+0x000000000031ca90:  0000000180000100 0000000000000000
+0x000000000031caa0:  000000007bc2ecd8 0000000100000002
+0x000000000031cab0:  000000000031d1d0 0000000142a812e9
+0x000000000031cac0:  0000000000000400 000000014304bd00
+0x000000000031cad0:  00000000000000c4 0000000000000264
+0x000000000031cae0:  0000000000027180 0000000142a80a3a
+0x000000000031caf0:  00000000437ffe00 0000000000000000
+0x000000000031cb00:  0000000000000000 0000000000000000
+0x000000000031cb10:  000000013fff8000 000000000031d1d0
+0x000000000031cb20:  000000007bc689e0 0000000000000000
+Backtrace:
+=>0 0x000000007bc2ecd8 EntryPoint+0xffffffffffffffff() in ntdll (0x0000000000000000)
+  1 0x0000000142a812e9 EntryPoint+0x1028d630c() in cyberpunk2077 (0x0000000000000000)
+  2 0x000000007bc27dbe EntryPoint+0xffffffffffffffff() in ntdll (0x0000000000000000)
+  3 0x000000007bc59b2a EntryPoint+0xffffffffffffffff() in ntdll (0x000000007bc79152)
+  4 0x000000007bc57c88 EntryPoint+0xffffffffffffffff() in ntdll (0x000000000031d2f0)
+  5 0x00000000312b396a EntryPoint+0xffffffffffffffff() in d3d12 (0x000000000031d410)
+  6 0x00000000312b36fb EntryPoint+0xffffffffffffffff() in d3d12 (0x0000000000000000)
+  7 0x00000000312b44ce EntryPoint+0xffffffffffffffff() in d3d12 (0x0000000000000001)
+  8 0x00000000312b5362 EntryPoint+0xffffffffffffffff() in d3d12 (0x0000000000000001)
+  9 0x00000000312b5454 EntryPoint+0xffffffffffffffff() in d3d12 (0x00000000223f6360)
+  10 0x00000000312b5dac EntryPoint+0xffffffffffffffff() in d3d12 (0x00000000223f6360)
+  11 0x0000000142b9caaf EntryPoint+0x1029f1ad2() in cyberpunk2077 (0x000000000031ddd0)
+  12 0x000000014260a33a EntryPoint+0x10245f35d() in cyberpunk2077 (0x000000000031f179)
+  13 0x0000000140a9b917 EntryPoint+0x1008f093a() in cyberpunk2077 (0x000000000031f2e0)
+  14 0x0000000141656567 EntryPoint+0x1014ab58a() in cyberpunk2077 (0x000000000031f539)
+  15 0x000000014288919b EntryPoint+0x1026de1be() in cyberpunk2077 (0x000000000031f539)
+  16 0x0000000140a982e9 EntryPoint+0x1008ed30c() in cyberpunk2077 (0x000000000031f6a0)
+  17 0x0000000140a94d61 EntryPoint+0x1008e9d84() in cyberpunk2077 (0x000000000031f890)
+  18 0x0000000140a93702 EntryPoint+0x1008e8725() in cyberpunk2077 (0x000000000031ffd0)
+  19 0x00000001401aa83b EntryPoint+0xfffff85e() in cyberpunk2077 (0x000000000031ffd0)
+  20 0x00000001401aa8a1 EntryPoint+0xfffff8c4() in cyberpunk2077 (0x000000000031ffd0)
+  21 0x00000001401aaf6e EntryPoint+0xffffff91() in cyberpunk2077 (0x000000000031ffd0)
+  22 0x000000007b64af76 in kernel32 (+0x2af75) (0x000000000031ffd0)
+0x000000007bc2ecd8 EntryPoint+0xffffffffffffffff in ntdll: jmp  0x000000007bc2ecd0 EntryPoint+0xffffffffffffffff
+```
