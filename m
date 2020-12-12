@@ -1,53 +1,35 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: allow disabling common-config
-Date: Sat, 12 Dec 2020 16:26:53 +0000
-Message-ID: <106756.patch.4abb047ef4c4@nixpkgs.nixlore.dev>
-In-Reply-To: <106756@nixpkgs.nixlore.dev>
-References: <106756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.clldutils: 3.5.4 -> 3.6.0
+Date: Sat, 12 Dec 2020 16:27:01 +0000
+Message-ID: <106757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106756/commits/4abb047ef4c4cf66d7d4cad160d0c903a190079f
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106757
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for building kernels for embedded systems with the
-nixpkgs kernel config tools.
----
- pkgs/os-specific/linux/kernel/generic.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index dd3050a93eef..7aa13550b0a9 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -23,6 +23,9 @@
- , # kernel intermediate config overrides, as a set
-  structuredExtraConfig ? {}
- 
-+, # use default config for nixos kernels (disable for embedded use)
-+  useCommonConfig ? true
-+
- , # The version number used for the module directory
-   modDirVersion ? version
- 
-@@ -159,13 +162,11 @@ let
-       #   check = false;
-       # The result is a set of two attributes
-       moduleStructuredConfig = (lib.evalModules {
--        modules = [
--          module
--          { settings = commonStructuredConfig; _file = "pkgs/os-specific/linux/kernel/common-config.nix"; }
--          { settings = structuredExtraConfig; _file = "structuredExtraConfig"; }
--        ]
--        ++  structuredConfigFromPatches
--        ;
-+        modules =
-+          [module]
-+          ++ lib.optional useCommonConfig { settings = commonStructuredConfig; _file = "pkgs/os-specific/linux/kernel/common-config.nix"; }
-+          ++ [{ settings = structuredExtraConfig; _file = "structuredExtraConfig"; }]
-+          ++  structuredConfigFromPatches;
-       }).config;
- 
-       structuredConfig = moduleStructuredConfig.settings;
+New upstream release
+
+https://github.com/clld/clldutils/blob/master/CHANGES.md#360
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106757
+base-commit: 5c15b688c0197f1053ff68b8cadebfcacea87d3c
