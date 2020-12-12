@@ -1,74 +1,78 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.python-nvd3: init at 0.15.0
-Date: Sat, 12 Dec 2020 00:09:53 +0000
-Message-ID: <106696.patch.10a0ffaf22f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.hdfs: init at 2.5.8
+Date: Sat, 12 Dec 2020 00:09:54 +0000
+Message-ID: <106696.patch.9d14837076c3@nixpkgs.nixlore.dev>
 In-Reply-To: <106696@nixpkgs.nixlore.dev>
 References: <106696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696/commits/10a0ffaf22f13a66b298633837a7f9417847f293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696/commits/9d14837076c33f8cb936fda4f0443e468d031231
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency of apache-airflow
+Dependency of apache-airflow tests.
 ---
- .../python-modules/python-nvd3/default.nix    | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-nvd3/default.nix
+ .../python-modules/hdfs/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hdfs/default.nix
 
-diff --git a/pkgs/development/python-modules/python-nvd3/default.nix b/pkgs/development/python-modules/python-nvd3/default.nix
+diff --git a/pkgs/development/python-modules/hdfs/default.nix b/pkgs/development/python-modules/hdfs/default.nix
 new file mode 100644
-index 000000000000..3b8262cef615
+index 000000000000..02e3672c5ce3
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-nvd3/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/hdfs/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, jinja2
-+, python-slugify
++, fetchFromGitHub
++, docopt
++, requests
 +# Test inputs
 +, pytestCheckHook
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-nvd3";
-+  version = "0.15.0";
++  pname = "hdfs";
++  version = "2.5.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "fbd75ff47e0ef255b4aa4f3a8b10dc8b4024aa5a9a7abed5b2406bd3cb817715";
++  # Some test files missing on PyPi
++  src = fetchFromGitHub {
++    owner = "mtth";
++    repo = "hdfs";
++    rev = version;
++    sha256 = "1ma04i42fn3szlvw9rdijjh697b4apxb3bqsp7z2dm0p98hkg17p";
 +  };
 +
 +  propagatedBuildInputs = [
-+    jinja2
-+    python-slugify
++    docopt
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "nvd3" ];
-+  doCheck = false;  # no tests either in pypi or GitHub repo
++  pythonImportsCheck = [ "hdfs" ];
++  checkInputs = [ pytestCheckHook nose ];
 +
 +  meta = with lib; {
-+    description = "Python NVD3 - Chart Library for d3.js";
-+    homepage = "https://python-nvd3.readthedocs.io/en/latest/";
-+    changelog = "https://github.com/areski/python-nvd3/blob/develop/CHANGELOG.rst";
++    description = "API and command line interface for HDFS";
++    homepage = "https://hdfscli.readthedocs.io/en/latest/";
++    changelog = "https://github.com/mtth/hdfs/blob/master/CHANGES";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ drewrisinger ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4eadd1522f0..932f2a0b74f1 100644
+index 932f2a0b74f1..668724019e72 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6259,6 +6259,8 @@ in {
+@@ -2856,6 +2856,8 @@ in {
  
-   python-nomad = callPackage ../development/python-modules/python-nomad { };
+   hdbscan = callPackage ../development/python-modules/hdbscan { };
  
-+  python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };
++  hdfs = callPackage ../development/python-modules/hdfs { };
 +
-   python-oauth2 = callPackage ../development/python-modules/python-oauth2 { };
+   hdlparse = callPackage ../development/python-modules/hdlparse { };
  
-   pythonocc-core = toPythonModule (callPackage ../development/python-modules/pythonocc-core {
+   hdmedians = callPackage ../development/python-modules/hdmedians { };
