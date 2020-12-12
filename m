@@ -1,27 +1,29 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.spacy: 2.3.4 -> 2.3.5
-Date: Sat, 12 Dec 2020 17:12:38 +0000
-Message-ID: <106731.rc541674176@nixpkgs.nixlore.dev>
-In-Reply-To: <106731.patch.57f858d61e65@nixpkgs.nixlore.dev>
-References: <106731@nixpkgs.nixlore.dev> <106731.patch.57f858d61e65@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2020 17:13:45 +0000
+Message-ID: <106731.r550846220@nixpkgs.nixlore.dev>
+In-Reply-To: <106731@nixpkgs.nixlore.dev>
+References: <106731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106731#discussion_r541674176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106731#pullrequestreview-550846220
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-> @@ -56,16 +56,16 @@ buildPythonPackage rec {
-> [...]
-> -      --replace "thinc==7.4.1" "thinc>=7.4.1,<8"
-> +      --replace "thinc>=7.4.1,<7.5.0" "thinc>=7.4.1,<8"
->    '';
-> 
->    pythonImportsCheck = [ "spacy" ];
-> 
-> -  passthru.tests = callPackage ./annotation-test {};
-> +  passthru.tests.annotation = callPackage ./annotation-test { };
+Approved.
 
-I don't know what this does, honestly. A comment might be helpful?
+* [x] Diff mostly LGTM. see comments
+* [x] Commits should probably be squashed
+* [x] Builds via ``nix-review`` on x86-64: 
+
+Misspelled packages in the PR title.
+
+```
+https://github.com/NixOS/nixpkgs/pull/106731
+6 packages built:
+python37Packages.spacy python37Packages.textacy python38Packages.spacy python38Packages.textacy python39Packages.spacy python39Packages.textacy
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
