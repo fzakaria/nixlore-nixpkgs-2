@@ -1,40 +1,41 @@
-From: "ajs124" <git@ajs124.de>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cacert: 3.57 -> 3.60
-Date: Sat, 12 Dec 2020 03:25:18 +0000
-Message-ID: <106704.patch.8f356bfa263c@nixpkgs.nixlore.dev>
-In-Reply-To: <106704@nixpkgs.nixlore.dev>
-References: <106704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.haskell-language-server: 027fq67 -> 15hyscf
+Date: Sat, 12 Dec 2020 03:25:50 +0000
+Message-ID: <106705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106704/commits/8f356bfa263c3c53b298e6d64f28b51686293e95
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106705
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/cacert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix the update script to include hls-explicit-imports-plugin and hls-retrie-plugin
 
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 0545c0e5efae..ad8c39831736 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -17,7 +17,7 @@ let
-     sha256 = "1d4q27j1gss0186a5m8bs5dk786w07ccyq0qi6xmd2zr1a8q16wy";
-   };
- 
--  version = "3.57";
-+  version = "3.60";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- in
- 
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/nss-${version}.tar.gz";
--    sha256 = "55a86c01be860381d64bb4e5b94eb198df9b0f098a8af0e58c014df398bdc382";
-+    sha256 = "hKvVV1q4dMU65RG9Rh5dCGjRobOE7kB1MVTN0dWQ/j0=";
-   };
- 
-   outputs = [ "out" "unbundled" ];
+###### Motivation for this change
+
+Not sure if this is an important update or not, but the change to
+update.sh here might save the next person doing it some small amount of
+work.
+
+It should also be possible to drop the brittany fork too as the latest brittany release supports ghc 8.10.2.
+
+update.sh could be improved too, it currently fetches the hls repo 5 times! (otoh, this is computer time and perhaps not worth valuable human time fixing)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106705
+base-commit: 1ebe31237adf66db53432bfa8b0bf77c348294fe
