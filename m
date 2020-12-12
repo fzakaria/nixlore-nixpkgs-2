@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katago: 1.6.1 -> 1.7.0
-Date: Sat, 12 Dec 2020 06:03:40 +0000
-Message-ID: <106709.patch.e8caf17c8c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <106709@nixpkgs.nixlore.dev>
-References: <106709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: 4.8 -> 4.9
+Date: Sat, 12 Dec 2020 06:14:32 +0000
+Message-ID: <106710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106709/commits/e8caf17c8c0bfafc6d31805cb6b8ad7339034758
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106710
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/katago/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://discuss.linuxcontainers.org/t/lxd-4-9-has-been-released/9673
 
-diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
-index 0f9e4b8d67a8..09da9dd3af8f 100644
---- a/pkgs/games/katago/default.nix
-+++ b/pkgs/games/katago/default.nix
-@@ -44,13 +44,13 @@ let
- 
- in env.mkDerivation rec {
-   pname = "katago";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "lightvector";
-     repo = "katago";
-     rev = "v${version}";
--    sha256 = "030ff9prnvpadgcb4x4hx6b6ggg10bwqcj8vd8nwrdz9sjq67yf7";
-+    sha256 = "0anilhg9sw7qcc8fgifdrzlsxb7x7a4gjg6v35psiflk9x1shr22";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106710
+base-commit: c8f26afbbf45fa28fd024bcbfc06a097aca0ea1c
