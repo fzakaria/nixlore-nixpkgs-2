@@ -1,64 +1,30 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.thinc: nixpkgs-fmt
-Date: Sat, 12 Dec 2020 10:27:05 +0000
-Message-ID: <106730.patch.5d6ade75cfad@nixpkgs.nixlore.dev>
-In-Reply-To: <106730@nixpkgs.nixlore.dev>
-References: <106730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gauche:_0.9.9_=E2=86=92_0.9.10?=
+Date: Sat, 12 Dec 2020 10:36:46 +0000
+Message-ID: <106679.rc541550819@nixpkgs.nixlore.dev>
+In-Reply-To: <106679.patch.47de48f60047@nixpkgs.nixlore.dev>
+References: <106679@nixpkgs.nixlore.dev> <106679.patch.47de48f60047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106730/commits/5d6ade75cfad45a37e304915b9face97325ba282
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106679#discussion_r541550819
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/thinc/default.nix          | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/development/interpreters/gauche/default.nix b/pkgs/development/interpreters/gauche/default.nix
+> @@ -1,20 +1,25 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/gauche/Gauche-${version}.tgz";
+> -    sha256 = "1yzpszhw52vkpr65r5d4khf3489mnnvnw58dd2wsvvx7499k5aac";
+> +  src = fetchFromGitHub {
+> +    owner = "shirok";
+> +    repo = pname;
+> +    rev = "release${lib.replaceChars [ "." ] [ "_" ] version}";
+> +    sha256 = "1lnfhywj3p3708qxsjqr6qp0dw68fx5lvj1djbsrd213w59p1v51";
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index ed9beedf95e7..cfc926424605 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -31,20 +31,23 @@ buildPythonPackage rec {
-   };
- 
-   buildInputs = [ cython ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
--    Accelerate CoreFoundation CoreGraphics CoreVideo
-+    Accelerate
-+    CoreFoundation
-+    CoreGraphics
-+    CoreVideo
-   ]);
- 
-   propagatedBuildInputs = [
--   blis
--   catalogue
--   cymem
--   murmurhash
--   numpy
--   plac
--   preshed
--   srsly
--   tqdm
--   wasabi
-+    blis
-+    catalogue
-+    cymem
-+    murmurhash
-+    numpy
-+    plac
-+    preshed
-+    srsly
-+    tqdm
-+    wasabi
-   ] ++ lib.optional (pythonOlder "3.4") pathlib;
- 
- 
-@@ -76,5 +79,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/explosion/thinc";
-     license = licenses.mit;
-     maintainers = with maintainers; [ aborsu danieldk sdll ];
--    };
-+  };
- }
+This checksum is incorrect.
+```
+    sha256 = "0ki1w7sa10ivmg51sqjskby0gsznb0d3738nz80x589033km5hmb";
+```
