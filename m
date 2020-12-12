@@ -1,44 +1,31 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.17.73 -> 1.18.70
-Date: Sat, 12 Dec 2020 07:10:20 +0000
-Message-ID: <106718.patch.41c20408c324@nixpkgs.nixlore.dev>
-In-Reply-To: <106718@nixpkgs.nixlore.dev>
-References: <106718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mp4v2: 4.1.3 -> 4.1.5
+Date: Sat, 12 Dec 2020 07:28:39 +0000
+Message-ID: <106719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106718/commits/41c20408c32418c606c4aa0eefc80a46333b1fc7
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106719
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d76dd8b9daa7..241df5f0a034 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -70,7 +70,6 @@ rpath = lib.makeLibraryPath [
-   libXext
-   libXfixes
-   libXi
--  libxkbcommon
-   libXrandr
-   libXrender
-   libXtst
-@@ -89,11 +88,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.17.73";
-+  version = "1.18.70";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "18bd6kgzfza5r0y2ggfy82pdpnfr2hzgjcfy9vxqq658z7q3jpqy";
-+    sha256 = "08v9r41knmvi3vi27hs8rsjiyrxiidx24zzwz2gbclf4l42sk88j";
-   };
- 
-   dontConfigure = true;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106719
+base-commit: 5c15b688c0197f1053ff68b8cadebfcacea87d3c
