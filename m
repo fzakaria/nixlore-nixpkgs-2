@@ -1,77 +1,34 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tests/containers-custom-pkgs: improve test
-Date: Sat, 12 Dec 2020 17:37:00 +0000
-Message-ID: <106767.patch.34fcfc880bdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos-containers: remove redundant eval-config args
+Date: Sat, 12 Dec 2020 17:37:01 +0000
+Message-ID: <106767.patch.29385f0560ed@nixpkgs.nixlore.dev>
 In-Reply-To: <106767@nixpkgs.nixlore.dev>
 References: <106767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767/commits/34fcfc880bdc3c23c936e7b4d19bd0a93558d8f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767/commits/29385f0560ed3ed350f1af56b1ac3f827887ec56
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix name
-- Remove unneeded leftovers that were copied from containers-hosts.nix
-- Remove redundant 'start_all()'
+The values of these args are identical to the default values defined
+in `eval-config.nix`.
+Note especially that `lib` is not reevaluated.
 ---
- nixos/tests/containers-custom-pkgs.nix | 31 +++++++++-----------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+ nixos/modules/virtualisation/nixos-containers.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/tests/containers-custom-pkgs.nix b/nixos/tests/containers-custom-pkgs.nix
-index 397a4a905e6d..47509892e52e 100644
---- a/nixos/tests/containers-custom-pkgs.nix
-+++ b/nixos/tests/containers-custom-pkgs.nix
-@@ -1,5 +1,3 @@
--# Test for NixOS' container support.
--
- import ./make-test-python.nix ({ pkgs, lib, ...} : let
- 
-   customPkgs = pkgs // {
-@@ -9,34 +7,27 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : let
-   };
- 
- in {
--  name = "containers-hosts";
-+  name = "containers-custom-pkgs";
-   meta = with lib.maintainers; {
-     maintainers = [ adisbladis ];
-   };
- 
--  machine =
--    { ... }:
--    {
--      virtualisation.memorySize = 256;
--      virtualisation.vlans = [];
--
--      containers.simple = {
--        autoStart = true;
--        pkgs = customPkgs;
--        config = {pkgs, config, ... }: {
--          environment.systemPackages = [
--            pkgs.hello
--          ];
--        };
-+  machine = { ... }: {
-+    containers.test = {
-+      autoStart = true;
-+      pkgs = customPkgs;
-+      config = {pkgs, config, ... }: {
-+        environment.systemPackages = [
-+          pkgs.hello
-+        ];
-       };
--
-     };
-+  };
- 
-   testScript = ''
--    start_all()
-     machine.wait_for_unit("default.target")
-     machine.succeed(
--        "test $(nixos-container run simple -- readlink -f /run/current-system/sw/bin/hello) = ${customPkgs.hello}/bin/hello"
-+        "test $(nixos-container run test -- readlink -f /run/current-system/sw/bin/hello) = ${customPkgs.hello}/bin/hello"
-     )
-   '';
- })
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 26398afb3cf5..df9031c7e9ec 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -476,8 +476,6 @@ in
+                 merge = loc: defs: (import (confPkgs.path + "/nixos/lib/eval-config.nix") {
+                   inherit system;
+                   pkgs = confPkgs;
+-                  baseModules = import (confPkgs.path + "/nixos/modules/module-list.nix");
+-                  inherit (confPkgs) lib;
+                   modules =
+                     let
+                       extraConfig = {
