@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kodi cannot be built with enableControllers
-Date: Sat, 12 Dec 2020 05:39:30 +0000
-Message-ID: <90235.c743707666@nixpkgs.nixlore.dev>
-In-Reply-To: <90235@nixpkgs.nixlore.dev>
-References: <90235@nixpkgs.nixlore.dev>
+Subject: Re: Package request: itch.io app
+Date: Sat, 12 Dec 2020 05:39:31 +0000
+Message-ID: <90233.c743707668@nixpkgs.nixlore.dev>
+In-Reply-To: <90233@nixpkgs.nixlore.dev>
+References: <90233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90235#issuecomment-743707666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90233#issuecomment-743707668
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
