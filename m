@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.brotli{,brotli-streams}: unbreak
-Date: Sat, 12 Dec 2020 14:44:57 +0000
-Message-ID: <106667.c743766273@nixpkgs.nixlore.dev>
-In-Reply-To: <106667@nixpkgs.nixlore.dev>
-References: <106667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.6.1 -> 1.7.0
+Date: Sat, 12 Dec 2020 14:50:05 +0000
+Message-ID: <106709.c743766904@nixpkgs.nixlore.dev>
+In-Reply-To: <106709@nixpkgs.nixlore.dev>
+References: <106709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106667#issuecomment-743766273
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106709#issuecomment-743766904
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ohh, I guess I was too impatient :(
+I have not sent a PR on this version due to a bug with invalid memory access in the latest version that I was expecting to be fixed before an upcoming distributed run began.
