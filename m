@@ -1,38 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kapp: 0.34.0 -> 0.35.0
-Date: Sat, 12 Dec 2020 17:37:37 +0000
-Message-ID: <106768.patch.6eca0cb40b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <106768@nixpkgs.nixlore.dev>
-References: <106768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow_2: relax h5py dependency
+Date: Sat, 12 Dec 2020 17:54:12 +0000
+Message-ID: <106769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106768/commits/6eca0cb40b5bfeef22be74fda649e10f315d2660
-X-GitHub-Login: brhoades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106769
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/kapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/kapp/default.nix b/pkgs/tools/networking/kapp/default.nix
-index 8c7ca3042fe7..130763385291 100644
---- a/pkgs/tools/networking/kapp/default.nix
-+++ b/pkgs/tools/networking/kapp/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "kapp";
--  version = "0.34.0";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "carvel-kapp";
-     rev = "v${version}";
--    sha256 = "145909cbq4yb25r6ccpdhzfwk60q5g2hw6qdp2h6ja1ckrnvffld";
-+    sha256 = "1i4hpqpbwqb0yg3rx4z733zfslq3svmahfr39ss1ydylsipl02mg";
-   };
- 
-   vendorSha256 = null;
+Relaxes the h5py dependency pin to fix the build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106769
+base-commit: 95042a58fba9a1471da344bdbb7ce377d2b4205a
