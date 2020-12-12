@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: Disable trackerSupport for it's gtk3
-Date: Sat, 12 Dec 2020 12:39:26 +0000
-Message-ID: <106740.c743750082@nixpkgs.nixlore.dev>
-In-Reply-To: <106740@nixpkgs.nixlore.dev>
-References: <106740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Haskell shell completion
+Date: Sat, 12 Dec 2020 12:40:15 +0000
+Message-ID: <106591.r550716676@nixpkgs.nixlore.dev>
+In-Reply-To: <106591@nixpkgs.nixlore.dev>
+References: <106591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106740#issuecomment-743750082
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591#pullrequestreview-550716676
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now when I think about it, this might fix the issue because mailspring is compiled upstream without tracker support..
+Approved.
+
+nice!
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
