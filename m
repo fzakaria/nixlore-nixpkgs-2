@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11.vulkan_beta: 450.56.11 -> 455.46.01
-Date: Sat, 12 Dec 2020 02:27:38 +0000
-Message-ID: <104455.c743676172@nixpkgs.nixlore.dev>
-In-Reply-To: <104455@nixpkgs.nixlore.dev>
-References: <104455@nixpkgs.nixlore.dev>
+Subject: Re: ssh-copy-id: misplaced subshell closing parenthesis leads to misparsed heredoc
+Date: Sat, 12 Dec 2020 04:17:38 +0000
+Message-ID: <104223.c743699208@nixpkgs.nixlore.dev>
+In-Reply-To: <104223@nixpkgs.nixlore.dev>
+References: <104223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104455#issuecomment-743676172
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104223#issuecomment-743699208
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to merge this please?
+Closing as this appears to have been fixed with https://github.com/NixOS/nixpkgs/pull/104254 and backported to 20.09 in https://github.com/NixOS/nixpkgs/pull/106019, please comment if something is still missing.
