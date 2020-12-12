@@ -1,84 +1,118 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] merkaator: unstable-2019-11-12 -> 0.18.4
-Date: Sat, 12 Dec 2020 12:50:03 +0000
-Message-ID: <106742.patch.bc797e287ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] seafile-shared,seafile-client: 7.0.9 -> 8.0.1
+Date: Sat, 12 Dec 2020 12:50:04 +0000
+Message-ID: <106742.patch.16ec307c2177@nixpkgs.nixlore.dev>
 In-Reply-To: <106742@nixpkgs.nixlore.dev>
 References: <106742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742/commits/bc797e287ab67e1bb11839330aab8327cae85cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742/commits/16ec307c2177812be2b74ca23361bebb39372fe6
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows to migrate the dependencies to python3 and qt5.15
 ---
- pkgs/applications/misc/merkaartor/default.nix | 28 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 16 insertions(+), 15 deletions(-)
+ .../networking/seafile-client/default.nix     |  6 ++--
+ pkgs/misc/seafile-shared/default.nix          | 34 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 29 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/misc/merkaartor/default.nix b/pkgs/applications/misc/merkaartor/default.nix
-index 79ee45b4c1c4..e73805f67b3a 100644
---- a/pkgs/applications/misc/merkaartor/default.nix
-+++ b/pkgs/applications/misc/merkaartor/default.nix
-@@ -1,18 +1,25 @@
--{ stdenv, fetchFromGitHub, makeWrapper, qmake, pkgconfig, boost, gdal, proj
--, qtbase, qtsvg, qtwebview, qtwebkit }:
-+{ mkDerivation, lib, fetchFromGitHub, qmake, pkgconfig, fetchpatch
-+, boost, gdal, proj, qtbase, qtsvg, qtwebview, qtwebkit }:
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 83f15b54fa76..fb0c0a18ac5f 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -4,13 +4,13 @@
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "merkaartor";
--  version = "unstable-2019-11-12";
-+  version = "0.18.4";
+ mkDerivation rec {
+   pname = "seafile-client";
+-  version = "7.0.10";
++  version = "8.0.1";
  
    src = fetchFromGitHub {
-     owner = "openstreetmap";
-     repo = "merkaartor";
--    rev = "29b3388680a03f1daac0037a2b504ea710da879a";
--    sha256 = "0h3d3srzl06p2ajq911j05zr4vkl88qij18plydx45yqmvyvh0xz";
-+    rev = version;
-+    sha256 = "vwO4/a7YF9KbpxcFGTFCdG6SfwEyhISlEtcA+rMebUA=";
+     owner = "haiwen";
+     repo = "seafile-client";
+-    rev = "v${version}";
+-    sha256 = "082v1qbysrqb7m0lk56fpx8n403fjxbvbj0svm4mkjl6mzs2cv22";
++    rev = "b4b944921c7efef13a93d693c45c997943899dec";
++    sha256 = "2vV+6ZXjVg81JVLfWeD0UK+RdmpBxBU2Ozx790WFSyw=";
    };
  
--  nativeBuildInputs = [ makeWrapper qmake pkgconfig ];
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/openstreetmap/merkaartor/commit/e72553a7ea2c7ba0634cc3afcd27a9f7cfef089c.patch";
-+      sha256 = "NAisplnS3xHSlRpX+fH15NpbaD+uM57OCsTYGKlIR7U=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ qmake pkgconfig ];
+   nativeBuildInputs = [ pkgconfig cmake ];
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index 385f2f3cc133..0d911cd35c1e 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
+@@ -1,22 +1,38 @@
+-{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, vala, python2, curl, libevent, glib, libsearpc, sqlite, intltool, fuse, libuuid }:
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, ccnet
++, curl
++, fuse
++, glib
++, intltool
++, libevent
++, libsearpc
++, libuuid
++, pkg-config
++, python3
++, sqlite
++, vala
++, which
++}:
  
-   buildInputs = [ boost gdal proj qtbase qtsvg qtwebview qtwebkit ];
+ stdenv.mkDerivation rec {
+   pname = "seafile-shared";
+-  version = "7.0.10";
++  version = "8.0.1";
  
-@@ -20,12 +27,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile";
+-    rev = "v${version}";
+-    sha256 = "0b3297cbagi9x8dnw2gjifmb8dk6vyhg6vfrfsanm1wyx8pgw2jg";
++    rev = "d34499a2aafa024623a4210fe7f663cef13fe9a6";
++    sha256 = "VKoGr3CTDFg3Q0X+MTlwa4BbfLB+28FeTyTJRCq37RA=";
+   };
  
-   NIX_CFLAGS_COMPILE = "-DACCEPT_USE_OF_DEPRECATED_PROJ_API_H";
+   nativeBuildInputs = [
+     autoreconfHook
+     vala
+-    pkgconfig
+-    python2
+-    python2.pkgs.wrapPython
++    pkg-config
++    python3
++    python3.pkgs.wrapPython
+   ];
  
--  postInstall = ''
--    wrapProgram $out/bin/merkaartor \
--      --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms
--  '';
--
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "OpenStreetMap editor";
-     homepage = "http://merkaartor.be/";
-     license = licenses.gpl2Plus;
+   buildInputs = [
+@@ -30,10 +46,10 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--disable-server"
+     "--disable-console"
++    "--with-python3"
+   ];
+ 
+-  pythonPath = with python2.pkgs; [
+-    future
++  pythonPath = with python3.pkgs; [
+     libsearpc
+   ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13b9b68b091a..8cf7279fbdd4 100644
+index 8cf7279fbdd4..e53ffce6060d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22946,8 +22946,7 @@ in
+@@ -24155,7 +24155,7 @@ in
  
-   mercurialFull = appendToName "full" (pkgs.mercurial.override { guiSupport = true; });
+   scribusUnstable = libsForQt5.callPackage ../applications/office/scribus/unstable.nix { };
  
--  # Needs qtwebkit which is broken on qt5.15
--  merkaartor = libsForQt514.callPackage ../applications/misc/merkaartor { };
-+  merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
+-  seafile-client = libsForQt514.callPackage ../applications/networking/seafile-client { };
++  seafile-client = libsForQt5.callPackage ../applications/networking/seafile-client { };
  
-   meshlab = libsForQt5.callPackage ../applications/graphics/meshlab { };
+   sent = callPackage ../applications/misc/sent { };
  
