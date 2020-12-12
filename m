@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatically package all programs from elementary AppCenter
-Date: Sat, 12 Dec 2020 05:39:28 +0000
-Message-ID: <90244.c743707658@nixpkgs.nixlore.dev>
-In-Reply-To: <90244@nixpkgs.nixlore.dev>
-References: <90244@nixpkgs.nixlore.dev>
+Subject: Re: Kodi cannot be built with enableControllers
+Date: Sat, 12 Dec 2020 05:39:30 +0000
+Message-ID: <90235.c743707666@nixpkgs.nixlore.dev>
+In-Reply-To: <90235@nixpkgs.nixlore.dev>
+References: <90235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90244#issuecomment-743707658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90235#issuecomment-743707666
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
