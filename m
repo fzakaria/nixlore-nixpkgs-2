@@ -1,10 +1,12 @@
-From: "terinjokes" <terinjokes@users.noreply.github.com>
+From: "Terin Stock" <terinjokes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dockerTools: normalize arch to GOARCH
-Date: Sat, 12 Dec 2020 03:11:04 +0000
-Message-ID: <106703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dockerTools: normalize arch to GOARCH
+Date: Sat, 12 Dec 2020 03:11:05 +0000
+Message-ID: <106703.patch.8f66dc94a751@nixpkgs.nixlore.dev>
+In-Reply-To: <106703@nixpkgs.nixlore.dev>
+References: <106703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106703/commits/8f66dc94a751bf212c8e6541796025bfeabb87dd
 X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,24 +20,47 @@ This changeset updates the implimentation of getArch in dockerTools to
 return GOARCH values, to satisfy Docker.
 
 Fixes: #106695
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-   - [x] Tested by loading cross-compiled image on arm64 and verifying execution without warnings
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106703
-base-commit: 12f367b51cafa511161b1af76f9ccc47c2dde6cb
+ nixos/tests/docker-tools.nix          |  2 +-
+ pkgs/build-support/docker/default.nix | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 3d1e39a379c1..8402ba68b720 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -245,7 +245,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+                 "docker inspect ${pkgs.dockerTools.examples.cross.imageName} "
+                 + "| ${pkgs.jq}/bin/jq -r .[].Architecture"
+             ).strip()
+-            == "${if pkgs.system == "aarch64-linux" then "amd64" else "arm64v8"}"
++            == "${if pkgs.system == "aarch64-linux" then "amd64" else "arm64"}"
+         )
+   '';
+ })
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index b30ac5c77655..93c32c68a962 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -58,15 +58,15 @@ let
+     done;
+   '';
+ 
+-  # Map nixpkgs architecture to Docker notation
+-  # Reference: https://github.com/docker-library/official-images#architectures-other-than-amd64
++  # Map nixpkgs architecture to OCI recomendation
++  # Reference: https://github.com/opencontainers/image-spec/blob/master/config.md#properties
+   getArch = nixSystem: {
+-    aarch64-linux = "arm64v8";
+-    armv7l-linux = "arm32v7";
++    aarch64-linux = "arm64";
++    armv7l-linux = "arm";
+     x86_64-linux = "amd64";
+     powerpc64le-linux = "ppc64le";
+-    i686-linux = "i386";
+-  }.${nixSystem} or "Can't map Nix system ${nixSystem} to Docker architecture notation. Please check that your input and your requested build are correct or update the mapping in Nixpkgs.";
++    i686-linux = "386";
++  }.${nixSystem} or "Can't map Nix system ${nixSystem} to Docker architecture. Please check that your input and your requested build are correct or update the mapping in Nixpkgs.";
+ 
+ in
+ rec {
