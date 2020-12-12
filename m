@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdm: The Dark Mod fails to start on NixOS 20.09
-Date: Fri, 11 Dec 2020 20:04:01 +0000
-Message-ID: <98936.closed.1607717041@nixpkgs.nixlore.dev>
-In-Reply-To: <98936@nixpkgs.nixlore.dev>
-References: <98936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: re-enable `nixpkgs` option
+Date: Sat, 12 Dec 2020 00:27:39 +0000
+Message-ID: <98655.c743506602@nixpkgs.nixlore.dev>
+In-Reply-To: <98655@nixpkgs.nixlore.dev>
+References: <98655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98936
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98655#issuecomment-743506602
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/20-09-unable-to-use-overlay-in-containers/10442/2
