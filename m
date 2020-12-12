@@ -1,37 +1,49 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: add host platform to --target when building cross-compiler
-Date: Sat, 12 Dec 2020 20:31:50 +0000
-Message-ID: <106790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: add host platform to --target when building cross-compiler
+Date: Sat, 12 Dec 2020 20:31:51 +0000
+Message-ID: <106790.patch.5a923e552cba@nixpkgs.nixlore.dev>
+In-Reply-To: <106790@nixpkgs.nixlore.dev>
+References: <106790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106790/commits/5a923e552cba2bb56fca22ee6c01482635c5b908
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As of 1.48, std is only built for platforms in `--target`. If the host platform is not included, the resulting rustc can't compile `build.rs` scripts.
-
-Fixes #106712
-
-cc @Ericson2314 @petabyteboy
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As of 1.48, std is only built for platforms in --target. If the host platform is
+not included, the resulting rustc can't compile build.rs scripts.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106790
-base-commit: 3043fe5b849c48cf242ec59d1ee1cf0778a107e8
+ pkgs/development/compilers/rust/rustc.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index dab1f2a6bd81..a290eb11755f 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -11,7 +11,7 @@
+ }:
+ 
+ let
+-  inherit (stdenv.lib) optionals optional optionalString;
++  inherit (stdenv.lib) optionals optional optionalString concatStringsSep;
+   inherit (darwin.apple_sdk.frameworks) Security;
+ 
+   llvmSharedForBuild = pkgsBuildBuild.llvm_10.override { enableSharedLibraries = true; };
+@@ -72,7 +72,14 @@ in stdenv.mkDerivation rec {
+     "--enable-vendor"
+     "--build=${rust.toRustTargetSpec stdenv.buildPlatform}"
+     "--host=${rust.toRustTargetSpec stdenv.hostPlatform}"
+-    "--target=${rust.toRustTargetSpec stdenv.targetPlatform}"
++    # std is built for all platforms in --target. When building a cross-compiler
++    # we need to add the host platform as well so rustc can compile build.rs
++    # scripts.
++    "--target=${concatStringsSep "," ([
++      (rust.toRustTargetSpec stdenv.targetPlatform)
++    ] ++ optionals (stdenv.hostPlatform != stdenv.targetPlatform) [
++      (rust.toRustTargetSpec stdenv.hostPlatform)
++    ])}"
+ 
+     "${setBuild}.cc=${ccForBuild}"
+     "${setHost}.cc=${ccForHost}"
