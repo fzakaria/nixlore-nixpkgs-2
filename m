@@ -1,22 +1,16 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog: 3.3.9 -> 4.0.1
-Date: Fri, 11 Dec 2020 20:59:01 +0000
-Message-ID: <105645.c743424125@nixpkgs.nixlore.dev>
-In-Reply-To: <105645@nixpkgs.nixlore.dev>
-References: <105645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-upstream: init at 0.1.5
+Date: Sat, 12 Dec 2020 00:57:55 +0000
+Message-ID: <105674.c743549181@nixpkgs.nixlore.dev>
+In-Reply-To: <105674@nixpkgs.nixlore.dev>
+References: <105674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105645#issuecomment-743424125
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105674#issuecomment-743549181
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> 
-> > Does `graylog` intend to keep 3.x active for a noticeable amount of time? If that's the case we could rename `graylog` to `graylog_3` and add 4.x if people are interested.
-> 
-> I am still waiting for a response on that topic from Graylog. I will ask them again with the via another channel and let you know what they say.
-
-Unfortunately I did not get any response from the folks at Graylog as of now. 
-I would operate under the assumption that Graylog 3 is "dead" as they are aggresively pushing v4 wherever possible.
+I think having this preinstalled for now is great.
+Definitely something that upstream (no pun intended) should expose to packagers to tweak to their liking I'd say. But in my opinion that can wait.
