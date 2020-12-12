@@ -1,15 +1,27 @@
-From: "flisk" <flisk@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam games fail to start with "Couldn't find matching GLX visual"
-Date: Sat, 12 Dec 2020 14:46:15 +0000
-Message-ID: <106503.c743766427@nixpkgs.nixlore.dev>
-In-Reply-To: <106503@nixpkgs.nixlore.dev>
-References: <106503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
+Date: Sat, 12 Dec 2020 16:01:11 +0000
+Message-ID: <106465.rc541637635@nixpkgs.nixlore.dev>
+In-Reply-To: <106465.rc539584007@nixpkgs.nixlore.dev>
+References: <106465@nixpkgs.nixlore.dev> <106465.rc539584007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106503#issuecomment-743766427
-X-GitHub-Login: flisk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r541637635
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't seen this issue occur with any games other than TF2 personally, but since that doesn't seem to apply for everyone, I've changed the title accordingly.
+> diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    rev = "c14a6ad1d2b62f8d297bc4cfbcb1dcea4d99112f";
+> +    sha256 = "1zkc3vk1j31n2zs5ammzv23dah7x163gfrzz222ynbkvsccrhzrk";
+> +  };
+> +
+> +  nativeBuildInputs = [ qmake ];
+> +
+> +  buildInputs = [ openconnect
+> +                  qtwebsockets qtwebengine ];
+
+It's on the `globalprotect-vpn-formatting` branch as https://github.com/jerith666/nixpkgs/commit/85ee6e0c667bcbcba33ad29648be1b940879b9ca.
