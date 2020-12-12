@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Haskell shell completion
-Date: Sat, 12 Dec 2020 19:40:58 +0000
-Message-ID: <106591.c743805828@nixpkgs.nixlore.dev>
-In-Reply-To: <106591@nixpkgs.nixlore.dev>
-References: <106591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mpd: conditionally provision required directories with StateDirectory
+Date: Sat, 12 Dec 2020 19:48:55 +0000
+Message-ID: <106697.merged.1607802535@nixpkgs.nixlore.dev>
+In-Reply-To: <106697@nixpkgs.nixlore.dev>
+References: <106697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106591#issuecomment-743805828
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106697
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> to migrate all those overrides into nixpkgs and having tooling that can generate derivations will taking overrides defined in nixpkgs into account.
-
-This sounds exactly like how I expected it to work. :+1:
+Merged into master as ce0fdd4dc0c1191fa1a1be47ae9945638ce72849.
