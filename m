@@ -1,15 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.zigpy: 0.26.0 -> 0.28.2, python3Packages.aiosqlite: 0.12.0 -> 0.16.0, python3Packages.zha-quirks: 0.0.47 -> 0.0.48, fix tests
-Date: Sat, 12 Dec 2020 18:59:51 +0000
-Message-ID: <106778.c743800538@nixpkgs.nixlore.dev>
-In-Reply-To: <106778@nixpkgs.nixlore.dev>
-References: <106778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict: 2020-05-27 -> 2020-12-09
+Date: Sat, 12 Dec 2020 19:17:38 +0000
+Message-ID: <106774.merged.1607800658@nixpkgs.nixlore.dev>
+In-Reply-To: <106774@nixpkgs.nixlore.dev>
+References: <106774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778#issuecomment-743800538
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106774
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zha-quirks is also broken again, let me fix that first.
+Merged into master as 6e7cc1a1d409caacded5110d2af8aee9c43bf86d.
