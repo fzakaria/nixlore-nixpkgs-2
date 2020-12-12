@@ -1,72 +1,31 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "anhdle14" <anhdle14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.zha-quirks: 0.0.47 -> 0.0.48, fix tests
-Date: Sat, 12 Dec 2020 18:55:22 +0000
-Message-ID: <106778.patch.173938a4ebfd@nixpkgs.nixlore.dev>
-In-Reply-To: <106778@nixpkgs.nixlore.dev>
-References: <106778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tfsec: 0.27.0 -> 0.36.10
+Date: Sat, 12 Dec 2020 18:55:33 +0000
+Message-ID: <106779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778/commits/173938a4ebfdfeadc4dde1871954c8a09fd8212e
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106779
+X-GitHub-Login: anhdle14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/zha-quirks/default.nix     | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 0c6ac7dbf499..f9dd16a90899 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -1,24 +1,39 @@
--{ lib, buildPythonPackage, fetchPypi
--, aiohttp, zigpy, conftest, asynctest
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, aiohttp
-+, zigpy
-+, conftest
-+, asynctest
- , pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.47";
-+  version = "0.0.48";
- 
--  propagatedBuildInputs = [ aiohttp zigpy ];
--  checkInputs = [ pytestCheckHook conftest asynctest ];
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "bf7dbd5d1c1a3849b059e62afcef248b6955f5ceef78f87201ae2fc8420738de";
-+  src = fetchFromGitHub {
-+    owner = "zigpy";
-+    repo = "zha-device-handlers";
-+    rev = version;
-+    sha256 = "KyTttpD3i2Y+mAGMtjCDKhwoBuDTpnuPyOP6sLmbCis=";
-   };
- 
-+  propagatedBuildInputs = [
-+    aiohttp
-+    zigpy
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    conftest
-+    asynctest
-+  ];
-+
-   meta = with lib; {
-     description = "ZHA Device Handlers are custom quirks implementations for Zigpy";
-     homepage = "https://github.com/dmulcahey/zha-device-handlers";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ etu ];
-+    maintainers = with maintainers; [ etu mvnetbiz ];
-     platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106779
+base-commit: 0cb7962a12b68f094d25aeb1fc24bc0f32ceeb7c
