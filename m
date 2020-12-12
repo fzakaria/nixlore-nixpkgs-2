@@ -1,32 +1,31 @@
-From: "TimPut" <TimPut@users.noreply.github.com>
+From: "timput" <tim@timput.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kstars: qt5.14 -> qt5
-Date: Sat, 12 Dec 2020 18:52:49 +0000
-Message-ID: <106777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kstars: qt5.14 -> qt5
+Date: Sat, 12 Dec 2020 18:52:50 +0000
+Message-ID: <106777.patch.f5005f868224@nixpkgs.nixlore.dev>
+In-Reply-To: <106777@nixpkgs.nixlore.dev>
+References: <106777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106777/commits/f5005f86822431099583a4bca9e1f36b09d624bd
 X-GitHub-Login: TimPut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unpins dependency from qt5.14 to generic qt5 as per #104474
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106777
-base-commit: 5a4107057a837b6dd2ed9a65a82c4d903337796e
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e9cfe3dfaa4..b7661a9b303e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5126,7 +5126,7 @@ in
+ 
+   ksmoothdock = libsForQt514.callPackage ../applications/misc/ksmoothdock { };
+ 
+-  kstars = libsForQt514.callPackage ../applications/science/astronomy/kstars { };
++  kstars = libsForQt5.callPackage ../applications/science/astronomy/kstars { };
+ 
+   kytea = callPackage ../tools/text/kytea { };
+ 
