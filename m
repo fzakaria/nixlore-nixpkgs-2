@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Sat, 12 Dec 2020 14:46:38 +0000
-Message-ID: <104658.c743766472@nixpkgs.nixlore.dev>
-In-Reply-To: <104658@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
+Date: Sat, 12 Dec 2020 15:20:42 +0000
+Message-ID: <104679.c743770978@nixpkgs.nixlore.dev>
+In-Reply-To: <104679@nixpkgs.nixlore.dev>
+References: <104679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#issuecomment-743766472
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-743770978
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks, 老k
+Yes, the builders should be working again, running an older kernel. Is the capacity still lower than before?
