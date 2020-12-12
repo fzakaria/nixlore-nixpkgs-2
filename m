@@ -1,33 +1,59 @@
-From: "SebastienWae" <SebastienWae@users.noreply.github.com>
+From: "Sebastien Waegeneire" <sebastien@waegeneire.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] broadcom: fix build 5.9
-Date: Sat, 12 Dec 2020 16:40:06 +0000
-Message-ID: <106760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] broadcom: fix build 5.9
+Date: Sat, 12 Dec 2020 16:40:07 +0000
+Message-ID: <106760.patch.c8dc527c8fad@nixpkgs.nixlore.dev>
+In-Reply-To: <106760@nixpkgs.nixlore.dev>
+References: <106760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106760/commits/c8dc527c8fad2ea66020c67c549203e61c4f9067
 X-GitHub-Login: SebastienWae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Patch to fix the build error for the 5.9 Linux kernel.
-Related to [github:nixos/nixpkgs#101040](https://github.com/NixOS/nixpkgs/issues/101040)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106760
-base-commit: f71e439688e4c4b231e0f419f81df6610fdaa231
+ .../linux/broadcom-sta/default.nix            |  2 ++
+ .../linux/broadcom-sta/linux-5.9.patch        | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/broadcom-sta/linux-5.9.patch
+
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index ecaa3896044d..0e8ba0e1a6b2 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -37,6 +37,8 @@ stdenv.mkDerivation {
+     ./linux-5.1.patch
+     # source: https://salsa.debian.org/Herrie82-guest/broadcom-sta/-/commit/247307926e5540ad574a17c062c8da76990d056f
+     ./linux-5.6.patch
++    # source: https://bugs.archlinux.org/task/68030
++    ./linux-5.9.patch
+     ./null-pointer-fix.patch
+     ./gcc.patch
+   ];
+diff --git a/pkgs/os-specific/linux/broadcom-sta/linux-5.9.patch b/pkgs/os-specific/linux/broadcom-sta/linux-5.9.patch
+new file mode 100644
+index 000000000000..bcf96ffba1ea
+--- /dev/null
++++ b/pkgs/os-specific/linux/broadcom-sta/linux-5.9.patch
+@@ -0,0 +1,19 @@
++diff --git a/src/wl/sys/wl_linux.c b/src/wl/sys/wl_linux.c
++index 0d05100..7a972b9 100644
++--- a/src/wl/sys/wl_linux.c
+++++ b/src/wl/sys/wl_linux.c
++@@ -1643,8 +1643,13 @@ wl_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
++ 		goto done2;
++ 	}
++ 
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 9, 0)
+++if (uaccess_kernel())
+++  buf = ioc.buf;
+++#else
++ 	if (segment_eq(get_fs(), KERNEL_DS))
++ 		buf = ioc.buf;
+++#endif
++ 
++ 	else if (ioc.buf) {
++ 		if (!(buf = (void *) MALLOC(wl->osh, MAX(ioc.len, WLC_IOCTL_MAXLEN)))) {
++
