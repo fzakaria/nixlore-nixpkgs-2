@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] milkytracker: 1.02.00 -> 1.03.00
-Date: Sat, 12 Dec 2020 14:33:47 +0000
-Message-ID: <106748.patch.fee2ce181d82@nixpkgs.nixlore.dev>
-In-Reply-To: <106748@nixpkgs.nixlore.dev>
-References: <106748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki-bin: init at 2.1.36
+Date: Sat, 12 Dec 2020 14:36:07 +0000
+Message-ID: <106638.rc541587523@nixpkgs.nixlore.dev>
+In-Reply-To: <106638.rc541577024@nixpkgs.nixlore.dev>
+References: <106638@nixpkgs.nixlore.dev> <106638.rc541577024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106748/commits/fee2ce181d828301dc9e3a4a2e704370cf88b4e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#discussion_r541587523
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/milkytracker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    sha256 = "1i6iidm5h8r9g801mvqxi2av03qdw3lr28056fv5ixnb5dq2wqim";
+> +  };
+> +
+> +  meta = with lib; {
+> +    inherit (anki.meta) license homepage description longDescription;
+> +    name = "anki-bin";
+> +    inherit version; # FIXME buildFHSUserEnv doesn't take a version argument
+> +    platforms = with platforms; linux ++ darwin;
 
-diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
-index 405787e88714..5a76e55d667f 100644
---- a/pkgs/applications/audio/milkytracker/default.nix
-+++ b/pkgs/applications/audio/milkytracker/default.nix
-@@ -2,14 +2,14 @@
- , SDL2, alsaLib, libjack2, lhasa, perl, rtmidi, zlib, zziplib }:
- 
- stdenv.mkDerivation rec {
--  version = "1.02.00";
-+  version = "1.03.00";
-   pname = "milkytracker";
- 
-   src = fetchFromGitHub {
-     owner  = "milkytracker";
-     repo   = "MilkyTracker";
-     rev    = "v${version}";
--    sha256 = "05a6d7l98k9i82dwrgi855dnccm3f2lkb144gi244vhk1156n0ca";
-+    sha256 = "025fj34gq2kmkpwcswcyx7wdxb89vm944dh685zi4bxx0hz16vvk";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
+I think it would be better to just declare `meta.platforms = [ "x86_64-linux" "x86_64-darwin" ];` - platforms are strings.
