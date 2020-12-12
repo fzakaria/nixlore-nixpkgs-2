@@ -1,118 +1,73 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] seafile-shared,seafile-client: 7.0.9 -> 8.0.1
-Date: Sat, 12 Dec 2020 12:50:04 +0000
-Message-ID: <106742.patch.16ec307c2177@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] solarus,solarus-quest-editor: migrate to Qt5.15
+Date: Sat, 12 Dec 2020 12:50:05 +0000
+Message-ID: <106742.patch.7aaadab55cee@nixpkgs.nixlore.dev>
 In-Reply-To: <106742@nixpkgs.nixlore.dev>
 References: <106742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742/commits/16ec307c2177812be2b74ca23361bebb39372fe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742/commits/7aaadab55cee03a7e25e70238dfb503e77dcd156
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to migrate the dependencies to python3 and qt5.15
 ---
- .../networking/seafile-client/default.nix     |  6 ++--
- pkgs/misc/seafile-shared/default.nix          | 34 ++++++++++++++-----
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 29 insertions(+), 13 deletions(-)
+ .../tools/solarus-quest-editor/default.nix    | 19 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  4 ++--
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 83f15b54fa76..fb0c0a18ac5f 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
+index d44622e7e595..8b0518f09ebf 100644
+--- a/pkgs/development/tools/solarus-quest-editor/default.nix
++++ b/pkgs/development/tools/solarus-quest-editor/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, mkDerivation, fetchFromGitLab, cmake, luajit,
+-  SDL2, SDL2_image, SDL2_ttf, physfs,
+-  openal, libmodplug, libvorbis, solarus,
+-  qtbase, qttools, glm }:
++{ lib, mkDerivation, fetchFromGitLab, cmake, luajit
++, SDL2, SDL2_image, SDL2_ttf, physfs, fetchpatch
++, openal, libmodplug, libvorbis, solarus
++, qtbase, qttools, glm }:
  
  mkDerivation rec {
-   pname = "seafile-client";
--  version = "7.0.10";
-+  version = "8.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-client";
--    rev = "v${version}";
--    sha256 = "082v1qbysrqb7m0lk56fpx8n403fjxbvbj0svm4mkjl6mzs2cv22";
-+    rev = "b4b944921c7efef13a93d693c45c997943899dec";
-+    sha256 = "2vV+6ZXjVg81JVLfWeD0UK+RdmpBxBU2Ozx790WFSyw=";
+   pname = "solarus-quest-editor";
+@@ -13,7 +13,14 @@ mkDerivation rec {
+     rev = "v${version}";
+     sha256 = "1qbc2j9kalk7xqk9j27s7wnm5zawiyjs47xqkqphw683idmzmjzn";
    };
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
-diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-index 385f2f3cc133..0d911cd35c1e 100644
---- a/pkgs/misc/seafile-shared/default.nix
-+++ b/pkgs/misc/seafile-shared/default.nix
-@@ -1,22 +1,38 @@
--{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, vala, python2, curl, libevent, glib, libsearpc, sqlite, intltool, fuse, libuuid }:
-+{ stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, ccnet
-+, curl
-+, fuse
-+, glib
-+, intltool
-+, libevent
-+, libsearpc
-+, libuuid
-+, pkg-config
-+, python3
-+, sqlite
-+, vala
-+, which
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "seafile-shared";
--  version = "7.0.10";
-+  version = "8.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile";
--    rev = "v${version}";
--    sha256 = "0b3297cbagi9x8dnw2gjifmb8dk6vyhg6vfrfsanm1wyx8pgw2jg";
-+    rev = "d34499a2aafa024623a4210fe7f663cef13fe9a6";
-+    sha256 = "VKoGr3CTDFg3Q0X+MTlwa4BbfLB+28FeTyTJRCq37RA=";
+-  
++
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.com/solarus-games/solarus-quest-editor/-/commit/81d5c7f1602cf355684d70a5e3449fefccfc44b8.patch";
++      sha256 = "tVUxkkDp2PcOHGy4dGvUcYj9gF7k4LN21VuxohCw9NE=";
++    })
++  ];
++
+   buildInputs = [ cmake luajit SDL2
+     SDL2_image SDL2_ttf physfs
+     openal libmodplug libvorbis
+@@ -31,5 +38,5 @@ mkDerivation rec {
+     maintainers = [ maintainers.Nate-Devv ];
+     platforms = platforms.linux;
    };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     vala
--    pkgconfig
--    python2
--    python2.pkgs.wrapPython
-+    pkg-config
-+    python3
-+    python3.pkgs.wrapPython
-   ];
- 
-   buildInputs = [
-@@ -30,10 +46,10 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--disable-server"
-     "--disable-console"
-+    "--with-python3"
-   ];
- 
--  pythonPath = with python2.pkgs; [
--    future
-+  pythonPath = with python3.pkgs; [
-     libsearpc
-   ];
- 
+-  
++
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8cf7279fbdd4..e53ffce6060d 100644
+index e53ffce6060d..f4730ddceb3d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24155,7 +24155,7 @@ in
+@@ -26436,8 +26436,8 @@ in
+   };
  
-   scribusUnstable = libsForQt5.callPackage ../applications/office/scribus/unstable.nix { };
+   # solarus and solarus-quest-editor must use the same version of Qt.
+-  solarus = libsForQt514.callPackage ../games/solarus { };
+-  solarus-quest-editor = libsForQt514.callPackage ../development/tools/solarus-quest-editor { };
++  solarus = libsForQt5.callPackage ../games/solarus { };
++  solarus-quest-editor = libsForQt5.callPackage ../development/tools/solarus-quest-editor { };
  
--  seafile-client = libsForQt514.callPackage ../applications/networking/seafile-client { };
-+  seafile-client = libsForQt5.callPackage ../applications/networking/seafile-client { };
- 
-   sent = callPackage ../applications/misc/sent { };
- 
+   # You still can override by passing more arguments.
+   space-orbit = callPackage ../games/space-orbit { };
