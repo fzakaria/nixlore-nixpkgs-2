@@ -1,21 +1,15 @@
-From: "jerryaldrichiii" <jerryaldrichiii@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam games fail to start with "Couldn't find matching GLX visual"
-Date: Sat, 12 Dec 2020 06:20:47 +0000
-Message-ID: <106503.c743711583@nixpkgs.nixlore.dev>
-In-Reply-To: <106503@nixpkgs.nixlore.dev>
-References: <106503@nixpkgs.nixlore.dev>
+Subject: Re: License of package versus license of source/project and propagation of licenses
+Date: Sat, 12 Dec 2020 08:36:10 +0000
+Message-ID: <106471.c743724385@nixpkgs.nixlore.dev>
+In-Reply-To: <106471@nixpkgs.nixlore.dev>
+References: <106471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106503#issuecomment-743711583
-X-GitHub-Login: jerryaldrichiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471#issuecomment-743724385
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting the following Steam launch options (Properties -> GENERAL -> SET LAUNCH OPTIONS) makes this work for me on NixOS:
-
-```
-LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/run/opengl-driver/lib:/run/opengl-driver-32/lib" %command%
-```
-
-Thanks @jbalme and @nyanloutre
+If we're going in that direction: I think it would also be good to have some sort of tagging not only in the expressions that define a package, but to propagate this info to the outputs instead. I'm not sure if we need modifications to nix for that or if putting a file in $out/nix-support would be sufficient for this…
