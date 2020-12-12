@@ -1,50 +1,72 @@
 From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.zigpy: 0.26.0 -> 0.28.2
-Date: Sat, 12 Dec 2020 18:55:21 +0000
-Message-ID: <106778.patch.48e654b894c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.zha-quirks: 0.0.47 -> 0.0.48, fix tests
+Date: Sat, 12 Dec 2020 18:55:22 +0000
+Message-ID: <106778.patch.173938a4ebfd@nixpkgs.nixlore.dev>
 In-Reply-To: <106778@nixpkgs.nixlore.dev>
 References: <106778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778/commits/48e654b894c1b22e8e6c8b63cb76f7b4a30da58f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778/commits/173938a4ebfdfeadc4dde1871954c8a09fd8212e
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/zha-quirks/default.nix     | 35 +++++++++++++------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 54f0df340169..bd30051f979c 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , aiohttp
-+, aiosqlite
- , asynctest
- , buildPythonPackage
- , crccheck
-@@ -14,17 +15,18 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 0c6ac7dbf499..f9dd16a90899 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -1,24 +1,39 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, aiohttp, zigpy, conftest, asynctest
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, aiohttp
++, zigpy
++, conftest
++, asynctest
+ , pytestCheckHook }:
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.26.0";
-+  version = "0.28.2";
+   pname = "zha-quirks";
+-  version = "0.0.47";
++  version = "0.0.48";
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zigpy";
-     rev = version;
--    sha256 = "ba8Ru6RCbFOHhctFtklnrxVD3uEpxF4XDvO5RMgXPBs=";
-+    sha256 = "iZJJhTh6BPc4capTkyBB0TO8OysrBWC9li/VTsOLIMA=";
+-  propagatedBuildInputs = [ aiohttp zigpy ];
+-  checkInputs = [ pytestCheckHook conftest asynctest ];
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "bf7dbd5d1c1a3849b059e62afcef248b6955f5ceef78f87201ae2fc8420738de";
++  src = fetchFromGitHub {
++    owner = "zigpy";
++    repo = "zha-device-handlers";
++    rev = version;
++    sha256 = "KyTttpD3i2Y+mAGMtjCDKhwoBuDTpnuPyOP6sLmbCis=";
    };
  
-   propagatedBuildInputs = [
-     aiohttp
-+    aiosqlite
-     crccheck
-     pycrypto
-     pycryptodome
++  propagatedBuildInputs = [
++    aiohttp
++    zigpy
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    conftest
++    asynctest
++  ];
++
+   meta = with lib; {
+     description = "ZHA Device Handlers are custom quirks implementations for Zigpy";
+     homepage = "https://github.com/dmulcahey/zha-device-handlers";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ etu ];
++    maintainers = with maintainers; [ etu mvnetbiz ];
+     platforms = platforms.linux;
+   };
+ }
