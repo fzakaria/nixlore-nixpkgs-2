@@ -1,89 +1,42 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hal-hardware-analyzer: 2.0.0 -> 3.1.9
-Date: Sat, 12 Dec 2020 00:43:57 +0000
-Message-ID: <106691.r550666406@nixpkgs.nixlore.dev>
-In-Reply-To: <106691@nixpkgs.nixlore.dev>
-References: <106691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mpd: conditionally provision required directories with StateDirectory
+Date: Sat, 12 Dec 2020 00:44:04 +0000
+Message-ID: <106697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106691#pullrequestreview-550666406
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106697
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+- current state isn't very reproducible when `stateDir` deviates from the expected value (`/var/lib/mpd`)... also we don't have the ability to understand what the filesystem looks in order to make the right choices
+  - maybe the user has network mounted drives we don't know about
+  - maybe the user is using btrfs subvolumes
+  - maybe something else you never considered
+- modules make too many assumptions about `stateDir`, resulting in various permissions issues:
+  - https://github.com/NixOS/nixpkgs/issues/80827
+  - https://github.com/NixOS/nixpkgs/issues/81910
+  - https://discourse.nixos.org/t/nixpkgs-policy-as-for-systemd-prestart-setup-scripts-vs-systemd-tmpfiles/5839/7
+- when given arbitrary paths `systemd.tmpfiles.rules` generally doesn't behave as most users would expect
+  - `[ "d /a foo foo" "d /a/b/c foo foo" ]` produces an error (rightfully so) because `/a/b` would be owned by `root:root`
+- in conclusion: it is great when NixOS "just works" because of defaults, but in the case of user customization we should push some of the work onto the user for maximum flexibility
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on ``x86_64-linux``:
+###### Things done
 
-```
-https://github.com/NixOS/nixpkgs/pull/106691
-1 package built:
-hal-hardware-analyzer
-[nix-shell:~/.cache/nixpkgs-review/pr-106691]$ hal
-cli options
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-generic options
-  --help, -h                          print help messages
-  --version, -v                       displays the current version
-  --show-log-options, -L              show all logging options
-  --logfile, -l arg                   specify log file name
-  --log-time                          includes time information into the log
-  --licenses                          Shows the licenses of projects used
-                                       by HAL
-  --input-file, -i ARG                input file
-  --gate-library, -gl ARG             used gate-library of the netlist
-  --empty-netlist, -e                 create a new empty netlist, requires
-                                       a gate library to be specified
-  --volatile-mode                     [cli only] prevents hal from creating
-                                       a .hal progress file (e.g. cluster
-                                       use)
-  --no-log                            prevents hal from creating a .log file
-  --write-hdl ARG                     Write netlist to HDL file
-
-plugin options
-
-  --gui, -g                           start graphical user interface
-
-  --dataflow                          executes the plugin dataflow
-  --path arg                          provide path where results should be
-                                       stored
-  --layer arg                         (optional) layers per pipeline
-                                       (default = 2)
-  --sizes arg                         (optional) sizes which should be
-                                       prioritized
-
-  --python                            start python shell
-  --python-script ARG                 run a python script in HAL. to pass
-                                       args use --python-args
-  --py-args, --python-args ARG        supply arguments to the python
-                                       invocation. to provide multiple
-                                       arguments use '"' and separate them
-                                       with spaces
-
-
-
-[nix-shell:~/.cache/nixpkgs-review/pr-106691]$ hal -g
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/hal_gui.so'...
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/vhdl_verilog_writers.so'...
-[gate_library_manager] [info] registered gate library writer 'Default Verilog Writer' for file type '.v'
-[gate_library_manager] [info] registered gate library writer 'Default VHDL Writer' for file type '.vhd'
-[gate_library_manager] [info] registered gate library writer 'Default VHDL Writer' for file type '.vhdl'
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/graph_algorithm.so'...
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/dataflow.so'...
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/liberty_parser.so'...
-[gate_library_manager] [info] registered gate library parser 'Default Liberty Parser' for file type '.lib'
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/netlist_simulator.so'...
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/python_shell.so'...
-[core] [info] loading plugin '/nix/store/k7ifhaap5flnb74y91jd9qmsgmdhizqn-hal-hardware-analyzer-3.1.9/lib/hal_plugins/vhdl_verilog_parsers.so'...
-[hdl_parser] [info] registered hdl parser 'Default Verilog Parser' for file type '.v'
-[hdl_parser] [info] registered hdl parser 'Default VHDL Parser' for file type '.vhd'
-[hdl_parser] [info] registered hdl parser 'Default VHDL Parser' for file type '.vhdl'
-[core] [info] executing 'hal_gui' with
-[core] [info]   '--gui': 
-```
-I ran it on a headless machine so I can't test the GUI beyond this.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106697
+base-commit: c60bf872c4adf69f6e675903cda0de95abbd74f2
