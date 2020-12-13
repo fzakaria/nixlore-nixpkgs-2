@@ -1,189 +1,267 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Convert trivial-builders from DocBook to CommonMark
-Date: Sun, 13 Dec 2020 19:26:50 +0000
-Message-ID: <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Convert fetchers from DocBook to CommonMark
+Date: Sun, 13 Dec 2020 19:26:51 +0000
+Message-ID: <106845.patch.30bfb2f5d0a4@nixpkgs.nixlore.dev>
 In-Reply-To: <106845@nixpkgs.nixlore.dev>
 References: <106845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845/commits/59f9db8b090cb3a2a3529339ec9a9101de9a3bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845/commits/30bfb2f5d0a410bd61044f1b66b2c9f3d7589b9d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/trivial-builders.chapter.md | 52 ++++++++++++++
- doc/builders/trivial-builders.xml        | 90 ------------------------
- doc/manual.xml                           |  2 +-
- 3 files changed, 53 insertions(+), 91 deletions(-)
- create mode 100644 doc/builders/trivial-builders.chapter.md
- delete mode 100644 doc/builders/trivial-builders.xml
+ doc/builders/fetchers.chapter.md |  70 +++++++++++++++
+ doc/builders/fetchers.xml        | 150 -------------------------------
+ doc/manual.xml                   |   2 +-
+ 3 files changed, 71 insertions(+), 151 deletions(-)
+ create mode 100644 doc/builders/fetchers.chapter.md
+ delete mode 100644 doc/builders/fetchers.xml
 
-diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
 new file mode 100644
-index 000000000000..c39803fbe339
+index 000000000000..d4cab056c70b
 --- /dev/null
-+++ b/doc/builders/trivial-builders.chapter.md
-@@ -0,0 +1,52 @@
-+# Trivial builders {#chap-trivial-builders}
++++ b/doc/builders/fetchers.chapter.md
+@@ -0,0 +1,70 @@
++# Fetchers {#chap-pkgs-fetchers}
 +
-+Nixpkgs provides a couple of functions that help with building derivations. The most important one, `stdenv.mkDerivation`, has already been documented above. The following functions wrap `stdenv.mkDerivation`, making it easier to use in certain cases.
++When using Nix, you will frequently need to download source code and other files from the internet. Nixpkgs comes with a few helper functions that allow you to fetch fixed-output derivations in a structured way.
 +
-+## `runCommand` {#trivial-builder-runCommand}
-+
-+This takes three arguments, `name`, `env`, and `buildCommand`. `name` is just the name that Nix will append to the store path in the same way that `stdenv.mkDerivation` uses its `name` attribute. `env` is an attribute set specifying environment variables that will be set for this derivation. These attributes are then passed to the wrapped `stdenv.mkDerivation`. `buildCommand` specifies the commands that will be run to create this derivation. Note that you will need to create `$out` for Nix to register the command as successful.
-+
-+An example of using `runCommand` is provided below.
++The two fetcher primitives are `fetchurl` and `fetchzip`. Both of these have two required arguments, a URL and a hash. The hash is typically `sha256`, although many more hash algorithms are supported. Nixpkgs contributors are currently recommended to use `sha256`. This hash will be used by Nix to identify your source. A typical usage of fetchurl is provided below.
 +
 +```nix
-+(import <nixpkgs> {}).runCommand "my-example" {} ''
-+  echo My example command is running
++{ stdenv, fetchurl }:
 +
-+  mkdir $out
-+
-+  echo I can write data to the Nix store > $out/message
-+
-+  echo I can also run basic commands like:
-+
-+  echo ls
-+  ls
-+
-+  echo whoami
-+  whoami
-+
-+  echo date
-+  date
-+''
++stdenv.mkDerivation {
++  name = "hello";
++  src = fetchurl {
++    url = "http://www.example.org/hello.tar.gz";
++    sha256 = "1111111111111111111111111111111111111111111111111111";
++  };
++}
 +```
 +
-+## `runCommandCC` {#trivial-builder-runCommandCC}
++The main difference between `fetchurl` and `fetchzip` is in how they store the contents. `fetchurl` will store the unaltered contents of the URL within the Nix store. `fetchzip` on the other hand will decompress the archive for you, making files and directories directly accessible in the future. `fetchzip` can only be used with archives. Despite the name, `fetchzip` is not limited to .zip files and can also be used with any tarball.
 +
-+This works just like `runCommand`. The only difference is that it also provides a C compiler in `buildCommand`'s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
++`fetchpatch` works very similarly to `fetchurl` with the same arguments expected. It expects patch files as a source and and performs normalization on them before computing the checksum. For example it will remove comments or other unstable parts that are sometimes added by version control systems and can change over time.
 +
-+## `runCommandLocal` {#trivial-builder-runCommandLocal}
 +
-+Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network roundrip and can speed up a build.
++Other fetcher functions allow you to add source code directly from a VCS such as subversion or git. These are mostly straightforward nambes based on the name of the command used with the VCS system. Because they give you a working repository, they act most like `fetchzip`.
 +
-+::: {.note}
-+This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr-allowSubstitutes), so only use `runCommandLocal` if you are certain the user will always have a builder for the `system` of the derivation. This should be true for most trivial use cases (e.g. just copying some files to a different location or adding symlinks), because there the `system` is usually the same as `builtins.currentSystem`.
-+:::
++## `fetchsvn`
 +
-+## `writeTextFile`, `writeText`, `writeTextDir`, `writeScript`, `writeScriptBin` {#trivial-builder-writeText}
++Used with Subversion. Expects `url` to a Subversion directory, `rev`, and `sha256`.
 +
-+These functions write `text` to the Nix store. This is useful for creating scripts from Nix expressions. `writeTextFile` takes an attribute set and expects two arguments, `name` and `text`. `name` corresponds to the name used in the Nix store path. `text` will be the contents of the file. You can also set `executable` to true to make this file have the executable bit set.
++## `fetchgit`
 +
-+Many more commands wrap `writeTextFile` including `writeText`, `writeTextDir`, `writeScript`, and `writeScriptBin`. These are convenience functions over `writeTextFile`.
++Used with Git. Expects `url` to a Git repo, `rev`, and `sha256`. `rev` in this case can be full the git commit id (SHA1 hash) or a tag name like `refs/tags/v1.0`.
 +
-+## `symlinkJoin` {#trivial-builder-symlinkJoin}
++## `fetchfossil`
 +
-+This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
-diff --git a/doc/builders/trivial-builders.xml b/doc/builders/trivial-builders.xml
++Used with Fossil. Expects `url` to a Fossil archive, `rev`, and `sha256`.
++
++## `fetchcvs`
++
++Used with CVS. Expects `cvsRoot`, `tag`, and `sha256`.
++
++## `fetchhg`
++
++Used with Mercurial. Expects `url`, `rev`, and `sha256`.
++
++A number of fetcher functions wrap part of `fetchurl` and `fetchzip`. They are mainly convenience functions intended for commonly used destinations of source code in Nixpkgs. These wrapper fetchers are listed below.
++
++## `fetchFromGitHub`
++
++`fetchFromGitHub` expects four arguments. `owner` is a string corresponding to the GitHub user or organization that controls this repository. `repo` corresponds to the name of the software repository. These are located at the top of every GitHub HTML page as `owner`/`repo`. `rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git. Finally, `sha256` corresponds to the hash of the extracted directory. Again, other hash algorithms are also available but `sha256` is currently preferred.
++
++## `fetchFromGitLab`
++
++This is used with GitLab repositories. The arguments expected are very similar to fetchFromGitHub above.
++
++## `fetchFromGitiles`
++
++This is used with Gitiles repositories. The arguments expected are similar to fetchgit.
++
++## `fetchFromBitbucket`
++
++This is used with BitBucket repositories. The arguments expected are very similar to fetchFromGitHub above.
++
++## `fetchFromSavannah`
++
++This is used with Savannah repositories. The arguments expected are very similar to fetchFromGitHub above.
++
++## `fetchFromRepoOrCz`
++
++This is used with repo.or.cz repositories. The arguments expected are very similar to fetchFromGitHub above.
+diff --git a/doc/builders/fetchers.xml b/doc/builders/fetchers.xml
 deleted file mode 100644
-index 94948c57b91f..000000000000
---- a/doc/builders/trivial-builders.xml
+index f07c310dcdf1..000000000000
+--- a/doc/builders/fetchers.xml
 +++ /dev/null
-@@ -1,90 +0,0 @@
+@@ -1,150 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
--         xml:id="chap-trivial-builders">
-- <title>Trivial builders</title>
+-         xml:id="chap-pkgs-fetchers">
+- <title>Fetchers</title>
 - <para>
--  Nixpkgs provides a couple of functions that help with building derivations. The most important one, <function>stdenv.mkDerivation</function>, has already been documented above. The following functions wrap <function>stdenv.mkDerivation</function>, making it easier to use in certain cases.
+-  When using Nix, you will frequently need to download source code and other files from the internet. Nixpkgs comes with a few helper functions that allow you to fetch fixed-output derivations in a structured way.
+- </para>
+- <para>
+-  The two fetcher primitives are <function>fetchurl</function> and <function>fetchzip</function>. Both of these have two required arguments, a URL and a hash. The hash is typically <literal>sha256</literal>, although many more hash algorithms are supported. Nixpkgs contributors are currently recommended to use <literal>sha256</literal>. This hash will be used by Nix to identify your source. A typical usage of fetchurl is provided below.
+- </para>
+-<programlisting><![CDATA[
+-{ stdenv, fetchurl }:
+-
+-stdenv.mkDerivation {
+-  name = "hello";
+-  src = fetchurl {
+-    url = "http://www.example.org/hello.tar.gz";
+-    sha256 = "1111111111111111111111111111111111111111111111111111";
+-  };
+-}
+-]]></programlisting>
+- <para>
+-  The main difference between <function>fetchurl</function> and <function>fetchzip</function> is in how they store the contents. <function>fetchurl</function> will store the unaltered contents of the URL within the Nix store. <function>fetchzip</function> on the other hand will decompress the archive for you, making files and directories directly accessible in the future. <function>fetchzip</function> can only be used with archives. Despite the name, <function>fetchzip</function> is not limited to .zip files and can also be used with any tarball.
+- </para>
+- <para>
+-  <function>fetchpatch</function> works very similarly to <function>fetchurl</function> with the same arguments expected. It expects patch files as a source and and performs normalization on them before computing the checksum. For example it will remove comments or other unstable parts that are sometimes added by version control systems and can change over time.
+- </para>
+- <para>
+-  Other fetcher functions allow you to add source code directly from a VCS such as subversion or git. These are mostly straightforward names based on the name of the command used with the VCS system. Because they give you a working repository, they act most like <function>fetchzip</function>.
 - </para>
 - <variablelist>
--  <varlistentry xml:id="trivial-builder-runCommand">
+-  <varlistentry>
 -   <term>
--    <literal>runCommand</literal>
+-    <literal>fetchsvn</literal>
 -   </term>
 -   <listitem>
 -    <para>
--     This takes three arguments, <literal>name</literal>, <literal>env</literal>, and <literal>buildCommand</literal>. <literal>name</literal> is just the name that Nix will append to the store path in the same way that <literal>stdenv.mkDerivation</literal> uses its <literal>name</literal> attribute. <literal>env</literal> is an attribute set specifying environment variables that will be set for this derivation. These attributes are then passed to the wrapped <literal>stdenv.mkDerivation</literal>. <literal>buildCommand</literal> specifies the commands that will be run to create this derivation. Note that you will need to create <literal>$out</literal> for Nix to register the command as successful.
--    </para>
--    <para>
--     An example of using <literal>runCommand</literal> is provided below.
--    </para>
--<programlisting>
--(import &lt;nixpkgs&gt; {}).runCommand "my-example" {} ''
--  echo My example command is running
--
--  mkdir $out
--
--  echo I can write data to the Nix store > $out/message
--
--  echo I can also run basic commands like:
--
--  echo ls
--  ls
--
--  echo whoami
--  whoami
--
--  echo date
--  date
--''
--</programlisting>
--   </listitem>
--  </varlistentry>
--  <varlistentry xml:id="trivial-builder-runCommandCC">
--   <term>
--    <literal>runCommandCC</literal>
--   </term>
--   <listitem>
--    <para>
--     This works just like <literal>runCommand</literal>. The only difference is that it also provides a C compiler in <literal>buildCommand</literal>’s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
+-     Used with Subversion. Expects <literal>url</literal> to a Subversion directory, <literal>rev</literal>, and <literal>sha256</literal>.
 -    </para>
 -   </listitem>
 -  </varlistentry>
--  <varlistentry xml:id="trivial-builder-runCommandLocal">
+-  <varlistentry>
 -   <term>
--    <literal>runCommandLocal</literal>
+-    <literal>fetchgit</literal>
 -   </term>
 -   <listitem>
 -    <para>
--     Variant of <literal>runCommand</literal> that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (&lt;1s execution time). It saves on the network roundrip and can speed up a build.
--    </para>
--    <note><para>
--      This sets <link xlink:href="https://nixos.org/nix/manual/#adv-attr-allowSubstitutes"><literal>allowSubstitutes</literal> to <literal>false</literal></link>, so only use <literal>runCommandLocal</literal> if you are certain the user will always have a builder for the <literal>system</literal> of the derivation. This should be true for most trivial use cases (e.g. just copying some files to a different location or adding symlinks), because there the <literal>system</literal> is usually the same as <literal>builtins.currentSystem</literal>.
--    </para></note>
--   </listitem>
--  </varlistentry>
--  <varlistentry xml:id="trivial-builder-writeText">
--   <term>
--    <literal>writeTextFile</literal>, <literal>writeText</literal>, <literal>writeTextDir</literal>, <literal>writeScript</literal>, <literal>writeScriptBin</literal>
--   </term>
--   <listitem>
--    <para>
--     These functions write <literal>text</literal> to the Nix store. This is useful for creating scripts from Nix expressions. <literal>writeTextFile</literal> takes an attribute set and expects two arguments, <literal>name</literal> and <literal>text</literal>. <literal>name</literal> corresponds to the name used in the Nix store path. <literal>text</literal> will be the contents of the file. You can also set <literal>executable</literal> to true to make this file have the executable bit set.
--    </para>
--    <para>
--     Many more commands wrap <literal>writeTextFile</literal> including <literal>writeText</literal>, <literal>writeTextDir</literal>, <literal>writeScript</literal>, and <literal>writeScriptBin</literal>. These are convenience functions over <literal>writeTextFile</literal>.
+-     Used with Git. Expects <literal>url</literal> to a Git repo, <literal>rev</literal>, and <literal>sha256</literal>. <literal>rev</literal> in this case can be full the git commit id (SHA1 hash) or a tag name like <literal>refs/tags/v1.0</literal>.
 -    </para>
 -   </listitem>
 -  </varlistentry>
--  <varlistentry xml:id="trivial-builder-symlinkJoin">
+-  <varlistentry>
 -   <term>
--    <literal>symlinkJoin</literal>
+-    <literal>fetchfossil</literal>
 -   </term>
 -   <listitem>
 -    <para>
--     This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, <literal>name</literal>, and <literal>paths</literal>. <literal>name</literal> is the name used in the Nix store path for the created derivation. <literal>paths</literal> is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
+-     Used with Fossil. Expects <literal>url</literal> to a Fossil archive, <literal>rev</literal>, and <literal>sha256</literal>.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchcvs</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Used with CVS. Expects <literal>cvsRoot</literal>, <literal>tag</literal>, and <literal>sha256</literal>.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchhg</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Used with Mercurial. Expects <literal>url</literal>, <literal>rev</literal>, and <literal>sha256</literal>.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+- </variablelist>
+- <para>
+-  A number of fetcher functions wrap part of <function>fetchurl</function> and <function>fetchzip</function>. They are mainly convenience functions intended for commonly used destinations of source code in Nixpkgs. These wrapper fetchers are listed below.
+- </para>
+- <variablelist>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchFromGitHub</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     <function>fetchFromGitHub</function> expects four arguments. <literal>owner</literal> is a string corresponding to the GitHub user or organization that controls this repository. <literal>repo</literal> corresponds to the name of the software repository. These are located at the top of every GitHub HTML page as <literal>owner</literal>/<literal>repo</literal>. <literal>rev</literal> corresponds to the Git commit hash or tag (e.g <literal>v1.0</literal>) that will be downloaded from Git. Finally, <literal>sha256</literal> corresponds to the hash of the extracted directory. Again, other hash algorithms are also available but <literal>sha256</literal> is currently preferred.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchFromGitLab</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     This is used with GitLab repositories. The arguments expected are very similar to fetchFromGitHub above.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchFromGitiles</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     This is used with Gitiles repositories. The arguments expected
+-     are similar to fetchgit.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchFromBitbucket</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     This is used with BitBucket repositories. The arguments expected are very similar to fetchFromGitHub above.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchFromSavannah</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     This is used with Savannah repositories. The arguments expected are very similar to fetchFromGitHub above.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>fetchFromRepoOrCz</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     This is used with repo.or.cz repositories. The arguments expected are very similar to fetchFromGitHub above.
 -    </para>
 -   </listitem>
 -  </varlistentry>
 - </variablelist>
 -</chapter>
 diff --git a/doc/manual.xml b/doc/manual.xml
-index 4367c023b402..eb14dbb440d1 100644
+index eb14dbb440d1..8cecb01fc227 100644
 --- a/doc/manual.xml
 +++ b/doc/manual.xml
-@@ -24,7 +24,7 @@
+@@ -23,7 +23,7 @@
+  </part>
   <part>
    <title>Builders</title>
-   <xi:include href="builders/fetchers.xml" />
--  <xi:include href="builders/trivial-builders.xml" />
-+  <xi:include href="builders/trivial-builders.chapter.xml" />
+-  <xi:include href="builders/fetchers.xml" />
++  <xi:include href="builders/fetchers.chapter.xml" />
+   <xi:include href="builders/trivial-builders.chapter.xml" />
    <xi:include href="builders/special.xml" />
    <xi:include href="builders/images.xml" />
-   <xi:include href="languages-frameworks/index.xml" />
