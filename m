@@ -1,17 +1,28 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recursive: 1.064 -> 1.069
-Date: Sun, 13 Dec 2020 17:19:44 +0000
-Message-ID: <106794.r550940789@nixpkgs.nixlore.dev>
-In-Reply-To: <106794@nixpkgs.nixlore.dev>
-References: <106794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixos/malloc: fix Scudo
+Date: Sun, 13 Dec 2020 17:20:54 +0000
+Message-ID: <106842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106794#pullrequestreview-550940789
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106842
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+(cherry picked from commit fc6948cd478ee0506608f8513ba64c7a5e23bfe3)
+Backport of https://github.com/NixOS/nixpkgs/pull/104052
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106842
+base-commit: fad7a28aac8c5c0f0a44c2a4ec076047362100a1
