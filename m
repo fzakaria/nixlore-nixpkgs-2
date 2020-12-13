@@ -1,22 +1,32 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: don't check for AC_FUNC_MALLOC when cross compiling
-Date: Sun, 13 Dec 2020 07:00:16 +0000
-Message-ID: <106761.rc541862359@nixpkgs.nixlore.dev>
-In-Reply-To: <106761.rc541711098@nixpkgs.nixlore.dev>
-References: <106761@nixpkgs.nixlore.dev> <106761.rc541711098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: find prefixed nm when cross compiling
+Date: Sun, 13 Dec 2020 07:08:49 +0000
+Message-ID: <106804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106761#discussion_r541862359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106804
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cifs-utils/default.nix b/pkgs/os-specific/linux/cifs-utils/default.nix
-> @@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ kerberos keyutils pam talloc ];
->  
-> +  patches = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ ./no-AC_FUNC_MALLOC.patch ];
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/106759
 
-It works, thank you!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106804
+base-commit: 58cb5383869ced196b0b198a78daca08b63e958e
