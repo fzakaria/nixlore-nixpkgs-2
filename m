@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Bad file descriptor" and "Too many open files"
-Date: Sun, 13 Dec 2020 14:36:09 +0000
-Message-ID: <101459.c744016678@nixpkgs.nixlore.dev>
-In-Reply-To: <101459@nixpkgs.nixlore.dev>
-References: <101459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] autoPatchelfHook: optimize performance; better error handling
+Date: Sun, 13 Dec 2020 22:22:39 +0000
+Message-ID: <101142.c744078423@nixpkgs.nixlore.dev>
+In-Reply-To: <101142@nixpkgs.nixlore.dev>
+References: <101142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101459#issuecomment-744016678
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101142#issuecomment-744078423
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this as well...
+@DavHau Yeah, Shellcheck will actually warn about that. Declaring a local and using $() in the same line will hide the return value.
