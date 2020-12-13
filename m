@@ -1,31 +1,46 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] MMA: 20.02 -> 20.12
-Date: Sun, 13 Dec 2020 13:09:02 +0000
-Message-ID: <106823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] MMA: 20.02 -> 20.12
+Date: Sun, 13 Dec 2020 13:09:03 +0000
+Message-ID: <106823.patch.ef5e90f6e3ce@nixpkgs.nixlore.dev>
+In-Reply-To: <106823@nixpkgs.nixlore.dev>
+References: <106823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106823/commits/ef5e90f6e3ce4dd4171b38812515d26ca5a55c5c
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106823
-base-commit: 62fab0d98ae9f62c41832ec2986bb7d8622786a0
+ pkgs/applications/audio/MMA/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/MMA/default.nix b/pkgs/applications/audio/MMA/default.nix
+index 8b7629bc908b..baeae7ae01f4 100644
+--- a/pkgs/applications/audio/MMA/default.nix
++++ b/pkgs/applications/audio/MMA/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, python3, alsaUtils, timidity }:
+ 
+   stdenv.mkDerivation rec {
+-  version = "20.02";
++  version = "20.12";
+   pname = "mma";
+ 
+   src = fetchurl {
+     url = "https://www.mellowood.ca/mma/mma-bin-${version}.tar.gz";
+-    sha256 = "0i9c3f14j7wy2c86ky83f2vgmg5bihnnwsmpkq13fgqjsaf0qwnv";
++    sha256 = "18k0hwlqky5x4y461fxmw77gvz7z8jyrvxicrqphsgvwwinzy732";
+   };
+ 
+   buildInputs = [ makeWrapper python3 alsaUtils timidity ];
+@@ -19,7 +19,7 @@
+     sed -i 's@/usr/bin/timidity@/${timidity}/bin/timidity@g' mma-splitrec
+     sed -i 's@/usr/bin/timidity@/${timidity}/bin/timidity@g' util/mma-splitrec.py
+     find . -type f | xargs sed -i 's@/usr/bin/env python@${python3.interpreter}@g'
+-    find . -type f | xargs sed -i 's@/usr/bin/python@${python3.interpreter}@g'
++    find . -type f | xargs sed -i 's@/usr/bin/python3@${python3.interpreter}@g'
+   '';
+ 
+   installPhase = ''
