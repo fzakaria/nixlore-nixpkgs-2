@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] kubernetes: 1.19.4 -> 1.19.5
-Date: Sun, 13 Dec 2020 15:54:13 +0000
-Message-ID: <106634.merged.1607874853@nixpkgs.nixlore.dev>
-In-Reply-To: <106634@nixpkgs.nixlore.dev>
-References: <106634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libhandy_1: init at 1.0.2 (backport)
+Date: Sun, 13 Dec 2020 16:02:16 +0000
+Message-ID: <106680.r550934475@nixpkgs.nixlore.dev>
+In-Reply-To: <106680@nixpkgs.nixlore.dev>
+References: <106680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106634
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106680#pullrequestreview-550934475
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as fad7a28aac8c5c0f0a44c2a4ec076047362100a1.
+Approved.
+
+Tested building/running shortwave.
+
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>
