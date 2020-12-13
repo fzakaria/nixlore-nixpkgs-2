@@ -1,33 +1,33 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OptiX in Blender
-Date: Sun, 13 Dec 2020 21:16:16 +0000
-Message-ID: <106848.c744069754@nixpkgs.nixlore.dev>
-In-Reply-To: <106848@nixpkgs.nixlore.dev>
-References: <106848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-lfs: 2.12.1 -> 2.13.1
+Date: Sun, 13 Dec 2020 21:16:30 +0000
+Message-ID: <106851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106848#issuecomment-744069754
-X-GitHub-Login: InternetUnexplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106851
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently using this overlay, which seems to work:
-```nix
-self: super:
-let
-  optix-include = fetchzip {
-    url =
-      "https://developer.download.nvidia.com/redist/optix/v7.0/OptiX-7.0.0-include.zip";
-    sha256 = "1b3ccd3197anya2bj3psxdrvrpfgiwva5zfv2xmyrl73nb2dvfr7";
-  };
-in {
-  blender = super.blender.overrideAttrs (old: {
-    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
-      "-DWITH_CYCLES_DEVICE_OPTIX=ON"
-      "-DOPTIX_ROOT_DIR=${optix-include}"
-    ];
-  });
-}
-```
-I won't have much time during the next two days, but after that if no one else has done it already I'm happy to make a PR. In the meantime, using the above overlay should work if you need OptiX support right now.
+
+###### Motivation for this change
+https://github.com/git-lfs/git-lfs/releases/tag/v2.13.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106851
+base-commit: 2e2b7249e6bfefedfbe5ef922b699a325a4d1773
