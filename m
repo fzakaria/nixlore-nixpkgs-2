@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] [nix-update-cpan] perlPackages.CryptRijndael: 1.14 -> 1.15
-Date: Sun, 13 Dec 2020 12:45:07 +0000
-Message-ID: <106820.patch.6b0ae2e927e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] [nix-update-cpan] perlPackages.CryptTwofish: 2.17 -> 2.18
+Date: Sun, 13 Dec 2020 12:45:08 +0000
+Message-ID: <106820.patch.c9a126431b39@nixpkgs.nixlore.dev>
 In-Reply-To: <106820@nixpkgs.nixlore.dev>
 References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/6b0ae2e927e4f6b3a0f5c31d9659a1bc3da52a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/c9a126431b39a81101b1be7d951c2f30d2b4aaa0
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 481b8524823d..40f31aaa7403 100644
+index 40f31aaa7403..b2a6d05f0960 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4195,10 +4195,10 @@ let
+@@ -4270,10 +4270,10 @@ let
  
-   CryptRijndael = buildPerlPackage {
-     pname = "Crypt-Rijndael";
--    version = "1.14";
-+    version = "1.15";
+   CryptTwofish = buildPerlPackage {
+     pname = "Crypt-Twofish";
+-    version = "2.17";
++    version = "2.18";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Rijndael-1.14.tar.gz";
--      sha256 = "03l5nwq97a8q9na4dpd4m3r7vrwpranx225vw8xm40w7zvgw6lb4";
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Rijndael-1.15.tar.gz";
-+      sha256 = "0qs1b6ma4sj0ip5d8544fzgc1bbankc4qlmznp8hay8dk5arp650";
+-      url = "mirror://cpan/authors/id/A/AM/AMS/Crypt-Twofish-2.17.tar.gz";
+-      sha256 = "eed502012f0c63927a1a32e3154071cc81175d1992a893ec41f183b6e3e5d758";
++      url = "mirror://cpan/authors/id/A/AM/AMS/Crypt-Twofish-2.18.tar.gz";
++      sha256 = "00fms8v94wr3lmn1nqjcfw30p5scsyr4s3dah8ijm5w7c5fmb0aq";
      };
-   };
- 
+     meta = {
+       description = "The Twofish Encryption Algorithm";
