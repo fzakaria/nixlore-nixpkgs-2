@@ -1,36 +1,43 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] [nix-update-cpan] perlPackages.CatalystRuntime: 5.90126 -> 5.90128
-Date: Sun, 13 Dec 2020 12:44:56 +0000
-Message-ID: <106820.patch.7779f19db4e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] [nix-update-cpan] perlPackages.CDB_File: 1.02 -> 1.05
+Date: Sun, 13 Dec 2020 12:44:57 +0000
+Message-ID: <106820.patch.1352b38d4424@nixpkgs.nixlore.dev>
 In-Reply-To: <106820@nixpkgs.nixlore.dev>
 References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/7779f19db4e42e9be0ae239aad2d626ec52419fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/1352b38d442449c64cd075702b133b7fb769e614
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index aa510e75c62e..fbe7c9a5103a 100644
+index fbe7c9a5103a..b40beda005a0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1942,10 +1942,10 @@ let
+@@ -2338,16 +2338,17 @@ let
  
-   CatalystRuntime = buildPerlPackage {
-     pname = "Catalyst-Runtime";
--    version = "5.90126";
-+    version = "5.90128";
+   CDB_File = buildPerlPackage {
+     pname = "CDB_File";
+-    version = "1.02";
++    version = "1.05";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Runtime-5.90126.tar.gz";
--      sha256 = "66f08334bf8b70049e77c0dcafd741c568e6f1341b2ffbb531a93833638d3986";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Runtime-5.90128.tar.gz";
-+      sha256 = "1yb0caagdrl7c1ldkwaz6w2qpgj8wcibzhqh6yscarjzmw6kppx6";
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/CDB_File-1.02.tar.gz";
+-      sha256 = "a0ae46916a190dd746be9fb11cda51cfb27dfec0f21e15e1ec2773dadc50c05f";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/CDB_File-1.05.tar.gz";
++      sha256 = "0jzbm59b9q51k00djr1b8c4vjvjkwb577r946vi5s09rasfq8r45";
      };
-     buildInputs = [ TestFatal TypeTiny ];
-     propagatedBuildInputs = [ CGISimple CGIStruct ClassC3AdoptNEXT DataDump HTTPBody ModulePluggable MooseXEmulateClassAccessorFast MooseXGetopt MooseXMethodAttributes MooseXRoleWithOverloading PathClass PerlIOutf8_strict PlackMiddlewareFixMissingBodyInRedirect PlackMiddlewareMethodOverride PlackMiddlewareRemoveRedundantBody PlackMiddlewareReverseProxy PlackTestExternalServer SafeIsa StringRewritePrefix TaskWeaken TextSimpleTable TreeSimpleVisitorFactory URIws ];
+     meta = {
+       homepage = "https://github.com/toddr/CDB_File";
+       description = "Perl extension for access to cdb databases";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
++    buildInputs = [ TestFatal TestWarnings ];
+     propagatedBuildInputs = [ BCOW ];
+   };
+ 
