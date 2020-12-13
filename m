@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] [nix-update-cpan] perlPackages.ConfigAutoConf: 0.318 -> 0.319
-Date: Sun, 13 Dec 2020 12:45:02 +0000
-Message-ID: <106820.patch.d41604a38b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] [nix-update-cpan] perlPackages.Connector: 1.32 -> 1.35
+Date: Sun, 13 Dec 2020 12:45:03 +0000
+Message-ID: <106820.patch.91f474b82e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <106820@nixpkgs.nixlore.dev>
 References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/d41604a38b14cc19a0dd9c37ff695a2e0b3389b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/91f474b82e9c3f81d0da1e50b791b12473eebfb3
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a4180f28ac1c..33399dafa7e9 100644
+index 33399dafa7e9..fbc50d2ccf96 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3298,10 +3298,10 @@ let
+@@ -3523,10 +3523,10 @@ let
  
-   ConfigAutoConf = buildPerlPackage {
-     pname = "Config-AutoConf";
--    version = "0.318";
-+    version = "0.319";
+   Connector = buildPerlPackage {
+     pname = "Connector";
+-    version = "1.32";
++    version = "1.35";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RE/REHSACK/Config-AutoConf-0.318.tar.gz";
--      sha256 = "0d5bxsax2x3xy8bgqrbzs0562x7bpglan8m23hjxw0rhxkz31j9k";
-+      url = "mirror://cpan/authors/id/R/RE/REHSACK/Config-AutoConf-0.319.tar.gz";
-+      sha256 = "0gm3l0qyrgiia67lsmzjfb6ihgbdx1lidli7w47lq9jk4v66ckrh";
+-      url = "mirror://cpan/authors/id/M/MR/MRSCOTTY/Connector-1.32.tar.gz";
+-      sha256 = "c108ce559fa48faf95d01eb6bae9c14ecef49386f89c4aa2c2ce5edf9fd0ca14";
++      url = "mirror://cpan/authors/id/M/MR/MRSCOTTY/Connector-1.35.tar.gz";
++      sha256 = "0jnwcvjibywdfq4x5n3np9fxvpsgqq6vjpn72sfa2xfdwrp7dna1";
      };
-     propagatedBuildInputs = [ CaptureTiny ];
-     meta = {
+     buildInputs = [ ConfigMerge ConfigStd ConfigVersioned DBDSQLite DBI IOSocketSSL JSON LWP LWPProtocolHttps ProcSafeExec TemplateToolkit YAML ];
+     propagatedBuildInputs = [ LogLog4perl Moose ];
