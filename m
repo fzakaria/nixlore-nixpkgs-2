@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] [nix-update-cpan] perlPackages.CpanelJSONXS: 4.17 -> 4.25
-Date: Sun, 13 Dec 2020 12:45:04 +0000
-Message-ID: <106820.patch.821898f6025c@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] [nix-update-cpan] perlPackages.CPANPerlReleases: 5.20200820 -> 5.20201120
+Date: Sun, 13 Dec 2020 12:45:05 +0000
+Message-ID: <106820.patch.43e2e2226021@nixpkgs.nixlore.dev>
 In-Reply-To: <106820@nixpkgs.nixlore.dev>
 References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/821898f6025ca08e1f494fa2cbec0b5c487dd73a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/43e2e22260212c6bd8568b93609619e9e04f6939
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fbc50d2ccf96..e2d304934b11 100644
+index e2d304934b11..4538b6d5eb3a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3769,10 +3769,10 @@ let
+@@ -3851,10 +3851,10 @@ let
  
-   CpanelJSONXS = buildPerlPackage {
-     pname = "Cpanel-JSON-XS";
--    version = "4.17";
-+    version = "4.25";
+   CPANPerlReleases = buildPerlPackage {
+     pname = "CPAN-Perl-Releases";
+-    version = "5.20200820";
++    version = "5.20201120";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.17.tar.gz";
--      sha256 = "fa80ae47caa9beee6db9b12df2c04482e98df1d62041a114ccd82b681a8706fb";
-+      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.25.tar.gz";
-+      sha256 = "061940vyj9y3rzwq47z2a3f5i5rfpa90ccz7fgz228zr7njkvfpr";
+-      url = "mirror://cpan/authors/id/B/BI/BINGOS/CPAN-Perl-Releases-5.20200820.tar.gz";
+-      sha256 = "07vsbsxygdbv0nk9389ng3jdsl1d3yk1z54xdci1gpy0lghbij70";
++      url = "mirror://cpan/authors/id/B/BI/BINGOS/CPAN-Perl-Releases-5.20201120.tar.gz";
++      sha256 = "1qsjm26556kqxyvj85c7j37mh2xw78fm3i7f58mpqkfawxip4q3k";
      };
      meta = {
-       description = "CPanel fork of JSON::XS, fast and correct serializing";
+       homepage = "https://github.com/bingos/cpan-perl-releases";
