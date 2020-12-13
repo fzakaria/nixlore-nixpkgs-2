@@ -1,36 +1,33 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] protontricks: don't hard code default wine in winetricks
-Date: Sun, 13 Dec 2020 02:01:13 +0000
-Message-ID: <106800.patch.57c9834f7d4f@nixpkgs.nixlore.dev>
-In-Reply-To: <106800@nixpkgs.nixlore.dev>
-References: <106800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.cryptography: 2.9.2 -> 3.3.1
+Date: Sun, 13 Dec 2020 02:43:39 +0000
+Message-ID: <106792.r550878929@nixpkgs.nixlore.dev>
+In-Reply-To: <106792@nixpkgs.nixlore.dev>
+References: <106792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106800/commits/57c9834f7d4f9dcad53175ab1abb1d7c0401de46
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106792#pullrequestreview-550878929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces closure size by 1.8G
----
- pkgs/tools/package-management/protontricks/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/package-management/protontricks/default.nix b/pkgs/tools/package-management/protontricks/default.nix
-index 2c6309336589..e4e60442c8fb 100644
---- a/pkgs/tools/package-management/protontricks/default.nix
-+++ b/pkgs/tools/package-management/protontricks/default.nix
-@@ -35,7 +35,11 @@ buildPythonApplication rec {
-   makeWrapperArgs = [
-     "--prefix PATH : ${lib.makeBinPath [
-       steam-run
--      winetricks
-+      (winetricks.override {
-+        # Remove default build of wine to reduce closure size.
-+        # Falls back to wine in PATH when --no-runtime is passed.
-+        wine = null;
-+      })
-       zenity
-     ]}"
-   ];
+LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/106792
+3 packages marked as broken and skipped:
+couchdb mailpile pants
+
+4 packages failed to build:
+graalvm8 jvmci8 pulseaudio-dlna rainbowstream
+
+33 packages built:
+asciidoc-full-with-plugins bitbucket-cli buttersink carddav-util cloudmonkey datadog-agent dd-agent deluge-1_x euca2ools gitAndTools.gitFastExport gnss-sdr gnuradio3_7 gnuradio3_7-unwrapped gr-ais gr-gsm gr-limesdr gr-nacl gr-osmosdr gr-rds kodiPlugins.yatp mercurial_4 mx mysql-workbench nixops nixopsUnstable nixops_1_6_1 ocropus opae python2nix qradiolink trac tsung zabbix-cli
+```
+
+cc @FRidh
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
