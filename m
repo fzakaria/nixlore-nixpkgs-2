@@ -1,15 +1,27 @@
-From: "glasserc" <glasserc@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam games fail to start with "Couldn't find matching GLX visual"
-Date: Sat, 12 Dec 2020 23:12:58 +0000
-Message-ID: <106503.c743918375@nixpkgs.nixlore.dev>
-In-Reply-To: <106503@nixpkgs.nixlore.dev>
-References: <106503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/uwsgi: run with capabilities instead of root
+Date: Sun, 13 Dec 2020 02:09:28 +0000
+Message-ID: <106082.rc541823258@nixpkgs.nixlore.dev>
+In-Reply-To: <106082.rc537964340@nixpkgs.nixlore.dev>
+References: <106082@nixpkgs.nixlore.dev> <106082.rc537964340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106503#issuecomment-743918375
-X-GitHub-Login: glasserc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082#discussion_r541823258
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the workaround also fixed Don't Starve Together, which broke on the same update, and also Frozen Synapse, which has been broken for a while.
+> diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
+> @@ -5,11 +5,24 @@ with lib;
+> [...]
+> +    [
+> +      # spawn other user processes
+> +      "CAP_SETUID" "CAP_SETGID"
+> +      "CAP_SYS_CHROOT"
+> +      # transfer capabilities
+> +      "CAP_SETPCAP"
+> +      # create other user sockets
+> +      "CAP_CHOWN"
+
+Oh that's super convenient. Awesome! Great stuff @rnhmjoj 🎉
