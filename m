@@ -1,49 +1,63 @@
-From: "Martin Minka" <martin.minka@gmail.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/caddy: add resume option
-Date: Sun, 13 Dec 2020 22:22:02 +0000
-Message-ID: <106854.patch.fa2b7de2046a@nixpkgs.nixlore.dev>
-In-Reply-To: <106854@nixpkgs.nixlore.dev>
-References: <106854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
+Date: Sun, 13 Dec 2020 22:32:02 +0000
+Message-ID: <106830.c744079703@nixpkgs.nixlore.dev>
+In-Reply-To: <106830@nixpkgs.nixlore.dev>
+References: <106830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106854/commits/fa2b7de2046a17d5063c06cca066c646f6a50493
-X-GitHub-Login: k2s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830#issuecomment-744079703
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this option all changes done with Caddy API are lost after reboot.
+Seems to fix it. While we're here, maybe we should clean up the Shellcheck warnings, and note why we should ignore the return value in a comment:
 
-Current service is not supporting Caddy --resume parameter. There is reference to original unit https://github.com/caddyserver/dist/blob/master/init/caddy.service which also mentions --resume and that it should be used if new Caddy API will be used.
----
- nixos/modules/services/web-servers/caddy.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+```
+$ shellcheck --shell=bash build-support/setup-hooks/auto-patchelf.sh
 
-diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-index 297b73273392..6dca2f24743d 100644
---- a/nixos/modules/services/web-servers/caddy.nix
-+++ b/nixos/modules/services/web-servers/caddy.nix
-@@ -57,6 +57,14 @@ in {
-       '';
-     };
- 
-+    resume = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+        Use saved config, if any (and prefer over configuration passed with <option>services.caddy.config</option>).
-+      '';
-+    };
-+
-     ca = mkOption {
-       default = "https://acme-v02.api.letsencrypt.org/directory";
-       example = "https://acme-staging-v02.api.letsencrypt.org/directory";
-@@ -104,7 +112,7 @@ in {
-       startLimitIntervalSec = 14400;
-       startLimitBurst = 10;
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/caddy run --config ${configJSON}";
-+        ExecStart = "${cfg.package}/bin/caddy run ${optionalString cfg.resume "--resume"} --config ${configJSON}";
-         ExecReload = "${cfg.package}/bin/caddy reload --config ${configJSON}";
-         Type = "simple";
-         User = "caddy";
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 14:
+addEnvHooks "$targetOffset" gatherLibraries
+             ^-----------^ SC2154: targetOffset is referenced but not assigned.
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 119:
+        if [ -n "$runtimeDependencies" ]; then
+                 ^------------------^ SC2154: runtimeDependencies is referenced but not assigned.
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 132:
+    local missing="$(
+          ^-----^ SC2155: Declare and assign separately to avoid masking return values.
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 178:
+      $(find "$@" "${findOpts[@]}" \! -type d \
+      ^-- SC2044: For loops over find output are fragile. Use find -exec or a while read loop.
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 214:
+      [ -n "$(echo "$segmentHeaders" | grep '^Program Headers:')" ] || continue
+        ^-- SC2143: Use grep -q instead of comparing output with [ -n .. ].
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 217:
+          [ -n "$(echo "$segmentHeaders" | grep "^ *INTERP\\>")" ] || continue
+            ^-- SC2143: Use grep -q instead of comparing output with [ -n .. ].
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 233:
+    if [[ $depsMissing == 1 && -z "$autoPatchelfIgnoreMissingDeps" ]]; then
+                                   ^----------------------------^ SC2154: autoPatchelfIgnoreMissingDeps is referenced but not assigned.
+
+
+In ../../../../build-support/setup-hooks/auto-patchelf.sh line 247:
+postFixupHooks+=('
+                 ^-- SC2016: Expressions don't expand in single quotes, use double quotes for that.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2044 -- For loops over find output are fr...
+  https://www.shellcheck.net/wiki/SC2154 -- autoPatchelfIgnoreMissingDeps is ...
+  https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...
+```
