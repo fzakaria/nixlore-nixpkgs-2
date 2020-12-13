@@ -1,18 +1,31 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox-wayland: ScreenCast by pipewire stopped working after upgrade to version 83
-Date: Sun, 13 Dec 2020 10:29:44 +0000
-Message-ID: <106812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archivy: relax watchdog dependency
+Date: Sun, 13 Dec 2020 10:33:49 +0000
+Message-ID: <106813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106812
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106813
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After pipewire was inlined through the fedora patches introduced in https://github.com/NixOS/nixpkgs/pull/104260/commits/77ad15ac6f5967efb956449341a1cc62a4b349c6, it is missing in the `rpath` of the resulting firefox binary. Hence the ScreenCast capability stopped working.
+###### Motivation for this change
 
-Adding `libpipewire-0.3.so` by `patchelf --add--needed` brings back the ScreenCast capability to firefox running under wayland with pipewire support.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106812
+GitHub: https://github.com/NixOS/nixpkgs/pull/106813
+base-commit: e955c4315f577d084afc3d6a792371ce58397223
