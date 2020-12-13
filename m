@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] [nix-update-cpan] perlPackages.ClassC3: 0.34 -> 0.35
-Date: Sun, 13 Dec 2020 12:44:59 +0000
-Message-ID: <106820.patch.be5b5500c92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] [nix-update-cpan] perlPackages.ClassSingleton: 1.5 -> 1.6
+Date: Sun, 13 Dec 2020 12:45:00 +0000
+Message-ID: <106820.patch.4372ebb54c36@nixpkgs.nixlore.dev>
 In-Reply-To: <106820@nixpkgs.nixlore.dev>
 References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/be5b5500c92b49469217c7d2a7c34305789f4c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/4372ebb54c36439fdf2f677499d2ffbc25d7abaf
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 24d6524b07e1..53314fd628b2 100644
+index 53314fd628b2..f0f7699fba56 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2692,10 +2692,10 @@ let
+@@ -2942,10 +2942,10 @@ let
  
-   ClassC3 = buildPerlPackage {
-     pname = "Class-C3";
--    version = "0.34";
-+    version = "0.35";
+   ClassSingleton = buildPerlPackage {
+     pname = "Class-Singleton";
+-    version = "1.5";
++    version = "1.6";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HA/HAARG/Class-C3-0.34.tar.gz";
--      sha256 = "1dcibc31v5jwmi6hsdzi7c5ag1sb4wp3kxkibc889qrdj7jm12sd";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Class-C3-0.35.tar.gz";
-+      sha256 = "0gp3czp6y0jxx4448kz37f7gdxq4vw514bvc0l98rk4glvqkq1c4";
+-      url = "mirror://cpan/authors/id/S/SH/SHAY/Class-Singleton-1.5.tar.gz";
+-      sha256 = "0y7ngrjf551bjgmijp5rsidbkq6c8hb5lmy2jcqq0fify020s8iq";
++      url = "mirror://cpan/authors/id/S/SH/SHAY/Class-Singleton-1.6.tar.gz";
++      sha256 = "1942j9g0b4c88nvs3jghh3y31mlhbpwrx35xdcb2jaaiv7q17fi7";
      };
-     propagatedBuildInputs = [ AlgorithmC3 ];
-     meta = {
+   };
+ 
