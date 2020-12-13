@@ -1,43 +1,35 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: 247 -> 247.1
-Date: Sun, 13 Dec 2020 15:37:59 +0000
-Message-ID: <106834.patch.9b1aa17909e0@nixpkgs.nixlore.dev>
-In-Reply-To: <106834@nixpkgs.nixlore.dev>
-References: <106834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-utils: remove unmaintained pytestpep8 dependency
+Date: Sun, 13 Dec 2020 15:38:39 +0000
+Message-ID: <106835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106834/commits/9b1aa17909e03dadce5c903a57463c1fb071005f
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106835
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index f1a0f06eb587..2c0884d24209 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -111,7 +111,7 @@ assert withCryptsetup ->
- let
-   wantCurl = withRemote || withImportd;
- 
--  version = "247";
-+  version = "247.1";
- in
- stdenv.mkDerivation {
-   inherit version pname;
-@@ -120,9 +120,9 @@ stdenv.mkDerivation {
-   # This has proven to be less error-prone than the previous systemd fork.
-   src = fetchFromGitHub {
-     owner = "systemd";
--    repo = "systemd";
-+    repo = "systemd-stable";
-     rev = "v${version}";
--    sha256 = "1nwsr6p65zy5jpabvjbszq5g556l1npaf2xsik4p4pvjjwnn1nx6";
-+    sha256 = "0nj362m2zwvszmpywirym0jbkhz07m71hpqj4fw1zzlq4zi23c6n";
-   };
- 
-   # If these need to be regenerated, `git am path/to/00*.patch` them into a
+`cura` didn't build.
+
+The `pytestpep8` package is unmaintained and broken with the latest pytest version (AFAICT).  Other packages are probably broken as well because they depend on `pytestpep8`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106835
+base-commit: dbfbbabc96646371b259c8e33beb89fde3f1b892
