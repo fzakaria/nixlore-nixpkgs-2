@@ -1,40 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncplay: 1.6.6 -> 1.6.7
-Date: Sun, 13 Dec 2020 09:01:34 +0000
-Message-ID: <106807.patch.2a36bf9ee10e@nixpkgs.nixlore.dev>
-In-Reply-To: <106807@nixpkgs.nixlore.dev>
-References: <106807@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.spidermonkey_78: error[E0463]: can't find crate for `std` in rust hello world check
+Date: Sun, 13 Dec 2020 09:02:48 +0000
+Message-ID: <106805.c743976230@nixpkgs.nixlore.dev>
+In-Reply-To: <106805@nixpkgs.nixlore.dev>
+References: <106805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106807/commits/2a36bf9ee10e38146084e02b9772a402a041fda9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106805#issuecomment-743976230
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This specific bug does not happen when 9eb79c42eb8b6ea07add51d972de0df1d7383f71 is reverted, cc @petabyteboy. 
 
-diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-index da4551d7f555..e93b6f9a432a 100644
---- a/pkgs/applications/networking/syncplay/default.nix
-+++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "syncplay";
--  version = "1.6.6";
-+  version = "1.6.7";
- 
-   format = "other";
- 
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
-     owner = "Syncplay";
-     repo = "syncplay";
-     rev = "v${version}";
--    sha256 = "1wkxdp7dv5y1100awy949higvs5035ylfyl83qrp4lnimy3imw09";
-+    sha256 = "1hxmd13sff51lh9l3vpk33qrzf7gi58c76bc01iqimp17sxwfz3k";
-   };
- 
-   propagatedBuildInputs = [ pyside2 shiboken2 twisted certifi ] ++ twisted.extras.tls;
+Any pointers?
+
+We now have 
+
+```
+In file included from Unified_cpp_js_src_wasm2.cpp:38:
+/build/firefox-78.4.0/js/src/wasm/WasmSignalHandlers.cpp:540:19: error: field 'ufp' has incomplete type 'user_vfp'
+  540 |   struct user_vfp ufp;
+      |                   ^~~
+/build/firefox-78.4.0/js/src/wasm/WasmSignalHandlers.cpp:540:10: note: forward declaration of 'struct user_vfp'
+  540 |   struct user_vfp ufp;
+      |          ^~~~~~~~
+/build/firefox-78.4.0/js/src/wasm/WasmSignalHandlers.cpp:541:23: error: field 'ufp_exc' has incomplete type 'user_vfp_exc'
+  541 |   struct user_vfp_exc ufp_exc;
+      |                       ^~~~~~~
+/build/firefox-78.4.0/js/src/wasm/WasmSignalHandlers.cpp:541:10: note: forward declaration of 'struct user_vfp_exc'
+  541 |   struct user_vfp_exc ufp_exc;
+      |          ^~~~~~~~~~~~
+```
+
+causing a build failure, hidden in a sea of warnings but it's probably unrelated.
