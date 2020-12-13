@@ -1,26 +1,29 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system instability after updating systems
-Date: Sun, 13 Dec 2020 14:15:57 +0000
-Message-ID: <106791.c744014132@nixpkgs.nixlore.dev>
-In-Reply-To: <106791@nixpkgs.nixlore.dev>
-References: <106791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
+Date: Sun, 13 Dec 2020 14:22:13 +0000
+Message-ID: <106830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106791#issuecomment-744014132
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this as well (or at least, I think I'm seeing the same thing). This is on latest nixos-unstable-small.
-```
-Dec 13 15:09:46 hostname kernel: show_signal_msg: 1 callbacks suppressed
-Dec 13 15:09:46 hostname kernel: systemd[1]: segfault at 7f4ade96ff70 ip 00007f4ade96ff70 sp 00007ffd8063df58 error 15 in libc-2.32.so[7f4ade96f000+2000]
-Dec 13 15:09:46 hostname kernel: Code: 00 00 30 ff 96 de 4a 7f 00 00 30 84 1d b2 53 56 00 00 70 95 1d b2 53 56 00 00 50 ff 96 de 4a 7f 00 00 50 ff 96 de 4a 7f 00 00 <80> b5 22 b2 53 56 00 00 80 b5 22 b2 53 56 00 00 70 ff 96 de 4a 7f
-Dec 13 15:09:46 hostname systemd-coredump[745]: Due to PID 1 having crashed coredump collection will now be turned off.
-Dec 13 15:09:51 hostname systemd-coredump[745]: Cannot resolve systemd-coredump user. Proceeding to dump core as root: No such process
-Dec 13 15:09:51 hostname systemd-coredump[745]: Process 743 (systemd) of user 0 dumped core.
-Dec 13 15:09:51 hostname systemd[1]: Caught <SEGV>, dumped core as pid 743.
-Dec 13 15:09:51 hostname systemd[1]: Freezing execution.
-```
-Reboot only works with `systemctl reboot --force --force` (and does not fix the problem).
+Fixes breakage intrduced by #101142
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106830
+base-commit: bc436535984e74a7e7d9f8cfbece4d654713c708
