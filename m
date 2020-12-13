@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replace wpa_supplicant with iwd in the (minimal) iso image
-Date: Sun, 13 Dec 2020 15:07:35 +0000
-Message-ID: <105560.c744020842@nixpkgs.nixlore.dev>
-In-Reply-To: <105560@nixpkgs.nixlore.dev>
-References: <105560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-upstream: init at 0.1.5
+Date: Sun, 13 Dec 2020 16:24:21 +0000
+Message-ID: <105674.c744031974@nixpkgs.nixlore.dev>
+In-Reply-To: <105674@nixpkgs.nixlore.dev>
+References: <105674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560#issuecomment-744020842
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105674#issuecomment-744031974
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also for ppl with those short disconnects, you might want to play with `RoamThreshold`, `DisableRoamingScan` and `BandModifier5Ghz` (see `man iwd.config` for their meaning), and see if that improves things. This sounds like it *could* be caused by a scan triggered for roaming by weak signal strength (perhaps in combination with driver specific issues?). I think roaming is also one of those areas where wpa_supplicant might be a lot more conservative?
+I too think that we should keep it as is. Binary patching should be avoided as much as possible because it would require quite a lot more work to upgrade packages on a regular basis.
+
+This could solved more cleanly by submitting a PR upstream to suppress the message if `git-remote-rad` is found in `PATH`.
