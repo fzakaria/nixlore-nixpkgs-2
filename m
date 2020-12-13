@@ -1,37 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2020.12.12 -> 2020.12.14
-Date: Sun, 13 Dec 2020 20:06:27 +0000
-Message-ID: <106849.patch.d444a5ff39fd@nixpkgs.nixlore.dev>
-In-Reply-To: <106849@nixpkgs.nixlore.dev>
-References: <106849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.19.1
+Date: Sun, 13 Dec 2020 20:18:26 +0000
+Message-ID: <106836.c744062512@nixpkgs.nixlore.dev>
+In-Reply-To: <106836@nixpkgs.nixlore.dev>
+References: <106836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106849/commits/d444a5ff39fde18574cb344ec4ee4d48c2bf1439
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106836#issuecomment-744062512
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.12.14
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index a394a1a667c5..9e2afd9b0683 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.12.12";
-+  version = "2020.12.14";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0iv4l78ylzx8q6myv4v7xq6r5y0hacz6l30bqk1szncfikvfc3cf";
-+    sha256 = "0ws2nsvn0qlnnyxz9g95ffygscfmg5npzmwbq8iyyi6b2njsb0cn";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+I took a quick look at the changes, it all looks good but I suggest using fetchFromGitHub over fetchTarball when fetching from github, idr why but it's preferred (something like faster downloads).
