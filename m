@@ -1,49 +1,17 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: add nvim-scrollview
-Date: Sun, 13 Dec 2020 15:39:50 +0000
-Message-ID: <106833.c744025371@nixpkgs.nixlore.dev>
-In-Reply-To: <106833@nixpkgs.nixlore.dev>
-References: <106833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-utils: remove unmaintained pytestpep8 dependency
+Date: Sun, 13 Dec 2020 15:41:36 +0000
+Message-ID: <106835.c744025623@nixpkgs.nixlore.dev>
+In-Reply-To: <106835@nixpkgs.nixlore.dev>
+References: <106835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106833#issuecomment-744025371
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106835#issuecomment-744025623
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106833` [1](https://github.com/Mic92/nixpkgs-review)
+Apparently we already have a bug for this: #106579
 
-  31 packages built:
-
-- spacevim
-- vimPlugins.nerdcommenter (vimPlugins.The_NERD_Commenter)
-- vimPlugins.YouCompleteMe
-- vimPlugins.awesome-vim-colorschemes
-- vimPlugins.coc-explorer
-- vimPlugins.coc-nvim
-- vimPlugins.defx-nvim
-- vimPlugins.far-vim
-- vimPlugins.fzf-vim
-- vimPlugins.gitgutter (vimPlugins.vim-gitgutter)
-- vimPlugins.glow-nvim
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-lsputils
-- vimPlugins.nvim-scrollview
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.plenary-nvim
-- vimPlugins.popfix
-- vimPlugins.popup-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.vim-clap
-- vimPlugins.vim-devicons
-- vimPlugins.vim-go
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-jsbeautify
-- vimPlugins.vim-lsp
-- vimPlugins.vim-terraform
-- vimPlugins.vimtex
-- vimPlugins.vista-vim
+This PR now contains @drewrisinger's fix from that PR.
