@@ -1,36 +1,32 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams: 1.3.00.25560 -> 1.3.00.30857
-Date: Sun, 13 Dec 2020 13:42:07 +0000
-Message-ID: <106826.patch.d450e12bfa87@nixpkgs.nixlore.dev>
-In-Reply-To: <106826@nixpkgs.nixlore.dev>
-References: <106826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nomad: bump to 0.11.8, 0.12.9
+Date: Sun, 13 Dec 2020 14:08:05 +0000
+Message-ID: <106827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106826/commits/d450e12bfa872df9071ee6d0071510272c3d1f25
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106827
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teams/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Latest point releases for 0.11 and 0.12.
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-index bf864eb41475..1f4e11527ccd 100644
---- a/pkgs/applications/networking/instant-messengers/teams/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "teams";
--  version = "1.3.00.25560";
-+  version = "1.3.00.30857";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_${version}_amd64.deb";
--    sha256 = "0kpcd9q6v2qh0dzddykisdbi3djbxj2rl70wchlzrb6bx95hkzmc";
-+    sha256 = "06r48h1fr2si2g5ng8hsnbcmr70iapnafj21v5bzrzzrigzb2n2h";
-   };
- 
-   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106827
+base-commit: 62fab0d98ae9f62c41832ec2986bb7d8622786a0
