@@ -1,34 +1,74 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitcoin: 0.20.1 -> 0.21.0 + allow build without wallet
-Date: Sun, 13 Dec 2020 16:07:25 +0000
-Message-ID: <106837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitcoin: introduce withWallet flag, allow building without wallet
+Date: Sun, 13 Dec 2020 16:07:26 +0000
+Message-ID: <106837.patch.672607c41f28@nixpkgs.nixlore.dev>
+In-Reply-To: <106837@nixpkgs.nixlore.dev>
+References: <106837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106837/commits/672607c41f28570ea435989ac9f470e528a062ff
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* version update
-* allow to build bitcoin{,d} without wallet via `--disable-wallet` configure option
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106837
-base-commit: 04da76396584bf757e3b4b7c65871d915dc3679b
+ pkgs/applications/blockchains/bitcoin.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
+index 80e935f2b1a8..3bda048a0cf3 100644
+--- a/pkgs/applications/blockchains/bitcoin.nix
++++ b/pkgs/applications/blockchains/bitcoin.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , fetchurl
+-, pkgconfig
++, pkg-config
+ , autoreconfHook
+ , db48
+ , boost
+@@ -16,6 +16,7 @@
+ , qrencode
+ , libevent
+ , withGui
++, withWallet ? true
+ }:
+ 
+ with stdenv.lib;
+@@ -40,11 +41,12 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs =
+-    [ pkgconfig autoreconfHook ]
++    [ pkg-config autoreconfHook ]
+     ++ optional stdenv.isDarwin hexdump
+     ++ optional withGui wrapQtAppsHook;
+-  buildInputs = [ db48 boost zlib zeromq miniupnpc libevent ]
++  buildInputs = [ boost zlib zeromq miniupnpc libevent ]
+     ++ optionals stdenv.isLinux [ util-linux ]
++    ++ optionals withWallet [ db48 ]
+     ++ optionals withGui [ qtbase qttools qrencode ];
+ 
+   postInstall = optional withGui ''
+@@ -58,8 +60,9 @@ stdenv.mkDerivation rec {
+   ] ++ optionals (!doCheck) [
+     "--disable-tests"
+     "--disable-gui-tests"
+-  ]
+-  ++ optionals withGui [
++  ] ++ optionals (!withWallet) [
++    "--disable-wallet"
++  ] ++ optionals withGui [
+     "--with-gui=qt5"
+     "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+   ];
+@@ -87,7 +90,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://bitcoin.org/";
+     downloadPage = "https://bitcoincore.org/bin/bitcoin-core-${version}/";
+     changelog = "https://bitcoincore.org/en/releases/${version}/";
+-    maintainers = with maintainers; [ roconnor ];
++    maintainers = with maintainers; [ prusnak roconnor ];
+     license = licenses.mit;
+     platforms = platforms.unix;
+   };
