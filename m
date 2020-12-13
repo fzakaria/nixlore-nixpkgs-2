@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyopenssl: 19.1.0 -> 20.0.0
-Date: Sun, 13 Dec 2020 08:47:19 +0000
-Message-ID: <105454.c743974792@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2020 09:18:43 +0000
+Message-ID: <105454.c743977788@nixpkgs.nixlore.dev>
 In-Reply-To: <105454@nixpkgs.nixlore.dev>
 References: <105454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105454#issuecomment-743974792
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105454#issuecomment-743977788
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe also pyopenssl upstream could help here. They seem to be responsive. I just could not get tests set up on pyopenssl master.
+Ouch. Looking into this a bit, though it's not my comfort zone.
+
+First observations: 2047, 12, 20, 17, 11, 20 is indeed 2460474680 since epoch, which is indeed larger than fits in a signed 32-bit int (2^31=2147483648)
