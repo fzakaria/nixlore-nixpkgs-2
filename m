@@ -1,32 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: find prefixed nm when cross compiling
-Date: Sun, 13 Dec 2020 07:08:49 +0000
-Message-ID: <106804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: find prefixed nm when cross compiling
+Date: Sun, 13 Dec 2020 07:08:50 +0000
+Message-ID: <106804.patch.01698009aca6@nixpkgs.nixlore.dev>
+In-Reply-To: <106804@nixpkgs.nixlore.dev>
+References: <106804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106804/commits/01698009aca69ff39185c67581ea87dba8d73a30
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/106759
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106804
-base-commit: 58cb5383869ced196b0b198a78daca08b63e958e
+ pkgs/development/libraries/mesa/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 891e11dbadf9..08c50f654c92 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -101,6 +101,10 @@ stdenv.mkDerivation {
+       'DATADIR "/drirc.d"' '"${placeholder "out"}/drirc.d"'
+     substituteInPlace src/util/meson.build --replace \
+       "get_option('datadir')" "'${placeholder "out"}'"
++  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    substituteInPlace meson.build --replace \
++      "find_program('nm')" \
++      "find_program('${stdenv.cc.targetPrefix}nm')"
+   '';
+ 
+   outputs = [ "out" "dev" "drivers" ] ++ lib.optional enableOSMesa "osmesa";
