@@ -1,31 +1,31 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-Date: Sun, 13 Dec 2020 13:02:30 +0000
-Message-ID: <106822.patch.1282a971ebb7@nixpkgs.nixlore.dev>
-In-Reply-To: <106822@nixpkgs.nixlore.dev>
-References: <106822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] MMA: 20.02 -> 20.12
+Date: Sun, 13 Dec 2020 13:09:02 +0000
+Message-ID: <106823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822/commits/1282a971ebb7841b5f4d30d96b22b1c4ac5f27c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106823
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/open-music-kontrollers/synthpod.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/open-music-kontrollers/synthpod.nix b/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-index 4aad8aa76850..9b7964e839bf 100644
---- a/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-+++ b/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-@@ -7,7 +7,7 @@ callPackage ./generic.nix (args // rec {
-   url = "https://git.open-music-kontrollers.ch/lv2/synthpod/snapshot/synthpod-6f284bdad882037a522c120af92b96d8abf2de60.tar.xz";
-   sha256 = "sha256-59WBlOKum5Pcmq2CfFfRHCNEa8uPCoBk0kSjFlIcypw=";
- 
--  additionalBuildInputs = [ lilv libjack2 alsa-lib zita-alsa-pcmi libxcb xcbutilxrm sratom gtk2 qt5.qtbase qt5.wrapQtAppsHook  libvterm-neovim robodoc cmake ];
-+  additionalBuildInputs = [ lilv libjack2 alsa-lib zita-alsa-pcmi libxcb xcbutilxrm sratom gtk2 qt5.qtbase qt5.wrapQtAppsHook libvterm-neovim robodoc cmake ];
- 
-   description = "Lightweight Nonlinear LV2 Plugin Container";
- })
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106823
+base-commit: 62fab0d98ae9f62c41832ec2986bb7d8622786a0
