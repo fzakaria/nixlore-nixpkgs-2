@@ -1,10 +1,12 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archi: unbreak build
-Date: Sun, 13 Dec 2020 10:44:44 +0000
-Message-ID: <106814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archi: unbreak build
+Date: Sun, 13 Dec 2020 10:44:45 +0000
+Message-ID: <106814.patch.b25ba4a6329c@nixpkgs.nixlore.dev>
+In-Reply-To: <106814@nixpkgs.nixlore.dev>
+References: <106814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106814/commits/b25ba4a6329c6f3e4b4a75889e47f59020630bc4
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Additionally make a wrapper to put the jdk in the PATH to avoid
 needed a global JDK
-
-###### Motivation for this change
-
-Unbreak Archi build and add a wrapper to put jdk in the PATH
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106814
-base-commit: 37dfd61f02dbbb75c088786b24c37eb08ddf446e
+ pkgs/tools/misc/archi/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
+index 41562ccbf711..f0a2a56668a8 100644
+--- a/pkgs/tools/misc/archi/default.nix
++++ b/pkgs/tools/misc/archi/default.nix
+@@ -2,6 +2,8 @@
+ , fetchurl
+ , fetchzip
+ , autoPatchelfHook
++, makeWrapper
++, jdk
+ , libsecret
+ }:
+ 
+@@ -29,17 +31,20 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
++    makeWrapper
+   ];
+ 
+   installPhase =
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       ''
+-      mkdir -p $out/bin
+-        for f in configuration features p2 plugins Archi.ini Archi; do
+-          cp $f $out/bin/
++        mkdir -p $out/bin $out/libexec
++        for f in configuration features p2 plugins Archi.ini; do
++          cp -r $f $out/libexec
+         done
+ 
+-        install -D -m755 Archi $out/bin/Archi
++        install -D -m755 Archi $out/libexec/Archi
++        makeWrapper $out/libexec/Archi $out/bin/Archi \
++          --prefix PATH : ${jdk}/bin
+       ''
+     else
+       ''
