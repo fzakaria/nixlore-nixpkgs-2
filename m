@@ -1,36 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfsUnstable: 2.0.0-rc3 -> 2.0.0
-Date: Sun, 13 Dec 2020 17:22:12 +0000
-Message-ID: <106841.c744039646@nixpkgs.nixlore.dev>
-In-Reply-To: <106841@nixpkgs.nixlore.dev>
-References: <106841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 247 -> 247.1
+Date: Sun, 13 Dec 2020 17:44:28 +0000
+Message-ID: <106834.c744042692@nixpkgs.nixlore.dev>
+In-Reply-To: <106834@nixpkgs.nixlore.dev>
+References: <106834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106841#issuecomment-744039646
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106834#issuecomment-744042692
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106841` [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages built:
-
-- linuxPackages-libre.zfsUnstable
-- linuxPackages.zfsUnstable
-- linuxPackages_4_14.zfsUnstable
-- linuxPackages_4_19.zfsUnstable
-- linuxPackages_4_4.zfsUnstable
-- linuxPackages_4_9.zfsUnstable
-- linuxPackages_5_8.zfsUnstable
-- linuxPackages_5_9.zfsUnstable
-- linuxPackages_hardened.zfsUnstable
-- linuxPackages_latest-libre.zfsUnstable
-- linuxPackages_latest_hardened.zfsUnstable
-- linuxPackages_latest_xen_dom0.zfsUnstable
-- linuxPackages_latest_xen_dom0_hardened.zfsUnstable
-- linuxPackages_testing_bcachefs.zfsUnstable
-- linuxPackages_xen_dom0.zfsUnstable
-- linuxPackages_xen_dom0_hardened.zfsUnstable
-- linuxPackages_zen.zfsUnstable
-- zfsUnstable
+Running this successfully on the two servers I was having problems on. Everything seems stable so far, but the segfault happened after a seemingly random amount of time, so 🤷‍♀️.
