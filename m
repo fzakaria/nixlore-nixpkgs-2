@@ -1,31 +1,30 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archivy: relax watchdog dependency
-Date: Sun, 13 Dec 2020 10:33:49 +0000
-Message-ID: <106813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archivy: relax watchdog dependency
+Date: Sun, 13 Dec 2020 10:33:50 +0000
+Message-ID: <106813.patch.0f6ae5eec81d@nixpkgs.nixlore.dev>
+In-Reply-To: <106813@nixpkgs.nixlore.dev>
+References: <106813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106813/commits/0f6ae5eec81dea7f18a183b6678518eb0eed5f17
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106813
-base-commit: e955c4315f577d084afc3d6a792371ce58397223
+ pkgs/applications/misc/archivy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
+index 09779f8876f8..9d256183f46c 100644
+--- a/pkgs/applications/misc/archivy/default.nix
++++ b/pkgs/applications/misc/archivy/default.nix
+@@ -22,6 +22,7 @@ python3.pkgs.buildPythonApplication rec {
+       --replace 'WTForms ==' 'WTForms >=' \
+       --replace 'python_dotenv ==' 'python_dotenv >=' \
+       --replace 'attrs == 20.2.0' 'attrs' \
++      --replace 'watchdog == 0.10.3' 'watchdog' \
+       --replace 'python_frontmatter == 0.5.0' 'python_frontmatter' \
+       --replace 'requests ==' 'requests >='
+   '';
