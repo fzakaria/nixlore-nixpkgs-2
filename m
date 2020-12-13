@@ -1,16 +1,15 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xarchiver: fix running
-Date: Fri, 11 Dec 2020 08:03:05 +0000
-Message-ID: <101788.c743039696@nixpkgs.nixlore.dev>
-In-Reply-To: <101788@nixpkgs.nixlore.dev>
-References: <101788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk: 10.12 -> 10.13
+Date: Sun, 13 Dec 2020 14:28:12 +0000
+Message-ID: <101940.c744015730@nixpkgs.nixlore.dev>
+In-Reply-To: <101940@nixpkgs.nixlore.dev>
+References: <101940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101788#issuecomment-743039696
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101940#issuecomment-744015730
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! I would need more time in the day too :)
-How can one get merge power for nixpkgs?
+Any updates on this PR?
