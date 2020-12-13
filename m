@@ -1,58 +1,43 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitcoin: 0.20.1 -> 0.21.0
-Date: Sun, 13 Dec 2020 16:07:27 +0000
-Message-ID: <106837.patch.f324c9a0b616@nixpkgs.nixlore.dev>
-In-Reply-To: <106837@nixpkgs.nixlore.dev>
-References: <106837@nixpkgs.nixlore.dev>
+Subject: Old cp argument breaks dwarf fortress
+Date: Sun, 13 Dec 2020 16:10:20 +0000
+Message-ID: <106838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106837/commits/f324c9a0b616bc0cb48ddded1744bfc66129346f
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106838
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ add sqlite to buildInputs (if wallet is enabled)
----
- pkgs/applications/blockchains/bitcoin.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Dwarf Fortress installs successfully, but it fails on launch. The "--no-preserve" argument of cp in [this line](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in#L23) appears to be out of date.
 
-diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
-index 3bda048a0cf3..3d4e9c038be0 100644
---- a/pkgs/applications/blockchains/bitcoin.nix
-+++ b/pkgs/applications/blockchains/bitcoin.nix
-@@ -3,6 +3,7 @@
- , pkg-config
- , autoreconfHook
- , db48
-+, sqlite
- , boost
- , zeromq
- , hexdump
-@@ -21,7 +22,7 @@
- 
- with stdenv.lib;
- let
--  version = "0.20.1";
-+  version = "0.21.0";
-   majorMinorVersion = versions.majorMinor version;
-   desktop = fetchurl {
-     url = "https://raw.githubusercontent.com/bitcoin-core/packaging/${majorMinorVersion}/debian/bitcoin-qt.desktop";
-@@ -37,7 +38,7 @@ stdenv.mkDerivation rec {
-       "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
-       "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
-     ];
--    sha256 = "4bbd62fd6acfa5e9864ebf37a24a04bc2dcfe3e3222f056056288d854c53b978";
-+    sha256 = "1a91202c62ee49fb64d57a52b8d6d01cd392fffcbef257b573800f9289655f37";
-   };
- 
-   nativeBuildInputs =
-@@ -46,7 +47,7 @@ stdenv.mkDerivation rec {
-     ++ optional withGui wrapQtAppsHook;
-   buildInputs = [ boost zlib zeromq miniupnpc libevent ]
-     ++ optionals stdenv.isLinux [ util-linux ]
--    ++ optionals withWallet [ db48 ]
-+    ++ optionals withWallet [ db48 sqlite ]
-     ++ optionals withGui [ qtbase qttools qrencode ];
- 
-   postInstall = optional withGui ''
+```
+me@computer ~ [1]> dwarf-fortress
+Using /home/me/.local/share/df_linux as Dwarf Fortress overlay directory.
+If you do any changes in it, don't forget to clean it when updating the game version!
+We try to detect changes based on data directories being symbolic links -- keep this in mind.
+
+cp: unrecognized option --no-preserve=all
+BusyBox v1.31.1 () multi-call binary.
+
+Usage: cp [OPTIONS] SOURCE... DEST
+
+Copy SOURCE(s) to DEST
+	-a	Same as -dpR
+	-R,-r	Recurse
+	-d,-P	Preserve symlinks (default if -R)
+	-L	Follow all symlinks
+	-H	Follow symlinks on command line
+	-p	Preserve file attributes if possible
+	-f	Overwrite
+	-i	Prompt before overwrite
+	-l,-s	Create (sym)links
+	-T	Treat DEST as a normal file
+	-u	Copy only newer files
+```
+
+Could someone familiar with the expected behavior of the script take a look? @abbradar, @matthewbauer, @cole-h
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106838
