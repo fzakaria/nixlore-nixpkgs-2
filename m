@@ -1,33 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vieb: init at 3.1.0
-Date: Sun, 13 Dec 2020 12:52:12 +0000
-Message-ID: <106821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mkYarnPackage: allow overriding version
+Date: Sun, 13 Dec 2020 12:52:13 +0000
+Message-ID: <106821.patch.b184f8f883eb@nixpkgs.nixlore.dev>
+In-Reply-To: <106821@nixpkgs.nixlore.dev>
+References: <106821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106821/commits/b184f8f883eb95ba4519b22987d5d6776e2c1dcd
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Vieb is an electron-based web browser with vim bindings.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106821
-base-commit: 62fab0d98ae9f62c41832ec2986bb7d8622786a0
+ pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+index 89bc169d5038..ad7e2738bf59 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+@@ -238,7 +238,7 @@ in rec {
+       package = lib.importJSON packageJSON;
+       pname = package.name;
+       safeName = reformatPackageName pname;
+-      version = package.version or attrs.version;
++      version = attrs.version or package.version;
+       baseName = unlessNull name "${safeName}-${version}";
+ 
+       workspaceDependenciesTransitive = lib.unique (
