@@ -1,21 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoc: 8.6.9 -> 9.0.4
-Date: Sun, 13 Dec 2020 19:25:04 +0000
-Message-ID: <102398.c744055775@nixpkgs.nixlore.dev>
-In-Reply-To: <102398@nixpkgs.nixlore.dev>
-References: <102398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
+Date: Sun, 13 Dec 2020 23:31:13 +0000
+Message-ID: <102355.c744087852@nixpkgs.nixlore.dev>
+In-Reply-To: <102355@nixpkgs.nixlore.dev>
+References: <102355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-744055775
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#issuecomment-744087852
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- btrfs-progs
-- ninja
-- zeromq
+This seems to have broken the channel-blocking networking.networkd.privacy test: #106858.
