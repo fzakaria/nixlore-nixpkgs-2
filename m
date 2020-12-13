@@ -1,27 +1,17 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Sat, 12 Dec 2020 21:38:40 +0000
-Message-ID: <95225.rc541785406@nixpkgs.nixlore.dev>
-In-Reply-To: <95225.rc531381897@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev> <95225.rc531381897@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2020 05:56:46 +0000
+Message-ID: <95225.r550887664@nixpkgs.nixlore.dev>
+In-Reply-To: <95225@nixpkgs.nixlore.dev>
+References: <95225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#discussion_r541785406
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#pullrequestreview-550887664
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mangohud/combined.nix b/pkgs/tools/graphics/mangohud/combined.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +  paths = [
-> +    mangohud_32
-> +  ] ++
-> +  lib.lists.optionals
-> +    stdenv.is64bit
-> +    [ mangohud_64 ]
-> +  ;
+Approved.
 
-okay I think I manged to rebase without doing something horrible!
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
