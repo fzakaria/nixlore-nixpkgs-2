@@ -1,33 +1,54 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsd: 0.18.0 -> 0.19.0
-Date: Sun, 13 Dec 2020 20:24:31 +0000
-Message-ID: <106850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsd: 0.18.0 -> 0.19.0
+Date: Sun, 13 Dec 2020 20:24:32 +0000
+Message-ID: <106850.patch.665fa6c53ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <106850@nixpkgs.nixlore.dev>
+References: <106850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106850/commits/665fa6c53ab6ddc9e9080b28d9c278ab50506a02
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Peltoche/lsd/releases/tag/0.19.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106850
-base-commit: f37a1749c3115c8cd896bbf81f027d63e5302aae
+ pkgs/tools/misc/lsd/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
+index 2acd5a789ab7..706b66d998c3 100644
+--- a/pkgs/tools/misc/lsd/default.nix
++++ b/pkgs/tools/misc/lsd/default.nix
+@@ -7,25 +7,24 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lsd";
+-  version = "0.18.0";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Peltoche";
+     repo = pname;
+     rev = version;
+-    sha256 = "006fy87jrb77cpa6bywchcvq1p74vlpy151q1j4nsj8npbr02krj";
++    sha256 = "1iiczdsqw0i6cz492177z6lr8s7fikn151j8p76fmr77zk0bm6q2";
+   };
+ 
+-  cargoSha256 = "0mrvcca9y0vylcrbfxxba45v05qxd8z91vb4in88px60xah0dy3q";
++  cargoSha256 = "1r2mkpicsyihlrim3bnmscgg5rnaijpvgq8c846zqj7ly8v8qqvg";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
+     installShellCompletion $releaseDir/build/lsd-*/out/{_lsd,lsd.{bash,fish}}
+   '';
+ 
+-  checkFlags = stdenv.lib.optionals stdenv.isDarwin [
+-    "--skip meta::filetype::test::test_socket_type"
+-  ];
++  # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
++  doCheck = false;
+ 
+   passthru.tests = { inherit (nixosTests) lsd; };
+ 
