@@ -1,37 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [staging] perlPackages: bulk update
-Date: Sun, 13 Dec 2020 12:44:41 +0000
-Message-ID: <106820@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] [nix-update-cpan] perlPackages.AlgorithmC3: 0.10 -> 0.11
+Date: Sun, 13 Dec 2020 12:44:42 +0000
+Message-ID: <106820.patch.073f83cf1439@nixpkgs.nixlore.dev>
+In-Reply-To: <106820@nixpkgs.nixlore.dev>
+References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/073f83cf143995ac4045966f19cadfd82f898af4
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the first semi-automatic bulk update of `perlPackages` using [nix-update-cpan](https://github.com/stigtsp/nix-update-cpan), when stable the plan is to add this tool to `maintainers/scripts/`
-
-Changes to dependencies have been added manually.
-
-Cc: @aanderse @zakame @SuperSandro2000
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106820
-base-commit: d43d1507c5da8b50387bd5bdae6afed18382674e
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2475b1ab6be6..349729143278 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -129,10 +129,10 @@ let
+ 
+   AlgorithmC3 = buildPerlPackage {
+     pname = "Algorithm-C3";
+-    version = "0.10";
++    version = "0.11";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/H/HA/HAARG/Algorithm-C3-0.10.tar.gz";
+-      sha256 = "01hlcaxndls86bl92rkd3fvf9pfa3inxqaimv88bxs95803kmkss";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Algorithm-C3-0.11.tar.gz";
++      sha256 = "02ck52cf0yyk57354rd1rp5l0kbfwi1pvg2lh3jadvjxfrkq9x5a";
+     };
+     meta = {
+       description = "A module for merging hierarchies using the C3 algorithm";
