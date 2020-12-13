@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: fix for #89057 - systemd and bacula fight
-Date: Sun, 13 Dec 2020 14:11:58 +0000
-Message-ID: <106689.c744013649@nixpkgs.nixlore.dev>
-In-Reply-To: <106689@nixpkgs.nixlore.dev>
-References: <106689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python27Packages.pytestpep8: remove due to pytest v6 incompatibility
+Date: Sun, 13 Dec 2020 15:51:32 +0000
+Message-ID: <106579.c744026992@nixpkgs.nixlore.dev>
+In-Reply-To: <106579@nixpkgs.nixlore.dev>
+References: <106579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106689#issuecomment-744013649
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106579#issuecomment-744026992
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I’ve looked a bit closer. I think the real reason this wasn’t working is that User and Group aren’t set on the units, so systemd assumes the unit will be run by root. Could you try setting those to see if it helps?
+All of the issues seem to have been addressed.  I'm merging this now because the PR unbreaks `cura`.  Please open a new PR for further improvements.
