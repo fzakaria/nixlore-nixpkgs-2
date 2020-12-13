@@ -1,22 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sqlite-utils: depend on sqlite-fts4
-Date: Sun, 13 Dec 2020 18:48:55 +0000
-Message-ID: <104253.c744051132@nixpkgs.nixlore.dev>
-In-Reply-To: <104253@nixpkgs.nixlore.dev>
-References: <104253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svt-av1: init at 0.8.6 // ffmpeg-full: enable svt-av1
+Date: Sun, 13 Dec 2020 20:52:23 +0000
+Message-ID: <104195.rc542003201@nixpkgs.nixlore.dev>
+In-Reply-To: <104195.patch.c378a3370599@nixpkgs.nixlore.dev>
+References: <104195@nixpkgs.nixlore.dev> <104195.patch.c378a3370599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253#issuecomment-744051132
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104195#discussion_r542003201
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks to be a small flakey difference. I'm okay with just disabling the tests
-```
-builder for '/nix/store/x10pnlagpnchjc73wqp38isjq1045pzz-python3.7-sqlite-utils-3.0.drv' failed with exit code 1; last 10 log lines:
-          assert 0 == result.exit_code
-          size_after_optimize = os.stat(db_path).st_size
-  >       assert size_after_optimize < size_before_optimize
-  E       assert 1667072 < 1662976
-```
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12642,6 +12644,7 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+>      libmfx = if stdenv.isDarwin then null else intel-media-sdk;
+>      libpulseaudio = if stdenv.isDarwin then null else libpulseaudio;
+>      rav1e = if stdenv.isDarwin then null else rav1e;
+> +    svt-av1 = if stdenv.isDarwin then null else svt-av1;
+
+This line is not necessary, it builds on darwin. Would you mind removing it?
+Besides that, LGTM
