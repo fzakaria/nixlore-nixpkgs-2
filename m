@@ -1,33 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsWithPackages: fix application wrapper on darwin
-Date: Sun, 13 Dec 2020 05:01:24 +0000
-Message-ID: <106802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsWithPackages: fix application wrapper on darwin
+Date: Sun, 13 Dec 2020 05:01:25 +0000
+Message-ID: <106802.patch.eb9751c6d65c@nixpkgs.nixlore.dev>
+In-Reply-To: <106802@nixpkgs.nixlore.dev>
+References: <106802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106802/commits/eb9751c6d65cbe10e697499d943bd3bec692d4da
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes a regression of 0127013b0f2a27ee8eec886283948648ef66fbf0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106802
-base-commit: 58cb5383869ced196b0b198a78daca08b63e958e
+ pkgs/build-support/emacs/wrapper.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index a3ab30afc632..0afd0f831fe2 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -175,9 +175,9 @@ runCommand
+ 
+       substitute ${./wrapper.sh} $out/Applications/Emacs.app/Contents/MacOS/Emacs \
+         --subst-var-by bash ${emacs.stdenv.shell} \
+-        --subst-var-by wrapperSiteLisp "$emacs/Applications/Emacs.app/Contents/MacOS/Emacs" \
+-        --subst-var prog
+-      chmod +x $out/bin/$progname
++        --subst-var-by wrapperSiteLisp "$deps/share/emacs/site-lisp" \
++        --subst-var-by prog "$emacs/Applications/Emacs.app/Contents/MacOS/Emacs"
++      chmod +x $out/Applications/Emacs.app/Contents/MacOS/Emacs
+     fi
+ 
+     mkdir -p $out/share
