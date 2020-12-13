@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox/wrapper: use writeText instead of builtins.toFile
-Date: Sun, 13 Dec 2020 19:46:43 +0000
-Message-ID: <106825.c744058580@nixpkgs.nixlore.dev>
-In-Reply-To: <106825@nixpkgs.nixlore.dev>
-References: <106825@nixpkgs.nixlore.dev>
+Subject: Re: Meld displays nothing in right pane when comparing directories
+Date: Sun, 13 Dec 2020 19:57:07 +0000
+Message-ID: <106844.c744059825@nixpkgs.nixlore.dev>
+In-Reply-To: <106844@nixpkgs.nixlore.dev>
+References: <106844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106825#issuecomment-744058580
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106844#issuecomment-744059825
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah didn't see that, sorry for the noise!
+Interesting. Does it happen if you install/enable adwaita-icon-theme?
