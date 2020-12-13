@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: fix segfaults on ppc64
-Date: Sun, 13 Dec 2020 07:16:17 +0000
-Message-ID: <101315.merged.1607843777@nixpkgs.nixlore.dev>
-In-Reply-To: <101315@nixpkgs.nixlore.dev>
-References: <101315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] autoPatchelfHook: optimize performance; better error handling
+Date: Sun, 13 Dec 2020 07:22:28 +0000
+Message-ID: <101142.c743966449@nixpkgs.nixlore.dev>
+In-Reply-To: <101142@nixpkgs.nixlore.dev>
+References: <101142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101142#issuecomment-743966449
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7fdab2fb1c97e6f99013671a7a36e80b639832f5.
+So question is why this fails:
+
+```
+$ ldd ./mksdcard | sed -n -e 's/^[\t ]*\([^ ]\+\) => not found.*/\1/p'
+```
