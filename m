@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.janeStreet:_0.13_=E2=86=92_0.14?=
-Date: Sun, 13 Dec 2020 08:33:55 +0000
-Message-ID: <106386.c743973705@nixpkgs.nixlore.dev>
-In-Reply-To: <106386@nixpkgs.nixlore.dev>
-References: <106386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.opam-file-format: 2.0.0 -> 2.1.2
+Date: Sun, 13 Dec 2020 09:26:56 +0000
+Message-ID: <106107.c743978565@nixpkgs.nixlore.dev>
+In-Reply-To: <106107@nixpkgs.nixlore.dev>
+References: <106107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106386#issuecomment-743973705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106107#issuecomment-743978565
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of #106752.
+I guess this will be much easier to review after #106150 has been merged.
