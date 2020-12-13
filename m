@@ -1,35 +1,36 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/malloc: fix Scudo
-Date: Sun, 13 Dec 2020 17:20:55 +0000
-Message-ID: <106842.patch.f9ba5d9932f0@nixpkgs.nixlore.dev>
-In-Reply-To: <106842@nixpkgs.nixlore.dev>
-References: <106842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zfsUnstable: 2.0.0-rc3 -> 2.0.0
+Date: Sun, 13 Dec 2020 17:22:12 +0000
+Message-ID: <106841.c744039646@nixpkgs.nixlore.dev>
+In-Reply-To: <106841@nixpkgs.nixlore.dev>
+References: <106841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106842/commits/f9ba5d9932f070a07ace1710ea24dcd47edcfec5
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106841#issuecomment-744039646
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes segmentation faults.
-https://github.com/NixOS/nixpkgs/issues/100799
+Result of `nixpkgs-review pr 106841` [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit fc6948cd478ee0506608f8513ba64c7a5e23bfe3)
----
- nixos/modules/config/malloc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  18 packages built:
 
-diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
-index 31a659ee83fe..a3eb55d8a42e 100644
---- a/nixos/modules/config/malloc.nix
-+++ b/nixos/modules/config/malloc.nix
-@@ -23,7 +23,7 @@ let
-     };
- 
-     scudo = {
--      libPath = "${pkgs.llvmPackages.compiler-rt}/lib/linux/libclang_rt.scudo-x86_64.so";
-+      libPath = "${pkgs.llvmPackages_latest.compiler-rt}/lib/linux/libclang_rt.scudo-x86_64.so";
-       description = ''
-         A user-mode allocator based on LLVM Sanitizer’s CombinedAllocator,
-         which aims at providing additional mitigations against heap based
+- linuxPackages-libre.zfsUnstable
+- linuxPackages.zfsUnstable
+- linuxPackages_4_14.zfsUnstable
+- linuxPackages_4_19.zfsUnstable
+- linuxPackages_4_4.zfsUnstable
+- linuxPackages_4_9.zfsUnstable
+- linuxPackages_5_8.zfsUnstable
+- linuxPackages_5_9.zfsUnstable
+- linuxPackages_hardened.zfsUnstable
+- linuxPackages_latest-libre.zfsUnstable
+- linuxPackages_latest_hardened.zfsUnstable
+- linuxPackages_latest_xen_dom0.zfsUnstable
+- linuxPackages_latest_xen_dom0_hardened.zfsUnstable
+- linuxPackages_testing_bcachefs.zfsUnstable
+- linuxPackages_xen_dom0.zfsUnstable
+- linuxPackages_xen_dom0_hardened.zfsUnstable
+- linuxPackages_zen.zfsUnstable
+- zfsUnstable
