@@ -1,47 +1,33 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox/wrapper: use writeText instead of builtins.toFile
-Date: Sun, 13 Dec 2020 13:29:07 +0000
-Message-ID: <106825.patch.d8fab71e42a9@nixpkgs.nixlore.dev>
-In-Reply-To: <106825@nixpkgs.nixlore.dev>
-References: <106825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams: 1.3.00.25560 -> 1.3.00.30857
+Date: Sun, 13 Dec 2020 13:42:06 +0000
+Message-ID: <106826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106825/commits/d8fab71e42a9a1f7a7a5f66d868cca9877401b40
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106826
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index a9888c3c47be..61f03a93b39c 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, makeDesktopItem, makeWrapper, lndir, config
--, replace, fetchurl, zip, unzip, jq, xdg_utils
-+, replace, fetchurl, zip, unzip, jq, xdg_utils, writeText
- 
- ## various stuff that can be plugged in
- , flashplayer, hal-flash
-@@ -97,7 +97,7 @@ let
-       #   EXTRA PREF CHANGES  #
-       #                       #
-       #########################
--      policiesJson = builtins.toFile "policies.json"
-+      policiesJson = writeText "policies.json"
-         (builtins.toJSON enterprisePolicies);
- 
-       usesNixExtensions = nixExtensions != null;
-@@ -132,7 +132,7 @@ let
-         // extraPolicies;
-       };
- 
--      mozillaCfg = builtins.toFile "mozilla.cfg" ''
-+      mozillaCfg = writeText "mozilla.cfg" ''
- // First line must be a comment
- 
-         // Disables addon signature checking
+New release appeared for download.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106826
+base-commit: 62fab0d98ae9f62c41832ec2986bb7d8622786a0
