@@ -1,59 +1,22 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: wrapper updating an addon perserves addon settings
-Date: Sun, 13 Dec 2020 08:33:25 +0000
-Message-ID: <106000.c743973660@nixpkgs.nixlore.dev>
-In-Reply-To: <106000@nixpkgs.nixlore.dev>
-References: <106000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
+Date: Sun, 13 Dec 2020 08:51:50 +0000
+Message-ID: <105815.c743975193@nixpkgs.nixlore.dev>
+In-Reply-To: <105815@nixpkgs.nixlore.dev>
+References: <105815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106000#issuecomment-743973660
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-743975193
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't work with `firefox-bin`. Please make a separate PR for that.
-```nix
-let
-  pkgs = import <nixpkgs> {};
-in
-pkgs.wrapFirefox pkgs.firefox-bin-unwrapped {
-  browserName = "firefox";
-  pname = "firefox-bin";
-  desktopName = "Firefox";
-  nixExtensions = [
-    (pkgs.fetchFirefoxAddon {
-      name = "ublock";
-      url = "https://addons.mozilla.org/firefox/downloads/file/3679754/ublock_origin-1.31.0-an+fx.xpi";
-      sha256 = "1h768ljlh3pi23l27qp961v1hd0nbj2vasgy11bmcrlqp40zgvnr";
-    })
-  ];
+I welcome darwin support and I've been the person that upgraded _clj-kondo_ and _babashka_ the most this year.
 
-  extraPolicies = {
-    CaptivePortal = false;
-    DisableFirefoxStudies = true;
-    DisablePocket = true;
-    DisableTelemetry = true;
-    DisableFirefoxAccounts = true;
-    FirefoxHome = {
-      Pocket = false;
-      Snippets = false;
-    };
-    UserMessaging = {
-      ExtensionRecommendations = false;
-      SkipOnboarding = true;
-    };
-  };
+_babashka_ can be version bumped from my side (on **graalvm-ce-20.2**) before this is merged, but _clj-kondo v2020.12.12_ fails.
 
-  extraPrefs = ''
-      // Show more ssl cert infos
-      lockPref("security.identityblock.show_extended_validation", true);
+So it appears that there is a dependency here from _clj-kondo_ and in a minor way for _babashka_ (due to the one-line removal).
 
-      // Enable userchrome css
-      lockPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
-
-      // Enable dark dev tools
-      lockPref("devtools.theme","dark");
-    '';
-}
-```
+Having two PRs open and having it depend on it one another is very messy.
+I don't know the proper nixpkgs-way to untangle it. Thoughts?
