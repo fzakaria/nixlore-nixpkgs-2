@@ -1,39 +1,68 @@
 From: "Lyle Mantooth" <lyle.mantooth@primasupply.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add islandusurper
-Date: Sun, 13 Dec 2020 15:48:05 +0000
-Message-ID: <106836.patch.189e9f18ce12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qusb2snes: init at 0.7.19.1
+Date: Sun, 13 Dec 2020 15:48:06 +0000
+Message-ID: <106836.patch.49c216948cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <106836@nixpkgs.nixlore.dev>
 References: <106836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106836/commits/189e9f18ce12c0f6dd20e7e9675f63e9714fbe5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106836/commits/49c216948cbf92d1c436f80697d5407154df5596
 X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../networking/qusb2snes/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/networking/qusb2snes/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9bcb1c54957f..06b3854e05de 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3733,6 +3733,16 @@
-       fingerprint = "1412 816B A9FA F62F D051 1975 D3E1 B013 B463 1293";
-     }];
-   };
-+  islandusurper = {
-+    email = "ashagua@gmail.com";
-+    name = "Lyle Mantooth";
-+    github = "IslandUsurper";
-+    githubId = 17701;
-+    keys = [{
-+      longkeyid = "rsa3072/0x6DB52EAE123A5789";
-+      fingerprint = "CA84 771F 492B C486 E07D  255C 6DB5 2EAE 123A 5789";
-+    }];
+diff --git a/pkgs/applications/networking/qusb2snes/default.nix b/pkgs/applications/networking/qusb2snes/default.nix
+new file mode 100644
+index 000000000000..e46c09db9676
+--- /dev/null
++++ b/pkgs/applications/networking/qusb2snes/default.nix
+@@ -0,0 +1,29 @@
++{ lib, fetchFromGitHub, mkDerivation, git, qmake, qtbase, qtserialport, qtwebsockets }:
++
++mkDerivation rec {
++  pname = "QUsb2snes";
++  version = "0.7.19.1";
++
++  src = fetchFromGitHub {
++    owner = "Skarsnik";
++    repo = "QUsb2snes";
++    rev = "v${version}";
++    sha256 = "1fj09sj072j3055dfjfbhzil0hqz2bv3mwv09477iz17bvifhf3k";
 +  };
-   ivan = {
-     email = "ivan@ludios.org";
-     github = "ivan";
++
++  buildInputs = [ git qtbase qtserialport qtwebsockets ];
++  nativeBuildInputs = [ qmake ];
++
++  qmakeFlags = [ "${src}/QUsb2snes.pro" ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ./QUsb2Snes $out/bin
++  '';
++
++  meta = with lib; {
++    description = "A Qt based webserver for usb2snes";
++    license = licenses.gpl3Only;
++    maintainers = [ maintainers.islandusurper ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6984ee0a757b..0372276678c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6763,6 +6763,8 @@ in
+ 
+   quota = if stdenv.isLinux then linuxquota else unixtools.quota;
+ 
++  qusb2snes = libsForQt5.callPackage ../applications/networking/qusb2snes { };
++
+   qvge = libsForQt5.callPackage ../applications/graphics/qvge { };
+ 
+   qview = libsForQt5.callPackage ../applications/graphics/qview {};
