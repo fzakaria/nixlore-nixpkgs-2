@@ -1,39 +1,31 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnnoise: 2019-04-24 -> 2020-06-28
-Date: Sun, 13 Dec 2020 11:46:56 +0000
-Message-ID: <106816.patch.3eed1a30ef6e@nixpkgs.nixlore.dev>
-In-Reply-To: <106816@nixpkgs.nixlore.dev>
-References: <106816@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_keeweb:_1.16.0_=E2=86=92_1.16.5?=
+Date: Sun, 13 Dec 2020 11:47:28 +0000
+Message-ID: <106817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106816/commits/3eed1a30ef6ebbab2b90152aa9f2296fd5f06ac6
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106817
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rnnoise/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/keeweb/keeweb/releases)
 
-diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
-index 938f64d06ef8..4dec2f3cfcb7 100644
---- a/pkgs/development/libraries/rnnoise/default.nix
-+++ b/pkgs/development/libraries/rnnoise/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (rec {
-   pname = "rnnoise";
--  version = "2019-04-24";
-+  version = "2020-06-28";
- 
-   src = fetchFromGitHub {
-     owner = "xiph";
-     repo = "rnnoise";
--    rev = "9acc1e5a633e0961a5895a73204df24744f199b6";
--    sha256 = "17xip4z0skpzas7wrdyi87j46mbz9jncpj554m8654bqpkxis0pr";
-+    rev = "90ec41ef659fd82cfec2103e9bb7fc235e9ea66c";
-+    sha256 = "02z6qzjajhlpsb80lwl7cqqga9hm638psnqnppjkw84w4lrp15ny";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106817
+base-commit: 56b0eb0c6fe0749f7c5f8a45d66683b5f8fceae0
