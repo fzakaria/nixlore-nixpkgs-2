@@ -1,34 +1,33 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OptiX in Blender
-Date: Sun, 13 Dec 2020 20:04:37 +0000
-Message-ID: <106848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2020.12.12 -> 2020.12.14
+Date: Sun, 13 Dec 2020 20:06:26 +0000
+Message-ID: <106849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106848
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106849
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Feature request**
-As the title says, enable OptiX in Blender. I considered adding OptiX as a package request, but it seems like Nvidia wants to be the only one to distribute that package.
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.12.14
 
-**How Arch linux has implemented it**
-I looked at the PKGBUILD of Blender for arch, and they package OptiX with the blender package. [source](https://github.com/archlinux/svntogit-community/blob/packages/blender/trunk/PKGBUILD)
+###### Motivation for this change
 
-**How the Blender documentation suggests implementing it**
-[This](https://wiki.blender.org/wiki/Building_Blender/CUDA) page describes what needs to be done to activate OptiX in the build process. To summarize: Install OptiX SDK 7.0, and add the following build flags
-```
-WITH_CYCLES_DEVICE_OPTIX=ON
-OPTIX_ROOT_DIR=/path/to/NVIDIA-OptiX-SDK-7.x.x-xxx
-```
+###### Things done
 
-I could try implementing this myself, but I don't know if I'll succeed, since I'm very new to NixOS.
-Would submitting a pull request where I've done my what I can be any helpful?
-
-**Notify maintainers**
-@cillianderoiste 
-@veprbl
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106848
+GitHub: https://github.com/NixOS/nixpkgs/pull/106849
+base-commit: f37a1749c3115c8cd896bbf81f027d63e5302aae
