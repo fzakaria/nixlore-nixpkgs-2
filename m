@@ -1,26 +1,43 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-wayland: fix ScreenCast #106812
-Date: Sun, 13 Dec 2020 11:02:59 +0000
-Message-ID: <106815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-wayland: fix screen sharing using pipewire
+Date: Sun, 13 Dec 2020 11:03:00 +0000
+Message-ID: <106815.patch.5a7530e76291@nixpkgs.nixlore.dev>
+In-Reply-To: <106815@nixpkgs.nixlore.dev>
+References: <106815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815/commits/5a7530e762912a6b32e7f77b69ea341dd000bcc2
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the update to FF83, screencasting through pipewire was no longer possible. It would be possible to select "Use operating system settings" and click "Allow" without errors on https://mozilla.github.io/webrtc-landing/gum_test.html, but the actual ScreenCast video was never visible on that page.
+After the fedora patches for screen sharing using pipewire got updated
+for Firefox 83 (pipewire was inlined there), the nixpkgs buildInput
+pipewire got stripped from the resulting firefox binary and so firefox
+was unable to actually get the shared stream from the running pipewire
+service.
 
-Within the updated patches for FF83 from fedora, the `pipewire` library got inlined. Probably the nixpkgs `pipewire` buildInput got stripped in fixupPhase. Adding it to needed libraries with `patchelf --add-needed` makes the ScreenCast video visible again.
+Adding pipewire to the firefox binary with `patchelf --add-needed`
+makes it atually get the stream from the service.
 
-Fix #106812
-
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: #106812
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106815
-base-commit: e35968b934f3a23ccc18ef636ae8111167a36233
+ pkgs/applications/networking/browsers/firefox/common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 1fbfdc2a7da6..20547be543c6 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -352,6 +352,10 @@ buildStdenv.mkDerivation ({
+       }/lib:$(patchelf --print-rpath "$out"/lib/${binaryName}*/libxul.so)" \
+         "$out"/lib/${binaryName}*/libxul.so
+     patchelf --add-needed ${xorg.libXScrnSaver.out}/lib/libXss.so $out/lib/${binaryName}/${binaryName}
++    ${lib.optionalString (pipewireSupport && lib.versionAtLeast ffversion "83") ''
++      patchelf --add-needed "${lib.getLib pipewire}/lib/libpipewire-0.3.so" \
++        "$out"/lib/${binaryName}/${binaryName}
++    ''}
+   '';
+ 
+   doInstallCheck = true;
