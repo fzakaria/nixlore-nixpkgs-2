@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [nix-update-cpan] perlPackages.CryptTwofish: 2.17 -> 2.18
-Date: Sun, 13 Dec 2020 12:45:08 +0000
-Message-ID: <106820.patch.c9a126431b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [nix-update-cpan] perlPackages.Curses: 1.36 -> 1.37
+Date: Sun, 13 Dec 2020 12:45:09 +0000
+Message-ID: <106820.patch.8da80886f28c@nixpkgs.nixlore.dev>
 In-Reply-To: <106820@nixpkgs.nixlore.dev>
 References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/c9a126431b39a81101b1be7d951c2f30d2b4aaa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820/commits/8da80886f28c54cd73037ae1cc76ac62b980eae4
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 40f31aaa7403..b2a6d05f0960 100644
+index b2a6d05f0960..44e58170bd1f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4270,10 +4270,10 @@ let
+@@ -4497,10 +4497,10 @@ let
  
-   CryptTwofish = buildPerlPackage {
-     pname = "Crypt-Twofish";
--    version = "2.17";
-+    version = "2.18";
+   Curses = buildPerlPackage {
+     pname = "Curses";
+-    version = "1.36";
++    version = "1.37";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AM/AMS/Crypt-Twofish-2.17.tar.gz";
--      sha256 = "eed502012f0c63927a1a32e3154071cc81175d1992a893ec41f183b6e3e5d758";
-+      url = "mirror://cpan/authors/id/A/AM/AMS/Crypt-Twofish-2.18.tar.gz";
-+      sha256 = "00fms8v94wr3lmn1nqjcfw30p5scsyr4s3dah8ijm5w7c5fmb0aq";
+-      url = "mirror://cpan/authors/id/G/GI/GIRAFFED/Curses-1.36.tar.gz";
+-      sha256 = "0r6xd9wr0c25rr28zixhqipak575zqsfb7r7f2693i9il1dpj554";
++      url = "mirror://cpan/authors/id/G/GI/GIRAFFED/Curses-1.37.tar.gz";
++      sha256 = "086vaj4wh5473hbp5f4amk6l0yzm66yxdcd2znz5pcqrmpiplw3l";
      };
-     meta = {
-       description = "The Twofish Encryption Algorithm";
+     propagatedBuildInputs = [ pkgs.ncurses ];
+     NIX_CFLAGS_LINK = "-lncurses";
