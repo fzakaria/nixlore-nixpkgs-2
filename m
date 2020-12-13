@@ -1,31 +1,32 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nomad_0_12: 0.12.7 -> 0.12.9
-Date: Sun, 13 Dec 2020 14:08:07 +0000
-Message-ID: <106827.patch.cb2d6177bd9b@nixpkgs.nixlore.dev>
-In-Reply-To: <106827@nixpkgs.nixlore.dev>
-References: <106827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnomeExtensions.no-title-bar: 9 -> 11, unbreak
+Date: Sun, 13 Dec 2020 14:15:25 +0000
+Message-ID: <106828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106827/commits/cb2d6177bd9b142fdfd0edbfc41350f9daed6a31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106828
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/0.12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Second attempt at #88679, since upstream tagged a release. I've been running this on my system for a while, it all works.
 
-diff --git a/pkgs/applications/networking/cluster/nomad/0.12.nix b/pkgs/applications/networking/cluster/nomad/0.12.nix
-index 863f7cbed2f9..0120887957a8 100644
---- a/pkgs/applications/networking/cluster/nomad/0.12.nix
-+++ b/pkgs/applications/networking/cluster/nomad/0.12.nix
-@@ -2,6 +2,6 @@
- 
- callPackage ./generic.nix {
-   inherit buildGoPackage;
--  version = "0.12.7";
--  sha256 = "0y1nwmpc4fqgjyb19n1f2w4y5k7fy4p68v2vnnry11nj3im7ia14";
-+  version = "0.12.9";
-+  sha256 = "1a0ig6pb0z3qp7zk4jgz3h241bifmjlyqsfikyy3sxdnzj7yha27";
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106828
+base-commit: e35968b934f3a23ccc18ef636ae8111167a36233
