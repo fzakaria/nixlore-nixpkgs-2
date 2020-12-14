@@ -1,39 +1,67 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "NomisIV" <simon@nomisiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] blender: add option for OptiX
-Date: Mon, 14 Dec 2020 08:59:41 +0000
-Message-ID: <106888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] blender: add option for OptiX
+Date: Mon, 14 Dec 2020 08:59:42 +0000
+Message-ID: <106888.patch.8b41a83a355d@nixpkgs.nixlore.dev>
+In-Reply-To: <106888@nixpkgs.nixlore.dev>
+References: <106888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106888/commits/8b41a83a355ddf0f0cc2d289f1ab05e07c343b98
 X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added support for OptiX in blender. I added it as an option, just like cudaSupport, so that it wouldn't be mandatory.
-
-I have successfully built this package on my own machine (running NixOS). I don't think the changes are big enough to cause any major problems.
-
-Something worth noting is that this is done in the same way as Arch linux has implemented it: [link](https://github.com/archlinux/svntogit-community/blob/packages/blender/trunk/PKGBUILD)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-(I could successfully build it with a recent clone of nixpkgs)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-(Blender started, and the OptiX render option is both visible and working)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-(Commit message follows the guide lines, I think)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106888
-base-commit: cc786acdcecf95b75e5704e004b5a6d109fc0605
+ pkgs/applications/misc/blender/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 9796aef9b7cb..a7cef2c49b8c 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -1,4 +1,4 @@
+-{ config, stdenv, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
++{ config, stdenv, lib, fetchurl, fetchzip, boost, cmake, ffmpeg, gettext, glew
+ , ilmbase, libXi, libX11, libXext, libXrender
+ , libjpeg, libpng, libsamplerate, libsndfile
+ , libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python3Packages
+@@ -6,6 +6,7 @@
+ , zlib, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
+ , jackaudioSupport ? false, libjack2
+ , cudaSupport ? config.cudaSupport or false, cudatoolkit
++, optixSupport ? config.optixSupport or false
+ , colladaSupport ? true, opencollada
+ , makeWrapper
+ , pugixml, llvmPackages, SDL, Cocoa, CoreGraphics, ForceFeedback, OpenAL, OpenGL
+@@ -13,10 +14,14 @@
+ }:
+ 
+ with lib;
++let
++  python = python3Packages.python;
++  optix = fetchzip {
++    url = "https://developer.download.nvidia.com/redist/optix/v7.0/OptiX-7.0.0-include.zip";
++    sha256 = "1b3ccd3197anya2bj3psxdrvrpfgiwva5zfv2xmyrl73nb2dvfr7";
++  };
+ 
+-let python = python3Packages.python; in
+-
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   pname = "blender";
+   version = "2.91.0";
+ 
+@@ -111,7 +116,11 @@ stdenv.mkDerivation rec {
+     # Clang doesn't support "-export-dynamic"
+     ++ optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS="
+     ++ optional jackaudioSupport "-DWITH_JACK=ON"
+-    ++ optional cudaSupport "-DWITH_CYCLES_CUDA_BINARIES=ON";
++    ++ optional cudaSupport "-DWITH_CYCLES_CUDA_BINARIES=ON"
++    ++ optional optixSupport [
++      "-DWITH_CYCLES_DEVICE_OPTIX=ON"
++      "-DOPTIX_ROOT_DIR=${optix}"
++    ];
+ 
+   NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR -I${python}/include/${python.libPrefix}";
+ 
