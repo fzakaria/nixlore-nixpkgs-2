@@ -1,15 +1,22 @@
-From: "akoppela" <akoppela@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PHP: Added SSH2 and msgpack extensions.
-Date: Mon, 14 Dec 2020 14:09:25 +0000
-Message-ID: <106867.c744464684@nixpkgs.nixlore.dev>
-In-Reply-To: <106867@nixpkgs.nixlore.dev>
-References: <106867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak ghcide
+Date: Mon, 14 Dec 2020 14:10:54 +0000
+Message-ID: <106897.rc542412656@nixpkgs.nixlore.dev>
+In-Reply-To: <106897.rc542369073@nixpkgs.nixlore.dev>
+References: <106897@nixpkgs.nixlore.dev> <106897.rc542369073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867#issuecomment-744464684
-X-GitHub-Login: akoppela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106897#discussion_r542412656
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. Thanks for quick response. That's my first PR here. Actually I didn't clear the template. What happened is that for some reason PR when I submitted the PR I got an error that PR already exist. And when I reload the page I saw that PR actually was created. I didn't notice that template was gone. My bad. I'll return the template.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -100383,7 +100383,6 @@ self: {
+>         license = stdenv.lib.licenses.asl20;
+>         hydraPlatforms = stdenv.lib.platforms.none;
+>         maintainers = with stdenv.lib.maintainers; [ maralorn ];
+> -       broken = true;
+
+`ghcide` is not under `broken-packages` tho, I don't really know how it's marked broken :shrug:. it's really weird.
