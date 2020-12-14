@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aioesphomeapi: 2.6.3 -> 2.6.4
-Date: Mon, 14 Dec 2020 16:54:53 +0000
-Message-ID: <106911.patch.45a02b3f368b@nixpkgs.nixlore.dev>
-In-Reply-To: <106911@nixpkgs.nixlore.dev>
-References: <106911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.19.1
+Date: Mon, 14 Dec 2020 16:58:17 +0000
+Message-ID: <106836.rc542545699@nixpkgs.nixlore.dev>
+In-Reply-To: <106836.rc542080344@nixpkgs.nixlore.dev>
+References: <106836@nixpkgs.nixlore.dev> <106836.rc542080344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106911/commits/45a02b3f368bcf3af0360d89b194d56877fde60c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106836#discussion_r542545699
+X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/qusb2snes/default.nix b/pkgs/applications/networking/qusb2snes/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +mkDerivation rec {
+> +  pname = "QUsb2snes";
+> +  version = "0.7.19.1";
+> +
+> +  src = fetchTarball {
+> +    url = "https://github.com/Skarsnik/QUsb2snes/archive/v${version}.tar.gz";
+> +    sha256 = "1fj09sj072j3055dfjfbhzil0hqz2bv3mwv09477iz17bvifhf3k";
+> +  };
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 6a128eb5239b..378f87319139 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "2.6.3";
-+  version = "2.6.4";
- 
-   disabled = !isPy3k;
- 
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1lbjxqdx63fc7qxx7xwq4b9dafmdafj7p1ggs48hyhbqfwkrv9p7";
-+    sha256 = "02x7y3d50d496885qqqg8hhhb2qdl1lbbr1jg49666saz6c4z0yn";
-   };
- 
-   propagatedBuildInputs = [ attrs protobuf zeroconf ];
+Ha, didn't expect the hash to be the same, but these two calls seem equivalent in result.
