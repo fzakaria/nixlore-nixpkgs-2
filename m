@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.imagick: upgrade to ImageMagick 7
-Date: Mon, 14 Dec 2020 15:05:30 +0000
-Message-ID: <106905.c744501292@nixpkgs.nixlore.dev>
-In-Reply-To: <106905@nixpkgs.nixlore.dev>
-References: <106905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: support plugins
+Date: Mon, 14 Dec 2020 15:08:52 +0000
+Message-ID: <106901.c744503580@nixpkgs.nixlore.dev>
+In-Reply-To: <106901@nixpkgs.nixlore.dev>
+References: <106901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106905#issuecomment-744501292
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#issuecomment-744503580
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, just realised, URLs to GitHub PRs like that are not necessarily stable, at least not while they are open. I may have to make changes to the upstream PR because of feedback. So it may not be wise to merge this yet. 😕
+as it stands it is a breaking change as kubernetes-helm becomes the wrapped version of kubernetes-helm-unwrapped and hides plugins (this behavior could be changed).
