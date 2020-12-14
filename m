@@ -1,52 +1,49 @@
 From: "akoppela" <akoppela@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] PHP: Added SSH2 extension.
-Date: Mon, 14 Dec 2020 02:37:13 +0000
-Message-ID: <106867.patch.cf3b04825b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] PHP: Added msgpack extension.
+Date: Mon, 14 Dec 2020 02:37:14 +0000
+Message-ID: <106867.patch.28af3a58ba9c@nixpkgs.nixlore.dev>
 In-Reply-To: <106867@nixpkgs.nixlore.dev>
 References: <106867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867/commits/cf3b04825b894e1dbf9d2b4caef45bfedf18fa16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867/commits/28af3a58ba9c28c283fcfa8f9c8af9b1c9b468d7
 X-GitHub-Login: akoppela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/ssh2/default.nix | 13 +++++++++++++
- pkgs/top-level/php-packages.nix                |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/php-packages/ssh2/default.nix
+ pkgs/development/php-packages/msgpack/default.nix | 10 ++++++++++
+ pkgs/top-level/php-packages.nix                   |  2 ++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/php-packages/msgpack/default.nix
 
-diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
+diff --git a/pkgs/development/php-packages/msgpack/default.nix b/pkgs/development/php-packages/msgpack/default.nix
 new file mode 100644
-index 000000000000..c4b3f93b5985
+index 000000000000..7546fc92ced8
 --- /dev/null
-+++ b/pkgs/development/php-packages/ssh2/default.nix
-@@ -0,0 +1,13 @@
-+{ buildPecl, lib, pkgs }:
++++ b/pkgs/development/php-packages/msgpack/default.nix
+@@ -0,0 +1,10 @@
++{ buildPecl, lib }:
 +
 +buildPecl {
-+  pname = "ssh2";
++  pname = "msgpack";
 +
-+  version = "1.2";
-+  sha256 = "0afrxi69jzapvhafrwk2c0bn0672065bdzqhn3vr4mjmbdgj17vz";
-+
-+  buildInputs = [ pkgs.libssh2 ];
-+  configureFlags = [ "--with-ssh2=${pkgs.libssh2.dev}" ];
++  version = "2.1.2";
++  sha256 = "10my5a0547x15jfc6r9a84afd7604fpgb7an0k5sfgij7z9z8bwi";
 +
 +  meta.maintainers = lib.teams.php.members;
 +}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index d5bebb9bd847..14989ac7c3be 100644
+index 14989ac7c3be..5c8931aff651 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -133,6 +133,8 @@ in
+@@ -83,6 +83,8 @@ in
  
-     sqlsrv = callPackage ../development/php-packages/sqlsrv { };
+     mongodb = callPackage ../development/php-packages/mongodb { };
  
-+    ssh2 = callPackage ../development/php-packages/ssh2 { };
++    msgpack = callPackage ../development/php-packages/msgpack { };
 +
-     v8 = buildPecl {
-       version = "0.2.2";
-       pname = "v8";
+     oci8 = callPackage ../development/php-packages/oci8 { };
+ 
+     pcov = callPackage ../development/php-packages/pcov { };
