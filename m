@@ -1,12 +1,12 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 15:13:11 +0000
-Message-ID: <105877.rc542461270@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 15:13:55 +0000
+Message-ID: <105877.rc542461866@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc542365347@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc542365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542461270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542461866
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       else [ ocamlPackages.lablgtk ]);
 > +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-It's true because of this `ocamlfind` bug AFAIU.
+(only of plugins that build with `coq_makefile` though)
