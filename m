@@ -1,27 +1,15 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 16:56:19 +0000
-Message-ID: <105877.rc542544114@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 16:57:11 +0000
+Message-ID: <105877.r551606826@nixpkgs.nixlore.dev>
+In-Reply-To: <105877@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542544114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#pullrequestreview-551606826
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
-> @@ -1,41 +1,24 @@
-> [...]
-> +  display-version = { tlc = false; };
-> +  default-version = with versions; switch coq.coq-version [
-> +    { case = is_ge "8.10"; out = "20200328"; }
-> +    { case = is_ge "8.6";  out = "20181116"; }
-> +  ] null;
-> +  release."20200328".sha256 = "16vzild9gni8zhgb3qhmka47f8zagdh03k6nssif7drpim8233lx";
-> +  release."20181116".sha256 = "0iv6f6zmrv2lhq3xq57ipmw856ahsql754776ymv5wjm88ld63nm";
-> +  release."20181116".domain = "tlc.gforge.inria.fr";
-
-If the tag was not reproduced on GitHub, can't you put the rev instead of changing the domain?
+I'd be happier if there was not support for gforge (which is EOL). In practice, I think it's possible because all relevant projects have migrated to Inria's GitLab or GitHub already.
