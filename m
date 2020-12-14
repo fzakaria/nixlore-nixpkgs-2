@@ -1,27 +1,27 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 17:00:30 +0000
-Message-ID: <105877.rc542547410@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc542542154@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc542542154@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 17:07:59 +0000
+Message-ID: <105877.rc542553118@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc542544114@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc542544114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542547410
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542553118
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
-> @@ -1,43 +1,35 @@
+> diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
+> @@ -1,41 +1,24 @@
 > [...]
-> -  src = fetchurl {
-> -    url = "https://gforge.inria.fr/frs/download.php/file/${param.uid}/coquelicot-${param.version}.tar.gz";
-> -    inherit (param) sha256;
-> -  };
-> +let
-> +  fetcher = { repo, rev, sha256, ... }: let s = lib.splitString "#" rev; in
-> +    fetchurl {
-> +      url = "https://gforge.inria.fr/frs/download.php/file/${lib.head s}/${repo}-${lib.last s}.tar.gz";
+> +  display-version = { tlc = false; };
+> +  default-version = with versions; switch coq.coq-version [
+> +    { case = is_ge "8.10"; out = "20200328"; }
+> +    { case = is_ge "8.6";  out = "20181116"; }
+> +  ] null;
+> +  release."20200328".sha256 = "16vzild9gni8zhgb3qhmka47f8zagdh03k6nssif7drpim8233lx";
+> +  release."20181116".sha256 = "0iv6f6zmrv2lhq3xq57ipmw856ahsql754776ymv5wjm88ld63nm";
+> +  release."20181116".domain = "tlc.gforge.inria.fr";
 
-I will try.
+Actually, it's surprising but it looks like this tag does not exist either on the gforge repo.
