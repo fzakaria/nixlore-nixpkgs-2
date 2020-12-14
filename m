@@ -1,18 +1,19 @@
-From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkd.privacy test broken by systemd 247 upgrade
-Date: Mon, 14 Dec 2020 18:23:23 +0000
-Message-ID: <106858.c744623531@nixpkgs.nixlore.dev>
-In-Reply-To: <106858@nixpkgs.nixlore.dev>
-References: <106858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-container: fix `nixpkgs` container options being ignored
+Date: Mon, 14 Dec 2020 18:33:45 +0000
+Message-ID: <106767.c744629288@nixpkgs.nixlore.dev>
+In-Reply-To: <106767@nixpkgs.nixlore.dev>
+References: <106767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-744623531
-X-GitHub-Login: matthewmazzanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767#issuecomment-744629288
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the test is failing on this section:
-https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/networking.nix#L591
+> Is your use case still supported with this PR?
 
-Interestingly the test its running is the only one with a '!' negation. Removing the negation causes the test to not hang, however I think that also changes the semantics of the test.
+From the test they added, it looks like the use case was modifying the package set. This can indeed be done using `config.nixpkgs.overlays` or similar, without additional changes. `containers.<name>.pkgs` could still be useful to change NixOS modules, though.
+
+However, I fear this option (even if it add very little complexity to Nixpkgs) will make things more confusing for new users. Maybe we should rename it to something more descriptive.
