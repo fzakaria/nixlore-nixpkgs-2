@@ -1,32 +1,33 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma5: test that KDED runs at startup
-Date: Mon, 14 Dec 2020 11:53:20 +0000
-Message-ID: <106899.patch.9a714393431a@nixpkgs.nixlore.dev>
-In-Reply-To: <106899@nixpkgs.nixlore.dev>
-References: <106899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libusb1: add prusnak to maintainers
+Date: Mon, 14 Dec 2020 12:04:24 +0000
+Message-ID: <106900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106899/commits/9a714393431ad95452b8b52097f93baea643174a
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106900
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/plasma5.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
-index 5a603f8cbfb5..7b17321e2e11 100644
---- a/nixos/tests/plasma5.nix
-+++ b/nixos/tests/plasma5.nix
-@@ -35,6 +35,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
-         machine.wait_until_succeeds("pgrep plasmashell")
-         machine.wait_for_window("^Desktop ")
- 
-+    with subtest("Check that KDED is running"):
-+        machine.succeed("pgrep kded5")
-+
-     with subtest("Check that logging in has given the user ownership of devices"):
-         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
- 
+Add me to maintainers of libusb1 and python3Packages.libusb1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106900
+base-commit: cd8fac0c299feac9e54e0a40864ca378abddfcd5
