@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_saga:_7.8.1_=E2=86=92_7.8.2?=
-Date: Mon, 14 Dec 2020 16:43:18 +0000
-Message-ID: <106809.merged.1607964198@nixpkgs.nixlore.dev>
-In-Reply-To: <106809@nixpkgs.nixlore.dev>
-References: <106809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.imagick: upgrade to ImageMagick 7
+Date: Mon, 14 Dec 2020 16:49:52 +0000
+Message-ID: <106905.c744568470@nixpkgs.nixlore.dev>
+In-Reply-To: <106905@nixpkgs.nixlore.dev>
+References: <106905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106809
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106905#issuecomment-744568470
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef21e636b9aceafc3ac41cd64e54f635a22720ce.
+@stephank You could use https://github.com/Imagick/imagick/commit/09551fbf38c16cdaf4ade7c08744501cd82d2747.patch which is stable at least.
