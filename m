@@ -1,15 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_SDDM_doesn=E2=80=99t_log_in_if_u2f_is_enabled?=
-Date: Sun, 13 Dec 2020 21:24:07 +0000
-Message-ID: <90348.c744070735@nixpkgs.nixlore.dev>
-In-Reply-To: <90348@nixpkgs.nixlore.dev>
-References: <90348@nixpkgs.nixlore.dev>
+Subject: Re: Mosh: When installed via nix-env on linux server, client returns "The locale requested by LANG=en_US.UTF-8 isn't available here"
+Date: Mon, 14 Dec 2020 00:41:31 +0000
+Message-ID: <90523.c744101234@nixpkgs.nixlore.dev>
+In-Reply-To: <90523@nixpkgs.nixlore.dev>
+References: <90523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90348#issuecomment-744070735
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90523#issuecomment-744101234
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This seems to only be related to problems on the server side, not the client side. Mosh installed via system package manager on the server side does not trigger the bug. If mosh is installed via nix-env or home-manager on the server side, I am able to reproduce this. setting
+
+```
+ home.sessionVariables = {
+    # see: https://github.com/NixOS/nixpkgs/issues/38991#issuecomment-400657551
+    LOCALE_ARCHIVE_2_11 = "/usr/bin/locale/locale-archive";
+    LOCALE_ARCHIVE_2_27 = "${pkgs.glibcLocales}/lib/locale/locale-archive";
+    LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
+  };
+```
+
+Does not seem to help.
