@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Sun, 13 Dec 2020 04:35:40 +0000
-Message-ID: <89775.c743948020@nixpkgs.nixlore.dev>
-In-Reply-To: <89775@nixpkgs.nixlore.dev>
-References: <89775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: add python dependency
+Date: Mon, 14 Dec 2020 23:22:02 +0000
+Message-ID: <89778.c744789686@nixpkgs.nixlore.dev>
+In-Reply-To: <89778@nixpkgs.nixlore.dev>
+References: <89778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-743948020
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89778#issuecomment-744789686
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be caused indirectly by #101142: https://github.com/NixOS/nixpkgs/pull/101142#issuecomment-743788252
+SPAdes is unusable without this patch, is there anything further I need to do to get it merged? Might be worth considering backporting to 20.09 since it's also broken there.
