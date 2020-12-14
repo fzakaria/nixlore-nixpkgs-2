@@ -1,32 +1,54 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.galaxyline-nvim: init at 2020-12-14
-Date: Mon, 14 Dec 2020 23:32:52 +0000
-Message-ID: <106931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.galaxyline-nvim: init at 2020-12-14
+Date: Mon, 14 Dec 2020 23:32:53 +0000
+Message-ID: <106931.patch.9ae1ddae57ad@nixpkgs.nixlore.dev>
+In-Reply-To: <106931@nixpkgs.nixlore.dev>
+References: <106931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106931/commits/9ae1ddae57ad4619734f5cc33e268814ce3fa78d
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/glepnir/galaxyline.nvim
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106931
-base-commit: eb3016b5add71eed3ff0e544d5272d11cf803815
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 7652844a68cd..54d51456dba4 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -1389,6 +1389,18 @@ let
+     meta.homepage = "https://github.com/junegunn/fzf.vim/";
+   };
+ 
++  galaxyline-nvim = buildVimPluginFrom2Nix {
++    pname = "galaxyline-nvim";
++    version = "2020-12-14";
++    src = fetchFromGitHub {
++      owner = "glepnir";
++      repo = "galaxyline.nvim";
++      rev = "528bb65b00f9ef5081cb524638b3337c4e5f26b5";
++      sha256 = "069ksz4nfhlr5zlkpawh1yak4yk3vc2cd9mgy5f0r6in3wh0iypc";
++    };
++    meta.homepage = "https://github.com/glepnir/galaxyline.nvim/";
++  };
++
+   gen_tags-vim = buildVimPluginFrom2Nix {
+     pname = "gen_tags-vim";
+     version = "2020-10-12";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 878fef69c49b..30e5006d5aec 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -128,6 +128,7 @@ garbas/vim-snipmate
+ gentoo/gentoo-syntax
+ GEverding/vim-hocon
+ gibiansky/vim-textobj-haskell
++glepnir/galaxyline.nvim
+ glts/vim-textobj-comment
+ godlygeek/csapprox
+ godlygeek/tabular
