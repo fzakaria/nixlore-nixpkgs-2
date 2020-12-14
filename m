@@ -1,10 +1,12 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopass: fix impurity which breaks gopass after 'nix-store --gc'
-Date: Mon, 14 Dec 2020 08:02:20 +0000
-Message-ID: <106881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopass: fix impurity which breaks gopass after 'nix-store --gc'
+Date: Mon, 14 Dec 2020 08:02:21 +0000
+Message-ID: <106881.patch.dda50e73481c@nixpkgs.nixlore.dev>
+In-Reply-To: <106881@nixpkgs.nixlore.dev>
+References: <106881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106881/commits/dda50e73481c2db4af0c9cf783cd3b49e0cf95dd
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,25 @@ that removes this cache file.
 Once (if) upstream fixes this issue, this cruft can be removed.
 
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
-###### Motivation for this change
-
-Broken gopass after `nix-store --gc`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106881
-base-commit: 1e8ca69151d384b17c3e4490ae2dc1e06b50bae3
+ pkgs/tools/security/gopass/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index 80a9c40ebc2e..ff855cce240c 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -46,10 +46,12 @@ buildGoModule rec {
+     ln -s $out/bin/gopass $out/bin/pass
+   '';
+ 
++  # --run to work around WONTFIX in https://github.com/gopasspw/gopass/issues/1662
+   postFixup = ''
+     for bin in $out/bin/*; do
+       wrapProgram $bin \
+-        --prefix PATH : "${wrapperPath}"
++        --prefix PATH : "${wrapperPath}" \
++        --run 'rm -f "''${XDG_CONFIG_HOME:-~/.config}/gopass/gpg-binary.loc"'
+     done
+   '';
+ 
