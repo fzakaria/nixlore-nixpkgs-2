@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "sorooris" <sorooris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumpver: 2020.1107 -> 2020.1108
-Date: Mon, 14 Dec 2020 13:45:58 +0000
-Message-ID: <106551.merged.1607953558@nixpkgs.nixlore.dev>
-In-Reply-To: <106551@nixpkgs.nixlore.dev>
-References: <106551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwig-studio3: 3.2.8 -> 3.3
+Date: Mon, 14 Dec 2020 15:11:38 +0000
+Message-ID: <106460.c744505363@nixpkgs.nixlore.dev>
+In-Reply-To: <106460@nixpkgs.nixlore.dev>
+References: <106460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106551
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106460#issuecomment-744505363
+X-GitHub-Login: sorooris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b5c7cd10f49e4ab73d9c3728be86f4c3bf91c16.
+sorry for the delay, fixed
