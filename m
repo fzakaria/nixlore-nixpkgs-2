@@ -1,12 +1,12 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 13:12:26 +0000
-Message-ID: <105877.rc542371991@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 14:55:09 +0000
+Message-ID: <105877.rc542446700@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc542365347@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc542365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542371991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542446700
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       else [ ocamlPackages.lablgtk ]);
 > +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-The doc is coming tomorrow, can we discuss this?
+Should `ml-plugin = true;` really add it?
