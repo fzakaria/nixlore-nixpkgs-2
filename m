@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niv: only build the executable
-Date: Mon, 14 Dec 2020 14:42:26 +0000
-Message-ID: <106906.c744485889@nixpkgs.nixlore.dev>
-In-Reply-To: <106906@nixpkgs.nixlore.dev>
-References: <106906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.imagick: upgrade to ImageMagick 7
+Date: Mon, 14 Dec 2020 14:59:04 +0000
+Message-ID: <106905.c744496924@nixpkgs.nixlore.dev>
+In-Reply-To: <106905@nixpkgs.nixlore.dev>
+References: <106905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106906#issuecomment-744485889
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106905#issuecomment-744496924
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- niv
+Whoops! Typo'd it. I amended the commit with just the change in message.
