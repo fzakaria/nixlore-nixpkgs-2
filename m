@@ -1,35 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.cc-wrapper: disable static compilation macOS
-Date: Mon, 14 Dec 2020 19:54:44 +0000
-Message-ID: <106925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.cc-wrapper: disable static compilation macOS
+Date: Mon, 14 Dec 2020 19:54:45 +0000
+Message-ID: <106925.patch.b39dd890acde@nixpkgs.nixlore.dev>
+In-Reply-To: <106925@nixpkgs.nixlore.dev>
+References: <106925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106925/commits/b39dd890acdef42e944a9cb9184fe63331dfbb3c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 macOS does not support this
-
-###### Motivation for this change
-
-Follow up to: https://github.com/NixOS/nixpkgs/pull/106908#discussion_r542491625
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106925
-base-commit: 7a06f5dd59a0c05568621be3afb0f57df2f696f1
+ pkgs/test/cc-wrapper/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
+index 141a5320ef53..fae3448c44c6 100644
+--- a/pkgs/test/cc-wrapper/default.nix
++++ b/pkgs/test/cc-wrapper/default.nix
+@@ -30,14 +30,17 @@ in stdenv.mkDerivation {
+       ./core-foundation-check
+     ''}
+ 
+-    printf "checking whether compiler builds valid static C binaries... " >&2
+-    $CC ${staticLibc} -static -o cc-static ${./cc-main.c}
+-    ./cc-static
+-    # our glibc does not have pie enabled yet.
+-    ${optionalString (stdenv.hostPlatform.isMusl && stdenv.cc.isGNU) ''
+-      printf "checking whether compiler builds valid static pie C binaries... " >&2
+-      $CC ${staticLibc} -static-pie -o cc-static-pie ${./cc-main.c}
+-      ./cc-static-pie
++
++    ${optionalString (!stdenv.isDarwin) ''
++      printf "checking whether compiler builds valid static C binaries... " >&2
++      $CC ${staticLibc} -static -o cc-static ${./cc-main.c}
++      ./cc-static
++      # our glibc does not have pie enabled yet.
++      ${optionalString (stdenv.hostPlatform.isMusl && stdenv.cc.isGNU) ''
++        printf "checking whether compiler builds valid static pie C binaries... " >&2
++        $CC ${staticLibc} -static-pie -o cc-static-pie ${./cc-main.c}
++        ./cc-static-pie
++      ''}
+     ''}
+ 
+     printf "checking whether compiler uses NIX_CFLAGS_COMPILE... " >&2
