@@ -1,25 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribusUnstable: build with libsForQt5
-Date: Mon, 14 Dec 2020 23:46:31 +0000
-Message-ID: <106781.r551986954@nixpkgs.nixlore.dev>
-In-Reply-To: <106781@nixpkgs.nixlore.dev>
-References: <106781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add vim-lightline-coc
+Date: Mon, 14 Dec 2020 23:49:13 +0000
+Message-ID: <106932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106781#pullrequestreview-551986954
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106932
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on x86-64-linux:
+###### Motivation for this change
 
-```
-https://github.com/NixOS/nixpkgs/pull/106781
-1 package built:
-scribusUnstable
-```
+###### Things done
 
-Didn't really test beyond this b/c I'm on a headless machine, hence lack of approve/request.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106932
+base-commit: 15406f05c915084ee5e78c4aa95ba6a2d0fc9ae2
