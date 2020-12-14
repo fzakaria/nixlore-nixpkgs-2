@@ -1,17 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix firefox wrapper
-Date: Mon, 14 Dec 2020 15:12:07 +0000
-Message-ID: <105796.c744505713@nixpkgs.nixlore.dev>
-In-Reply-To: <105796@nixpkgs.nixlore.dev>
-References: <105796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: refactor
+Date: Mon, 14 Dec 2020 15:13:11 +0000
+Message-ID: <105877.rc542461270@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc542365347@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc542365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105796#issuecomment-744505713
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542461270
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a pretty bad solution, though. This means that everyone has to maintain a package set of browser extensions (versions, hashes, etc.) by themselves, duplicating each other efforts. If those extensions were available to choose from in Nixpkgs, this might make sense, but as-is this just adds maintenance effort for the users to duplicate a perfectly good package manager that's already included in Firefox anyway.
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -100,25 +112,14 @@ self = stdenv.mkDerivation {
+> [...]
+> +  nativeBuildInputs = [ pkgconfig ] ++ optional (!versionAtLeast "8.6") gnumake42;
+> +  buildInputs = [ ncurses ] ++ ocamlBuildInputs
+> +    ++ optional (!versionAtLeast "8.12") ocamlPackages.num
+> +    ++ optionals buildIde
+> +      (if versionAtLeast "8.10"
+> +       then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.defaultIconTheme wrapGAppsHook ]
+> +       else [ ocamlPackages.lablgtk ]);
+> +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-We discuss having them in a nix-community maintained repo here: https://github.com/NixOS/nixpkgs/issues/105783
+It's true because of this `ocamlfind` bug AFAIU.
