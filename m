@@ -1,15 +1,17 @@
-From: "SamirHafez" <SamirHafez@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaml-language-server: Fails to start due to missing `prettier` dependency
-Date: Mon, 14 Dec 2020 11:27:16 +0000
-Message-ID: <106449.c744376947@nixpkgs.nixlore.dev>
-In-Reply-To: <106449@nixpkgs.nixlore.dev>
-References: <106449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumpver: 2020.1107 -> 2020.1108
+Date: Mon, 14 Dec 2020 13:45:17 +0000
+Message-ID: <106551.c744449820@nixpkgs.nixlore.dev>
+In-Reply-To: <106551@nixpkgs.nixlore.dev>
+References: <106551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106449#issuecomment-744376947
-X-GitHub-Login: SamirHafez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106551#issuecomment-744449820
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I see, I didn't know this file was being auto-generated. Can you point me to where the original file is?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/405
