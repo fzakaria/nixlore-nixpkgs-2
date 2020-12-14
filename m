@@ -1,31 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-15_x: 15.3.0 -> 15.4.0
-Date: Sun, 13 Dec 2020 23:41:02 +0000
-Message-ID: <106859.patch.0a81ee52f749@nixpkgs.nixlore.dev>
-In-Reply-To: <106859@nixpkgs.nixlore.dev>
-References: <106859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcryptui: enableParallelBuilding
+Date: Mon, 14 Dec 2020 00:02:16 +0000
+Message-ID: <106860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106859/commits/0a81ee52f74953ed4f6bfc53a36ad1ab75d28a3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106860
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Works fine for me at -j48.
 
-diff --git a/pkgs/development/web/nodejs/v15.nix b/pkgs/development/web/nodejs/v15.nix
-index f5cd88c3d39b..06cb48260cdb 100644
---- a/pkgs/development/web/nodejs/v15.nix
-+++ b/pkgs/development/web/nodejs/v15.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "15.3.0";
--    sha256 = "0h625hhswwv5rpijacxiak28fy5br8kpxrihfcjdqwm3dvyvkc1v";
-+    version = "15.4.0";
-+    sha256 = "0kp0hckhjkmaqyvjpcj17rj6fw9fg3c95j78r2nr10bc65anjwms";
-   }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106860
+base-commit: 41cdb14aac470c1ae1c917e2d23b1a3cf9d77818
