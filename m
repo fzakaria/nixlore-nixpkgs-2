@@ -1,27 +1,33 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 18:36:45 +0000
-Message-ID: <105877.rc542623505@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc542544114@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc542544114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-copy-id: init at 8.4p1
+Date: Mon, 14 Dec 2020 22:15:32 +0000
+Message-ID: <105896.rc542860238@nixpkgs.nixlore.dev>
+In-Reply-To: <105896@nixpkgs.nixlore.dev>
+References: <105896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542623505
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105896#discussion_r542860238
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
-> @@ -1,41 +1,24 @@
+> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+> @@ -100,10 +103,12 @@ stdenv.mkDerivation rec {
 > [...]
-> +  display-version = { tlc = false; };
-> +  default-version = with versions; switch coq.coq-version [
-> +    { case = is_ge "8.10"; out = "20200328"; }
-> +    { case = is_ge "8.6";  out = "20181116"; }
-> +  ] null;
-> +  release."20200328".sha256 = "16vzild9gni8zhgb3qhmka47f8zagdh03k6nssif7drpim8233lx";
-> +  release."20181116".sha256 = "0iv6f6zmrv2lhq3xq57ipmw856ahsql754776ymv5wjm88ld63nm";
-> +  release."20181116".domain = "tlc.gforge.inria.fr";
+> -    chmod +x $out/bin/ssh-copy-id
+> -    cp contrib/ssh-copy-id.1 $out/share/man/man1/
+> +    # Install ssh-copy-id, it's very useful. It's installed into a separate
+> +    # output so that macOS users wouldn't have to install the whole copy of ssh.
+> +    mkdir -p $ssh_copy_id/bin $man/share/man/man1
+> +    cp contrib/ssh-copy-id $ssh_copy_id/bin/
+> +    chmod +x $ssh_copy_id/bin/ssh-copy-id
+> +    cp contrib/ssh-copy-id.1 $man/share/man/man1/
 
-Done. See https://github.com/charguer/tlc/issues/4
+To avoid breaking things, can you install a symlink in $out as well? This is so that things like `lib.getBin openssh` have all of the outputs. This still allows for users to install ssh_copy_id output.
+
+Something like:
+
+```
+$ ln -s $ssh_copy_id/bin/ssh-copy-id $out/bin/ssh-copy-id
+```
