@@ -1,45 +1,22 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.8-pyOpenSSL-20.0.0 (and thus `azure-cli`)fails to build on nixos-unstable-small
-Date: Mon, 14 Dec 2020 01:17:35 +0000
-Message-ID: <106863@nixpkgs.nixlore.dev>
+Subject: Re: ACME renew fails if there is a local DNS server configured as the system resolver
+Date: Mon, 14 Dec 2020 01:36:08 +0000
+Message-ID: <106862.c744114461@nixpkgs.nixlore.dev>
+In-Reply-To: <106862@nixpkgs.nixlore.dev>
+References: <106862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106863
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-744114461
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+A quick but hacky solution to this to whoever may arrive here is to simply add a dependency on your DNS server to `acme-fixperms.service` like so:
 
-Looks like `azure-cli` is broken on `nixos-unstable-small`, due to (at least) pyOpenSSL being broken due to `cryptography`.
-
-Filing this sooner rather than later. I can't look at it at the moment.
-
-cc: @jonringer
-
-**To Reproduce**
-```
-❯ nix build github:nixos/nixpkgs/nixos-unstable-small#legacyPackages.x86_64-linux.azure-cli
-error: --- Error --- nix-daemon
-builder for '/nix/store/b711by0zza280whlrsm2hyd65zaxq1ij-python3.8-pyOpenSSL-20.0.0.drv' failed with exit code 1; last 10 log lines:
-  adding 'pyOpenSSL-20.0.0.dist-info/top_level.txt'
-  adding 'pyOpenSSL-20.0.0.dist-info/RECORD'
-  removing build/bdist.linux-x86_64/wheel
-  Finished executing setuptoolsBuildPhase
-  installing
-  Executing pipInstallPhase
-  /build/pyOpenSSL-20.0.0/dist /build/pyOpenSSL-20.0.0
-  Processing ./pyOpenSSL-20.0.0-py2.py3-none-any.whl
-  ERROR: Could not find a version that satisfies the requirement cryptography>=3.2 (from pyopenssl)
-  ERROR: No matching distribution found for cryptography>=3.2
-error: --- Error ------------------------------------------------------------------------------------------------------------------------------- nix
-1 dependencies of derivation '/nix/store/bwy4fnzs95rrr8id8h7zmrb5byzvwv28-python3.8-azure-cli-2.15.1.drv' failed to build
+```nix
+systemd.services."acme-fixperms".wants = [ "bind.service" ];
+systemd.services."acme-fixperms".after = [ "bind.service" ];
 ```
 
-
-`nix log /nix/store/b711by0zza280whlrsm2hyd65zaxq1ij-python3.8-pyOpenSSL-20.0.0.drv`
-= https://gist.github.com/colemickens/d68f73d3c2c7dbdc24e776b7cbdb6d51
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/106863
+This works because all cert renewals already depend on `acme-fixperms.service`
