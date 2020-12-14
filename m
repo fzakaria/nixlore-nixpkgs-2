@@ -1,12 +1,12 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 17:07:59 +0000
-Message-ID: <105877.rc542553118@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 17:11:15 +0000
+Message-ID: <105877.rc542555666@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc542544114@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc542544114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542553118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542555666
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  release."20181116".sha256 = "0iv6f6zmrv2lhq3xq57ipmw856ahsql754776ymv5wjm88ld63nm";
 > +  release."20181116".domain = "tlc.gforge.inria.fr";
 
-Actually, it's surprising but it looks like this tag does not exist either on the gforge repo.
+Anyway, there is a single commit at this date so this must be charguer/tlc@4babc16c2b37555f3f314bb9617a62ddbd347929. The `sha256` will probably require an update.
