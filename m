@@ -1,13 +1,13 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 17:28:15 +0000
-Message-ID: <105877.rc542568485@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 18:36:45 +0000
+Message-ID: <105877.rc542623505@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc542544114@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc542544114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542568485
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542623505
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  release."20181116".sha256 = "0iv6f6zmrv2lhq3xq57ipmw856ahsql754776ymv5wjm88ld63nm";
 > +  release."20181116".domain = "tlc.gforge.inria.fr";
 
-Could you do it?
+Done. See https://github.com/charguer/tlc/issues/4
