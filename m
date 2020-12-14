@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aenum: 2.2.4 -> 2.2.6
-Date: Mon, 14 Dec 2020 07:13:19 +0000
-Message-ID: <106878.patch.ed2ff125b21c@nixpkgs.nixlore.dev>
-In-Reply-To: <106878@nixpkgs.nixlore.dev>
-References: <106878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PHP: Added SSH2 and msgpack extensions.
+Date: Mon, 14 Dec 2020 07:17:00 +0000
+Message-ID: <106867.c744227888@nixpkgs.nixlore.dev>
+In-Reply-To: <106867@nixpkgs.nixlore.dev>
+References: <106867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106878/commits/ed2ff125b21ce5de2cb899b1124c6c867dbe1a65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867#issuecomment-744227888
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aenum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi, do you want to maintain these packages as well as the PHP team? If so you need to make a separate commit to the [maintainer list](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix), instructions are in the top of the file.
 
-diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
-index 6f40e03c3593..66a95500538f 100644
---- a/pkgs/development/python-modules/aenum/default.nix
-+++ b/pkgs/development/python-modules/aenum/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "aenum";
--  version = "2.2.4";
-+  version = "2.2.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0r1812bjm72x73pl7y4yhffr4zbdjgxa08avsy4b3di0pqgqv0l1";
-+    sha256 = "260225470b49429f5893a195a8b99c73a8d182be42bf90c37c93e7b20e44eaae";
-   };
- 
-   # For Python 3, locale has to be set to en_US.UTF-8 for
+Also, you cleared out the PR template that contains things like checkboxes describing what's been done. That's never a good practice until your request really doesn't match the template, which it does in this case.
+
+For instance the commit messages doesn't follow the [CONTRIBUTING](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) guidelines.
+
+They should be formatted for example:
+`phpExtensions.ssh2: init at 1.2` and `phpExtensions.msgpack: init at 2.1.2`
+
+Is it built on Linux? Is it built on Darwin? Just to know where to start testing this.
+
+@ofborg build php73Extensions.ssh2 php73Extensions.msgpack php74Extensions.ssh2 php74Extensions.msgpack php80Extensions.ssh2 php80Extensions.msgpack
