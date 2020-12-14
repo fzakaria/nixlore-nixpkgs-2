@@ -1,33 +1,40 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flightgear: 2020.1.3 -> 2020.3.4
-Date: Mon, 14 Dec 2020 22:59:03 +0000
-Message-ID: <106929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simgear: 2020.1.3 -> 2020.3.4
+Date: Mon, 14 Dec 2020 22:59:04 +0000
+Message-ID: <106929.patch.7af259d8be9d@nixpkgs.nixlore.dev>
+In-Reply-To: <106929@nixpkgs.nixlore.dev>
+References: <106929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106929/commits/7af259d8be9da507a85da43479ca0f982621359c
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Might tick of the requirements for https://github.com/NixOS/nixpkgs/pull/77799
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106929
-base-commit: eb3016b5add71eed3ff0e544d5272d11cf803815
+ pkgs/development/libraries/simgear/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
+index 3a7c0b3c410b..e6fb1d7caf75 100644
+--- a/pkgs/development/libraries/simgear/default.nix
++++ b/pkgs/development/libraries/simgear/default.nix
+@@ -4,7 +4,7 @@
+ , curl
+ }:
+ let
+-  version = "2020.1.3";
++  version = "2020.3.4";
+   shortVersion = builtins.substring 0 6 version;
+ in
+ stdenv.mkDerivation rec {
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${pname}-${version}.tar.bz2";
+-    sha256 = "1l8kiicm0klbx0b05994vqd8a8wj7k0djbbg41a6i3q5d17jrnk6";
++    sha256 = "1laa8dllpvf2z0cjxx22ravdf1d7a18bm708gd2ny35fhjfibm0h";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
