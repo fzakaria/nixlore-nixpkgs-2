@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 13:01:52 +0000
-Message-ID: <105877.rc542365347@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 13:12:26 +0000
+Message-ID: <105877.rc542371991@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc542365347@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc542365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542365347
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542371991
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       else [ ocamlPackages.lablgtk ]);
 > +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-IIUC, the `num` (or `zarith` from 8.13 onwards) library should be in `ocamlBuildInputs` and not propagated. The `mkCoqPackage` helper will take care of adding it to the `buildInputs` whenever needed (when the `ml-plugin` arguments is set).
-
-This used to be propagated as a convenience in order to avoid regressions (see #94230).
+The doc is coming tomorrow, can we discuss this?
