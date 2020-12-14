@@ -1,32 +1,96 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-launch: init at 1.10
-Date: Mon, 14 Dec 2020 07:56:32 +0000
-Message-ID: <106880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-launch: init at 1.10
+Date: Mon, 14 Dec 2020 07:56:33 +0000
+Message-ID: <106880.patch.1205a6bbf948@nixpkgs.nixlore.dev>
+In-Reply-To: <106880@nixpkgs.nixlore.dev>
+References: <106880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106880/commits/1205a6bbf948207288c4b397457120d83ca3b879
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add new packge xdg-launch.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106880
-base-commit: 2685904958c3962cad91a6f3604909e998e4ad61
+ pkgs/applications/misc/xdg-launch/default.nix | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/misc/xdg-launch/default.nix
+
+diff --git a/pkgs/applications/misc/xdg-launch/default.nix b/pkgs/applications/misc/xdg-launch/default.nix
+new file mode 100644
+index 000000000000..257b15387baa
+--- /dev/null
++++ b/pkgs/applications/misc/xdg-launch/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, autoconf
++, automake
++, gettext
++, libtool
++, perl
++, pkg-config
++, glib
++, xorg
++}:
++stdenv.mkDerivation rec {
++  pname = "xdg-launch";
++  version = "1.10";
++
++  postPatch = ''
++    # fix gettext configuration
++    echo 'AM_GNU_GETTEXT_VERSION' >> configure.ac
++    echo 'AM_GNU_GETTEXT([external])' >> configure.ac
++
++    sed -i data/*.desktop \
++      -e "s,/usr/bin,/$out/bin,g"
++  '';
++
++  src = fetchFromGitHub {
++    owner = "bbidulock";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-WY1TAPnXAn5GOaP9aMHar761m1MkKm4vavLlWELWUu8=";
++  };
++
++  preConfigure = "./autogen.sh";
++
++  buildInputs = [
++    xorg.libX11
++    xorg.libXrandr
++    glib # can be optional
++  ];
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    gettext
++    libtool
++    perl # pod2man
++    pkg-config
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/bbidulock/xdg-launch";
++    description = "A command line XDG compliant launcher and tools";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.ck3d ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcb3fd6b2483..34e1aebc4fa1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8290,6 +8290,8 @@ in
+ 
+   xbrightness = callPackage ../tools/X11/xbrightness { };
+ 
++  xdg-launch = callPackage ../applications/misc/xdg-launch { };
++
+   xkbvalidate = callPackage ../tools/X11/xkbvalidate { };
+ 
+   xfstests = callPackage ../tools/misc/xfstests { };
