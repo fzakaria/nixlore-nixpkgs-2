@@ -1,36 +1,52 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cliff: unbreak build
-Date: Mon, 14 Dec 2020 02:34:45 +0000
-Message-ID: <106866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cliff: unbreak build
+Date: Mon, 14 Dec 2020 02:34:46 +0000
+Message-ID: <106866.patch.3d57beffcd52@nixpkgs.nixlore.dev>
+In-Reply-To: <106866@nixpkgs.nixlore.dev>
+References: <106866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106866/commits/3d57beffcd52867f35c06d7d607afc701056b177
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Noticed this was [failing on Hydra](https://hydra.nixos.org/build/132393115/nixlog/1), and decided to fix this.
-After the issue seen there is fixed, tests still won't work. Some of the hardcoded paths are not even available anymore, others fail not being able to find the `which` binary, in the `cmd2` package.
-
-This should be backported.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106866
-base-commit: 1b87f820030868ecf6783b1ccbe666db8ff7fc36
+ pkgs/development/python-modules/cliff/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
+index f25170cc6ae7..6ce9f93e89f1 100644
+--- a/pkgs/development/python-modules/cliff/default.nix
++++ b/pkgs/development/python-modules/cliff/default.nix
+@@ -9,10 +9,6 @@
+ , pyyaml
+ , unicodecsv
+ , cmd2
+-, pytest
+-, mock
+-, testtools
+-, fixtures
+ }:
+ 
+ buildPythonPackage rec {
+@@ -38,14 +34,12 @@ buildPythonPackage rec {
+   # remove version constraints
+   postPatch = ''
+     sed -i '/cmd2/c\cmd2' requirements.txt
++    sed -i '/PrettyTable/c\PrettyTable' requirements.txt
+   '';
+ 
+-  checkInputs = [ fixtures mock pytest testtools ];
+-  # add some tests
+-  checkPhase = ''
+-    pytest cliff/tests/test_{utils,app,command,help,lister}.py \
+-      -k 'not interactive_mode'
+-  '';
++  # Tests do not seem to work
++  doCheck = false;
++  pythonImportsCheck = [ "cliff" ];
+ 
+   meta = with lib; {
+     description = "Command Line Interface Formulation Framework";
