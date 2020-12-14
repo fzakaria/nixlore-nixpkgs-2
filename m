@@ -1,13 +1,13 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 15:08:31 +0000
-Message-ID: <105877.rc542457536@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 15:11:39 +0000
+Message-ID: <105877.rc542460058@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc542365347@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc542365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542457536
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542460058
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       else [ ocamlPackages.lablgtk ]);
 > +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-Yes, because (from the linked PR discussion):
-
->if `ocamlfind` is told not to link a specific library, it tries to resolve it and fails if the library is not there
-
-And thus, this propagated dependency is needed since https://github.com/coq/coq/pull/12604.
+But is it true that every coq package which relies on ocaml needs the `num` package? If it is true, then the debates ends there and I will simply add it :smile: However if it is not true, isn't it problematic to include more than the bare minimum? Shouldn't we let each package decide what they want to add?
