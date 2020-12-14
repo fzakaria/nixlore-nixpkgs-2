@@ -1,35 +1,38 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.imagick: upgrade to ImageMagick 7
-Date: Mon, 14 Dec 2020 14:07:31 +0000
-Message-ID: <106905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.imagick: upgrade to ImageMagick 7
+Date: Mon, 14 Dec 2020 14:07:32 +0000
+Message-ID: <106905.patch.cc2fee8ac182@nixpkgs.nixlore.dev>
+In-Reply-To: <106905@nixpkgs.nixlore.dev>
+References: <106905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106905/commits/cc2fee8ac182a7562b4d4e1aa784ee52a10a1437
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We use the imagick extension for conversion of PDFs to images, among other things. ImageMagick 6 invokes Ghostscript with `-sDEVICE=pamcmyk32`, which results in a lot of breakage, specifically large portions of text missing in the output. This appears to have been fixed in ImageMagick 7.
-
-**Note**: I'm unclear about the impact of simply upgrading ImageMagick here. I assume the imagick API stays the same, but there are obviously behavioural changes going on here. How do we deal with this?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106905
-base-commit: 12f367b51cafa511161b1af76f9ccc47c2dde6cb
+ pkgs/development/php-packages/imagick/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/php-packages/imagick/default.nix b/pkgs/development/php-packages/imagick/default.nix
+index 504e15ae16dc..8f9eed0c1c30 100644
+--- a/pkgs/development/php-packages/imagick/default.nix
++++ b/pkgs/development/php-packages/imagick/default.nix
+@@ -12,9 +12,14 @@ buildPecl {
+       url = "https://github.com/Imagick/imagick/pull/336.patch";
+       sha256 = "nuRdh02qaMx0s/5OzlfWjyYgZG1zgrYnAjsZ/UVIrUM=";
+     })
++    # Fix detection of ImageMagick 7.
++    (fetchpatch {
++      url = "https://github.com/Imagick/imagick/commit/09551fbf38c16cdaf4ade7c08744501cd82d2747.patch";
++      sha256 = "qUeQHP08kKOzuQdEpR8RSZ18Yhi0U9z24KwQcAx1UVg=";
++    })
+   ];
+ 
+-  configureFlags = [ "--with-imagick=${pkgs.imagemagick.dev}" ];
++  configureFlags = [ "--with-imagick=${pkgs.imagemagick7.dev}" ];
+   nativeBuildInputs = [ pkgs.pkgconfig ];
+   buildInputs = [ pcre' ];
+ 
