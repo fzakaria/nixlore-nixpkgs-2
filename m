@@ -1,21 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.setuptools-rust: add meta.changelog
-Date: Mon, 14 Dec 2020 20:15:24 +0000
-Message-ID: <106922.r551857560@nixpkgs.nixlore.dev>
-In-Reply-To: <106922@nixpkgs.nixlore.dev>
-References: <106922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-container: fix `nixpkgs` container options being ignored
+Date: Mon, 14 Dec 2020 20:25:50 +0000
+Message-ID: <106767.c744689624@nixpkgs.nixlore.dev>
+In-Reply-To: <106767@nixpkgs.nixlore.dev>
+References: <106767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106922#pullrequestreview-551857560
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767#issuecomment-744689624
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] No packages to rebuild according to ofborg.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Uhm, I'm not entirely sure because it will also affect other things besides the evaluation of modules.
