@@ -1,21 +1,21 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-container: fix `nixpkgs` container options being ignored
-Date: Mon, 14 Dec 2020 22:26:06 +0000
-Message-ID: <106767.c744749599@nixpkgs.nixlore.dev>
-In-Reply-To: <106767@nixpkgs.nixlore.dev>
-References: <106767@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkd.privacy test broken by systemd 247 upgrade
+Date: Mon, 14 Dec 2020 22:48:22 +0000
+Message-ID: <106858.c744760140@nixpkgs.nixlore.dev>
+In-Reply-To: <106858@nixpkgs.nixlore.dev>
+References: <106858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767#issuecomment-744749599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-744760140
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you (very quickly) elaborate on what else it does affect? I don't see any other effects besides choosing the NixOS modules used for container evaluation.
+> Interestingly the test its running is the only one with a '!' negation. Removing the negation causes the test to not hang, however I think that also changes the semantics of the test.
 
-Besides modules and packages, I had `lib` in mind: it might affect the result of the evaluation in different ways.
+I wrote the privacy test so let me clarify: this subtest is checking whether the default address for outbound connections is temporary ([RFC 4941](https://tools.ietf.org/html/rfc4941)) on the client `with tempAddress = "default"`. It does so by looking for a permanent EUI-64 address (based on the interface MAC address) and negating the result of `grep`.
 
-> What do you think about calling it nixpkgs, with description A path to the nixpkgs that are used for evaluating the container?
+On the other client, `tempAddress = "enabled"` instead, so temporary addresses are assigned but not used by default.
 
-Good idea, it think it's more appropriate since the option is a path, `pkgs` has the connotation of attrset.
+Since the [scripted](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.networking.scripted.privacy.x86_64-linux) test is passing, it looks like networkd made a breaking change or introduced a bug regarding temporary addresses. A breaking change in `ip-route` or the kernel would have affected both tests.
