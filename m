@@ -1,36 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zabbix.agent2 [packaging request]
-Date: Mon, 14 Dec 2020 13:50:21 +0000
-Message-ID: <106904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.imagick: upgrade to ImageMagick 7
+Date: Mon, 14 Dec 2020 14:07:31 +0000
+Message-ID: <106905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106904
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106905
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The `zabbix.agent` source code is written in `c`. As of a few releases ago upstream released an `zabbix.agent2` package to eventually replace `zabbix.agent`. Currently both `agent` and `agent2` are supported.
+###### Motivation for this change
 
-`agent2` is written in `go`, not `c`. To compile `agent2` a standard [Makefile](https://github.com/zabbix/zabbix/blob/master/src/go/Makefile.am) is provided. [According to upstream](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/servers/monitoring/zabbix/agent.nix#L32) the only difference in compiling `agent` and `agent2` is to pass `--enable-agent2` instead of `--enable-agent`:
->  To configure the sources for a Zabbix agent, you may run:
-```./configure --enable-agent```
-or, for Zabbix agent 2:
-```./configure --enable-agent2```
+We use the imagick extension for conversion of PDFs to images, among other things. ImageMagick 6 invokes Ghostscript with `-sDEVICE=pamcmyk32`, which results in a lot of breakage, specifically large portions of text missing in the output. This appears to have been fixed in ImageMagick 7.
 
-If I modify [our `zabbix.agent` package](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/servers/monitoring/zabbix/agent.nix#L21) to pass `--enable-agent2` instead of `--enable-agent` compilation fails, presumably because I'm not utilizing our [go packaging infrastructure](https://nixos.org/manual/nixpkgs/stable/#ssec-go-modules) (which I know nothing about).
+**Note**: I'm unclear about the impact of simply upgrading ImageMagick here. I assume the imagick API stays the same, but there are obviously behavioural changes going on here. How do we deal with this?
 
-Help would be appreciated.
+###### Things done
 
-**Metadata**
-
-* homepage URL: https://www.zabbix.com/
-* source URL: https://github.com/zabbix/zabbix/blob/master/src/go/Makefile.am
-* license: gpl2+
-* platforms: unix, linux
-
-ping maintainers @mmahut @PsyanticY  and anyone else who knows anything about `go`.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106904
+GitHub: https://github.com/NixOS/nixpkgs/pull/106905
+base-commit: 12f367b51cafa511161b1af76f9ccc47c2dde6cb
