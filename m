@@ -1,60 +1,37 @@
-From: "joprice" <joprice@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ppx_deriving incompatible with dune 2
-Date: Mon, 14 Dec 2020 15:41:50 +0000
-Message-ID: <106907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bintools-wrapper: skip dynamic linker for static binaries
+Date: Mon, 14 Dec 2020 15:44:46 +0000
+Message-ID: <106908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106907
-X-GitHub-Login: joprice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106908
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Currently we set dynamic-linker unconditionally. This breaks
+however some static binaries i.e. rust binaries linked against musl.
+There is no reason we should set an elf interpreter for static binaries
+hence this is skipped if `-static` or `-static-pie` is either passed to
+our cc or ld wrapper.
 
-When using ppx_deriving with dune 2, builds fail with errors like `Error: Ppx dependency on a non-ppx library "ppx_deriving.std"`. This is due to a missing line in the META file of ppx_deriving, `library_kind = "ppx_deriver"`, which is only generated if the package is built with dune 2. This is similar to an issue identified outside the scope of nix https://github.com/ocaml/dune/issues/3057#issuecomment-744044831.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Clone https://github.com/joprice/ocaml-scratch
-2. Run `nix-shell --run "dune build bin/main.exe"`
-3. Witness an error as below
+###### Things done
 
-```
-File "lib/dune", line 4, characters 19-35:
-4 |   (preprocess (pps ppx_deriving.std ppx_sexp_conv))
-                       ^^^^^^^^^^^^^^^^
-Error: Ppx dependency on a non-ppx library "ppx_deriving.std". If
-"ppx_deriving.std" is in fact a ppx rewriter library, it should have (kind
-ppx_rewriter) in its dune file.
-Done: 0/0 (jobs: 0)%
-```
-
-**Expected behavior**
-The build should complete without errors
-
-**Notify maintainers**
-@maurer 
-
-**Metadata**
-
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.1.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.9`
- - channels(josephprice): `"home-manager, nixpkgs-21.03pre257989.f1f9a55fb4b"`
- - nixpkgs: `/Users/josephprice/.nix-defexpr/channels/nixpkgs
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106907
+GitHub: https://github.com/NixOS/nixpkgs/pull/106908
+base-commit: ec2fa1cee81d06d90b88b8e298d1561125df6949
