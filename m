@@ -1,33 +1,38 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-file-transfer: 4.0 -> 4.1
-Date: Mon, 14 Dec 2020 08:34:38 +0000
-Message-ID: <106884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-file-transfer: 4.0 -> 4.1
+Date: Mon, 14 Dec 2020 08:34:39 +0000
+Message-ID: <106884.patch.6040a63f2eed@nixpkgs.nixlore.dev>
+In-Reply-To: <106884@nixpkgs.nixlore.dev>
+References: <106884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106884/commits/6040a63f2eeda5743afa451afddf7e7df6690cff
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106884
-base-commit: 1e8ca69151d384b17c3e4490ae2dc1e06b50bae3
+ pkgs/tools/filesystems/android-file-transfer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
+index cd6c4302188a..d9ae2cb74615 100644
+--- a/pkgs/tools/filesystems/android-file-transfer/default.nix
++++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "android-file-transfer";
+-  version = "4.0";
++  version = "4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "whoozle";
+     repo = "android-file-transfer-linux";
+     rev = "v${version}";
+-    sha256 = "11d4n4ybmc25gz18nlps3v11m3y8dw5bcb817gkik5m4nvqnbcsf";
++    sha256 = "0xmnwxr649wdzsa1vf3spl387hxs4pq0rldyrsr9hz43da4v081k";
+   };
+ 
+   nativeBuildInputs = [ cmake readline pkgconfig ];
