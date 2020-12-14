@@ -1,32 +1,38 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dasel: 1.8.0 -> 1.9.1
-Date: Mon, 14 Dec 2020 21:00:31 +0000
-Message-ID: <106927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dasel: 1.8.0 -> 1.9.0
+Date: Mon, 14 Dec 2020 21:00:32 +0000
+Message-ID: <106927.patch.a5846dcd7936@nixpkgs.nixlore.dev>
+In-Reply-To: <106927@nixpkgs.nixlore.dev>
+References: <106927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106927/commits/a5846dcd7936cc6c74f34e7c39562ed25c4ae3ba
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [1.9.0](https://github.com/TomWright/dasel/releases/tag/v1.9.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106927
-base-commit: 12f367b51cafa511161b1af76f9ccc47c2dde6cb
+ pkgs/applications/misc/dasel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
+index d76cf9b106e7..b2b25257ba72 100644
+--- a/pkgs/applications/misc/dasel/default.nix
++++ b/pkgs/applications/misc/dasel/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "dasel";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TomWright";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-N27XmrbZTLeNkNvGDsChqKZrAagkQoGFaJeeZ1/Qnkw=";
++    sha256 = "sha256-5Ua24PvXPCCwo8XScNZ3JtXC9rzpfFnOZ3I9pTMCBO8=";
+   };
+ 
+   vendorSha256 = "1552k85z4s6gv7sss7dccv3h8x22j2sr12icp6s7s0a3i4iwyksw";
