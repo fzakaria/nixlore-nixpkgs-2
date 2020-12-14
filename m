@@ -1,17 +1,29 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] marker: init at 2020.04.04
-Date: Mon, 14 Dec 2020 12:14:51 +0000
-Message-ID: <106032.c744400829@nixpkgs.nixlore.dev>
-In-Reply-To: <106032@nixpkgs.nixlore.dev>
-References: <106032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: refactor
+Date: Mon, 14 Dec 2020 13:01:52 +0000
+Message-ID: <105877.rc542365347@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106032#issuecomment-744400829
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542365347
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexeymuranov in the meantime as we wait for a review, you may enjoy Apostrophe. That's what I've been using recently. The side by side view IMO is nicer than Marker. Only found it after I'd packaged Marker, of course :-)
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -100,25 +112,14 @@ self = stdenv.mkDerivation {
+> [...]
+> +  nativeBuildInputs = [ pkgconfig ] ++ optional (!versionAtLeast "8.6") gnumake42;
+> +  buildInputs = [ ncurses ] ++ ocamlBuildInputs
+> +    ++ optional (!versionAtLeast "8.12") ocamlPackages.num
+> +    ++ optionals buildIde
+> +      (if versionAtLeast "8.10"
+> +       then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.defaultIconTheme wrapGAppsHook ]
+> +       else [ ocamlPackages.lablgtk ]);
+> +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-https://github.com/ApostropheEditor/Apostrophe
+IIUC, the `num` (or `zarith` from 8.13 onwards) library should be in `ocamlBuildInputs` and not propagated. The `mkCoqPackage` helper will take care of adding it to the `buildInputs` whenever needed (when the `ml-plugin` arguments is set).
+
+This used to be propagated as a convenience in order to avoid regressions (see #94230).
