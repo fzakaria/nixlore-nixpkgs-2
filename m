@@ -1,53 +1,15 @@
-From: "pniedzwiedzinski" <pniedzwiedzinski@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave Browser Extensions
-Date: Sun, 13 Dec 2020 20:44:15 +0000
-Message-ID: <96687.c744065807@nixpkgs.nixlore.dev>
-In-Reply-To: <96687@nixpkgs.nixlore.dev>
-References: <96687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: init at v0.0.25
+Date: Mon, 14 Dec 2020 14:21:00 +0000
+Message-ID: <96854.c744472063@nixpkgs.nixlore.dev>
+In-Reply-To: <96854@nixpkgs.nixlore.dev>
+References: <96854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96687#issuecomment-744065807
-X-GitHub-Login: pniedzwiedzinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96854#issuecomment-744472063
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wangkev I have not used it
-
-But guys, I was just setting up `browserpass` with `programs.browserpass.enable` and my brave just installed the plugin!!
-
-```
-{ config, lib, pkgs, ... }:
-
-with lib;
-
-{
-
-  options.programs.browserpass.enable = mkEnableOption "Browserpass native messaging host";
-
-  config = mkIf config.programs.browserpass.enable {
-    environment.etc = let
-      appId = "com.github.browserpass.native.json";
-      source = part: "${pkgs.browserpass}/lib/browserpass/${part}/${appId}";
-    in {
-      # chromium
-      "chromium/native-messaging-hosts/${appId}".source = source "hosts/chromium";
-      "chromium/policies/managed/${appId}".source = source "policies/chromium";
-
-      # chrome
-      "opt/chrome/native-messaging-hosts/${appId}".source = source "hosts/chromium";
-      "opt/chrome/policies/managed/${appId}".source = source "policies/chromium";
-
-      # vivaldi
-      "opt/vivaldi/native-messaging-hosts/${appId}".source = source "hosts/chromium";
-      "opt/vivaldi/policies/managed/${appId}".source = source "policies/chromium";
-
-      # brave
-      "opt/brave/native-messaging-hosts/${appId}".source = source "hosts/chromium";
-      "opt/brave/policies/managed/${appId}".source = source "policies/chromium";
-    };
-    nixpkgs.config.firefox.enableBrowserpass = true;
-  };
-}
-```
-This way we could make it work!
+Done @doronbehar
