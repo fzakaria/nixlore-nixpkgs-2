@@ -1,37 +1,33 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.discordpy: remove overly restrictive version constraints
-Date: Mon, 14 Dec 2020 02:59:08 +0000
-Message-ID: <106869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.discordpy: remove overly restrictive version constraints
+Date: Mon, 14 Dec 2020 02:59:09 +0000
+Message-ID: <106869.patch.ed10d1083176@nixpkgs.nixlore.dev>
+In-Reply-To: <106869@nixpkgs.nixlore.dev>
+References: <106869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106869/commits/ed10d1083176b30d7581b4f01912f773285666ca
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Noticed this [failing on Hydra](https://hydra.nixos.org/build/132405172/nixlog/1), and fixed it.
-
-I've simply removed any versioning constraints, as we're (AFAIK) choosing these arbitrarily anyway.
-
-This should be backported as well.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106869
-base-commit: 50daf0dd63879aaf8165071323220fc0877062fb
+ pkgs/development/python-modules/discordpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index e2a4625c60e4..4f784642537f 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ aiohttp websockets ];
+   patchPhase = ''
+     substituteInPlace "requirements.txt" \
+-      --replace "aiohttp>=3.6.0,<3.7.0" "aiohttp~=3.6.0" \
+-      --replace "websockets>=6.0,!=7.0,!=8.0,!=8.0.1,<9.0" "websockets>=6"
++      --replace "aiohttp>=3.6.0,<3.7.0" "aiohttp" \
++      --replace "websockets>=6.0,!=7.0,!=8.0,!=8.0.1,<9.0" "websockets"
+   '' + lib.optionalString withVoice ''
+     substituteInPlace "discord/opus.py" \
+       --replace "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus.so.0'"
