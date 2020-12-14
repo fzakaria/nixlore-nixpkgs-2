@@ -1,22 +1,37 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME renew fails if there is a local DNS server configured as the system resolver
-Date: Mon, 14 Dec 2020 01:36:08 +0000
-Message-ID: <106862.c744114461@nixpkgs.nixlore.dev>
-In-Reply-To: <106862@nixpkgs.nixlore.dev>
-References: <106862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pythonPackages.tldextract: add missing dependency
+Date: Mon, 14 Dec 2020 01:38:55 +0000
+Message-ID: <106864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-744114461
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106864
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A quick but hacky solution to this to whoever may arrive here is to simply add a dependency on your DNS server to `acme-fixperms.service` like so:
+(cherry picked from commit b7cf39083799736b505ccc1a9a4fa0bddde1eb84)
+Original PR: https://github.com/NixOS/nixpkgs/pull/106420
+Fixes the following issue: https://github.com/NixOS/nixpkgs/issues/106388
 
-```nix
-systemd.services."acme-fixperms".wants = [ "bind.service" ];
-systemd.services."acme-fixperms".after = [ "bind.service" ];
-```
+Package doesn't build without this.
 
-This works because all cert renewals already depend on `acme-fixperms.service`
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106864
+base-commit: fafb912f3f6d83ef4301bcaaa8297fc17ab2d909
