@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.databricks-connect: 7.1.10 -> 7.3.5
-Date: Mon, 14 Dec 2020 11:45:08 +0000
-Message-ID: <106898.patch.b6fb26ad283c@nixpkgs.nixlore.dev>
-In-Reply-To: <106898@nixpkgs.nixlore.dev>
-References: <106898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma5: test that KDED runs at startup
+Date: Mon, 14 Dec 2020 11:53:19 +0000
+Message-ID: <106899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106898/commits/b6fb26ad283cb78534ef363df762775206fabd92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106899
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/databricks-connect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-index 74eca940fb78..1c4261c92bf7 100644
---- a/pkgs/development/python-modules/databricks-connect/default.nix
-+++ b/pkgs/development/python-modules/databricks-connect/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "databricks-connect";
--  version = "7.1.10";
-+  version = "7.3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bae28fab1e08b709553c8efbeefc5b0ee4f5540a13a04e61fb3d348814823e16";
-+    sha256 = "c720298b05648f5de8f17de03f93d60ffb30c2d55ce2750e63c17c341a8de5e4";
-   };
- 
-   sourceRoot = ".";
+Fixes #105994. Add a test to the Plasma test suite for NixOS to check that KDED is running. Silent KDED failures are the most common problem when we update Plasma.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106899
+base-commit: cd8fac0c299feac9e54e0a40864ca378abddfcd5
