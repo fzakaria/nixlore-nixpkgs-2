@@ -1,32 +1,45 @@
-From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
+From: "Wilson E. Husin" <wilsonehusin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sonobuoy: 0.19.0 -> 0.20.0
-Date: Mon, 14 Dec 2020 21:31:54 +0000
-Message-ID: <106928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Sonobuoy 0.19.0 -> 0.20.0
+Date: Mon, 14 Dec 2020 21:31:55 +0000
+Message-ID: <106928.patch.38eba5c8d3c9@nixpkgs.nixlore.dev>
+In-Reply-To: <106928@nixpkgs.nixlore.dev>
+References: <106928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106928/commits/38eba5c8d3c939c1753bb28c284a7c619fb4d2b6
 X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Sonobuoy from 0.19.0 -> 0.20.0 for Kubernetes 1.20
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106928
-base-commit: 71191178e6ccf0f0a12ceb0bb0b802c281e5cd68
+ pkgs/applications/networking/cluster/sonobuoy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+index be5cb51d450d..34b440d860cc 100644
+--- a/pkgs/applications/networking/cluster/sonobuoy/default.nix
++++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ 
+ # SHA of ${version} for the tool's help output
+-let rev = "e03f9ee353717ccc5f58c902633553e34b2fe46a";
++let rev = "f6e19140201d6bf2f1274bf6567087bc25154210";
+ in
+ buildGoModule rec {
+   pname = "sonobuoy";
+-  version = "0.19.0";
++  version = "0.20.0";
+ 
+   goPackagePath = "github.com/vmware-tanzu/sonobuoy";
+ 
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     '';
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1gw58a30akidk15wk8kk7f8lsyqr1q180j6fzr4462ahwxdbjgkr";
++    sha256 = "11qawsv82i1pl4mwfc85wb4fbq961bplvmygnjfm79m8z87863ri";
+     rev = "v${version}";
+     repo = "sonobuoy";
+     owner = "vmware-tanzu";
