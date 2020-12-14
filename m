@@ -1,25 +1,28 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.no-title-bar: 9 -> 11, unbreak
-Date: Mon, 14 Dec 2020 23:03:33 +0000
-Message-ID: <106828.r551966483@nixpkgs.nixlore.dev>
-In-Reply-To: <106828@nixpkgs.nixlore.dev>
-References: <106828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad: bump to 0.11.8, 0.12.9
+Date: Mon, 14 Dec 2020 23:08:56 +0000
+Message-ID: <106827.r551969701@nixpkgs.nixlore.dev>
+In-Reply-To: <106827@nixpkgs.nixlore.dev>
+References: <106827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106828#pullrequestreview-551966483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106827#pullrequestreview-551969701
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-* [x] Diff LGTM minus minor comment
-* [x] Commits should probably be squashed
-* [x] Builds fine via ``nix-review`` on x86_64-linux. No further testing done (now sure how, on headless machine).
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux
 
 ```
-https://github.com/NixOS/nixpkgs/pull/106828
-1 package built:
-gnomeExtensions.no-title-bar
+https://github.com/NixOS/nixpkgs/pull/106827
+2 packages built:
+nomad nomad_0_11
 ```
+Works with ``$ nomad -version``
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
