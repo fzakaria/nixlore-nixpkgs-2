@@ -1,27 +1,27 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 17:00:29 +0000
-Message-ID: <105877.rc542547387@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc542543169@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc542543169@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 17:00:30 +0000
+Message-ID: <105877.rc542547410@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc542542154@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc542542154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542547387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542547410
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/gappalib/default.nix b/pkgs/development/coq-modules/gappalib/default.nix
-> @@ -1,14 +1,15 @@
+> diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
+> @@ -1,43 +1,35 @@
 > [...]
-> -  name = "coq${coq.coq-version}-gappalib-1.4.4";
 > -  src = fetchurl {
-> -    url = "https://gforge.inria.fr/frs/download.php/file/38338/gappalib-coq-1.4.4.tar.gz";
-> -    sha256 = "1ds9qp3ml07w5ali0rsczlwgdx4xcgasgbcnpi2lssgj1xpxgfpn";
+> -    url = "https://gforge.inria.fr/frs/download.php/file/${param.uid}/coquelicot-${param.version}.tar.gz";
+> -    inherit (param) sha256;
 > -  };
-> +with lib; mkCoqDerivation {
-> +  pname = "gappalib";
-> +  domain = "gforge.inria.fr";
+> +let
+> +  fetcher = { repo, rev, sha256, ... }: let s = lib.splitString "#" rev; in
+> +    fetchurl {
+> +      url = "https://gforge.inria.fr/frs/download.php/file/${lib.head s}/${repo}-${lib.last s}.tar.gz";
 
-I will try
+I will try.
