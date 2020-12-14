@@ -1,32 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "chessai" <chessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcryptui: enableParallelBuilding
-Date: Mon, 14 Dec 2020 00:02:17 +0000
-Message-ID: <106860.patch.ac158de87b68@nixpkgs.nixlore.dev>
-In-Reply-To: <106860@nixpkgs.nixlore.dev>
-References: <106860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simdjson: init at 0.7.0
+Date: Mon, 14 Dec 2020 00:09:24 +0000
+Message-ID: <106861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106860/commits/ac158de87b6856b05a6d36de28ddea2548adb72c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106861
+X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine for me at -j48.
----
- pkgs/development/libraries/libcryptui/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+initialise simdjson library
 
-diff --git a/pkgs/development/libraries/libcryptui/default.nix b/pkgs/development/libraries/libcryptui/default.nix
-index 829d16e59d06..df1558a1e49a 100644
---- a/pkgs/development/libraries/libcryptui/default.nix
-+++ b/pkgs/development/libraries/libcryptui/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ glib gtk3 gnupg22 gpgme dbus-glib libgnome-keyring ];
-   propagatedBuildInputs = [ dbus-glib ];
- 
-+  enableParallelBuilding = true;
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106861
+base-commit: 41cdb14aac470c1ae1c917e2d23b1a3cf9d77818
