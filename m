@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-container: fix `nixpkgs` container options being ignored
-Date: Mon, 14 Dec 2020 20:25:50 +0000
-Message-ID: <106767.c744689624@nixpkgs.nixlore.dev>
-In-Reply-To: <106767@nixpkgs.nixlore.dev>
-References: <106767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.visitors: 20190711 -> 20200210
+Date: Mon, 14 Dec 2020 20:28:15 +0000
+Message-ID: <106912.merged.1607977695@nixpkgs.nixlore.dev>
+In-Reply-To: <106912@nixpkgs.nixlore.dev>
+References: <106912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767#issuecomment-744689624
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106912
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, I'm not entirely sure because it will also affect other things besides the evaluation of modules.
+Merged into master as 50eb65e7523093560f9bc44155a60d13cff0b308.
