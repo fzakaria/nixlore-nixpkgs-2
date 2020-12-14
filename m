@@ -1,33 +1,35 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.discordpy: remove overly restrictive version constraints
-Date: Mon, 14 Dec 2020 02:59:09 +0000
-Message-ID: <106869.patch.ed10d1083176@nixpkgs.nixlore.dev>
-In-Reply-To: <106869@nixpkgs.nixlore.dev>
-References: <106869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qusb2snes: init at 0.7.19.1
+Date: Mon, 14 Dec 2020 03:03:32 +0000
+Message-ID: <106836.rc542080344@nixpkgs.nixlore.dev>
+In-Reply-To: <106836.patch.49c216948cbf@nixpkgs.nixlore.dev>
+References: <106836@nixpkgs.nixlore.dev> <106836.patch.49c216948cbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106869/commits/ed10d1083176b30d7581b4f01912f773285666ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106836#discussion_r542080344
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/discordpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/qusb2snes/default.nix b/pkgs/applications/networking/qusb2snes/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +mkDerivation rec {
+> +  pname = "QUsb2snes";
+> +  version = "0.7.19.1";
+> +
+> +  src = fetchTarball {
+> +    url = "https://github.com/Skarsnik/QUsb2snes/archive/v${version}.tar.gz";
+> +    sha256 = "1fj09sj072j3055dfjfbhzil0hqz2bv3mwv09477iz17bvifhf3k";
+> +  };
 
-diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-index e2a4625c60e4..4f784642537f 100644
---- a/pkgs/development/python-modules/discordpy/default.nix
-+++ b/pkgs/development/python-modules/discordpy/default.nix
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ aiohttp websockets ];
-   patchPhase = ''
-     substituteInPlace "requirements.txt" \
--      --replace "aiohttp>=3.6.0,<3.7.0" "aiohttp~=3.6.0" \
--      --replace "websockets>=6.0,!=7.0,!=8.0,!=8.0.1,<9.0" "websockets>=6"
-+      --replace "aiohttp>=3.6.0,<3.7.0" "aiohttp" \
-+      --replace "websockets>=6.0,!=7.0,!=8.0,!=8.0.1,<9.0" "websockets"
-   '' + lib.optionalString withVoice ''
-     substituteInPlace "discord/opus.py" \
-       --replace "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus.so.0'"
+You should be using `fetchFromGitHub`.
+```suggestion
+  src = fetchFromGitHub {
+    owner = "Skarsnik";
+    repo = "QUsb2snes";
+    rev = "v${version}";
+    sha256 = "0000000000000000000000000000000000000000000000000000000000000000";
+  };
+```
