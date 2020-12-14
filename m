@@ -1,15 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
-Date: Mon, 14 Dec 2020 10:10:47 +0000
-Message-ID: <104679.closed.1607940647@nixpkgs.nixlore.dev>
-In-Reply-To: <104679@nixpkgs.nixlore.dev>
-References: <104679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add fcitx5
+Date: Mon, 14 Dec 2020 11:56:04 +0000
+Message-ID: <104658.c744391774@nixpkgs.nixlore.dev>
+In-Reply-To: <104658@nixpkgs.nixlore.dev>
+References: <104658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#issuecomment-744391774
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Here's the flake I used to test fcitx5:
+
+```nix
+{
+  inputs.nixpkgs.url = github:poscat0x04/nixpkgs/add-fcitx5;
+
+  outputs = { self, nixpkgs , ... }:
+  let
+    system = "x86_64-linux";
+  in
+    {
+      defaultPackage.${system} = with nixpkgs.legacyPackages.${system};
+      fcitx5-wrapped.override {
+        addons = [ fcitx5-rime ];
+      };
+    };
+}
+```
