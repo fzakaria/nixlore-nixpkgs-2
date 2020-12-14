@@ -1,35 +1,35 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "peelz" <LouisTakePILLz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeApplications: split derivation name into pname and version attributes
-Date: Mon, 14 Dec 2020 19:44:25 +0000
-Message-ID: <106923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeApplications: split drv name into pname and version attributes
+Date: Mon, 14 Dec 2020 19:44:26 +0000
+Message-ID: <106923.patch.d074587a8d48@nixpkgs.nixlore.dev>
+In-Reply-To: <106923@nixpkgs.nixlore.dev>
+References: <106923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106923/commits/d074587a8d4882c8983cf71cf6262603c5f1070b
 X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's currently impossible to write overlays that depend on either the package name or version since that information is lost when passed directly through the `name` attribute in mkDerivation.
-
-I wasn't quite sure whether to target `staging` or `master` since this patch causes all `kdeApplications` derivations to reevaluate (around 155 derivations according to my nix repl).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This change aims to make it easier to access the package name and
+version individually when writing overlays for KDE derivations.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106923
-base-commit: 7a06f5dd59a0c05568621be3afb0f57df2f696f1
+ pkgs/applications/kde/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 315a5b358855..1f0f7b5ace3f 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -42,8 +42,8 @@ let
+         libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
+     in
+       mkDerivation (args // {
+-        name = "${name}-${version}";
+-        inherit src;
++        pname = name;
++        inherit src version;
+ 
+         outputs = args.outputs or [ "out" ];
+ 
