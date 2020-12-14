@@ -1,24 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak ghcide
-Date: Mon, 14 Dec 2020 23:37:18 +0000
-Message-ID: <106897.rc542925223@nixpkgs.nixlore.dev>
-In-Reply-To: <106897.rc542369073@nixpkgs.nixlore.dev>
-References: <106897@nixpkgs.nixlore.dev> <106897.rc542369073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribusUnstable: build with libsForQt5
+Date: Mon, 14 Dec 2020 23:46:31 +0000
+Message-ID: <106781.r551986954@nixpkgs.nixlore.dev>
+In-Reply-To: <106781@nixpkgs.nixlore.dev>
+References: <106781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106897#discussion_r542925223
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106781#pullrequestreview-551986954
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -100383,7 +100383,6 @@ self: {
->         license = stdenv.lib.licenses.asl20;
->         hydraPlatforms = stdenv.lib.platforms.none;
->         maintainers = with stdenv.lib.maintainers; [ maralorn ];
-> -       broken = true;
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux:
 
-Huh, that's strange.
+```
+https://github.com/NixOS/nixpkgs/pull/106781
+1 package built:
+scribusUnstable
+```
 
-Maybe @maralorn knows what is going on here?
+Didn't really test beyond this b/c I'm on a headless machine, hence lack of approve/request.
