@@ -1,15 +1,17 @@
-From: "borkdude" <borkdude@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
-Date: Mon, 14 Dec 2020 11:34:53 +0000
-Message-ID: <105815.c744380890@nixpkgs.nixlore.dev>
-In-Reply-To: <105815@nixpkgs.nixlore.dev>
-References: <105815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] marker: init at 2020.04.04
+Date: Mon, 14 Dec 2020 12:14:51 +0000
+Message-ID: <106032.c744400829@nixpkgs.nixlore.dev>
+In-Reply-To: <106032@nixpkgs.nixlore.dev>
+References: <106032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-744380890
-X-GitHub-Login: borkdude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106032#issuecomment-744400829
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So overriding that library to the GraalVM version you want to use, should solve the main problem. But this will require you to make your own uberjars and not depend on the one that is distributed on Github releases.
+@alexeymuranov in the meantime as we wait for a review, you may enjoy Apostrophe. That's what I've been using recently. The side by side view IMO is nicer than Marker. Only found it after I'd packaged Marker, of course :-)
+
+https://github.com/ApostropheEditor/Apostrophe
