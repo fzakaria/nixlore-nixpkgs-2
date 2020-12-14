@@ -1,19 +1,17 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mosh: When installed via nix-env on linux server, client returns "The locale requested by LANG=en_US.UTF-8 isn't available here"
-Date: Mon, 14 Dec 2020 01:40:43 +0000
-Message-ID: <90523.c744115482@nixpkgs.nixlore.dev>
-In-Reply-To: <90523@nixpkgs.nixlore.dev>
-References: <90523@nixpkgs.nixlore.dev>
+Subject: Re: extlinux doesn't install from nixos-rebuild
+Date: Mon, 14 Dec 2020 04:25:35 +0000
+Message-ID: <90182.c744156898@nixpkgs.nixlore.dev>
+In-Reply-To: <90182@nixpkgs.nixlore.dev>
+References: <90182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90523#issuecomment-744115482
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90182#issuecomment-744156898
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like wrapping mosh-server and setting locale_archive fixes this
+If it were to be done, I guess it would be a separate entry not `generic-extlinux`, but most likely `syslinux` or `extlinux`. Because as @flokli pointed out, the file format is being used by different bootloaders.
 
-If mosh-server is replaced with a shell script containing
-
-`LOCALE_ARCHIVE=/nix/store/882mhz4g2284w3avgrlb0jhzi0nr7xmr-glibc-locales-2.32/lib/locale/locale-archive /nix/store/0w02jqxdfjr78ylxdmrdl2jka5c9jnmh-mosh-1.3.2/bin/mosh-server`, it works
+To that list, we can also add *petitboot*, which \[citation needed\] also uses the same file format.
