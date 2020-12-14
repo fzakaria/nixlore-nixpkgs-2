@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging]: nss + cacert -> 3.60
-Date: Mon, 14 Dec 2020 15:27:43 +0000
-Message-ID: <106704.c744515968@nixpkgs.nixlore.dev>
-In-Reply-To: <106704@nixpkgs.nixlore.dev>
-References: <106704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [20.09] _1password-gui -> 0.8.4 -> 0.9.7
+Date: Mon, 14 Dec 2020 15:45:04 +0000
+Message-ID: <106722.c744526858@nixpkgs.nixlore.dev>
+In-Reply-To: <106722@nixpkgs.nixlore.dev>
+References: <106722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106704#issuecomment-744515968
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106722#issuecomment-744526858
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought esr uses an older nss for exactly that reason?
+Result of `nixpkgs-review pr 106722` [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- _1password-gui
+- electron (electron_11)
+- nix-tour
