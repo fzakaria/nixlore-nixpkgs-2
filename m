@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.2.8 -> 1.2.10
-Date: Mon, 14 Dec 2020 14:39:47 +0000
-Message-ID: <106668.c744484226@nixpkgs.nixlore.dev>
-In-Reply-To: <106668@nixpkgs.nixlore.dev>
-References: <106668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.thinc: 7.4.4 -> 7.4.5
+Date: Mon, 14 Dec 2020 14:53:46 +0000
+Message-ID: <106730.c744493433@nixpkgs.nixlore.dev>
+In-Reply-To: <106730@nixpkgs.nixlore.dev>
+References: <106730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106668#issuecomment-744484226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106730#issuecomment-744493433
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Yeah, there doesn't seem to be general agreement on such things.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/407
+This suggests it might be worth adding a section to the ``CONTRIBUTING.md``.
