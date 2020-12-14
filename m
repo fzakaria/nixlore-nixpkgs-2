@@ -1,13 +1,13 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 14:55:09 +0000
-Message-ID: <105877.rc542446700@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 15:08:31 +0000
+Message-ID: <105877.rc542457536@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc542365347@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc542365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542446700
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542457536
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +       else [ ocamlPackages.lablgtk ]);
 > +  propagatedBuildInputs = optional (versionAtLeast "8.12") ocamlPackages.num;
 
-Should `ml-plugin = true;` really add it?
+Yes, because (from the linked PR discussion):
+
+>if `ocamlfind` is told not to link a specific library, it tries to resolve it and fails if the library is not there
+
+And thus, this propagated dependency is needed since https://github.com/coq/coq/pull/12604.
