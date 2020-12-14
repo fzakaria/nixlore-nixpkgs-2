@@ -1,27 +1,27 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Mon, 14 Dec 2020 17:00:26 +0000
-Message-ID: <105877.rc542547326@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc542544114@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc542544114@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 17:00:28 +0000
+Message-ID: <105877.rc542547374@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc542543509@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc542543509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542547326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r542547374
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
-> @@ -1,41 +1,24 @@
+> diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
+> @@ -1,46 +1,23 @@
 > [...]
-> +  display-version = { tlc = false; };
-> +  default-version = with versions; switch coq.coq-version [
-> +    { case = is_ge "8.10"; out = "20200328"; }
-> +    { case = is_ge "8.6";  out = "20181116"; }
-> +  ] null;
-> +  release."20200328".sha256 = "16vzild9gni8zhgb3qhmka47f8zagdh03k6nssif7drpim8233lx";
-> +  release."20181116".sha256 = "0iv6f6zmrv2lhq3xq57ipmw856ahsql754776ymv5wjm88ld63nm";
-> +  release."20181116".domain = "tlc.gforge.inria.fr";
+> -    inherit (param) sha256;
+> -  };
+> +{ stdenv, lib, mkCoqDerivation, which, coq, coquelicot, flocq, mathcomp
+> +, bignums ? null, version ? null }:
+> +
+> +with lib; mkCoqDerivation {
+> +  pname = "interval";
+> +  domain = "gforge.inria.fr";
 
-I can certainly change the rev, could you find it?
+I will try
