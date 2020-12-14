@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-manual: start gradual conversion to markdown
-Date: Mon, 14 Dec 2020 15:16:31 +0000
-Message-ID: <106847.c744508655@nixpkgs.nixlore.dev>
-In-Reply-To: <106847@nixpkgs.nixlore.dev>
-References: <106847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] rust: cleanup, use correct llvm version
+Date: Mon, 14 Dec 2020 15:18:26 +0000
+Message-ID: <106886.c744509987@nixpkgs.nixlore.dev>
+In-Reply-To: <106886@nixpkgs.nixlore.dev>
+References: <106886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106847#issuecomment-744508655
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106886#issuecomment-744509987
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that Markdown is supposed to be a light-weight, trivial format, it would be quite sad if it required adding gigabytes and hours of build-time dependencies...
+@zowoq Thx for testing, didn't have any darwin machine to test on.
 
-Well, the issue is that that supposition is at odds with requirements for complex technical documentation documents. That is why CommonMark/Markdown is almost never used as is and most implementations extend it. Even https://github.com/NixOS/rfcs/pull/72, vague as it is on other implementation details, acknowledges the necessity of extensions.
+I've reverted those changes but in a way that is more obvious what is used for, hope it is ok.
