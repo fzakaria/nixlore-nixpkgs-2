@@ -1,33 +1,37 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Update packages to Qt 5.15 for KDE Frameworks 5.76
-Date: Mon, 14 Dec 2020 11:31:55 +0000
-Message-ID: <106896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] calligra: use qt515
+Date: Mon, 14 Dec 2020 11:31:56 +0000
+Message-ID: <106896.patch.2684473328dc@nixpkgs.nixlore.dev>
+In-Reply-To: <106896@nixpkgs.nixlore.dev>
+References: <106896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106896/commits/2684473328dc6f993e2934ee6081ea8f1408630c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The recent KDE Frameworks update in `staging` (#104810) broke some packages which used Qt 5.14 because some Frameworks now depend on Qt 5.15. This pull request updates those packages to use Qt 5.15.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106896
-base-commit: fa28c1544db7ddda1939a8eb40c50271bfcf22c7
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e9cfe3dfaa4..8e2bd165d84a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20574,12 +20574,12 @@ in
+ 
+   calibre = calibre-py3;
+ 
+-  calligra = libsForQt514.callPackage ../applications/office/calligra {
++  calligra = libsForQt5.callPackage ../applications/office/calligra {
+     openjpeg = openjpeg_1;
+     poppler = poppler_0_61.override {
+       qt5Support = true;
+       # Must be using the same qt version as calligra itself.
+-      qtbase = qt514.qtbase;
++      inherit (qt515) qtbase;
+     };
+   };
+ 
