@@ -1,34 +1,31 @@
 From: "con-f-use" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] docopts: build only necessary binaries
-Date: Mon, 14 Dec 2020 18:40:29 +0000
-Message-ID: <106917.patch.b5d9be6aa2cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] docopts: add to all-packages
+Date: Mon, 14 Dec 2020 18:40:30 +0000
+Message-ID: <106917.patch.b2a1f176ed17@nixpkgs.nixlore.dev>
 In-Reply-To: <106917@nixpkgs.nixlore.dev>
 References: <106917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106917/commits/b5d9be6aa2ccda11b4cc2cec052660b1514eba1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106917/commits/b2a1f176ed17e47f134366cba22cfb950629ff2b
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/docopts/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/docopts/default.nix b/pkgs/development/tools/misc/docopts/default.nix
-index ed543c426077..98a24ca5ebe4 100644
---- a/pkgs/development/tools/misc/docopts/default.nix
-+++ b/pkgs/development/tools/misc/docopts/default.nix
-@@ -15,9 +15,10 @@ buildGoPackage rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 902f5eed7ea8..81f57d034b68 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12725,6 +12725,8 @@ in
  
-   goDeps = ./deps.nix;
+   docopt_cpp = callPackage ../development/libraries/docopt_cpp { };
  
-+  subPackages = [ "./" ];
++  docopts = callPackage ../development/tools/misc/docopts { };
 +
-   postInstall = ''
-     install -D -m 755 ./go/src/$goPackagePath/docopts.sh $out/bin/docopts.sh
--    rm $out/bin/json_t
-   '';
+   dotconf = callPackage ../development/libraries/dotconf { };
  
-   meta = with stdenv.lib; {
+   draco = callPackage ../development/libraries/draco { };
