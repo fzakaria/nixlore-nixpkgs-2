@@ -1,16 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging]: nss + cacert -> 3.60
-Date: Mon, 14 Dec 2020 16:35:09 +0000
-Message-ID: <106704.c744559350@nixpkgs.nixlore.dev>
-In-Reply-To: <106704@nixpkgs.nixlore.dev>
-References: <106704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.apache-airflow: 1.10.5 -> 1.10.14
+Date: Mon, 14 Dec 2020 16:40:55 +0000
+Message-ID: <106696.c744563031@nixpkgs.nixlore.dev>
+In-Reply-To: <106696@nixpkgs.nixlore.dev>
+References: <106696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106704#issuecomment-744559350
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696#issuecomment-744563031
+X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/ec2fa1cee81d06d90b88b8e298d1561125df6949/pkgs/applications/networking/browsers/firefox/common.nix#L110
-https://github.com/NixOS/nixpkgs/blob/ec2fa1cee81d06d90b88b8e298d1561125df6949/pkgs/applications/networking/mailreaders/thunderbird/default.nix#L123
+This looks to me better than the original as it removes the need for custom patching. LGTM
