@@ -1,35 +1,66 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.clize: fix build
-Date: Mon, 14 Dec 2020 02:13:13 +0000
-Message-ID: <106865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.clize: fix build
+Date: Mon, 14 Dec 2020 02:13:14 +0000
+Message-ID: <106865.patch.3017f4f75757@nixpkgs.nixlore.dev>
+In-Reply-To: <106865@nixpkgs.nixlore.dev>
+References: <106865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106865/commits/3017f4f757571bc9d66a20558da2f9c562ccfecc
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Saw this [failing on hydra](https://hydra.nixos.org/build/132405393/nixlog/1) because of an overly restrictive version constraint.
-
-This should be backported as well
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106865
-base-commit: 1b87f820030868ecf6783b1ccbe666db8ff7fc36
+ pkgs/development/python-modules/clize/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/clize/default.nix b/pkgs/development/python-modules/clize/default.nix
+index 72b6a2fa30ae..e2ef3ea5bb1c 100644
+--- a/pkgs/development/python-modules/clize/default.nix
++++ b/pkgs/development/python-modules/clize/default.nix
+@@ -10,7 +10,7 @@
+ , repeated_test
+ , pygments
+ , unittest2
+-, pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,12 +22,17 @@ buildPythonPackage rec {
+     sha256 = "f54dedcf6fea90a3e75c30cb65e0ab1e832760121f393b8d68edd711dbaf7187";
+   };
+ 
++  # Remove overly restrictive version constraints
++  postPatch = ''
++    substituteInPlace setup.py --replace "attrs>=19.1.0,<20" "attrs"
++  '';
++
+   checkInputs = [
++    pytestCheckHook
+     dateutil
+     pygments
+     repeated_test
+     unittest2
+-    pytest
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -38,14 +43,11 @@ buildPythonPackage rec {
+     six
+   ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
++  pythonImportsCheck = [ "clize" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Command-line argument parsing for Python";
+     homepage = "https://github.com/epsy/clize";
+     license = licenses.mit;
+   };
+-
+ }
