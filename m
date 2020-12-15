@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Tue, 15 Dec 2020 12:41:59 +0000
-Message-ID: <104658.c745263691@nixpkgs.nixlore.dev>
-In-Reply-To: <104658@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] execline: cleanup dependencies
+Date: Tue, 15 Dec 2020 13:49:07 +0000
+Message-ID: <105033.c745297475@nixpkgs.nixlore.dev>
+In-Reply-To: <105033@nixpkgs.nixlore.dev>
+References: <105033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#issuecomment-745263691
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105033#issuecomment-745297475
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I totally failed to notice #104810 was filed against staging instead of master. :facepalm: We'll have to wait a bit more.
+Thanks!
