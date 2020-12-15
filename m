@@ -1,15 +1,31 @@
-From: "teburd" <teburd@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove wrapper scripts from musl causing a glibc dependency
-Date: Tue, 15 Dec 2020 14:44:59 +0000
-Message-ID: <106940.c745338947@nixpkgs.nixlore.dev>
-In-Reply-To: <106940@nixpkgs.nixlore.dev>
-References: <106940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knightos-kcc: 4.0.0 -> 4.0.4
+Date: Tue, 15 Dec 2020 14:53:36 +0000
+Message-ID: <106967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106940#issuecomment-745338947
-X-GitHub-Login: teburd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106967
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien can you show how you'd get a pure musl package without glibc given the sample project in #75476 without this change?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106967
+base-commit: 408e703eedfb242d76d174c0f05bf36b7a2767a9
