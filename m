@@ -1,23 +1,27 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: wrapper updating an addon perserves addon settings
-Date: Tue, 15 Dec 2020 20:03:14 +0000
-Message-ID: <106000.rc543648955@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2020 20:07:58 +0000
+Message-ID: <106000.rc543651831@nixpkgs.nixlore.dev>
 In-Reply-To: <106000.patch.1c8c134972b6@nixpkgs.nixlore.dev>
 References: <106000@nixpkgs.nixlore.dev> <106000.patch.1c8c134972b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106000#discussion_r543648955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106000#discussion_r543651831
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -1,5 +1,7 @@
->  { stdenv, lib, makeDesktopItem, makeWrapper, lndir, config
-> -, replace, fetchurl, zip, unzip, jq, xdg_utils
-> +
-> +, replace, fetchurl, zip, unzip, jq, xdg_utils, writeTextFile
-> +
+> @@ -128,12 +138,21 @@ let
+> [...]
+>          // extraPolicies;
+>        };
+>  
+> -      mozillaCfg = builtins.toFile "mozilla.cfg" ''
+> -// First line must be a comment
+> +      mozillaCfg = writeTextFile {
+> +        name = "mozilla.cfg";
+> +        text = ''
 
-well empty lines are nice sometimes, but they get a bit to much here
+why not use `pkgs.writeText "mozilla.cfg" ''`
