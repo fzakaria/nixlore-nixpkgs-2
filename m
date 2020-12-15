@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: issue collection/overview of wxWidgets, wxGTK, wxPython (Phoenix), wxmac
-Date: Tue, 15 Dec 2020 19:13:03 +0000
-Message-ID: <90654.c745505608@nixpkgs.nixlore.dev>
-In-Reply-To: <90654@nixpkgs.nixlore.dev>
-References: <90654@nixpkgs.nixlore.dev>
+Subject: Re: nginxModules: some modules fail to build
+Date: Tue, 15 Dec 2020 20:32:04 +0000
+Message-ID: <90702.c745549803@nixpkgs.nixlore.dev>
+In-Reply-To: <90702@nixpkgs.nixlore.dev>
+References: <90702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90654#issuecomment-745505608
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90702#issuecomment-745549803
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still interested in it. It fixes the problem for me and also for reporter of #103489. Dunno why it is not reproducible directly on NixOS.
