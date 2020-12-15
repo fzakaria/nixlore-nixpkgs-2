@@ -1,25 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mmh: fix static build
-Date: Tue, 15 Dec 2020 17:06:14 +0000
-Message-ID: <105923.rc543525134@nixpkgs.nixlore.dev>
-In-Reply-To: <105923.patch.600212b787be@nixpkgs.nixlore.dev>
-References: <105923@nixpkgs.nixlore.dev> <105923.patch.600212b787be@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2020 17:06:54 +0000
+Message-ID: <105923.r552677773@nixpkgs.nixlore.dev>
+In-Reply-To: <105923@nixpkgs.nixlore.dev>
+References: <105923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105923#discussion_r543525134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105923#pullrequestreview-552677773
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mmh/default.nix b/pkgs/applications/networking/mailreaders/mmh/default.nix
-> @@ -10,6 +10,10 @@ in stdenv.mkDerivation rec {
->      sha256 = "1q97p4g3f1q2m567i2dbx7mm7ixw3g91ww2rymwj42cxk9iyizhv";
->    };
->  
-> +  postPatch = stdenv.lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) ''
-
-```suggestion
-  postPatch = ''
-```
-When using "$(AR)", can make the change unconditional.
+Some suggestions
