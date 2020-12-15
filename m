@@ -1,15 +1,26 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 5.9.8 -> 5.10.4
-Date: Tue, 15 Dec 2020 15:30:08 +0000
-Message-ID: <106916.c745367110@nixpkgs.nixlore.dev>
-In-Reply-To: <106916@nixpkgs.nixlore.dev>
-References: <106916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2020.Q4.5 -> 2020.Q4.6
+Date: Tue, 15 Dec 2020 15:32:22 +0000
+Message-ID: <106965.r552582573@nixpkgs.nixlore.dev>
+In-Reply-To: <106965@nixpkgs.nixlore.dev>
+References: <106965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106916#issuecomment-745367110
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106965#pullrequestreview-552582573
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/103575#issuecomment-726747075
+Approved.
+
+LGTM, thanks!
+
+Result of `nixpkgs-review pr 106965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- amdvlk
+- driversi686Linux.amdvlk
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
