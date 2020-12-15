@@ -1,28 +1,29 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.talloc does't build anymore
-Date: Tue, 15 Dec 2020 15:24:02 +0000
-Message-ID: <106953.c745363030@nixpkgs.nixlore.dev>
-In-Reply-To: <106953@nixpkgs.nixlore.dev>
-References: <106953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archivy: 0.9.2 -> 0.9.3
+Date: Tue, 15 Dec 2020 15:24:40 +0000
+Message-ID: <106968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106953#issuecomment-745363030
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106968
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nix-build '<nixpkgs>' -A pkgs.pkgsCross.armv7l-hf-multiplatform.talloc`
+###### Things done
 
-Hmm, this ends for me with:
-```
-building '/nix/store/i7v4qz7w0sf8wndkl0kdmk0q41md7i9b-waf-2.0.20-armv7l-unknown-linux-gnueabihf.drv'...
-unpacking sources
-unpacking source archive /nix/store/5691xvhcl1wjx727pxhx9wn77zsdgsca-source
-source root is source
-/nix/store/7k0xwqxh8jydgjl2dvpgizdbznnhh190-hook/nix-support/setup-hook: line 3: /nix/store/g87ql35k1rmkphi0m9ca7qpcp8vwgk4w-findutils-4.7.0-armv7l-unknown-linux-gnueabihf/bin/find: cannot execute binary file: Exec format error
-builder for '/nix/store/i7v4qz7w0sf8wndkl0kdmk0q41md7i9b-waf-2.0.20-armv7l-unknown-linux-gnueabihf.drv' failed with exit code 126
-cannot build derivation '/nix/store/hgm8hdrsfi3nwbll6rmp6i2p2a5ywl2h-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/8sh91bvj5ydi9s91vyxh773v75vsyp4f-talloc-2.3.1-armv7l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
-```
-Should `all-packages.nix:136` be `buildPackages.findutils` instead of `findutils`? But that line has been there since 2016...
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106968
+base-commit: 408e703eedfb242d76d174c0f05bf36b7a2767a9
