@@ -1,20 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki-bin: init at 2.1.36
-Date: Tue, 15 Dec 2020 13:26:51 +0000
-Message-ID: <106638.c745285861@nixpkgs.nixlore.dev>
-In-Reply-To: <106638@nixpkgs.nixlore.dev>
-References: <106638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk_9: qt514 -> qt515
+Date: Tue, 15 Dec 2020 13:59:26 +0000
+Message-ID: <106677.r552486128@nixpkgs.nixlore.dev>
+In-Reply-To: <106677@nixpkgs.nixlore.dev>
+References: <106677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#issuecomment-745285861
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106677#pullrequestreview-552486128
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure it'd be a good idea to replace the regular version with this one.
+Approved.
 
-The broken Wayland support is one issue but anki's binary distribution is as ...*unique* as its build system. Let's put it that way.  
-Have a look at bin/ inside the tarball ...yeah. I did try to patchelf around that mess but no, there's a reason this is wrapped in an FHSEnv instead.
-
-In case we do migrate, is there anything that'd make a simple renaming of attributes in `all-packages.nix` non-trivial?
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
