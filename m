@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnuradio.pkgs: init + 3.8 -> 3.9
-Date: Tue, 15 Dec 2020 10:38:23 +0000
-Message-ID: <106599.c745204126@nixpkgs.nixlore.dev>
-In-Reply-To: <106599@nixpkgs.nixlore.dev>
-References: <106599@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2020 11:26:19 +0000
+Message-ID: <106599.rc543263002@nixpkgs.nixlore.dev>
+In-Reply-To: <106599.rc543175407@nixpkgs.nixlore.dev>
+References: <106599@nixpkgs.nixlore.dev> <106599.rc543175407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599#issuecomment-745204126
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599#discussion_r543263002
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactored inspectrum as well. Demonstrating that most of the end user applications that need gnuradio can be built with gnuradio 3.8 that itself is built without gui support.
+> diff --git a/pkgs/applications/radio/qradiolink/default.nix b/pkgs/applications/radio/qradiolink/default.nix
+> @@ -1,51 +1,64 @@
+> [...]
+> -let
+> -  version = "0.5.0";
+> -
+> -in stdenv.mkDerivation {
+> +mkDerivation rec {
+>    pname = "qradiolink";
+> -  inherit version;
+> +  version = "0.8.5-rc4";
+
+Let's wait with the upgrade of qradiolink at least until we have a working gr-3.8 (maybe with the next PR then?). Otherwise it breaks qradiolink.
