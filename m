@@ -1,17 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.4.4 -> 1.4.5
-Date: Tue, 15 Dec 2020 15:26:18 +0000
-Message-ID: <106966.r552576120@nixpkgs.nixlore.dev>
-In-Reply-To: <106966@nixpkgs.nixlore.dev>
-References: <106966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivy: 0.9.2 -> 0.9.3
+Date: Tue, 15 Dec 2020 15:27:47 +0000
+Message-ID: <106968.c745365512@nixpkgs.nixlore.dev>
+In-Reply-To: <106968@nixpkgs.nixlore.dev>
+References: <106968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106966#pullrequestreview-552576120
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106968#issuecomment-745365512
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 106968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+  1 package built:
+
+- archivy
