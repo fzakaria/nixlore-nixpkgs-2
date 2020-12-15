@@ -1,22 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnutar: reproducible by default?
-Date: Tue, 15 Dec 2020 18:01:55 +0000
-Message-ID: <106643.c745464002@nixpkgs.nixlore.dev>
-In-Reply-To: <106643@nixpkgs.nixlore.dev>
-References: <106643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacula: fix for #89057 - systemd and bacula fight
+Date: Tue, 15 Dec 2020 19:10:06 +0000
+Message-ID: <106689.c745504027@nixpkgs.nixlore.dev>
+In-Reply-To: <106689@nixpkgs.nixlore.dev>
+References: <106689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106643#issuecomment-745464002
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106689#issuecomment-745504027
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > it will impact users of nix-shell
-> 
-> Is the impact negative? I have a hard time imagining someone relying on tar putting files out of order in archives.
-
-![workflow](https://imgs.xkcd.com/comics/workflow.png)
----
-
-To be clear, I'm all for this change, I think it wouldn't break any reasonable expectation of what happens inside the nix build env or nix-shell. If anything I'm surprised this isn't already the default behavior.
+@alyssais - I tried it, but bacula-fd needs to run as root. :-/
