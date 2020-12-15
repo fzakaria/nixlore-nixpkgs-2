@@ -1,30 +1,31 @@
 From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fixup! wezterm: add licenses and install other files
-Date: Tue, 15 Dec 2020 18:40:14 +0000
-Message-ID: <106976.patch.72dda30a5ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] fixup! wezterm: update to revision on 2020-12-15
+Date: Tue, 15 Dec 2020 18:40:15 +0000
+Message-ID: <106976.patch.07eabc4f69f6@nixpkgs.nixlore.dev>
 In-Reply-To: <106976@nixpkgs.nixlore.dev>
 References: <106976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106976/commits/72dda30a5ae30d7860f1d61b1ba392d112ad4d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106976/commits/07eabc4f69f63b6d91c6e66d4fe7871fa8e29bd8
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/wezterm/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/terminal-emulators/wezterm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-index ff4c45d979f4..8f71d438c946 100644
+index 8f71d438c946..aef4f629a180 100644
 --- a/pkgs/applications/terminal-emulators/wezterm/default.nix
 +++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
-@@ -78,7 +78,6 @@ rustPlatform.buildRustPackage {
-     install -Dm644 assets/icon/terminal.png $out/usr/share/icons/hicolor/128x128/apps/org.wezfurlong.wezterm.png
-     install -Dm644 assets/wezterm.desktop $out/usr/share/applications/org.wezfurlong.wezterm.desktop
-     install -Dm644 assets/wezterm.appdata.xml $out/usr/share/metainfo/org.wezfurlong.wezterm.appdata.xml
--    )
+@@ -57,7 +57,7 @@ rustPlatform.buildRustPackage {
+     fetchSubmodules = true;
+     sha256 = "0p4krjc7k31k9qdc23g26rja9xqpm94dcv1vk7a73sr2dlfj06hn";
+   };
+-  cargoSha256 = "0cv7bi57pwv221pp7fw9k80wcias8wl024sxi0znkj6wrvrsyarx";
++  cargoSha256 = "0r6bgxx5qcbxy1qc3igvjp33in60ll45rsnbh2lc643a3pfkgrr6";
  
-     runHook postInstall
-   '';
+   nativeBuildInputs = [
+     pkg-config
