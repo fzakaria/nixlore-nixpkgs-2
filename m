@@ -1,17 +1,22 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: unstable-20200416 -> v1.7.2
-Date: Tue, 15 Dec 2020 18:01:17 +0000
-Message-ID: <106728.r552726011@nixpkgs.nixlore.dev>
-In-Reply-To: <106728@nixpkgs.nixlore.dev>
-References: <106728@nixpkgs.nixlore.dev>
+Subject: Re: gnutar: reproducible by default?
+Date: Tue, 15 Dec 2020 18:01:55 +0000
+Message-ID: <106643.c745464002@nixpkgs.nixlore.dev>
+In-Reply-To: <106643@nixpkgs.nixlore.dev>
+References: <106643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106728#pullrequestreview-552726011
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106643#issuecomment-745464002
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > it will impact users of nix-shell
+> 
+> Is the impact negative? I have a hard time imagining someone relying on tar putting files out of order in archives.
 
-Reviewed-by: Scriptkiddi <Scriptkiddi@users.noreply.github.com>
+![workflow](https://imgs.xkcd.com/comics/workflow.png)
+---
+
+To be clear, I'm all for this change, I think it wouldn't break any reasonable expectation of what happens inside the nix build env or nix-shell. If anything I'm surprised this isn't already the default behavior.
