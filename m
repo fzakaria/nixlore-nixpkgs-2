@@ -1,22 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-container: fix `nixpkgs` container options being ignored
-Date: Tue, 15 Dec 2020 07:35:02 +0000
-Message-ID: <106767.c745111443@nixpkgs.nixlore.dev>
-In-Reply-To: <106767@nixpkgs.nixlore.dev>
-References: <106767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] zfs: 0.8.5 -> 0.8.6
+Date: Tue, 15 Dec 2020 07:35:27 +0000
+Message-ID: <106952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106767#issuecomment-745111443
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106952
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm lost as to what there difference between containers.<name>.nixpkgs.* and containers.<name>.pkgs is supposed to be
+###### Motivation for this change
 
-The difference is a bit subtle and may have been unintended when `containers.<name>.pkgs` was first added.
-The nub is `nixpkgs/nixos/lib/eval-config.nix`, which is a function that takes your system configuration and outputs the final system. It does not only affect how the system is built, but also the content of the packages and modules because `eval-config.nix` does imports relative to its path (ie `../modules/module-list.nix`).
+Just very few upstream bugfixes.  Most notably:
 
-> I want to run a container that uses 19.09 packages, exclusively, on a 20.09 host, I would originally use containers.<name>.nixpkgs.pkgs to import "path/to/19.09/nixpkgs" {}, and the new containers.<name>.pkgs (or .nixpkgs) is a replacement that would use a path instead of an import?
+- Linux 5.10 compat: check_disk_change() removed
+- Linux 5.10 compat: frame.h renamed objtool.h
+- Increase Supported Linux Kernel to 5.9
 
-Yes, but the second option is not really a replacement: in the first case you would get a system with 19.09 packages but 20.09 NixOS modules and standard library (`lib`), from the host machine. In the second case, everything would be from 19.09.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106952
+base-commit: f02bf8ffb9a5ec5e8f6f66f1e5544fd2aa1a0693
