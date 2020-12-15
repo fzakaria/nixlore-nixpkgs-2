@@ -1,17 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] apparmor: 2.13.5 -> 2.13.6
-Date: Tue, 15 Dec 2020 01:38:35 +0000
-Message-ID: <106374.c744979121@nixpkgs.nixlore.dev>
-In-Reply-To: <106374@nixpkgs.nixlore.dev>
-References: <106374@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: mpd-0.22.3: 2 advisories [9.8]
+Date: Tue, 15 Dec 2020 11:26:25 +0000
+Message-ID: <106210.c745228610@nixpkgs.nixlore.dev>
+In-Reply-To: <106210@nixpkgs.nixlore.dev>
+References: <106210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106374#issuecomment-744979121
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106210#issuecomment-745228610
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we've already had something like that internally for over a year, just not in an upstreamable state.
-
-Internally? Would you be interested in creating an external repository similar to as I've just done in http://github.com/bqv/apparmor-nix?
+This is not mpd the music server, it's a different project: https://sourceforge.net/projects/mpd/
