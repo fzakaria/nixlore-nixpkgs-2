@@ -1,17 +1,15 @@
-From: "teburd" <teburd@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl as default instead of glibc
-Date: Tue, 15 Dec 2020 15:02:22 +0000
-Message-ID: <90147.c745349732@nixpkgs.nixlore.dev>
-In-Reply-To: <90147@nixpkgs.nixlore.dev>
-References: <90147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
+Date: Tue, 15 Dec 2020 19:12:36 +0000
+Message-ID: <90142.c745505393@nixpkgs.nixlore.dev>
+In-Reply-To: <90142@nixpkgs.nixlore.dev>
+References: <90142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-745349732
-X-GitHub-Login: teburd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90142#issuecomment-745505393
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To chime in here, I see Nix as a possible Yocto/Alpine alternative for embedded linux and docker image builds, where size is important. Musl being significantly smaller *is* a very desirable feature when space is a premium and I'd really love to see hydra testing the package set against pkgsStatic and pkgsMusl for a large swath of things. Understandable if NixOS chooses to stick with glibc for desktop/laptop sized systems for the foreseeable future. It's featureful, and well trodden ground.
-
-I'd be happy to contribute my time towards doing so!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
