@@ -1,29 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/clamav-unofficial-sigs: init at 7.2
-Date: Tue, 15 Dec 2020 13:56:15 +0000
-Message-ID: <106453.rc543360544@nixpkgs.nixlore.dev>
-In-Reply-To: <106453.patch.b26cb68b4781@nixpkgs.nixlore.dev>
-References: <106453@nixpkgs.nixlore.dev> <106453.patch.b26cb68b4781@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2020 13:58:44 +0000
+Message-ID: <106453.rc543362661@nixpkgs.nixlore.dev>
+In-Reply-To: <106453.patch.7603e2c6b80d@nixpkgs.nixlore.dev>
+References: <106453@nixpkgs.nixlore.dev> <106453.patch.7603e2c6b80d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#discussion_r543360544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#discussion_r543362661
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/clamav-unofficial-sigs.nix b/nixos/modules/services/security/clamav-unofficial-sigs.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/tools/security/clamav-unofficial-sigs.nix b/pkgs/tools/security/clamav-unofficial-sigs.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.clamav-unofficial-sigs = {
-> +      startAt = "hourly";
-> +      description = "Update unofficial ClamAV signatures";
-> +
-> +      serviceConfig = {
+> +    clam_user="clamav"
+> +    clam_group="clamav"
+> +    clamd_pid="/run/clamav/clamd.pid"
+> +    clamd_socket="/run/clamav/clamd.ctl"
+> +    log_pipe_cmd="systemd-cat -t clamav-unofficial-sigs"
+> +    enable_random="no"
+> +    user_configuration_complete="yes"
+> +    ' > $out/etc/clamav-unofficial-sigs/os.conf
 
-I think the [upstream unit](https://github.com/extremeshok/clamav-unofficial-sigs/blob/master/systemd/clamav-unofficial-sigs.service) would greatly benefit from your work here. Worst case scenario, call it free review from the upstream project :smile: 
-
-If you're able to submit a PR and have upstream merge it, you could utilize the upstream unit (via `systemd.packages`) and we can stay in sync with upstream. Ideally we have these sorts of changes land upstream instead of every distros downstream service.
+Let's move this to the module so we can take advantage of [this PR](https://github.com/NixOS/nixpkgs/pull/106698), pulling values directly from the `clamav` settings file, like this `config.services.clamav.daemon.settinsg.PidFile`.
