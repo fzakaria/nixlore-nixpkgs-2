@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] utf8proc: enable tests
-Date: Tue, 15 Dec 2020 10:59:20 +0000
-Message-ID: <96089.rc543246178@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2020 11:02:00 +0000
+Message-ID: <96089.rc543247942@nixpkgs.nixlore.dev>
 In-Reply-To: <96089.rc543228478@nixpkgs.nixlore.dev>
 References: <96089@nixpkgs.nixlore.dev> <96089.rc543228478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96089#discussion_r543246178
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96089#discussion_r543247942
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "-DBUILD_SHARED_LIBS=ON"
 > +    "-DUTF8PROC_ENABLE_TESTING=ON"
 
-`doCheck = true` is [not (yet) the default](https://github.com/NixOS/nixpkgs/blob/12f367b51cafa511161b1af76f9ccc47c2dde6cb/pkgs/stdenv/generic/make-derivation.nix#L63). Tests are completed almost instantly on my laptop, so I don't think there is a real demand for disabling them.
+my bad, I must have confounded with python
