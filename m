@@ -1,15 +1,19 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: unstable-20200416 -> v1.7.2
-Date: Tue, 15 Dec 2020 19:51:31 +0000
-Message-ID: <106728.c745527250@nixpkgs.nixlore.dev>
-In-Reply-To: <106728@nixpkgs.nixlore.dev>
-References: <106728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: make pythonsrc reproducible
+Date: Tue, 15 Dec 2020 19:57:05 +0000
+Message-ID: <106644.r552819536@nixpkgs.nixlore.dev>
+In-Reply-To: <106644@nixpkgs.nixlore.dev>
+References: <106644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106728#issuecomment-745527250
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106644#pullrequestreview-552819536
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v1.7.2 released, testing now w/ kernel 5.10.x
+Approved.
+
+oh dear, thanks for the quick fix!
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
