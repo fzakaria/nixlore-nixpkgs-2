@@ -1,31 +1,19 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-upstream: init at 0.1.5
-Date: Tue, 15 Dec 2020 12:01:07 +0000
-Message-ID: <105674.rc543284172@nixpkgs.nixlore.dev>
-In-Reply-To: <105674.rc534290822@nixpkgs.nixlore.dev>
-References: <105674@nixpkgs.nixlore.dev> <105674.rc534290822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 8.9 -> 9.2
+Date: Tue, 15 Dec 2020 13:21:23 +0000
+Message-ID: <105615.c745282910@nixpkgs.nixlore.dev>
+In-Reply-To: <105615@nixpkgs.nixlore.dev>
+References: <105615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105674#discussion_r543284172
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105615#issuecomment-745282910
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix b/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  extraPkgs = pkgs : [];
-> +
-> +  profile = ''
-> +    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
-> +  '';
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${name} $out/bin/${pname}
+Since there are several people on the Sage maintainer team and @omasanori already reviewed the patches, hopefully asking this will help coordinate: Is reviewing this a pending task on someone else's to-do list? If so, I am very happy to wait to get comments, especially on some potentially questionable decisions I made to get the testsuite to pass. I completely understand that time is a scarce resource, and this message is not intended to rush anyone! If you do intend to review this but haven't gotten around to do it yet, please don't re-order your to-do list because of this comment :)
 
-I don't really understand the proposed change here?
+On the other hand, if no one has a pending review, then I propose we merge this PR, since the tests currently pass (modulo the intermittent `singular.pyx` failure, which also affects upstream and is being investigated there) and there is user interest in getting Sage back into a usable state. There are definitely some parts that need feedback and cleanup, even if just removing "is this OK?" comments I left, but I promise to address any comments or suggestions quickly in a follow-up PR. 
 
-Currently `appimageTools.wrapType2` will drop a binary with the name of the package (including the version number) in `$out/bin`, this line currently just renames that to remove the version number. 
-
-Your proposed change would be a noop.
+cc @timokau @7c6f434c
