@@ -1,15 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio.pkgs: init + 3.8 -> 3.9
-Date: Tue, 15 Dec 2020 10:08:19 +0000
-Message-ID: <106599.c745187109@nixpkgs.nixlore.dev>
-In-Reply-To: <106599@nixpkgs.nixlore.dev>
-References: <106599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki-bin: init at 2.1.36
+Date: Tue, 15 Dec 2020 10:25:29 +0000
+Message-ID: <106638.c745196857@nixpkgs.nixlore.dev>
+In-Reply-To: <106638@nixpkgs.nixlore.dev>
+References: <106638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599#issuecomment-745187109
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#issuecomment-745196857
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the eval error by pushing two more commits that refactor gqrx and gnss-sdr to use `gnuradio.callPackage` and gnuradio's `mkDerivation`.
+I would like us to replace the `-bin` with the source build once the source
+build catches up. In nixpkgs a binary release is only intended to be
+distributed if there is no from-source build available.
+
+On Mon, Dec 14, 2020 at 2:18 PM Atemu <notifications@github.com> wrote:
+
+> What migration? If the user wanted to switch back, all they'd need to do
+> would be to s/anki-bin/anki/ in their environment declaration.
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/106638#issuecomment-744433732>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAYB5ZWEK75JJWBF7RSKX6TSUYGCBANCNFSM4UWHTODQ>
+> .
+>
