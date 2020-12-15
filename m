@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: 0.9.20 -> 0.9.22
-Date: Tue, 15 Dec 2020 13:08:45 +0000
-Message-ID: <106964.patch.bc0d65919f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <106964@nixpkgs.nixlore.dev>
-References: <106964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2020.Q4.5 -> 2020.Q4.6
+Date: Tue, 15 Dec 2020 13:57:34 +0000
+Message-ID: <106965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106964/commits/bc0d65919f4f4bb6c8460bac7c20c4f3ba89fd90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106965
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/obsidian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+2020.Q4.6 released: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2020.Q4.6
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index b6fd295ba82f..b33c091a581a 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -30,12 +30,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "obsidian";
--  version = "0.9.20";
-+  version = "0.9.22";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.asar.gz";
--    sha256 = "19yhmqaz5mynl879q38g338q4w8mwx75fnl25bhwrvy7yy3aa23l";
-+    sha256 = "kIqNptt5fl3YORQ7iDqQ5d6Exu+P/nAvVCVgXMRQvpQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper graphicsmagick ];
+###### Things done
+
+- [x] Tested with vkcube and Dota 2
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106965
+base-commit: 40b1f0d473f8c418122eecc3dce8011452f00090
