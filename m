@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docbook to CommonMark Best Practices
-Date: Tue, 15 Dec 2020 14:35:32 +0000
-Message-ID: <105243.c745333395@nixpkgs.nixlore.dev>
-In-Reply-To: <105243@nixpkgs.nixlore.dev>
-References: <105243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
+Date: Tue, 15 Dec 2020 16:15:32 +0000
+Message-ID: <105439.c745396548@nixpkgs.nixlore.dev>
+In-Reply-To: <105439@nixpkgs.nixlore.dev>
+References: <105439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105243#issuecomment-745333395
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-745396548
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if this is the right place/time to discuss, but re: soft-wrap/hard-wrap I think [one-sentence-per-line](https://asciidoctor.org/docs/asciidoc-recommended-practices/#one-sentence-per-line) is the way to go. I think once all the docs are converted this might warrant being discussion.
+~I'm trying to nix-build after rebase at least since yesterday, but download of bazel sources from GitHub is too slow and times out...~
 
-I came here to say the same. The diffs are horrible without this.
+Now, it finished building successfully; bazel-watcher build and runs too.
