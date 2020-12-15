@@ -1,24 +1,34 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blender: add option for OptiX
-Date: Tue, 15 Dec 2020 19:01:12 +0000
-Message-ID: <106888.c745498846@nixpkgs.nixlore.dev>
-In-Reply-To: <106888@nixpkgs.nixlore.dev>
-References: <106888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-slim: 1.32.0 -> 1.33.0
+Date: Tue, 15 Dec 2020 19:04:32 +0000
+Message-ID: <106977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106888#issuecomment-745498846
-X-GitHub-Login: InternetUnexplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106977
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> nix-repl> (import <nixpkgs> {}).cudatoolkit 
-> error: Package ‘cudatoolkit-10.2.89’ in /Users/veprbl/nixpkgs/pkgs/development/compilers/cudatoolkit/common.nix:214 has an unfree license (‘unfree’), refusing to evaluate.
-> ```
-Oh, I didn't even think of that. Good point. In that case, I'm personally in favor of keeping the option and having it follow `cudaSupport` by default, since:
-- Anyone who has enabled `cudaSupport` will already have `allowUnfree = true`,
-- Most users with NVIDIA GPUs are able to use OptiX but they might not know about the option, so having it be on by default seems like a good idea, and
-- Anyone who doesn't want Blender itself to be unfree can always opt out.
 
-Again, I don't feel very strongly about this, just putting my thoughts out there.
+###### Motivation for this change
+
+https://github.com/docker-slim/docker-slim/releases/tag/1.33.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/106977
+base-commit: a4d86d5425bba49768d7d1374937d44f8e532d09
