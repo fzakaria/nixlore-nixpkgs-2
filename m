@@ -1,19 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
-Date: Mon, 14 Dec 2020 20:14:33 +0000
-Message-ID: <104292.c744683651@nixpkgs.nixlore.dev>
-In-Reply-To: <104292@nixpkgs.nixlore.dev>
-References: <104292@nixpkgs.nixlore.dev>
+Subject: Re: Steam-run: can't use MIT shared memory
+Date: Tue, 15 Dec 2020 03:55:42 +0000
+Message-ID: <104412.c745035759@nixpkgs.nixlore.dev>
+In-Reply-To: <104412@nixpkgs.nixlore.dev>
+References: <104412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-744683651
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104412#issuecomment-745035759
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! This looks good to me otherwise, the only missing thing is ideally a test to ensure non-regression, though we could probably land as is anyway provided the current VM tests (eg. the openstack-image-* tests) pass, as they already test some previous parts of make-disk-image.
+I got this error a while back with a Steam game itself not being able to access X shared memory (Titanfall 2 on Proton), but it seems to have disappeared on the latest master (`nixos-21.03pre252388.069f183f16c`). Are you able to reproduce this there?
 
-Feel free to let me know if you want to give up on adding a test to ensure non-regression, though that will mean this feature will be less stable than it could be :)
-
-/status awaiting_changes
+If so, I would check if `/dev/shm` is still accessible within the Steam FHS environment.
