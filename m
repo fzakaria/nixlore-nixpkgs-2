@@ -1,17 +1,19 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Tue, 15 Dec 2020 16:15:32 +0000
-Message-ID: <105439.c745396548@nixpkgs.nixlore.dev>
-In-Reply-To: <105439@nixpkgs.nixlore.dev>
-References: <105439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm/nixos: 20.02.5.1 -> 20.11.0.1, fix module
+Date: Tue, 15 Dec 2020 19:52:40 +0000
+Message-ID: <105369.r552816098@nixpkgs.nixlore.dev>
+In-Reply-To: <105369@nixpkgs.nixlore.dev>
+References: <105369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-745396548
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105369#pullrequestreview-552816098
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I'm trying to nix-build after rebase at least since yesterday, but download of bazel sources from GitHub is too slow and times out...~
+Approved.
 
-Now, it finished building successfully; bazel-watcher build and runs too.
+the diff looks good to me, I didn't test compilation/running.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
