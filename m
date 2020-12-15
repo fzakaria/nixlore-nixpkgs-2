@@ -1,38 +1,19 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amdvlk: 2020.Q4.5 -> 2020.Q4.6
-Date: Tue, 15 Dec 2020 13:57:35 +0000
-Message-ID: <106965.patch.89ce7a70f159@nixpkgs.nixlore.dev>
-In-Reply-To: <106965@nixpkgs.nixlore.dev>
-References: <106965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: fix impurity which breaks gopass after 'nix-store --gc'
+Date: Tue, 15 Dec 2020 14:03:52 +0000
+Message-ID: <106881.c745305356@nixpkgs.nixlore.dev>
+In-Reply-To: <106881@nixpkgs.nixlore.dev>
+References: <106881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106965/commits/89ce7a70f159dc469df95e6145e4086302ba6eda
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106881#issuecomment-745305356
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I understand ... not sure about some of the design decisions being taken there.
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index c3e526115546..f6859c943642 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -21,13 +21,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2020.Q4.5";
-+  version = "2020.Q4.6";
- 
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "1CcupEm19ZGEma0TIkGxOa0doKhlPbfXFX2S44EBNp0=";
-+    sha256 = "wminJxfku8Myag+SI7iLSvS+VzHlUd4c86BbpF/cr1w=";
-   };
- 
-   buildInputs = [
+Honestly the only reason I use `gopass` rather than `pass` is for the auto-search functionality.
+
+It if gets much more uphill with `gopass` I may try filing pull requests with `pass` or forking :P
