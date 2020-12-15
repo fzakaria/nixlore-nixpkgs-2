@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdk: 10.12 -> 10.13
-Date: Sun, 13 Dec 2020 14:28:12 +0000
-Message-ID: <101940.c744015730@nixpkgs.nixlore.dev>
-In-Reply-To: <101940@nixpkgs.nixlore.dev>
-References: <101940@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant service fails at boot, but starts fine after boot (with systemctl start wpa_supplicant)
+Date: Tue, 15 Dec 2020 08:16:04 +0000
+Message-ID: <101963.c745128696@nixpkgs.nixlore.dev>
+In-Reply-To: <101963@nixpkgs.nixlore.dev>
+References: <101963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101940#issuecomment-744015730
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101963#issuecomment-745128696
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this PR?
+Should be fixed in the next channel update.
