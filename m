@@ -1,19 +1,25 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildInputs and nativeBuildInputs swapped in documentation
-Date: Tue, 15 Dec 2020 07:19:30 +0000
-Message-ID: <106950@nixpkgs.nixlore.dev>
+Subject: unifi: lock down systemd settings
+Date: Tue, 15 Dec 2020 07:22:31 +0000
+Message-ID: <106951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106950
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106951
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blame/f3103172fdfa364f5b1e153956f77ad83d76342b/doc/stdenv/cross-compilation.chapter.md#L78
-> And indeed `buildInputs` and `nativeBuildInputs` have covered these simpler build-time and run-time (respectively) changes for many years
+**Describe the bug**
+The unifi controller has dropped a present in my `/tmp`:
 
-They way it's worded says `buildInputs` are for build-time and `nativeBuildInputs` are for run-time. The other documentation leads me to believe it is the other way around.
+```
+-rwx------  1 unifi nogroup 67976 Dec 14 23:05 snappy-1.1.7-8329bc6e-9b3e-4e70-a0aa-6ee95c6b377b-libsnappyjava.so
+```
+
+Seeing as Unifi support has asked me about "temp", the "device tab", and my network topology, I'm not holding out on getting a good answer as to what it's doing.
+
+Short of that, I'd like to prevent it from having any access anywhere except a single temp, non-executable location managed by systemd.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/106950
+GitHub: https://github.com/NixOS/nixpkgs/issues/106951
