@@ -1,15 +1,22 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.4.4 -> 1.4.5
-Date: Tue, 15 Dec 2020 16:17:20 +0000
-Message-ID: <106966.merged.1608049040@nixpkgs.nixlore.dev>
-In-Reply-To: <106966@nixpkgs.nixlore.dev>
-References: <106966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak ghcide
+Date: Tue, 15 Dec 2020 16:36:52 +0000
+Message-ID: <106897.rc543500958@nixpkgs.nixlore.dev>
+In-Reply-To: <106897.rc542369073@nixpkgs.nixlore.dev>
+References: <106897@nixpkgs.nixlore.dev> <106897.rc542369073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106966
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106897#discussion_r543500958
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c6597772ca2abd0ca007f73d770e6dcf86b7e4.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -100383,7 +100383,6 @@ self: {
+>         license = stdenv.lib.licenses.asl20;
+>         hydraPlatforms = stdenv.lib.platforms.none;
+>         maintainers = with stdenv.lib.maintainers; [ maralorn ];
+> -       broken = true;
+
+shake-bench is used only for benchmarking iirc
