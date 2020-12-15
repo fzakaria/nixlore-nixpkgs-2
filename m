@@ -1,16 +1,16 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: unstable-20200416 -> v1.7.2
-Date: Tue, 15 Dec 2020 20:03:23 +0000
-Message-ID: <106728.c745534448@nixpkgs.nixlore.dev>
-In-Reply-To: <106728@nixpkgs.nixlore.dev>
-References: <106728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchMavenArtifact: switch mirrors to https
+Date: Tue, 15 Dec 2020 20:07:37 +0000
+Message-ID: <106650.c745536735@nixpkgs.nixlore.dev>
+In-Reply-To: <106650@nixpkgs.nixlore.dev>
+References: <106650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106728#issuecomment-745534448
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106650#issuecomment-745536735
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for 5.10 as well.
-Sorry to ask this @Scriptkiddi , can you ensure that it still works for you as well?
+Sorry about that messed up when I created my patch (broken URL with extra `-`) :fearful:
+Thank you for fixing this :pray:
