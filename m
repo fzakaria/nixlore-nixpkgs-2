@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: 247.1 -> 247.2
-Date: Wed, 16 Dec 2020 22:11:06 +0000
-Message-ID: <107067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: 247.1 -> 247.2
+Date: Wed, 16 Dec 2020 22:11:07 +0000
+Message-ID: <107067.patch.30ff64859120@nixpkgs.nixlore.dev>
+In-Reply-To: <107067@nixpkgs.nixlore.dev>
+References: <107067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067/commits/30ff64859120531bf219c316147246ced54f72da
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,21 +59,29 @@ Contains the following fixes:
  - a8437c07e4 meson: use '_' as separator in fuzz test names
  - 81ef7623c8 man: mention that --key= is about *secret* keys
  - 4ef70ecefc meson: check that cxx variable is set before using it
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107067
-base-commit: 2f14c7f55028558aa697040c21cccbcb9cd3a36e
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 2c0884d24209..e6cb589c9bfe 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -111,7 +111,7 @@ assert withCryptsetup ->
+ let
+   wantCurl = withRemote || withImportd;
+ 
+-  version = "247.1";
++  version = "247.2";
+ in
+ stdenv.mkDerivation {
+   inherit version pname;
+@@ -122,7 +122,7 @@ stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "0nj362m2zwvszmpywirym0jbkhz07m71hpqj4fw1zzlq4zi23c6n";
++    sha256 = "091pwrvxz3gcf80shlp28d6l4gvjzc6pb61v4mwxmk9d71qaq7ry";
+   };
+ 
+   # If these need to be regenerated, `git am path/to/00*.patch` them into a
