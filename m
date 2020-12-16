@@ -1,29 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: createHome: Ensure HOME permissions, fix description
-Date: Wed, 16 Dec 2020 16:45:37 +0000
-Message-ID: <106995.r553880533@nixpkgs.nixlore.dev>
-In-Reply-To: <106995@nixpkgs.nixlore.dev>
-References: <106995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox: 83 -> 84
+Date: Wed, 16 Dec 2020 16:55:49 +0000
+Message-ID: <107041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106995#pullrequestreview-553880533
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107041
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Upstream release https://www.mozilla.org/en-US/firefox/84.0/releasenotes/
 
-After reviewing and considering this PR a bit more I have decided I'm incorrect and this change is good in my opinion :+1: This change **does** allow declarative, flexible, user creation when combined with `tmpfiles`:
-```
-users.users.foo = {
-  isNormalUser = false;
-  createHome = false;
-};
+cc @taku0 @andir 
 
-systemd.tmpfiles.rules = [
-  "d ${config.users.users.foo} 0750 foo users"
-];
-```
+###### Things done
+- [x] Tested compilation and basic features on x86_64 with X11 + Pulseaudio
+- [x] Tested compilation and basic features on x86_64 with Wayland
+- [ ] Tested compilation and basic features on x86_64 with Pipewire
+- [ ] Tested compilation and basic features on aarch64
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107041
+base-commit: fc3926ea2d0c27036b7de43573c77080c9050828
