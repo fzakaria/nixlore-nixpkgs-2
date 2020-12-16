@@ -1,27 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spacy: 2.3.4 -> 2.3.5
-Date: Wed, 16 Dec 2020 14:29:43 +0000
-Message-ID: <106731.rc544342626@nixpkgs.nixlore.dev>
-In-Reply-To: <106731.rc541674176@nixpkgs.nixlore.dev>
-References: <106731@nixpkgs.nixlore.dev> <106731.rc541674176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: 027fq67 -> 15hyscf
+Date: Wed, 16 Dec 2020 14:43:10 +0000
+Message-ID: <106705.c746401517@nixpkgs.nixlore.dev>
+In-Reply-To: <106705@nixpkgs.nixlore.dev>
+References: <106705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106731#discussion_r544342626
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106705#issuecomment-746401517
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-> @@ -56,16 +56,16 @@ buildPythonPackage rec {
-> [...]
-> -      --replace "thinc==7.4.1" "thinc>=7.4.1,<8"
-> +      --replace "thinc>=7.4.1,<7.5.0" "thinc>=7.4.1,<8"
->    '';
-> 
->    pythonImportsCheck = [ "spacy" ];
-> 
-> -  passthru.tests = callPackage ./annotation-test {};
-> +  passthru.tests.annotation = callPackage ./annotation-test { };
-
-👍 I'd usually not seen it in this format, so I got confused
+rebased!
