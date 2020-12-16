@@ -1,42 +1,29 @@
-From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: foot: config not working probably
-Date: Wed, 16 Dec 2020 23:05:39 +0000
-Message-ID: <107072@nixpkgs.nixlore.dev>
+Subject: Re: foot: config not working probably
+Date: Wed, 16 Dec 2020 23:13:29 +0000
+Message-ID: <107072.c747097044@nixpkgs.nixlore.dev>
+In-Reply-To: <107072@nixpkgs.nixlore.dev>
+References: <107072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107072
-X-GitHub-Login: rasmus-kirk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107072#issuecomment-747097044
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The foot config isn't loaded at `.config/foot/foot.ini`. This can be worked around by having it instead be `.config/footrc`. However when gets errors even with the standard foot template config:
-```
-[user@nixos:~/.config]$ foot
-info: main.c:307: version: 1.4.4
-info: main.c:314: arch: x86_64
-info: config.c:1061: loading configuration from /home/user/.config/footrc
- err: config.c:834: /home/user/.config/footrc:21: invalid section name: scrollback
- ```
- The config used:
- https://codeberg.org/dnkl/foot/src/branch/master/foot.ini
- 
-**Notify maintainers**
-@sternenseemann 
+The issues you are experiencing are because of [changes](https://codeberg.org/dnkl/foot/releases/tag/1.5.0) between foot 1.4.x (which you are using) and foot 1.5.x (which is available on nixos-unstable).
 
-**Metadata**
-```
-[user@nixos:~/.config]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.81, NixOS, 20.09.2205.65c9cc79f1d (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-20.09.2205.65c9cc79f1d, unstable-21.03pre257780.e9158eca70a"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+More specifically:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107072
+* 1.5.0 introduced the new location for the config file `$XDG_CONFIG_HOME/foot/foot.ini`
+* 1.5.0 added the new `scrollback` config section which replaced the old `scrollback`  setting name
+
+I think you have two options:
+
+* Update to `nixos-unstable` or pull only foot from unstable
+* Adjust your config to foot 1.4.x: Remove the `scrollback` section and move `scrollback.lines` to `scrollback`
+
+`foot` is changing relatively quickly, so the upstream documentation may differ substantially from the package in the stable version of NixOS. Try referring to the man pages shipped with the package.
+
+Let me know if you have any problems fixing your configuration :)
