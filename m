@@ -1,15 +1,21 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 455.45.01 -> 460.27.04
-Date: Wed, 16 Dec 2020 07:31:41 +0000
-Message-ID: <106999.merged.1608103901@nixpkgs.nixlore.dev>
-In-Reply-To: <106999@nixpkgs.nixlore.dev>
-References: <106999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-index: Wrap an unwrapped derivation
+Date: Wed, 16 Dec 2020 08:19:53 +0000
+Message-ID: <106959.c745895857@nixpkgs.nixlore.dev>
+In-Reply-To: <106959@nixpkgs.nixlore.dev>
+References: <106959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106999
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106959#issuecomment-745895857
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77b7d8b4d681343e62c4f1b678c9d312fd49ca80.
+> Would it be more helpful to use "--suffix" instead of "--prefix" so the user can use their own Nix version?
+
+I think it depends on what the maintainer meant when they wrapped it. If it was meant to ensure compatibility, it would defeat the purpose to use `--suffix`, because a user might have a `nix` in their path (which would then be used instead of what in the suffix of the PATH in the wrapper) which might not be compatible.
+
+> The main concern with wrapping in this way is that it makes it much harder to override the Rust "unwrapped" derivation.
+
+I modified the changes so now it is possible to override the unwrapped derivation as well, with examples in the comments of `wrapper.nix`.
