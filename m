@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.eventlet: 0.29.1 -> 0.30.0
-Date: Wed, 16 Dec 2020 16:35:00 +0000
-Message-ID: <107039.patch.b8e392a8d99e@nixpkgs.nixlore.dev>
-In-Reply-To: <107039@nixpkgs.nixlore.dev>
-References: <107039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dstat: 0.7.3 -> 0.7.4
+Date: Wed, 16 Dec 2020 16:40:22 +0000
+Message-ID: <107040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107039/commits/b8e392a8d99efd4fb1306f7dc049f8ffcb78fee5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107040
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eventlet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Reduce the number of python2 dependent packages. I also needed to remove the python-wifi module since that is not available for python3 anymore.
 
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index 5eb3efe6009a..93b058859858 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.29.1";
-+  version = "0.30.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9faff63631b01277c463ae91cd4ab3f25a2f0f5abe3219d43a386ef1daa6159a";
-+    sha256 = "19d6f3aa9525221ba60d0ec31b570508021af7ad5497fb77f77501fe9a7c34d3";
-   };
- 
-   propagatedBuildInputs = [ dnspython greenlet monotonic six ]
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107040
+base-commit: 2b014ef903e62145157f3f0a15bd311a40ce7ab6
