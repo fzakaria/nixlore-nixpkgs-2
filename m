@@ -1,32 +1,15 @@
-From: "Preisschild" <Preisschild@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Replace wrecker/stern with stern/stern in nixpkgs.stern
-Date: Wed, 16 Dec 2020 09:37:58 +0000
-Message-ID: <107015@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkd.privacy test broken by systemd 247 upgrade
+Date: Wed, 16 Dec 2020 09:38:02 +0000
+Message-ID: <106858.c745992338@nixpkgs.nixlore.dev>
+In-Reply-To: <106858@nixpkgs.nixlore.dev>
+References: <106858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107015
-X-GitHub-Login: Preisschild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-745992338
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should replace the discontinued [wrecker/stern](https://github.com/wercker/stern) source with the more active fork [stern/stern](https://github.com/stern/stern).
-
-wrecker/stern hasn't received any commits since 2019.
-The maintainer of stern doesn't work at wercker anymore, and it seems no one else there is maintaining it (wercker/stern#140).
-
-The community has since moved to stern/stern with improvements to the original source.
-
-
-**Project description**
-_Multi pod and container log tailing for Kubernetes_
-
-**Metadata**
-
-* homepage URL: https://github.com/stern/stern
-* source URL: https://github.com/stern/stern
-* license: Apache-2.0
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107015
+I spent the day doing a systemd bisection and found systemd/systemd@5e0534f1c13cd50ec2b143a8b18156cd37e502f7 (systemd/systemd#17240) to be the first bad commit.
