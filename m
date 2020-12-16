@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] DocBook -> CommonMark
-Date: Wed, 16 Dec 2020 22:44:35 +0000
-Message-ID: <106845.rc544677339@nixpkgs.nixlore.dev>
-In-Reply-To: <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
-References: <106845@nixpkgs.nixlore.dev> <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2020 22:44:57 +0000
+Message-ID: <106845.rc544677559@nixpkgs.nixlore.dev>
+In-Reply-To: <106845.rc544677339@nixpkgs.nixlore.dev>
+References: <106845@nixpkgs.nixlore.dev> <106845.rc544677339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544677339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544677559
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +::: {.note}
 > +      This sets [`allowSubstitutes`] to `false`, so only use `runCommandLocal` if you are certain the user will always have a builder for the `system` of the derivation. This should be true for most trivial use cases (e.g. just copying some files to a different location or adding symlinks), because there the `system` is usually the same as `builtins.currentSystem`.
 
-This should be unindented. Otherwise it turns to code.
+Also the link target URL is still missing, see above.
