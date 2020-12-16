@@ -1,27 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.15.1 -> 2.16.0
-Date: Wed, 16 Dec 2020 16:25:06 +0000
-Message-ID: <106773.rc544437894@nixpkgs.nixlore.dev>
-In-Reply-To: <106773.patch.c8d536b8cd4c@nixpkgs.nixlore.dev>
-References: <106773@nixpkgs.nixlore.dev> <106773.patch.c8d536b8cd4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-when-merged: init at 1.2.0
+Date: Wed, 16 Dec 2020 16:28:16 +0000
+Message-ID: <107012.rc544440478@nixpkgs.nixlore.dev>
+In-Reply-To: <107012.rc544353184@nixpkgs.nixlore.dev>
+References: <107012@nixpkgs.nixlore.dev> <107012.rc544353184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106773#discussion_r544437894
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107012#discussion_r544440478
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-> @@ -393,12 +394,12 @@ let
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-when-merged/default.nix b/pkgs/applications/version-management/git-and-tools/git-when-merged/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> -        version = "2.9.2";
-> +        version = "3.3.1";
->  
->          src = super.fetchPypi {
->            inherit (oldAttrs) pname;
->            inherit version;
-> -          sha256 = "0af25w5mkd6vwns3r6ai1w5ip9xp0ms9s261zzssbpadzdr05hx0";
-> +          sha256 = "1ribd1vxq9wwz564mg60dzcy699gng54admihjjkgs9dx95pw5vy";
+> +stdenv.mkDerivation rec {
+> +  pname = "git-when-merged";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mhagger";
+> +    repo = pname;
+> +    rev = version;
 
-I would just remove the entire pinning to `cryptography`
+arghhhh. It's not the first time I get bitten by that: I make changes and the new package still works. I just forgot that the src SHA hasn't change and that I can introduce as many bugs as I want :-(.
+
+Thank you so much for catching that. How is it possible that the CI didn't detect the bug either? Is it because it uses the same /nix/store to build the PR several times?
