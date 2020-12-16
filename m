@@ -1,39 +1,34 @@
-From: "Klemens Nanni" <klemens.nanni@siticom.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: Do $PATH lookup in wireshark.desktop instead of hardcoding derivation
-Date: Wed, 16 Dec 2020 02:53:37 +0000
-Message-ID: <106996.patch.251349dac30e@nixpkgs.nixlore.dev>
-In-Reply-To: <106996@nixpkgs.nixlore.dev>
-References: <106996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: update script artifact names have changed
+Date: Wed, 16 Dec 2020 02:56:46 +0000
+Message-ID: <106997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106996/commits/251349dac30e4de0d9d0c982ccbe4e12c3217ccb
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106997
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See db236e588de "steam: Do $PATH lookup in steam.desktop [...]".
-tl;dr: Otherwise widget/panel/desktop icons in DEs like KDE break.
+The vscodium project is now releasing artifacts with slightly different naming: `VSCodium-darwin-${VSCODIUM_VER}.zip` is now `VSCodium-darwin-x64-${VSCODIUM_VER}.zip`. This is likely due to arrival of the new ARM-based macs. In any case, it does mean that we need to update `update-vscodium.sh` to pull the correct artifact down.
 
-As upstream's .desktop file does not contain any executable paths,
-simply avoid substitution.
+###### Motivation for this change
+The current update script is broken.
 
-Message-Id: <97c3e797-d844-4d0a-9ccf-397745f83aeb@siticom.de>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/sniffers/wireshark/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index d906b4459009..c1464151eca1 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -80,9 +80,6 @@ in stdenv.mkDerivation {
-   '' else optionalString withQt ''
-     install -Dm644 -t $out/share/applications ../wireshark.desktop
- 
--    substituteInPlace $out/share/applications/*.desktop \
--        --replace "Exec=wireshark" "Exec=$out/bin/wireshark"
--
-     install -Dm644 ../image/wsicon.svg $out/share/icons/wireshark.svg
-     mkdir $dev/include/{epan/{wmem,ftypes,dfilter},wsutil,wiretap} -pv
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/106997
+base-commit: 5d5e970ce04933576957dfbf99cb7d4c1802c60d
