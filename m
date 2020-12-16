@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homeassistant: 2020.12.0 -> 2020.12.1
-Date: Wed, 16 Dec 2020 22:18:26 +0000
-Message-ID: <107066.r554130273@nixpkgs.nixlore.dev>
-In-Reply-To: <107066@nixpkgs.nixlore.dev>
-References: <107066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvimpager: init at 0.9
+Date: Wed, 16 Dec 2020 22:20:54 +0000
+Message-ID: <107057.c747075460@nixpkgs.nixlore.dev>
+In-Reply-To: <107057@nixpkgs.nixlore.dev>
+References: <107057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107066#pullrequestreview-554130273
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107057#issuecomment-747075460
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+@Ma27 I addressed your comments.
