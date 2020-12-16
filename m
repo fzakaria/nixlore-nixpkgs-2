@@ -1,25 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextdns: add package override option
-Date: Wed, 16 Dec 2020 09:57:33 +0000
-Message-ID: <107005.rc544163327@nixpkgs.nixlore.dev>
-In-Reply-To: <107005.rc544156162@nixpkgs.nixlore.dev>
-References: <107005@nixpkgs.nixlore.dev> <107005.rc544156162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wezterm: add licenses, install extra files, and update to a revision of 20210314
+Date: Wed, 16 Dec 2020 10:03:45 +0000
+Message-ID: <106976.rc544167646@nixpkgs.nixlore.dev>
+In-Reply-To: <106976.rc543615995@nixpkgs.nixlore.dev>
+References: <106976@nixpkgs.nixlore.dev> <106976.rc543615995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107005#discussion_r544163327
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106976#discussion_r544167646
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nextdns.nix b/nixos/modules/services/networking/nextdns.nix
-> @@ -12,6 +12,13 @@ in {
->          default = false;
->          description = "Whether to enable the NextDNS DNS/53 to DoH Proxy service.";
->        };
-> +      package = mkOption {
-> +        default = pkgs.nextdns;
-> +        defaultText = "pkgs.nextdns";
-> +        example = "pkgs.nextdns";
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -55,6 +55,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+>      free = false;
+>    };
+>  
+> +  angle = {
+> +    fullName = "ANGLE";
+> +    url = "https://github.com/google/angle/blob/master/LICENSE";
 
-This new example makes me think what you're really looking for is overlays, not a `package` option :thinking:
+Thanks @marsam. I changed it to `bsd3`
