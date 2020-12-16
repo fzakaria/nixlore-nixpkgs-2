@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fruit-in" <fruit-in@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.google_cloud_bigquery: 2.4.0 -> 2.6.1
-Date: Wed, 16 Dec 2020 20:18:17 +0000
-Message-ID: <107059.patch.8d51f70f1ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <107059@nixpkgs.nixlore.dev>
-References: <107059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.brainfuck-vim: init at 2020-12-16
+Date: Wed, 16 Dec 2020 20:26:30 +0000
+Message-ID: <107060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107059/commits/8d51f70f1ebc0dfd1b0226ca703df9bcadf96377
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107060
+X-GitHub-Login: fruit-in
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google_cloud_bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Adding a vim plugin for brainfuck language.
 
-diff --git a/pkgs/development/python-modules/google_cloud_bigquery/default.nix b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
-index cea0608c3f77..3255475fbf51 100644
---- a/pkgs/development/python-modules/google_cloud_bigquery/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "2.4.0";
-+  version = "2.6.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2d53d6fed1c25c9c0ce361dad1c64203c96b2344f7156357a501630d1cb08445";
-+    sha256 = "1f99fd0c0c5bde999e056a1be666e5d5bbf392f62c9e730dfcbaf6e8408d44ef";
-   };
- 
-   disabled = pythonOlder "3.6";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107060
+base-commit: 2685904958c3962cad91a6f3604909e998e4ad61
