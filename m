@@ -1,21 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: Wrap an unwrapped derivation
-Date: Wed, 16 Dec 2020 08:19:53 +0000
-Message-ID: <106959.c745895857@nixpkgs.nixlore.dev>
-In-Reply-To: <106959@nixpkgs.nixlore.dev>
-References: <106959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pappl: init at 1.0.0
+Date: Wed, 16 Dec 2020 08:30:15 +0000
+Message-ID: <107009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106959#issuecomment-745895857
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107009
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be more helpful to use "--suffix" instead of "--prefix" so the user can use their own Nix version?
+###### Motivation for this change
+been in the news recently, looks promising
 
-I think it depends on what the maintainer meant when they wrapped it. If it was meant to ensure compatibility, it would defeat the purpose to use `--suffix`, because a user might have a `nix` in their path (which would then be used instead of what in the suffix of the PATH in the wrapper) which might not be compatible.
+###### Things done
 
-> The main concern with wrapping in this way is that it makes it much harder to override the Rust "unwrapped" derivation.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I modified the changes so now it is possible to override the unwrapped derivation as well, with examples in the comments of `wrapper.nix`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107009
+base-commit: b428cee2bf79bf5c4a5d598095a83bffe2277340
