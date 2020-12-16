@@ -1,19 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.17 -> 0.3.18
-Date: Wed, 16 Dec 2020 08:58:29 +0000
-Message-ID: <106990.r553475787@nixpkgs.nixlore.dev>
-In-Reply-To: <106990@nixpkgs.nixlore.dev>
-References: <106990@nixpkgs.nixlore.dev>
+Subject: Re: automatically updating lxqt fails
+Date: Wed, 16 Dec 2020 09:09:52 +0000
+Message-ID: <106935.c745960408@nixpkgs.nixlore.dev>
+In-Reply-To: <106935@nixpkgs.nixlore.dev>
+References: <106935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106990#pullrequestreview-553475787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106935#issuecomment-745960408
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Weird, I though I have removed support for lists, since they are incompatible with passing attribute path to the update scripts through `UPDATE_NIX_ATTR_PATH`. Must have gotten lost during rebase.
 
-Changelog and output diffs look okay to me.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/107014 should fix that.
