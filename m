@@ -1,22 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Overridable VM options for idea-community (and other JetBrains projects)
-Date: Wed, 16 Dec 2020 14:38:49 +0000
-Message-ID: <107032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins.kak-prelude: 2020-03-15 -> 2020-09-06
+Date: Wed, 16 Dec 2020 14:40:56 +0000
+Message-ID: <107033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107032
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107033
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update
 
-The package hardcodes VM options such as maximum heap size. Normally one would modify the said vmoptions once his projects grow large enough for the Idea editor to start experiencing memory pressure. However in Nix this is much more difficult to do.
+###### Things done
 
-### Steps to reproduce
-
-Install idea-community package. Examine /nix/store/...-idea-community-.../idea-community-.../bin/idea64.vmoptions and notice there is no way to for the user to modify this fixed setting. Could there be an optional package option that would trigger rewrite of the bin/*.vmoptions files with changed VM options? If not present the prepackaged upstream defaults would remain.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107032
+GitHub: https://github.com/NixOS/nixpkgs/pull/107033
+base-commit: 3bc15cbb5524a5607c842a7a1acc494e5729f697
