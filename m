@@ -1,37 +1,53 @@
-From: "Timothy Klim" <git@timothyklim.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: 455.45.01 -> 460.27.04
-Date: Wed, 16 Dec 2020 03:32:54 +0000
-Message-ID: <106999.patch.784df0764ff4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 455.45.01 -> 460.27.04
+Date: Wed, 16 Dec 2020 03:38:55 +0000
+Message-ID: <106999.c745743323@nixpkgs.nixlore.dev>
 In-Reply-To: <106999@nixpkgs.nixlore.dev>
 References: <106999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106999/commits/784df0764ff48401507976b8587b9c7d0c46aed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106999#issuecomment-745743323
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes for reference:
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index e3407f8fe5f1..3fa6dba03611 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -22,10 +22,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "455.45.01";
--      sha256_64bit = "6tyMfggvZVQPp/aiSdgwn7VG/mIGb0lUcnAdyMEDoVM=";
--      settingsSha256 = "70ABqnO/heCp/5IztpU0Lo7eZd4n4wUoTlp1xIQ3aCc=";
--      persistencedSha256 = "36sM+djZvm77Gle7dcZ5tppgzQkD4IA0FJgCGsdZRI8=";
-+      version = "460.27.04";
-+      sha256_64bit = "plTqtc5QZQwM0f3MeMZV0N5XOiuSXCCDklL/qyy8HM8=";
-+      settingsSha256 = "hU9J0VSrLXs7N14zq6U5LbBLZXEIyTfih/Bj6eFcMf0=";
-+      persistencedSha256 = "PmqhoPskqhJe2FxMrQh9zX1BWQCR2kkfDwvA89+XALA=";
-     }
-     else legacy_390;
- 
+> Added support for the following GPUs: RTX A6000
+> Fixed a bug that could cause detailed timing information for displays with a large number of detailed timings to be truncated in the X log.
+> Fixed a bug that prevented scaled display resolutions configured via the nvidia-settings control panel from being reported by RandR.
+> Fixed a bug with the SLI Mosaic Mode configuration dialog in nvidia-settings that left displays enabled when they were not needed in the selected configuration.
+> Added support for RandR rotation and reflection while using an NVIDIA-driven display as a PRIME Display Offload sink.
+> Added support for "Reverse PRIME Bypass", an optimization that bypasses the bandwidth overhead of PRIME Render Offload and PRIME Display Offload in conditions where a render offload application is fullscreen, unredirected, and visible only on a given NVIDIA-driven PRIME Display Offload output. Use of the optimization is reported in the X log when verbose logging is enabled in the X server.
+> Add support for the VK_KHR_acceleration_structure extension.
+> Add support for the VK_KHR_ray_tracing_pipeline extension.
+> Add support for the VK_KHR_ray_query extension.
+> Add support for the VK_KHR_pipeline_library extension.
+> Add support for the VK_KHR_deferred_host_operations extension.
+> Removed the MetaMode string truncation warning for older X Servers when saving the X Configuration file from nvidia-settings.
+> Add support for the VK_NV_fragment_shading_rate_enums extension.
+> Fixed a bug where copying from an X11 pixmap to an RGB overlay window would exhibit corruption.
+Fixed an issue with VK_ACCESS_MEMORY_READ_BIT and VK_ACCESS_MEMORY_WRITE_BIT when used as part of a render pass.
+Add support for the VK_KHR_fragment_shading_rate extension.
+Add support for the VK_KHR_shader_terminate_invocation extension.
+Reduce host memory consumption for descriptor memory in cases where thep Next chain contains a structure of type
+VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO.
+Increased the default size for new OpenGL/Vulkan Shader Disk Cache location to 1024MB. Note that caches with paths containing "/.nv/ will continue to use the previous default of 128MB unless the size is manually overridden. For more information see the "OpenGL Shader Disk Cache" section in the "Specifying OpenGL Environment Variable Settings" chapter of the README.
+> Changed the default location for new OpenGL/Vulkan Shader Disk Caches. If the location is not manually overridden and a cache is detected in the previous default location, that location will be used instead of the new default location. For more information see the "OpenGL Shader Disk Cache" section in the "Specifying OpenGL Environment Variable Settings" chapter of the README.
+> Add support for the VK_EXT_shader_image_atomic_int64 extension.
+> Add support for the VK_KHR_copy_commands2 extension.
+> Allow importing cached memory via VK_EXT_external_memory_host.
+> Removed support for the following deprecated frame lock NV-CONTROL attributes:
+> NV_CTRL_FRAMELOCK_MASTER
+> NV_CTRL_FRAMELOCK_SLAVES
+> NV_CTRL_FRAMELOCK_MASTERABLE
+> NV_CTRL_FRAMELOCK_SLAVEABLE
+> Default AllowEmptyInitialConfiguration to True such that the NVIDIA X driver succeeds when launching the X server even if there are no display devices connected.
+> RRGetCrtcInfo will now return Rotate_0 instead of 0 as the active rotation for disabled CRTCs.
+Improved the NVIDIA VDPAU implementation of VdpVideoSurfaceGetBitsYCbCr and VdpVideoSurfacePutBitsYCbCr when using planar or semi-planar formats.  This helps applications that transfer data between VDPAU video surfaces and system memory.
+> Added initial experimental support for S0ix-based system suspend (suspend-to-idle). This feature is platform and GPU dependent, so the feature will be disabled by default. To enable this feature, refer to the 'powermanagement' section of the README.
+> Fixed an issue where Vulkan applications would fail to initialize if the connected X11 Server did not expose support for GLX.
+Improved the memory allocation strategy in nvidia-modeset.ko to reduce the likelihood of out-of-memory errors, which typically manifest as "page allocation failure" messages in the kernel log.
+
+Tested on NixOS (unstable) and linux 5.10.1.
