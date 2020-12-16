@@ -1,15 +1,23 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Docs, explain how to set permissions
-Date: Tue, 15 Dec 2020 21:41:37 +0000
-Message-ID: <100356.c745585374@nixpkgs.nixlore.dev>
-In-Reply-To: <100356@nixpkgs.nixlore.dev>
-References: <100356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ultralist: rename from todolist, update
+Date: Wed, 16 Dec 2020 10:14:32 +0000
+Message-ID: <100447.rc544174956@nixpkgs.nixlore.dev>
+In-Reply-To: <100447.rc530619236@nixpkgs.nixlore.dev>
+References: <100447@nixpkgs.nixlore.dev> <100447.rc530619236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100356#issuecomment-745585374
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100447#discussion_r544174956
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like this merged too before #106857
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -738,6 +738,9 @@ mapAliases ({
+>  
+>    gcc-snapshot = throw "Marked as broken for >2 years, additionally this 'snapshot' pointed to a fairly old one from gcc7.";
+>  
+> +  # added 2020-10-13
+> +  todolist = ultralist;
+
+Done
