@@ -1,23 +1,17 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "remi-gelinas" <remi-gelinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli: 1.18.150 -> 1.18.185
-Date: Tue, 15 Dec 2020 23:41:32 +0000
-Message-ID: <104816.rc543767853@nixpkgs.nixlore.dev>
-In-Reply-To: <104816.rc538027079@nixpkgs.nixlore.dev>
-References: <104816@nixpkgs.nixlore.dev> <104816.rc538027079@nixpkgs.nixlore.dev>
+Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
+Date: Wed, 16 Dec 2020 01:10:28 +0000
+Message-ID: <104580.c745697760@nixpkgs.nixlore.dev>
+In-Reply-To: <104580@nixpkgs.nixlore.dev>
+References: <104580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104816#discussion_r543767853
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-745697760
+X-GitHub-Login: remi-gelinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-> @@ -38,7 +38,7 @@ in with py.pkgs; buildPythonApplication rec {
->      bcdoc
->      s3transfer
->      six
-> -    colorama
-> +    colorama043
+Is there a workaround for those looking to build staging on Big Sur specifically for flake support?
 
-Yep, will do, just waiting to have the time.
+Or is it more worth it to just downgrade or copy the cache over for now?
