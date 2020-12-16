@@ -1,13 +1,13 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/acme: lego run when account is missing
-Date: Wed, 16 Dec 2020 18:40:25 +0000
-Message-ID: <101482.rc544534427@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2020 21:37:42 +0000
+Message-ID: <101482.rc544640898@nixpkgs.nixlore.dev>
 In-Reply-To: <101482.rc511532915@nixpkgs.nixlore.dev>
 References: <101482@nixpkgs.nixlore.dev> <101482.rc511532915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101482#discussion_r544534427
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101482#discussion_r544640898
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      + (
 > +        optionalString (versionOlder "20.09" config.system.stateVersion) data.email
 
-Oh also worth noting I added a note on this matter to the [release notes](https://github.com/NixOS/nixpkgs/pull/106857/files#diff-e5a39d8376b580ef7bb2eb1a17900ed609b638aa453fb04f05569bfff04a0173R263).
+So should this PR be changed before we merge it as requested in https://github.com/NixOS/nixpkgs/pull/101482#issuecomment-745576658? Or do you want to close this one and incorporate it in the other?
