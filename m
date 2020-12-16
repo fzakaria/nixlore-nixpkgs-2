@@ -1,35 +1,36 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-local: 3.1.1 -> 3.2.0
-Date: Wed, 16 Dec 2020 17:25:30 +0000
-Message-ID: <107043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-local: 3.1.1 -> 3.2.0
+Date: Wed, 16 Dec 2020 17:25:31 +0000
+Message-ID: <107043.patch.fa685262d083@nixpkgs.nixlore.dev>
+In-Reply-To: <107043@nixpkgs.nixlore.dev>
+References: <107043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107043/commits/fa685262d08300efa210b13417d95c1f0206d9b3
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version was released upstream: https://github.com/mopidy/mopidy-local/releases/tag/v3.2.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Also tested building a Mopidy with this plugin enabled and running `mopidy local scan`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107043
-base-commit: 84bc4d25fed2ddb561812bdba912011f7825360e
+ pkgs/applications/audio/mopidy/local.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/local.nix b/pkgs/applications/audio/mopidy/local.nix
+index 43554280565e..6cbb8424d35d 100644
+--- a/pkgs/applications/audio/mopidy/local.nix
++++ b/pkgs/applications/audio/mopidy/local.nix
+@@ -5,11 +5,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "Mopidy-Local";
+-  version = "3.1.1";
++  version = "3.2.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "13m0iz14lyplnpm96gfpisqvv4n89ls30kmkg21z7v238lm0h19j";
++    sha256 = "14f78sb3wkg83dg3xcqlq77dh059zzcwry5l9ilyhnmvmyrkhqx0";
+   };
+ 
+   propagatedBuildInputs = [
