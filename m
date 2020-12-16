@@ -1,34 +1,66 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zabbixWeb: include DOUBLE_IEEE754 directive
-Date: Wed, 16 Dec 2020 21:55:21 +0000
-Message-ID: <107064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zabbixWeb: include DOUBLE_IEEE754 directive
+Date: Wed, 16 Dec 2020 21:55:22 +0000
+Message-ID: <107064.patch.0a20166ca199@nixpkgs.nixlore.dev>
+In-Reply-To: <107064@nixpkgs.nixlore.dev>
+References: <107064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107064/commits/0a20166ca199e5297a9f72fdd99f71d0c9e0a362
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This was missed in the PR that bumped `zabbixWeb` to `5.x`. It is safe to backport to `release-20.09` and will benefit new `zabbixWeb` installs.
-
-https://www.zabbix.com/documentation/5.0/manual/installation/upgrade_notes_500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107064
-base-commit: 94bee1090426c1aaee8e20cc5bbb1e30da86c792
+ nixos/modules/services/web-apps/zabbix.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
+index 007195128347..e94861a90b5a 100644
+--- a/nixos/modules/services/web-apps/zabbix.nix
++++ b/nixos/modules/services/web-apps/zabbix.nix
+@@ -3,7 +3,7 @@
+ let
+ 
+   inherit (lib) mkDefault mkEnableOption mkForce mkIf mkMerge mkOption types;
+-  inherit (lib) literalExample mapAttrs optionalString;
++  inherit (lib) literalExample mapAttrs optionalString versionAtLeast;
+ 
+   cfg = config.services.zabbixWeb;
+   fpm = config.services.phpfpm.pools.zabbix;
+@@ -28,6 +28,8 @@ let
+     $ZBX_SERVER_PORT = '${toString cfg.server.port}';
+     $ZBX_SERVER_NAME = ''';
+     $IMAGE_FORMAT_DEFAULT = IMAGE_FORMAT_PNG;
++
++    ${cfg.extraConfig}
+   '';
+ 
+ in
+@@ -143,6 +145,14 @@ in
+         '';
+       };
+ 
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = ''
++          Additional configuration to be copied verbatim into <filename>zabbix.conf.php</filename>.
++        '';
++      };
++
+     };
+   };
+ 
+@@ -150,6 +160,10 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
++    services.zabbixWeb.extraConfig = optionalString ((versionAtLeast config.system.stateVersion "20.09") && (versionAtLeast cfg.package.version "5.0.0")) ''
++      $DB['DOUBLE_IEEE754'] = 'true';
++    '';
++
+     systemd.tmpfiles.rules = [
+       "d '${stateDir}' 0750 ${user} ${group} - -"
+       "d '${stateDir}/session' 0750 ${user} ${config.services.httpd.group} - -"
