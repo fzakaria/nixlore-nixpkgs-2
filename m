@@ -1,23 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: explicityly use native versions of packages run during build
-Date: Wed, 16 Dec 2020 10:27:03 +0000
-Message-ID: <107000.rc544183414@nixpkgs.nixlore.dev>
-In-Reply-To: <107000.patch.c8ec87ce9a31@nixpkgs.nixlore.dev>
-References: <107000@nixpkgs.nixlore.dev> <107000.patch.c8ec87ce9a31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
+Date: Wed, 16 Dec 2020 10:35:52 +0000
+Message-ID: <107013.rc544189157@nixpkgs.nixlore.dev>
+In-Reply-To: <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
+References: <107013@nixpkgs.nixlore.dev> <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107000#discussion_r544183414
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#discussion_r544189157
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
-> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1xbd1lmchq9pdrplkr2db28xqafyw753qbhnrfn8pxdg3inxxqvq";
->    };
->  
-> -  buildInputs = [ python ensureNewerSourcesForZipFilesHook ];
-> +  nativeBuildInputs = [ buildPackages.python ensureNewerSourcesForZipFilesHook ];
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -167,19 +167,50 @@ in rec {
+> [...]
+> +            cp -r ${self.darwin.darwin-stubs}/usr/lib $out/lib
+> +            chmod -R +w $out/lib
+> +            substituteInPlace $out/lib/libSystem.B.tbd --replace /usr/lib/system $out/lib/system
+> +
+> +            ln -s libSystem.B.tbd $out/lib/libSystem.tbd
+> +
+> +            for name in c dbm dl info m mx poll proc pthread rpcsvc util gcc_s.10.4 gcc_s.10.5; do
+> +              ln -s libSystem.tbd $out/lib/lib$name.tbd
 
-Wouldn't this re-introduce a python 2 reference to the closure?
+Hmm, why do we need this? I would expect all of these to be part of the stubs.
