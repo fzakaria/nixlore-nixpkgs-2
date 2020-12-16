@@ -1,38 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pyvcd: 0.2.3 -> 0.2.4
-Date: Wed, 16 Dec 2020 23:01:41 +0000
-Message-ID: <107071.patch.32f01fa011d8@nixpkgs.nixlore.dev>
-In-Reply-To: <107071@nixpkgs.nixlore.dev>
-References: <107071@nixpkgs.nixlore.dev>
+Subject: foot: config not working probably
+Date: Wed, 16 Dec 2020 23:05:39 +0000
+Message-ID: <107072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107071/commits/32f01fa011d80c44ed0afeeb8f20b3bf26c850b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107072
+X-GitHub-Login: rasmus-kirk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The foot config isn't loaded at `.config/foot/foot.ini`. This can be worked around by having it instead be `.config/footrc`. However when gets errors even with the standard foot template config:
+```
+[user@nixos:~/.config]$ foot
+info: main.c:307: version: 1.4.4
+info: main.c:314: arch: x86_64
+info: config.c:1061: loading configuration from /home/user/.config/footrc
+ err: config.c:834: /home/user/.config/footrc:21: invalid section name: scrollback
+ ```
+ The config used:
+ https://codeberg.org/dnkl/foot/src/branch/master/foot.ini
+ 
+**Notify maintainers**
+@sternenseemann 
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index 11fe52d553a9..3684fee0d22e 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -8,13 +8,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.2.3";
-+  version = "0.2.4";
-   pname = "pyvcd";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c0fd7321143e821033f59dd41fc6b0350d1533ddccd4c8fc1d1f76e21cd667de";
-+    sha256 = "071e51a8362908ad5a2a12f078185639b98b20b653a56f01679de169d0fa425d";
-   };
- 
-   buildInputs = [ setuptools_scm ];
+**Metadata**
+```
+[user@nixos:~/.config]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.81, NixOS, 20.09.2205.65c9cc79f1d (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2205.65c9cc79f1d, unstable-21.03pre257780.e9158eca70a"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107072
