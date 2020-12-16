@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-wayland: fix ScreenCast #106812
-Date: Wed, 16 Dec 2020 19:05:13 +0000
-Message-ID: <106815.c746841896@nixpkgs.nixlore.dev>
-In-Reply-To: <106815@nixpkgs.nixlore.dev>
-References: <106815@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkd.privacy test broken by systemd 247 upgrade
+Date: Wed, 16 Dec 2020 19:15:54 +0000
+Message-ID: <106858.c746859775@nixpkgs.nixlore.dev>
+In-Reply-To: <106858@nixpkgs.nixlore.dev>
+References: <106858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815#issuecomment-746841896
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-746859775
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will by retesting against FF84 from #107041.
+Friday evening I intend to revert the systemd upgrade unless there is a tested fix before then.
