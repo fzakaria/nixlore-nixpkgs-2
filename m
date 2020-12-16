@@ -1,34 +1,85 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pslib: Init at 0.4.6
-Date: Wed, 16 Dec 2020 20:04:02 +0000
-Message-ID: <107058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pslib: Init at 0.4.6
+Date: Wed, 16 Dec 2020 20:04:03 +0000
+Message-ID: <107058.patch.c5c2855647a7@nixpkgs.nixlore.dev>
+In-Reply-To: <107058@nixpkgs.nixlore.dev>
+References: <107058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107058/commits/c5c2855647a7019c390d42ebf8451498057594d0
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 pslib is a C-libreary to create PostScript files.
 If applied, other nix package (e.g. the in-progress GNU Data Language)
 with such dependency can be packaged easier.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after) (44465072)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107058
-base-commit: 4919ccf2ebc77e1320195d58490e07950d227afd
+ pkgs/development/libraries/pslib/default.nix | 43 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/pslib/default.nix
+
+diff --git a/pkgs/development/libraries/pslib/default.nix b/pkgs/development/libraries/pslib/default.nix
+new file mode 100644
+index 000000000000..08accd5d7df1
+--- /dev/null
++++ b/pkgs/development/libraries/pslib/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchurl, cmake, pkgconfig, zlib, libpng, libjpeg, libungif, libtiff
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pslib";
++  version = "0.4.6";
++
++  src = fetchurl {
++    name = "${pname}-snixource-${version}.tar.gz";
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "0m191ckqj1kj2yvxiilqw26x4vrn7pnlc2vy636yphjxr02q8bk4";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ zlib libpng libjpeg libungif libtiff ];
++
++  doCheck = true;
++
++  outputs = [ "out" "dev" "doc" ];
++
++  installPhase = ''
++    mkdir -p $out/lib
++    for path in *.so *.so.* *.o *.o.*; do
++      mv $path $out/lib/
++    done
++    mkdir -p $dev/include
++    mv ../include/libps $dev/include
++    if test -d nix-support; then
++      mv nix-support $dev
++    fi
++    mkdir -p $doc/share/doc/${pname}
++    cp -r ../doc/. $doc/share/doc/${pname}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A C-library for generating multi page PostScript documents";
++    homepage = "http://pslib.sourceforge.net/";
++    changelog =
++      "https://sourceforge.net/p/pslib/git/ci/master/tree/pslib/ChangeLog";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ ShamrockLee ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0c412e5c9bd..62a6420bd3ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15425,6 +15425,8 @@ in
+   gnupth = callPackage ../development/libraries/pth { };
+   pth = if stdenv.hostPlatform.isMusl then npth else gnupth;
+ 
++  pslib = callPackage ../development/libraries/pslib { };
++
+   pstreams = callPackage ../development/libraries/pstreams {};
+ 
+   pugixml = callPackage ../development/libraries/pugixml { };
