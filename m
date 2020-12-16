@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] DocBook -> CommonMark
-Date: Wed, 16 Dec 2020 18:04:04 +0000
-Message-ID: <106845.rc544510644@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2020 18:04:38 +0000
+Message-ID: <106845.rc544511048@nixpkgs.nixlore.dev>
 In-Reply-To: <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
 References: <106845@nixpkgs.nixlore.dev> <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544510644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544511048
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    ::: {#special .note}
 
-This should not be indented, or it will be considered code in markdown.
+Also why are you adding `special` anchor?
