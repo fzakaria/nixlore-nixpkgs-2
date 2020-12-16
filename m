@@ -1,32 +1,31 @@
 From: "Lucas Hoffmann" <lucc@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nvimpager: fixup: move pandoc to nativeBuildInputs
-Date: Wed, 16 Dec 2020 20:00:49 +0000
-Message-ID: <107057.patch.9736e28d64e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Fix typo
+Date: Wed, 16 Dec 2020 20:00:50 +0000
+Message-ID: <107057.patch.b1ae7ae2156a@nixpkgs.nixlore.dev>
 In-Reply-To: <107057@nixpkgs.nixlore.dev>
 References: <107057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107057/commits/9736e28d64e96fa465cca9c449db170605c7ff1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107057/commits/b1ae7ae2156acb85bc5a346c72f54b87d74ebc74
 X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/nvimpager/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/nvimpager/default.nix b/pkgs/tools/misc/nvimpager/default.nix
-index cc586e7ca4e5..7c7ff7534b84 100644
---- a/pkgs/tools/misc/nvimpager/default.nix
-+++ b/pkgs/tools/misc/nvimpager/default.nix
-@@ -17,8 +17,8 @@ pkgs.stdenv.mkDerivation rec {
-     ncurses # for tput
-     neovim
-     procps # for nvim_get_proc() which uses ps(1)
--    pandoc
-   ];
-+  nativeBuildInputs = [ pkgs.pandoc ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4f761c33355..f098138314bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6155,7 +6155,7 @@ in
  
-   makeFlags = [ "PREFIX=$(out)" ];
-   buildFlags = [ "nvimpager.configured" ];
+   nssmdns = callPackage ../tools/networking/nss-mdns { };
+ 
+-  nvimpgaer = callPackage ../tools/misc/nvimpager { };
++  nvimpager = callPackage ../tools/misc/nvimpager { };
+ 
+   nwdiag = with python3Packages; toPythonApplication nwdiag;
+ 
