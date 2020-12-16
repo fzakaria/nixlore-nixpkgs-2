@@ -1,31 +1,54 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "Gauvain 'GovanifY' Roussel-Tarbouriech" <gauvain@govanify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-DetectSpellLang: init at 2020-01-13
-Date: Wed, 16 Dec 2020 13:05:47 +0000
-Message-ID: <107026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-DetectSpellLang: init at 2020-01-13
+Date: Wed, 16 Dec 2020 13:05:48 +0000
+Message-ID: <107026.patch.dc5d3bec158c@nixpkgs.nixlore.dev>
+In-Reply-To: <107026@nixpkgs.nixlore.dev>
+References: <107026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107026/commits/dc5d3bec158cd2213d528ee2684e63e5f18d6a4d
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107026
-base-commit: 2e811acdce410130fe05e55caff9c9059b52d48f
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 0b30d6239a6f..065388627997 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -4681,6 +4681,18 @@ let
+     meta.homepage = "https://github.com/sunaku/vim-dasht/";
+   };
+ 
++  vim-DetectSpellLang = buildVimPluginFrom2Nix {
++    pname = "vim-DetectSpellLang";
++    version = "2020-01-13";
++    src = fetchFromGitHub {
++      owner = "konfekt";
++      repo = "vim-DetectSpellLang";
++      rev = "d8b545ef138a9ff013f8243f85c79b277b26f5e1";
++      sha256 = "0c1bxryw4rg4cyql7vfp2gwhkl2d0b8inc6shmgfy7jg4svhzs0w";
++    };
++    meta.homepage = "https://github.com/Konfekt/vim-DetectSpellLang/";
++  };
++
+   vim-devicons = buildVimPluginFrom2Nix {
+     pname = "vim-devicons";
+     version = "2020-12-10";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 95f341e16063..e0e8f080c0fd 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -245,6 +245,7 @@ keith/swift.vim
+ kien/rainbow_parentheses.vim
+ knubie/vim-kitty-navigator
+ konfekt/fastfold
++konfekt/vim-DetectSpellLang
+ kristijanhusak/defx-git
+ kristijanhusak/defx-icons
+ kristijanhusak/deoplete-phpactor
