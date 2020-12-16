@@ -1,23 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: add optional nvml support
-Date: Wed, 16 Dec 2020 18:02:46 +0000
-Message-ID: <107030.rc544509864@nixpkgs.nixlore.dev>
-In-Reply-To: <107030.rc544415547@nixpkgs.nixlore.dev>
-References: <107030@nixpkgs.nixlore.dev> <107030.rc544415547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] DocBook -> CommonMark
+Date: Wed, 16 Dec 2020 18:04:04 +0000
+Message-ID: <106845.rc544510644@nixpkgs.nixlore.dev>
+In-Reply-To: <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
+References: <106845@nixpkgs.nixlore.dev> <106845.patch.59f9db8b090c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107030#discussion_r544509864
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544510644
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6040,9 +6040,13 @@ in
->    # with different versions we pin Go for all versions.
->    nomad_0_11 = callPackage ../applications/networking/cluster/nomad/0.11.nix {
->      buildGoPackage = buildGo114Package;
-> +    inherit (linuxPackages) nvidia_x11;
-> +    nvidiaGpuSupport = config.cudaSupport or (!stdenv.isLinux);
+> diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +This works just like `runCommand`. The only difference is that it also provides a C compiler in `buildCommand`'s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
+> +
+> +## `runCommandLocal` {#trivial-builder-runCommandLocal}
+> +
+> +Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network roundrip and can speed up a build.
+> +
+> +    ::: {#special .note}
 
-Cool. Thinking about it some more, I think another argument in favor of using `cudaSupport` is that if someone sets that to true, but then cannot use nomad's GPU device plugin that'd be real surprising.
+This should not be indented, or it will be considered code in markdown.
