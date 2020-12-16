@@ -1,29 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
-Date: Tue, 15 Dec 2020 16:06:47 +0000
-Message-ID: <94125.rc543476702@nixpkgs.nixlore.dev>
-In-Reply-To: <94125.rc475267326@nixpkgs.nixlore.dev>
-References: <94125@nixpkgs.nixlore.dev> <94125.rc475267326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-analyzer: upgrade to latest llvm release
+Date: Wed, 16 Dec 2020 19:26:19 +0000
+Message-ID: <94306.r554013341@nixpkgs.nixlore.dev>
+In-Reply-To: <94306@nixpkgs.nixlore.dev>
+References: <94306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#discussion_r543476702
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94306#pullrequestreview-554013341
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/apple-color-emoji/default.nix b/pkgs/data/fonts/apple-color-emoji/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  dontConfigure = true;
-> +
-> +  nativeBuildInputs = [ python zopfli pngquant imagemagick which ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  patchPhase = ''
-> +    substituteInPlace Makefile --replace 'HOME/.local/' 'out/'
+Approved.
 
-I think the issue is that the toolchain relies on outdated versions of fonttools and nototools. The versions we ship in nixpkgs don't even support python 2 anymore which apple-emoji-linux seems to require.
-
-What we could try is to reuse the noto-fonts-emoji toolchain to build apple-color-emoji, similarly to how twitter-color-emoji works in nixpkgs.
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
