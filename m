@@ -1,46 +1,26 @@
-From: "Philip Nelson" <me@pnelson.ca>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextdns: add package override option
-Date: Wed, 16 Dec 2020 07:06:23 +0000
-Message-ID: <107005.patch.66b0655105dc@nixpkgs.nixlore.dev>
-In-Reply-To: <107005@nixpkgs.nixlore.dev>
-References: <107005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pre-commit-hooks: init at 3.3.0
+Date: Wed, 16 Dec 2020 07:06:56 +0000
+Message-ID: <106918.r553406198@nixpkgs.nixlore.dev>
+In-Reply-To: <106918@nixpkgs.nixlore.dev>
+References: <106918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107005/commits/66b0655105dc2ab8e6d1bca41be8ba78a2ba3c6c
-X-GitHub-Login: pnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106918#pullrequestreview-553406198
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow the service to run other package versions more easily.
----
- nixos/modules/services/networking/nextdns.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/nextdns.nix b/nixos/modules/services/networking/nextdns.nix
-index b070eeec894f..3a45f594a919 100644
---- a/nixos/modules/services/networking/nextdns.nix
-+++ b/nixos/modules/services/networking/nextdns.nix
-@@ -12,6 +12,13 @@ in {
-         default = false;
-         description = "Whether to enable the NextDNS DNS/53 to DoH Proxy service.";
-       };
-+      package = mkOption {
-+        default = pkgs.nextdns;
-+        defaultText = "pkgs.nextdns";
-+        example = "pkgs.unstable.nextdns";
-+        type = types.package;
-+        description = "NextDNS package to use.";
-+      };
-       arguments = mkOption {
-         type = types.listOf types.str;
-         default = [];
-@@ -31,7 +38,7 @@ in {
-       startLimitIntervalSec = 5;
-       startLimitBurst = 10;
-       serviceConfig = {
--        ExecStart = "${pkgs.nextdns}/bin/nextdns run ${escapeShellArgs config.services.nextdns.arguments}";
-+        ExecStart = "${cfg.package}/bin/nextdns run ${escapeShellArgs config.services.nextdns.arguments}";
-         RestartSec = 120;
-         LimitMEMLOCK = "infinity";
-       };
+diff LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/106918
+
+3 packages built:
+python37Packages.pre-commit-hooks python38Packages.pre-commit-hooks python39Packages.pre-commit-hooks
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
