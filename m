@@ -1,18 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkd.privacy test broken by systemd 247 upgrade
-Date: Wed, 16 Dec 2020 12:22:58 +0000
-Message-ID: <106858.c746209548@nixpkgs.nixlore.dev>
-In-Reply-To: <106858@nixpkgs.nixlore.dev>
-References: <106858@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.armv7l-hf-multiplatform.spidermonkey_78: error: field 'ufp' has incomplete type 'user_vfp'
+Date: Wed, 16 Dec 2020 12:42:52 +0000
+Message-ID: <106947.c746233170@nixpkgs.nixlore.dev>
+In-Reply-To: <106947@nixpkgs.nixlore.dev>
+References: <106947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-746209548
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106947#issuecomment-746233170
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (The reason it took a day is that changing systemd forces hundreds of packages used in the test’s closure to be rebuilt in each iteration, including spidermonkey(?!!).)
-
-Here you go: :laughing: 
-![systemd-spidermonkey](https://user-images.githubusercontent.com/183879/102348157-bee69880-3fa1-11eb-968f-1890a348e53d.png)
+This looks a lot like upstream bug [1526653 - Spidermonkey building error on Raspberry pi 3](https://bugzilla.mozilla.org/show_bug.cgi?id=1526653). I opened a PR for this (https://github.com/NixOS/nixpkgs/pull/86532) but haven't found the time to get back to it.
