@@ -1,27 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdvlk-2020.Q4.6: Internal compiler error
-Date: Wed, 16 Dec 2020 10:17:54 +0000
-Message-ID: <107017.c746042069@nixpkgs.nixlore.dev>
-In-Reply-To: <107017@nixpkgs.nixlore.dev>
-References: <107017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
+Date: Wed, 16 Dec 2020 10:18:45 +0000
+Message-ID: <107013.rc544177733@nixpkgs.nixlore.dev>
+In-Reply-To: <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
+References: <107013@nixpkgs.nixlore.dev> <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107017#issuecomment-746042069
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#discussion_r544177733
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, works fine for me
-```bash
-$ git switch --detach 77b7d8b
-HEAD is now at 77b7d8b4d68 Merge pull request #106999 from TimothyKlim/master
-$ nix-build . -A amdvlk
-/nix/store/xy50lg6s6bpjma9lviv9m885ip0ywd01-amdvlk-2020.Q4.6
-```
+> diff --git a/pkgs/os-specific/darwin/darwin-stubs/default.nix b/pkgs/os-specific/darwin/darwin-stubs/default.nix
+> @@ -1,20 +1,18 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "NixOS";
+> -    repo = "darwin-stubs";
+> -    rev = "80b3d4a57d3454c975eefd984c804dbd76f04ef2";
+> -    sha256 = "0sslg4rmskms8ixixv1gvnrvvvmn723vbfjj6mcn24fj2ncg38y7";
+> +  src = fetchurl {
+> +    url = "https://s3.ap-northeast-1.amazonaws.com/nix-misc.cons.org.nz/stubs-10.12-4ea7110d947803a4a2dec334a630587fe049a7b5.tar.gz";
 
-My hash is different from yours, do you have any other changes applied?
-
-**Edit:** Hydra succeeds and also gets the `xy50lg6s6bpjma9lviv9m885ip0ywd01-amdvlk-2020.Q4.6` hash: https://hydra.nixos.org/build/132986170#tabs-details
-
-(cc @danieldk)
+Can we use the github releases here?
