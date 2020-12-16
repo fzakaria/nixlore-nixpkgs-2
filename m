@@ -1,18 +1,16 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PCSX2 GUI functions poorly on Sway
-Date: Wed, 16 Dec 2020 08:05:33 +0000
-Message-ID: <104850.c745876531@nixpkgs.nixlore.dev>
-In-Reply-To: <104850@nixpkgs.nixlore.dev>
-References: <104850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
+Date: Wed, 16 Dec 2020 09:52:03 +0000
+Message-ID: <104674.c746007862@nixpkgs.nixlore.dev>
+In-Reply-To: <104674@nixpkgs.nixlore.dev>
+References: <104674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104850#issuecomment-745876531
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-746007862
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GovanifY yeah, I also thought about that. But this would not change much. We could either:
-
-* Do nothing and rely on users overriding the derivation on their own. This would mean that we are still shipping a broken package by default. This is a doable approach but with something as big as the software renderer not working, this is not acceptable.
-* Add a config option. This is might sound less intrusive than another package but it actually is not. It is more complex, easier to miss, has less features (does not allow to install both versions at once) and is not that clear. Once we remove the option we would still have the same problem of supporting it, with the downside that removing a derivation will be immediately noticed and understood by a user which does not hold true for the config option.
+/marvin opt-in
+/status needs_reviewer
