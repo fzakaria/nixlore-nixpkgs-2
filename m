@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-when-merged: init at 1.2.0
-Date: Wed, 16 Dec 2020 09:40:00 +0000
-Message-ID: <107012.r553499666@nixpkgs.nixlore.dev>
-In-Reply-To: <107012@nixpkgs.nixlore.dev>
-References: <107012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: createHome: Ensure HOME permissions, fix description
+Date: Wed, 16 Dec 2020 09:41:33 +0000
+Message-ID: <106995.r553511183@nixpkgs.nixlore.dev>
+In-Reply-To: <106995@nixpkgs.nixlore.dev>
+References: <106995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107012#pullrequestreview-553499666
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106995#pullrequestreview-553511183
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like a neat tool! some small comments
+Thanks for the contribution klemens. How do you intend that I have users directories remain `0750` after this is merged? It is important that I retain the ability to effectively set the mode of home directories.
