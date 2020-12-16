@@ -1,25 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pnelson" <pnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.casbin: 0.12.0 -> 0.13.0
-Date: Wed, 16 Dec 2020 07:05:14 +0000
-Message-ID: <106949.r553405395@nixpkgs.nixlore.dev>
-In-Reply-To: <106949@nixpkgs.nixlore.dev>
-References: <106949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextdns: add package override option
+Date: Wed, 16 Dec 2020 07:06:22 +0000
+Message-ID: <107005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106949#pullrequestreview-553405395
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107005
+X-GitHub-Login: pnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Allow the service to run other package versions more easily.
 
-Result of nixpkgs-review pr 106949 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+###### Things done
 
-- python37Packages.casbin
-- python38Packages.casbin
-- python39Packages.casbin
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107005
+base-commit: f79dfa8151b5a03e25926359d59c434b3f2f2c0c
