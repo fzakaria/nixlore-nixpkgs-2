@@ -1,19 +1,24 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-ci: 0.1.0 -> 0.2.0
-Date: Wed, 16 Dec 2020 23:46:40 +0000
-Message-ID: <107073.c747108568@nixpkgs.nixlore.dev>
-In-Reply-To: <107073@nixpkgs.nixlore.dev>
-References: <107073@nixpkgs.nixlore.dev>
+Subject: unused 0.1.0
+Date: Wed, 16 Dec 2020 23:50:17 +0000
+Message-ID: <107074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107073#issuecomment-747108568
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107074
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107073` [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+A tool to identify potentially unused code.
 
-  1 package built:
+**Metadata**
 
-- arduino-ci
+* homepage URL: https://unused.codes
+* source URL: https://github.com/unused-code/unused
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107074
