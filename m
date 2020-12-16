@@ -1,58 +1,110 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cronie: init at 1.5.5
-Date: Wed, 16 Dec 2020 01:13:03 +0000
-Message-ID: <106991.patch.a314ad728c12@nixpkgs.nixlore.dev>
-In-Reply-To: <106991@nixpkgs.nixlore.dev>
-References: <106991@nixpkgs.nixlore.dev>
+Subject: ``services.redmine.settings.production.email_delivery.smtp_settings`` has no effect
+Date: Wed, 16 Dec 2020 01:30:35 +0000
+Message-ID: <106992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106991/commits/a314ad728c1242a90b4e2423444210987dbd353a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106992
+X-GitHub-Login: massimo-zaniboni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/cronie/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/tools/system/cronie/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/tools/system/cronie/default.nix b/pkgs/tools/system/cronie/default.nix
-new file mode 100644
-index 000000000000..7ebd65a4c3dd
---- /dev/null
-+++ b/pkgs/tools/system/cronie/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cronie";
-+  version = "1.5.5";
-+
-+  src = fetchurl {
-+    url = "https://github.com/cronie-crond/cronie/releases/download/cronie-${version}/cronie-${version}.tar.gz";
-+    sha256 = "1b0ffbjxmpf0yyfrympfc2qidzsmk55p8m0q50il6m750nawfd5y";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Daemon that runs specified programs at scheduled times and related tools";
-+    homepage = "https://github.com/cronie-crond/cronie";
-+    license = with licenses; [ mit /* and */ bsd3 /* and */ isc /* and */ gpl2Plus ];
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0c412e5c9bd..e493574f2f70 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3196,6 +3196,8 @@ in
- 
-   cron = callPackage ../tools/system/cron { };
- 
-+  cronie = callPackage ../tools/system/cronie { };
-+
-   snooze = callPackage ../tools/system/snooze { };
- 
-   cudaPackages = recurseIntoAttrs (callPackage ../development/compilers/cudatoolkit {});
+``services.redmine.settings.production.email_delivery.smtp_settings`` and ``services.redmine.settings.production.email_delivery.sendmail_settings`` have no effect. 
+
+**Expected behavior**
+
+I had to configure equivalent options inside ``services.redmine.extraEnv``, despite the best place is ``services.redmine.settings``.
+
+**To Reproduce**
+
+In this configuration example I comment with ``GOOD`` and ``BAD`` 
+
+```
+services.redmine = {
+  enable = true;
+  # package = redmineCustom;
+  database.name = "redmine";
+  database.type = "postgresql";
+  database.user = "redmine";
+  database.port = 9054;
+
+  port = 3000;
+
+  settings = {
+    production = {
+      email_delivery = {
+
+        # GOOD: this is read and activated
+        delivery_method =  "smtp";
+
+        # BAD: these settings does not make effect,
+        # despite they are reported inside
+        # > /var/lib/redmine/config/configuration.yml
+        #
+        smtp_settings = {
+          enable_starttls_auto = true;
+          address = "mail.example.com";
+          port = 587;
+          domain = "example.com";
+          authentication = "plain";
+          user_name = "test@example.com";
+          password = "${pswd}";
+        };
+      };
+    };
+  };
+
+  # GOOD: these settings are read and activated,
+  # but this is a work around 
+  extraEnv = ''
+config.action_mailer.perform_deliveries = true
+config.action_mailer.raise_delivery_errors = true
+
+config.action_mailer.delivery_method = :smtp
+config.action_mailer.smtp_settings = {
+  address:              'mail.example.com',
+  port:                 587,
+  domain:               'example.com',
+  user_name:            'test@example.com',
+  password:             '${pswd}',
+  authentication:       'plain',
+  enable_starttls_auto: true,
+  openssl_verify_mode: 'none'
+};
+  '';
+};
+```
+**Notify maintainers**
+
+@aanderse
+
+**Metadata**
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+These paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/ajidkqg53y0zvh0m5cjgqiw3pf9cvlf0-bash-interactive-4.4-p23-dev
+copying path '/nix/store/ajidkqg53y0zvh0m5cjgqiw3pf9cvlf0-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.72, NixOS, 20.09.2238.b94726217f7 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2238.b94726217f7, nixos-unstable-21.03pre244045.1179840f9a8"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: [services.redmine]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106992
