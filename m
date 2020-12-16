@@ -1,200 +1,218 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: 5.1.0 -> 5.2.0
-Date: Wed, 16 Dec 2020 00:19:43 +0000
-Message-ID: <106988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: 5.1.0 -> 5.2.0
+Date: Wed, 16 Dec 2020 00:19:44 +0000
+Message-ID: <106988.patch.9e403b19a144@nixpkgs.nixlore.dev>
+In-Reply-To: <106988@nixpkgs.nixlore.dev>
+References: <106988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106988/commits/9e403b19a1444b373874b6e9efdd728613c6badc
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Updates to latest version of QEMU.
+The build system has changed to ninja.
+There are several configuration flags that aren't enabled. I will
+defer to maintainers on those.
 
-Noticed a recent bump to QEMU version.
-https://wiki.qemu.org/ChangeLog/5.2
+Adds autoPatchelfHook for patching output dynamically linked binaries.
 
-NOTE: build system changed: https://wiki.qemu.org/ChangeLog/5.2#Build_Information
+qemu: use Nix's meson vs bundled
 
-I wasn't sure if some of these options were supposed to be enabled by default, so I included the list here.
+qemu: remove custom directory locations
 
-Options we have/haven't enabled (default build)
-```
-                   Install prefix: /nix/store/my667bibrijv2dmagcs517b6w967yi0m-qemu-5.2.0
-                   BIOS directory: share/qemu
-                    firmware path: /nix/store/my667bibrijv2dmagcs517b6w967yi0m-qemu-5.2.0/share/qemu-firmware
-                 binary directory: bin
-                library directory: lib
-                 module directory: lib/qemu
-                libexec directory: libexec
-                include directory: include
-                 config directory: /etc
-            local state directory: /var
-                 Manual directory: share/man
-                    Doc directory: /nix/store/my667bibrijv2dmagcs517b6w967yi0m-qemu-5.2.0/share/doc/qemu
-                  Build directory: /build/qemu-5.2.0/build
-                      Source path: /build/qemu-5.2.0
-                       GIT binary: git
-                   GIT submodules: 
-                       C compiler: gcc
-                  Host C compiler: gcc
-                     C++ compiler: g++
-                          ARFLAGS: rv
-                           CFLAGS: -O2 -g
-                         CXXFLAGS: -O2 -g
-                      QEMU_CFLAGS: -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -m64 -mcx16 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -Wstrict-prototypes -Wredundant-decls -Wundef -Wwrite-strings -Wmissing-prototypes -fno-strict-aliasing -fno-common -fwrapv  -Wold-style-declaration -Wold-style-definition -Wtype-limits -Wformat-security -Wformat-y2k -Winit-self -Wignored-qualifiers -Wempty-body -Wnested-externs -Wendif-labels -Wexpansion-to-defined -Wno-missing-include-dirs -Wno-shift-negative-value -Wno-psabi -fstack-protector-strong
-                     QEMU_LDFLAGS: -Wl,--warn-common -Wl,-z,relro -Wl,-z,now -m64  -fstack-protector-strong
-                             make: make
-                           python: /nix/store/jdp800qwb3v330ggl6iq722ww96q2444-python3-3.8.6/bin/python3 (version: 3.8)
-                     sphinx-build: YES
-                      genisoimage: 
-                    slirp support: internal
-                             smbd: "/usr/sbin/smbd"
-                   module support: NO
-                         host CPU: x86_64
-                  host endianness: little
-                      target list: aarch64-softmmu alpha-softmmu arm-softmmu avr-softmmu cris-softmmu hppa-softmmu i386-softmmu m68k-softmmu microblaze-softmmu microblazeel-softmmu mips-softmmu mips64-softmmu mips64el-softmmu mipsel-softmmu moxie-softmmu nios2-softmmu or1k-softmmu ppc-softmmu ppc64-softmmu riscv32-softmmu riscv64-softmmu rx-softmmu s390x-softmmu sh4-softmmu sh4eb-softmmu sparc-softmmu sparc64-softmmu tricore-softmmu x86_64-softmmu xtensa-softmmu xtensaeb-softmmu aarch64-linux-user aarch64_be-linux-user alpha-linux-user arm-linux-user armeb-linux-user cris-linux-user hppa-linux-user i386-linux-user m68k-linux-user microblaze-linux-user microblazeel-linux-user mips-linux-user mips64-linux-user mips64el-linux-user mipsel-linux-user mipsn32-linux-user mipsn32el-linux-user nios2-linux-user or1k-linux-user ppc-linux-user ppc64-linux-user ppc64le-linux-user riscv32-linux-user riscv64-linux-user s390x-linux-user sh4-linux-user sh4eb-linux-user sparc-linux-user sparc32plus-linux-user sparc64-linux-user x86_64-linux-user xtensa-linux-user xtensaeb-linux-user
-                    gprof enabled: NO
-                   sparse enabled: NO
-                   strip binaries: YES
-                         profiler: NO
-                     static build: NO
-                      SDL support: YES
-                SDL image support: YES
-                      GTK support: YES
-                   GTK GL support: YES
-                           pixman: YES
-                      VTE support: YES
-                     TLS priority: "NORMAL"
-                   GNUTLS support: YES
-                        libgcrypt: NO
-                           nettle: YES
-                              XTS: YES
-                         libtasn1: NO
-                              PAM: NO
-                    iconv support: YES
-                   curses support: YES
-                    virgl support: YES
-                     curl support: YES
-                  mingw32 support: NO
-                    Audio drivers: alsa pa sdl
-             Block whitelist (rw): 
-             Block whitelist (ro): 
-                   VirtFS support: YES
-            build virtiofs daemon: YES
-                Multipath support: NO
-                      VNC support: YES
-                 VNC SASL support: NO
-                 VNC JPEG support: YES
-                  VNC PNG support: YES
-                      xen support: NO
-                   brlapi support: NO
-                    Documentation: YES
-                              PIE: YES
-                      vde support: YES
-                   netmap support: NO
-                Linux AIO support: YES
-           Linux io_uring support: NO
-               ATTR/XATTR support: YES
-                    Install blobs: YES
-                      KVM support: YES
-                      HAX support: NO
-                      HVF support: NO
-                     WHPX support: NO
-                      TCG support: YES
-                TCG debug enabled: NO
-                  TCG interpreter: NO
-              malloc trim support: YES
-                     RDMA support: NO
-                   PVRDMA support: NO
-                      fdt support: internal
-                       membarrier: NO
-                   preadv support: YES
-                        fdatasync: YES
-                          madvise: YES
-                    posix_madvise: YES
-                   posix_memalign: YES
-                libcap-ng support: YES
-             vhost-kernel support: YES
-                vhost-net support: YES
-             vhost-crypto support: YES
-               vhost-scsi support: YES
-              vhost-vsock support: YES
-               vhost-user support: YES
-    vhost-user-blk server support: YES
-            vhost-user-fs support: YES
-               vhost-vdpa support: YES
-                   Trace backends: log
-                    spice support: YES
-                      rbd support: NO
-                   xfsctl support: NO
-                smartcard support: YES
-                      U2F support: NO
-                           libusb: YES
-                    usb net redir: YES
-                   OpenGL support: YES
-                   OpenGL dmabufs: YES
-                 libiscsi support: NO
-                   libnfs support: NO
-                build guest agent: YES
-                  seccomp support: YES
-                coroutine backend: ucontext
-                   coroutine pool: YES
-                debug stack usage: NO
-                  mutex debugging: NO
-                     crypto afalg: NO
-                GlusterFS support: NO
-                             gcov: NO
-                      TPM support: YES
-                   libssh support: NO
-                    QOM debugging: YES
-             Live block migration: YES
-                      lzo support: YES
-                   snappy support: YES
-                    bzip2 support: YES
-                    lzfse support: NO
-                     zstd support: NO
-                NUMA host support: YES
-                          libxml2: NO
-                 memory allocator: system
-                avx2 optimization: YES
-             avx512f optimization: NO
-              replication support: YES
-                    bochs support: YES
-                    cloop support: YES
-                      dmg support: YES
-                  qcow v1 support: YES
-                      vdi support: YES
-                    vvfat support: YES
-                      qed support: YES
-                parallels support: YES
-                 sheepdog support: NO
-                         capstone: internal
-                  libpmem support: NO
-                libdaxctl support: NO
-                          libudev: YES
-                  default devices: YES
-                   plugin support: NO
-                  fuzzing support: NO
-                 thread sanitizer: NO
-                         rng-none: NO
-                    Linux keyring: YES
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It appears that these directories are no longer automatically prefixed
+with $out/, so they are now trying to write to the system /etc/, /var/
+directories, which is not permitted in sandbox.
+The default directories seem to work OK, so using those.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/106988
-base-commit: da25268ca2c9d7ace59c432a9ba35995f8069f89
+ .../virtualization/qemu/CVE-2020-27617.patch  | 43 -------------------
+ .../virtualization/qemu/default.nix           | 38 ++++++----------
+ .../virtualization/qemu/no-etc-install.patch  | 12 ------
+ 3 files changed, 12 insertions(+), 81 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/qemu/CVE-2020-27617.patch
+ delete mode 100644 pkgs/applications/virtualization/qemu/no-etc-install.patch
+
+diff --git a/pkgs/applications/virtualization/qemu/CVE-2020-27617.patch b/pkgs/applications/virtualization/qemu/CVE-2020-27617.patch
+deleted file mode 100644
+index fa708b298365..000000000000
+--- a/pkgs/applications/virtualization/qemu/CVE-2020-27617.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-From 6d19c0cc6c5a9bba308fc29d7c0edc2dc372c41b Mon Sep 17 00:00:00 2001
+-From: Prasad J Pandit <pjp@fedoraproject.org>
+-Date: Wed, 21 Oct 2020 11:35:50 +0530
+-Subject: [PATCH] net: remove an assert call in eth_get_gso_type
+-
+-eth_get_gso_type() routine returns segmentation offload type based on
+-L3 protocol type. It calls g_assert_not_reached if L3 protocol is
+-unknown, making the following return statement unreachable. Remove the
+-g_assert call, it maybe triggered by a guest user.
+-
+-Reported-by: Gaoning Pan <pgn@zju.edu.cn>
+-Signed-off-by: Prasad J Pandit <pjp@fedoraproject.org>
+----
+- net/eth.c | 6 +++---
+- 1 file changed, 3 insertions(+), 3 deletions(-)
+-
+-diff --git a/net/eth.c b/net/eth.c
+-index 0c1d413ee2..eee77071f9 100644
+---- a/net/eth.c
+-+++ b/net/eth.c
+-@@ -16,6 +16,7 @@
+-  */
+- 
+- #include "qemu/osdep.h"
+-+#include "qemu/log.h"
+- #include "net/eth.h"
+- #include "net/checksum.h"
+- #include "net/tap.h"
+-@@ -71,9 +72,8 @@ eth_get_gso_type(uint16_t l3_proto, uint8_t *l3_hdr, uint8_t l4proto)
+-             return VIRTIO_NET_HDR_GSO_TCPV6 | ecn_state;
+-         }
+-     }
+--
+--    /* Unsupported offload */
+--    g_assert_not_reached();
+-+    qemu_log_mask(LOG_GUEST_ERROR, "%s: probably not GSO frame, "
+-+        "unknown L3 protocol: 0x%04"PRIx16"\n", __func__, l3_proto);
+- 
+-     return VIRTIO_NET_HDR_GSO_NONE | ecn_state;
+- }
+--- 
+-2.28.0
+-
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index beb388afa7d5..61ebe2ceec75 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchurl, fetchpatch, python, zlib, pkg-config, glib
+ , perl, pixman, vde2, alsaLib, texinfo, flex
+-, bison, lzo, snappy, libaio, gnutls, nettle, curl
+-, makeWrapper
++, bison, lzo, snappy, libaio, gnutls, nettle, curl, ninja, meson
++, makeWrapper, autoPatchelfHook
+ , attr, libcap, libcap_ng
+ , CoreServices, Cocoa, Hypervisor, rez, setfile
+ , numaSupport ? stdenv.isLinux && !stdenv.isAarch32, numactl
+ , seccompSupport ? stdenv.isLinux, libseccomp
+ , alsaSupport ? lib.hasSuffix "linux" stdenv.hostPlatform.system && !nixosTestRunner
+ , pulseSupport ? !stdenv.isDarwin && !nixosTestRunner, libpulseaudio
+-, sdlSupport ? !stdenv.isDarwin && !nixosTestRunner, SDL2
++, sdlSupport ? !stdenv.isDarwin && !nixosTestRunner, SDL2, SDL2_image
+ , gtkSupport ? !stdenv.isDarwin && !xenSupport && !nixosTestRunner, gtk3, gettext, vte, wrapGAppsHook
+ , vncSupport ? !nixosTestRunner, libjpeg, libpng
+ , smartcardSupport ? !nixosTestRunner, libcacard
+@@ -39,7 +39,7 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.1.0";
++  version = "5.2.0";
+   pname = "qemu"
+     + lib.optionalString xenSupport "-xen"
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+@@ -47,10 +47,10 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url= "https://download.qemu.org/qemu-${version}.tar.xz";
+-    sha256 = "1rd41wwlvp0vpialjp2czs6i3lsc338xc72l3zkbb7ixjfslw5y9";
++    sha256 = "1g0pvx4qbirpcn9mni704y03n3lvkmw2c0rbcwvydyr8ns4xh66b";
+   };
+ 
+-  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison ]
++  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison meson ninja autoPatchelfHook ]
+     ++ optionals gtkSupport [ wrapGAppsHook ];
+   buildInputs =
+     [ zlib glib perl pixman
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     ++ optionals seccompSupport [ libseccomp ]
+     ++ optionals numaSupport [ numactl ]
+     ++ optionals pulseSupport [ libpulseaudio ]
+-    ++ optionals sdlSupport [ SDL2 ]
++    ++ optionals sdlSupport [ SDL2 SDL2_image ]
+     ++ optionals gtkSupport [ gtk3 gettext vte ]
+     ++ optionals vncSupport [ libjpeg libpng ]
+     ++ optionals smartcardSupport [ libcacard ]
+@@ -77,20 +77,13 @@ stdenv.mkDerivation rec {
+     ++ optionals smbdSupport [ samba ];
+ 
+   enableParallelBuilding = true;
++  dontUseMesonConfigure = true; # meson's configurePhase isn't compatible with qemu build
+ 
+   outputs = [ "out" "ga" ];
+ 
+   patches = [
+-    ./no-etc-install.patch
+     ./fix-qemu-ga.patch
+     ./9p-ignore-noatime.patch
+-    ./CVE-2020-27617.patch
+-    (fetchpatch {
+-      # e1000e: infinite loop scenario in case of null packet descriptor, remove for QEMU >= 5.2.0-rc3
+-      name = "CVE-2020-28916.patch";
+-      url = "https://git.qemu.org/?p=qemu.git;a=patch;h=c2cb511634012344e3d0fe49a037a33b12d8a98a";
+-      sha256 = "1kvm6wl4vry0npiisxsn76h8nf1iv5fmqsyjvb46203f1yyg5pis";
+-    })
+   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
+     ++ optionals stdenv.hostPlatform.isMusl [
+     (fetchpatch {
+@@ -108,27 +101,19 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  # Remove CVE-2020-{29129,29130} for QEMU >5.1.0
+-  postPatch = ''
+-    (cd slirp && patch -p1 < ${fetchpatch {
+-      name = "CVE-2020-29129_CVE-2020-29130.patch";
+-      url = "https://gitlab.freedesktop.org/slirp/libslirp/-/commit/2e1dcbc0c2af64fcb17009eaf2ceedd81be2b27f.patch";
+-      sha256 = "01vbjqgnc0kp881l5p6b31cyyirhwhavm6x36hlgkymswvl3wh9w";
+-    }})
+-  '';
+-
+   hardeningDisable = [ "stackprotector" ];
+ 
+   preConfigure = ''
+     unset CPP # intereferes with dependency calculation
++    # this script isn't marked as executable b/c it's indirectly used by meson. Needed to patch its shebang
++    chmod +x ./scripts/shaderinclude.pl
++    patchShebangs .
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+     NIX_CFLAGS_COMPILE+=" -D_LINUX_SYSINFO_H"
+   '';
+ 
+   configureFlags =
+     [ "--audio-drv-list=${audio}"
+-      "--sysconfdir=/etc"
+-      "--localstatedir=/var"
+       "--enable-docs"
+       "--enable-tools"
+       "--enable-guest-agent"
+@@ -169,6 +154,7 @@ stdenv.mkDerivation rec {
+       wrapGApp $f
+     done
+   '';
++  preBuild = "cd build";
+ 
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+   postInstall = ''
+diff --git a/pkgs/applications/virtualization/qemu/no-etc-install.patch b/pkgs/applications/virtualization/qemu/no-etc-install.patch
+deleted file mode 100644
+index 5bab930d06a5..000000000000
+--- a/pkgs/applications/virtualization/qemu/no-etc-install.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/Makefile b/Makefile
+---- a/Makefile
+-+++ b/Makefile
+-@@ -867,7 +867,7 @@ install-includedir:
+- 	$(INSTALL_DIR) "$(DESTDIR)$(includedir)"
+- 
+- install: all $(if $(BUILD_DOCS),install-doc) \
+--	install-datadir install-localstatedir install-includedir \
+-+	install-datadir install-includedir \
+- 	$(if $(INSTALL_BLOBS),$(edk2-decompressed)) \
+- 	recurse-install
+- ifneq ($(TOOLS),)
