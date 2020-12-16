@@ -1,29 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.docplex: 2.18.200 -> 2.19.202
-Date: Wed, 16 Dec 2020 19:47:50 +0000
-Message-ID: <107045.r554029194@nixpkgs.nixlore.dev>
-In-Reply-To: <107045@nixpkgs.nixlore.dev>
-References: <107045@nixpkgs.nixlore.dev>
+Subject: Re: cups crashing
+Date: Wed, 16 Dec 2020 19:56:36 +0000
+Message-ID: <107011.c746919815@nixpkgs.nixlore.dev>
+In-Reply-To: <107011@nixpkgs.nixlore.dev>
+References: <107011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107045#pullrequestreview-554029194
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107011#issuecomment-746919815
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ah if you replace "release-20.09" by "nixos-20.09" in my suggestion it should not need to fetch (too many) any additional packages, if you import <nixos-20.09> elsewhere..
+But you should be able to just use
+```nix
+{
+  nixpkgs.overlays = [
+    (self: super: {
+      cups = super.stable.cups;
+    })
+  ];
+}
+```
+(didn't test though)
 
-LGTM
-
-Result of nixpkgs-review pr 107045 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
-
-- python37Packages.docplex
-- python37Packages.qiskit
-- python37Packages.qiskit-aqua
-- python38Packages.docplex
-- python38Packages.qiskit
-- python38Packages.qiskit-aqua
-- python39Packages.docplex
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Seems kind of strange to me to add `stable` to the package set itself though (even though it works I guess).
+I would just bind it at the top of your configuration with a `let stable = ...  in`.
