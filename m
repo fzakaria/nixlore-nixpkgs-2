@@ -1,29 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/30] lxqt.lxqt-globalkeys: 0.15.0 -> 0.16.0
-Date: Wed, 16 Dec 2020 13:42:18 +0000
-Message-ID: <107027.patch.d4eeb2c0df53@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] lxqt.lxqt-notificationd: 0.15.0 -> 0.16.0
+Date: Wed, 16 Dec 2020 13:42:19 +0000
+Message-ID: <107027.patch.6087c66ed12d@nixpkgs.nixlore.dev>
 In-Reply-To: <107027@nixpkgs.nixlore.dev>
 References: <107027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107027/commits/d4eeb2c0df53c208c3f7b16bb04575feb142b6e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107027/commits/6087c66ed12d6d04fccf5689359b6249ea3fd141
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-globalkeys/default.nix | 4 ++--
+ pkgs/desktops/lxqt/lxqt-notificationd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
-index 59e2096dea43..62bb75e78769 100644
---- a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-notificationd/default.nix b/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
+index 43f9bf319324..520c0322eaa4 100644
+--- a/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
 @@ -15,13 +15,13 @@
  
  mkDerivation rec {
-   pname = "lxqt-globalkeys";
+   pname = "lxqt-notificationd";
 -  version = "0.15.0";
 +  version = "0.16.0";
  
@@ -31,8 +31,8 @@ index 59e2096dea43..62bb75e78769 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "09vib713zbmnwicijycl3n9q35l45lrcw129lf9z95s3ch81x1hm";
-+    sha256 = "00n02mci0wry9l2prc98liiamshacnj8pvmra5wkmygm581q2r19";
+-    sha256 = "0vqk1rc4fn2s0ls6sl03vzsb16xczrxab4rzjim3azm4pwsxjd1k";
++    sha256 = "0ahvjf5102a0pz5bfznjvkg55xix6k9bw381gzv6jqw5553snanc";
    };
  
    nativeBuildInputs = [
