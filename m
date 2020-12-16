@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "anhdle14" <anhdle14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam/fhsenv: Add LD_LIBRARY_PATH (and hence OpenGL driver library path) to output of --print-steam-runtime-library-paths
-Date: Wed, 16 Dec 2020 22:04:43 +0000
-Message-ID: <106843.r554122144@nixpkgs.nixlore.dev>
-In-Reply-To: <106843@nixpkgs.nixlore.dev>
-References: <106843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] checkov: init at 1.0.674
+Date: Wed, 16 Dec 2020 22:11:23 +0000
+Message-ID: <107028.c747071595@nixpkgs.nixlore.dev>
+In-Reply-To: <107028@nixpkgs.nixlore.dev>
+References: <107028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106843#pullrequestreview-554122144
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107028#issuecomment-747071595
+X-GitHub-Login: anhdle14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 106843 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- kodiPlugins.steam-launcher
-- lutris
-- steam
-- steam-run
-- steamcmd
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The 4 I put here is the only version that worked with the build. I tried to not override, but the build will fail with the versions in python-packages.nix.
