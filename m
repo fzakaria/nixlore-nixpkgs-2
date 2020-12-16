@@ -1,16 +1,17 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-wayland: fix ScreenCast #106812
-Date: Wed, 16 Dec 2020 20:30:15 +0000
-Message-ID: <106815.c746964866@nixpkgs.nixlore.dev>
-In-Reply-To: <106815@nixpkgs.nixlore.dev>
-References: <106815@nixpkgs.nixlore.dev>
+Subject: Re: cups crashing
+Date: Wed, 16 Dec 2020 20:31:30 +0000
+Message-ID: <107011.c746966822@nixpkgs.nixlore.dev>
+In-Reply-To: <107011@nixpkgs.nixlore.dev>
+References: <107011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815#issuecomment-746964866
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107011#issuecomment-746966822
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, works for me with a fresh NixOS 21.03.git.6c73582fcf7M (Okapi), FF83, and fresh nixpkgs-wayland (master aaad9cd868ec)
-Ok, i will do so.
+Thanks for help, but both ways are trying to download many gigabytes of packages... But if I put stable.cups to package list it downloads only the cups (well, I already have it in cache so it doesn't download anything), but then of-course it reports symlink conflict between unstable and stable versions of cups.
+
+Trying the `let` thing, but how to propagate nixpkgs's config to allow unfree?
