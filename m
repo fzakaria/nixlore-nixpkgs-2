@@ -1,32 +1,73 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dstat: 0.7.3 -> 0.7.4
-Date: Wed, 16 Dec 2020 16:40:22 +0000
-Message-ID: <107040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dstat: 0.7.3 -> 0.7.4
+Date: Wed, 16 Dec 2020 16:40:23 +0000
+Message-ID: <107040.patch.993c9fad7b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <107040@nixpkgs.nixlore.dev>
+References: <107040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107040/commits/993c9fad7b4bcfbea0a52f33b403736cebd7f3cd
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Reduce the number of python2 dependent packages. I also needed to remove the python-wifi module since that is not available for python3 anymore.
+This change also switches dstat to python3. The patches introduced in this
+commit are inspired by archlinux[0][1].
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0]:
+https://github.com/archlinux/svntogit-community/blob/e688b126c561e842b459ea1cc88e725f1f2a29cc/trunk/PKGBUILD
+[1]: https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/dstat&id=e688b126c561e842b459ea1cc88e725f1f2a29cc
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107040
-base-commit: 2b014ef903e62145157f3f0a15bd311a40ce7ab6
+ pkgs/os-specific/linux/dstat/default.nix | 31 ++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dstat/default.nix b/pkgs/os-specific/linux/dstat/default.nix
+index 7d0b87609b36..76abeff42db9 100644
+--- a/pkgs/os-specific/linux/dstat/default.nix
++++ b/pkgs/os-specific/linux/dstat/default.nix
+@@ -1,21 +1,36 @@
+-{ lib, stdenv, fetchurl, python2Packages }:
++{ lib, fetchFromGitHub, fetchpatch, python3Packages }:
+ 
+-python2Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "dstat";
+   format = "other";
+-  version = "0.7.3";
++  version = "0.7.4";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/dagwieers/dstat/archive/${version}.tar.gz";
+-    sha256 = "16286z3y2lc9nsq8njzjkv6k2vyxrj9xiixj1k3gnsbvhlhkirj6";
++  src = fetchFromGitHub {
++    owner = "dstat-real";
++    repo = "dstat";
++    rev = "v${version}";
++    sha256 = "1qnmkhqmjd1m3if05jj29dvr5hn6kayq9bkkkh881w472c0zhp8v";
+   };
+ 
+-  propagatedBuildInputs = with python2Packages; [ python-wifi ];
++  propagatedBuildInputs = with python3Packages; [ six ];
+ 
+-  patches = [ ./fix_pluginpath.patch ];
++  patches = [
++    ./fix_pluginpath.patch
++    # this fixes another bug with python3
++    (fetchpatch {
++      url = https://github.com/efexgee/dstat/commit/220a785321b13b6df92a536080aca6ef1cb644ad.patch ;
++      sha256 = "08kcz3yxvl35m55y7g1pr73x3bjcqnv0qlswxqyq8cqxg9zd64cn";
++    })
++  ];
+ 
+   makeFlags = [ "prefix=$(out)" ];
+ 
++  # remove deprecation warnings
++  preFixup = ''
++    sed -i "s/import collections/import collections.abc/g" $out/share/dstat/dstat.py $out/bin/dstat
++    sed -i "s/collections.Sequence/collections.abc.Sequence/g" "$out"/bin/dstat
++  '';
++
+   meta = with lib; {
+     homepage = "http://dag.wieers.com/home-made/dstat/";
+     description = "Versatile resource statistics tool";
