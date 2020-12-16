@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] DocBook -> CommonMark
-Date: Wed, 16 Dec 2020 22:44:57 +0000
-Message-ID: <106845.rc544677559@nixpkgs.nixlore.dev>
-In-Reply-To: <106845.rc544677339@nixpkgs.nixlore.dev>
-References: <106845@nixpkgs.nixlore.dev> <106845.rc544677339@nixpkgs.nixlore.dev>
+Subject: Re: ``services.redmine.settings.production.email_delivery.smtp_settings`` has no effect
+Date: Wed, 16 Dec 2020 22:52:18 +0000
+Message-ID: <106992.c747089058@nixpkgs.nixlore.dev>
+In-Reply-To: <106992@nixpkgs.nixlore.dev>
+References: <106992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544677559
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106992#issuecomment-747089058
+X-GitHub-Login: massimo-zaniboni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
-> @@ -0,0 +1,52 @@
-> [...]
-> +This works just like `runCommand`. The only difference is that it also provides a C compiler in `buildCommand`'s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
-> +
-> +## `runCommandLocal` {#trivial-builder-runCommandLocal}
-> +
-> +Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network roundrip and can speed up a build.
-> +
-> +::: {.note}
-> +      This sets [`allowSubstitutes`] to `false`, so only use `runCommandLocal` if you are certain the user will always have a builder for the `system` of the derivation. This should be true for most trivial use cases (e.g. just copying some files to a different location or adding symlinks), because there the `system` is usually the same as `builtins.currentSystem`.
+> Any ideas on that? Maybe a toYAML function that has a boolean quote option to generate YAML without quotes? thinking
 
-Also the link target URL is still missing, see above.
+Probably it is better improving `toYAML` and if a key like `sendmail_settings` does not contain any special character, then it is rendered without the surrounding `"..."`. I'm not an expert of Nix, but I can inspect the usage of `toYAML` and if it seems that it does not break anything, maybe make a PR.
+
+In the mean-time I can improve the documentation of Redmine service, because the current work-around is fully functional.
+
+> I'm guessing there is a significant difference between "sendmail" and :sendmail...
+
+mmh... I'm not an expert of RoR, but it seems that `"sendmail"` is equivalent to `:sendmail` and it is working correctly. The same for `:plain` and similar flags.
