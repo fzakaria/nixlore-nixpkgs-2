@@ -1,26 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pre-commit-hooks: init at 3.3.0
-Date: Wed, 16 Dec 2020 07:06:56 +0000
-Message-ID: <106918.r553406198@nixpkgs.nixlore.dev>
-In-Reply-To: <106918@nixpkgs.nixlore.dev>
-References: <106918@nixpkgs.nixlore.dev>
+Subject: Tag Editor
+Date: Wed, 16 Dec 2020 07:09:28 +0000
+Message-ID: <107006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106918#pullrequestreview-553406198
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107006
+X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A tag editor with Qt GUI and command-line interface. Supports MP4 (iTunes), ID3, Vorbis, Opus, FLAC and Matroska.
 
-diff LGTM
+**Metadata**
 
-```
-https://github.com/NixOS/nixpkgs/pull/106918
+* homepage URL: https://github.com/Martchus/tageditor
+* source URL: https://github.com/Martchus/tageditor
+* license: mit, GPLv2.0
+* platforms: linux
 
-3 packages built:
-python37Packages.pre-commit-hooks python38Packages.pre-commit-hooks python39Packages.pre-commit-hooks
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107006
