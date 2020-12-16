@@ -1,27 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
-Date: Wed, 16 Dec 2020 10:24:04 +0000
-Message-ID: <107013.rc544181314@nixpkgs.nixlore.dev>
-In-Reply-To: <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
-References: <107013@nixpkgs.nixlore.dev> <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: explicityly use native versions of packages run during build
+Date: Wed, 16 Dec 2020 10:27:03 +0000
+Message-ID: <107000.rc544183414@nixpkgs.nixlore.dev>
+In-Reply-To: <107000.patch.c8ec87ce9a31@nixpkgs.nixlore.dev>
+References: <107000@nixpkgs.nixlore.dev> <107000.patch.c8ec87ce9a31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#discussion_r544181314
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107000#discussion_r544183414
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -167,19 +167,50 @@ in rec {
-> [...]
->              ln -s ${bootstrapTools}/include-Libsystem $out/include
->            '';
->          };
-> -        dyld = bootstrapTools;
-> +
-> +        darwin-stubs = super.darwin.darwin-stubs.override { inherit (self) stdenv fetchurl; };
-> +
-> +        dyld = { name = "bootstrap-stage0-dyld"; outPath = bootstrapTools; };
+> diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1xbd1lmchq9pdrplkr2db28xqafyw753qbhnrfn8pxdg3inxxqvq";
+>    };
+>  
+> -  buildInputs = [ python ensureNewerSourcesForZipFilesHook ];
+> +  nativeBuildInputs = [ buildPackages.python ensureNewerSourcesForZipFilesHook ];
 
-For consistency might be good to also only expose lib and include here.
+Wouldn't this re-introduce a python 2 reference to the closure?
