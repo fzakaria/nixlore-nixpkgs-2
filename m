@@ -1,33 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud20: 20.0.3 -> 20.0.4
-Date: Wed, 16 Dec 2020 11:01:01 +0000
-Message-ID: <107019.patch.6d0745a45438@nixpkgs.nixlore.dev>
-In-Reply-To: <107019@nixpkgs.nixlore.dev>
-References: <107019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
+Date: Wed, 16 Dec 2020 11:01:02 +0000
+Message-ID: <107013.rc544205421@nixpkgs.nixlore.dev>
+In-Reply-To: <107013.rc544177733@nixpkgs.nixlore.dev>
+References: <107013@nixpkgs.nixlore.dev> <107013.rc544177733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107019/commits/6d0745a45438f4677af1194d17dc4ae29f1e9653
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#discussion_r544205421
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://nextcloud.com/changelog/#20-0-4
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/darwin-stubs/default.nix b/pkgs/os-specific/darwin/darwin-stubs/default.nix
+> @@ -1,20 +1,18 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "NixOS";
+> -    repo = "darwin-stubs";
+> -    rev = "80b3d4a57d3454c975eefd984c804dbd76f04ef2";
+> -    sha256 = "0sslg4rmskms8ixixv1gvnrvvvmn723vbfjj6mcn24fj2ncg38y7";
+> +  src = fetchurl {
+> +    url = "https://s3.ap-northeast-1.amazonaws.com/nix-misc.cons.org.nz/stubs-10.12-4ea7110d947803a4a2dec334a630587fe049a7b5.tar.gz";
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 918c0419e008..8d4b52a01593 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -58,7 +58,7 @@ in {
-   };
- 
-   nextcloud20 = generic {
--    version = "20.0.3";
--    sha256 = "sha256-4PZFBNM49k08Z3NX8AEs+LDtDcQuwI+Vi23E/3Dt8XU=";
-+    version = "20.0.4";
-+    sha256 = "sha256-Jp8WIuMm9dEeOH04YarU4rDnkzSul+7Vp7M1K6dmFCA=";
-   };
- }
+Ah, sorry, yes, that is the plan, I added this for testing. Related: is there a preferred versioning scheme for tags for the repo? I'll make one and update this.
