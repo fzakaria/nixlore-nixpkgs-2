@@ -1,33 +1,47 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.psautohint: 2.1.2 -> 2.2.0
-Date: Wed, 16 Dec 2020 14:27:47 +0000
-Message-ID: <107031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.psautohint: 2.1.2 -> 2.2.0
+Date: Wed, 16 Dec 2020 14:27:48 +0000
+Message-ID: <107031.patch.1f6e1edb00f7@nixpkgs.nixlore.dev>
+In-Reply-To: <107031@nixpkgs.nixlore.dev>
+References: <107031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107031/commits/1f6e1edb00f7b50afd97df55baa0fc1bb3215a20
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/adobe-type-tools/psautohint/releases/tag/v2.2.0>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107031
-base-commit: 3bc15cbb5524a5607c842a7a1acc494e5729f697
+ pkgs/development/python-modules/psautohint/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
+index 61828ddff009..68d151336706 100644
+--- a/pkgs/development/python-modules/psautohint/default.nix
++++ b/pkgs/development/python-modules/psautohint/default.nix
+@@ -1,12 +1,13 @@
+ { lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, fonttools, lxml, fs
++, fonttools
++, lxml, fs # for fonttools extras
+ , setuptools_scm
+ , pytestCheckHook, pytest_5, pytestcov, pytest_xdist
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "psautohint";
+-  version = "2.1.2";
++  version = "2.2.0";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -14,7 +15,7 @@ buildPythonPackage rec {
+     owner = "adobe-type-tools";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1s2l54gzn11y07zaggprwif7r3ia244qijjhkbvjdx4jsgc5df8n";
++    sha256 = "0gsgfr190xy2rnjf1gf7688xrh13ihgq10s19s4rv5hp6pmg9iaa";
+     fetchSubmodules = true; # data dir for tests
+   };
+ 
