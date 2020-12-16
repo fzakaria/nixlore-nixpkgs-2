@@ -1,15 +1,17 @@
-From: "anhdle14" <anhdle14@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.8-pyOpenSSL-20.0.0 (and thus `azure-cli`)fails to build on nixos-unstable-small
-Date: Wed, 16 Dec 2020 13:09:58 +0000
-Message-ID: <106863.c746263145@nixpkgs.nixlore.dev>
-In-Reply-To: <106863@nixpkgs.nixlore.dev>
-References: <106863@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkd.privacy test broken by systemd 247 upgrade
+Date: Wed, 16 Dec 2020 13:20:21 +0000
+Message-ID: <106858.c746275988@nixpkgs.nixlore.dev>
+In-Reply-To: <106858@nixpkgs.nixlore.dev>
+References: <106858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106863#issuecomment-746263145
-X-GitHub-Login: anhdle14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-746275988
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer #106773 I thought this is already done the same thing. But anyway I will close mine in favor of yours.
+> I swear we had an issue tracking removing `libfido2` from `opensshMinimal` so that not everything pulls in `systemd` but I can not find it. Anyhow; we should still do that =)
+
+There's no `opensshMinimal`, but feel free to open an issue about it :-)
