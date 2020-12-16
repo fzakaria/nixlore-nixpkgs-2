@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: init at 0.1.5
-Date: Wed, 16 Dec 2020 09:51:53 +0000
-Message-ID: <103754.c746007612@nixpkgs.nixlore.dev>
-In-Reply-To: <103754@nixpkgs.nixlore.dev>
-References: <103754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.18?= =?utf-8?q?.2?=
+Date: Wed, 16 Dec 2020 14:52:33 +0000
+Message-ID: <103818.c746416683@nixpkgs.nixlore.dev>
+In-Reply-To: <103818@nixpkgs.nixlore.dev>
+References: <103818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103754#issuecomment-746007612
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818#issuecomment-746416683
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@GrahamcOfBorg build python3Packages.nototools
