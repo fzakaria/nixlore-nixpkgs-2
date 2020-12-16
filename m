@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] lxqt: update to version 0.16.0
-Date: Wed, 16 Dec 2020 20:06:10 +0000
-Message-ID: <107027.c746932146@nixpkgs.nixlore.dev>
-In-Reply-To: <107027@nixpkgs.nixlore.dev>
-References: <107027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-wayland: fix ScreenCast #106812
+Date: Wed, 16 Dec 2020 20:11:34 +0000
+Message-ID: <106815.c746939107@nixpkgs.nixlore.dev>
+In-Reply-To: <106815@nixpkgs.nixlore.dev>
+References: <106815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107027#issuecomment-746932146
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815#issuecomment-746939107
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested it on a virtual machine and it looks good.
-
-Except for issue https://github.com/NixOS/nixpkgs/issues/70780, which prevents correctly applying themes to the panel. This is an old issue which exists since LXQt was changed to use qt5's `mkDerivation`.
+Works on top of #107041. But please reword your commit message. This isn't merely reenabling, but it is an actual fix. Please describe what was wrong and how it was fixed.
