@@ -1,73 +1,137 @@
 From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] indilib: use relative flags to prevent nested store library paths
-Date: Wed, 16 Dec 2020 21:35:43 +0000
-Message-ID: <107062.patch.1373cf65dbae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] indilib: add optional third-party drivers support
+Date: Wed, 16 Dec 2020 21:35:44 +0000
+Message-ID: <107062.patch.82a4a9645ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <107062@nixpkgs.nixlore.dev>
 References: <107062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107062/commits/1373cf65dbaef8d7682a2dcb2d906eb123357855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107062/commits/82a4a9645ec25fa332010e79e9f738c5ae2a8285
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/indilib/default.nix | 22 ++++++-------------
- .../libraries/indilib/udev-dir.patch          | 11 ----------
- 2 files changed, 7 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/development/libraries/indilib/udev-dir.patch
+ .../libraries/indilib/indi-3rdparty.nix       | 62 +++++++++++++++++++
+ .../libraries/indilib/indi-full.nix           | 11 ++++
+ .../libraries/indilib/indi-with-drivers.nix   |  9 +++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/libraries/indilib/indi-3rdparty.nix
+ create mode 100644 pkgs/development/libraries/indilib/indi-full.nix
+ create mode 100644 pkgs/development/libraries/indilib/indi-with-drivers.nix
 
-diff --git a/pkgs/development/libraries/indilib/default.nix b/pkgs/development/libraries/indilib/default.nix
-index 1635827340e2..70cd21c52ea1 100644
---- a/pkgs/development/libraries/indilib/default.nix
-+++ b/pkgs/development/libraries/indilib/default.nix
-@@ -23,24 +23,16 @@ stdenv.mkDerivation rec {
-     sha256 = "0cy9l1vpsnfilxslvmn88hhq8iw8cnx3xpbnl78c0dgjyfv5xmhz";
-   };
- 
--  patches = [
--    ./udev-dir.patch
--  ];
-+  nativeBuildInputs = [ cmake ];
- 
--  nativeBuildInputs = [
--    cmake
-+  buildInputs = [
-+    curl cfitsio zlib boost gsl
-+    fftw libnova libjpeg libusb1
-   ];
- 
--  buildInputs = [
--    curl
--    cfitsio
--    libusb1
--    zlib
--    boost
--    libnova
--    libjpeg
--    gsl
--    fftw
+diff --git a/pkgs/development/libraries/indilib/indi-3rdparty.nix b/pkgs/development/libraries/indilib/indi-3rdparty.nix
+new file mode 100644
+index 000000000000..f86c25dede02
+--- /dev/null
++++ b/pkgs/development/libraries/indilib/indi-3rdparty.nix
+@@ -0,0 +1,62 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, cfitsio
++, libusb1
++, zlib
++, boost
++, libnova
++, curl
++, libjpeg
++, gsl
++, fftw
++, indilib
++, libgphoto2
++, libraw
++, libftdi1
++, libdc1394
++, gpsd
++, ffmpeg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "indi-3rdparty";
++  version = "1.8.7";
++
++  src = fetchFromGitHub {
++    owner = "indilib";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "16m31k5hn6mb6xgqxs05n6savyc248ca32snslpqbswprlf7ylrp";
++  };
++
 +  cmakeFlags = [
++    "-DINDI_DATA_DIR=\${CMAKE_INSTALL_PREFIX}/share/indi"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
 +    "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
-   ];
++    "-DRULES_INSTALL_DIR=lib/udev/rules.d"
++    "-DWITH_SX=off"
++    "-DWITH_SBIG=off"
++    "-DWITH_APOGEE=off"
++    "-DWITH_FISHCAMP=off"
++    "-DWITH_DSI=off"
++    "-DWITH_QHY=off"
++    "-DWITH_ARMADILLO=off"
++    "-DWITH_PENTAX=off"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    indilib libnova curl cfitsio libusb1 zlib boost gsl gpsd
++    libjpeg libgphoto2 libraw libftdi1 libdc1394 ffmpeg fftw
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.indilib.org/";
++    description = "Third party drivers for the INDI astronomical software suite";
++    license = licenses.lgpl2Plus;
++    maintainers = with maintainers; [ hjones2199 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/development/libraries/indilib/indi-full.nix b/pkgs/development/libraries/indilib/indi-full.nix
+new file mode 100644
+index 000000000000..e52da9f2eab1
+--- /dev/null
++++ b/pkgs/development/libraries/indilib/indi-full.nix
+@@ -0,0 +1,11 @@
++{ callPackage, indilib, indi-3rdparty }:
++
++let
++  indi-with-drivers = ./indi-with-drivers.nix;
++in
++callPackage indi-with-drivers {
++  pkgName = "indi-full";
++  extraDrivers = [
++    indi-3rdparty
++  ];
++}
+diff --git a/pkgs/development/libraries/indilib/indi-with-drivers.nix b/pkgs/development/libraries/indilib/indi-with-drivers.nix
+new file mode 100644
+index 000000000000..b34abfd95c1f
+--- /dev/null
++++ b/pkgs/development/libraries/indilib/indi-with-drivers.nix
+@@ -0,0 +1,9 @@
++{ buildEnv, indilib ? indilib, extraDrivers ? null , pkgName ? "indi-with-drivers" }:
++
++buildEnv {
++  name = pkgName;
++  paths = [
++    indilib
++  ]
++  ++ extraDrivers;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aeec029d7526..5e4dee5ec2e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13559,6 +13559,8 @@ in
+   indicator-application-gtk3 = callPackage ../development/libraries/indicator-application/gtk3.nix { };
  
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/libraries/indilib/udev-dir.patch b/pkgs/development/libraries/indilib/udev-dir.patch
-deleted file mode 100644
-index 701680012914..000000000000
---- a/pkgs/development/libraries/indilib/udev-dir.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- indi-1.8.6/CMakeLists.txt	2020-08-21 05:56:59.000000000 -0500
--+++ CMakeLists.txt	2020-11-01 12:50:57.621293870 -0600
--@@ -77,7 +77,7 @@
-- ## the following are directories where stuff will be installed to
-- set(INCLUDE_INSTALL_DIR      "${CMAKE_INSTALL_PREFIX}/include/")
-- set(PKGCONFIG_INSTALL_PREFIX "${CMAKE_INSTALL_LIBDIR}/pkgconfig/")
---set(UDEVRULES_INSTALL_DIR "/lib/udev/rules.d" CACHE STRING "Base directory for udev rules")
--+set(UDEVRULES_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d" CACHE STRING "Base directory for udev rules")
-- 
-- set(PKG_CONFIG_LIBDIR ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR})
-- 
+   indilib = callPackage ../development/libraries/indilib { };
++  indi-3rdparty = lowPrio (callPackage ../development/libraries/indilib/indi-3rdparty.nix { });
++  indi-full = lowPrio (callPackage ../development/libraries/indilib/indi-full.nix { });
+ 
+   iniparser = callPackage ../development/libraries/iniparser { };
+ 
