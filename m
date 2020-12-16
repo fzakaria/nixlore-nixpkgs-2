@@ -1,27 +1,104 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
-Date: Wed, 16 Dec 2020 10:18:45 +0000
-Message-ID: <107013.rc544177733@nixpkgs.nixlore.dev>
-In-Reply-To: <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
-References: <107013@nixpkgs.nixlore.dev> <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.9.14 -> 5.10.1
+Date: Wed, 16 Dec 2020 10:20:03 +0000
+Message-ID: <107003.c746043751@nixpkgs.nixlore.dev>
+In-Reply-To: <107003@nixpkgs.nixlore.dev>
+References: <107003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#discussion_r544177733
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107003#issuecomment-746043751
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/darwin-stubs/default.nix b/pkgs/os-specific/darwin/darwin-stubs/default.nix
-> @@ -1,20 +1,18 @@
-> [...]
->  
-> -  src = fetchFromGitHub {
-> -    owner = "NixOS";
-> -    repo = "darwin-stubs";
-> -    rev = "80b3d4a57d3454c975eefd984c804dbd76f04ef2";
-> -    sha256 = "0sslg4rmskms8ixixv1gvnrvvvmn723vbfjj6mcn24fj2ncg38y7";
-> +  src = fetchurl {
-> +    url = "https://s3.ap-northeast-1.amazonaws.com/nix-misc.cons.org.nz/stubs-10.12-4ea7110d947803a4a2dec334a630587fe049a7b5.tar.gz";
+Result of `nixpkgs-review pr 107003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can we use the github releases here?
+  8 packages marked as broken and skipped:
+
+- linuxPackages_zen.ixgbevf
+- linuxPackages_zen.lttng-modules
+- linuxPackages_zen.ndiswrapper
+- linuxPackages_zen.nvidia_x11_legacy304
+- linuxPackages_zen.phc-intel
+- linuxPackages_zen.rtl8723bs
+- linuxPackages_zen.sch_cake
+- linuxPackages_zen.tbs
+
+  25 packages failed to build:
+
+- linuxPackages_zen.akvcam
+- linuxPackages_zen.amdgpu-pro
+- linuxPackages_zen.anbox
+- linuxPackages_zen.broadcom_sta
+- linuxPackages_zen.chipsec
+- linuxPackages_zen.cryptodev
+- linuxPackages_zen.dpdk
+- linuxPackages_zen.ena
+- linuxPackages_zen.evdi
+- linuxPackages_zen.mwprocapture
+- linuxPackages_zen.mxu11x0
+- linuxPackages_zen.nvidia_x11_legacy340
+- linuxPackages_zen.nvidia_x11_legacy390
+- linuxPackages_zen.oci-seccomp-bpf-hook
+- linuxPackages_zen.rtl8192eu
+- linuxPackages_zen.rtl8812au
+- linuxPackages_zen.rtl8814au
+- linuxPackages_zen.rtl8821au
+- linuxPackages_zen.rtl8821ce
+- linuxPackages_zen.rtl8821cu
+- linuxPackages_zen.rtl88x2bu
+- linuxPackages_zen.rtl88xxau-aircrack
+- linuxPackages_zen.rtlwifi_new
+- linuxPackages_zen.virtualbox
+- linuxPackages_zen.virtualboxGuestAdditions
+
+  47 packages built:
+
+- linuxPackages_zen.acpi_call
+- linuxPackages_zen.asus-wmi-sensors
+- linuxPackages_zen.batman_adv
+- linuxPackages_zen.bbswitch
+- linuxPackages_zen.bcc
+- linuxPackages_zen.bpftrace
+- linuxPackages_zen.can-isotp
+- linuxPackages_zen.cpupower
+- linuxPackages_zen.ddcci-driver
+- linuxPackages_zen.digimend
+- linuxPackages_zen.facetimehd
+- linuxPackages_zen.fwts-efi-runtime
+- linuxPackages_zen.gcadapter-oc-kmod
+- linuxPackages_zen.hyperv-daemons
+- linuxPackages_zen.intel-speed-select
+- linuxPackages_zen.it87
+- linuxPackages_zen.jool
+- linux_zen (linuxPackages_zen.kernel)
+- linuxPackages_zen.mba6x_bl
+- linuxPackages_zen.netatop
+- linuxPackages_zen.nvidia_x11 (linuxPackages_zen.nvidia_x11_beta)
+- linuxPackages_zen.nvidia_x11_vulkan_beta
+- linuxPackages_zen.nvidiabl
+- linuxPackages_zen.openafs (linuxPackages_zen.openafs_1_8)
+- linuxPackages_zen.openafs_1_9
+- linuxPackages_zen.openrazer
+- linuxPackages_zen.perf
+- linuxPackages_zen.ply
+- linuxPackages_zen.r8125
+- linuxPackages_zen.r8168
+- linuxPackages_zen.sysdig
+- linuxPackages_zen.system76
+- linuxPackages_zen.system76-acpi
+- linuxPackages_zen.system76-io
+- linuxPackages_zen.systemtap
+- linuxPackages_zen.tmon
+- linuxPackages_zen.tp_smapi
+- linuxPackages_zen.turbostat
+- linuxPackages_zen.tuxedo-keyboard
+- linuxPackages_zen.usbip
+- linuxPackages_zen.v4l2loopback
+- linuxPackages_zen.v86d
+- linuxPackages_zen.vhba
+- linuxPackages_zen.x86_energy_perf_policy
+- linuxPackages_zen.xpadneo
+- linuxPackages_zen.zenpower
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable ,linuxPackages_zen.zfsUnstable)
