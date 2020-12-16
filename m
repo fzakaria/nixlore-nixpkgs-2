@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-launch: init at 1.10
-Date: Wed, 16 Dec 2020 21:18:42 +0000
-Message-ID: <106880.merged.1608153522@nixpkgs.nixlore.dev>
-In-Reply-To: <106880@nixpkgs.nixlore.dev>
-References: <106880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 83 -> 84
+Date: Wed, 16 Dec 2020 21:20:51 +0000
+Message-ID: <107041.c747040447@nixpkgs.nixlore.dev>
+In-Reply-To: <107041@nixpkgs.nixlore.dev>
+References: <107041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106880
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107041#issuecomment-747040447
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35968b934f3a23ccc18ef636ae8111167a36233.
+Pipewire works after applying #106815. PTAL
