@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Wed, 16 Dec 2020 13:21:02 +0000
-Message-ID: <105026.c746276774@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.4.2 -> 2.4.7
+Date: Wed, 16 Dec 2020 19:43:32 +0000
+Message-ID: <104564.r554026146@nixpkgs.nixlore.dev>
+In-Reply-To: <104564@nixpkgs.nixlore.dev>
+References: <104564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-746276774
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104564#pullrequestreview-554026146
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So we have to decide if we want to package a nightly rust for now, or wait until the release of rust 1.49.
+Approved.
 
-It seems this is due on December 31st 2020, so ~2 weeks from now.
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
