@@ -1,17 +1,29 @@
-From: "archseer" <archseer@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kernel: Switch to ZSTD compression & manual-config.nix improvements
-Date: Wed, 16 Dec 2020 10:22:07 +0000
-Message-ID: <105777.c746044961@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2020 11:07:52 +0000
+Message-ID: <105777.c746115602@nixpkgs.nixlore.dev>
 In-Reply-To: <105777@nixpkgs.nixlore.dev>
 References: <105777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#issuecomment-746044961
-X-GitHub-Login: archseer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105777#issuecomment-746115602
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have an initrd/kernel that's big enough to make a difference there, you've got another problem :) zstd is already about five times faster than gzip which was the default so far.
+My initrd is ~35MiB. According to FB's benchmark, that would take ~22ms to decompress with zstd and ~8ms with lz4.
 
-As indicated by Atemu https://github.com/NixOS/nixpkgs/pull/105777#issuecomment-743760608, the initrd filesize matters more, since we don't want to fill up the boot partition. You're always free to change the `boot.initrd.compression` setting for your own setup, but I think `zstd` is a more balanced option for the distribution default.
+If you have a config where 14ms would be a significant part of the boot process, I'd love to see it.
+
+>You're always free to change the `boot.initrd.compression` setting for your own setup
+
+Actually, I don't think you are; that's an internal option. I don't see much reason for it should stay one though.
+
+> `-T` defaults to 1.
+
+Last time I checked, it was supposed to default to `-T$(nproc)`.
+
+> We could set it to `-T$NIX_BUILD_CORES` but I'm not sure if it's worth it, given the small filesize / compression time.
+
+I did test to manually set it to `-T12` and an insanely high level to have an observable compression time but it still only used one core. I don't think it'd be worth bothering either though.
