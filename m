@@ -1,40 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft: Update script URL
-Date: Wed, 16 Dec 2020 17:59:05 +0000
-Message-ID: <107046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft: Update script URL
+Date: Wed, 16 Dec 2020 17:59:06 +0000
+Message-ID: <107046.patch.be4cf62b675c@nixpkgs.nixlore.dev>
+In-Reply-To: <107046@nixpkgs.nixlore.dev>
+References: <107046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107046/commits/be4cf62b675cd804098c2ac7c76acaf492ad775d
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I just accidentally downgraded Minecraft because we depended on Arch's AUR and they were not up-to-date yet.
-This change points the version logic at the source of truth for the Minecraft launcher.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Pinging people who have previously updated Minecraft:
-@hyperfekt @cpages @TredwellGit
-
-References:
-https://github.com/flathub/com.mojang.Minecraft/issues/36
-https://bugs.mojang.com/secure/attachment/224554/launcher_log.txt <-- This shows us that the URL has been used since at least June 2019
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107046
-base-commit: 84bc4d25fed2ddb561812bdba912011f7825360e
+ pkgs/games/minecraft/update.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/minecraft/update.sh b/pkgs/games/minecraft/update.sh
+index 02b362e839be..485fb5a560f6 100755
+--- a/pkgs/games/minecraft/update.sh
++++ b/pkgs/games/minecraft/update.sh
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq gnugrep common-updater-scripts
++#!nix-shell -i bash -p curl jq common-updater-scripts
+ 
+ set -eu -o pipefail
+ 
+-version=$(curl -s 'https://aur.archlinux.org/rpc/?v=5&type=info&arg[]=minecraft-launcher' | jq '.results[0].Version' | grep -Po '[.\d]*(?=-)')
+-update-source-version minecraft "$version"
++version=$(curl -s 'https://launchermeta.mojang.com/v1/products/launcher/6f083b80d5e6fabbc4236f81d0d8f8a350c665a9/linux.json' | jq -r '."launcher-core"[0].version.name')
++update-source-version minecraft "${version}"
