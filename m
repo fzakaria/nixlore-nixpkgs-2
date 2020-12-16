@@ -1,27 +1,17 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminal-typeracer: init at 2.0.2
-Date: Wed, 16 Dec 2020 16:18:22 +0000
-Message-ID: <93697.rc544432508@nixpkgs.nixlore.dev>
-In-Reply-To: <93697.rc544319828@nixpkgs.nixlore.dev>
-References: <93697@nixpkgs.nixlore.dev> <93697.rc544319828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reicast: init at 20.04
+Date: Wed, 16 Dec 2020 19:33:56 +0000
+Message-ID: <93660.r554018934@nixpkgs.nixlore.dev>
+In-Reply-To: <93660@nixpkgs.nixlore.dev>
+References: <93660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697#discussion_r544432508
-X-GitHub-Login: yoctocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93660#pullrequestreview-554018934
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminal-typeracer/default.nix b/pkgs/applications/misc/terminal-typeracer/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "An open source terminal based version of Typeracer written in rust";
-> +    homepage = "https://gitlab.com/ttyperacer/terminal-typeracer";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ yoctocell ];
-> +    platforms = platforms.x86_64;
+Approved.
 
-I am not sure if it works on aarch64.
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
