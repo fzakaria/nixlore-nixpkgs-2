@@ -1,21 +1,68 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] DocBook -> CommonMark
-Date: Wed, 16 Dec 2020 11:29:37 +0000
-Message-ID: <106845.rc544223401@nixpkgs.nixlore.dev>
-In-Reply-To: <106845.rc543650832@nixpkgs.nixlore.dev>
-References: <106845@nixpkgs.nixlore.dev> <106845.rc543650832@nixpkgs.nixlore.dev>
+Subject: buildLayeredImage has surprising behaviour wrt. symlink paths on different backends
+Date: Wed, 16 Dec 2020 11:36:25 +0000
+Message-ID: <107021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544223401
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107021
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/trivial-builders.section.md b/doc/builders/trivial-builders.section.md
-> @@ -0,0 +1,53 @@
-> +# Trivial builders {#sec-trivial-builders}
+**Describe the bug**
+Please see https://github.com/NixOS/nixpkgs/issues/107021#issuecomment-753984110 for a more thorough investigation than this.
 
-I think  `trivial-builders` was indeed a section and not a chapter by itself. Even because the recomendation of RyanTM in the original post:
+~I'm not sure I'd really classify this as a bug, but it is a least surprising behaviour on some docker storage backends, so I'd like to document this. I'm not sure whether docker really has any formal semantics with respect to the loading process.~
 
-https://github.com/NixOS/nixpkgs/issues/105763
+The TL;DR: Some `buildLayeredImage`s may be usable on some storage backends but not on others when symlinked paths are involved.
+
+**To Reproduce**
+
+Consider:
+
+```
+let
+  nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/e9158eca70ae59e73fae23be5d13d3fa0cfc78b4.tar.gz";
+  pkgs = import nixpkgs { config = {}; overlays = []; };
+
+  real = pkgs.writeTextDir "dir/real" "contents";
+  symlink = pkgs.runCommandNoCC "symlink" {} ''
+    ln -s ${real} $out
+  '';
+in
+pkgs.dockerTools.buildLayeredImage {
+  name = "symlink-image";
+  contents = [symlink];
+}
+```
+
+This image fails to load on an ext4/overlayfs setup:
+
+```
+49ebdedff0c8: Loading layer [==================================================>]  10.24kB/10.24kB
+e12f90c968f3: Loading layer [==================================================>]  10.24kB/10.24kB
+Error processing tar file(exit status 1): mkdir /nix/store/58f4852rq2517gayjdc8lnvr6chklsgc-symlink/dir: no such file or directory
+```
+
+But succeeds on a zfs-backed docker setup:
+```
+49ebdedff0c8: Loading layer [==================================================>]  10.24kB/10.24kB
+e12f90c968f3: Loading layer [==================================================>]  10.24kB/10.24kB
+20125547c15a: Loading layer [==================================================>]  10.24kB/10.24kB
+Loaded image: symlink-image:yf3llawsrlqky9cnmpv29hkyys368329
+```
+
+I imagine this is because of the storage backend's behaviour wrt. earlier layers' files.
+
+**Expected behavior**
+Image loads the same on all backends.
+
+**Additional context**
+
+This was discovered because our docker images became unpullable on some hosts (overlay) but not others (zfs) after crate2nix started using symlinks for tested builds: https://github.com/kolloch/crate2nix/pull/143
+
+@andir might find this interesting. :smile_cat:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107021
