@@ -1,17 +1,33 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system instability after updating systems
-Date: Wed, 16 Dec 2020 11:54:04 +0000
-Message-ID: <106791.c746172397@nixpkgs.nixlore.dev>
-In-Reply-To: <106791@nixpkgs.nixlore.dev>
-References: <106791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utf8proc: 2.6.0 -> 2.6.1
+Date: Wed, 16 Dec 2020 12:15:58 +0000
+Message-ID: <107024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106791#issuecomment-746172397
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107024
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a workaround until this hits `nixos-unstable`? I'm running into this issue on multiple servers and it's causing quite some trouble. 
+###### Motivation for this change
 
-Any estimates on when this will be out of `staging`?
+[Bugfixes](https://github.com/JuliaStrings/utf8proc/releases/tag/v2.6.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107024
+base-commit: cd75006f1abd1671f2367b8cfd9406b32f5296da
