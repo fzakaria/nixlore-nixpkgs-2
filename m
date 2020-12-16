@@ -1,42 +1,79 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
-Date: Wed, 16 Dec 2020 19:42:41 +0000
-Message-ID: <107056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] plplot: Support wx and xwin drivers
+Date: Wed, 16 Dec 2020 19:42:42 +0000
+Message-ID: <107056.patch.9e88aadbb4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <107056@nixpkgs.nixlore.dev>
+References: <107056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056/commits/9e88aadbb4e215af141c4ea98a97c2d2a6a7cbd3
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Interactive Data Language (IDL) is an array-oriented programming language and commercial software similar to MATLAB, and GNU Data Language (GDL) is a free and open source implementation of IDL.
-
-Making this program available in nixpkgs makes the IDL/GDL runnable on NixOS and other supported platforms, and may benefit researchers and students in the realm of astronomy and atmospheric science. (It is [hard to install IDL on NixOS](https://discourse.nixos.org/t/how-to-install-idl-interactive-data-language-on-nixos/8448) )
-
-This package depends on overridden `plplot` in order to have PlPlot drivers.
-
-Status of Darwin support:
-*   Though efforts are made to support Darwin (by choosing MPICH instead of OpenMPI, making libfabric and udunits build on Darwin, etc.), the built are still blocked by some dependencies.
-*   The current issue is the `plplot` with `wxmac` backend (driver) failing to find `<Carbon/Carbon.h>`, which would be solved by injecting `graphite2` somewhere. (See [the issue comment](https://github.com/NixOS/nixpkgs/pull/107056#issuecomment-927172738))
-*   As soon as the dependency issues get solved (by other PRs), this package should build. Please file an issue or another PR if it doesn't.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after) (1247605984)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107056
-base-commit: 9aeeb7574fb784eaf6395f4400705b5f619e6cc3
+ pkgs/development/libraries/plplot/default.nix | 29 +++++++++++++++++--
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 2 files changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/plplot/default.nix b/pkgs/development/libraries/plplot/default.nix
+index 05f12d0148be..a4a554eea6ee 100644
+--- a/pkgs/development/libraries/plplot/default.nix
++++ b/pkgs/development/libraries/plplot/default.nix
+@@ -1,6 +1,16 @@
+-{ lib, stdenv, fetchurl, cmake }:
++{ lib
++, stdenv
++, fetchurl
++, cmake
++, enableWX ? false
++, wxGTK31, wxmac
++, enableXWin ? false
++, libX11
++}:
+ 
+-stdenv.mkDerivation rec {
++let
++  wxWidgets = (if stdenv.isDarwin then wxmac else wxGTK31);
++in stdenv.mkDerivation rec {
+   pname   = "plplot";
+   version = "5.15.0";
+ 
+@@ -11,6 +21,21 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = [
++  ]
++  ++ lib.optional enableWX wxWidgets
++  ++ lib.optional enableXWin libX11
++  ;
++
++  passthru = {
++    inherit
++      enableWX
++      wxWidgets
++      enableXWin
++      libX11
++    ;
++  };
++
+   cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" "-DBUILD_TEST=ON" ];
+ 
+   doCheck = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9933bfc4af47..9728ae4ce92d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5900,7 +5900,9 @@ with pkgs;
+ 
+   pixz = callPackage ../tools/compression/pixz { };
+ 
+-  plplot = callPackage ../development/libraries/plplot { };
++  plplot = callPackage ../development/libraries/plplot {
++    inherit (xorg) libX11;
++  };
+ 
+   pxattr = callPackage ../tools/archivers/pxattr { };
+ 
