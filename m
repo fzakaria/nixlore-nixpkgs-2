@@ -1,33 +1,39 @@
-From: "mpoquet" <mpoquet@users.noreply.github.com>
+From: "Millian Poquet" <millian.poquet@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simgrid: 3.25 -> 3.26
-Date: Wed, 16 Dec 2020 18:26:20 +0000
-Message-ID: <107049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simgrid: 3.25 -> 3.26
+Date: Wed, 16 Dec 2020 18:26:21 +0000
+Message-ID: <107049.patch.ee0c28b34365@nixpkgs.nixlore.dev>
+In-Reply-To: <107049@nixpkgs.nixlore.dev>
+References: <107049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107049/commits/ee0c28b34365eb82776c5dd0185bed3f8e837eed
 X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix and update the SimGrid package in nixpkgs.
-SimGrid-3.26 has been released today to fix CMake-related build issues — CMake-3.19 introduced some breaking changes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107049
-base-commit: 84bc4d25fed2ddb561812bdba912011f7825360e
+ pkgs/applications/science/misc/simgrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
+index 0ba1cd0d2faf..11d73095834f 100644
+--- a/pkgs/applications/science/misc/simgrid/default.nix
++++ b/pkgs/applications/science/misc/simgrid/default.nix
+@@ -18,14 +18,14 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "simgrid";
+-  version = "3.25";
++  version = "3.26";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "019fgryfwpcrkv1f3271v7qxk0mfw2w990vgnk1cqhmr9i1f17gs";
++    sha256 = "0kwiggdjqjhjvmwb1m7hb9clvm3xz948fy5ia67dif2pakwad754";
+   };
+ 
+   nativeBuildInputs = [ cmake perl python3 boost valgrind ]
