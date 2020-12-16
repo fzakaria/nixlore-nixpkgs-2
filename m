@@ -1,26 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: lego run when account is missing
-Date: Wed, 16 Dec 2020 13:54:34 +0000
-Message-ID: <101482.rc544315787@nixpkgs.nixlore.dev>
-In-Reply-To: <101482.rc511532915@nixpkgs.nixlore.dev>
-References: <101482@nixpkgs.nixlore.dev> <101482.rc511532915@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 82 and firefox-bin 82 do not run under Wayland when LTO is enabled
+Date: Wed, 16 Dec 2020 16:32:29 +0000
+Message-ID: <101429.closed.1608136349@nixpkgs.nixlore.dev>
+In-Reply-To: <101429@nixpkgs.nixlore.dev>
+References: <101429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101482#discussion_r544315787
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101429
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -104,7 +104,12 @@ let
->      mkHash = with builtins; val: substring 0 20 (hashString "sha256" val);
->      certDir = mkHash hashData;
->      domainHash = mkHash "${concatStringsSep " " extraDomains} ${data.domain}";
-> -    othersHash = mkHash "${toString acmeServer} ${data.keyType}";
-> +    othersHash = mkHash (
-> +      "${toString acmeServer} ${data.keyType}"
-> +      + (
-> +        optionalString (versionOlder "20.09" config.system.stateVersion) data.email
-
-@m1cr0man any opinions on that?
+Closed.
