@@ -1,28 +1,29 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam-run: can't use MIT shared memory
-Date: Wed, 16 Dec 2020 10:31:49 +0000
-Message-ID: <104412.c746058150@nixpkgs.nixlore.dev>
-In-Reply-To: <104412@nixpkgs.nixlore.dev>
-References: <104412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-resurrect: init at 1.4.3
+Date: Wed, 16 Dec 2020 19:50:08 +0000
+Message-ID: <104324.rc544578222@nixpkgs.nixlore.dev>
+In-Reply-To: <104324.rc530057710@nixpkgs.nixlore.dev>
+References: <104324@nixpkgs.nixlore.dev> <104324.rc530057710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104412#issuecomment-746058150
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104324#discussion_r544578222
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the bug is still reproducible with `069f183f16c`. So there is a folder `/dev/shm` but this folder is empty. It also turns out that this folder is also empty in the host system:
+> diff --git a/pkgs/applications/window-managers/i3/i3-resurrect.nix b/pkgs/applications/window-managers/i3/i3-resurrect.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0h181frdwpqfj9agw43qgicdvzv1i7xwky0vs0ksd8h18qxqp4hr";
+> +  };
+> +
+> +  propagatedBuildInputs = [ click psutil xprop natsort i3ipc xdotool importlib-metadata ];
+> +  doCheck = false;
 
-```
-$ ls -al /dev/shm
-total 0
-drwxrwxrwt  2 root root   40 déc.  16 11:30 .
-drwxr-xr-x 21 root root 4140 déc.  16 11:28 ..
+I'm not sure why it fails if there is `$HOME` is unwriteable, but you can put a simple comment as `# no tests`. But, it's fairly common on python packages in NixOS to put this:
 
-$ steam-run bash
-bash-4.4$ ls -al /dev/shm
-total 0
-drwxrwxrwt  2 nobody nogroup   40 déc.  16 11:30 .
-drwxr-xr-x 21 nobody nogroup 4140 déc.  16 11:28 ..
-```
+https://github.com/NixOS/nixpkgs/blob/644a7468b4a2a6b85f157b68986ea98f4d078760/doc/languages-frameworks/python.section.md#L635-L655
