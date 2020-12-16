@@ -1,17 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode, vscodium: 1.51.1 -> 1.52.1 & add aarch64-linux, armv7l-linux builds
-Date: Wed, 16 Dec 2020 20:37:57 +0000
-Message-ID: <107052.c746976129@nixpkgs.nixlore.dev>
-In-Reply-To: <107052@nixpkgs.nixlore.dev>
-References: <107052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud20: 20.0.3 -> 20.0.4
+Date: Wed, 16 Dec 2020 20:38:13 +0000
+Message-ID: <107019.c746976556@nixpkgs.nixlore.dev>
+In-Reply-To: <107019@nixpkgs.nixlore.dev>
+References: <107019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107052#issuecomment-746976129
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107019#issuecomment-746976556
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patchelf issue is known, https://github.com/NixOS/nixpkgs/pull/106830. 
-
-Don't have an arm device with a display so cannot test.
+Ported to stable as 1e416d34e83aaf2e991deafe1277200c07a2fb77.
