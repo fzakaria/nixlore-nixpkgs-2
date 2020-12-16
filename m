@@ -1,15 +1,25 @@
-From: "tasmo" <tasmo@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunvox: 1.9.5d -> 1.9.6c
-Date: Wed, 16 Dec 2020 10:38:42 +0000
-Message-ID: <107018.closed.1608115122@nixpkgs.nixlore.dev>
-In-Reply-To: <107018@nixpkgs.nixlore.dev>
-References: <107018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
+Date: Wed, 16 Dec 2020 10:40:28 +0000
+Message-ID: <107013.rc544192159@nixpkgs.nixlore.dev>
+In-Reply-To: <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
+References: <107013@nixpkgs.nixlore.dev> <107013.patch.34c8fae43997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107018
-X-GitHub-Login: tasmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#discussion_r544192159
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -7,15 +7,17 @@
+>  # Allow passing in bootstrap files directly so we can test the stdenv bootstrap process when changing the bootstrap tools
+>  , bootstrapFiles ? let
+>    fetch = { file, sha256, executable ? true }: import <nix/fetchurl.nix> {
+> -    url = "http://tarballs.nixos.org/stdenv-darwin/x86_64/5ab5783e4f46c373c6de84deac9ad59b608bb2e6/${file}";
+> +    # These were copied from https://hydra.nixos.org/build/132673674
+> +    # TODO: replace with nixos tarballs mirror
+> +    url = "https://s3.ap-northeast-1.amazonaws.com/nix-misc.cons.org.nz/stdenv-darwin/x64_64/3b85d7d54f083f46cf06eddcd7694a9078ad13d3/${file}";
+
+What changed since the last build that's needed for bootstrapping? I would update this a final time once everything has stabilised instead if it's not required now.
