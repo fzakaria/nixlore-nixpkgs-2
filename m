@@ -1,27 +1,15 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Wed, 16 Dec 2020 11:48:33 +0000
-Message-ID: <105709.rc544234768@nixpkgs.nixlore.dev>
-In-Reply-To: <105709.rc544009796@nixpkgs.nixlore.dev>
-References: <105709@nixpkgs.nixlore.dev> <105709.rc544009796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea: 1.12.6 -> 1.13.0
+Date: Wed, 16 Dec 2020 12:38:01 +0000
+Message-ID: <105698.c746227352@nixpkgs.nixlore.dev>
+In-Reply-To: <105698@nixpkgs.nixlore.dev>
+References: <105698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r544234768
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105698#issuecomment-746227352
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/symbiflow-yosys/default.nix b/pkgs/development/compilers/symbiflow-yosys/default.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  nativeBuildInputs = [ pkgconfig protobuf ];
-> +  buildInputs = [ tcl readline libffi python3 bison flex protobuf zlib ];
-> +
-> +  cc = if stdenv.cc.isClang then "clang" else "gcc";
-> +  cxx = if stdenv.cc.isClang then "clang++" else "g++";
-> +
-> +  makeFlags = [
-> +    "LD=${cxx}"
-
-done
+Yes and no. Yes, because security fixes. No, because upstream (and I guess us?) don't do a good enough job of explaining that `gitea` has no stable version. `gitea` major version updates can (and sometimes do) break your setup. Ideally I would keep the NixOS module on our `stable` branch, but remove the package and only have it in `master`... but that isn't how our repos work. So yes, we should port this to stable.
