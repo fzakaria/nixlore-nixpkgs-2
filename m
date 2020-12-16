@@ -1,31 +1,67 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boops: init at 1.2.0
-Date: Wed, 16 Dec 2020 21:52:44 +0000
-Message-ID: <107063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boops: init at 1.2.0
+Date: Wed, 16 Dec 2020 21:52:45 +0000
+Message-ID: <107063.patch.a82d40508197@nixpkgs.nixlore.dev>
+In-Reply-To: <107063@nixpkgs.nixlore.dev>
+References: <107063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107063/commits/a82d4050819794ba652f928f9b11751f30ed400b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107063
-base-commit: b83e5b85bd373bafb292f56b3869799ebef90ba8
+ pkgs/applications/audio/boops/default.nix | 28 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/audio/boops/default.nix
+
+diff --git a/pkgs/applications/audio/boops/default.nix b/pkgs/applications/audio/boops/default.nix
+new file mode 100644
+index 000000000000..6f0133a357e8
+--- /dev/null
++++ b/pkgs/applications/audio/boops/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, xorg, cairo, lv2, libsndfile, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  pname = "BOops";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "sjaehn";
++    repo = pname;
++    rev = version;
++    sha256 = "0mhb0x1rdf1bcqnralg12mdpd7ihzv8ifzp9xv5c2ybcsjx4d9ad";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++    xorg.libX11 cairo lv2 libsndfile
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/sjaehn/BOops";
++    description = "Sound glitch effect sequencer LV2 plugin";
++    maintainers = [ maintainers.magnetophon ];
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3925a3a4154e..dc692d370181 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20554,6 +20554,8 @@ in
+ 
+   bonzomatic = callPackage ../applications/editors/bonzomatic { };
+ 
++  boops = callPackage ../applications/audio/boops { };
++
+   brackets = callPackage ../applications/editors/brackets { gconf = gnome2.GConf; };
+ 
+   brave = callPackage ../applications/networking/browsers/brave { };
