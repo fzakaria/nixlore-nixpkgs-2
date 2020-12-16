@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 2.5.2 -> 2.5.4
-Date: Wed, 16 Dec 2020 11:44:26 +0000
-Message-ID: <107022.patch.3ae43db54941@nixpkgs.nixlore.dev>
-In-Reply-To: <107022@nixpkgs.nixlore.dev>
-References: <107022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] DocBook -> CommonMark
+Date: Wed, 16 Dec 2020 11:49:08 +0000
+Message-ID: <106845.rc544235091@nixpkgs.nixlore.dev>
+In-Reply-To: <106845.rc543650832@nixpkgs.nixlore.dev>
+References: <106845@nixpkgs.nixlore.dev> <106845.rc543650832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107022/commits/3ae43db54941edeb26979669174c30b5966121d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106845#discussion_r544235091
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/builders/trivial-builders.section.md b/doc/builders/trivial-builders.section.md
+> @@ -0,0 +1,53 @@
+> +# Trivial builders {#sec-trivial-builders}
 
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index fb6f59d0ded7..428a76ea6177 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -12,13 +12,13 @@ let
-   ;
- in pythonPackages.buildPythonApplication rec {
-   pname = "picard";
--  version = "2.5.2";
-+  version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = pname;
-     rev = "release-${version}";
--    sha256 = "193pk6fhrqar2ra8krj6xdd7sm5qfw0p708iazzwk4b8c8g0q72j";
-+    sha256 = "11kx4wwl6d2yy0kijcsda0kz2494a7cywp3mzvbga1hcz78f2xv6";
-   };
- 
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
+That recommendation is incorrect. It is a result of using a template for creating issues.
+
+In the original XML file, you can clearly see that `chapter` is the root element. Changing it to `section` will not work since the document is included in place where `chapter`s are expected (DocBook requires strict [`book`](https://tdg.docbook.org/tdg/5.2/book.html) [→ [`part`](https://tdg.docbook.org/tdg/5.2/part.html)] → [`chapter`](https://tdg.docbook.org/tdg/5.2/chapter.html) [→ [`section`](https://tdg.docbook.org/tdg/5.2/section.html)] hierarchy).
