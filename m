@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "yoctocell" <yoctocell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terminal-typeracer: init at 2.0.2
-Date: Wed, 16 Dec 2020 14:00:16 +0000
-Message-ID: <93697.rc544319988@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2020 16:18:22 +0000
+Message-ID: <93697.rc544432508@nixpkgs.nixlore.dev>
 In-Reply-To: <93697.rc544319828@nixpkgs.nixlore.dev>
 References: <93697@nixpkgs.nixlore.dev> <93697.rc544319828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697#discussion_r544319988
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697#discussion_r544432508
+X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ yoctocell ];
 > +    platforms = platforms.x86_64;
 
-Or even all now that darwin works?
+I am not sure if it works on aarch64.
