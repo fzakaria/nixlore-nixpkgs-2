@@ -1,66 +1,65 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xrgears: init at 2020-04-15
-Date: Wed, 16 Dec 2020 05:33:54 +0000
-Message-ID: <107001.patch.827e513d2f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libsurvive: init at 0.3
+Date: Wed, 16 Dec 2020 05:33:55 +0000
+Message-ID: <107001.patch.d2304b6726fa@nixpkgs.nixlore.dev>
 In-Reply-To: <107001@nixpkgs.nixlore.dev>
 References: <107001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107001/commits/827e513d2f24896cc95937a64c3ab6942cb4c40b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107001/commits/d2304b6726faa3e621d5e5852ba9a05d2bf9e1fb
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/graphics/xrgears/default.nix | 27 +++++++++++++++++++
+ .../libraries/libsurvive/default.nix          | 26 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/graphics/xrgears/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/libsurvive/default.nix
 
-diff --git a/pkgs/applications/graphics/xrgears/default.nix b/pkgs/applications/graphics/xrgears/default.nix
+diff --git a/pkgs/development/libraries/libsurvive/default.nix b/pkgs/development/libraries/libsurvive/default.nix
 new file mode 100644
-index 000000000000..d88c48421b6d
+index 000000000000..dcc1b3544ca4
 --- /dev/null
-+++ b/pkgs/applications/graphics/xrgears/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitLab, meson, ninja, pkgconfig, xxd, glslang, vulkan-loader
-+, vulkan-headers, openxr-loader, glm }:
++++ b/pkgs/development/libraries/libsurvive/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, cmake, libusb1, openblas, zlib }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "xrgears";
-+  version = "2020-04-15";
++  pname = "libsurvive";
++  version = "0.3";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "monado";
-+    repo = "demos/xrgears";
-+    rev = "d0bee35fbf8f181e8313f1ead13d88c4fb85c154";
-+    sha256 = "1k0k8dkclyiav99kf0933kyd2ymz3hs1p0ap2wbciq9s62jgz29i";
++  src = fetchFromGitHub {
++    owner = "cntools";
++    repo = "libsurvive";
++    rev = "v${version}";
++    sha256 = "0m21fnq8pfw2pcvqfgjws531zmalda423q9i65v4qzm8sdb54hl4";
 +  };
 +
-+  nativeBuildInputs = [ meson ninja pkgconfig xxd glslang ];
++  nativeBuildInputs = [ cmake ];
 +
-+  buildInputs = [ vulkan-headers vulkan-loader openxr-loader glm ];
++  buildInputs = [ libusb1 openblas zlib ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://gitlab.freedesktop.org/monado/demos/xrgears";
-+    description = "An OpenXR example using Vulkan for rendering";
++    homepage = "https://github.com/cntools/libsurvive";
++    description = "An open source Lighthouse Tracking System";
 +    platforms = platforms.linux;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ expipiplus1 ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed1f7b275dc1..0613d918b65f 100644
+index 0613d918b65f..89f4582c1e99 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25459,6 +25459,8 @@ in
+@@ -5553,6 +5553,8 @@ in
  
-   xrestop = callPackage ../tools/X11/xrestop { };
+   libspf2 = callPackage ../development/libraries/libspf2 { };
  
-+  xrgears = callPackage ../applications/graphics/xrgears { };
++  libsurvive = callPackage ../development/libraries/libsurvive { };
 +
-   xsd = callPackage ../development/libraries/xsd { };
+   libsrs2 = callPackage ../development/libraries/libsrs2 { };
  
-   xscope = callPackage ../applications/misc/xscope { };
+   libtermkey = callPackage ../development/libraries/libtermkey { };
