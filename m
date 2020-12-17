@@ -1,40 +1,50 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] kitty: 0.19.2 -> 0.19.3
-Date: Thu, 17 Dec 2020 06:53:40 +0000
-Message-ID: <107087.patch.0c0a1a9a6d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] lein: 2.9.1 -> 2.9.5
+Date: Thu, 17 Dec 2020 06:53:41 +0000
+Message-ID: <107087.patch.4078999dc997@nixpkgs.nixlore.dev>
 In-Reply-To: <107087@nixpkgs.nixlore.dev>
 References: <107087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/0c0a1a9a6d1128453d66b61b9d98ca1d5ed7df0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/4078999dc99789f20b8e97e2781bab7222e7ff41
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/kitty/releases/tag/v0.19.3
 ---
- pkgs/applications/terminal-emulators/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/tools/build-managers/leiningen/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index b6a93aefb594..2fa03a97e8bc 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -21,14 +21,14 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.19.2";
-+  version = "0.19.3";
-   format = "other";
+diff --git a/pkgs/development/tools/build-managers/leiningen/default.nix b/pkgs/development/tools/build-managers/leiningen/default.nix
+index 713f499ce2b2..f1445970f6a7 100644
+--- a/pkgs/development/tools/build-managers/leiningen/default.nix
++++ b/pkgs/development/tools/build-managers/leiningen/default.nix
+@@ -3,17 +3,17 @@
  
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "06mlrc283k5f75y36fmmaxnj29jfc1s8vaykjph6a86m1gcl5wgi";
-+    sha256 = "0r49bybqy6c0n1lz6yc85py80wb40w757m60f5rszjf200wnyl6s";
+ stdenv.mkDerivation rec {
+   pname = "leiningen";
+-  version = "2.9.1";
++  version = "2.9.5";
+ 
+   src = fetchurl {
+     url = "https://raw.github.com/technomancy/leiningen/${version}/bin/lein-pkg";
+-    sha256 = "1h0gpzpr7xk6hvmrrq41bcp2k9aai348baf8ad9bxvci01n4zb12";
++    sha256 = "12kv3286a2vkm3qpm2msiks87mkspxddgl7bwiacdias9dfda09n";
    };
  
-   buildInputs = [
+   jarsrc = fetchurl {
+     # NOTE: This is actually a .jar, Github has issues
+     url = "https://github.com/technomancy/leiningen/releases/download/${version}/${pname}-${version}-standalone.zip";
+-    sha256 = "1y2mva5s2w2szzn1b9rhz0dvkffls4ravii677ybcf2w9wd86z7a";
++    sha256 = "1shyvg1471sc3bv4h3ax51626xw8a8w05f43bny6gmp8pyc0qjfz";
+   };
+ 
+   JARNAME = "${pname}-${version}-standalone.jar";
+@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
+     description = "Project automation for Clojure";
+     license = stdenv.lib.licenses.epl10;
+     platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
++    maintainers = with stdenv.lib.maintainers; [ thiagokokada ];
+   };
+ }
