@@ -1,32 +1,33 @@
-From: "lrworth" <lrworth@users.noreply.github.com>
+From: "Luke Worth" <luke.worth@bellroy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unused: init at 0.2.1
-Date: Thu, 17 Dec 2020 01:25:35 +0000
-Message-ID: <107077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer-list: add lrworth
+Date: Thu, 17 Dec 2020 01:25:36 +0000
+Message-ID: <107077.patch.4e7756e6f629@nixpkgs.nixlore.dev>
+In-Reply-To: <107077@nixpkgs.nixlore.dev>
+References: <107077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077/commits/4e7756e6f6293c41ee1dc2e9852fd152233e2378
 X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the `unused` tool.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107077
-base-commit: af5b6f9ffdb8fd89776b110cfcd145932a2a8439
+ maintainers/maintainer-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b6d16311a817..1c6d59af13e9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5228,6 +5228,10 @@
+     githubId = 10626;
+     name = "Andreas Wagner";
+   };
++  lrworth = {
++    email = "luke@worth.id.au";
++    name = "Luke Worth";
++  };
+   lschuermann = {
+     email = "leon.git@is.currently.online";
+     github = "lschuermann";
