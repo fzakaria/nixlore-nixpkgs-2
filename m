@@ -1,15 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: nomad-0.12.7: 1 advisory [6.5]
-Date: Thu, 17 Dec 2020 12:43:45 +0000
-Message-ID: <106216.closed.1608209025@nixpkgs.nixlore.dev>
-In-Reply-To: <106216@nixpkgs.nixlore.dev>
-References: <106216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [20.09] nomad: 0.11.4 -> 0.11.8, 0.12.2 -> 0.12.9
+Date: Thu, 17 Dec 2020 12:44:14 +0000
+Message-ID: <106416.c747417259@nixpkgs.nixlore.dev>
+In-Reply-To: <106416@nixpkgs.nixlore.dev>
+References: <106416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106216
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106416#issuecomment-747417259
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Would probably be worth it to include bumps from #106827 too.
