@@ -1,19 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: fix missing icon issue
-Date: Thu, 17 Dec 2020 22:01:09 +0000
-Message-ID: <107016.c747728219@nixpkgs.nixlore.dev>
-In-Reply-To: <107016@nixpkgs.nixlore.dev>
-References: <107016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
+Date: Thu, 17 Dec 2020 22:03:34 +0000
+Message-ID: <106846.rc545432608@nixpkgs.nixlore.dev>
+In-Reply-To: <106846.rc544038001@nixpkgs.nixlore.dev>
+References: <106846@nixpkgs.nixlore.dev> <106846.rc544038001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107016#issuecomment-747728219
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r545432608
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the icon of thunderbird was not showing up in the systray
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -188,7 +188,8 @@ let
+>        postInstall = (optionalString installsFirmware ''
+>          mkdir -p $out/lib/firmware
+>        '') + (if (platform ? kernelDTB && platform.kernelDTB) then ''
+> -        make $makeFlags "''${makeFlagsArray[@]}" dtbs dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs INSTALL_DTBS_PATH=$out/dtbs
+> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs_install INSTALL_DTBS_PATH=$out/dtbs
 
-@tobiasBora How do you get Thunderbird to show up in the systay? In other words, how does one test this change?
-
-Don't you need a plugin to get a Thunderbird systray on Linux as described on http://kb.mozillazine.org/Minimize_to_system_tray_%28Thunderbird%29?
+I suspect it's a WONTFIX, installing the image or modules with the same make invocation as building them will fail in the same way AFAIK.
