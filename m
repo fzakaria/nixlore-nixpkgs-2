@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.unique: Switch from recursive function to using a fold
-Date: Thu, 17 Dec 2020 15:11:01 +0000
-Message-ID: <104744.c747497323@nixpkgs.nixlore.dev>
-In-Reply-To: <104744@nixpkgs.nixlore.dev>
-References: <104744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: Use lib.unique for uniqueness checks
+Date: Thu, 17 Dec 2020 15:11:02 +0000
+Message-ID: <104773.c747497335@nixpkgs.nixlore.dev>
+In-Reply-To: <104773@nixpkgs.nixlore.dev>
+References: <104773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104744#issuecomment-747497323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104773#issuecomment-747497335
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
