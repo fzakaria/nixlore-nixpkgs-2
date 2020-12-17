@@ -1,32 +1,58 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archivy: 0.9.3 -> 1.0.0
-Date: Thu, 17 Dec 2020 17:11:35 +0000
-Message-ID: <107106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archivy: 0.9.3 -> 1.0.0
+Date: Thu, 17 Dec 2020 17:11:36 +0000
+Message-ID: <107106.patch.63e7deea52cc@nixpkgs.nixlore.dev>
+In-Reply-To: <107106@nixpkgs.nixlore.dev>
+References: <107106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107106/commits/63e7deea52cce41d866a90023c34c2a54dba6521
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-updated deps
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107106
-base-commit: f612584976b473a318282931529cc30fced8a33c
+ pkgs/applications/misc/archivy/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
+index 4fa3d5cf4199..878a9f4e97e0 100644
+--- a/pkgs/applications/misc/archivy/default.nix
++++ b/pkgs/applications/misc/archivy/default.nix
+@@ -1,15 +1,15 @@
+ { lib, python3, fetchPypi, appdirs, attrs, requests,
+ beautifulsoup4, click-plugins, elasticsearch, flask_login, flask_wtf,
+ pypandoc, python-dotenv, python-frontmatter, tinydb, validators,
+-watchdog, wtforms }:
++watchdog, wtforms, html2text, flask-compress }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "archivy";
+-  version = "0.9.3";
++  version = "1.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b6ff08a9ecd0a929663c36c73844ac5cb4dc847e69aae639a450c64d4320a506";
++    sha256 = "FDyUfahjv4zqOVFr0nRhcgxr7mskFP1W/PlhZWx/6E8=";
+   };
+ 
+   # Relax some dependencies
+@@ -23,7 +23,6 @@ python3.pkgs.buildPythonApplication rec {
+       --replace 'python_frontmatter == 0.5.0' 'python_frontmatter' \
+       --replace 'requests ==' 'requests >=' \
+       --replace 'validators ==' 'validators >=' \
+-      --replace 'watchdog ==' 'watchdog >='
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -42,6 +41,8 @@ python3.pkgs.buildPythonApplication rec {
+     validators
+     watchdog
+     wtforms
++    html2text
++    flask-compress
+   ];
+ 
+   # __init__.py attempts to mkdir in read-only file system
