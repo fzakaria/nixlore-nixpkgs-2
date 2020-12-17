@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mailman module in NixOS requires postfix even though Mailman supports other MTAs
-Date: Mon, 14 Dec 2020 08:46:06 +0000
-Message-ID: <102641.closed.1607935566@nixpkgs.nixlore.dev>
-In-Reply-To: <102641@nixpkgs.nixlore.dev>
-References: <102641@nixpkgs.nixlore.dev>
+Subject: Re: Merge ungoogled-chromium back into the chromium expressions?
+Date: Thu, 17 Dec 2020 18:02:22 +0000
+Message-ID: <102965.closed.1608228142@nixpkgs.nixlore.dev>
+In-Reply-To: <102965@nixpkgs.nixlore.dev>
+References: <102965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102641
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102965
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
