@@ -1,18 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [20.09] nomad: 0.11.4 -> 0.11.8, 0.12.2 -> 0.12.9
-Date: Thu, 17 Dec 2020 17:58:36 +0000
-Message-ID: <106416.c747601243@nixpkgs.nixlore.dev>
-In-Reply-To: <106416@nixpkgs.nixlore.dev>
-References: <106416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
+Date: Thu, 17 Dec 2020 18:00:51 +0000
+Message-ID: <106074.c747602553@nixpkgs.nixlore.dev>
+In-Reply-To: <106074@nixpkgs.nixlore.dev>
+References: <106074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106416#issuecomment-747601243
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-747602553
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, but the last two commits made me realise that Nomad 0.11/0.12 was never pinned to go 1.14 in 20.09, see #96414.
-Not sure what's the feeling on backporting that change too.
-
-backported
+I tested here and it's working. It's not a bad solution, your solution allows to override the fonts. I think it would be better if AppImage exported all system fonts to the FHS, but I think it's not possible to do that today. My review is positive, congratulations.
