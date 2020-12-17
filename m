@@ -1,19 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdvlk-2020.Q4.6: Internal compiler error
-Date: Thu, 17 Dec 2020 12:06:15 +0000
-Message-ID: <107017.c747399940@nixpkgs.nixlore.dev>
-In-Reply-To: <107017@nixpkgs.nixlore.dev>
-References: <107017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.21.0.3711-b509cc236 -> 1.21.1.3795-ee64ab56f
+Date: Thu, 17 Dec 2020 12:10:24 +0000
+Message-ID: <107029.rc545041888@nixpkgs.nixlore.dev>
+In-Reply-To: <107029.rc545022384@nixpkgs.nixlore.dev>
+References: <107029@nixpkgs.nixlore.dev> <107029.rc545022384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107017#issuecomment-747399940
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107029#discussion_r545041888
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I was also confused by the derivation vs output hash thing :-S
+> diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
+> @@ -12,16 +12,16 @@
+> [...]
+>    src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
+>      url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
+> -    sha256 = "0nhxxfcds3byhbz8gsd9107diy182m33xbcc8jgi78hwfadyjj7h";
+> +    sha256 = "1k4ayb5jygi9g78703r1z4y4m0mp66m6jc72zj4zqk4xckzvjf4f";
+>    } else fetchurl {
+>      url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+> -    sha256 = "0izsmcc337paakz1nqfsr78s097sxyxy3kbs43qpzpx7w5wshynb";
+> +    sha256 = "0qfc5k9sgi465pgrhv8nbm5p7s4wdpaljj54m2i7hfydva8ws8ci";
 
-Overheating / faulty memory can of course be an issue in general, but I've been regularly building Chromium (because I have an overlay for one of its dependencies) and that is also a quite hefty build that has never caused any problems for me (Ryzen 2700X + 32GB RAM).
-
-Unless other people run into this, should I just close the issue as it is probably on my end somehow?
+Oh I see, my override is still using the rpm which obviously has different content.
