@@ -1,36 +1,39 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] awscli: 1.18.199 -> 1.18.200
-Date: Thu, 17 Dec 2020 06:53:56 +0000
-Message-ID: <107087.patch.b4c59d6ab1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] linux: 5.10.1 -> 5.10.2
+Date: Thu, 17 Dec 2020 06:53:57 +0000
+Message-ID: <107087.patch.9dc0ab949b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <107087@nixpkgs.nixlore.dev>
 References: <107087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/b4c59d6ab1e6de8aae112fa8020eb9b1216ec711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/9dc0ab949b7e5310582d2b7204205ed43b40907d
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index edac64308c16..98bafb1ac9c7 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -28,11 +28,11 @@ let
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index db7ff9c912a5..411a88d92934 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- in with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.18.199"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.18.200"; # N.B: if you change this, change botocore to a matching version too
+ buildLinux (args // rec {
+-  version = "5.10.1";
++  version = "5.10.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "09ncnglxy3ph0i4zh93cxgwsxy3hgsy6pvnln1845p2nwvjsw434";
-+    sha256 = "sha256-UgG9fY7WqHMHpJYXQ7VEkiv9htcqP36OVXlE95eWsZg=";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0p2fl7kl4ckphq17xir7n7vgrzlhbdqmyd2yyp4yilwvih9625pd";
++    sha256 = "18l1ywp99inm90434fm74w8rjfl4yl974kfcpizg2sp2p8xf311v";
    };
- 
-   postPatch = ''
+ } // (args.argsOverride or {}))
