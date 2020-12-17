@@ -1,17 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "pnelson" <pnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad: bump to 0.11.8, 0.12.9
-Date: Thu, 17 Dec 2020 12:34:35 +0000
-Message-ID: <106827.r554562003@nixpkgs.nixlore.dev>
-In-Reply-To: <106827@nixpkgs.nixlore.dev>
-References: <106827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextdns: add package override option
+Date: Thu, 17 Dec 2020 12:34:54 +0000
+Message-ID: <107005.c747413122@nixpkgs.nixlore.dev>
+In-Reply-To: <107005@nixpkgs.nixlore.dev>
+References: <107005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106827#pullrequestreview-554562003
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107005#issuecomment-747413122
+X-GitHub-Login: pnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+Thanks! That's not the case here. We can revisit this if multiple variants arise. Overlays are probably the better option.
