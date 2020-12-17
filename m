@@ -1,15 +1,27 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xournalpp:_1.0.19_=E2=86=92_1.0.20?=
-Date: Thu, 17 Dec 2020 21:57:57 +0000
-Message-ID: <107115.merged.1608242277@nixpkgs.nixlore.dev>
-In-Reply-To: <107115@nixpkgs.nixlore.dev>
-References: <107115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvimpager: init at 0.9
+Date: Thu, 17 Dec 2020 22:13:49 +0000
+Message-ID: <107057.rc545437866@nixpkgs.nixlore.dev>
+In-Reply-To: <107057.rc545047339@nixpkgs.nixlore.dev>
+References: <107057@nixpkgs.nixlore.dev> <107057.rc545047339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107057#discussion_r545437866
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe8f5586d5955dca0207d76b1514fba8efb257aa.
+> diff --git a/pkgs/tools/misc/nvimpager/default.nix b/pkgs/tools/misc/nvimpager/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1xy5387szfw0bp8dr7d4z33wd4xva7q219rvz8gc0vvv1vsy73va";
+> +  };
+> +
+> +  buildInputs = with pkgs; [
+> +    ncurses # for tput
+> +    neovim
+
+I don't think that's necessary: we don't even compile something here so rebuilds are cheap.
