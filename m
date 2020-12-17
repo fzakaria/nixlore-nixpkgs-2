@@ -1,20 +1,24 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
-Date: Thu, 17 Dec 2020 18:18:28 +0000
-Message-ID: <106454.rc545302612@nixpkgs.nixlore.dev>
-In-Reply-To: <106454.rc545051779@nixpkgs.nixlore.dev>
-References: <106454@nixpkgs.nixlore.dev> <106454.rc545051779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/uwsgi: run with capabilities instead of root
+Date: Thu, 17 Dec 2020 18:30:58 +0000
+Message-ID: <106082.rc545310735@nixpkgs.nixlore.dev>
+In-Reply-To: <106082.rc541838301@nixpkgs.nixlore.dev>
+References: <106082@nixpkgs.nixlore.dev> <106082.rc541838301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#discussion_r545302612
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106082#discussion_r545310735
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nomad/generic.nix b/pkgs/applications/networking/cluster/nomad/generic.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub, version, sha256 }:
-> +{ stdenv , buildGoPackage , fetchFromGitHub , version , sha256 }:
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -168,6 +168,25 @@
+>        <literal>/var/lib/powerdns</literal> to <literal>/run/pdns</literal>.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      The uWSGI server is now built with POSIX capabilities. As a consequence,
 
-Whoops, thanks!
+ping
