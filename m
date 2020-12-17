@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdvlk-2020.Q4.6: Internal compiler error
-Date: Thu, 17 Dec 2020 10:30:38 +0000
-Message-ID: <107017.c747353887@nixpkgs.nixlore.dev>
-In-Reply-To: <107017@nixpkgs.nixlore.dev>
-References: <107017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: add nvim-scrollview
+Date: Thu, 17 Dec 2020 10:34:46 +0000
+Message-ID: <106833.c747356156@nixpkgs.nixlore.dev>
+In-Reply-To: <106833@nixpkgs.nixlore.dev>
+References: <106833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107017#issuecomment-747353887
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106833#issuecomment-747356156
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand - this diffs the same file with itself
+superceded by #106281
