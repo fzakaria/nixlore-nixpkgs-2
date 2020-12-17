@@ -1,15 +1,24 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdvlk-2020.Q4.6: Internal compiler error
-Date: Thu, 17 Dec 2020 10:59:22 +0000
-Message-ID: <107017.c747368543@nixpkgs.nixlore.dev>
-In-Reply-To: <107017@nixpkgs.nixlore.dev>
-References: <107017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
+Date: Thu, 17 Dec 2020 11:06:48 +0000
+Message-ID: <106846.rc545003857@nixpkgs.nixlore.dev>
+In-Reply-To: <106846.rc544038001@nixpkgs.nixlore.dev>
+References: <106846@nixpkgs.nixlore.dev> <106846.rc544038001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107017#issuecomment-747368543
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r545003857
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right, I’m always confused that the derivation hash is not the same as the output hash, so I thought they were different.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -188,7 +188,8 @@ let
+>        postInstall = (optionalString installsFirmware ''
+>          mkdir -p $out/lib/firmware
+>        '') + (if (platform ? kernelDTB && platform.kernelDTB) then ''
+> -        make $makeFlags "''${makeFlagsArray[@]}" dtbs dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs INSTALL_DTBS_PATH=$out/dtbs
+> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+
+Since the dependencies aren't specified well, it will otherwise try to install dtbs before having built them, causing the build to fail.
