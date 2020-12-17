@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ndarwincorn" <ndarwincorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: cassandra-3.11.4: 1 advisory [5.9]
-Date: Thu, 10 Dec 2020 13:24:05 +0000
-Message-ID: <99745.closed.1607606645@nixpkgs.nixlore.dev>
-In-Reply-To: <99745@nixpkgs.nixlore.dev>
-References: <99745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cdktf-cli: init at 0.0.19
+Date: Thu, 17 Dec 2020 17:27:37 +0000
+Message-ID: <99602.c747583876@nixpkgs.nixlore.dev>
+In-Reply-To: <99602@nixpkgs.nixlore.dev>
+References: <99602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99745
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99602#issuecomment-747583876
+X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 - rebased, I'll ping you on irc for this as well
