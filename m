@@ -1,27 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-resurrect: init at 1.4.3
-Date: Wed, 16 Dec 2020 21:40:03 +0000
-Message-ID: <104324.rc544642135@nixpkgs.nixlore.dev>
-In-Reply-To: <104324.rc530057710@nixpkgs.nixlore.dev>
-References: <104324@nixpkgs.nixlore.dev> <104324.rc530057710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sqlite-utils: depend on sqlite-fts4
+Date: Thu, 17 Dec 2020 01:08:53 +0000
+Message-ID: <104253.c747138758@nixpkgs.nixlore.dev>
+In-Reply-To: <104253@nixpkgs.nixlore.dev>
+References: <104253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104324#discussion_r544642135
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253#issuecomment-747138758
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/i3-resurrect.nix b/pkgs/applications/window-managers/i3/i3-resurrect.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0h181frdwpqfj9agw43qgicdvzv1i7xwky0vs0ksd8h18qxqp4hr";
-> +  };
-> +
-> +  propagatedBuildInputs = [ click psutil xprop natsort i3ipc xdotool importlib-metadata ];
-> +  doCheck = false;
+I've run your example and I can confirm that this is working. Should we merge this now or wait for an upstream to fix the failing test? I'll leave this decision to whoever will be assigned to merge this, since I'm not yet well-versed in Nixpkgs policies, but if I were to decide, I'd err on the side of merging, as the functionality seems to be working as intended (as far as demonstrated by the remaining enabled tests and the manual test case described here).
 
-OK, I added a comment.
+/status needs_merger
