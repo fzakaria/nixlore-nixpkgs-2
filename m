@@ -1,40 +1,59 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] thunderbird: Add gpg/gpgme dependencies to fix smartcard usage
-Date: Thu, 17 Dec 2020 23:39:45 +0000
-Message-ID: <107122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] thunderbird: Add gpg/gpgme dependencies. Fixes #98765.
+Date: Thu, 17 Dec 2020 23:39:46 +0000
+Message-ID: <107122.patch.276793618070@nixpkgs.nixlore.dev>
+In-Reply-To: <107122@nixpkgs.nixlore.dev>
+References: <107122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107122/commits/2767936180704f4fa7aab886594703985698c2cc
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #98765.
-
 This enables to configure Thunderbird to use gnupg directly, which is the
 official upstream recommendation when using GPG with smartcards, which are not
 yet supported by Thunderbird's native GPG support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-     - [x] `master` @ fe8f5586d5955dca0207d76b1514fba8efb257aa
-     - [x] I've tested on NixOS 20.09 but not yet on `master`
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `576 MB` -> `599 MB`
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107122
-base-commit: 1328c5d95d3f83a910673a81854b7faac2cd9d12
+ .../networking/mailreaders/thunderbird/default.nix  | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index ac8eb2f811bf..8a2c891c16b3 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -15,6 +15,8 @@
+ , glib
+ , gnugrep
+ , gnused
++, gnupg
++, gpgme
+ , icu
+ , jemalloc
+ , lib
+@@ -288,6 +290,15 @@ stdenv.mkDerivation rec {
+     rm -rf $out/include $out/lib/thunderbird-devel-* $out/share/idl
+   '';
+ 
++  # Note on GPG support:
++  # Thunderbird's native GPG support does not yet support smartcards.
++  # The official upstream recommendation is to configure fall back to gnupg
++  # using the Thunderbird config `mail.openpgp.allow_external_gnupg`
++  # and GPG keys set up; instructions with pictures at:
++  # https://anweshadas.in/how-to-use-yubikey-or-any-gpg-smartcard-in-thunderbird-78/
++  # For that to work out of the box, it requires `gnupg` on PATH and
++  # `gpgme` in `LD_LIBRARY_PATH`; we do this below.
++
+   preFixup = ''
+     # Needed to find Mozilla runtime
+     gappsWrapperArgs+=(
+@@ -297,6 +308,8 @@ stdenv.mkDerivation rec {
+       --set SNAP_NAME "thunderbird"
+       --set MOZ_LEGACY_PROFILES 1
+       --set MOZ_ALLOW_DOWNGRADE 1
++      --prefix PATH : "${lib.getBin gnupg}/bin"
++      --prefix LD_LIBRARY_PATH : "${lib.getLib gpgme}/lib"
+     )
+   '';
+ 
