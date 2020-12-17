@@ -1,19 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
-Date: Thu, 17 Dec 2020 11:43:04 +0000
-Message-ID: <107086.r554525802@nixpkgs.nixlore.dev>
-In-Reply-To: <107086@nixpkgs.nixlore.dev>
-References: <107086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] signal-desktop: 1.39.2 -> 1.39.3
+Date: Thu, 17 Dec 2020 11:50:57 +0000
+Message-ID: <107092.merged.1608205857@nixpkgs.nixlore.dev>
+In-Reply-To: <107092@nixpkgs.nixlore.dev>
+References: <107092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#pullrequestreview-554525802
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107092
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can't comment on the rest, but for my part: the Qt and KDE changes are fine.
-
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+Merged into release-20.09 as 6150fcfd303ffc087b83c55f07c112ae627fe65a.
