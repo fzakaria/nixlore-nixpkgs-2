@@ -1,15 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
-Date: Thu, 17 Dec 2020 01:19:29 +0000
-Message-ID: <106074.c747141994@nixpkgs.nixlore.dev>
-In-Reply-To: <106074@nixpkgs.nixlore.dev>
-References: <106074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
+Date: Thu, 17 Dec 2020 02:51:17 +0000
+Message-ID: <106454.rc544772558@nixpkgs.nixlore.dev>
+In-Reply-To: <106454.rc541421441@nixpkgs.nixlore.dev>
+References: <106454@nixpkgs.nixlore.dev> <106454.rc541421441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-747141994
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#discussion_r544772558
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like adding the needed font to `extraPackages` is necessary… I've force pushed a solution, but I don't really like it and there is probably a better way to do this, but I don't really know anything about appimage and appimage tools in nixpkgs…
+> diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
+> @@ -0,0 +1,14 @@
+> +{ callPackage, buildGoPackage, fetchpatch }:
+> +
+> +callPackage ./generic.nix {
+> +  inherit buildGoPackage;
+> +  version = "1.0.0";
+> +  sha256 = "04aa8jjjfykj901rqvfb9l9jimk8k0vciznb3m2jx60b4yd7mjqc";
+> +  patches = [
+> +    # without this patch the -var-file argument is not passed in to `nomad job run`
+
+Looks like a new release is out https://github.com/hashicorp/nomad/releases/tag/v1.0.1
