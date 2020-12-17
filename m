@@ -1,42 +1,37 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] nerdctl: 0.3.0 -> 0.4.0
-Date: Thu, 17 Dec 2020 06:54:39 +0000
-Message-ID: <107087.patch.af5b6f9ffdb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] youtube-dl: 2020.12.14 -> 2020.12.22
+Date: Thu, 17 Dec 2020 06:54:40 +0000
+Message-ID: <107087.patch.1ebf7ecb9150@nixpkgs.nixlore.dev>
 In-Reply-To: <107087@nixpkgs.nixlore.dev>
 References: <107087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/af5b6f9ffdb8fd89776b110cfcd145932a2a8439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/1ebf7ecb9150d575e3004fd4e3a51c38ed9ac761
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.12.22
 ---
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index 4afb7458ff3e..ed00fb231a65 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -14,16 +14,16 @@ let
- in
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "0.3.0";
-+  version = "0.4.0";
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 9e2afd9b0683..9950a46be1b7 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -18,11 +18,11 @@ buildPythonPackage rec {
+   # The websites youtube-dl deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2020.12.14";
++  version = "2020.12.22";
  
-   src = fetchFromGitHub {
-     owner = "AkihiroSuda";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bxxdsx8aqbrbjm0bn6makw77z96mng5by7k3licbk0vdgakaix6";
-+    sha256 = "0vjcbvd5yrasw97hd5mrn6cdjvfv2r03z7g1wczlszlcs8gr6nxw";
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0ws2nsvn0qlnnyxz9g95ffygscfmg5npzmwbq8iyyi6b2njsb0cn";
++    sha256 = "0v7pyrdii8yqcx9pjl6r46qj7ljjmwmwkrd5sghf1vmgfwacx5fc";
    };
  
--  vendorSha256 = "1d2bqv7bc7q82z6sd8kkqj4xdccs660mj34ggwb09a59law139li";
-+  vendorSha256 = "181lp9l4i0qpiqm8wbxa4ldi1j5bm3ygmanz1xh3mkjanl0pwqjr";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
