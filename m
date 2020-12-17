@@ -1,23 +1,17 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepo: add darwin support
-Date: Thu, 17 Dec 2020 16:12:34 +0000
-Message-ID: <107104.c747539874@nixpkgs.nixlore.dev>
-In-Reply-To: <107104@nixpkgs.nixlore.dev>
-References: <107104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.17.73 -> 1.18.70
+Date: Thu, 17 Dec 2020 16:25:01 +0000
+Message-ID: <107082.c747548211@nixpkgs.nixlore.dev>
+In-Reply-To: <107082@nixpkgs.nixlore.dev>
+References: <107082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107104#issuecomment-747539874
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107082#issuecomment-747548211
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@buckley310 Sorry, my bad. For some reason, I am not getting notified anymore on PR that I maintain.
 
-  5 packages built:
-
-- librepo
-- python37Packages.librepo
-- python38Packages.librepo
-- python39Packages.librepo
-- rpm-ostree
+@worldofpeace could you add me to the contributor team so I can get notified of such things 😄
