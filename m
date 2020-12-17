@@ -1,23 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "ndarwincorn" <ndarwincorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ultralist: rename from todolist, update
-Date: Wed, 16 Dec 2020 10:14:32 +0000
-Message-ID: <100447.rc544174956@nixpkgs.nixlore.dev>
-In-Reply-To: <100447.rc530619236@nixpkgs.nixlore.dev>
-References: <100447@nixpkgs.nixlore.dev> <100447.rc530619236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cdk8s-cli: init at 1.0.0-beta.5
+Date: Thu, 17 Dec 2020 17:02:11 +0000
+Message-ID: <100540.c747569660@nixpkgs.nixlore.dev>
+In-Reply-To: <100540@nixpkgs.nixlore.dev>
+References: <100540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100447#discussion_r544174956
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100540#issuecomment-747569660
+X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -738,6 +738,9 @@ mapAliases ({
->  
->    gcc-snapshot = throw "Marked as broken for >2 years, additionally this 'snapshot' pointed to a fairly old one from gcc7.";
->  
-> +  # added 2020-10-13
-> +  todolist = ultralist;
-
-Done
+@SuperSandro2000 - I've rebased this. I'll ping you on IRC
