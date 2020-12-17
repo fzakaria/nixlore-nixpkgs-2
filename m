@@ -1,26 +1,31 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 455.45.01 -> 460.27.04
-Date: Thu, 17 Dec 2020 17:11:14 +0000
-Message-ID: <106999.rc545256649@nixpkgs.nixlore.dev>
-In-Reply-To: <106999.rc545240286@nixpkgs.nixlore.dev>
-References: <106999@nixpkgs.nixlore.dev> <106999.rc545240286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 5.1.0 -> 5.2.0
+Date: Thu, 17 Dec 2020 17:16:17 +0000
+Message-ID: <106988.c747577678@nixpkgs.nixlore.dev>
+In-Reply-To: <106988@nixpkgs.nixlore.dev>
+References: <106988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106999#discussion_r545256649
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106988#issuecomment-747577678
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -22,10 +22,10 @@ rec {
->    # Policy: use the highest stable version as the default (on our master).
->    stable = if stdenv.hostPlatform.system == "x86_64-linux"
->      then generic {
-> -      version = "455.45.01";
-> -      sha256_64bit = "6tyMfggvZVQPp/aiSdgwn7VG/mIGb0lUcnAdyMEDoVM=";
-> -      settingsSha256 = "70ABqnO/heCp/5IztpU0Lo7eZd4n4wUoTlp1xIQ3aCc=";
-> -      persistencedSha256 = "36sM+djZvm77Gle7dcZ5tppgzQkD4IA0FJgCGsdZRI8=";
-> +      version = "460.27.04";
+Can confirm the libpixman issue. This is causing build errors for some downstream packages from ``qemu`` when reviewing. This might be another patchelf-related issue, see https://github.com/NixOS/nixpkgs/pull/106830. Current list using ``nix-review``:
 
-You are right, sorry for the oversight. I opened  #107105 to revert this.
+```
+2 packages marked as broken and skipped:
+linuxPackages_hardkernel_4_14.virtualbox linuxPackages_hardkernel_latest.virtualbox
+
+2 packages blacklisted:
+tests.nixos-functions.nixos-test tests.nixos-functions.nixosTest-test
+
+9 packages failed to build:
+libguestfs linuxPackages_5_10.virtualbox linuxPackages_latest-libre.virtualbox linuxPackages_latest_xen_dom0.virtualbox multibootusb python37Packages.guestfs python38Packages.guestfs python39Packages.guestfs vagrant
+
+34 packages built:
+alpine-make-vm-image aqemu cloud-init cloud-utils cot linuxPackages-libre.virtualbox linuxPackages.virtualbox linuxPackages_4_14.virtualbox linuxPackages_4_19.virtualbox linuxPackages_4_4.virtualbox linuxPackages_4_9.virtualbox linuxPackages_5_9.virtualbox linuxPackages_hardened.virtualbox linuxPackages_latest_hardened.virtualbox linuxPackages_latest_xen_dom0_hardened.virtualbox linuxPackages_testing_bcachefs.virtualbox linuxPackages_xen_dom0.virtualbox linuxPackages_xen_dom0_hardened.virtualbox linuxPackages_zen.virtualbox open-watcom-bin out-of-tree python37Packages.cot python39Packages.cot qemu qemu-utils qemu_kvm qemu_test qemu_xen qemu_xen-light qtemu virtualbox virtualboxHardened virtualboxHeadless virtualboxWithExtpack
+```
+
+EDIT: actually, it's probably not related. Think I need to add ``autoPatchelfHook`` to ``nativeBuildInputs``.
