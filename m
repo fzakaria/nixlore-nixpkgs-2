@@ -1,59 +1,51 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] thunderbird: Add gpg/gpgme dependencies. Fixes #98765.
-Date: Thu, 17 Dec 2020 23:39:46 +0000
-Message-ID: <107122.patch.276793618070@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] thunderbird-bin: Add gpg/gpgme dependencies. Fixes #98765
+Date: Thu, 17 Dec 2020 23:39:47 +0000
+Message-ID: <107122.patch.e72bd9f08971@nixpkgs.nixlore.dev>
 In-Reply-To: <107122@nixpkgs.nixlore.dev>
 References: <107122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107122/commits/2767936180704f4fa7aab886594703985698c2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107122/commits/e72bd9f0897123513fd382e8f93f9b3707ba7768
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables to configure Thunderbird to use gnupg directly, which is the
-official upstream recommendation when using GPG with smartcards, which are not
-yet supported by Thunderbird's native GPG support.
 ---
- .../networking/mailreaders/thunderbird/default.nix  | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../networking/mailreaders/thunderbird-bin/default.nix    | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index ac8eb2f811bf..8a2c891c16b3 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -15,6 +15,8 @@
- , glib
- , gnugrep
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+index 8cdd27653e23..967e2ac86a3b 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+@@ -39,6 +39,7 @@
  , gnused
-+, gnupg
+ , gnugrep
+ , gnupg
 +, gpgme
- , icu
- , jemalloc
- , lib
-@@ -288,6 +290,15 @@ stdenv.mkDerivation rec {
-     rm -rf $out/include $out/lib/thunderbird-devel-* $out/share/idl
-   '';
+ , runtimeShell
+ }:
  
-+  # Note on GPG support:
-+  # Thunderbird's native GPG support does not yet support smartcards.
-+  # The official upstream recommendation is to configure fall back to gnupg
-+  # using the Thunderbird config `mail.openpgp.allow_external_gnupg`
-+  # and GPG keys set up; instructions with pictures at:
-+  # https://anweshadas.in/how-to-use-yubikey-or-any-gpg-smartcard-in-thunderbird-78/
-+  # For that to work out of the box, it requires `gnupg` on PATH and
-+  # `gpgme` in `LD_LIBRARY_PATH`; we do this below.
+@@ -118,6 +119,9 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  # See "Note on GPG support" in `../thunderbird/default.nix` for explanations
++  # on adding `gnupg` and `gpgme` into PATH/LD_LIBRARY_PATH.
 +
-   preFixup = ''
-     # Needed to find Mozilla runtime
-     gappsWrapperArgs+=(
-@@ -297,6 +308,8 @@ stdenv.mkDerivation rec {
-       --set SNAP_NAME "thunderbird"
-       --set MOZ_LEGACY_PROFILES 1
-       --set MOZ_ALLOW_DOWNGRADE 1
-+      --prefix PATH : "${lib.getBin gnupg}/bin"
-+      --prefix LD_LIBRARY_PATH : "${lib.getLib gpgme}/lib"
-     )
-   '';
+   installPhase =
+     ''
+       mkdir -p "$prefix/usr/lib/thunderbird-bin-${version}"
+@@ -158,7 +162,9 @@ stdenv.mkDerivation {
+         --suffix XDG_DATA_DIRS : "$XDG_ICON_DIRS" \
+         --set SNAP_NAME "thunderbird" \
+         --set MOZ_LEGACY_PROFILES 1 \
+-        --set MOZ_ALLOW_DOWNGRADE 1
++        --set MOZ_ALLOW_DOWNGRADE 1 \
++        --prefix PATH : "${stdenv.lib.getBin gnupg}/bin" \
++        --prefix LD_LIBRARY_PATH : "${stdenv.lib.getLib gpgme}/lib"
+     '';
  
+   passthru.updateScript = import ./../../browsers/firefox-bin/update.nix {
