@@ -1,15 +1,16 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.51.1 -> 1.52.0
-Date: Thu, 17 Dec 2020 00:59:44 +0000
-Message-ID: <106739.closed.1608166784@nixpkgs.nixlore.dev>
-In-Reply-To: <106739@nixpkgs.nixlore.dev>
-References: <106739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] autoconf: 2.69 -> 2.70
+Date: Thu, 17 Dec 2020 01:22:09 +0000
+Message-ID: <106663.c747142818@nixpkgs.nixlore.dev>
+In-Reply-To: <106663@nixpkgs.nixlore.dev>
+References: <106663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106739
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106663#issuecomment-747142818
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this is ready now.  I've addressed every autoconf-related
+Hydra failure.  Any objections before I merge?
