@@ -1,117 +1,59 @@
-From: "Lucas Hoffmann" <lucc@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nvimpager: init at 0.9 (#107057)
-Date: Thu, 17 Dec 2020 06:54:54 +0000
-Message-ID: <107087.patch.4d0c6c645cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Revert "nixos/wireless: fix failure with no interfaces"
+Date: Thu, 17 Dec 2020 06:54:55 +0000
+Message-ID: <107087.patch.9f52d1f2342a@nixpkgs.nixlore.dev>
 In-Reply-To: <107087@nixpkgs.nixlore.dev>
 References: <107087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/4d0c6c645cfe8410cf7bee5b175906b481dd64c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/9f52d1f2342a5c28c36ee3a67953f4f713077235
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* nvimpager: init at 0.9
+This reverts commit 8f177612b14063b644288a5a1058bf47f44b43a5.
 
-* nvimpager: fixup: doCheck can be overriden with `overrideAttrs`
-
-* nvimpager: fixup: use patchShebangs instead of substituteInPlace
-
-* nvimpager: fixup: move pandoc to nativeBuildInputs
-
-* Fix typo
-
-* nvimpager: fixup: run the tests in a pseudo tty
-
-* nvimpager: fixup: make all dependencies overridable
+Attempting to start any service from udev when systemd-udev-settle is
+used at all hangs the boot for 2min. See issue #107341.
 ---
- maintainers/maintainer-list.nix       |  6 ++++
- pkgs/tools/misc/nvimpager/default.nix | 47 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 3 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/misc/nvimpager/default.nix
+ nixos/modules/services/networking/wpa_supplicant.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1c6d59af13e9..43e47a23dd3e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4942,6 +4942,12 @@
-     githubId = 45168934;
-     name = "Louis Blin";
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 3cfcb535ef5b..395139879036 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -233,10 +233,9 @@ in {
+       path = [ pkgs.wpa_supplicant ];
+ 
+       script = ''
+-        if [ -f /etc/wpa_supplicant.conf -a "/etc/wpa_supplicant.conf" != "${configFile}" ]; then
+-          echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
++        if [ -f /etc/wpa_supplicant.conf -a "/etc/wpa_supplicant.conf" != "${configFile}" ]
++        then echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
+         fi
+-
+         iface_args="-s -u -D${cfg.driver} -c ${configFile}"
+         ${if ifaces == [] then ''
+           for i in $(cd /sys/class/net && echo *); do
+@@ -249,10 +248,6 @@ in {
+               fi
+             fi
+           done
+-          if [ -z "$args" ]; then
+-            echo >&2 "<3>No wireless interfaces detected (yet)."
+-            exit 1
+-          fi
+         '' else ''
+           args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
+         ''}
+@@ -266,7 +261,7 @@ in {
+ 
+     # Restart wpa_supplicant when a wlan device appears or disappears.
+     services.udev.extraRules = ''
+-      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/run/current-system/systemd/bin/systemctl restart wpa_supplicant.service"
++      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/run/current-system/systemd/bin/systemctl try-restart wpa_supplicant.service"
+     '';
    };
-+  lucc = {
-+    email = "lucc+nix@posteo.de";
-+    github = "lucc";
-+    githubId = 1104419;
-+    name = "Lucas Hoffmann";
-+  };
-   ldelelis = {
-     email = "ldelelis@est.frba.utn.edu.ar";
-     github = "ldelelis";
-diff --git a/pkgs/tools/misc/nvimpager/default.nix b/pkgs/tools/misc/nvimpager/default.nix
-new file mode 100644
-index 000000000000..2c10c9fbfbb5
---- /dev/null
-+++ b/pkgs/tools/misc/nvimpager/default.nix
-@@ -0,0 +1,47 @@
-+{ fetchFromGitHub
-+, stdenv
-+, ncurses, neovim, procps
-+, pandoc, lua51Packages, util-linux
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "nvimpager";
-+  version = "0.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "lucc";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1xy5387szfw0bp8dr7d4z33wd4xva7q219rvz8gc0vvv1vsy73va";
-+  };
-+
-+  buildInputs = [
-+    ncurses # for tput
-+    procps # for nvim_get_proc() which uses ps(1)
-+  ];
-+  nativeBuildInputs = [ pandoc ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  buildFlags = [ "nvimpager.configured" ];
-+  preBuild = ''
-+    patchShebangs nvimpager
-+    substituteInPlace nvimpager --replace ':-nvim' ':-${neovim}/bin/nvim'
-+    '';
-+
-+  doCheck = true;
-+  checkInputs = [ lua51Packages.busted util-linux neovim ];
-+  checkPhase = ''script -c "busted --lpath './?.lua' test"'';
-+
-+  meta = with stdenv.lib; {
-+    description = "Use neovim as pager";
-+    longDescription = ''
-+      Use neovim as a pager to view manpages, diffs, etc with nvim's syntax
-+      highlighting.  Includes a cat mode to print highlighted files to stdout
-+      and a ansi esc mode to highlight ansi escape sequences in neovim.
-+    '';
-+    homepage = "https://github.com/lucc/nvimpager";
-+    license = licenses.bsd2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.lucc ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79c235c52584..c485b7add2f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6165,6 +6165,8 @@ in
  
-   nssmdns = callPackage ../tools/networking/nss-mdns { };
- 
-+  nvimpager = callPackage ../tools/misc/nvimpager { };
-+
-   nwdiag = with python3Packages; toPythonApplication nwdiag;
- 
-   nxdomain = python3.pkgs.callPackage ../tools/networking/nxdomain { };
