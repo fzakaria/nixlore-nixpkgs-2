@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] apparmor: 2.13.5 -> 2.13.6
-Date: Thu, 17 Dec 2020 06:32:25 +0000
-Message-ID: <106374.merged.1608186745@nixpkgs.nixlore.dev>
-In-Reply-To: <106374@nixpkgs.nixlore.dev>
-References: <106374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: 1.18.1 -> 1.18.2
+Date: Thu, 17 Dec 2020 06:33:20 +0000
+Message-ID: <106124.merged.1608186800@nixpkgs.nixlore.dev>
+In-Reply-To: <106124@nixpkgs.nixlore.dev>
+References: <106124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106124
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e60919c3d396fec43ea3a70d9a3c51f8abbb89e6.
+Merged into staging as 68fdbc6be1f90409fe602fb97741ee358791826c.
