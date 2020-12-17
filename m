@@ -1,15 +1,22 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.17.73 -> 1.18.70
-Date: Thu, 17 Dec 2020 06:54:31 +0000
-Message-ID: <106718.c747250027@nixpkgs.nixlore.dev>
-In-Reply-To: <106718@nixpkgs.nixlore.dev>
-References: <106718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: omit build id
+Date: Thu, 17 Dec 2020 09:59:42 +0000
+Message-ID: <106648.rc544959624@nixpkgs.nixlore.dev>
+In-Reply-To: <106648.rc544846650@nixpkgs.nixlore.dev>
+References: <106648@nixpkgs.nixlore.dev> <106648.rc544846650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106718#issuecomment-747250027
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106648#discussion_r544959624
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danieldk :+1:  https://github.com/NixOS/nixpkgs/pull/107087
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -113,6 +113,7 @@ let
+>              sed -i "$mf" -e 's|/usr/bin/||g ; s|/bin/||g ; s|/sbin/||g'
+>          done
+>          sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
+> +        sed -i Makefile -e 's|--build-id|--build-id=none|'
+
+:+1: done
