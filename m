@@ -1,37 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyvcd: 0.2.3 -> 0.2.4
-Date: Thu, 17 Dec 2020 03:18:52 +0000
-Message-ID: <107071.r554251312@nixpkgs.nixlore.dev>
-In-Reply-To: <107071@nixpkgs.nixlore.dev>
-References: <107071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unused: init at 0.2.1
+Date: Thu, 17 Dec 2020 03:27:36 +0000
+Message-ID: <107077.rc544784819@nixpkgs.nixlore.dev>
+In-Reply-To: <107077.rc544752736@nixpkgs.nixlore.dev>
+References: <107077@nixpkgs.nixlore.dev> <107077.rc544752736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107071#pullrequestreview-554251312
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077#discussion_r544784819
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/unused/default.nix b/pkgs/development/tools/unused/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, fetchFromGitHub, rustPackages_1_45, cmake }:
+> +rustPackages_1_45.rustPlatform.buildRustPackage rec {
 
-LGTM
-
-Result of nixpkgs-review pr 107071 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  15 packages built:
-
-- glasgow (python38Packages.glasgow)
-- python37Packages.glasgow
-- python37Packages.nmigen
-- python37Packages.nmigen-boards
-- python37Packages.nmigen-soc
-- python37Packages.pyvcd
-- python38Packages.nmigen
-- python38Packages.nmigen-boards
-- python38Packages.nmigen-soc
-- python38Packages.pyvcd
-- python39Packages.glasgow
-- python39Packages.nmigen
-- python39Packages.nmigen-boards
-- python39Packages.nmigen-soc
-- python39Packages.pyvcd
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[This reddit comment](https://www.reddit.com/r/rust_gamedev/comments/k0p6i3/amethyst_keeps_erroring/ge7lxn4/?utm_source=reddit&utm_medium=web2x&context=3) is the closest I came to finding a similar report. I'm not even sure what project the bug is in (unused? rustc? nixpkgs?) and don't want to find out.
