@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 5.9.8 -> 5.10.4
-Date: Thu, 17 Dec 2020 19:05:05 +0000
-Message-ID: <106916.c747637467@nixpkgs.nixlore.dev>
-In-Reply-To: <106916@nixpkgs.nixlore.dev>
-References: <106916@nixpkgs.nixlore.dev>
+Subject: Re: Installing mdcat/ansi2html fails
+Date: Thu, 17 Dec 2020 19:20:38 +0000
+Message-ID: <107042.closed.1608232838@nixpkgs.nixlore.dev>
+In-Reply-To: <107042@nixpkgs.nixlore.dev>
+References: <107042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106916#issuecomment-747637467
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107042
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebuilt my system with this.
+Closed.
