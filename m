@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: isl: make musl/bootstrap package bit-by-bit reproducible
-Date: Thu, 17 Dec 2020 15:04:05 +0000
-Message-ID: <106587.c747492545@nixpkgs.nixlore.dev>
-In-Reply-To: <106587@nixpkgs.nixlore.dev>
-References: <106587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
+Date: Thu, 17 Dec 2020 17:03:04 +0000
+Message-ID: <106574.c747570165@nixpkgs.nixlore.dev>
+In-Reply-To: <106574@nixpkgs.nixlore.dev>
+References: <106574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106587#issuecomment-747492545
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#issuecomment-747570165
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(`nix-build -A pkgs.pkgsMusl.isl` also reproduces fine and is different from the busybox-sandbox-shell dependency)
+@nshalman and I talked about this PR this morning, and we decided to try making 2 disk images: one tiny one for a boot pool, and a second one for the root, to make zpool auto-expand work properly.
