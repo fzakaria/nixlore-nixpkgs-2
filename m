@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 2.8.1 -> 3.0.0
-Date: Wed, 16 Dec 2020 19:20:40 +0000
-Message-ID: <98959.c746867575@nixpkgs.nixlore.dev>
-In-Reply-To: <98959@nixpkgs.nixlore.dev>
-References: <98959@nixpkgs.nixlore.dev>
+Subject: Re: thunderbird@78: enable smartcard gpg support
+Date: Thu, 17 Dec 2020 23:41:28 +0000
+Message-ID: <98765.c747774497@nixpkgs.nixlore.dev>
+In-Reply-To: <98765@nixpkgs.nixlore.dev>
+References: <98765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98959#issuecomment-746867575
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98765#issuecomment-747774497
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should ask for help on discourse.
+I put the equivalent of @vcunat's fix from https://github.com/NixOS/nixpkgs/issues/98765#issuecomment-699501383 into PR #107122.
+
+Please test!
+
+Configuration instructions with pictures e.g. on https://anweshadas.in/how-to-use-yubikey-or-any-gpg-smartcard-in-thunderbird-78/
