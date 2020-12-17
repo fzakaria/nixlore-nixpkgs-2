@@ -1,39 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] lexicon: 3.4.3 -> 3.5.2
-Date: Thu, 17 Dec 2020 06:54:57 +0000
-Message-ID: <107087.patch.68b265d8e900@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] nixos/udev: harmonize extraRules example
+Date: Thu, 17 Dec 2020 06:54:58 +0000
+Message-ID: <107087.patch.80b09974997a@nixpkgs.nixlore.dev>
 In-Reply-To: <107087@nixpkgs.nixlore.dev>
 References: <107087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/68b265d8e9000c5035c43f9f2a249628dde7763e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087/commits/80b09974997ad754cdcc1861bb987da5891f7bf9
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use the same sample as in https://wiki.debian.org/NetworkInterfaceNames,
+which includes the `ACTION=="add"` condition.
 ---
- pkgs/tools/admin/lexicon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/hardware/udev.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
-index 4e87a68866ce..6c105cf9b335 100644
---- a/pkgs/tools/admin/lexicon/default.nix
-+++ b/pkgs/tools/admin/lexicon/default.nix
-@@ -31,14 +31,14 @@ in
- 
- buildPythonApplication rec {
-   pname = "lexicon";
--  version = "3.4.3";
-+  version = "3.5.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "AnalogJ";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1ym4gj4xyd69rsc5niilvcb72gys22rjxhj4qd574vyx3ryl34za";
-+    sha256 = "1jsc2ybbf3mbvgzkgliria494dpj23mgqnw2lh43cnd9rgsjvzn3";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index a212adb7342d..63027f7744dc 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -205,7 +205,7 @@ in
+       extraRules = mkOption {
+         default = "";
+         example = ''
+-          KERNEL=="eth*", ATTR{address}=="00:1D:60:B9:6D:4F", NAME="my_fast_network_card"
++          SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="00:1D:60:B9:6D:4F", KERNEL=="eth*", NAME="my_fast_network_card"
+         '';
+         type = types.lines;
+         description = ''
