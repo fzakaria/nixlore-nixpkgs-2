@@ -1,31 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] buildGoModule: disallow goPackagePath
-Date: Thu, 17 Dec 2020 06:41:57 +0000
-Message-ID: <107085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] buildGoModule: disallow goPackagePath
+Date: Thu, 17 Dec 2020 06:41:58 +0000
+Message-ID: <107085.patch.863706ef307a@nixpkgs.nixlore.dev>
+In-Reply-To: <107085@nixpkgs.nixlore.dev>
+References: <107085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107085/commits/863706ef307a4fa62370b7ee0db85f10a422e880
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is unnecessary with `buildGoModule`, it's usually cruft from `buildGoPackage` conversions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107085
-base-commit: 241227837ba3f7f58234de6c6dd7623055beda2c
+ pkgs/development/go-modules/generic/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 3714a1f6f0fb..58716d371709 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -36,6 +36,9 @@
+ 
+ , meta ? {}
+ 
++# Not needed with buildGoModule
++, goPackagePath ? null
++
+ , ... }@args':
+ 
+ with builtins;
+@@ -242,5 +245,7 @@ let
+   });
+ in if disabled then
+   throw "${package.name} not supported for go ${go.meta.branch}"
++else if (goPackagePath != null) then
++  throw "`goPackagePath` not needed with `buildGoModule`"
+ else
+   package
