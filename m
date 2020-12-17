@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: update script artifact names have changed
-Date: Thu, 17 Dec 2020 01:09:22 +0000
-Message-ID: <106997.c747138884@nixpkgs.nixlore.dev>
-In-Reply-To: <106997@nixpkgs.nixlore.dev>
-References: <106997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2020.1.3 -> 2020.3.4
+Date: Thu, 17 Dec 2020 02:00:59 +0000
+Message-ID: <106929.c747154832@nixpkgs.nixlore.dev>
+In-Reply-To: <106929@nixpkgs.nixlore.dev>
+References: <106929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106997#issuecomment-747138884
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106929#issuecomment-747154832
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainers @synthetica @turion
+@GrahamcOfBorg build flightgear
