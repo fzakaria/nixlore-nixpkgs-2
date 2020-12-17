@@ -1,12 +1,12 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
-Date: Thu, 17 Dec 2020 02:51:17 +0000
-Message-ID: <106454.rc544772558@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2020 02:51:41 +0000
+Message-ID: <106454.rc544772723@nixpkgs.nixlore.dev>
 In-Reply-To: <106454.rc541421441@nixpkgs.nixlore.dev>
 References: <106454@nixpkgs.nixlore.dev> <106454.rc541421441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#discussion_r544772558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#discussion_r544772723
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # without this patch the -var-file argument is not passed in to `nomad job run`
 
-Looks like a new release is out https://github.com/hashicorp/nomad/releases/tag/v1.0.1
+And some more bugs fixed to boot! I'll update this PR.
