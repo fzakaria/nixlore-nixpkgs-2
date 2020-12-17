@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] [treewide]: drop some packages that have been broken for over a year
-Date: Wed, 16 Dec 2020 20:47:57 +0000
-Message-ID: <106625.c746991072@nixpkgs.nixlore.dev>
-In-Reply-To: <106625@nixpkgs.nixlore.dev>
-References: <106625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.51.1 -> 1.52.0
+Date: Thu, 17 Dec 2020 00:59:43 +0000
+Message-ID: <106739.c747135654@nixpkgs.nixlore.dev>
+In-Reply-To: <106739@nixpkgs.nixlore.dev>
+References: <106739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625#issuecomment-746991072
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106739#issuecomment-747135654
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so that it would be found with a simple grep of the repository for the name of the software.
-
-In general, searching GitHub is always a good idea, because there might already be a ready but unmerged or WIP PR open.
-
-Which isn't to say we shouldn't keep a list of dropped packages around, but just something I've run into at least once before. Especially with niche software, finding a reviewer and merger can be hard.
+Superseded by https://github.com/NixOS/nixpkgs/pull/107076.
