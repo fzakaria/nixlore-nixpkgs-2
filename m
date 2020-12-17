@@ -1,33 +1,42 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sequoia: 0.20.0 -> 1.0.0
-Date: Thu, 17 Dec 2020 12:13:36 +0000
-Message-ID: <107094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sequoia: 0.20.0 -> 1.0.0
+Date: Thu, 17 Dec 2020 12:13:37 +0000
+Message-ID: <107094.patch.7d8d8c1bcb9c@nixpkgs.nixlore.dev>
+In-Reply-To: <107094@nixpkgs.nixlore.dev>
+References: <107094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107094/commits/7d8d8c1bcb9c5f148fef8c5581f3e055b60de315
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://sequoia-pgp.org/blog/2020/12/16/202012-1.0/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107094
-base-commit: ba2e5e624a30300e8e6ce58a221466af0e35bbb1
+ pkgs/tools/security/sequoia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
+index aa2a12fc351e..201b4c56f2b9 100644
+--- a/pkgs/tools/security/sequoia/default.nix
++++ b/pkgs/tools/security/sequoia/default.nix
+@@ -23,16 +23,16 @@ assert pythonSupport -> pythonPackages != null;
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sequoia";
+-  version = "0.20.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = "sequoia-pgp";
+     repo = "sequoia";
+     rev = "v${version}";
+-    sha256 = "sha256-br5GRzWprQTixNrE0WpNIB7Ayj5oEfyCg5JY4MnX5rA=";
++    sha256 = "0y80bl786m29ww3272qsl1ql0xc3pwd6iiqlkv3nmhnjsmygbn0d";
+   };
+ 
+-  cargoSha256 = "sha256-SpCdoLCtvU9jpG/ivB/+4KhRdKZxN3/+7P/RlR6n9/c=";
++  cargoSha256 = "03ngywa5z0c7qmdmhynk13xcivhg8gpivvpzg2gxp34gfr7j438l";
+ 
+   nativeBuildInputs = [
+     pkg-config
