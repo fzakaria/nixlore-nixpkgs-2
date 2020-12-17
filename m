@@ -1,31 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: 1.12.2 -> 1.12.3
-Date: Thu, 17 Dec 2020 08:35:56 +0000
-Message-ID: <107089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: 1.12.2 -> 1.12.3
+Date: Thu, 17 Dec 2020 08:35:57 +0000
+Message-ID: <107089.patch.b6c4c3db11d9@nixpkgs.nixlore.dev>
+In-Reply-To: <107089@nixpkgs.nixlore.dev>
+References: <107089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107089/commits/b6c4c3db11d9ad953ee30befbefa73de7128ee1c
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107089
-base-commit: b8e7a8d9236e5c88f5025f0fbcbf8a4aea2abb5a
+ pkgs/development/tools/wrangler/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
+index b7020eacdc32..6b85e20612bf 100644
+--- a/pkgs/development/tools/wrangler/default.nix
++++ b/pkgs/development/tools/wrangler/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wrangler";
+-  version = "1.12.2";
++  version = "1.12.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1w0j6if1fnih1036hlb9a3c6wgjw4p057llhjf0f3d568ah1244a";
++    sha256 = "1h9020yf5jsbilzn94h7qyxw9qnz3vw43g8a2415wvjqq6ihzfvm";
+   };
+ 
+-  cargoSha256 = "0d9wvdjjakznz8dnqx4gqxh0xkxrh4229460hg6dr9qn492p7nfx";
++  cargoSha256 = "12azc41y2yx936ax9b1yylc0gy91k0m7ih6p0bkw7m928f762hpx";
+ 
+   nativeBuildInputs = [ perl ] ++ stdenv.lib.optionals stdenv.isLinux [ pkg-config ];
+ 
