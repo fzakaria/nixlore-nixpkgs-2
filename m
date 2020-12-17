@@ -1,18 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notcurses: init at 2.1.0
-Date: Thu, 17 Dec 2020 21:33:28 +0000
-Message-ID: <106993.c747715299@nixpkgs.nixlore.dev>
-In-Reply-To: <106993@nixpkgs.nixlore.dev>
-References: <106993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: fix missing icon issue
+Date: Thu, 17 Dec 2020 22:01:09 +0000
+Message-ID: <107016.c747728219@nixpkgs.nixlore.dev>
+In-Reply-To: <107016@nixpkgs.nixlore.dev>
+References: <107016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106993#issuecomment-747715299
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107016#issuecomment-747728219
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On 08:58 17.12.20, xaverdh wrote: Really interesting project! Should this be split into a `dev` output for the library part and `bin` for the binaries maybe?
-> We could probably do that even thought I do not see much of a benefit (yet). It is mostly being used as library (I suppose?) and the binaries are mostly examples? Either way works for me.
+> the icon of thunderbird was not showing up in the systray
 
-I think the `notcurses-view` might be useful on its own, but yes this can wait until the library / project is more widely used.
+@tobiasBora How do you get Thunderbird to show up in the systay? In other words, how does one test this change?
+
+Don't you need a plugin to get a Thunderbird systray on Linux as described on http://kb.mozillazine.org/Minimize_to_system_tray_%28Thunderbird%29?
