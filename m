@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 5.8.0 -> 5.8.1
-Date: Thu, 17 Dec 2020 06:54:23 +0000
-Message-ID: <103932.merged.1608188063@nixpkgs.nixlore.dev>
-In-Reply-To: <103932@nixpkgs.nixlore.dev>
-References: <103932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upwork: 5.4.7.1 -> 5.4.9.6
+Date: Thu, 17 Dec 2020 12:23:50 +0000
+Message-ID: <104016.c747407993@nixpkgs.nixlore.dev>
+In-Reply-To: <104016@nixpkgs.nixlore.dev>
+References: <104016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103932
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104016#issuecomment-747407993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8e7a8d9236e5c88f5025f0fbcbf8a4aea2abb5a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/411
