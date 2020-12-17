@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ``services.redmine.settings.production.email_delivery.smtp_settings`` has no effect
-Date: Thu, 17 Dec 2020 12:05:49 +0000
-Message-ID: <106992.c747399775@nixpkgs.nixlore.dev>
-In-Reply-To: <106992@nixpkgs.nixlore.dev>
-References: <106992@nixpkgs.nixlore.dev>
+Subject: Re: amdvlk-2020.Q4.6: Internal compiler error
+Date: Thu, 17 Dec 2020 12:06:15 +0000
+Message-ID: <107017.c747399940@nixpkgs.nixlore.dev>
+In-Reply-To: <107017@nixpkgs.nixlore.dev>
+References: <107017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106992#issuecomment-747399775
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107017#issuecomment-747399940
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't believe so, because I can get `:smtp` or `"smtp"` to both work (with minimal options tested). After poking through a little `redmine` code (**warning:** I don't know any `ruby`) I'm not convinced that is the issue... but I could most certainly be wrong on that.
+I think I was also confused by the derivation vs output hash thing :-S
+
+Overheating / faulty memory can of course be an issue in general, but I've been regularly building Chromium (because I have an overlay for one of its dependencies) and that is also a quite hefty build that has never caused any problems for me (Ryzen 2700X + 32GB RAM).
+
+Unless other people run into this, should I just close the issue as it is probably on my end somehow?
