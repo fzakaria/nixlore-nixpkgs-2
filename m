@@ -1,41 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_007/100]_gdk-pixbuf:_2.42.0_=E2=86=92_2.42.2?=
-Date: Thu, 17 Dec 2020 06:46:40 +0000
-Message-ID: <107086.patch.3141ee4b6ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] openbazaar-client: 2.4.8 -> 2.4.9
+Date: Thu, 17 Dec 2020 06:46:41 +0000
+Message-ID: <107086.patch.2f0b8ff41293@nixpkgs.nixlore.dev>
 In-Reply-To: <107086@nixpkgs.nixlore.dev>
 References: <107086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086/commits/3141ee4b6ed0c3142d33ddbb03c9e8395fefc945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086/commits/2f0b8ff4129332f72b84d5442efc44629e911a2a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-29385
-
-https://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.2.news
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
+ pkgs/applications/networking/openbazaar/client.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 2d6fae915f8c..f95818b399c9 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -25,13 +25,13 @@
- 
+diff --git a/pkgs/applications/networking/openbazaar/client.nix b/pkgs/applications/networking/openbazaar/client.nix
+index c890329771fe..1d055520d1f6 100644
+--- a/pkgs/applications/networking/openbazaar/client.nix
++++ b/pkgs/applications/networking/openbazaar/client.nix
+@@ -13,11 +13,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "gdk-pixbuf";
--  version = "2.42.0";
-+  version = "2.42.2";
- 
-   outputs = [ "out" "dev" "man" "devdoc" "installedTests" ];
+   pname = "openbazaar-client";
+-  version = "2.4.8";
++  version = "2.4.9";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1ixfmmamgv67is7snzighfr7c9y2maq3q4a075xdq0d9s4w16i3k";
-+    sha256 = "05ggmzwvrxq9w4zcvmrnnd6qplsmb4n95lj4q607c7arzlf6mil3";
+     url = "https://github.com/OpenBazaar/openbazaar-desktop/releases/download/v${version}/openbazaar2client_${version}_amd64.deb";
+-    sha256 = "0c8ar0rd4yydy4rd4hqafljrhi40v3cwhc9v7fjbrfhcx1ikmf64";
++    sha256 = "1l6l72kb5h5f32dl5wqv31sigl3fh2byixv0h0d3icmjf558c39p";
    };
  
-   patches = [
+   dontBuild = true;
