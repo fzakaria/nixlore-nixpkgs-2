@@ -1,21 +1,24 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups crashing
-Date: Thu, 17 Dec 2020 13:53:24 +0000
-Message-ID: <107011.c747451885@nixpkgs.nixlore.dev>
-In-Reply-To: <107011@nixpkgs.nixlore.dev>
-References: <107011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
+Date: Thu, 17 Dec 2020 14:00:06 +0000
+Message-ID: <106846.rc545110829@nixpkgs.nixlore.dev>
+In-Reply-To: <106846.rc544038001@nixpkgs.nixlore.dev>
+References: <106846@nixpkgs.nixlore.dev> <106846.rc544038001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107011#issuecomment-747451885
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r545110829
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a big mess. Sorry, I am "just" a user (created a few packages, doing some local override, ...) and my biggest problem with nix is that it is programming language and you can do one thing with many different ways. Very powerfull, but it allows a great mess :)
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -188,7 +188,8 @@ let
+>        postInstall = (optionalString installsFirmware ''
+>          mkdir -p $out/lib/firmware
+>        '') + (if (platform ? kernelDTB && platform.kernelDTB) then ''
+> -        make $makeFlags "''${makeFlagsArray[@]}" dtbs dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs INSTALL_DTBS_PATH=$out/dtbs
+> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs_install INSTALL_DTBS_PATH=$out/dtbs
 
-I would really like to get printing working again. I noticed that LibreOffice is able to print on its own, without CUPS, it detect my printer automatically and is able to really print successfully, but anything sent to CUPS fails due to errors mentioned in the log.
-
-```
-... here was very long, dirty and not that much interesting configuration.nix of my system...
-```
+You should probably add a comment about that
