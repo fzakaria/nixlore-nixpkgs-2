@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardened profile may be setting unsuitable kernel parameters?
-Date: Tue, 15 Dec 2020 22:12:37 +0000
-Message-ID: <90704.c745600546@nixpkgs.nixlore.dev>
-In-Reply-To: <90704@nixpkgs.nixlore.dev>
-References: <90704@nixpkgs.nixlore.dev>
+Subject: Re: bluez has a flaky test
+Date: Thu, 17 Dec 2020 11:19:56 +0000
+Message-ID: <91011.c747378764@nixpkgs.nixlore.dev>
+In-Reply-To: <91011@nixpkgs.nixlore.dev>
+References: <91011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90704#issuecomment-745600546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91011#issuecomment-747378764
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
