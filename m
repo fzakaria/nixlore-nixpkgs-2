@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.uproot{,3}-methods: 0.9.1 -> 0.10.0
+Subject: Re: [PATCH 0/1] python310: 3.10.0a2 -> 3.10.0a3
 Date: Thu, 17 Dec 2020 17:29:40 +0000
-Message-ID: <106175.c747584995@nixpkgs.nixlore.dev>
-In-Reply-To: <106175@nixpkgs.nixlore.dev>
-References: <106175@nixpkgs.nixlore.dev>
+Message-ID: <106404.c747584992@nixpkgs.nixlore.dev>
+In-Reply-To: <106404@nixpkgs.nixlore.dev>
+References: <106404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106175#issuecomment-747584995
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106404#issuecomment-747584992
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@GrahamcOfBorg build python310
