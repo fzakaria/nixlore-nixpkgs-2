@@ -1,24 +1,40 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Thu, 17 Dec 2020 22:03:34 +0000
-Message-ID: <106846.rc545432608@nixpkgs.nixlore.dev>
-In-Reply-To: <106846.rc544038001@nixpkgs.nixlore.dev>
-References: <106846@nixpkgs.nixlore.dev> <106846.rc544038001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 455.45.01 -> 460.27.04
+Date: Thu, 17 Dec 2020 22:05:04 +0000
+Message-ID: <106999.rc545433286@nixpkgs.nixlore.dev>
+In-Reply-To: <106999.rc545240286@nixpkgs.nixlore.dev>
+References: <106999@nixpkgs.nixlore.dev> <106999.rc545240286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r545432608
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106999#discussion_r545433286
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -188,7 +188,8 @@ let
->        postInstall = (optionalString installsFirmware ''
->          mkdir -p $out/lib/firmware
->        '') + (if (platform ? kernelDTB && platform.kernelDTB) then ''
-> -        make $makeFlags "''${makeFlagsArray[@]}" dtbs dtbs_install INSTALL_DTBS_PATH=$out/dtbs
-> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs INSTALL_DTBS_PATH=$out/dtbs
-> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -22,10 +22,10 @@ rec {
+>    # Policy: use the highest stable version as the default (on our master).
+>    stable = if stdenv.hostPlatform.system == "x86_64-linux"
+>      then generic {
+> -      version = "455.45.01";
+> -      sha256_64bit = "6tyMfggvZVQPp/aiSdgwn7VG/mIGb0lUcnAdyMEDoVM=";
+> -      settingsSha256 = "70ABqnO/heCp/5IztpU0Lo7eZd4n4wUoTlp1xIQ3aCc=";
+> -      persistencedSha256 = "36sM+djZvm77Gle7dcZ5tppgzQkD4IA0FJgCGsdZRI8=";
+> +      version = "460.27.04";
 
-I suspect it's a WONTFIX, installing the image or modules with the same make invocation as building them will fail in the same way AFAIK.
+Sorry for that. It does not matter to me, I prefer the latest drivers, but I think it might lead to unexpected behavior with cuda.
+ A few lines down you can replace
+```
+beta = stable;
+```
+with the beta build
+```
+beta = generic {
+      version = "460.27.04";
+      ....
+}
+```
+then setting `services.xserver.videoDrivers = [ "nvidiaBeta" ];`
+
+Also note  https://github.com/NixOS/nixpkgs/pull/99323 which would allow us to select driver package versions directly.
