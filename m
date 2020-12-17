@@ -1,30 +1,31 @@
-From: "ajs124" <git@ajs124.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginx: add myself as maintainer
-Date: Thu, 17 Dec 2020 19:03:40 +0000
-Message-ID: <107114.patch.e2a3d3f559f8@nixpkgs.nixlore.dev>
-In-Reply-To: <107114@nixpkgs.nixlore.dev>
-References: <107114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_xournalpp:_1.0.19_=E2=86=92_1.0.20?=
+Date: Thu, 17 Dec 2020 19:14:31 +0000
+Message-ID: <107115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107114/commits/e2a3d3f559f85b52b130f9f846e02f11e438821d
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107115
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+[Changelog](https://github.com/xournalpp/xournalpp/releases/tag/1.0.20)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 6ec5b0a78510..2b2af8966e99 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -149,6 +149,6 @@ stdenv.mkDerivation {
-     homepage    = "http://nginx.org";
-     license     = licenses.bsd2;
-     platforms   = platforms.all;
--    maintainers = with maintainers; [ thoughtpolice raskin fpletz globin ];
-+    maintainers = with maintainers; [ thoughtpolice raskin fpletz globin ajs124 ];
-   };
- }
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107115
+base-commit: ba0dfcebae114ea303452fdfa82a928408322de8
