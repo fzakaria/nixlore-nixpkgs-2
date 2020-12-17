@@ -1,32 +1,72 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noisetorch: 0.8.2 -> 0.9.0
-Date: Thu, 17 Dec 2020 15:43:52 +0000
-Message-ID: <107103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noisetorch: 0.8.2 -> 0.9.0
+Date: Thu, 17 Dec 2020 15:43:53 +0000
+Message-ID: <107103.patch.bcdecabe7216@nixpkgs.nixlore.dev>
+In-Reply-To: <107103@nixpkgs.nixlore.dev>
+References: <107103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107103/commits/bcdecabe7216e490acadb2dd0324ecf3bfdcc53d
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update NoiseTorch to 0.9.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107103
-base-commit: f654cad7c855a9c81e5d5d59e42e3cc393bbe469
+ pkgs/applications/audio/noisetorch/default.nix      |  8 +++++---
+ .../audio/noisetorch/embedlibrnnoise.patch          | 13 -------------
+ 2 files changed, 5 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/applications/audio/noisetorch/embedlibrnnoise.patch
+
+diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
+index 1932f239cfd7..1796927f5298 100644
+--- a/pkgs/applications/audio/noisetorch/default.nix
++++ b/pkgs/applications/audio/noisetorch/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "NoiseTorch";
+-  version = "0.8.2";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lawl";
+     repo = "NoiseTorch";
+     rev = version;
+-    sha256 = "14i04rmraxbddcvk0k9c6ak9invln7002g5jms54kcjzv9p39hbf";
++    sha256 = "1a4g112h83m55pga8kq2a1wzxpycj59v4bygyjfyi1s09q1y97qg";
+   };
+ 
+-  patches = [ ./version.patch ./embedlibrnnoise.patch ];
++  patches = [ ./version.patch ];
+ 
+   vendorSha256 = null;
+ 
+@@ -21,6 +21,8 @@ buildGoModule rec {
+ 
+   buildInputs = [ rnnoise-plugin ];
+ 
++  postPatch = "substituteInPlace main.go --replace 'librnnoise_ladspa/bin/ladspa/librnnoise_ladspa.so' '$RNNOISE_LADSPA_PLUGIN'";
++
+   preBuild = ''
+     export RNNOISE_LADSPA_PLUGIN="${rnnoise-plugin}/lib/ladspa/librnnoise_ladspa.so";
+     go generate;
+diff --git a/pkgs/applications/audio/noisetorch/embedlibrnnoise.patch b/pkgs/applications/audio/noisetorch/embedlibrnnoise.patch
+deleted file mode 100644
+index b1782efb8b35..000000000000
+--- a/pkgs/applications/audio/noisetorch/embedlibrnnoise.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/scripts/embedlibrnnoise.go b/scripts/embedlibrnnoise.go
+-index 43daf80..0b3004b 100644
+---- a/scripts/embedlibrnnoise.go
+-+++ b/scripts/embedlibrnnoise.go
+-@@ -8,7 +8,7 @@ import (
+- )
+- 
+- func main() {
+--	b, err := ioutil.ReadFile("librnnoise_ladspa/bin/ladspa/librnnoise_ladspa.so")
+-+	b, err := ioutil.ReadFile(os.Getenv("RNNOISE_LADSPA_PLUGIN"))
+- 	if err != nil {
+- 		fmt.Printf("Couldn't read librnnoise_ladspa.so: %v\n", err)
+- 		os.Exit(1)
