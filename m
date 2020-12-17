@@ -1,22 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: omit build id
-Date: Thu, 17 Dec 2020 09:59:42 +0000
-Message-ID: <106648.rc544959624@nixpkgs.nixlore.dev>
-In-Reply-To: <106648.rc544846650@nixpkgs.nixlore.dev>
-References: <106648@nixpkgs.nixlore.dev> <106648.rc544846650@nixpkgs.nixlore.dev>
+Subject: Re: zlib fails to build on darwin due to test failure
+Date: Thu, 17 Dec 2020 10:20:12 +0000
+Message-ID: <106694.c747348427@nixpkgs.nixlore.dev>
+In-Reply-To: <106694@nixpkgs.nixlore.dev>
+References: <106694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106648#discussion_r544959624
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106694#issuecomment-747348427
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -113,6 +113,7 @@ let
->              sed -i "$mf" -e 's|/usr/bin/||g ; s|/bin/||g ; s|/sbin/||g'
->          done
->          sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
-> +        sed -i Makefile -e 's|--build-id|--build-id=none|'
-
-:+1: done
+The hydra build for that commit succeeded https://hydra.nixos.org/build/132141708.
