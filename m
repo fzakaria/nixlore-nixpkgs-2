@@ -1,37 +1,38 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nvidia-x11: 455.45.01 -> 460.27.04"
-Date: Thu, 17 Dec 2020 17:09:50 +0000
-Message-ID: <107105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nvidia-x11: 455.45.01 -> 460.27.04"
+Date: Thu, 17 Dec 2020 17:09:51 +0000
+Message-ID: <107105.patch.99aa5a5b0854@nixpkgs.nixlore.dev>
+In-Reply-To: <107105@nixpkgs.nixlore.dev>
+References: <107105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107105/commits/99aa5a5b0854d6f63959cc779fab235e376a7e1e
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This reverts commit 784df0764ff48401507976b8587b9c7d0c46aed9.
-
-See: https://github.com/NixOS/nixpkgs/pull/106999#discussion_r545240286
-
-Sorry for the oversight!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107105
-base-commit: fa0d499dbfa56be0b57b5d822702c624bb434dc1
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 3fa6dba03611..e3407f8fe5f1 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -22,10 +22,10 @@ rec {
+   # Policy: use the highest stable version as the default (on our master).
+   stable = if stdenv.hostPlatform.system == "x86_64-linux"
+     then generic {
+-      version = "460.27.04";
+-      sha256_64bit = "plTqtc5QZQwM0f3MeMZV0N5XOiuSXCCDklL/qyy8HM8=";
+-      settingsSha256 = "hU9J0VSrLXs7N14zq6U5LbBLZXEIyTfih/Bj6eFcMf0=";
+-      persistencedSha256 = "PmqhoPskqhJe2FxMrQh9zX1BWQCR2kkfDwvA89+XALA=";
++      version = "455.45.01";
++      sha256_64bit = "6tyMfggvZVQPp/aiSdgwn7VG/mIGb0lUcnAdyMEDoVM=";
++      settingsSha256 = "70ABqnO/heCp/5IztpU0Lo7eZd4n4wUoTlp1xIQ3aCc=";
++      persistencedSha256 = "36sM+djZvm77Gle7dcZ5tppgzQkD4IA0FJgCGsdZRI8=";
+     }
+     else legacy_390;
+ 
