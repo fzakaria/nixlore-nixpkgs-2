@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: add missing libcap dependency
-Date: Wed, 16 Dec 2020 19:27:14 +0000
-Message-ID: <97952.c746878311@nixpkgs.nixlore.dev>
-In-Reply-To: <97952@nixpkgs.nixlore.dev>
-References: <97952@nixpkgs.nixlore.dev>
+Subject: Re: Allegro 4.4.3: Malformed UTF-8 character (fatal)
+Date: Thu, 17 Dec 2020 11:05:56 +0000
+Message-ID: <97579.c747371806@nixpkgs.nixlore.dev>
+In-Reply-To: <97579@nixpkgs.nixlore.dev>
+References: <97579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97952#issuecomment-746878311
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97579#issuecomment-747371806
+X-GitHub-Login: wheelsandmetal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM but should target staging.
+I'm pretty sure this is fixed now
