@@ -1,19 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [20.09] nomad: 0.11.4 -> 0.11.8, 0.12.2 -> 0.12.9
-Date: Thu, 17 Dec 2020 18:02:24 +0000
-Message-ID: <106416.r554855446@nixpkgs.nixlore.dev>
-In-Reply-To: <106416@nixpkgs.nixlore.dev>
-References: <106416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
+Date: Thu, 17 Dec 2020 18:18:28 +0000
+Message-ID: <106454.rc545302612@nixpkgs.nixlore.dev>
+In-Reply-To: <106454.rc545051779@nixpkgs.nixlore.dev>
+References: <106454@nixpkgs.nixlore.dev> <106454.rc545051779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106416#pullrequestreview-554855446
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#discussion_r545302612
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/nomad/generic.nix b/pkgs/applications/networking/cluster/nomad/generic.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, buildGoPackage, fetchFromGitHub, version, sha256 }:
+> +{ stdenv , buildGoPackage , fetchFromGitHub , version , sha256 }:
 
-Still LGTM :sweat_smile:
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+Whoops, thanks!
