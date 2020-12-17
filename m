@@ -1,38 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.ansi2html: disable on python 2
-Date: Thu, 17 Dec 2020 17:38:38 +0000
-Message-ID: <107107.patch.819bfa36c702@nixpkgs.nixlore.dev>
-In-Reply-To: <107107@nixpkgs.nixlore.dev>
-References: <107107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.awkward: 0.4.5 -> 1.0.1, awkward1 -> awkward
+Date: Thu, 17 Dec 2020 17:41:53 +0000
+Message-ID: <107108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107107/commits/819bfa36c7020ebf92702e7991856942ab496482
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107108
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansi2html/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ansi2html/default.nix b/pkgs/development/python-modules/ansi2html/default.nix
-index 76775acb1632..df115cf7c470 100644
---- a/pkgs/development/python-modules/ansi2html/default.nix
-+++ b/pkgs/development/python-modules/ansi2html/default.nix
-@@ -4,6 +4,8 @@ buildPythonPackage rec {
-   pname = "ansi2html";
-   version = "1.6.0";
- 
-+  disabled = !isPy3k;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0f124ea7efcf3f24f1f9398e527e688c9ae6eab26b0b84e1299ef7f94d92c596";
-@@ -22,6 +24,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ralphbean/ansi2html";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ davidtwco ];
--    platforms = platforms.all;
-   };
- }
+Pick up work started in #106175
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107108
+base-commit: 230e0a31a08bc7b4537ebce925a1a2ad70eeadeb
