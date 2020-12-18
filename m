@@ -1,38 +1,52 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redmine: wrap rdm-mailhandler.rb for inbound e-mail capabilities
-Date: Fri, 18 Dec 2020 14:17:33 +0000
-Message-ID: <107155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redmine: wrap rdm-mailhandler.rb for inbound e-mail capabilities
+Date: Fri, 18 Dec 2020 14:17:34 +0000
+Message-ID: <107155.patch.1288f41c6ee3@nixpkgs.nixlore.dev>
+In-Reply-To: <107155@nixpkgs.nixlore.dev>
+References: <107155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107155/commits/1288f41c6ee3506654d2f88a204f2f7951b8f664
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`redmine` has the ability to process inbound e-mail through the use of a `rdm-mailhandler.rb` script.
-
-Added the following to my configuration to test:
-```
-services.postfix.extraAliases = ''
-  redmine-test-project: "|${pkgs.redmine}/bin/rdm-mailhandler.rb --verbose --url https://XXX --key XXX --project redmine-test-project" 
-'';
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107155
-base-commit: 7698aa9776244ae69aa6b3714f05d676dd33b100
+ pkgs/applications/version-management/redmine/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
+index defbf9c2aec4..4279fdd5f995 100644
+--- a/pkgs/applications/version-management/redmine/default.nix
++++ b/pkgs/applications/version-management/redmine/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, bundlerEnv, ruby }:
++{ stdenv, fetchurl, bundlerEnv, ruby, makeWrapper }:
+ 
+ let
+   version = "4.1.1";
+@@ -19,6 +19,7 @@ in
+       sha256 = "1nndy5hz8zvfglxf1f3bsb1pkrfwinfxzkdan1vjs3rkckkszyh5";
+     };
+ 
++    nativeBuildInputs = [ makeWrapper ];
+     buildInputs = [ rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler ];
+ 
+     # taken from https://www.redmine.org/issues/33784
+@@ -31,12 +32,14 @@ in
+     '';
+ 
+     installPhase = ''
+-      mkdir -p $out/share
++      mkdir -p $out/bin $out/share
+       cp -r . $out/share/redmine
+       for i in config files log plugins public/plugin_assets public/themes tmp; do
+         rm -rf $out/share/redmine/$i
+         ln -fs /run/redmine/$i $out/share/redmine/$i
+       done
++
++      makeWrapper ${rubyEnv.wrappedRuby}/bin/ruby $out/bin/rdm-mailhandler.rb --add-flags $out/share/redmine/extra/mail_handler/rdm-mailhandler.rb
+     '';
+ 
+     meta = with stdenv.lib; {
