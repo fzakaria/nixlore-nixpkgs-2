@@ -1,36 +1,40 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "Jeff Slight" <jslight90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: move custom_hooks_dir into gitaly config
-Date: Fri, 18 Dec 2020 22:19:21 +0000
-Message-ID: <107174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: move custom_hooks_dir into gitaly config
+Date: Fri, 18 Dec 2020 22:19:22 +0000
+Message-ID: <107174.patch.31cd22db3e81@nixpkgs.nixlore.dev>
+In-Reply-To: <107174@nixpkgs.nixlore.dev>
+References: <107174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107174/commits/31cd22db3e810c37b41ad782c3284136b6d86891
 X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Gitaly 13.1 changed the location to specify the `custom_hooks_dir` configuration option.
-
-From https://about.gitlab.com/releases/2020/06/22/gitlab-13-1-released/#upgrade:
-> Configuration values used by server-side Git hooks in Gitaly were stored in gitlab-shell/config.yml. They are now stored in Gitaly’s config.toml file under the [gitlab] and [hooks] TOML sections.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107174
-base-commit: 88919dbfdc0ac87d2910e3ea93c844e75204a275
+ nixos/modules/services/misc/gitlab.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 3ee7a81dc375..35a9dccdff28 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -44,6 +44,9 @@ let
+     [gitlab-shell]
+     dir = "${cfg.packages.gitlab-shell}"
+ 
++    [hooks]
++    custom_hooks_dir = "${cfg.statePath}/custom_hooks"
++
+     [gitlab]
+     secret_file = "${cfg.statePath}/gitlab_shell_secret"
+     url = "http+unix://${pathUrlQuote gitlabSocket}"
+@@ -65,7 +68,6 @@ let
+     repos_path = "${cfg.statePath}/repositories";
+     secret_file = "${cfg.statePath}/gitlab_shell_secret";
+     log_file = "${cfg.statePath}/log/gitlab-shell.log";
+-    custom_hooks_dir = "${cfg.statePath}/custom_hooks";
+     redis = {
+       bin = "${pkgs.redis}/bin/redis-cli";
+       host = "127.0.0.1";
