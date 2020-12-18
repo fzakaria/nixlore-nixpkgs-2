@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Algram" <Algram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pappl: init at 1.0.0
-Date: Fri, 18 Dec 2020 07:56:26 +0000
-Message-ID: <107009.c747931050@nixpkgs.nixlore.dev>
-In-Reply-To: <107009@nixpkgs.nixlore.dev>
-References: <107009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: 1.3.00.25560 -> 1.3.00.30857
+Date: Fri, 18 Dec 2020 09:06:31 +0000
+Message-ID: <106826.c747959939@nixpkgs.nixlore.dev>
+In-Reply-To: <106826@nixpkgs.nixlore.dev>
+References: <106826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107009#issuecomment-747931050
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106826#issuecomment-747959939
+X-GitHub-Login: Algram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @marsam
+Been using this for a week now and it works just fine :+1:
