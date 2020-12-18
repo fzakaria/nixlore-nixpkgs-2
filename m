@@ -1,35 +1,38 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi: support SVG icons
-Date: Fri, 18 Dec 2020 15:02:36 +0000
-Message-ID: <107156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi: support SVG icons
+Date: Fri, 18 Dec 2020 15:02:37 +0000
+Message-ID: <107156.patch.3c813b211846@nixpkgs.nixlore.dev>
+In-Reply-To: <107156@nixpkgs.nixlore.dev>
+References: <107156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107156/commits/3c813b211846c5807245cf826db039e87ba1486d
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Rofi can't render SVG icons.
-
-I don't use any rofi plugins so haven't tested those.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107156
-base-commit: 7698aa9776244ae69aa6b3714f05d676dd33b100
+ pkgs/applications/misc/rofi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index 6ee2cb8c3495..24a97d41b537 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl
+-, autoreconfHook, pkgconfig, libxkbcommon, pango, which, git
++, autoreconfHook, pkgconfig, wrapGAppsHook, libxkbcommon, pango, which, git
+ , cairo, libxcb, xcbutil, xcbutilwm, xcbutilxrm, libstartup_notification
+ , bison, flex, librsvg, check
+ }:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     sed -i 's/~root/~nobody/g' test/helper-expand.c
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig wrapGAppsHook ];
+   buildInputs = [ libxkbcommon pango cairo git bison flex librsvg check
+     libstartup_notification libxcb xcbutil xcbutilwm xcbutilxrm which
+   ];
