@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Update Haskell package set to Stackage Nightly 2020-12-14 (plus other fixes)
-Date: Fri, 18 Dec 2020 19:45:06 +0000
-Message-ID: <107144.merged.1608320706@nixpkgs.nixlore.dev>
-In-Reply-To: <107144@nixpkgs.nixlore.dev>
-References: <107144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages*: Move to emacs*.pkgs
+Date: Fri, 18 Dec 2020 19:50:16 +0000
+Message-ID: <107152.c748288169@nixpkgs.nixlore.dev>
+In-Reply-To: <107152@nixpkgs.nixlore.dev>
+References: <107152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107152#issuecomment-748288169
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0a8fe7bdff0e8005e191ff635a62192a528b6c7.
+> set which contains `emacs.withPackages`. For example, to override
+`emacs.pkgs.emacs.withPackages`,
+
+This is the reason we have with Python `let mypython = python3.override { self = mypython;}; in mypython;`. An alternative to this or having to write `python3.pkgs.python.withPackages` is to move `withPackages` into the package set like Haskell does it, so you get `python3.pkgs.withPackages`. I find the Haskell approach clearest.
