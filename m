@@ -1,51 +1,128 @@
-From: "Marek Mahut" <marek.mahut@fivebinaries.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Fri, 18 Dec 2020 11:52:37 +0000
-Message-ID: <107147.patch.32ea1158f283@nixpkgs.nixlore.dev>
-In-Reply-To: <107147@nixpkgs.nixlore.dev>
-References: <107147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] linux_lqx: init at 5.9.15
+Date: Fri, 18 Dec 2020 11:58:24 +0000
+Message-ID: <107148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107147/commits/32ea1158f283f460549452cf263ab90712656ad7
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107148
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../cluster/terraform-providers/checkly/default.nix         | 6 ++++--
- .../networking/cluster/terraform-providers/default.nix      | 2 +-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Same source as linux_zen but not quite as bleeding edge and stays on an older
+version for longer (e.g. currenly on the newest 5.9 release while linux_zen is
+already on 5.10)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/checkly/default.nix b/pkgs/applications/networking/cluster/terraform-providers/checkly/default.nix
-index 6c0f13c4fc63..9fc5f0893fe4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/checkly/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/checkly/default.nix
-@@ -13,9 +13,11 @@ buildGoModule rec {
- 
-   vendorSha256 = "1k4rpin0ijs31hlfcrgyz97yll89ff6lbnkkscyfiw61xcsz6mhm";
- 
--  postInstall = "mv $out/bin/terraform-provider-checkly{,_v${version}}";
-+  postInstall = ''
-+    mv $out/bin/terraform-provider-checkly{,_v${version}}
-+  '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = "https://github.com/checkly/terraform-provider-checkly";
-     description = "Terraform provider for Checkly";
-     license = licenses.mit;
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 9d9bf8cf1265..36d7b43e7650 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -55,7 +55,7 @@ let
- 
-     # Packages that don't fit the default model
-     ansible = callPackage ./ansible {};
--    checkly = callPackage ./checkly {};
-+    checkly = callPackage ./checkly { };
-     cloudfoundry = callPackage ./cloudfoundry {};
-     elasticsearch = callPackage ./elasticsearch {};
-     gandi = callPackage ./gandi {};
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review pr 107148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages marked as broken and skipped:
+
+- linuxPackages_lqx.ixgbevf
+- linuxPackages_lqx.lttng-modules
+- linuxPackages_lqx.ndiswrapper
+- linuxPackages_lqx.nvidia_x11_legacy304
+- linuxPackages_lqx.phc-intel
+- linuxPackages_lqx.rtl8723bs
+- linuxPackages_lqx.sch_cake
+- linuxPackages_lqx.tbs
+
+  17 packages failed to build:
+
+- linuxPackages_lqx.amdgpu-pro
+- linuxPackages_lqx.anbox
+- linuxPackages_lqx.ati_drivers_x11
+- linuxPackages_lqx.broadcom_sta
+- linuxPackages_lqx.chipsec
+- linuxPackages_lqx.cryptodev
+- linuxPackages_lqx.dpdk
+- linuxPackages_lqx.evdi
+- linuxPackages_lqx.mwprocapture
+- linuxPackages_lqx.mxu11x0
+- linuxPackages_lqx.nvidia_x11_legacy340
+- linuxPackages_lqx.nvidia_x11_legacy390
+- linuxPackages_lqx.oci-seccomp-bpf-hook
+- linuxPackages_lqx.rtl8814au
+- linuxPackages_lqx.rtl8821au
+- linuxPackages_lqx.rtl88xxau-aircrack
+- linuxPackages_lqx.rtlwifi_new
+
+  56 packages built:
+
+- linuxPackages_lqx.acpi_call
+- linuxPackages_lqx.akvcam
+- linuxPackages_lqx.asus-wmi-sensors
+- linuxPackages_lqx.batman_adv
+- linuxPackages_lqx.bbswitch
+- linuxPackages_lqx.bcc
+- linuxPackages_lqx.bpftrace
+- linuxPackages_lqx.can-isotp
+- linuxPackages_lqx.cpupower
+- linuxPackages_lqx.ddcci-driver
+- linuxPackages_lqx.digimend
+- linuxPackages_lqx.ena
+- linuxPackages_lqx.facetimehd
+- linuxPackages_lqx.fwts-efi-runtime
+- linuxPackages_lqx.gcadapter-oc-kmod
+- linuxPackages_lqx.hyperv-daemons
+- linuxPackages_lqx.intel-speed-select
+- linuxPackages_lqx.it87
+- linuxPackages_lqx.jool
+- linuxPackages_lqx.kernel
+- linuxPackages_lqx.mba6x_bl
+- linuxPackages_lqx.netatop
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_lqx.nvidia_x11_vulkan_beta
+- linuxPackages_lqx.nvidiabl
+- linuxPackages_lqx.openafs
+- linuxPackages_lqx.openafs_1_9
+- linuxPackages_lqx.openrazer
+- linuxPackages_lqx.perf
+- linuxPackages_lqx.ply
+- linuxPackages_lqx.r8125
+- linuxPackages_lqx.r8168
+- linuxPackages_lqx.rtl8192eu
+- linuxPackages_lqx.rtl8812au
+- linuxPackages_lqx.rtl8821ce
+- linuxPackages_lqx.rtl8821cu
+- linuxPackages_lqx.rtl88x2bu
+- linuxPackages_lqx.sysdig
+- linuxPackages_lqx.system76
+- linuxPackages_lqx.system76-acpi
+- linuxPackages_lqx.system76-io
+- linuxPackages_lqx.systemtap
+- linuxPackages_lqx.tmon
+- linuxPackages_lqx.tp_smapi
+- linuxPackages_lqx.turbostat
+- linuxPackages_lqx.tuxedo-keyboard
+- linuxPackages_lqx.usbip
+- linuxPackages_lqx.v4l2loopback
+- linuxPackages_lqx.v86d
+- linuxPackages_lqx.vhba
+- linuxPackages_lqx.virtualbox
+- linuxPackages_lqx.virtualboxGuestAdditions
+- linuxPackages_lqx.x86_energy_perf_policy
+- linuxPackages_lqx.xpadneo
+- linuxPackages_lqx.zenpower
+- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
+
+cc @andresilva
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107148
+base-commit: 7ad0bc5bd61263583d383f8f96f722ce6ed49e6f
