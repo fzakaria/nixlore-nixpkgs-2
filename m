@@ -1,77 +1,73 @@
-From: "Marc Seeger" <mseeger@fb.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpm: 4.15.1 -> 4.16.1.2
-Date: Fri, 18 Dec 2020 00:29:44 +0000
-Message-ID: <107126.patch.08725b90e9c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
+Date: Fri, 18 Dec 2020 00:34:36 +0000
+Message-ID: <107126.c747792958@nixpkgs.nixlore.dev>
 In-Reply-To: <107126@nixpkgs.nixlore.dev>
 References: <107126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126/commits/08725b90e9c756e5528d8f626ebdad0af3a86062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#issuecomment-747792958
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/rpm/default.nix | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+Running "nixpkgs-review pr 107126" on my linux box: the only 3 things failing are missing downloads, so those should be broken in master as well.
 
-diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
-index 8acf57570d7c..ac470d3e26a5 100644
---- a/pkgs/tools/package-management/rpm/default.nix
-+++ b/pkgs/tools/package-management/rpm/default.nix
-@@ -1,21 +1,22 @@
--{ stdenv, lib
-+{ stdenv, lib, fetchpatch
- , pkgconfig, autoreconfHook
--, fetchurl, cpio, zlib, bzip2, file, elfutils, libbfd, libarchive, nspr, nss, popt, db, xz, python, lua, llvmPackages
-+, fetchurl, cpio, zlib, bzip2, file, elfutils, libbfd, libgcrypt, libarchive, nspr, nss, popt, db, xz, python, lua, llvmPackages
-+, sqlite
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "rpm";
--  version = "4.15.1";
-+  version = "4.16.1.2";
- 
-   src = fetchurl {
-     url = "http://ftp.rpm.org/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
--    sha256 = "0c6jwail90fhha3bpx70w4a2i8ycxwvnx6zwxm121l8wc3wlbvyx";
-+    sha256 = "1k6ank2aad7r503w12m6m494mxr6iccj52wqhwbc94pwxsf34mw3";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ cpio zlib bzip2 file libarchive nspr nss db xz python lua ]
-+  buildInputs = [ cpio zlib bzip2 file libarchive libgcrypt nspr nss db xz python lua sqlite ]
-                 ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
- 
-   # rpm/rpmlib.h includes popt.h, and then the pkg-config file mentions these as linkage requirements
-@@ -28,14 +29,23 @@ stdenv.mkDerivation rec {
-     "--with-external-db"
-     "--with-lua"
-     "--enable-python"
-+    "--enable-ndb"
-+    "--enable-sqlite"
-     "--localstatedir=/var"
-     "--sharedstatedir=/com"
-   ];
- 
--  postPatch = ''
--    # For Python3, the original expression evaluates as 'python3.4' but we want 'python3.4m' here
--    substituteInPlace configure.ac --replace 'python''${PYTHON_VERSION}' ${python.executable}
-+  # Small fixes for ndb on darwin
-+  # https://github.com/rpm-software-management/rpm/pull/1465
-+  patches = [
-+    (fetchpatch {
-+      name = "darwin-support.patch";
-+      url = "https://github.com/rpm-software-management/rpm/commit/2d20e371d5e38f4171235e5c64068cad30bda557.patch";
-+      sha256 = "0p3j5q5a4hl357maf7018k3826jhcpqg6wfrnccrkv30g0ayk171";
-+    })
-+  ];
- 
-+  postPatch = ''
-     substituteInPlace Makefile.am --replace '@$(MKDIR_P) $(DESTDIR)$(localstatedir)/tmp' ""
-   '';
- 
+```
+$ nix-env -f /home/marc/.cache/nixpkgs-review/pr-107126/nixpkgs -qaP --xml --out-path --show-trace --meta
+57 packages updated:
+aliza aucdtect bluejeans clair clickshare-csc1 clmagma createrepo_c cups-gutenprint-binary Dell diamond diffoscope doodle drawio dtrx ec2-utils epm epson epson-inkjet-printer-workforce epson_201207w flatpak-builder gnunet gnunet-gtk hpmyroom hydra intel-ocl iscan libextractor libmodulemd libmodulemd libmodulemd libmodulemd libsane-dsseries libsolv megacli mkl nice-dcv-client nix-template-rpm perl5.30.3-RPM2 perl5.32.0-RPM2 postscript-lexmark python3.7-mkl-service python3.7-osc python3.8-mkl-service python3.8-osc python3.9-mkl-service python3.9-osc python38Packages.rpm (4.15.1 → 4.16.1.2) python37Packages.rpm (4.15.1 → 4.16.1.2) python39Packages.rpm (4.15.1 → 4.16.1.2) rpm (4.15.1 → 4.16.1.2) rpm-ostree rpmextract scaleft snowsql vdr-xineliboutput vk-messenger yandex-disk
+
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/marc/.cache/nixpkgs-review/pr-107126/build.nix
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+builder for '/nix/store/w8l2wyy84x4678p3ak3kd9jahp7aq3zm-aliza.rpm.drv' failed with exit code 1; last 7 log lines:
+  
+  trying https://drive.google.com/uc?export=download&id=1nggavPhY_633T-AW9PdkcAgbWtzv3QKG
+    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                   Dload  Upload   Total   Spent    Left  Speed
+    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  curl: (22) The requested URL returned error: 404 
+  error: cannot download aliza.rpm from any mirror
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+builder for '/nix/store/40bmlpyjsczfaisp2n6gx412j00shdhp-aucdtect-0.8-2.i586.rpm.drv' failed with exit code 1; last 10 log lines:
+  Warning: Problem : timeout. Will retry in 1 seconds. 3 retries left.
+    0     0    0     0    0     0      0      0 --:--:--  0:02:10 --:--:--     0
+  curl: (28) Failed to connect to www.true-audio.com port 80: Connection timed out
+  Warning: Problem : timeout. Will retry in 2 seconds. 2 retries left.
+    0     0    0     0    0     0      0      0 --:--:--  0:02:11 --:--:--     0
+  curl: (28) Failed to connect to www.true-audio.com port 80: Connection timed out
+  Warning: Problem : timeout. Will retry in 4 seconds. 1 retries left.
+    0     0    0     0    0     0      0      0 --:--:--  0:02:11 --:--:--     0
+  curl: (28) Failed to connect to www.true-audio.com port 80: Connection timed out
+  error: cannot download aucdtect-0.8-2.i586.rpm from any mirror
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+builder for '/nix/store/j53rvaij45cz3sidjc0inrvqlfviqmlp-diamond_3_10-base_x64-111-2-x86_64-linux.rpm.drv' failed with exit code 1; last 10 log lines:
+  ***
+  Unfortunately, we cannot download file diamond_3_10-base_x64-111-2-x86_64-linux.rpm automatically.
+  Please go to http://www.latticesemi.com/view_document?document_id=52180 to download it yourself, and add it to the Nix store
+  using either
+    nix-store --add-fixed sha256 diamond_3_10-base_x64-111-2-x86_64-linux.rpm
+  or
+    nix-prefetch-url --type sha256 file:///path/to/diamond_3_10-base_x64-111-2-x86_64-linux.rpm
+  
+  ***
+  
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+1 dependencies of derivation '/nix/store/v0pczqj8dc4sv2fxcqrkqqym6zaq69i0-aliza-1.98.32.drv' failed to build
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+1 dependencies of derivation '/nix/store/3jfcvjlbsmvjs0bbbm9jdc9yi7qj96b5-aucdtect-0.8-2.drv' failed to build
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+1 dependencies of derivation '/nix/store/inw22di8lk8z5ak77fr8rxk94wcfqa7s-diamond-3.10.drv' failed to build
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+3 dependencies of derivation '/nix/store/fdrc6lk6dkz9cw25vr2c8pmpz0nmv55v-env.drv' failed to build
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/107126
+
+3 packages failed to build:
+aliza aucdtect lattice-diamond
+
+53 packages built:
+bluejeans-gui clair clickshare-csc1 clmagma createrepo_c dell-530cdn diffoscope doodle drawio dsseries dtrx ec2-utils epkowa epm epson-201106w epson-workforce-635-nx625-series epson_201207w flatpak-builder gnunet gnunet-gtk gutenprintBin hpmyroom hydra-unstable intel-ocl libextractor libmodulemd libsolv megacli mkl nice-dcv-client nix-template-rpm perl530Packages.RPM2 perl532Packages.RPM2 postscript-lexmark python37Packages.libmodulemd python37Packages.mkl-service python37Packages.osc python37Packages.rpm python38Packages.libmodulemd python38Packages.mkl-service python38Packages.osc rpm python39Packages.libmodulemd python39Packages.mkl-service python39Packages.osc python39Packages.rpm rpm-ostree rpmextract scaleft snowsql vdrPlugins.xineliboutput vk-messenger yandex-disk
+```
