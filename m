@@ -1,40 +1,29 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-buildtools: 3.3.0 -> 3.5.0
-Date: Fri, 18 Dec 2020 22:43:19 +0000
-Message-ID: <107177.patch.9aac494076bb@nixpkgs.nixlore.dev>
-In-Reply-To: <107177@nixpkgs.nixlore.dev>
-References: <107177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
+Date: Fri, 18 Dec 2020 22:49:24 +0000
+Message-ID: <107126.c748356445@nixpkgs.nixlore.dev>
+In-Reply-To: <107126@nixpkgs.nixlore.dev>
+References: <107126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107177/commits/9aac494076bbc6e28029b28d8fdcf43fa758a380
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#issuecomment-748356445
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/buildtools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> x86_64-darwin
 
-diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-index 43a70c6a765d..66560e768d23 100644
---- a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "bazel-buildtools";
--  version = "3.3.0";
-+  version = "3.5.0";
- 
-   goPackagePath = "github.com/bazelbuild/buildtools";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "bazelbuild";
-     repo = "buildtools";
-     rev = version;
--    sha256 = "0g411gjbm02qd5b50iy6kk81kx2n5zw5x1m6i6g7nrmh38p3pn9k";
-+    sha256 = "179k0kwh7i2azkhk8dw7ac50a05q7n3i29pqaf69yw7jrpbf8k85";
-   };
- 
-   goDeps = ./deps.nix;
+all packages currently do not build on master:
+```
+~ hydra-check --channel master  diffoscope --arch x86_64-darwin --short
+Build Status for diffoscope.x86_64-darwin on master
+✖ (Dependency failed) diffoscope-163 from 2020-12-12 - https://hydra.nixos.org/build/132755775
+
+~ hydra-check --channel master  python38Packages.osc --arch x86_64-darwin --short
+Build Status for python38Packages.osc.x86_64-darwin on master
+✖ (Failed) python3.8-osc-0.170.0 from 2020-12-11 - https://hydra.nixos.org/build/132700478
+
+```
+
+means that nothing new broke :+1:
