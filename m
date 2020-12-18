@@ -1,15 +1,41 @@
-From: "vq" <vq@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge branch 'staging-20.09' into release-20.09
-Date: Fri, 18 Dec 2020 22:30:37 +0000
-Message-ID: <107176.patch.a445a00efb35@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] neomutt: 20201120 -> 20201127
+Date: Fri, 18 Dec 2020 22:30:38 +0000
+Message-ID: <107176.patch.4807d589a9a6@nixpkgs.nixlore.dev>
 In-Reply-To: <107176@nixpkgs.nixlore.dev>
 References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/a445a00efb35bfa61173602adab0904a25fd03c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/4807d589a9a64b74944fb6b601bbedd3e83af3a8
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a445a00efb35bfa61173602adab0904a25fd03c9 is a merge and has no patch of its own.]
+ChangeLog: https://github.com/neomutt/neomutt/releases/tag/20201127
+(cherry picked from commit 64939cff96e1be0dd85ccdfe175e01ada23543ed)
+---
+ pkgs/applications/networking/mailreaders/neomutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index e054a1986129..3ab29e387ac8 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -6,14 +6,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20201120";
++  version = "20201127";
+   pname = "neomutt";
+ 
+   src = fetchFromGitHub {
+     owner  = "neomutt";
+     repo   = "neomutt";
+     rev    = version;
+-    sha256 = "0z6xavgd0zv9pqvfsdyvhhi1q3y7zxhgg24isbnn9r6mldafqwna";
++    sha256 = "sha256-BkDGKZmpwahDw1vD67CyWfxD93H83kcpv5JBGVL5F/o=";
+   };
+ 
+   buildInputs = [
