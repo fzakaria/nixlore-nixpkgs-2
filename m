@@ -1,23 +1,31 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit_9: fix vector intrinsic compiler errors
-Date: Fri, 18 Dec 2020 04:46:52 +0000
-Message-ID: <107131.c747865027@nixpkgs.nixlore.dev>
-In-Reply-To: <107131@nixpkgs.nixlore.dev>
-References: <107131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocaml-lsp: 1.1.0 -> 1.4.0
+Date: Fri, 18 Dec 2020 04:59:36 +0000
+Message-ID: <107133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107131#issuecomment-747865027
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107133
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear reviewers,
+###### Motivation for this change
 
-The issue this fixes manifests during nvcc invocation so it can be reproduced without needing any nvidia drivers or hardware.
+###### Things done
 
-Links to gcc commits reverted:
-https://github.com/gcc-mirror/gcc/commit/ec434f449ddead7da2248b6fe1018e76b71145aa
-https://github.com/gcc-mirror/gcc/commit/1992881bde049433d2585b3fe6f25b80420cd296
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The first is just a mass renaming (no functional changes) which needs to be reverted before the older patch applies. The second is the actual function signature fix, which when reverted fixes the incompatiblility with the pre-9.2 cudatoolkit.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107133
+base-commit: 85298db412bc3f768d0eba099f69a8014525c5dc
