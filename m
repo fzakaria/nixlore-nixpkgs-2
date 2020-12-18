@@ -1,15 +1,34 @@
-From: "vq" <vq@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] Merge pull request #104106 from cole-h/crate2nix-20.09
-Date: Fri, 18 Dec 2020 22:29:43 +0000
-Message-ID: <107176.patch.899024b79ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] linux-hardened: 5.8.x -> 5.9.x
+Date: Fri, 18 Dec 2020 22:29:44 +0000
+Message-ID: <107176.patch.c65d36df6f02@nixpkgs.nixlore.dev>
 In-Reply-To: <107176@nixpkgs.nixlore.dev>
 References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/899024b79ef5c4efe796d9228a6fccd87e18a9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/c65d36df6f022445154004c41cfe5d094dfa3d73
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 899024b79ef5c4efe796d9228a6fccd87e18a9bc is a merge and has no patch of its own.]
+5.8.x is EOL which is kind of unfortunate for a hardened kernel.
+
+(cherry picked from commit 726d307d2c1ebd43ff616a8f1ff9282202657bcf)
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7cfb4ee0c2af..0227c8540d36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17990,7 +17990,7 @@ in
+   # Hardened Linux
+   hardenedLinuxPackagesFor = kernel': overrides:
+     let # Note: We use this hack since the hardened patches can lag behind and we don't want to delay updates:
+-      linux_latest_for_hardened = pkgs.linux_5_8;
++      linux_latest_for_hardened = pkgs.linux_5_9;
+       kernel = (if kernel' == pkgs.linux_latest then linux_latest_for_hardened else kernel').override overrides;
+     in linuxPackagesFor (kernel.override {
+       structuredExtraConfig = import ../os-specific/linux/kernel/hardened/config.nix {
