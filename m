@@ -1,32 +1,30 @@
-From: "Poscat" <poscat@mail.poscat.moe>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] haskellPackages.brotli{,brotli-streams}: unbreak
-Date: Fri, 18 Dec 2020 10:59:21 +0000
-Message-ID: <107144.patch.233b82946a3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] haskellPackages.hoist-error: not broken
+Date: Fri, 18 Dec 2020 10:59:22 +0000
+Message-ID: <107144.patch.aff8bc92aeea@nixpkgs.nixlore.dev>
 In-Reply-To: <107144@nixpkgs.nixlore.dev>
 References: <107144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144/commits/233b82946a3f67d8407724ef45285ced308167bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144/commits/aff8bc92aeeaec986c4449c76b5d2b6974d14713
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f235ea31edd4..c968dc3fcf23 100644
+index c968dc3fcf23..fc793abfd564 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3655,9 +3655,7 @@ broken-packages:
-   - broker-haskell
-   - bronyradiogermany-common
-   - bronyradiogermany-streaming
--  - brotli
-   - brotli-conduit
--  - brotli-streams
-   - browscap
-   - bsd-sysctl
-   - bson
+@@ -6451,7 +6451,6 @@ broken-packages:
+   - hogre
+   - hogre-examples
+   - hois
+-  - hoist-error
+   - hol
+   - hold-em
+   - hole
