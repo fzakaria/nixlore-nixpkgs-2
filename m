@@ -1,24 +1,27 @@
-From: "wangkev" <wangkev@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache Airflow Service
-Date: Fri, 18 Dec 2020 18:21:44 +0000
-Message-ID: <107162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unused: init at 0.2.0
+Date: Fri, 18 Dec 2020 18:50:29 +0000
+Message-ID: <107143.rc546023756@nixpkgs.nixlore.dev>
+In-Reply-To: <107143.rc545893890@nixpkgs.nixlore.dev>
+References: <107143@nixpkgs.nixlore.dev> <107143.rc545893890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107162
-X-GitHub-Login: wangkev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107143#discussion_r546023756
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Not sure if this should be classified as a package request as the package already [exists](https://github.com/NixOS/nixpkgs/blob/e7fe577d9803885d1191c6612b95c246cb605dde/pkgs/development/python-modules/apache-airflow/default.nix), but would like to create a service for apache-airflow.
+> diff --git a/pkgs/development/tools/unused/default.nix b/pkgs/development/tools/unused/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    sha256 = "0ympdwqv9l66cn1cmg7g2d1rsq34a2bp5yv22ljr859hbk3w1jbq";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig cmake ];
+> +
+> +  cargoSha256 = "1scs4yjf70k54i94d520xkd1q4wbqfcs5048j7zhiphmkykx22br";
+> +
+> +  meta = with lib; {
 
-**Metadata**
-
-* homepage URL: https://airflow.apache.org/
-* source URL: https://github.com/apache/airflow/
-* license: apache-2
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107162
+is this serious?
