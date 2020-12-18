@@ -1,27 +1,36 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unused: init at 0.2.0
-Date: Fri, 18 Dec 2020 18:50:29 +0000
-Message-ID: <107143.rc546023756@nixpkgs.nixlore.dev>
-In-Reply-To: <107143.rc545893890@nixpkgs.nixlore.dev>
-References: <107143@nixpkgs.nixlore.dev> <107143.rc545893890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix 2.4: include lowdown in both buildInputs and nativeBuildInputs.
+Date: Fri, 18 Dec 2020 19:07:01 +0000
+Message-ID: <107163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107143#discussion_r546023756
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107163
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/unused/default.nix b/pkgs/development/tools/unused/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "0ympdwqv9l66cn1cmg7g2d1rsq34a2bp5yv22ljr859hbk3w1jbq";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgconfig cmake ];
-> +
-> +  cargoSha256 = "1scs4yjf70k54i94d520xkd1q4wbqfcs5048j7zhiphmkykx22br";
-> +
-> +  meta = with lib; {
 
-is this serious?
+###### Motivation for this change
+
+Lowdown is both called at compile time and statically linked into the nix binary, so we need both when cross-compiling.
+
+With this, `nix-build . --arg system '"aarch64-linux"' --arg crossSystem '(import ./. {}).lib.systems.examples.raspberryPi' -A nixFlakes` works and produces aarch32 binaries that seem to run fine (on the 64-bit build machine, at least - I haven't tried an actual 32-bit ARM processor).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107163
+base-commit: 94bee1090426c1aaee8e20cc5bbb1e30da86c792
