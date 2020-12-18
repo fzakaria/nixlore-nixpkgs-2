@@ -1,33 +1,55 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "Jeff Labonte" <grimsleepless@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lutris 5.7.1 to 5.8.1
-Date: Fri, 18 Dec 2020 03:31:21 +0000
-Message-ID: <107130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lutris: 0.5.7.1 -> 0.5.8.1
+Date: Fri, 18 Dec 2020 03:31:22 +0000
+Message-ID: <107130.patch.b1b72887692b@nixpkgs.nixlore.dev>
+In-Reply-To: <107130@nixpkgs.nixlore.dev>
+References: <107130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107130/commits/b1b72887692b0e25ddde860bae84912ad72bfd29
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to get the latest version of Lutris.
-
-###### Things done
-Updated the version of Lutris and added me as a maintainer of this package.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107130
-base-commit: 85298db412bc3f768d0eba099f69a8014525c5dc
+ pkgs/applications/misc/lutris/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index b3a68cffeff1..586879128140 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -22,6 +22,7 @@
+ , pyyaml
+ , requests
+ , keyring
++, python_magic
+ 
+ # commands that lutris needs
+ , xrandr
+@@ -71,13 +72,13 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "lutris-original";
+-  version = "0.5.7.1";
++  version = "0.5.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lutris";
+     repo = "lutris";
+     rev = "v${version}";
+-    sha256 = "12ispwkbbm5aq263n3bdjmjfkpwplizacnqs2c0wnag4zj4kpm29";
++    sha256 = "1df9wdzk5xwq9i22slgv91m10qv6v9rnj4ykj6rkrv100kwm5gxb";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
+@@ -94,7 +95,7 @@ in buildPythonApplication rec {
+   ] ++ gstDeps;
+ 
+   propagatedBuildInputs = [
+-    evdev distro pyyaml pygobject3 requests pillow dbus-python keyring
++    evdev distro pyyaml pygobject3 requests pillow dbus-python keyring python_magic
+   ];
+ 
+   # avoid double wrapping
