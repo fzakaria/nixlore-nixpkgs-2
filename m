@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03 -> 20.09: Unexpected change in behaviour of wpa_supplicant
-Date: Fri, 18 Dec 2020 15:19:02 +0000
-Message-ID: <102457.closed.1608304742@nixpkgs.nixlore.dev>
-In-Reply-To: <102457@nixpkgs.nixlore.dev>
-References: <102457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.7.0 -> 3.7.1
+Date: Fri, 18 Dec 2020 20:03:58 +0000
+Message-ID: <102451.closed.1608321838@nixpkgs.nixlore.dev>
+In-Reply-To: <102451@nixpkgs.nixlore.dev>
+References: <102451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102457
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102451
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
