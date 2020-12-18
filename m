@@ -1,30 +1,39 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] zfs: Unmark broken on 5.9.x
-Date: Fri, 18 Dec 2020 22:30:55 +0000
-Message-ID: <107176.patch.cd004b28d5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] sysdig: 0.27.0 -> 0.27.1
+Date: Fri, 18 Dec 2020 22:30:56 +0000
+Message-ID: <107176.patch.95c4f23725ba@nixpkgs.nixlore.dev>
 In-Reply-To: <107176@nixpkgs.nixlore.dev>
 References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/cd004b28d5a47200bd95fb1cebde1075cc916ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/95c4f23725ba1158b24644cbf2406d113de1ef7e
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 82a3c6648d2a2fe386e689e27a875a0b437e6ad8)
 ---
- pkgs/os-specific/linux/zfs/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/sysdig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index d818693d1705..3d6d9571c6a8 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -183,7 +183,6 @@ let
-         license = licenses.cddl;
-         platforms = platforms.linux;
-         maintainers = with maintainers; [ jcumming wizeman fpletz globin ];
--        broken = if kernel == null then false else kernel.kernelAtLeast "5.9";
-       };
-     };
- in {
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index bef9231385a0..0433715a5fbc 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "sysdig";
+-  version = "0.27.0";
++  version = "0.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "draios";
+     repo = "sysdig";
+     rev = version;
+-    sha256 = "0lpp271g0749sx7qgpwl6myi0kgfpsxk1kc4yp3r9k1pynv8bq1b";
++    sha256 = "sha256-lYjMvxMIReANNwMr62u881Nugrs9piOaN3EmrvGzRns=";
+   };
+ 
+   nativeBuildInputs = [ cmake perl ];
