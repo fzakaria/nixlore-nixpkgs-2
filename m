@@ -1,33 +1,33 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: fix build
-Date: Fri, 18 Dec 2020 22:00:38 +0000
-Message-ID: <107171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: fix build
+Date: Fri, 18 Dec 2020 22:00:39 +0000
+Message-ID: <107171.patch.4f08696a45a2@nixpkgs.nixlore.dev>
+In-Reply-To: <107171@nixpkgs.nixlore.dev>
+References: <107171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107171/commits/4f08696a45a21c09cff39445b593d973ece77d82
 X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-home-assistnat build was broken
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107171
-base-commit: b6f7f1f673046ad2851728cb8f3a2f0888a1dcf0
+ pkgs/servers/home-assistant/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 4cfc6ed84bb9..9192824d98d3 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -29,6 +29,10 @@ let
+     (mkOverride "yarl" "1.4.2"
+       "0jzpgrdl6415zzl8js7095q8ks14555lhgxah76mimffkr39rkaq")
+ 
++    # Pinned, because hass-nabucasa 0.37.2 needs attrs < 20.3
++    (mkOverride "attrs" "20.2.0"
++      "152m77pcxkfwi0l8r0iwn859jx6gsqvxss1nbm6x7qcypgdlvd96")
++
+     # hass-frontend does not exist in python3.pkgs
+     (self: super: {
+       hass-frontend = self.callPackage ./frontend.nix { };
