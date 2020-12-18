@@ -1,36 +1,33 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix 2.4: include lowdown in both buildInputs and nativeBuildInputs.
-Date: Fri, 18 Dec 2020 19:07:01 +0000
-Message-ID: <107163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix: include lowdown in both buildInputs and nativeBuildInputs.
+Date: Fri, 18 Dec 2020 19:07:02 +0000
+Message-ID: <107163.patch.31441a2ba6f9@nixpkgs.nixlore.dev>
+In-Reply-To: <107163@nixpkgs.nixlore.dev>
+References: <107163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107163/commits/31441a2ba6f919380b248fe2c4451db56b8f7da2
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Lowdown is both called at compile time and statically linked into the nix binary, so we need both when cross-compiling.
-
-With this, `nix-build . --arg system '"aarch64-linux"' --arg crossSystem '(import ./. {}).lib.systems.examples.raspberryPi' -A nixFlakes` works and produces aarch32 binaries that seem to run fine (on the 64-bit build machine, at least - I haven't tried an actual 32-bit ARM processor).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Lowdown is both called at compile time and statically linked into
+the nix binary, so we need both when cross-compiling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107163
-base-commit: 94bee1090426c1aaee8e20cc5bbb1e30da86c792
+ pkgs/tools/package-management/nix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index c17a1a82d9f3..84fc3bee5b74 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -54,7 +54,7 @@ common =
+           brotli boost editline
+         ]
+         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
+-        ++ lib.optionals is24 [ libarchive gmock ]
++        ++ lib.optionals is24 [ libarchive gmock lowdown ]
+         ++ lib.optional withLibseccomp libseccomp
+         ++ lib.optional withAWS
+             ((aws-sdk-cpp.override {
