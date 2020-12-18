@@ -1,29 +1,36 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/sfeed/default.nix
-Date: Fri, 18 Dec 2020 22:11:07 +0000
-Message-ID: <107173.patch.7a8f5d059b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <107173@nixpkgs.nixlore.dev>
-References: <107173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: move custom_hooks_dir into gitaly config
+Date: Fri, 18 Dec 2020 22:19:21 +0000
+Message-ID: <107174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107173/commits/7a8f5d059b5f855ba103cf9d233348b30ef25cc1
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107174
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/misc/sfeed/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/sfeed/default.nix b/pkgs/tools/misc/sfeed/default.nix
-index 2b87f45a18e5..6f205db432f4 100644
---- a/pkgs/tools/misc/sfeed/default.nix
-+++ b/pkgs/tools/misc/sfeed/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit }:
-+{ stdenv, lib, fetchgit }:
- 
- stdenv.mkDerivation rec {
-   pname = "sfeed";
+Gitaly 13.1 changed the location to specify the `custom_hooks_dir` configuration option.
+
+From https://about.gitlab.com/releases/2020/06/22/gitlab-13-1-released/#upgrade:
+> Configuration values used by server-side Git hooks in Gitaly were stored in gitlab-shell/config.yml. They are now stored in Gitaly’s config.toml file under the [gitlab] and [hooks] TOML sections.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107174
+base-commit: 88919dbfdc0ac87d2910e3ea93c844e75204a275
