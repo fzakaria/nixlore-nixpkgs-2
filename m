@@ -1,22 +1,49 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodulemd: Enable darwin support.
+Subject: [PATCH 084/100] libslirp: fix CVE-2020-29129, CVE-2020-29130
 Date: Fri, 18 Dec 2020 22:31:05 +0000
-Message-ID: <107102.c748351011@nixpkgs.nixlore.dev>
-In-Reply-To: <107102@nixpkgs.nixlore.dev>
-References: <107102@nixpkgs.nixlore.dev>
+Message-ID: <107176.patch.b7fd0c05a61b@nixpkgs.nixlore.dev>
+In-Reply-To: <107176@nixpkgs.nixlore.dev>
+References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107102#issuecomment-748351011
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/b7fd0c05a61bd78d9d98660714ebda26c9e36d74
+X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107102` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Fixes out-of-bounds access while processing ARP/NCSI packets.
 
-  4 packages built:
+Fixes: CVE-2020-29129, CVE-2020-29130
+(cherry picked from commit 984271bde32afa5367d7522a37574504fc7e8628)
+---
+ pkgs/development/libraries/libslirp/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-- libmodulemd
-- python37Packages.libmodulemd
-- python38Packages.libmodulemd
-- python39Packages.libmodulemd
+diff --git a/pkgs/development/libraries/libslirp/default.nix b/pkgs/development/libraries/libslirp/default.nix
+index 0413d8a8abc4..2f3abbaff50e 100644
+--- a/pkgs/development/libraries/libslirp/default.nix
++++ b/pkgs/development/libraries/libslirp/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitLab
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -18,6 +19,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0pzgjj2x2vrjshrzrl2x39xp5lgwg4b4y9vs8xvadh1ycl10v3fv";
+   };
+ 
++  patches = [
++    # remove >4.3.1
++    (fetchpatch {
++      name = "CVE-2020-29129_CVE-2020-29130.patch";
++      url = "https://gitlab.freedesktop.org/slirp/libslirp/-/commit/2e1dcbc0c2af64fcb17009eaf2ceedd81be2b27f.patch";
++      sha256 = "01vbjqgnc0kp881l5p6b31cyyirhwhavm6x36hlgkymswvl3wh9w";
++    })
++  ];
++
+   nativeBuildInputs = [ meson ninja pkg-config ];
+ 
+   buildInputs = [ glib ];
