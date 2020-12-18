@@ -1,17 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Merge ungoogled-chromium back into the chromium expressions
-Date: Fri, 18 Dec 2020 18:14:42 +0000
-Message-ID: <106475.c748239815@nixpkgs.nixlore.dev>
-In-Reply-To: <106475@nixpkgs.nixlore.dev>
-References: <106475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtapi: build the 'tapi' executable
+Date: Fri, 18 Dec 2020 19:23:55 +0000
+Message-ID: <106348.rc546045554@nixpkgs.nixlore.dev>
+In-Reply-To: <106348.rc538640492@nixpkgs.nixlore.dev>
+References: <106348@nixpkgs.nixlore.dev> <106348.rc538640492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106475#issuecomment-748239815
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106348#discussion_r546045554
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, the fix worked: https://hydra.nixos.org/build/133146064
+> diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
+> @@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+>    # not allowed for the stdenv.
+>    buildInputs = [ ncurses ];
+> 
+> +  postPatch = ''
+> +    patch -p3 < ${./build-tapi-command.patch}
 
-@squalus and I just pushed 94bee1090426c1aaee8e20cc5bbb1e30da86c792 so you should now be able to update `ungoogled-chromium` by simply running `pkgs/applications/networking/browsers/chromium/update.py` ;)
+I've opened a upstream PR in https://github.com/tpoechtrager/apple-libtapi/pull/17
