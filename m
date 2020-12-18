@@ -1,48 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] webkitgtk: 2.30.2 -> 2.30.3
-Date: Fri, 18 Dec 2020 22:30:13 +0000
-Message-ID: <107176.patch.689d06bc1c81@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] bpytop: 1.0.47 -> 1.0.50
+Date: Fri, 18 Dec 2020 22:30:14 +0000
+Message-ID: <107176.patch.8f86824dae7b@nixpkgs.nixlore.dev>
 In-Reply-To: <107176@nixpkgs.nixlore.dev>
 References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/689d06bc1c81c204e004bc7ae56e3e6d347182a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/8f86824dae7bb3afaab11aea2924c1c81f0ec343
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes processing of malicousliy crafted web content which could lead to
-- CVE-2020-13584: arbitrary code execution due to a use after free issue
-- CVE-2020-9983: code execution due to an out-of-bounds write issue
+Bugfix release for several minor bugs.
 
-Advisory at https://webkitgtk.org/security/WSA-2020-0008.html
-
-Fixes: CVE-2090-13584, CVE-2020-9983
-(cherry picked from commit 48ba279287e544f77fb908c80e169ff9ea6e4148)
+(cherry picked from commit e0f4e7e0917cd856048ad5fa4eb366b7729e45af)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ pkgs/tools/system/bpytop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 8d52e8703a94..a3412e1b0b72 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -59,7 +59,7 @@ with stdenv.lib;
+diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
+index e395b3c5d611..feaebc14e0ad 100644
+--- a/pkgs/tools/system/bpytop/default.nix
++++ b/pkgs/tools/system/bpytop/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.30.2";
-+  version = "2.30.3";
+   pname = "bpytop";
+-  version = "1.0.47";
++  version = "1.0.50";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0ak8slddg7gpk6m096xzkiqw9bfsrrizvqr815bw44665fyf0ry4";
-+    sha256 = "0zsy3say94d9bhaan0l6mfr59z03a5x4kngyy8b2i20n77q19skd";
+   src = fetchFromGitHub {
+     owner = "aristocratos";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1zsxqnisb9zyji6xwl4b7r722mr0g4hs3a74xsfghd5kafvgzj24";
++    sha256 = "10j2g19sh2hl5lzbcllr862hkzr0mc1z8n24afzaycn1sphri8fc";
    };
  
-   patches = optionals stdenv.isLinux [
+   buildInputs = [ makeWrapper ];
