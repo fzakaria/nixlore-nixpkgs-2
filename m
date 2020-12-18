@@ -1,33 +1,36 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] haskell-hledger-lib: override to use the latest version of pretty-simple
-Date: Fri, 18 Dec 2020 10:59:35 +0000
-Message-ID: <107144.patch.dd5ddc821849@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] haskell-configuration-common: cosmetic
+Date: Fri, 18 Dec 2020 10:59:36 +0000
+Message-ID: <107144.patch.f75e9bb4f12a@nixpkgs.nixlore.dev>
 In-Reply-To: <107144@nixpkgs.nixlore.dev>
 References: <107144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144/commits/dd5ddc82184985e31573c108d6024fc79eabfaeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144/commits/f75e9bb4f12a227b4c849e3dcdd6d5b3b78c5d9f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9b0dfaa44282..48768910d0d6 100644
+index 48768910d0d6..6eeed93d3757 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -862,6 +862,10 @@ self: super: {
-   snap-templates = doJailbreak super.snap-templates; # https://github.com/snapframework/snap-templates/issues/22
-   swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
+@@ -1514,7 +1514,6 @@ self: super: {
+   # 2020-11-23: https://github.com/cdornan/fmt/issues/30
+   fmt = dontCheck super.fmt;
  
-+  # hledger-lib requires the latest version of pretty-simple
-+  hledger-lib = super.hledger-lib.override { pretty-simple = self.pretty-simple_4_0_0_0; };
-+  pretty-simple_4_0_0_0 = super.pretty-simple_4_0_0_0.overrideScope (self: super: { prettyprinter = self.prettyprinter_1_7_0; });
+-
+   # 2020-11-27: Tests broken
+   # Upstream issue: https://github.com/haskell-servant/servant-swagger/issues/129
+   servant-swagger = dontCheck super.servant-swagger;
+@@ -1529,4 +1528,5 @@ self: super: {
+ 
+   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
+   pandoc-include-code = doJailbreak super.pandoc-include-code;
 +
-   # Copy hledger man pages from data directory into the proper place. This code
-   # should be moved into the cabal2nix generator.
-   hledger = overrideCabal super.hledger (drv: {
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
