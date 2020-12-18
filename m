@@ -1,63 +1,33 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cjson: init at 1.7.14
-Date: Fri, 18 Dec 2020 21:42:34 +0000
-Message-ID: <107169.patch.5c3307466072@nixpkgs.nixlore.dev>
-In-Reply-To: <107169@nixpkgs.nixlore.dev>
-References: <107169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidia_x11_beta: stable -> 460.27.04
+Date: Fri, 18 Dec 2020 21:57:51 +0000
+Message-ID: <107170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107169/commits/5c330746607296142f251c97b3bdb410c5611f45
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107170
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/libraries/cjson/default.nix | 23 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/cjson/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/cjson/default.nix b/pkgs/development/libraries/cjson/default.nix
-new file mode 100644
-index 000000000000..1a5d4b77f6c0
---- /dev/null
-+++ b/pkgs/development/libraries/cjson/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cjson";
-+  version = "1.7.14";
-+
-+  src = fetchFromGitHub {
-+    owner = "DaveGamble";
-+    repo = "cJSON";
-+    rev = "v${version}";
-+    sha256 = "1a3i9ydl65dgwgmlg79n5q8qilmjkaakq56sam1w25zcrd8jy11q";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/DaveGamble/cJSON";
-+    description = "Ultralightweight JSON parser in ANSI C";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.matthiasbeyer ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb49cde2e6bb..dcb3d5d8db35 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3080,6 +3080,8 @@ in
- 
-   cjdns = callPackage ../tools/networking/cjdns { };
- 
-+  cjson = callPackage ../development/libraries/cjson { };
-+
-   cksfv = callPackage ../tools/networking/cksfv { };
- 
-   clementine = libsForQt514.callPackage ../applications/audio/clementine {
+#106999 but setting nvidia_x11_beta package
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107170
+base-commit: b6f7f1f673046ad2851728cb8f3a2f0888a1dcf0
