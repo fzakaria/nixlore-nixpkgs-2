@@ -1,27 +1,29 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.js_of_ocaml*: 3.7.0 -> 3.8.0
-Date: Fri, 18 Dec 2020 21:55:58 +0000
-Message-ID: <106343.rc546109395@nixpkgs.nixlore.dev>
-In-Reply-To: <106343.patch.ae5cfe7c3596@nixpkgs.nixlore.dev>
-References: <106343@nixpkgs.nixlore.dev> <106343.patch.ae5cfe7c3596@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2020 22:03:10 +0000
+Message-ID: <106343.rc546111978@nixpkgs.nixlore.dev>
+In-Reply-To: <106343.patch.b048d5b84bf5@nixpkgs.nixlore.dev>
+References: <106343@nixpkgs.nixlore.dev> <106343.patch.b048d5b84bf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106343#discussion_r546109395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106343#discussion_r546111978
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/camlp4.nix b/pkgs/development/tools/ocaml/js_of_ocaml/camlp4.nix
-> @@ -1,21 +1,19 @@
+> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+> @@ -1,28 +1,28 @@
 > [...]
+> -		sha256 = "0i0smhvsfx2ydmbyg5ai5cgqsfnng8rkcvys4i3fa55cw24aknrn";
+> -	};
+> +  src = fetchurl {
+> +    url = "https://github.com/ocsigen/js_of_ocaml/releases/download/${version}/js_of_ocaml-${version}.tbz";
+> +    sha256 = "069jyiayxcgwnips3adxb3d53mzd4rrq2783b9fgmsiyzm545lcy";
+> +  };
 >  
-> -	inherit (js_of_ocaml-compiler) installPhase meta;
-> +  inherit (js_of_ocaml-compiler) meta useDune2;
->  
-> -	buildInputs = [ ocaml findlib dune camlp4 ocsigen_deriving ];
-> -
-> -	buildPhase = "dune build -p js_of_ocaml-camlp4";
-> +  buildInputs = [ ocaml findlib dune camlp4 ocsigen_deriving ];
+> -	nativeBuildInputs = [ ocaml findlib dune_2 cppo menhir ];
 
-Are `ocaml`, `findlib`, and `dune` useful here?
+These three elements have been put in `nativeBuildInputs` in that PR: #73820. Probably for a reason. Isn’t this reason still valid?
+
+ping @balsoft
