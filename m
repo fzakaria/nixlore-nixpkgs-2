@@ -1,33 +1,65 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.4.5 -> 1.4.8
-Date: Fri, 18 Dec 2020 04:33:06 +0000
-Message-ID: <107132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.4.5 -> 1.4.8
+Date: Fri, 18 Dec 2020 04:33:07 +0000
+Message-ID: <107132.patch.99061cb6ac81@nixpkgs.nixlore.dev>
+In-Reply-To: <107132@nixpkgs.nixlore.dev>
+References: <107132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107132/commits/99061cb6ac8197d456692ccec06a6bfa8354917a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-https://github.com/facebook/zstd/releases/tag/v1.4.7
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
++ https://github.com/facebook/zstd/releases/tag/v1.4.7
++ https://github.com/facebook/zstd/releases/tag/v1.4.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107132
-base-commit: 266489aefb1d5a4cdc4616aa4d95a789e64ae0ad
+ pkgs/tools/compression/zstd/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index c26ca507525f..913a94e1a003 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, bash, gnugrep
++{ stdenv, fetchFromGitHub, cmake, bash, gnugrep
+ , fixDarwinDylibNames
+ , file
+ , legacySupport ? false
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zstd";
+-  version = "1.4.5";
++  version = "1.4.8";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "zstd";
+     rev = "v${version}";
+-    sha256 = "0ay3qlk4sffnmcl3b34q4zd7mkcmjds023icmib1mdli97qcp38l";
++    sha256 = "018zgigp5xlrb4mgshgrvns0cfbhhcg89cifbjj4rv6s3n9riphw";
+   };
+ 
+   nativeBuildInputs = [ cmake ]
+@@ -22,10 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./playtests-darwin.patch
+-    (fetchpatch {
+-      url = "https://github.com/facebook/zstd/pull/2163.patch";
+-      sha256 = "07mfjc5f9wy0w2xlj36hyf7g5ax9r2rf6ixhkffhnwc6rwy0q54p";
+-    })
+   ] # This I didn't upstream because if you use posix threads with MinGW it will
+     # work fine, and I'm not sure how to write the condition.
+     ++ stdenv.lib.optional stdenv.hostPlatform.isWindows ./mcfgthreads-no-pthread.patch;
+@@ -88,6 +84,7 @@ stdenv.mkDerivation rec {
+       property shared by most LZ compression algorithms, such as zlib.
+     '';
+     homepage = "https://facebook.github.io/zstd/";
++    changelog = "https://github.com/facebook/zstd/blob/v${version}/CHANGELOG";
+     license = with licenses; [ bsd3 ]; # Or, at your opinion, GPL-2.0-only.
+ 
+     platforms = platforms.all;
