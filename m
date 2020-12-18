@@ -1,32 +1,54 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] pandoc: bump the versions of the dependencies to fix the build
-Date: Fri, 18 Dec 2020 10:59:37 +0000
-Message-ID: <107144.patch.b04e3e913fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] pandoc: drop obsolete patches
+Date: Fri, 18 Dec 2020 10:59:38 +0000
+Message-ID: <107144.patch.3f71dc8e3426@nixpkgs.nixlore.dev>
 In-Reply-To: <107144@nixpkgs.nixlore.dev>
 References: <107144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144/commits/b04e3e913fb59bc2158061eda13d92ec81793133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107144/commits/3f71dc8e3426fe77ce1886ec6ba75f5371c3b154
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Version 2.11.3 contains these changes already.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/pandoc/default.nix | 24 -----------------------
+ 1 file changed, 24 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6eeed93d3757..f84b8d057594 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1529,4 +1529,9 @@ self: super: {
-   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
-   pandoc-include-code = doJailbreak super.pandoc-include-code;
+diff --git a/pkgs/development/tools/pandoc/default.nix b/pkgs/development/tools/pandoc/default.nix
+index dbee7631fe00..4f65d5fa5db3 100644
+--- a/pkgs/development/tools/pandoc/default.nix
++++ b/pkgs/development/tools/pandoc/default.nix
+@@ -8,30 +8,6 @@ in
+     configureFlags = drv.configureFlags or [] ++ ["-fembed_data_files"];
+     buildDepends = drv.buildDepends or [] ++ [haskellPackages.file-embed];
+     buildTools = (drv.buildTools or []) ++ [ removeReferencesTo ];
+-    patches = (drv.patches or []) ++ [
+-      # Add xmlns to top-level tags in Docbook, required for nixpkgs manual.
+-      # https://github.com/jgm/pandoc/pull/6923
+-      (fetchpatch {
+-        url = "https://github.com/jgm/pandoc/commit/6f35600204132c5a0907bb7cccb2e10ffb27506a.patch";
+-        sha256 = "gRUqc4YG4lZdCZn21fPmlcrFyZ3/VlDx71lU8GMuGSs=";
+-      })
+-      # Generate admonitions in DocBook, required for nixpkgs manual.
+-      # https://github.com/jgm/pandoc/pull/6922
+-      (fetchpatch {
+-        url = "https://github.com/jgm/pandoc/commit/dc6856530c2cb6ca58ed82721ab895b86cfe0c1c.patch";
+-        sha256 = "EdsUDlHzsfRscXBR4EP2Z5ZEz+NfrmFHnV7c1hJczio=";
+-      })
+-      # Use correct id attributes in DocBook, required for nixpkgs manual.
+-      (fetchpatch {
+-        url = "https://github.com/jgm/pandoc/commit/16ef87745702f69d5aa948fbe6d2101577dee8f4.patch";
+-        sha256 = "WyWTqrO6hGsMgJ7o7QL1BNvhkm0yIO1XJOcfPBDy6ag=";
+-      })
+-      # Allow using admonition titles from Markdown in DocBook.
+-      (fetchpatch {
+-        url = "https://github.com/jgm/pandoc/commit/70c7c5703afcbd1cbf2a80c2be515e038abcd419.patch";
+-        sha256 = "2kHQ1qy/UdDi/chwCBvMjAPA/XFH42vWFCjR46Jgt6M=";
+-      })
+-    ];
+   })).overrideAttrs (drv: {
  
-+  # Update pandoc dependencies to fix the build.
-+  doctemplates = self.doctemplates_0_9;
-+  skylighting = self.skylighting_0_10_2;
-+  skylighting-core = self.skylighting-core_0_10_2;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+     # These libraries are still referenced, because they generate
