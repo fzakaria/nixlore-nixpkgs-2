@@ -1,33 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-powerlevel10k: 0.14.3 -> 0.14.4
-Date: Fri, 18 Dec 2020 17:14:56 +0000
-Message-ID: <107160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-powerlevel10k: 0.14.3 -> 0.14.4
+Date: Fri, 18 Dec 2020 17:14:57 +0000
+Message-ID: <107160.patch.e44a5aacee1b@nixpkgs.nixlore.dev>
+In-Reply-To: <107160@nixpkgs.nixlore.dev>
+References: <107160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107160/commits/e44a5aacee1b37fa75393cd30a84aeee6f2718fb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/romkatv/powerlevel10k/releases/tag/v1.14.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107160
-base-commit: 7c2d13358283858592813f80e3a1f3b4be940050
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+index c8e845eec99e..7e39e6779d19 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "powerlevel10k";
+-  version = "1.14.3";
++  version = "1.14.4";
+ 
+   src = fetchFromGitHub {
+     owner = "romkatv";
+     repo = "powerlevel10k";
+     rev = "v${version}";
+-    sha256 = "073d9hlf6x1nq63mzpywc1b8cljbm1dd8qr07fdf0hsk2fcjiqg7";
++    sha256 = "1072ikklvpvx6qf0q8ydbi1qc1dxjjfs4031b4zzgjw766xnpcbk";
+   };
+ 
+   patches = [
