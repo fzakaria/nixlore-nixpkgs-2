@@ -1,32 +1,57 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] referencesByPopularity: Fix cross compilation
-Date: Fri, 18 Dec 2020 22:29:46 +0000
-Message-ID: <107176.patch.97f498b49d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] referencesByPopularity: Don't use buildPackages at call-site
+Date: Fri, 18 Dec 2020 22:29:47 +0000
+Message-ID: <107176.patch.13f19ce5d43e@nixpkgs.nixlore.dev>
 In-Reply-To: <107176@nixpkgs.nixlore.dev>
 References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/97f498b49d4a32a15ac88f05d26a6887955fdb05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/13f19ce5d43edd43dd8efc8166105003e74ad520
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3e79669db693d9d468af1cd0c68fe4f9f41d06d)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It's cleaner to reference buildPackages directly in
+build-support/docker directly.
 
+(cherry picked from commit 6847a5c12dd59e29dbc939967646ba5ee3fe4537)
+---
+ pkgs/build-support/docker/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index e4e8f794bc4c..4da26ba7cfda 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -15,7 +15,6 @@
+   moreutils,
+   nix,
+   pigz,
+-  referencesByPopularity,
+   rsync,
+   runCommand,
+   runtimeShell,
+@@ -772,7 +771,7 @@ rec {
+             then tag
+             else
+               lib.head (lib.strings.splitString "-" (baseNameOf conf.outPath));
+-        paths = referencesByPopularity overallClosure;
++        paths = buildPackages.referencesByPopularity overallClosure;
+         nativeBuildInputs = [ jq ];
+       } ''
+         ${if (tag == null) then ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7cfb4ee0c2af..337a604b5ce5 100644
+index 337a604b5ce5..7cfb4ee0c2af 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -494,7 +494,7 @@ in
  
    nukeReferences = callPackage ../build-support/nuke-references { };
  
--  referencesByPopularity = callPackage ../build-support/references-by-popularity { };
-+  referencesByPopularity = buildPackages.callPackage ../build-support/references-by-popularity { };
+-  referencesByPopularity = buildPackages.callPackage ../build-support/references-by-popularity { };
++  referencesByPopularity = callPackage ../build-support/references-by-popularity { };
  
    removeReferencesTo = callPackage ../build-support/remove-references-to { };
  
