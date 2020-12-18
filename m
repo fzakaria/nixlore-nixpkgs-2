@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.js_of_ocaml*: 3.7.0 -> 3.8.0
-Date: Fri, 18 Dec 2020 22:03:10 +0000
-Message-ID: <106343.rc546111978@nixpkgs.nixlore.dev>
-In-Reply-To: <106343.patch.b048d5b84bf5@nixpkgs.nixlore.dev>
-References: <106343@nixpkgs.nixlore.dev> <106343.patch.b048d5b84bf5@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2020 22:21:59 +0000
+Message-ID: <106343.rc546118503@nixpkgs.nixlore.dev>
+In-Reply-To: <106343.rc546111978@nixpkgs.nixlore.dev>
+References: <106343@nixpkgs.nixlore.dev> <106343.rc546111978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106343#discussion_r546111978
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106343#discussion_r546118503
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -	nativeBuildInputs = [ ocaml findlib dune_2 cppo menhir ];
 
-These three elements have been put in `nativeBuildInputs` in that PR: #73820. Probably for a reason. Isn’t this reason still valid?
-
-ping @balsoft
+The reason is obvious -- all of those are `nativeBuildInputs` (they are build-time dependencies, so have to run on `build` platform) and not `buildInputs` (which would run on `host` platform).
