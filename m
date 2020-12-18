@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
-Date: Wed, 16 Dec 2020 19:18:18 +0000
-Message-ID: <102355.c746863722@nixpkgs.nixlore.dev>
-In-Reply-To: <102355@nixpkgs.nixlore.dev>
-References: <102355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceres-solver: 1.14.0 -> 2.0.0
+Date: Fri, 18 Dec 2020 08:59:32 +0000
+Message-ID: <102115.merged.1608281972@nixpkgs.nixlore.dev>
+In-Reply-To: <102115@nixpkgs.nixlore.dev>
+References: <102115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#issuecomment-746863722
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102115
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/106858
-> Friday evening I intend to revert the systemd upgrade unless there is a tested fix before then.
+Merged into master as 7268b7602422fa9457f2c9772163f9c4f540b285.
