@@ -1,31 +1,38 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluejeans: 2.17.0 -> 2.19.0
-Date: Fri, 18 Dec 2020 15:21:06 +0000
-Message-ID: <107157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluejeans: 2.17.0 -> 2.19.0
+Date: Fri, 18 Dec 2020 15:21:07 +0000
+Message-ID: <107157.patch.b910e2797cec@nixpkgs.nixlore.dev>
+In-Reply-To: <107157@nixpkgs.nixlore.dev>
+References: <107157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107157/commits/b910e2797cec036cb4073abba482d6309954ed85
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107157
-base-commit: d8cb103f7909a36755ca4e7ca5743802ee4cb982
+ .../networking/instant-messengers/bluejeans/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+index 8b6348340587..5e3f0bdb5d63 100644
+--- a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+@@ -39,12 +39,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bluejeans";
+-  version = "2.17.0";
+-  buildNumber = "11";
++  version = "2.19.0";
++  buildNumber = "61";
+ 
+   src = fetchurl {
+     url = "https://swdl.bluejeans.com/desktop-app/linux/${version}/BlueJeans_${version}.${buildNumber}.rpm";
+-    sha256 = "1h5jbnp5bwy6bpma9a1ia08v7bpz09fm66jsip470k1r7vjjwa68";
++    sha256 = "163p67dqry256d454qzk4k4b692kz8s9fcvaxd6gi7zvnsd48ikr";
+   };
+ 
+   nativeBuildInputs = [ rpmextract makeWrapper ];
