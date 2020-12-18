@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "dankamongmen" <dankamongmen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsurvive, monado, xrgears init
-Date: Fri, 18 Dec 2020 05:23:39 +0000
-Message-ID: <107001.c747875444@nixpkgs.nixlore.dev>
-In-Reply-To: <107001@nixpkgs.nixlore.dev>
-References: <107001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notcurses: init at 2.1.0
+Date: Fri, 18 Dec 2020 05:42:21 +0000
+Message-ID: <106993.c747880876@nixpkgs.nixlore.dev>
+In-Reply-To: <106993@nixpkgs.nixlore.dev>
+References: <106993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107001#issuecomment-747875444
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106993#issuecomment-747880876
+X-GitHub-Login: dankamongmen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I also added an option to permit using monado as a standalone OXR driver: https://github.com/NixOS/nixpkgs/pull/107001/files#diff-106b24654c76c529dc27594b37db5f3597a22b6e8f3d8a8a6ebea6f289d73aa0R5-R9 (tested and it seems to work too)
+One project that is packaged in Debian and Fedora, but I've not yet packaged for NixOS, is [growlight](https://github.com/dankamongmen/growlight). Another is [snd](https://sourceforge.net/p/snd/svn1/HEAD/tree/). I'd be interested in producing a NixOS recipe for Growlight once Notcurses went in.
