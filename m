@@ -1,18 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages*: Move to emacs*.pkgs
-Date: Fri, 18 Dec 2020 19:50:16 +0000
-Message-ID: <107152.c748288169@nixpkgs.nixlore.dev>
-In-Reply-To: <107152@nixpkgs.nixlore.dev>
-References: <107152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firmwareLinuxNonfree: 2020-11-18 -> 2020-12-18
+Date: Fri, 18 Dec 2020 20:10:00 +0000
+Message-ID: <107165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107152#issuecomment-748288169
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107165
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> set which contains `emacs.withPackages`. For example, to override
-`emacs.pkgs.emacs.withPackages`,
+@NeQuissimus 
 
-This is the reason we have with Python `let mypython = python3.override { self = mypython;}; in mypython;`. An alternative to this or having to write `python3.pkgs.python.withPackages` is to move `withPackages` into the package set like Haskell does it, so you get `python3.pkgs.withPackages`. I find the Haskell approach clearest.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107165
+base-commit: b6f7f1f673046ad2851728cb8f3a2f0888a1dcf0
