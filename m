@@ -1,38 +1,27 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cargo-tarpaulin 0.17.0 has been yanked.
-Date: Fri, 18 Dec 2020 15:21:15 +0000
-Message-ID: <107158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.09]_xournalpp:_1.0.19_=E2=86=92_1.0.20?=
+Date: Fri, 18 Dec 2020 15:34:48 +0000
+Message-ID: <107154.c748160084@nixpkgs.nixlore.dev>
+In-Reply-To: <107154@nixpkgs.nixlore.dev>
+References: <107154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107158
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107154#issuecomment-748160084
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo-tarpaulin` 0.17.0 has been [yanked](https://crates.io/crates/cargo-tarpaulin/0.17.0).
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review``
 
-I noticed there was a PR for for 0.16.0, https://github.com/NixOS/nixpkgs/pull/103366, which got replaced by on for 0.17.0, https://github.com/NixOS/nixpkgs/pull/103366.
+```
+1 package built:
+xournalpp
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: `cargo-tarpaulin`
-
-current version: 0.17.0
-desired version: 0.16.0
-
-###### Notify maintainers
-
-maintainers: @HugoReeves
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107158
+$ xournalpp --version
+Xournal++ 1.0.20
+└──libgtk: 3.24.21
+** Message: 10:34:27.379: MemoryLeak: sum 0 objects.
+```
