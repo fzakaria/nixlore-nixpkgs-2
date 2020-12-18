@@ -1,34 +1,39 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Cinnamon Fixup
-Date: Fri, 18 Dec 2020 06:52:46 +0000
-Message-ID: <107135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Revert "cinnamon.cinnamon-session: 4.6.2 -> 4.8.0"
+Date: Fri, 18 Dec 2020 06:52:47 +0000
+Message-ID: <107135.patch.a1bb7efd5a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <107135@nixpkgs.nixlore.dev>
+References: <107135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107135/commits/a1bb7efd5a9e707ed5b420177a8d63ded49f0eae
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-The DE I maintain being left in an absolute mess has driven me to revert all updates so they can be properly tested and pushed as one major update aswell as adding a codeowners on cinnamon, so history doesn't repeat
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 54eed8ab5e4aea37c85e2b604a913ed35e0f064c.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107135
-base-commit: 85298db412bc3f768d0eba099f69a8014525c5dc
+ pkgs/desktops/cinnamon/cinnamon-session/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
+index 02082f64ed3c..4e9c09f4d735 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-session/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-session";
+-  version = "4.8.0";
++  version = "4.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "0sbfd1d4kjiccaq9s36r2cvdcmvd1x2087nkfgl32gwxakqi3g4n";
++    sha256 = "133vpgs0dqr16pvx5wyxhfcargn9wl14z0q99m2pn93hf6zycmsv";
+   };
+ 
+   patches = [
