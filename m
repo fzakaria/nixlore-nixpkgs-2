@@ -1,15 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.4.5 -> 1.4.8
-Date: Fri, 18 Dec 2020 05:24:01 +0000
-Message-ID: <107132.c747875571@nixpkgs.nixlore.dev>
-In-Reply-To: <107132@nixpkgs.nixlore.dev>
-References: <107132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: fix typo in virtualbox installation guide
+Date: Fri, 18 Dec 2020 05:55:52 +0000
+Message-ID: <107134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107132#issuecomment-747875571
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107134
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to go to staging, zstd is way down the dependency tree.
+###### Motivation for this change
+
+Fixes a minor issue in the manual regarding installation inside virtualbox.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107134
+base-commit: 0446b8af52a4c3af59386d3808b1f250c7ad6745
