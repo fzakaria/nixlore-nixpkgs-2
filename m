@@ -1,16 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linux_lqx: init at 5.9.15
-Date: Fri, 18 Dec 2020 12:01:51 +0000
-Message-ID: <107148.c748048928@nixpkgs.nixlore.dev>
-In-Reply-To: <107148@nixpkgs.nixlore.dev>
-References: <107148@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2020 12:08:45 +0000
+Message-ID: <107148.rc545791043@nixpkgs.nixlore.dev>
+In-Reply-To: <107148.patch.0fdf69260a0d@nixpkgs.nixlore.dev>
+References: <107148@nixpkgs.nixlore.dev> <107148.patch.0fdf69260a0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107148#issuecomment-748048928
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107148#discussion_r545791043
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +let
+> +  version = "5.9.15";
+> +in
+> +
+> +buildLinux (args // {
+> +  modDirVersion = "${version}-lqx1";
+> +  inherit version;
+> +  isZen = true;
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Same source as zen, so I didn't bother adding `isLqx`
