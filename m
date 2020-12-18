@@ -1,44 +1,39 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] texlive: Use lib.unique for uniqueness checks
-Date: Fri, 18 Dec 2020 22:30:00 +0000
-Message-ID: <107176.patch.3ace1b0d543e@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] moosefs: fix mfscli
+Date: Fri, 18 Dec 2020 22:30:01 +0000
+Message-ID: <107176.patch.fd2044d846b5@nixpkgs.nixlore.dev>
 In-Reply-To: <107176@nixpkgs.nixlore.dev>
 References: <107176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/3ace1b0d543edac11b848118314e447791bd2865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107176/commits/fd2044d846b590328b8995fd490258bfea3bf468
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 85605c8a296bd54e9c12e1bd1c33bf1e100d40b7 we got a really nice
-performance improvement.
+python in buildInputs fixes automatically mfscli and mfscgiserv.
 
-By using this implementation for texlive instantiation RSS is cut by
-~2.6x with a similar wall time speedup.
-
-(cherry picked from commit ce84cc06bf3a6311c67e73b6675fc5c1317dec23)
+(cherry picked from commit 53fa857092204f29f7058dba9c57bea012d18554)
 ---
- pkgs/tools/typesetting/tex/texlive/combine.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/tools/filesystems/moosefs/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index fb3e6668a47c..891495c46cac 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -31,13 +31,7 @@ let
-       ++ lib.optional (lib.any pkgNeedsRuby splitBin.wrong) ruby;
-   };
+diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
+index df3dd661d75e..503b5fc535c9 100644
+--- a/pkgs/tools/filesystems/moosefs/default.nix
++++ b/pkgs/tools/filesystems/moosefs/default.nix
+@@ -22,12 +22,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
  
--  # TODO: replace by buitin once it exists
--  fastUnique = comparator: list: with lib;
--    let un_adj = l: if length l < 2 then l
--      else optional (head l != elemAt l 1) (head l) ++ un_adj (tail l);
--    in un_adj (lib.sort comparator list);
--
--  uniqueStrings = fastUnique (a: b: a < b);
-+  uniqueStrings = list: lib.sort (a: b: a < b) (lib.unique list);
+   buildInputs =
+-    [ fuse libpcap zlib ];
++    [ fuse libpcap zlib python ];
  
-   mkUniqueOutPaths = pkgs: uniqueStrings
-     (map (p: p.outPath) (builtins.filter lib.isDerivation pkgs));
+   postInstall = ''
+     substituteInPlace $out/sbin/mfscgiserv --replace "datapath=\"$out" "datapath=\""
+-    wrapProgram $out/sbin/mfscgiserv \
+-        --prefix PATH ":" "${python}/bin"
+   '';
+ 
+   meta = with stdenv.lib; {
