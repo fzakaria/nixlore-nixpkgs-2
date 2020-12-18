@@ -1,19 +1,27 @@
-From: "mcbeth" <mcbeth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notcurses: init at 2.1.0
-Date: Fri, 18 Dec 2020 12:28:12 +0000
-Message-ID: <106993.r555445370@nixpkgs.nixlore.dev>
-In-Reply-To: <106993@nixpkgs.nixlore.dev>
-References: <106993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inih: init at r52
+Date: Fri, 18 Dec 2020 13:12:20 +0000
+Message-ID: <107010.rc545821943@nixpkgs.nixlore.dev>
+In-Reply-To: <107010.patch.72f29cde3be7@nixpkgs.nixlore.dev>
+References: <107010@nixpkgs.nixlore.dev> <107010.patch.72f29cde3be7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106993#pullrequestreview-555445370
-X-GitHub-Login: mcbeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107010#discussion_r545821943
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/inih/default.nix b/pkgs/development/libraries/inih/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    "-Dwith_INIReader=true"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Simple .INI file parser in C, good for embedded systems";
+> +    homepage = "https://github.com/benhoyt/inih";
+> +    changelog = "https://github.com/benhoyt/inih/releases/tag/${version}";
+> +    license = licenses.bsd3;
 
-This worked on my ubuntu+nixpkgs and my NixOS machine.  It probably should go into the maintainer's thought queue to support the QR code stuff (I'll never need it, but it is an advertised part of the code base) in the future.
-
-Reviewed-by: mcbeth <mcbeth@users.noreply.github.com>
+Are you going to maintain this package?
