@@ -1,35 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11_beta: 455.45.01 -> 460.27.04
-Date: Fri, 18 Dec 2020 12:14:17 +0000
-Message-ID: <107150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_x11_beta: 455.45.01 -> 460.27.04
+Date: Fri, 18 Dec 2020 12:14:18 +0000
+Message-ID: <107150.patch.87994fa87b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <107150@nixpkgs.nixlore.dev>
+References: <107150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107150/commits/87994fa87b3e3d6773690847f451aaf1f5dca94c
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/106999
-https://github.com/NixOS/nixpkgs/pull/107105
-
-Closes https://github.com/NixOS/nixpkgs/pull/107170
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107150
-base-commit: c898defdbf6867dc3e90ab683375d409a66d357d
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index e3407f8fe5f1..e26811469a95 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -29,8 +29,12 @@ rec {
+     }
+     else legacy_390;
+ 
+-  # No active beta right now
+-  beta = stable;
++  beta = generic {
++    version = "460.27.04";
++    sha256_64bit = "plTqtc5QZQwM0f3MeMZV0N5XOiuSXCCDklL/qyy8HM8=";
++    settingsSha256 = "hU9J0VSrLXs7N14zq6U5LbBLZXEIyTfih/Bj6eFcMf0=";
++    persistencedSha256 = "PmqhoPskqhJe2FxMrQh9zX1BWQCR2kkfDwvA89+XALA=";
++  };
+ 
+   # Vulkan developer beta driver
+   # See here for more information: https://developer.nvidia.com/vulkan-driver
