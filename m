@@ -1,50 +1,35 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fcft: allow to enable and disable text shaping feature
-Date: Fri, 18 Dec 2020 13:49:15 +0000
-Message-ID: <107153.patch.eab35e481d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <107153@nixpkgs.nixlore.dev>
-References: <107153@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[20.09]_xournalpp:_1.0.19_=E2=86=92_1.0.20?=
+Date: Fri, 18 Dec 2020 14:08:47 +0000
+Message-ID: <107154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107153/commits/eab35e481d7cf9af1fb0d8f6028c75b070ab43db
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107154
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be interesting to get rid of the HarfBuzz dependency.
----
- pkgs/development/libraries/fcft/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+(cherry picked from commit a5ec4f99db0050a962ae7bfae90b2ee3ce7c5d9f)
 
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index cbcef07de32b..fd6f26c9789f 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -1,5 +1,8 @@
- { stdenv, lib, fetchgit, pkg-config, meson, ninja, scdoc
--,freetype, fontconfig, harfbuzz, pixman, tllist, check }:
-+, freetype, fontconfig, pixman, tllist, check
-+, withHarfBuzz ? true
-+, harfbuzz
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "fcft";
-@@ -12,10 +15,14 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config meson ninja scdoc ];
--  buildInputs = [ freetype fontconfig pixman tllist harfbuzz ];
-+  buildInputs = [ freetype fontconfig pixman tllist ]
-+    ++ lib.optional withHarfBuzz harfbuzz;
-   checkInputs = [ check ];
- 
--  mesonFlags = [ "--buildtype=release" ];
-+  mesonFlags = [
-+    "--buildtype=release"
-+    "-Dtext-shaping=${if withHarfBuzz then "enabled" else "disabled"}"
-+  ];
- 
-   doCheck = true;
- 
+###### Motivation for this change
+
+Backport minor version update #107115.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107154
+base-commit: dbdfc643d27ed253aef0409c69b7f54e02d5efee
