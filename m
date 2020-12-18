@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildLayeredImage has surprising behaviour wrt. symlink paths on different backends
-Date: Fri, 18 Dec 2020 06:59:25 +0000
-Message-ID: <107021.c747908769@nixpkgs.nixlore.dev>
-In-Reply-To: <107021@nixpkgs.nixlore.dev>
-References: <107021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: 3.24.23 -> 3.24.24
+Date: Fri, 18 Dec 2020 07:28:09 +0000
+Message-ID: <107037.c747920143@nixpkgs.nixlore.dev>
+In-Reply-To: <107037@nixpkgs.nixlore.dev>
+References: <107037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107021#issuecomment-747908769
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107037#issuecomment-747920143
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't seem to reproduce this with Dockerfiles. I suspect it does some logic to avoid having symlink breakage across layers, but I haven't checked the source. Maybe we should do the same.
+This also fixes copying into clipboard links via context menu and from address bar, that went broken with `Firefox 83.0` on `sway`. https://bugzilla.mozilla.org/show_bug.cgi?id=1631061#c31
