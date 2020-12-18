@@ -1,15 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: Warn on wpa_supplicant changes
-Date: Fri, 18 Dec 2020 15:17:55 +0000
-Message-ID: <104589.c748149952@nixpkgs.nixlore.dev>
-In-Reply-To: <104589@nixpkgs.nixlore.dev>
-References: <104589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
+Date: Fri, 18 Dec 2020 15:51:55 +0000
+Message-ID: <104694.rc545923747@nixpkgs.nixlore.dev>
+In-Reply-To: <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
+References: <104694@nixpkgs.nixlore.dev> <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104589#issuecomment-748149952
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r545923747
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: ae07ccf318d
+> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  */
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Library for rapid development of hardware-accelerated multitouch applications.";
+> +    homepage = "https://pypi.python.org/pypi/kivy";
+> +    license = licenses.mit;
+> +    maintainers = [ ];
+
+Please add yourself as a maintainer when adding a new package.
+
+https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-packages
