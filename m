@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkRenamedOptionModule doesn't work in submodules
-Date: Fri, 18 Dec 2020 13:17:53 +0000
-Message-ID: <96006.closed.1608297473@nixpkgs.nixlore.dev>
-In-Reply-To: <96006@nixpkgs.nixlore.dev>
-References: <96006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] initrd: cross compile fix
+Date: Fri, 18 Dec 2020 17:15:27 +0000
+Message-ID: <96005.closed.1608311727@nixpkgs.nixlore.dev>
+In-Reply-To: <96005@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96006
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
