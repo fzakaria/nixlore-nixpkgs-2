@@ -1,27 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Wed, 16 Dec 2020 14:05:25 +0000
-Message-ID: <100655.c746338921@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mp3gain: Fix vulnerabilities
+Date: Fri, 18 Dec 2020 10:11:16 +0000
+Message-ID: <100980.rc545731881@nixpkgs.nixlore.dev>
+In-Reply-To: <100980.patch.487fb291d9d0@nixpkgs.nixlore.dev>
+References: <100980@nixpkgs.nixlore.dev> <100980.patch.487fb291d9d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-746338921
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100980#discussion_r545731881
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  If NixOS' glibc could be made to read a particular constant, hard-coded filename
+> diff --git a/pkgs/applications/audio/mp3gain/default.nix b/pkgs/applications/audio/mp3gain/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation {
+>  
+>    sourceRoot = ".";
+>  
+> +  patchFlags = "-p2";
+> +
+> +  patches = [
+> +    ./patches/0001-fix-security-bugs.patch
 
-We read `/etc/ld-nix.so.preload`, I'm pretty sure we could do something similar for .cache but I don't know much about the implications of that. cc @edolstra 
-
-I'm pretty sure we couldn't load the regular file because Nix can also run on all of those Distros you mentioned and must not accidentally pull in the distro's libraries.
-
-> if there was a parallel build of glibc that does read /etc/ld.so.cache, and the FHS container that @moben mentioned could be made to use that glibc instead of the normal one, then that could also be a route towards success.
-
-That might actually be trivial to support, I'll have a go at that later.
-
-> when I teach pressure-vessel to be able to work from within a Flatpak environment (which is a higher priority for me, because I suspect Steam-on-Flatpak has more users than Steam-on-NixOS and it's a more "normal" FHS environment), using the unofficial Steam package from Flathub could be a route to use Steam on NixOS with fewer NixOS-specific oddities.
-
-With that working, it might even fix our FHS container because it also uses bubblewrap under the hood.
+1. There aren't any other patches there right? No need to put it in a directory if there's only 1 patch, IMO.
+2. Please add a comment saying where the patch came from, or ideally fetch it with `fetchpatch`. Also, is it pending for inclusion upstream? Will it be included in the next release - answers to these should be in a comment.
