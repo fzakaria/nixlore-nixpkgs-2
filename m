@@ -1,38 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-powerlevel10k: 0.14.3 -> 0.14.4
-Date: Fri, 18 Dec 2020 17:14:57 +0000
-Message-ID: <107160.patch.e44a5aacee1b@nixpkgs.nixlore.dev>
-In-Reply-To: <107160@nixpkgs.nixlore.dev>
-References: <107160@nixpkgs.nixlore.dev>
+Subject: cJSON
+Date: Fri, 18 Dec 2020 17:51:31 +0000
+Message-ID: <107161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107160/commits/e44a5aacee1b37fa75393cd30a84aeee6f2718fb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+cJSON aims to be the dumbest possible parser that you 
+can get your job done with. It's a single file of C, 
+and a single header file.
 
-diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-index c8e845eec99e..7e39e6779d19 100644
---- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-+++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "powerlevel10k";
--  version = "1.14.3";
-+  version = "1.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "powerlevel10k";
-     rev = "v${version}";
--    sha256 = "073d9hlf6x1nq63mzpywc1b8cljbm1dd8qr07fdf0hsk2fcjiqg7";
-+    sha256 = "1072ikklvpvx6qf0q8ydbi1qc1dxjjfs4031b4zzgjw766xnpcbk";
-   };
- 
-   patches = [
+- This is a new [build requirement](https://github.com/eclipse/mosquitto#build-dependencies) for mosquitto > 2.0.0. 
+- There is a possible name clash as there is already a Lua and a Python implementation which are using `cjson` as part of their name.
+
+**Metadata**
+
+* homepage URL: https://github.com/DaveGamble/cJSON
+* source URL: https://github.com/DaveGamble/cJSON/archive/v1.7.14.tar.gz
+* license: MIT and ASL 2.0
+* platforms: Unix, unsure about the the others
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107161
