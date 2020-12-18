@@ -1,50 +1,33 @@
-From: "cmeyke" <cmeyke@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tor-browser-bundle-bin: build error
-Date: Fri, 18 Dec 2020 08:46:41 +0000
-Message-ID: <107141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tektoncd-cli: 0.14.0 -> 0.15.0
+Date: Fri, 18 Dec 2020 09:24:39 +0000
+Message-ID: <107142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107141
-X-GitHub-Login: cmeyke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107142
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-tor-browser-bundle-bin can't be build, because https://dist.torproject.org/torbrowser/10.0.5/tor-browser-linux64-10.0.5_en-US.tar.xz is not available anymore.
+###### Motivation for this change
 
-**To Reproduce**
-Installing tor-browser-bundle-bin fails with error: cannot download tor-browser-linux64-10.0.5_en-US.tar.xz from any mirror.
+bump tektoncd-cli/tkn to `0.15.0`
 
-**Expected behavior**
-Installing tor-browser-bundle-bin should work.
+###### Things done
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-@offlinehacker @matejc @doublec @thoughtpolice @joachifm @hax404 @scaredmushroom @KarlJoad
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.83, NixOS, 20.09.2290.647cc06986c (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-20.09.2290.647cc06986c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: tor-browser-bundle-bin
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107141
+GitHub: https://github.com/NixOS/nixpkgs/pull/107142
+base-commit: d294aea6b8a758d4bf7d796004f4aa1275396dc6
