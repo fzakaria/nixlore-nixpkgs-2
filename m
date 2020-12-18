@@ -1,26 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outguess: init at 0.2.2
-Date: Wed, 16 Dec 2020 20:07:02 +0000
-Message-ID: <101824.c746933374@nixpkgs.nixlore.dev>
-In-Reply-To: <101824@nixpkgs.nixlore.dev>
-References: <101824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entt: init at 3.5.2
+Date: Fri, 18 Dec 2020 10:17:33 +0000
+Message-ID: <102036.rc545735341@nixpkgs.nixlore.dev>
+In-Reply-To: <102036.rc530061153@nixpkgs.nixlore.dev>
+References: <102036@nixpkgs.nixlore.dev> <102036.rc530061153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101824#issuecomment-746933374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102036#discussion_r545735341
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  make -C ./jpeg-6b-steg -f makefile.ansi 'CC=gcc -pipe -Wall -funroll-all-loops' CFLAGS=-DHAVE_STDC_HEADERS libjpeg.a
-  make[1]: Entering directory '/build/source/jpeg-6b-steg'
-  echo You must prepare a system-dependent jconfig.h file.
-  You must prepare a system-dependent jconfig.h file.
-  echo Please read the installation directions in install.doc.
-  Please read the installation directions in install.doc.
-  exit 1
-  make[1]: *** [makefile.ansi:124: jconfig.h] Error 1
-  make[1]: Leaving directory '/build/source/jpeg-6b-steg'
-  make: *** [Makefile:50: jpeg-6b-steg/libjpeg.a] Error 2
-```
+> diff --git a/pkgs/development/libraries/entt/default.nix b/pkgs/development/libraries/entt/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/skypjack/entt";
+> +    description = "A header-only, tiny and easy to use library for game programming and much more written in modern C++";
+> +    maintainers = with maintainers; [ twey ];
+> +    license = licenses.mit;
+
+No platforms specified means I guess all platforms should be supported.
