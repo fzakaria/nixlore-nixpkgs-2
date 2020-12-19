@@ -1,55 +1,41 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: fix generate-config's handling of "no-choice" options
-Date: Sat, 19 Dec 2020 00:52:13 +0000
-Message-ID: <107181.patch.16c0697e6822@nixpkgs.nixlore.dev>
-In-Reply-To: <107181@nixpkgs.nixlore.dev>
-References: <107181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashup-events: init at it's-complicated
+Date: Sat, 19 Dec 2020 01:11:48 +0000
+Message-ID: <107182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107181/commits/16c0697e6822b360c3f538fcd443046ea3f3b6fc
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107182
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this change, the script could potentially get confused by
-"menus" containing only one valid option. Thus, with
+###### Motivation for this change
+1. Add [bashup.events](https://github.com/bashup/events), a Bash event/callback/promise library.
+    - I've found the abstractions it provides make it easier to build and interface modular shell libraries.
+    - Here's an example of how the package for a shell script/program/library that needs to source this can [use it as an input](https://github.com/abathur/shellswain/blob/890fe8479dc535e7167ac8ba4ade93c88e5e96b2/default.nix#L21).)
 
-CPU_BIG_ENDIAN = no;
-CPU_LITTLE_ENDIAN = yes;
-ARM64_PA_BITS_48 = yes;
+1.
+    Introduce the nixiverse to its new Bash/shell-packaging superpower that landed in #85827
+![champagne](https://user-images.githubusercontent.com/2548365/102674471-bf2a9380-415b-11eb-8844-b14d2756f529.gif)
 
-the endianness would be set incorrectly:
+###### Things done
 
-GOT: Physical address space size
-GOT: > 1. 48-bit (ARM64_PA_BITS_48)
-GOT: choice[1]: 1
-GOT: Endianness
-GOT:   1. Build big-endian kernel (CPU_BIG_ENDIAN)
-GOT: > 2. Build little-endian kernel (CPU_LITTLE_ENDIAN)
-CHOICE: 1-2?, ANSWER: 1
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested ~execution~ sourcing of all ~binary files~ scripts (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This commit fixes this error by forgetting previous menu choices if a
-line that follows a menu option is neither another menu option nor the
-prompt for choosing one of the options.
+###### Other notes
+- The library isn't versioned, per-se. It has two variants (one for Bash 3.2+, and one for 4.4+) that the author considers current/maintained. I'm not really sure how to handle this, so I just took a stab at it. :) You can see the issue I opened to ask about this at bashup/events#3.
+
 ---
- pkgs/os-specific/linux/kernel/generate-config.pl | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-index 26c559ea9086..6a2aec809a1b 100644
---- a/pkgs/os-specific/linux/kernel/generate-config.pl
-+++ b/pkgs/os-specific/linux/kernel/generate-config.pl
-@@ -61,6 +61,12 @@ sub runConfig {
-             # Remember choice alternatives ("> 1. bla (FOO)" or " 2. bla (BAR) (NEW)").
-             if ($line =~ /^\s*>?\s*(\d+)\.\s+.*?\(([A-Za-z0-9_]+)\)(?:\s+\(NEW\))?\s*$/) {
-                 $choices{$2} = $1;
-+            } else {
-+                # The list of choices has ended without us being
-+                # asked. This happens for options where only one value
-+                # is valid, for instance. The results can foul up
-+                # later options, so forget about it.
-+                %choices = ();
-             }
- 
-             $line = "";
+GitHub: https://github.com/NixOS/nixpkgs/pull/107182
+base-commit: efd24386146c7874d01be33e70de5a3b79cc93fc
