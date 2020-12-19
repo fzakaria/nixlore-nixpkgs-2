@@ -1,12 +1,12 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: subversion-1.9.12: 1 advisory [6.5]
-Date: Sat, 19 Dec 2020 20:41:01 +0000
-Message-ID: <106244.c748522286@nixpkgs.nixlore.dev>
-In-Reply-To: <106244@nixpkgs.nixlore.dev>
-References: <106244@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: subversion-1.12.2: 1 advisory [6.5]
+Date: Sat, 19 Dec 2020 20:41:05 +0000
+Message-ID: <106243.c748522292@nixpkgs.nixlore.dev>
+In-Reply-To: <106243@nixpkgs.nixlore.dev>
+References: <106243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106244#issuecomment-748522286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106243#issuecomment-748522292
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
