@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sheeldotme" <sheeldotme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-analyzer: upgrade to latest llvm release
-Date: Wed, 16 Dec 2020 19:57:45 +0000
-Message-ID: <94306.merged.1608148665@nixpkgs.nixlore.dev>
-In-Reply-To: <94306@nixpkgs.nixlore.dev>
-References: <94306@nixpkgs.nixlore.dev>
+Subject: Re: install-grub.pl fails when / is tmpfs
+Date: Sat, 19 Dec 2020 22:54:16 +0000
+Message-ID: <94210.c748536115@nixpkgs.nixlore.dev>
+In-Reply-To: <94210@nixpkgs.nixlore.dev>
+References: <94210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94306
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94210#issuecomment-748536115
+X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c0984706c2d18804498cf9bfbe9e5624f50ac8.
+This is still an issue on `2.4pre20201201_5a6ddb3` with the following mount:
+`tmpfs on /mnt type tmpfs (rw,relatime)`
+
+```
+fileSystems."/" =
+    { device = "tmpfs";
+      fsType = "tmpfs";
+    };
+```
