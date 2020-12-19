@@ -1,12 +1,12 @@
 From: "Daniel Nilsson" <vq@erq.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] liblxi: init at 1.13
-Date: Sat, 19 Dec 2020 22:11:43 +0000
-Message-ID: <107227.patch.5c56cfd61b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxi-tools: init at 1.21
+Date: Sat, 19 Dec 2020 22:11:44 +0000
+Message-ID: <107227.patch.143091fae69a@nixpkgs.nixlore.dev>
 In-Reply-To: <107227@nixpkgs.nixlore.dev>
 References: <107227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107227/commits/5c56cfd61b1f39f6989ac3cf163f3a5dda74ed5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107227/commits/143091fae69a0ca8391661fefdaa70f5559b31f5
 X-GitHub-Login: vq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,44 +17,44 @@ Apply suggestions from code review
 Co-authored-by: Ivar <41924494+IvarWithoutBones@users.noreply.github.com>
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/liblxi/default.nix | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/tools/networking/lxi-tools/default.nix | 34 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
  2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/liblxi/default.nix
+ create mode 100644 pkgs/tools/networking/lxi-tools/default.nix
 
-diff --git a/pkgs/development/libraries/liblxi/default.nix b/pkgs/development/libraries/liblxi/default.nix
+diff --git a/pkgs/tools/networking/lxi-tools/default.nix b/pkgs/tools/networking/lxi-tools/default.nix
 new file mode 100644
-index 000000000000..ebb8cbe0376c
+index 000000000000..3f3e62fb8075
 --- /dev/null
-+++ b/pkgs/development/libraries/liblxi/default.nix
++++ b/pkgs/tools/networking/lxi-tools/default.nix
 @@ -0,0 +1,34 @@
 +{ stdenv, fetchFromGitHub
-+, pkg-config, autoreconfHook
-+, libtirpc, rpcsvc-proto, avahi, libxml2
++, autoreconfHook, pkg-config
++, liblxi, readline, lua
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "liblxi";
-+  version = "1.13";
++  pname = "lxi-tools";
++  version = "1.21";
 +
 +  src = fetchFromGitHub {
 +    owner = "lxi-tools";
-+    repo = "liblxi";
++    repo = "lxi-tools";
 +    rev = "v${version}";
-+    sha256 = "129m0k2wrlgs25qkskynljddqspasla1x8iq51vmg38nhnilpqf6";
++    sha256 = "0rkp6ywsw2zv7hpbr12kba79wkcwqin7xagxxhd968rbfkfdxlwc";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config rpcsvc-proto ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
 +
-+  buildInputs = [ libtirpc avahi libxml2 ];
++  buildInputs = [ liblxi readline lua ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Library for communicating with LXI compatible instruments";
++    description = "Tool for communicating with LXI compatible instruments";
 +    longDescription = ''
-+      liblxi is an open source software library which offers a simple
-+      API for communicating with LXI compatible instruments.
-+      The API allows applications to easily discover instruments
-+      on networks and communicate SCPI commands.
++      lxi-tools is a collection of open source software tools
++      that enables control of LXI compatible instruments such
++      as modern oscilloscopes, power supplies,
++      spectrum analyzers etc.
 +    '';
 +    homepage = "https://lxi-tools.github.io/";
 +    license = licenses.bsd3;
@@ -63,15 +63,15 @@ index 000000000000..ebb8cbe0376c
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 313cfa208d7a..c617da63da6f 100644
+index c617da63da6f..7ad4f3dab5b4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14802,6 +14802,8 @@ in
+@@ -23323,6 +23323,8 @@ in
  
-   libltc = callPackage ../development/libraries/libltc { };
+   lv2-cpp-tools = callPackage ../applications/audio/lv2-cpp-tools { };
  
-+  liblxi = callPackage ../development/libraries/liblxi { };
++  lxi-tools = callPackage ../tools/networking/lxi-tools { };
 +
-   libmaxminddb = callPackage ../development/libraries/libmaxminddb { };
+   lynx = callPackage ../applications/networking/browsers/lynx { };
  
-   libmcrypt = callPackage ../development/libraries/libmcrypt {};
+   lyrebird = callPackage ../applications/audio/lyrebird { };
