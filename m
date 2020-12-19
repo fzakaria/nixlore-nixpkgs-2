@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtl8818fu driver request
-Date: Sat, 19 Dec 2020 04:32:05 +0000
-Message-ID: <91124.c748417541@nixpkgs.nixlore.dev>
-In-Reply-To: <91124@nixpkgs.nixlore.dev>
-References: <91124@nixpkgs.nixlore.dev>
+Subject: Re: dotnet core debugging
+Date: Sat, 19 Dec 2020 05:32:04 +0000
+Message-ID: <91179.c748422727@nixpkgs.nixlore.dev>
+In-Reply-To: <91179@nixpkgs.nixlore.dev>
+References: <91179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91124#issuecomment-748417541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91179#issuecomment-748422727
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
