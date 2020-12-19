@@ -1,18 +1,30 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: fix missing icon issue
-Date: Sat, 19 Dec 2020 05:54:23 +0000
-Message-ID: <107016.c748424673@nixpkgs.nixlore.dev>
-In-Reply-To: <107016@nixpkgs.nixlore.dev>
-References: <107016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kapp: init at 0.34.0
+Date: Sat, 19 Dec 2020 06:31:01 +0000
+Message-ID: <106768.rc546200242@nixpkgs.nixlore.dev>
+In-Reply-To: <106768.patch.6eca0cb40b5b@nixpkgs.nixlore.dev>
+References: <106768@nixpkgs.nixlore.dev> <106768.patch.6eca0cb40b5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107016#issuecomment-748424673
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106768#discussion_r546200242
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems reasonable to me.  The `firefox` package already uses an abstract icon name.
+> diff --git a/pkgs/tools/networking/kapp/default.nix b/pkgs/tools/networking/kapp/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    owner = "vmware-tanzu";
+> +    repo = "carvel-kapp";
+> +    rev = "v${version}";
+> +    sha256 = "145909cbq4yb25r6ccpdhzfwk60q5g2hw6qdp2h6ja1ckrnvffld";
+> +  };
+> +
+> +  goPackagePath = "github.com/vmware-tanzu/carvel-kapp";
+> +
 
-Should we copy all icons in `chrome/icons/default/`?  The `firefox` package copies `default16.png`, ..., and `default128.png`.
-We should also fix `thunderbird-bin`.
+`goPackagePath` isn't needed with `buildGoModule`.
+
+```suggestion
+```
