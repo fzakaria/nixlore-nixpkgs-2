@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluez has a flaky test
-Date: Thu, 17 Dec 2020 11:19:56 +0000
-Message-ID: <91011.c747378764@nixpkgs.nixlore.dev>
-In-Reply-To: <91011@nixpkgs.nixlore.dev>
-References: <91011@nixpkgs.nixlore.dev>
+Subject: Re: redis warns about transparent huge pages support in kernel
+Date: Sat, 19 Dec 2020 12:47:05 +0000
+Message-ID: <90602.c748470094@nixpkgs.nixlore.dev>
+In-Reply-To: <90602@nixpkgs.nixlore.dev>
+References: <90602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91011#issuecomment-747378764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90602#issuecomment-748470094
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
