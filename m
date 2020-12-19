@@ -1,29 +1,37 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcmidi: 2020.11.07 -> 2020.12.10
-Date: Sat, 19 Dec 2020 20:02:43 +0000
-Message-ID: <107221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcmidi: 2020.11.07 -> 2020.12.10
+Date: Sat, 19 Dec 2020 20:02:44 +0000
+Message-ID: <107221.patch.9b48e517b712@nixpkgs.nixlore.dev>
+In-Reply-To: <107221@nixpkgs.nixlore.dev>
+References: <107221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107221/commits/9b48e517b712cb5bcb616e724df3f928950dd70e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107221
-base-commit: b5a1da1665c2a54ca4dbc58683bd5f6e3c7712e5
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index e33ff98587bf..19a0cf8baba7 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "abcMIDI";
+-  version = "2020.11.07";
++  version = "2020.12.10";
+ 
+   src = fetchzip {
+     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
+-    sha256 = "0zwzgqy1wa7yd2cm6spq11lw21mdn92lx8qzrxpk9kxcl03mv5jd";
++    sha256 = "0r9jwjwmdyyfq882mq7gkc2hjrv4ljnidxzlyycjipzndb1gv1ls";
+   };
+ 
+   # There is also a file called "makefile" which seems to be preferred by the standard build phase
