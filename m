@@ -1,37 +1,17 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
-Date: Sat, 19 Dec 2020 15:32:06 +0000
-Message-ID: <104694.rc546250689@nixpkgs.nixlore.dev>
-In-Reply-To: <104694.rc545926362@nixpkgs.nixlore.dev>
-References: <104694@nixpkgs.nixlore.dev> <104694.rc545926362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
+Date: Sat, 19 Dec 2020 18:16:35 +0000
+Message-ID: <104674.c748507158@nixpkgs.nixlore.dev>
+In-Reply-To: <104674@nixpkgs.nixlore.dev>
+References: <104674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r546250689
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-748507158
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  /*
-> +    We cannot run tests as Kivy tries to import itself before being fully
-> +    installed.
-> +    checkInputs = [ pytestCheckHook ];
-> +    pytestFlagsArray = [ "kivy/tests" ];
-> +  */
-> +  doCheck = false;
+**Reminder: Please review!**
 
-The tests still fail with `ModuleNotFoundError: No module named 'kivy.graphics.instructions'`
-```
-ImportError while loading conftest '/build/Kivy-2.0.0/kivy/tests/conftest.py'.
-tests/__init__.py:1: in <module>
-    from kivy.tests.common import GraphicUnitTest, UnitTestTouch, UTMotionEvent, \
-tests/common.py:24: in <module>
-    from kivy.graphics.cgl import cgl_get_backend_name
-graphics/__init__.py:89: in <module>
-    from kivy.graphics.instructions import Callback, Canvas, CanvasBase, \
-E   ModuleNotFoundError: No module named 'kivy.graphics.instructions'
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
