@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: build with broadway backend
-Date: Sat, 19 Dec 2020 19:00:37 +0000
-Message-ID: <107211.r555961818@nixpkgs.nixlore.dev>
-In-Reply-To: <107211@nixpkgs.nixlore.dev>
-References: <107211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapproxy: 1.12.0 -> 1.13.0
+Date: Sat, 19 Dec 2020 19:04:03 +0000
+Message-ID: <107203.c748512465@nixpkgs.nixlore.dev>
+In-Reply-To: <107203@nixpkgs.nixlore.dev>
+References: <107203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107211#pullrequestreview-555961818
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107203#issuecomment-748512465
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Had great success using it as proposed. Didn't build at all before.
 
-Asked upstream and it should not have any downsides, it is supposed to be covered by CI.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+cc @rakesh4g
