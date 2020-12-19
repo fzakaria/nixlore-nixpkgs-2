@@ -1,21 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcodegen: init at 1.6.0
-Date: Sat, 19 Dec 2020 16:52:53 +0000
-Message-ID: <107199.r555954228@nixpkgs.nixlore.dev>
-In-Reply-To: <107199@nixpkgs.nixlore.dev>
-References: <107199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sweet: 1.10.5 -> 2.0
+Date: Sat, 19 Dec 2020 17:07:09 +0000
+Message-ID: <107206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107199#pullrequestreview-555954228
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107206
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-OK
+Update to version [2.0](https://github.com/EliverLara/Sweet/releases/tag/2.0)
 
-It would be great if it was possible to rework the package later to build and package the shared library (`.so`) instead of a static object (`.a`) plus add the pkgconfig file.
+###### Things done
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107206
+base-commit: e52f705248c2086eef8abf091a6f9a625fd9d742
