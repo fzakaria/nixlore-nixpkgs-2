@@ -1,15 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_beta: 455.45.01 -> 460.27.04
-Date: Sat, 19 Dec 2020 06:56:37 +0000
-Message-ID: <107150.merged.1608360997@nixpkgs.nixlore.dev>
-In-Reply-To: <107150@nixpkgs.nixlore.dev>
-References: <107150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 2.1.1-1 -> 4.1.1; fix build
+Date: Sat, 19 Dec 2020 07:20:56 +0000
+Message-ID: <107184.c748433573@nixpkgs.nixlore.dev>
+In-Reply-To: <107184@nixpkgs.nixlore.dev>
+References: <107184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107150
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107184#issuecomment-748433573
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a634c41be12cb1cb4130dccfe42f0404149766dd.
+Result of `nixpkgs-review pr 107184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zcash
