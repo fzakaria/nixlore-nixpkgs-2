@@ -1,66 +1,31 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.phonon-backend-gstreamer: add missing deps
-Date: Sat, 19 Dec 2020 11:44:27 +0000
-Message-ID: <107193.patch.07bfe6866136@nixpkgs.nixlore.dev>
-In-Reply-To: <107193@nixpkgs.nixlore.dev>
-References: <107193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libtorrentRasterbar: 1.2.6 -> 2.0.1
+Date: Sat, 19 Dec 2020 12:01:26 +0000
+Message-ID: <107194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107193/commits/07bfe68661367eaca0382db28272edb734fac933
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107194
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the majority of dependencies reported as not found, except of
-CDDA support and GStreamer netbuffer support.
----
- .../libraries/phonon/backends/gstreamer.nix   | 26 +++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/phonon/backends/gstreamer.nix b/pkgs/development/libraries/phonon/backends/gstreamer.nix
-index 5c0901596b04..37c14d8e0039 100644
---- a/pkgs/development/libraries/phonon/backends/gstreamer.nix
-+++ b/pkgs/development/libraries/phonon/backends/gstreamer.nix
-@@ -1,5 +1,19 @@
--{ stdenv, lib, fetchurl, cmake, gst_all_1, phonon, pkgconfig
--, extra-cmake-modules, qttools, qtbase, qtx11extras
-+{ stdenv, lib, fetchurl
-+, cmake
-+, elfutils # for libdw
-+, gst_all_1
-+, libselinux
-+, libsepol
-+, libunwind
-+, orc
-+, pcre
-+, phonon
-+, pkgconfig
-+, util-linuxMinimal ? null # for libmount
-+, extra-cmake-modules
-+, qttools
-+, qtbase
-+, qtx11extras
- , debug ? false
- }:
- 
-@@ -45,11 +59,19 @@ stdenv.mkDerivation rec {
-     ];
- 
-   buildInputs = with gst_all_1; [
-+    elfutils # for libdw
-     gstreamer
-     gst-plugins-base
-+    libunwind
-+    orc
-+    pcre
-     phonon
-     qtbase
-     qtx11extras
-+  ] ++ optionals stdenv.isLinux [
-+    libselinux
-+    libsepol
-+    util-linuxMinimal # for libmount
-   ];
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107194
+base-commit: aab02ab31647dd9b7c6b6993d9f7744156ae4b9b
