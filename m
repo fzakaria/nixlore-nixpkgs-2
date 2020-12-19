@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
-Date: Sat, 19 Dec 2020 07:45:54 +0000
-Message-ID: <104377.merged.1608363954@nixpkgs.nixlore.dev>
-In-Reply-To: <104377@nixpkgs.nixlore.dev>
-References: <104377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: 5.2 -> 5.3.0
+Date: Sat, 19 Dec 2020 18:02:33 +0000
+Message-ID: <104110.c748505538@nixpkgs.nixlore.dev>
+In-Reply-To: <104110@nixpkgs.nixlore.dev>
+References: <104110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104110#issuecomment-748505538
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 453c116254abe3d7b6b9938ff8092447333db1aa.
+Why was #103992 closed when this was only merged to `master`? Just got bitten by this and updated the package on 20.09 in 7d57790bc12edaa8cbb76c38b28b59535492864e.
