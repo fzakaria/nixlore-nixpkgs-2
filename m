@@ -1,27 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjson: init at 1.7.14
-Date: Sat, 19 Dec 2020 15:34:12 +0000
-Message-ID: <107169.rc546250888@nixpkgs.nixlore.dev>
-In-Reply-To: <107169.rc546147826@nixpkgs.nixlore.dev>
-References: <107169@nixpkgs.nixlore.dev> <107169.rc546147826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrentRasterbar: 1.2.6 -> 2.0.1
+Date: Sat, 19 Dec 2020 15:37:23 +0000
+Message-ID: <107194.c748489482@nixpkgs.nixlore.dev>
+In-Reply-To: <107194@nixpkgs.nixlore.dev>
+References: <107194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107169#discussion_r546250888
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107194#issuecomment-748489482
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cjson/default.nix b/pkgs/development/libraries/cjson/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/DaveGamble/cJSON";
-> +    description = "Ultralightweight JSON parser in ANSI C ";
-> +    license = licenses.mit;
-
-How to have multiple licenses in a package in nixpkgs?
+Appearently 2.x _is_ backwards-compatible to previous versions when built with the right options, while the fix release 1.2.11 broke things that compiled with 1.2.6. So I updated deluge-2_x and qbittorrent both to libtorrent 2.0.x and removed libtorrent 1.2.x.
