@@ -1,19 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mpd2: 1.0.0 -> 2.0.1
-Date: Sat, 19 Dec 2020 23:01:39 +0000
-Message-ID: <107215.c748536943@nixpkgs.nixlore.dev>
-In-Reply-To: <107215@nixpkgs.nixlore.dev>
-References: <107215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dasel: 1.9.1 -> 1.10.0
+Date: Sat, 19 Dec 2020 23:07:10 +0000
+Message-ID: <107231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107215#issuecomment-748536943
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107231
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related:
+###### Motivation for this change
+Upgrade to [1.10.0](https://github.com/TomWright/dasel/releases/tag/v1.10.0)
 
-![20201220_00h00m58s_grim](https://user-images.githubusercontent.com/131599/102701350-79062a80-4256-11eb-87fb-fb904c33112e.png)
+###### Things done
 
-https://github.com/home-assistant/core/pull/44384
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107231
+base-commit: 0c3a7f97fd1492ee846fee91e35551bc6a295c9a
