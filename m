@@ -1,45 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: deluge: enable tests
-Date: Sat, 19 Dec 2020 15:48:37 +0000
-Message-ID: <107201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stern: use stern/stern as upstream source
+Date: Sat, 19 Dec 2020 16:01:07 +0000
+Message-ID: <107202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107201
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107202
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more of a todo item for me or anyone else willing to take up the task than a bug report.
+###### Motivation for this change
+closes #107015
 
-The deluge (2.x) package was originally packaged without tests, because a required package, pytest-twisted, was not packaged at the time. It is packaged now, but enabling tests reveals a lot of failures.
+[wrecker/stern](https://github.com/wercker/stern) hasn't received any commits since 2019.
+The maintainer of stern doesn't work at wercker anymore, and it seems noone else there is maintaining it (https://github.com/wercker/stern/issues/140).
 
-```
-diff --git a/pkgs/applications/networking/p2p/deluge/2/default.nix b/pkgs/applications/networking/p2p/deluge/2/default.nix
-index 2e9f08ce98a..12fc800ddc6 100644
---- a/pkgs/applications/networking/p2p/deluge/2/default.nix
-+++ b/pkgs/applications/networking/p2p/deluge/2/default.nix
-@@ -21,11 +21,13 @@ pythonPackages.buildPythonPackage rec {
-   nativeBuildInputs = [ intltool wrapGAppsHook glib ];
- 
-   checkInputs = with pythonPackages; [
--    pytest /* pytest-twisted */ pytestcov mock
-+    pytest pytest-twisted pytestcov mock
-     mccabe pylint
-   ];
- 
--  doCheck = false; # until pytest-twisted is packaged
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
- 
-   postInstall = ''
-      mkdir -p $out/share/applications
-```
+The community has since moved to [stern/stern](https://github.com/stern/stern) with improvements to the original source.
 
-Most warnings are caused by the update to Python 3.8, and can be fixed by updating deluge to the latest commit ifrom the develop branch. We should consider cherry-picking some of the fixes from there, since a lot of warnings are spammed in the log in a normal setup as well.
+###### Things done
+Since the stern/stern repo has moved to Gomod, I had to refactor this package a bit.
+I also added myself as a maintainer, so i can help keeping the package up2date
 
-However 55 failed tests remain.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107201
+GitHub: https://github.com/NixOS/nixpkgs/pull/107202
+base-commit: 6dc6c33a06d86ad0998dda9168202488b2643ec9
