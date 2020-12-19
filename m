@@ -1,21 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stern: use stern/stern as upstream source
-Date: Sat, 19 Dec 2020 17:20:14 +0000
-Message-ID: <107202.r555955889@nixpkgs.nixlore.dev>
-In-Reply-To: <107202@nixpkgs.nixlore.dev>
-References: <107202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.3.0.1 -> 4.3.1
+Date: Sat, 19 Dec 2020 17:23:00 +0000
+Message-ID: <107205.merged.1608398580@nixpkgs.nixlore.dev>
+In-Reply-To: <107205@nixpkgs.nixlore.dev>
+References: <107205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107202#pullrequestreview-555955889
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107205
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-You might consider reformatting with `nixpkgs-fmt` tool to get whitespace formatting correctly, but that's optional
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Merged into master as 9e2c96b26b19b2dd2465e8a0e04f8681753d9942.
