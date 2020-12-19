@@ -1,36 +1,52 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "Kimat Boven" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ydotool: init module
-Date: Sat, 19 Dec 2020 18:03:29 +0000
-Message-ID: <107210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ydotool: init module
+Date: Sat, 19 Dec 2020 18:03:30 +0000
+Message-ID: <107210.patch.45e0256b06e6@nixpkgs.nixlore.dev>
+In-Reply-To: <107210@nixpkgs.nixlore.dev>
+References: <107210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210/commits/45e0256b06e6884124c9485dd79d260e8c900643
 X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[ydotool](https://github.com/ReimuNotMoe/ydotool) requires a daemon to be started for it to be used:
-```sh
-ydotool key a
-ydotool: notice: ydotoold backend unavailable (may have latency+delay issues)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107210
-base-commit: cb312f3d03dbaf2d60e2fd3917ba2e5d41ffe631
+ nixos/modules/services/desktops/ydotool.nix | 27 +++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 nixos/modules/services/desktops/ydotool.nix
+
+diff --git a/nixos/modules/services/desktops/ydotool.nix b/nixos/modules/services/desktops/ydotool.nix
+new file mode 100644
+index 000000000000..d6763851022f
+--- /dev/null
++++ b/nixos/modules/services/desktops/ydotool.nix
+@@ -0,0 +1,27 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let cfg = config.services.ydotool;
++in {
++  meta = {
++    maintainers = with lib.maintainers; [ kimat ];
++  };
++
++  options.services.ydotool = {
++    enable = mkEnableOption "ydotool";
++  };
++
++  config = mkIf cfg.enable {
++    systemd.user.services.ydotool = {
++      description = "Ydotool daemon";
++      path = with pkgs; [ ydotool ];
++      serviceConfig = {
++        ExecStart = "${pkgs.ydotool}/bin/ydotoold";
++        Restart = "on-failure";
++      };
++      wantedBy = [ "default.target" ];
++    };
++
++    environment.systemPackages = [ pkgs.ydotool ];
++  };
++}
