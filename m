@@ -1,38 +1,38 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qutebrowser: 1.13.1 -> 1.14.0
-Date: Sat, 19 Dec 2020 23:29:47 +0000
-Message-ID: <107232.patch.fb3464a38ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pdfjs: 2.4.456 -> 2.6.347
+Date: Sat, 19 Dec 2020 23:29:48 +0000
+Message-ID: <107232.patch.df5b309d6603@nixpkgs.nixlore.dev>
 In-Reply-To: <107232@nixpkgs.nixlore.dev>
 References: <107232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107232/commits/fb3464a38ae7976b4060db126ede68ca01b87e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107232/commits/df5b309d66032c4fb27d1276832dd3922a709453
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ff57286ee3118a8f4e315b0827506b6836786f1)
+(cherry picked from commit 72f0938597477c92d1389c257cd23e65f0d5b99d)
 ---
  pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 0e3e7205e1f9..05998f9b4e5a 100644
+index 05998f9b4e5a..b40f782e9315 100644
 --- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
 +++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -30,12 +30,12 @@ let
+@@ -11,12 +11,12 @@ assert withMediaPlayback -> gst_all_1 != null;
  
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "1.13.1";
-+  version = "1.14.0";
- 
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "1n72dvrv4dch4i07lsis76p7g16a039fwx8rk7w8q9f60wgqb5i8";
-+    sha256 = "0jip413yvyhdaywz0iadc32aaanjnhbx1d1vwzx3z1xbgc4i9svn";
+ let
+   pdfjs = let
+-    version = "2.4.456";
++    version = "2.6.347";
+   in
+   fetchzip rec {
+     name = "pdfjs-${version}";
+     url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/${name}-dist.zip";
+-    sha256 = "02hpy96pi06gdq2s7n56ycm34d6d3gf8ly22y366np5vpwmc29rx";
++    sha256 = "0d016fyg81cq464li01xlkf9rxrb3rpsvmk5gh9m4d5yzmcakkfm";
+     stripRoot = false;
    };
  
-   # Needs tox
