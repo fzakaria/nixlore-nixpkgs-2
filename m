@@ -1,32 +1,38 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] tomb: 2.7 -> 2.8.1
-Date: Sat, 19 Dec 2020 21:04:34 +0000
-Message-ID: <107226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tomb: 2.7 -> 2.8
+Date: Sat, 19 Dec 2020 21:04:35 +0000
+Message-ID: <107226.patch.4bf72b4f3402@nixpkgs.nixlore.dev>
+In-Reply-To: <107226@nixpkgs.nixlore.dev>
+References: <107226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107226/commits/4bf72b4f340275aee0269943c4e147007b9786d8
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #106249.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107226
-base-commit: 7d57790bc12edaa8cbb76c38b28b59535492864e
+ pkgs/os-specific/linux/tomb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
+index 150c64a04514..ccf341e212fe 100644
+--- a/pkgs/os-specific/linux/tomb/default.nix
++++ b/pkgs/os-specific/linux/tomb/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tomb";
+-  version = "2.7";
++  version = "2.8";
+ 
+   src = fetchFromGitHub {
+     owner  = "dyne";
+     repo   = "Tomb";
+     rev    = "v${version}";
+-    sha256 = "1vzkpzci6cp1r1q2n34pcgcns78i726k8d89dd6pibyj0vfnkl57";
++    sha256 = "sha256-bmkUwj0FFq51MUPbNK7xsyyq4swjZcwFeMwOO3fXCzA=";
+   };
+ 
+   buildInputs = [ sudo zsh pinentry ];
