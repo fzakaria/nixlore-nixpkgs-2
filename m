@@ -1,34 +1,39 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add Darwin support for directx-shader-compiler
-Date: Sat, 19 Dec 2020 06:21:21 +0000
-Message-ID: <107188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] directx-shader-compiler: Add Darwin support
+Date: Sat, 19 Dec 2020 06:21:22 +0000
+Message-ID: <107188.patch.be8a89e7845f@nixpkgs.nixlore.dev>
+In-Reply-To: <107188@nixpkgs.nixlore.dev>
+References: <107188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107188/commits/be8a89e7845f4597f5a9c1d4ac23079b96719ab4
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't test this so if someone would be kind enough to check it runs
-I'd be grateful.
-
-Built on https://github.com/NixOS/nixpkgs/pull/104377
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107188
-base-commit: 6ea2fd15d881006b41ea5bbed0f76bffcd85f9f9
+ pkgs/tools/graphics/directx-shader-compiler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
+index 13665b776469..4e74d2c443f1 100644
+--- a/pkgs/tools/graphics/directx-shader-compiler/default.nix
++++ b/pkgs/tools/graphics/directx-shader-compiler/default.nix
+@@ -36,14 +36,14 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin $out/lib $dev/include
+     mv bin/dxc* $out/bin/
+-    mv lib/libdxcompiler.so* $out/lib/
++    mv lib/libdxcompiler.so* lib/libdxcompiler.*dylib $out/lib/
+     cp -r $src/include/dxc $dev/include/
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "A compiler to compile HLSL programs into DXIL and SPIR-V";
+     homepage = "https://github.com/microsoft/DirectXShaderCompiler";
+-    platforms = platforms.linux;
++    platforms = with platforms; linux ++ darwin;
+     license = licenses.ncsa;
+     maintainers = with maintainers; [ expipiplus1 ];
+   };
