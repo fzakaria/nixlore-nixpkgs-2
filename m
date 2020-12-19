@@ -1,19 +1,18 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
-Date: Sat, 19 Dec 2020 03:13:17 +0000
-Message-ID: <106830.r555911414@nixpkgs.nixlore.dev>
-In-Reply-To: <106830@nixpkgs.nixlore.dev>
-References: <106830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: fix missing icon issue
+Date: Sat, 19 Dec 2020 05:54:23 +0000
+Message-ID: <107016.c748424673@nixpkgs.nixlore.dev>
+In-Reply-To: <107016@nixpkgs.nixlore.dev>
+References: <107016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830#pullrequestreview-555911414
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107016#issuecomment-748424673
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It seems reasonable to me.  The `firefox` package already uses an abstract icon name.
 
-Overall looks good, a comment on ldd to explain why we're ignoring that return would be helpful before committing but I'm approving since others are blocked on this review.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Should we copy all icons in `chrome/icons/default/`?  The `firefox` package copies `default16.png`, ..., and `default128.png`.
+We should also fix `thunderbird-bin`.
