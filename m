@@ -1,33 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.combine: set allowSubstitutes = true
-Date: Sat, 19 Dec 2020 16:35:38 +0000
-Message-ID: <107204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.combine: set allowSubstitutes = true
+Date: Sat, 19 Dec 2020 16:35:39 +0000
+Message-ID: <107204.patch.f86651e63b22@nixpkgs.nixlore.dev>
+In-Reply-To: <107204@nixpkgs.nixlore.dev>
+References: <107204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107204/commits/f86651e63b226db4a18665c97c7597701d2b5096
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Another attempt to fix #88045
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107204
-base-commit: a105609c5e100c5d746bde66a27e2214e854a3ae
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 891495c46cac..0625fe16090a 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -36,7 +36,7 @@ let
+   mkUniqueOutPaths = pkgs: uniqueStrings
+     (map (p: p.outPath) (builtins.filter lib.isDerivation pkgs));
+ 
+-in buildEnv {
++in (buildEnv {
+   name = "texlive-${extraName}-${bin.texliveYear}";
+ 
+   extraPrefix = "/share/texmf";
+@@ -271,6 +271,6 @@ in buildEnv {
+   ''
+     + bin.cleanBrokenLinks
+   ;
+-}
++}).overrideAttrs (_: { allowSubstitutes = true; })
+ # TODO: make TeX fonts visible by fontconfig: it should be enough to install an appropriate file
+ #       similarly, deal with xe(la)tex font visibility?
