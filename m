@@ -1,35 +1,57 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tree-sitter: exports.json was fixed in releases, remove sed
-Date: Sat, 19 Dec 2020 12:37:07 +0000
-Message-ID: <107197.patch.5907bcadfadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tree-sitter: split arguments in library.nix & document
+Date: Sat, 19 Dec 2020 12:37:08 +0000
+Message-ID: <107197.patch.cf8174540413@nixpkgs.nixlore.dev>
 In-Reply-To: <107197@nixpkgs.nixlore.dev>
 References: <107197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107197/commits/5907bcadfadba6a57844eb0952486c535b3a2d82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107197/commits/cf817454041353a235f02d34245e0873a072f31a
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These symbols do not exist anymore in the new tree-sitter releases, so
-we can remove the sed.
 ---
- pkgs/development/tools/parsing/tree-sitter/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/tools/parsing/tree-sitter/default.nix |  6 ++++--
+ pkgs/development/tools/parsing/tree-sitter/library.nix | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index e34350615636..027d10c0572d 100644
+index 027d10c0572d..37811943a6de 100644
 --- a/pkgs/development/tools/parsing/tree-sitter/default.nix
 +++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -60,10 +60,6 @@ in rustPlatform.buildRustPackage {
-     # needed for the tests
-     rm -rf test/fixtures/grammars
-     ln -s ${grammars} test/fixtures/grammars
--
--    # These functions do not appear in the source code
--    sed -i /_ts_query_context/d lib/binding_web/exports.json
--    sed -i /___assert_fail/d lib/binding_web/exports.json
-   '';
+@@ -41,8 +41,10 @@ let
  
-   # Compile web assembly with emscripten. The --debug flag prevents us from
+   builtGrammars = let
+     change = name: grammar:
+-      callPackage ./library.nix {
+-        language = name; inherit version; source = fetchGrammar grammar;
++      callPackage ./library.nix {} {
++        language = name;
++        inherit version;
++        source = fetchGrammar grammar;
+       };
+   in
+     # typescript doesn't have parser.c in the same place as others
+diff --git a/pkgs/development/tools/parsing/tree-sitter/library.nix b/pkgs/development/tools/parsing/tree-sitter/library.nix
+index 36245ff7d449..f78939b22ff9 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/library.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/library.nix
+@@ -1,7 +1,15 @@
+ { stdenv
+-, language
+ , tree-sitter
++}:
++
++# Build a parser grammar and put the resulting shared object in `$out/parser`
++
++{
++  # language name
++  language
++  # version of tree-sitter
+ , version
++  # source for the language grammar
+ , source
+ }:
+ 
