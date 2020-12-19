@@ -1,24 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unused: init at 0.2.1
-Date: Sat, 19 Dec 2020 07:54:22 +0000
-Message-ID: <107077.rc546207794@nixpkgs.nixlore.dev>
-In-Reply-To: <107077@nixpkgs.nixlore.dev>
-References: <107077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Darwin support for directx-shader-compiler
+Date: Sat, 19 Dec 2020 08:08:57 +0000
+Message-ID: <107188.c748439099@nixpkgs.nixlore.dev>
+In-Reply-To: <107188@nixpkgs.nixlore.dev>
+References: <107188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077#discussion_r546207794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107188#issuecomment-748439099
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/unused/default.nix b/pkgs/development/tools/unused/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub, rustPackages, cmake }:
-> +rustPackages.rustPlatform.buildRustPackage rec {
+Result of `nixpkgs-review pr 107188` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-{ stdenv, fetchFromGitHub, rustPlatform, cmake }:
+  1 package built:
 
-rustPlatform.buildRustPackage rec {
-```
+- directx-shader-compiler
