@@ -1,12 +1,12 @@
 From: "zeta-00" <zeta-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: help packaging the `Eclipse JDT Language Server` with nix, and placing it in nixpkgs:
-Date: Sat, 19 Dec 2020 23:24:31 +0000
-Message-ID: <97814.c748538925@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2020 23:26:55 +0000
+Message-ID: <97814.c748539092@nixpkgs.nixlore.dev>
 In-Reply-To: <97814@nixpkgs.nixlore.dev>
 References: <97814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97814#issuecomment-748538925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97814#issuecomment-748539092
 X-GitHub-Login: zeta-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
