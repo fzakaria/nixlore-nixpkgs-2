@@ -1,15 +1,18 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 247.1 -> 247.2
-Date: Sat, 19 Dec 2020 18:41:35 +0000
-Message-ID: <107067.c748509933@nixpkgs.nixlore.dev>
-In-Reply-To: <107067@nixpkgs.nixlore.dev>
-References: <107067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use auto diskSize for make-disk-image
+Date: Sat, 19 Dec 2020 18:47:54 +0000
+Message-ID: <107212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067#issuecomment-748509933
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107212
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-127.0.0.53 should be the stub resolver. Or what do you mean?
+since we now have auto size for disk image we should actually use them where its convenient.
+what I did previously: https://github.com/NixOS/nixpkgs/pull/89331
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107212
+base-commit: f3f3822dca57ba709cf0578370d672e52187c5da
