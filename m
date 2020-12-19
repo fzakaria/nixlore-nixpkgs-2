@@ -1,35 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_4.12.0~?= =?utf-8?q?=CE=B12_=E2=86=92_4.12.0~=CE=B13?=
-Date: Sat, 19 Dec 2020 08:17:03 +0000
-Message-ID: <107191.patch.774a2e7b2259@nixpkgs.nixlore.dev>
-In-Reply-To: <107191@nixpkgs.nixlore.dev>
-References: <107191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages*: Move to emacs*.pkgs
+Date: Sat, 19 Dec 2020 08:37:19 +0000
+Message-ID: <107152.c748442397@nixpkgs.nixlore.dev>
+In-Reply-To: <107152@nixpkgs.nixlore.dev>
+References: <107152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107191/commits/774a2e7b2259ee1c16bd467a32c141208ebd969c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107152#issuecomment-748442397
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.12.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> No reason python3.withPackages couldn't be the endorsed way, no?
 
-diff --git a/pkgs/development/compilers/ocaml/4.12.nix b/pkgs/development/compilers/ocaml/4.12.nix
-index 444d332817b6..16649f09869f 100644
---- a/pkgs/development/compilers/ocaml/4.12.nix
-+++ b/pkgs/development/compilers/ocaml/4.12.nix
-@@ -1,9 +1,9 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "12";
--  patch_version = "0-alpha2";
-+  patch_version = "0-alpha3";
-   src = fetchTarball {
--    url = "http://caml.inria.fr/pub/distrib/ocaml-4.12/ocaml-4.12.0~alpha2.tar.xz";
--    sha256 = "148vgjcfajjvrvh0q9kb2y7fszqd02cikb5wyznz7kjxka6xxyn9";
-+    url = "http://caml.inria.fr/pub/distrib/ocaml-4.12/ocaml-4.12.0~alpha3.tar.xz";
-+    sha256 = "1hqlf9fi5gmvb6r13z5819rg6k813bw9ihgbbji67hhh4q361wlw";
-   };
- }
+Maybe I wasn't clear enough. With the approach in this PR, one *has* to use `python3.pkgs.python.withPackages` if overrides need to be taken into account. There is still a `python3.withPackages` but that won't consider the overrides unless one uses `let mypython = python3.override { self = mypython;}; in mypython;.`. This has caused quite some confusion, and that is why I think the Haskell approach is clearest.
