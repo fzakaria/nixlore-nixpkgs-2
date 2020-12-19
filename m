@@ -1,38 +1,37 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tomb: 2.8 -> 2.8.1
-Date: Sat, 19 Dec 2020 21:04:36 +0000
-Message-ID: <107226.patch.83fce10e6e67@nixpkgs.nixlore.dev>
-In-Reply-To: <107226@nixpkgs.nixlore.dev>
-References: <107226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpd2: 1.0.0 -> 2.0.1
+Date: Sat, 19 Dec 2020 21:10:19 +0000
+Message-ID: <107215.c748525398@nixpkgs.nixlore.dev>
+In-Reply-To: <107215@nixpkgs.nixlore.dev>
+References: <107215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107226/commits/83fce10e6e67ffb24fe938852da36cfb43941347
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107215#issuecomment-748525398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tomb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 107215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-index ccf341e212fe..c099a6601e4a 100644
---- a/pkgs/os-specific/linux/tomb/default.nix
-+++ b/pkgs/os-specific/linux/tomb/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tomb";
--  version = "2.8";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner  = "dyne";
-     repo   = "Tomb";
-     rev    = "v${version}";
--    sha256 = "sha256-bmkUwj0FFq51MUPbNK7xsyyq4swjZcwFeMwOO3fXCzA=";
-+    sha256 = "03zj9az5626kjg96rkqr5sjydqwlrzhz0gq35r62sajv6mn2qm6s";
-   };
- 
-   buildInputs = [ sudo zsh pinentry ];
+  1 package failed to build:
+
+- clerk
+
+  11 packages built:
+
+- beets
+- mpdris2
+- poezio
+- python37Packages.mpd2
+- python37Packages.poezio
+- python38Packages.mpd2
+- python39Packages.mpd2
+- python39Packages.poezio
+- qtile
+- rofi-mpd
+- sonata
+
+Clerk fails like so:
+
+> ERROR: Package 'python-mpd2' requires a different Python: 2.7.18 not in '>=3.6'
