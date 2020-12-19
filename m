@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: python3.pkgs.jax: init
-Date: Sat, 19 Dec 2020 00:46:32 +0000
-Message-ID: <91286.c748390892@nixpkgs.nixlore.dev>
-In-Reply-To: <91286@nixpkgs.nixlore.dev>
-References: <91286@nixpkgs.nixlore.dev>
+Subject: Re: Strange prometheus assertion about "the alertmanagerURL option has been removed"
+Date: Sat, 19 Dec 2020 04:32:00 +0000
+Message-ID: <91240.c748417525@nixpkgs.nixlore.dev>
+In-Reply-To: <91240@nixpkgs.nixlore.dev>
+References: <91240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91286#issuecomment-748390892
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91240#issuecomment-748417525
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think JAX uses bazel 3.1 now (https://github.com/google/jax/blob/master/.bazelversion) - does that make packaging easier?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
