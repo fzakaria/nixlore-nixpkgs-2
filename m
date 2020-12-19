@@ -1,17 +1,35 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "git-machete-bot" <git-machete-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mpd2: 1.0.0 -> 2.0.1
-Date: Sat, 19 Dec 2020 22:52:01 +0000
-Message-ID: <107215.r555973510@nixpkgs.nixlore.dev>
-In-Reply-To: <107215@nixpkgs.nixlore.dev>
-References: <107215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-machete: 2.15.7 -> 2.15.9
+Date: Sat, 19 Dec 2020 22:56:41 +0000
+Message-ID: <107230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107215#pullrequestreview-555973510
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107230
+X-GitHub-Login: git-machete-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream version
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+###### Things done
+ * [ ]  Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+ * Built on platform(s)
+
+   * [x]  NixOS
+   * [ ]  macOS
+   * [ ]  other Linux distributions
+ * [ ]  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+ * [ ]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+ * [x]  Tested execution of all binary files (usually in `./result/bin/`)
+ * [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
+ * [ ]  Ensured that relevant documentation is up to date
+ * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @blitz @Ma27 @tfc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107230
+base-commit: 0c3a7f97fd1492ee846fee91e35551bc6a295c9a
