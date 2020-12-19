@@ -1,15 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mcbeth" <mcbeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorrentRasterbar: 1.2.6 -> 2.0.1
-Date: Sat, 19 Dec 2020 13:53:23 +0000
-Message-ID: <107194.c748477835@nixpkgs.nixlore.dev>
-In-Reply-To: <107194@nixpkgs.nixlore.dev>
-References: <107194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qrcodegen: init at 1.6.0
+Date: Sat, 19 Dec 2020 13:54:21 +0000
+Message-ID: <107199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107194#issuecomment-748477835
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107199
+X-GitHub-Login: mcbeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build qbittorrent
+###### Motivation for this change
+Library is used in notcurses #106993
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107199
+base-commit: 15ab96d5a7c61204be79d0588a4816a0f7969306
