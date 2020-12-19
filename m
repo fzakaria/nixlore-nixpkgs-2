@@ -1,32 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
-Date: Fri, 18 Dec 2020 15:56:08 +0000
-Message-ID: <104694.rc545926362@nixpkgs.nixlore.dev>
-In-Reply-To: <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
-References: <104694@nixpkgs.nixlore.dev> <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
+Date: Sat, 19 Dec 2020 08:22:29 +0000
+Message-ID: <104772.c748440670@nixpkgs.nixlore.dev>
+In-Reply-To: <104772@nixpkgs.nixlore.dev>
+References: <104772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r545926362
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#issuecomment-748440670
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  /*
-> +    We cannot run tests as Kivy tries to import itself before being fully
-> +    installed.
-> +    checkInputs = [ pytestCheckHook ];
-> +    pytestFlagsArray = [ "kivy/tests" ];
-> +  */
-> +  doCheck = false;
+Result of `nixpkgs-review pr 104772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You just need to avoid having "kivy" in the PWD. You could probably do the following to avoid local imports
-```
-preCheck  = ''
-  cd kivy
-'';
-```
+  1 package built:
+
+- mopidy-subidy
