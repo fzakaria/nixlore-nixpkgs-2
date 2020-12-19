@@ -1,17 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: fix generate-config's handling of "no-choice" options
-Date: Sat, 19 Dec 2020 00:52:12 +0000
-Message-ID: <107181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: fix generate-config's handling of "no-choice" options
+Date: Sat, 19 Dec 2020 00:52:13 +0000
+Message-ID: <107181.patch.16c0697e6822@nixpkgs.nixlore.dev>
+In-Reply-To: <107181@nixpkgs.nixlore.dev>
+References: <107181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107181/commits/16c0697e6822b360c3f538fcd443046ea3f3b6fc
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 Prior to this change, the script could potentially get confused by
 "menus" containing only one valid option. Thus, with
@@ -33,12 +32,24 @@ CHOICE: 1-2?, ANSWER: 1
 This commit fixes this error by forgetting previous menu choices if a
 line that follows a menu option is neither another menu option nor the
 prompt for choosing one of the options.
-
-###### Things done
-
-- [x] Compared `linux.configfile` before and after this change → identical
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107181
-base-commit: 1db8a438773d81fce7f6fee323669eda91edc821
+ pkgs/os-specific/linux/kernel/generate-config.pl | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+index 26c559ea9086..6a2aec809a1b 100644
+--- a/pkgs/os-specific/linux/kernel/generate-config.pl
++++ b/pkgs/os-specific/linux/kernel/generate-config.pl
+@@ -61,6 +61,12 @@ sub runConfig {
+             # Remember choice alternatives ("> 1. bla (FOO)" or " 2. bla (BAR) (NEW)").
+             if ($line =~ /^\s*>?\s*(\d+)\.\s+.*?\(([A-Za-z0-9_]+)\)(?:\s+\(NEW\))?\s*$/) {
+                 $choices{$2} = $1;
++            } else {
++                # The list of choices has ended without us being
++                # asked. This happens for options where only one value
++                # is valid, for instance. The results can foul up
++                # later options, so forget about it.
++                %choices = ();
+             }
+ 
+             $line = "";
