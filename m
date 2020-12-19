@@ -1,39 +1,33 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] directx-shader-compiler: Add Darwin support
-Date: Sat, 19 Dec 2020 06:21:22 +0000
-Message-ID: <107188.patch.be8a89e7845f@nixpkgs.nixlore.dev>
-In-Reply-To: <107188@nixpkgs.nixlore.dev>
-References: <107188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] use newer libproc.h
+Date: Sat, 19 Dec 2020 06:48:52 +0000
+Message-ID: <107189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107188/commits/be8a89e7845f4597f5a9c1d4ac23079b96719ab4
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107189
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/directx-shader-compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+libproc.h is too old.
 
-diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-index 13665b776469..4e74d2c443f1 100644
---- a/pkgs/tools/graphics/directx-shader-compiler/default.nix
-+++ b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-@@ -36,14 +36,14 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/bin $out/lib $dev/include
-     mv bin/dxc* $out/bin/
--    mv lib/libdxcompiler.so* $out/lib/
-+    mv lib/libdxcompiler.so* lib/libdxcompiler.*dylib $out/lib/
-     cp -r $src/include/dxc $dev/include/
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "A compiler to compile HLSL programs into DXIL and SPIR-V";
-     homepage = "https://github.com/microsoft/DirectXShaderCompiler";
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-     license = licenses.ncsa;
-     maintainers = with maintainers; [ expipiplus1 ];
-   };
+###### Things done
+Replace it with a new one in xnu.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107189
+base-commit: 09a970dcd2135b27c74e0d5709ed0cd49d8b723b
