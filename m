@@ -1,71 +1,19 @@
-From: "Marc Seeger" <mseeger@fb.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsmartcols: init at v2.36.1
-Date: Sat, 19 Dec 2020 17:28:58 +0000
-Message-ID: <107207.patch.95c123d18318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsmartcols: init at v2.36.1
+Date: Sat, 19 Dec 2020 17:31:02 +0000
+Message-ID: <107207.c748501958@nixpkgs.nixlore.dev>
 In-Reply-To: <107207@nixpkgs.nixlore.dev>
 References: <107207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107207/commits/95c123d1831832af617c1deef15fc3f076f51a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107207#issuecomment-748501958
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libsmartcols/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/libraries/libsmartcols/default.nix
+Result of `nixpkgs-review pr 107207` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libsmartcols/default.nix b/pkgs/development/libraries/libsmartcols/default.nix
-new file mode 100644
-index 000000000000..bb3de08cf72e
---- /dev/null
-+++ b/pkgs/development/libraries/libsmartcols/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, python3 }:
-+
-+stdenv.mkDerivation rec {
-+  name = "libsmartcols";
-+  version = "v2.36.1";
-+
-+  nativeBuildInputs = [ autoreconfHook pkgconfig python3 ];
-+
-+  src = fetchFromGitHub {
-+    owner = "karelzak";
-+    repo = "util-linux";
-+    rev = version;
-+    sha256 = "0z7nv054pqhlihqiw0vk3h40j0cxk1yxf8zzh0ddmvk6834cnyxs";
-+  };
-+
-+  configureFlags = [ "--disable-all-programs" "--enable-libsmartcols" ];
-+
-+  buildPhase = ''
-+    make libsmartcols.la
-+  '';
-+
-+  installTargets = [ "install-am" "install-pkgconfigDATA" ];
-+
-+  meta = {
-+    description = "smart column output alignment library";
-+    homepage = https://github.com/karelzak/util-linux/tree/master/libsmartcols;
-+    license = stdenv.lib.licenses.gpl2Plus;
-+    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-+    maintainers = with stdenv.lib.maintainers; [ rb2k ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3937ae566e68..b69a6b8469a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5174,6 +5174,8 @@ in
- 
-   libcryptui = callPackage ../development/libraries/libcryptui { };
- 
-+  libsmartcols = callPackage ../development/libraries/libsmartcols { };
-+
-   libsmi = callPackage ../development/libraries/libsmi { };
- 
-   libgen-cli = callPackage ../tools/misc/libgen-cli { };
+  1 package built:
+
+- libsmartcols
