@@ -1,41 +1,29 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: build with broadway backend
-Date: Sat, 19 Dec 2020 18:33:24 +0000
-Message-ID: <107211.patch.e8f4028f8558@nixpkgs.nixlore.dev>
-In-Reply-To: <107211@nixpkgs.nixlore.dev>
-References: <107211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjson: init at 1.7.14
+Date: Sat, 19 Dec 2020 18:39:14 +0000
+Message-ID: <107169.rc546269342@nixpkgs.nixlore.dev>
+In-Reply-To: <107169.rc546147826@nixpkgs.nixlore.dev>
+References: <107169@nixpkgs.nixlore.dev> <107169.rc546147826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107211/commits/e8f4028f85589e25a328bc298c8bc7b38811d538
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107169#discussion_r546269342
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GDK Broadway backend provides support for displaying GTK+
-applications in a web browser, using HTML5 and web sockets.
-https://developer.gnome.org/gtk3/stable/gtk-broadway.html
----
- pkgs/development/libraries/gtk/3.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/libraries/cjson/default.nix b/pkgs/development/libraries/cjson/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/DaveGamble/cJSON";
+> +    description = "Ultralightweight JSON parser in ANSI C ";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index aee846ccfcd0..8b16148957ac 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -43,6 +43,7 @@
- , cups ? null
- , AppKit
- , Cocoa
-+, broadwaySupport ? true
- }:
- 
- assert cupsSupport -> cups != null;
-@@ -94,6 +95,7 @@ stdenv.mkDerivation rec {
-     "-Dgtk_doc=${boolToString withGtkDoc}"
-     "-Dtests=false"
-     "-Dtracker3=${boolToString trackerSupport}"
-+    "-Dbroadway_backend=${boolToString broadwaySupport}"
-   ];
- 
-   # These are the defines that'd you'd get with --enable-debug=minimum (default).
+```
+license = with licenses; [ mit asl20 ];
+```
