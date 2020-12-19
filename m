@@ -1,38 +1,17 @@
-From: "Lucas Hoffmann" <lucc@posteo.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vicious: 2.3.1 -> 2.5.0
-Date: Sat, 19 Dec 2020 10:14:16 +0000
-Message-ID: <107192.patch.711c65208811@nixpkgs.nixlore.dev>
-In-Reply-To: <107192@nixpkgs.nixlore.dev>
-References: <107192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 247.1 -> 247.2
+Date: Sat, 19 Dec 2020 11:10:25 +0000
+Message-ID: <107067.c748459240@nixpkgs.nixlore.dev>
+In-Reply-To: <107067@nixpkgs.nixlore.dev>
+References: <107067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107192/commits/711c65208811a6ab371cb2be2718fd6b8441a0ed
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067#issuecomment-748459240
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/lua-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for providing your test method. I can confirm this (dig works but curl or ping don't):
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index d120e9f7a7f2..d2410e2eef3a 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -134,13 +134,13 @@ with self; {
- 
-   vicious = toLuaModule(stdenv.mkDerivation rec {
-     pname = "vicious";
--    version = "2.3.1";
-+    version = "2.5.0";
- 
-     src = fetchFromGitHub {
-       owner = "Mic92";
-       repo = "vicious";
-       rev = "v${version}";
--      sha256 = "1yzhjn8rsvjjsfycdc993ms6jy2j5jh7x3r2ax6g02z5n0anvnbx";
-+      sha256 = "0lb90334mz0my8ydsmnsnkki0xr58kinsg0hf9d6k4b0vjfi0r0a";
-     };
- 
-     buildInputs = [ lua ];
+![screenshot1](https://user-images.githubusercontent.com/3250809/102687927-2ba4a180-41f3-11eb-9ea0-4db7a71dd625.png)
