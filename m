@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The NixOS SD image cannot be cross-compiled
-Date: Sat, 19 Dec 2020 03:09:52 +0000
-Message-ID: <106759.c748410516@nixpkgs.nixlore.dev>
-In-Reply-To: <106759@nixpkgs.nixlore.dev>
-References: <106759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
+Date: Sat, 19 Dec 2020 03:13:17 +0000
+Message-ID: <106830.r555911414@nixpkgs.nixlore.dev>
+In-Reply-To: <106830@nixpkgs.nixlore.dev>
+References: <106830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106759#issuecomment-748410516
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830#pullrequestreview-555911414
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gaelan we can make that patch unconditional on staging, I suppose.
+Approved.
+
+Overall looks good, a comment on ldd to explain why we're ignoring that return would be helpful before committing but I'm approving since others are blocked on this review.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
