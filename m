@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
-Date: Sat, 19 Dec 2020 08:17:23 +0000
-Message-ID: <106454.c748440177@nixpkgs.nixlore.dev>
-In-Reply-To: <106454@nixpkgs.nixlore.dev>
-References: <106454@nixpkgs.nixlore.dev>
+Subject: Re: Separate nix-index into wrapped and unwrapped versions
+Date: Sat, 19 Dec 2020 09:10:02 +0000
+Message-ID: <106515.c748446362@nixpkgs.nixlore.dev>
+In-Reply-To: <106515@nixpkgs.nixlore.dev>
+References: <106515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#issuecomment-748440177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106515#issuecomment-748446362
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please change the title and the commit message to: ``nomad_1_0: init at 1.0.1``.
+@poscat0x04 why do you wish to override it with a different Nix?
