@@ -1,31 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geoipupdate: 4.5.0 -> 4.6.0
-Date: Sun, 20 Dec 2020 16:39:04 +0000
-Message-ID: <107266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geoipupdate: 4.5.0 -> 4.6.0
+Date: Sun, 20 Dec 2020 16:39:05 +0000
+Message-ID: <107266.patch.b4c6029ed859@nixpkgs.nixlore.dev>
+In-Reply-To: <107266@nixpkgs.nixlore.dev>
+References: <107266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107266/commits/b4c6029ed8597da04ef22ca8246c15c46355263d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107266
-base-commit: 5734a9fb88fb74b430a81c52cf2eafd777f862fa
+ pkgs/applications/misc/geoipupdate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
+index 1f2c275b13d1..707a7adb8a18 100644
+--- a/pkgs/applications/misc/geoipupdate/default.nix
++++ b/pkgs/applications/misc/geoipupdate/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "geoipupdate";
+-  version = "4.5.0";
++  version = "4.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maxmind";
+     repo = "geoipupdate";
+     rev = "v${version}";
+-    sha256 = "0lhz7i4lprsik3s41y19vphsyc29vz6cbxikmvkmy6xjn40khjfr";
++    sha256 = "1rzc8kidm8nr9pbcbq96kax3cbf39afrk5vzpl04lzpw3jbbakjq";
+   };
+ 
+   vendorSha256 = "1f858k8cl0dgiw124jv0p9jhi9aqxnc3nmc7hksw70fla2nzjrv0";
