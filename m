@@ -1,36 +1,41 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] awscli: 1.18.197 -> 1.18.198
-Date: Sun, 20 Dec 2020 11:30:33 +0000
-Message-ID: <107249.patch.6a42069f9c1b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_oh-my-zsh:_2020-12-14_=E2=86=92_2020-12-16?=
+Date: Sun, 20 Dec 2020 11:30:34 +0000
+Message-ID: <107249.patch.528cdd3ec5ee@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/6a42069f9c1be3efccda59677d3397c8e054b21f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/528cdd3ec5ee6190acefeeffc1109dca632b1dad
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 56e2dfa7e8ec..9e0a165b051d 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -28,11 +28,11 @@ let
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 8264626b36de..38236c117e80 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
  
- in with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.18.197"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.18.198"; # N.B: if you change this, change botocore to a matching version too
+ stdenv.mkDerivation rec {
+-  version = "2020-12-14";
++  version = "2020-12-16";
+   pname = "oh-my-zsh";
+-  rev = "f2a4b2b17bbf9103dd90d23a73163e9b4e0e47f1";
++  rev = "b28665aebb4c1b07a57890eb59551bc51d0acf37";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0m73ks5ans135vrwmbd4fpbmi7mgiqj0dmlx4ximk0jh7hbl7rcb";
-+    sha256 = "0zcjx2gh9s1mak9cc9bmydg0f68id4rwhhpcaqqkcd3p37swyr2b";
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "1kcrdvasphlrxcx5yzhlb5nmnzbbybl9lzp85r6bscsjsmgi7ssc";
++    sha256 = "00m8d992jhbkd8mhm6zhirk9ga3dfzhh8idn2yp40yk7wdbzrd74";
    };
  
-   postPatch = ''
+   installPhase = ''
