@@ -1,37 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] frostwire-bin: 6.8.8 -> 6.8.9
-Date: Sun, 20 Dec 2020 11:30:01 +0000
-Message-ID: <107249.patch.7e9c758f4bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] fossil: 2.12.1 -> 2.13
+Date: Sun, 20 Dec 2020 11:30:02 +0000
+Message-ID: <107249.patch.141633de7e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/7e9c758f4bf343539a0462b62087c679365d7dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/141633de7e6f5858f60df7bd8f856aa9cf95308d
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix | 4 ++--
+ pkgs/applications/version-management/fossil/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-index 364aeac550e6..8ef8740f4d2a 100644
---- a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-+++ b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-@@ -3,12 +3,12 @@
- with stdenv.lib;
+diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+index f8ad81c60581..6d39ae0931cd 100644
+--- a/pkgs/applications/version-management/fossil/default.nix
++++ b/pkgs/applications/version-management/fossil/default.nix
+@@ -15,7 +15,7 @@
  
  stdenv.mkDerivation rec {
--  version = "6.8.8";
-+  version = "6.8.9";
-   pname = "frostwire";
+   pname = "fossil";
+-  version = "2.12.1";
++  version = "2.13";
  
    src = fetchurl {
-     url = "https://dl.frostwire.com/frostwire/${version}/frostwire-${version}.amd64.tar.gz";
--    sha256 = "0zxk0nv7m1k4n8n82h1rkh239a58s7j643lgqbw3qx45bdy4sf4k";
-+    sha256 = "0f5vyliwncryj6hj5xx0dycxycxddsn28n6zixjrn56jajijyl6q";
+     urls =
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+         "https://www.fossil-scm.org/index.html/uv/fossil-src-${version}.tar.gz"
+       ];
+     name = "${pname}-${version}.tar.gz";
+-    sha256 = "00v6gmn2wpfms5jzf103hkm5s8i3bfs5mzacmznlhdzdrzzjc8w2";
++    sha256 = "1xbk7bb7340x2vvn22ykii54v721fwk8vgr3xvjkvv8ff7hd6cyr";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ installShellFiles tcl ];
