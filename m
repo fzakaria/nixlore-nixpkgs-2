@@ -1,40 +1,94 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnutar: make reproducible by default
-Date: Sun, 20 Dec 2020 11:36:57 +0000
-Message-ID: <107251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnutar: make reproducible when GNUTAR_REPRODUCIBLE is set
+Date: Sun, 20 Dec 2020 11:36:58 +0000
+Message-ID: <107251.patch.af1d3d3e76c0@nixpkgs.nixlore.dev>
+In-Reply-To: <107251@nixpkgs.nixlore.dev>
+References: <107251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251/commits/af1d3d3e76c0d77a38e282c41fd7223d0a78d590
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #106643
-
-1. by introducing wrapper which adds extra `tar` flags when `GNUTAR_REPRODUCIBLE` is set:
-- sort by name by default
-- set mtime to SOURCE_DATE_EPOCH
-- set owner/group to 0
-
-2. by setting `GNUTAR_REPRODUCIBLE =1` in `genericBuild()` of `pkgs/stdenv/generic/setup.sh`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107251
-base-commit: 123a8666d8fb43da35c562b8ed3d5bcd0e66512c
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 +-
+ pkgs/stdenv/generic/setup.sh                | 5 +++++
+ pkgs/stdenv/linux/make-bootstrap-tools.nix  | 2 +-
+ pkgs/tools/archivers/gnutar/default.nix     | 9 +++++++--
+ 4 files changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 384567739d0e..a39f89ecfba1 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -88,7 +88,7 @@ rec {
+       cp -d ${gnugrep}/bin/grep $out/bin
+       cp ${gawk}/bin/gawk $out/bin
+       cp -d ${gawk}/bin/awk $out/bin
+-      cp ${gnutar}/bin/tar $out/bin
++      cp ${gnutar}/bin/.tar-wrapped $out/bin/tar
+       cp ${gzip}/bin/.gzip-wrapped $out/bin/gzip
+       cp ${bzip2_.bin}/bin/bzip2 $out/bin
+       ln -s bzip2 $out/bin/bunzip2
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index ec8df76f2c79..3dbad3d09a30 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1567,6 +1567,11 @@ genericBuild() {
+     # gzip is in common-path.nix and is added to nix-shell but we only want to change its behaviour in nix builds. do not move to a setupHook in gzip.
+     export GZIP_NO_TIMESTAMPS=1
+ 
++    # tell GNUTAR to pass arguments leading to tar reproducibility
++    # gnutar is in common-path.nix and is added to nix-shell but we only want to change its behaviour in nix builds
++    # do not move to a setupHook in gnutar
++    export GNUTAR_REPRODUCIBLE=1
++
+     if [ -f "${buildCommandPath:-}" ]; then
+         source "$buildCommandPath"
+         return
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 1334c13ad170..35f0c6be59cd 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -124,7 +124,7 @@ in with pkgs; rec {
+         cp -d ${gnugrep.out}/bin/grep $out/bin
+         cp ${gawk.out}/bin/gawk $out/bin
+         cp -d ${gawk.out}/bin/awk $out/bin
+-        cp ${tarMinimal.out}/bin/tar $out/bin
++        cp ${tarMinimal.out}/bin/.tar-wrapped $out/bin/tar
+         cp ${gzip.out}/bin/.gzip-wrapped $out/bin/gzip
+         cp ${bzip2.bin}/bin/bzip2 $out/bin
+         cp -d ${gnumake.out}/bin/* $out/bin
+diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+index 331d977147b2..7fbf310e14ce 100644
+--- a/pkgs/tools/archivers/gnutar/default.nix
++++ b/pkgs/tools/archivers/gnutar/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, acl, libintl }:
++{ lib, stdenv, fetchurl, makeBinaryWrapper, autoreconfHook, acl, libintl }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "info" ];
+ 
+-  nativeBuildInputs = lib.optional stdenv.isDarwin autoreconfHook;
++  nativeBuildInputs = [ makeBinaryWrapper ] ++ lib.optional stdenv.isDarwin autoreconfHook;
+   # Add libintl on Darwin specifically as it fails to link (or skip)
+   # NLS on it's own:
+   #  "_libintl_textdomain", referenced from:
+@@ -46,6 +46,11 @@ stdenv.mkDerivation rec {
+     sed -i gnu/fpending.h -e 's,include <stdio_ext.h>,,'
+   '' else null;
+ 
++  preFixup = ''
++    wrapProgram $out/bin/tar \
++      --add-flags "\''${GNUTAR_REPRODUCIBLE:+--mtime="@''$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --sort=name}"
++  '';
++
+   doCheck = false; # fails
+   doInstallCheck = false; # fails
+ 
