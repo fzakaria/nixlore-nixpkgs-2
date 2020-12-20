@@ -1,19 +1,24 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 3.3.0 -> 3.5.0
+Subject: Re: [PATCH 0/2] MediaElch: init at 2.8.2
 Date: Sun, 20 Dec 2020 22:37:05 +0000
-Message-ID: <107177.r556067921@nixpkgs.nixlore.dev>
-In-Reply-To: <107177@nixpkgs.nixlore.dev>
-References: <107177@nixpkgs.nixlore.dev>
+Message-ID: <107270.rc546446245@nixpkgs.nixlore.dev>
+In-Reply-To: <107270.patch.d130a65903b6@nixpkgs.nixlore.dev>
+References: <107270@nixpkgs.nixlore.dev> <107270.patch.d130a65903b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107177#pullrequestreview-556067921
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107270#discussion_r546446245
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv
+> +, mkDerivation
+> +, fetchFromGitHub
+> +, pkgconfig
 
-Tested on macOS, looks good.
-
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+```suggestion
+, pkg-config
+```
