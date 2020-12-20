@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: (g)feeds
-Date: Fri, 18 Dec 2020 08:26:44 +0000
-Message-ID: <91370.closed.1608280004@nixpkgs.nixlore.dev>
-In-Reply-To: <91370@nixpkgs.nixlore.dev>
-References: <91370@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config generates incorrect config for Synology VMs
+Date: Sun, 20 Dec 2020 00:22:10 +0000
+Message-ID: <91300.c748543765@nixpkgs.nixlore.dev>
+In-Reply-To: <91300@nixpkgs.nixlore.dev>
+References: <91300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91370
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91300#issuecomment-748543765
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
