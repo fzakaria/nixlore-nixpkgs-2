@@ -1,196 +1,21 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rdkit: init at 2020.09.3
-Date: Sun, 20 Dec 2020 16:52:23 +0000
-Message-ID: <107268.patch.8f1b6ae4519a@nixpkgs.nixlore.dev>
-In-Reply-To: <107268@nixpkgs.nixlore.dev>
-References: <107268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: fix inverted link32 check
+Date: Sun, 20 Dec 2020 16:55:03 +0000
+Message-ID: <107253.c748632428@nixpkgs.nixlore.dev>
+In-Reply-To: <107253@nixpkgs.nixlore.dev>
+References: <107253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268/commits/8f1b6ae4519a56fe129b523a80b2a26e9c7dd68a
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107253#issuecomment-748632428
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rdkit/default.nix          | 157 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 159 insertions(+)
- create mode 100644 pkgs/development/python-modules/rdkit/default.nix
+> > This returns zero if the output of the arithmetic expression if nonzero
+> 
+> Oof.
+> 
+> Might be worth documenting that funny little quirk in a comment; I don't think anyone who hasn't personally been bitten by this would expect that to happen.
 
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-new file mode 100644
-index 000000000000..b747304446b7
---- /dev/null
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -0,0 +1,157 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchzip
-+, cmake
-+, boost
-+, catch
-+, inchi
-+, cairo
-+, eigen
-+, python
-+, rapidjson
-+, maeparser
-+, coordgenlibs
-+, numpy
-+, pandas
-+, pillow
-+, git
-+}:
-+let
-+  external = {
-+    avalon = fetchzip {
-+      url = "http://sourceforge.net/projects/avalontoolkit/files/AvalonToolkit_1.2/AvalonToolkit_1.2.0.source.tar";
-+      sha256 = "0nhxfxckb5a5qs0g148f55yarhncqjgjzcvdskkv9rxi2nrs7160";
-+      stripRoot = false;
-+    };
-+    yaehmop = fetchFromGitHub {
-+      owner = "greglandrum";
-+      repo = "yaehmop";
-+      rev = "1b13b52e2738a77715b1bad876e3b4e93f2b5269";
-+      sha256 = "1jp7wz8win4mgwxkaz2gnrgsaaqgln04n2lwgfr96isdv1klf62d";
-+    };
-+    freesasa = fetchFromGitHub
-+      {
-+        owner = "mittinatten";
-+        repo = "freesasa";
-+        rev = "2.0.3";
-+        sha256 = "0x686zm9fpyg5647fdgxnxgbwav99nc6ymh4bmkr2063yyda4kzc";
-+      };
-+  };
-+in
-+buildPythonPackage rec {
-+  version = "2020.09.3";
-+  pname = "rdkit";
-+
-+  src =
-+    let
-+      versionTag = lib.replaceStrings [ "." ] [ "_" ] version;
-+    in
-+    fetchFromGitHub {
-+      owner = pname;
-+      repo = pname;
-+      rev = "Release_${versionTag}";
-+      sha256 = "1k1wvzcd1yfx4nhz3iq2aaadzdk5w6sfcb4imhvm7pkbzij0nicx";
-+    };
-+
-+  unpackPhase = ''
-+    mkdir -p source/External/AvalonTools/avalon source/External/YAeHMOP/yaehmop source/External/FreeSASA/freesasa
-+    cp -r ${src}/* source
-+    cp -r ${external.avalon}/SourceDistribution/* source/External/AvalonTools/avalon
-+    cp -r ${external.yaehmop}/* source/External/YAeHMOP/yaehmop
-+    cp -r ${external.freesasa}/* source/External/FreeSASA/freesasa
-+
-+    find source -type d -exec chmod 755 {} +
-+    cp source/External/FreeSASA/freesasa2.c source/External/FreeSASA/freesasa/src
-+    ln -s ${rapidjson} source/External/rapidjson-1.1.0
-+  '';
-+
-+  sourceRoot = "source";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    git # required by freesasa
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    catch
-+    inchi
-+    eigen
-+    cairo
-+    rapidjson
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    pandas
-+    pillow
-+  ];
-+
-+  hardeningDisable = [ "format" ]; # required by yaehmop
-+  # doCheck = false;
-+  dontUseSetuptoolsBuild = true;
-+  dontUsePipInstall = true;
-+  dontUseSetuptoolsCheck = true;
-+
-+  preConfigure = ''
-+    # Don't want this contacting the git remote during the build
-+    substituteInPlace External/YAeHMOP/CMakeLists.txt --replace \
-+      'GIT_TAG master' 'DOWNLOAD_COMMAND true'
-+
-+    # Since we can't expand with bash in cmakeFlags
-+    cmakeFlags="$cmakeFlags -DPYTHON_NUMPY_INCLUDE_PATH=$(${python}/bin/python -c 'import numpy; print(numpy.get_include())')"
-+    cmakeFlags="$cmakeFlags -DFREESASA_DIR=$PWD/External/FreeSASA/freesasa"
-+    cmakeFlags="$cmakeFlags -DFREESASA_SRC_DIR=$PWD/External/FreeSASA/freesasa"
-+    cmakeFlags="$cmakeFlags -DAVALONTOOLS_DIR=$PWD/External/AvalonTools/avalon"
-+  '';
-+
-+  cmakeFlags = [
-+    "-DCATCH_DIR=${catch}/include/catch"
-+    "-DINCHI_LIBRARY=${inchi}/lib/libinchi.so"
-+    "-DINCHI_LIBRARIES=${inchi}/lib/libinchi.so"
-+    "-DINCHI_INCLUDE_DIR=${inchi}/include/inchi"
-+    "-DEIGEN3_INCLUDE_DIR=${eigen}/include/eigen3"
-+    "-DRDK_INSTALL_INTREE=OFF"
-+    "-DRDK_INSTALL_STATIC_LIBS=OFF"
-+    "-DRDK_BUILD_INCHI_SUPPORT=ON"
-+    "-DRDK_BUILD_AVALON_SUPPORT=ON"
-+    "-DRDK_BUILD_FREESASA_SUPPORT=ON"
-+    "-DRDK_BUILD_YAEHMOP_SUPPORT=ON"
-+    "-DRDK_BUILD_MAEPARSER_SUPPORT=ON"
-+    "-DMAEPARSER_DIR=${maeparser}"
-+    "-DRDK_BUILD_COORDGEN_SUPPORT=ON"
-+    "-DCOORDGEN_DIR=${coordgenlibs}"
-+    "-DRDK_USE_URF=OFF"
-+    "-DRDK_USE_FLEXBISON=OFF"
-+    "-DRDK_BUILD_CAIRO_SUPPORT=ON"
-+    "-DRDK_BUILD_THREADSAFE_SSS=ON"
-+    "-DRDK_TEST_MULTITHREADED=ON"
-+    "-DRDK_BUILD_CPP_TESTS=ON"
-+    "-DRDK_TEST_MULTITHREADED=ON"
-+    "-DPYTHON_EXECUTABLE=${python}/bin/python"
-+    "-DBOOST_ROOT=${boost}"
-+    "-DBoost_NO_SYSTEM_PATHS=ON"
-+    "-DBoost_NO_BOOST_CMAKE=TRUE"
-+  ];
-+
-+  checkPhase = ''
-+    export QT_QPA_PLATFORM='offscreen'
-+    export RDBASE=$(realpath ..)
-+    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
-+    (cd $RDBASE/rdkit/Chem && python $RDBASE/rdkit/TestRunner.py test_list.py)
-+  '';
-+
-+  pythonImportsCheck = [
-+     "rdkit"
-+     "rdkit.Chem"
-+     "rdkit.Chem.AllChem"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Open source toolkit for cheminformatics";
-+    maintainers = [ maintainers.rmcgibbo ];
-+    license = licenses.bsd3;
-+    homepage = "https://www.rdkit.org";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c612cb9cde16..f532b282b1a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6642,6 +6642,8 @@ in {
- 
-   rdflib-jsonld = callPackage ../development/python-modules/rdflib-jsonld { };
- 
-+  rdkit = callPackage ../development/python-modules/rdkit { };
-+
-   re-assert = callPackage ../development/python-modules/re-assert { };
- 
-   readchar = callPackage ../development/python-modules/readchar { };
+Since this quirk was removed in the previous commit, I think there is no additional documentation requirement. I think the way it's scripted now is good.
