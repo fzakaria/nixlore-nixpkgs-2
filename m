@@ -1,15 +1,21 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.MetaCPANClient: 2.028000 -> 2.029000
-Date: Sun, 20 Dec 2020 19:53:13 +0000
-Message-ID: <107279.c748655326@nixpkgs.nixlore.dev>
-In-Reply-To: <107279@nixpkgs.nixlore.dev>
-References: <107279@nixpkgs.nixlore.dev>
+Subject: Tracking issue: remove deluge-1_x and libtorrent-rasterbar-1_1_x
+Date: Sun, 20 Dec 2020 19:54:44 +0000
+Message-ID: <107280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107279#issuecomment-748655326
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107280
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perlPackages.MetaCPANClient
+We should phase out deluge-1_x in favor of deluge-2_x over the course of two releases. 
+
+- In 21.03, add an evaluation warning to encourage users to upgrade to deluge 2.x
+- In 21.09, remove the deluge-1_x and libtorrent-rasterbar-1_1_x packages
+
+Any comments or suggestions are welcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107280
