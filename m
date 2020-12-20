@@ -1,15 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxsession: init at 0.5.5
-Date: Fri, 18 Dec 2020 09:54:00 +0000
-Message-ID: <93645.r555346453@nixpkgs.nixlore.dev>
-In-Reply-To: <93645@nixpkgs.nixlore.dev>
-References: <93645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] datefudge: work correctly even if GNU date is not in PATH
+Date: Sun, 20 Dec 2020 16:03:38 +0000
+Message-ID: <94045.rc546395833@nixpkgs.nixlore.dev>
+In-Reply-To: <94045.patch.1f0378fee718@nixpkgs.nixlore.dev>
+References: <94045@nixpkgs.nixlore.dev> <94045.patch.1f0378fee718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93645#pullrequestreview-555346453
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94045#discussion_r546395833
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/system/datefudge/default.nix b/pkgs/tools/system/datefudge/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchgit, fetchpatch }:
+> +{ stdenv, lib, fetchgit, fetchpatch, makeWrapper, coreutils ? null }:
+
+I would prefer if we just always pass in coreutils if this is possible. It would make this file less complex and coreutils is likely already downloaded anyway.
