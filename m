@@ -1,96 +1,65 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] xdg-launch: init at 1.10
-Date: Sun, 20 Dec 2020 11:29:20 +0000
-Message-ID: <107249.patch.1205a6bbf948@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Convert locales from DocBook to CommonMark
+Date: Sun, 20 Dec 2020 11:29:21 +0000
+Message-ID: <107249.patch.4526fe98044e@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/1205a6bbf948207288c4b397457120d83ca3b879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/4526fe98044e760390f253c146d8e9790ef285f7
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xdg-launch/default.nix | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/misc/xdg-launch/default.nix
+ doc/builders/packages/index.xml          |  2 +-
+ doc/builders/packages/locales.section.md |  5 +++++
+ doc/builders/packages/locales.xml        | 13 -------------
+ 3 files changed, 6 insertions(+), 14 deletions(-)
+ create mode 100644 doc/builders/packages/locales.section.md
+ delete mode 100644 doc/builders/packages/locales.xml
 
-diff --git a/pkgs/applications/misc/xdg-launch/default.nix b/pkgs/applications/misc/xdg-launch/default.nix
+diff --git a/doc/builders/packages/index.xml b/doc/builders/packages/index.xml
+index c7a4aa9f47dc..e1ddfd276e20 100644
+--- a/doc/builders/packages/index.xml
++++ b/doc/builders/packages/index.xml
+@@ -14,7 +14,7 @@
+  <xi:include href="ibus.xml" />
+  <xi:include href="kakoune.section.xml" />
+  <xi:include href="linux.section.xml" />
+- <xi:include href="locales.xml" />
++ <xi:include href="locales.section.xml" />
+  <xi:include href="nginx.section.xml" />
+  <xi:include href="opengl.section.xml" />
+  <xi:include href="shell-helpers.section.xml" />
+diff --git a/doc/builders/packages/locales.section.md b/doc/builders/packages/locales.section.md
 new file mode 100644
-index 000000000000..257b15387baa
+index 000000000000..e5a037004818
 --- /dev/null
-+++ b/pkgs/applications/misc/xdg-launch/default.nix
-@@ -0,0 +1,57 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, autoconf
-+, automake
-+, gettext
-+, libtool
-+, perl
-+, pkg-config
-+, glib
-+, xorg
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "xdg-launch";
-+  version = "1.10";
++++ b/doc/builders/packages/locales.section.md
+@@ -0,0 +1,5 @@
++# Locales {#locales}
 +
-+  postPatch = ''
-+    # fix gettext configuration
-+    echo 'AM_GNU_GETTEXT_VERSION' >> configure.ac
-+    echo 'AM_GNU_GETTEXT([external])' >> configure.ac
++To allow simultaneous use of packages linked against different versions of `glibc` with different locale archive formats Nixpkgs patches `glibc` to rely on `LOCALE_ARCHIVE` environment variable.
 +
-+    sed -i data/*.desktop \
-+      -e "s,/usr/bin,/$out/bin,g"
-+  '';
-+
-+  src = fetchFromGitHub {
-+    owner = "bbidulock";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-WY1TAPnXAn5GOaP9aMHar761m1MkKm4vavLlWELWUu8=";
-+  };
-+
-+  preConfigure = "./autogen.sh";
-+
-+  buildInputs = [
-+    xorg.libX11
-+    xorg.libXrandr
-+    glib # can be optional
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    gettext
-+    libtool
-+    perl # pod2man
-+    pkg-config
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/bbidulock/xdg-launch";
-+    description = "A command line XDG compliant launcher and tools";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.ck3d ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcb3fd6b2483..34e1aebc4fa1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8290,6 +8290,8 @@ in
- 
-   xbrightness = callPackage ../tools/X11/xbrightness { };
- 
-+  xdg-launch = callPackage ../applications/misc/xdg-launch { };
-+
-   xkbvalidate = callPackage ../tools/X11/xkbvalidate { };
- 
-   xfstests = callPackage ../tools/misc/xfstests { };
++On non-NixOS distributions this variable is obviously not set. This can cause regressions in language support or even crashes in some Nixpkgs-provided programs. The simplest way to mitigate this problem is exporting the `LOCALE_ARCHIVE` variable pointing to `${glibcLocales}/lib/locale/locale-archive`. The drawback (and the reason this is not the default) is the relatively large (a hundred MiB) size of the full set of locales. It is possible to build a custom set of locales by overriding parameters `allLocales` and `locales` of the package.
+diff --git a/doc/builders/packages/locales.xml b/doc/builders/packages/locales.xml
+deleted file mode 100644
+index 44fdef034e77..000000000000
+--- a/doc/builders/packages/locales.xml
++++ /dev/null
+@@ -1,13 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xml:id="locales">
+- <title>Locales</title>
+-
+- <para>
+-  To allow simultaneous use of packages linked against different versions of <literal>glibc</literal> with different locale archive formats Nixpkgs patches <literal>glibc</literal> to rely on <literal>LOCALE_ARCHIVE</literal> environment variable.
+- </para>
+-
+- <para>
+-  On non-NixOS distributions this variable is obviously not set. This can cause regressions in language support or even crashes in some Nixpkgs-provided programs. The simplest way to mitigate this problem is exporting the <literal>LOCALE_ARCHIVE</literal> variable pointing to <literal>${glibcLocales}/lib/locale/locale-archive</literal>. The drawback (and the reason this is not the default) is the relatively large (a hundred MiB) size of the full set of locales. It is possible to build a custom set of locales by overriding parameters <literal>allLocales</literal> and <literal>locales</literal> of the package.
+- </para>
+-</section>
