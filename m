@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dasel: add installCheckPhase test
-Date: Sun, 20 Dec 2020 22:31:15 +0000
-Message-ID: <107282.c748680099@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2020 22:31:52 +0000
+Message-ID: <107282.c748680182@nixpkgs.nixlore.dev>
 In-Reply-To: <107282@nixpkgs.nixlore.dev>
 References: <107282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107282#issuecomment-748680099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107282#issuecomment-748680182
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 107282` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
