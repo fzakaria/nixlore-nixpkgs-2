@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Sun, 20 Dec 2020 15:39:22 +0000
-Message-ID: <106465.rc546392926@nixpkgs.nixlore.dev>
-In-Reply-To: <106465.rc539584007@nixpkgs.nixlore.dev>
-References: <106465@nixpkgs.nixlore.dev> <106465.rc539584007@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2020 15:40:09 +0000
+Message-ID: <106465.r556028246@nixpkgs.nixlore.dev>
+In-Reply-To: <106465@nixpkgs.nixlore.dev>
+References: <106465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r546392926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#pullrequestreview-556028246
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    rev = "c14a6ad1d2b62f8d297bc4cfbcb1dcea4d99112f";
-> +    sha256 = "1zkc3vk1j31n2zs5ammzv23dah7x163gfrzz222ynbkvsccrhzrk";
-> +  };
-> +
-> +  nativeBuildInputs = [ qmake ];
-> +
-> +  buildInputs = [ openconnect
-> +                  qtwebsockets qtwebengine ];
-
-Can we just put this into this PR?
+Can you please squash the globalprotect-openconnect related commits into one init commit?
