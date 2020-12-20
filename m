@@ -1,15 +1,44 @@
-From: "damhiya" <damhiya@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Merge pull request #93660 from IvarWithoutBones/reicast-20.04
-Date: Sun, 20 Dec 2020 11:30:12 +0000
-Message-ID: <107249.patch.f42d6f81a8c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] makeInitrd: make uinitrd behaviour optional
+Date: Sun, 20 Dec 2020 11:30:13 +0000
+Message-ID: <107249.patch.a343ff7e1433@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/f42d6f81a8c6fffae2b2083d1c1dca1270c82e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/a343ff7e1433130ac293e96bb04ea5dbe363fff1
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f42d6f81a8c6fffae2b2083d1c1dca1270c82e7b is a merge and has no patch of its own.]
+---
+ pkgs/build-support/kernel/make-initrd.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/kernel/make-initrd.nix b/pkgs/build-support/kernel/make-initrd.nix
+index ed5dbdaee171..3915335b8da8 100644
+--- a/pkgs/build-support/kernel/make-initrd.nix
++++ b/pkgs/build-support/kernel/make-initrd.nix
+@@ -17,6 +17,7 @@
+ , compressor ? "gzip -9n"
+ , prepend ? []
+ , lib
++, makeUInitrd ? stdenvNoCC.hostPlatform.platform.kernelTarget == "uImage"
+ }:
+ let
+   # !!! Move this into a public lib function, it is probably useful for others
+@@ -24,12 +25,10 @@ let
+     lib.concatStringsSep "-" (filter (x: !(isList x)) (split "[^a-zA-Z0-9_=.?-]+" x));
+ 
+ in stdenvNoCC.mkDerivation rec {
+-  inherit name;
++  inherit name makeUInitrd;
+ 
+   builder = ./make-initrd.sh;
+ 
+-  makeUInitrd = stdenvNoCC.hostPlatform.platform.kernelTarget == "uImage";
+-
+   nativeBuildInputs = [ perl cpio ]
+     ++ stdenvNoCC.lib.optional makeUInitrd ubootTools;
+ 
