@@ -1,21 +1,29 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duf: Add darwin supoort
-Date: Sun, 20 Dec 2020 18:26:43 +0000
-Message-ID: <107271.c748643194@nixpkgs.nixlore.dev>
-In-Reply-To: <107271@nixpkgs.nixlore.dev>
-References: <107271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MediaElch: init at 2.8.2
+Date: Sun, 20 Dec 2020 18:30:07 +0000
+Message-ID: <107270.rc546412315@nixpkgs.nixlore.dev>
+In-Reply-To: <107270.patch.d130a65903b6@nixpkgs.nixlore.dev>
+References: <107270@nixpkgs.nixlore.dev> <107270.patch.d130a65903b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107271#issuecomment-748643194
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107270#discussion_r546412315
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Since (according to the README) it also supports BSDs, can you just set it to `platforms.unix`?
+> diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  qmake,
+> +  curl,
+> +  ffmpeg,
+> +  libmediainfo,
+> +  libzen,
+> +  qtbase,
+> +  qtdeclarative,
+> +  qtmultimedia}:
 
-It seems so. I changed it to `platforms.unix`.
-
-> Also have you tested that it builds and works properly on a darwin machine?
-
-Yes. I did. I installed first with ` $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` and now I did also a build with `nixpkgs-review`.
+```suggestion
+  qtmultimedia }:
+```
