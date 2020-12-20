@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SPAdes: add python dependency
-Date: Sun, 20 Dec 2020 16:06:34 +0000
-Message-ID: <89778.c748626838@nixpkgs.nixlore.dev>
-In-Reply-To: <89778@nixpkgs.nixlore.dev>
-References: <89778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
+Date: Sun, 20 Dec 2020 18:04:43 +0000
+Message-ID: <89793.c748640538@nixpkgs.nixlore.dev>
+In-Reply-To: <89793@nixpkgs.nixlore.dev>
+References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89778#issuecomment-748626838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-748640538
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I read on their GitHub that they support python3 https://github.com/ablab/spades#installation. Can we please use python3 as we are currently remove python2 from as many packages as possible.
+I have some free time now, and I would really want to get this merged soon, I'm tired of resolving merge conflicts.
+What is left to do?
+Should I rebase it against master even though it will fuck up Github's interface?
