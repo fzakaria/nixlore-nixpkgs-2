@@ -1,19 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-kcc: 4.0.0 -> 4.0.4
-Date: Sun, 20 Dec 2020 14:18:28 +0000
-Message-ID: <106967.c748613739@nixpkgs.nixlore.dev>
-In-Reply-To: <106967@nixpkgs.nixlore.dev>
-References: <106967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docopts: init at 0.6.3-rc2
+Date: Sun, 20 Dec 2020 14:35:48 +0000
+Message-ID: <106917.rc546385229@nixpkgs.nixlore.dev>
+In-Reply-To: <106917.rc546378038@nixpkgs.nixlore.dev>
+References: <106917@nixpkgs.nixlore.dev> <106917.rc546378038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106967#issuecomment-748613739
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106917#discussion_r546385229
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106967` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/docopts/default.nix b/pkgs/development/tools/misc/docopts/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
 
-  1 package built:
-
-- knightos-kcc
+I did, the source in an old-style go project, that doesn't have a mod file, so we're stuck with GoPackage.
