@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
-Date: Sun, 20 Dec 2020 09:18:39 +0000
-Message-ID: <107086.c748582885@nixpkgs.nixlore.dev>
-In-Reply-To: <107086@nixpkgs.nixlore.dev>
-References: <107086@nixpkgs.nixlore.dev>
+Subject: Re: ofborg and https://monitoring.nix.ci/ are down
+Date: Sun, 20 Dec 2020 09:22:36 +0000
+Message-ID: <107195.c748583242@nixpkgs.nixlore.dev>
+In-Reply-To: <107195@nixpkgs.nixlore.dev>
+References: <107195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#issuecomment-748582885
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107195#issuecomment-748583242
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu: I'd look into `config.log` (after building with `--keep-failed`).  Maybe some of the changes in toolchain wrappers.
+up again
