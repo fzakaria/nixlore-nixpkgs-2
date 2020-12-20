@@ -1,32 +1,80 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
-Date: Sun, 20 Dec 2020 16:52:19 +0000
-Message-ID: <107268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] inchi: fix build on darwin
+Date: Sun, 20 Dec 2020 16:52:20 +0000
+Message-ID: <107268.patch.e90ec60e33b7@nixpkgs.nixlore.dev>
+In-Reply-To: <107268@nixpkgs.nixlore.dev>
+References: <107268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268/commits/e90ec60e33b7ad353749b6e5d415c5211ad48858
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[RDKit](https://www.rdkit.org/docs/index.html) is a very widely used package in computational chemistry.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107268
-base-commit: 68323cae4e2e72f8176568dc276aa8e6e4937f32
+ pkgs/development/libraries/inchi/default.nix | 26 +++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/inchi/default.nix b/pkgs/development/libraries/inchi/default.nix
+index 6acdf340c91a..256e0d702434 100644
+--- a/pkgs/development/libraries/inchi/default.nix
++++ b/pkgs/development/libraries/inchi/default.nix
+@@ -1,4 +1,11 @@
+-{ pkgs, fetchurl, lib, stdenv, unzip }:
++{ pkgs
++, fetchurl
++, lib
++, stdenv
++, unzip
++, fixDarwinDylibNames
++}:
++
+ stdenv.mkDerivation {
+   pname = "inchi";
+   version = "1.05";
+@@ -7,15 +14,23 @@ stdenv.mkDerivation {
+     sha1 = "e3872a46d58cb321a98f4fd4b93a989fb6920b9c";
+   };
+ 
+-  nativeBuildInputs = [ pkgs.unzip ];
++  nativeBuildInputs = [ unzip ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+   outputs = [ "out" "doc" ];
+ 
+   enableParallelBuilding = true;
+ 
+-  preBuild = ''
++  preConfigure = ''
+     cd ./INCHI_API/libinchi/gcc
++  '' + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace makefile \
++      --replace ",--version-script=libinchi.map" "" \
++      --replace "LINUX_Z_RELRO = ,-z,relro" "" \
++      --replace "-soname" "-install_name" \
++      --replace "gcc" $CC
+   '';
+   installPhase = ''
++    runHook preInstall
++
+     cd ../../..
+     mkdir -p $out/lib
+     mkdir -p $out/include/inchi
+@@ -29,6 +44,10 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  preFixup = lib.optionalString stdenv.isDarwin ''
++    fixDarwinDylibNames $(find "$out" -name "*.so.*")
++  '';
++
+   postInstall =
+     let
+       src-doc = fetchurl {
+@@ -45,7 +64,6 @@ stdenv.mkDerivation {
+     homepage = "https://www.inchi-trust.org/";
+     description = "IUPAC International Chemical Identifier library";
+     license = licenses.lgpl2Plus;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ rmcgibbo ];
+   };
+ }
