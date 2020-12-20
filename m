@@ -1,34 +1,36 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: avoid nontermination in fhs like setups
-Date: Sun, 20 Dec 2020 13:46:47 +0000
-Message-ID: <107258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: avoid nontermination in fhs like setups
+Date: Sun, 20 Dec 2020 13:46:48 +0000
+Message-ID: <107258.patch.409a9e055139@nixpkgs.nixlore.dev>
+In-Reply-To: <107258@nixpkgs.nixlore.dev>
+References: <107258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107258/commits/409a9e055139f1a0c49c3ec16a8e75b2f88b3224
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix https://github.com/NixOS/nixpkgs/issues/59357
-fix https://github.com/NixOS/nixpkgs/issues/34656
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107258
-base-commit: aab02ab31647dd9b7c6b6993d9f7744156ae4b9b
+ pkgs/shells/fish/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 0811d43eb6ab..13f87898b0d7 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -46,8 +46,12 @@ let
+     #     source both, but source the more global configuration files earlier
+     #     than the more local ones, so that more local configurations inherit
+     #     from but override the more global locations.
++    #
++    #     Special care needs to be taken, when fish is called from an FHS user env
++    #     or similar setup, because this configuration file will then be relocated
++    #     to /etc/fish/config.fish, so we test for this case to avoid nontermination.
+ 
+-    if test -f /etc/fish/config.fish
++    if test -f /etc/fish/config.fish && test /etc/fish/config.fish != (status filename)
+       source /etc/fish/config.fish
+     end
+ 
