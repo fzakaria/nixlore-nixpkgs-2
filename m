@@ -1,60 +1,50 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] newsflash: 1.0.5 -> 1.1.1
-Date: Sun, 20 Dec 2020 11:29:29 +0000
-Message-ID: <107249.patch.c67ba8c9d4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] arduino-ci: 0.1.0 -> 0.2.0
+Date: Sun, 20 Dec 2020 11:29:30 +0000
+Message-ID: <107249.patch.e47b3c0e23b3@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/c67ba8c9d4b99216ea9c00109f8a19eebc67e4b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/e47b3c0e23b34d2f8eeb6e656cd7c48b772551cb
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/feedreaders/newsflash/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/arduino/arduino-ci/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-index 441a80fc071b..e8a76b3d491a 100644
---- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-@@ -8,7 +8,7 @@
- , gdk-pixbuf
- , glib
- , gtk3
--, libhandy_0
-+, libhandy
- , openssl
- , sqlite
- , webkitgtk
-@@ -19,16 +19,16 @@
+diff --git a/pkgs/development/arduino/arduino-ci/default.nix b/pkgs/development/arduino/arduino-ci/default.nix
+index cdc6cb8ccb61..b6b1fc9c89d1 100644
+--- a/pkgs/development/arduino/arduino-ci/default.nix
++++ b/pkgs/development/arduino/arduino-ci/default.nix
+@@ -1,23 +1,22 @@
+-{ stdenv, fetchFromGitHub,  makeWrapper, arduino-cli, ruby, python3, patchelf }:
++{ stdenv, fetchFromGitHub,  makeWrapper, arduino-cli, ruby, python3 }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "newsflash";
--  version = "1.0.5";
-+  version = "1.1.1";
+ let
  
-   src = fetchFromGitLab {
-     owner = "news-flash";
-     repo = "news_flash_gtk";
-     rev = version;
--    sha256 = "0kh1xqvxfz58gnrl8av0zkig9vcgmx9iaxw5p6gdm8a7gv18nvp3";
-+    sha256 = "1z47h23g87dqmr9sfjl36fs5xjm2wj7z2bri9g0a4jcpwzl5awsd";
+   runtimePath = stdenv.lib.makeBinPath [
+     arduino-cli
+-    (python3.withPackages (ps: [ ps.pyserial ])) # required by esp32 core
+-    patchelf # required by esp32 core
++    python3 # required by the esp8266 core
+   ];
+ 
+ in
+ stdenv.mkDerivation rec {
+   pname = "arduino-ci";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "pololu";
+     repo   = "arduino-ci";
+     rev    = "v${version}";
+-    sha256 = "sha256-uLCLupzJ446WcxXZtzJk1wnae+k1NTSy0cGHLqW7MZU=";
++    sha256 = "sha256-9RbBxgwsSQ7oGGKr1Vsn9Ug9AsacoRgvQgd9jbRQ034=";
    };
  
--  cargoSha256 = "059sppidbxzjk8lmjq41d5qbymp9j9v2qr0jxd7xg9avr0klwc2s";
-+  cargoSha256 = "0rnrdh9ganj63hf9j890yj9pahcgza95z7x020w72mbb4648hq26";
- 
-   patches = [
-     ./no-post-install.patch
-@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     gtk3
--    libhandy_0
-+    libhandy
-     openssl
-     sqlite
-     webkitgtk
+   nativeBuildInputs = [ makeWrapper ];
