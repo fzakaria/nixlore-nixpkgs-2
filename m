@@ -1,13 +1,13 @@
-From: "andys8" <andys8@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tty-share: init at 2.0.0
-Date: Sat, 19 Dec 2020 20:53:10 +0000
-Message-ID: <98558.rc546281729@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2020 19:22:25 +0000
+Message-ID: <98558.rc546417746@nixpkgs.nixlore.dev>
 In-Reply-To: <98558.rc546276086@nixpkgs.nixlore.dev>
 References: <98558@nixpkgs.nixlore.dev> <98558.rc546276086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98558#discussion_r546281729
-X-GitHub-Login: andys8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98558#discussion_r546417746
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = [ andys8 ];
 
-There are other packages that have it like this too, but I can change it.
+> There are other packages that have it like this too
+
+Impossible, it doesn't pass ofborg's evaluations, and it doesn't pass `nixpkgs-review`.
