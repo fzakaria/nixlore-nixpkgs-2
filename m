@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] autoconf: 2.69 -> 2.70
-Date: Sat, 19 Dec 2020 22:26:51 +0000
-Message-ID: <106663.merged.1608416811@nixpkgs.nixlore.dev>
-In-Reply-To: <106663@nixpkgs.nixlore.dev>
-References: <106663@nixpkgs.nixlore.dev>
+Subject: Re: gnutar: reproducible by default?
+Date: Sun, 20 Dec 2020 11:37:13 +0000
+Message-ID: <106643.c748595944@nixpkgs.nixlore.dev>
+In-Reply-To: <106643@nixpkgs.nixlore.dev>
+References: <106643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106663
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106643#issuecomment-748595944
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fc08002774f3043c0b96bd24aeed415bd23ff474.
+I created a PR with the change described above: https://github.com/NixOS/nixpkgs/pull/107251
