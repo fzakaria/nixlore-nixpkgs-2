@@ -1,38 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Revert "nvidia-x11: 455.45.01 -> 460.27.04"
-Date: Sun, 20 Dec 2020 11:30:52 +0000
-Message-ID: <107249.patch.99aa5a5b0854@nixpkgs.nixlore.dev>
-In-Reply-To: <107249@nixpkgs.nixlore.dev>
-References: <107249@nixpkgs.nixlore.dev>
+Subject: jetbrains.rider is marked unfree but can be installed
+Date: Sun, 20 Dec 2020 11:32:16 +0000
+Message-ID: <107250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/99aa5a5b0854d6f63959cc779fab235e376a7e1e
-X-GitHub-Login: damhiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107250
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 784df0764ff48401507976b8587b9c7d0c46aed9.
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 3fa6dba03611..e3407f8fe5f1 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -22,10 +22,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "460.27.04";
--      sha256_64bit = "plTqtc5QZQwM0f3MeMZV0N5XOiuSXCCDklL/qyy8HM8=";
--      settingsSha256 = "hU9J0VSrLXs7N14zq6U5LbBLZXEIyTfih/Bj6eFcMf0=";
--      persistencedSha256 = "PmqhoPskqhJe2FxMrQh9zX1BWQCR2kkfDwvA89+XALA=";
-+      version = "455.45.01";
-+      sha256_64bit = "6tyMfggvZVQPp/aiSdgwn7VG/mIGb0lUcnAdyMEDoVM=";
-+      settingsSha256 = "70ABqnO/heCp/5IztpU0Lo7eZd4n4wUoTlp1xIQ3aCc=";
-+      persistencedSha256 = "36sM+djZvm77Gle7dcZ5tppgzQkD4IA0FJgCGsdZRI8=";
-     }
-     else legacy_390;
- 
+I can install 'jetbrains.rider' (from configuration.nix or with `nix-shell -p jetbrains.rider`), even though I have `allowUnfree = false`.
+
+**Additional context**
+
+`nix-shell -p spotify` correctly shows an error message.
+
+`nix repl` suggests the metadata is set correctly:
+```
+$ nix repl
+Welcome to Nix version 2.3.9. Type :? for help.
+
+nix-repl> :l <nixpkgs>                                     
+Added 12845 variables.
+nix-repl> pkgs.jetbrains.rider.meta.license
+{ free = false; fullName = "Unfree"; shortName = "unfree"; }
+nix-repl> pkgs.jetbrains.rider.meta.unfree
+true
+```
+Adding `checkMetaRecursively = true` does not seem to help.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107250
