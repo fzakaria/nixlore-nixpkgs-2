@@ -1,22 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Clean up how linux and gcc config is specified
-Date: Sun, 20 Dec 2020 23:37:09 +0000
-Message-ID: <107214.rc546453094@nixpkgs.nixlore.dev>
-In-Reply-To: <107214.patch.892998961458@nixpkgs.nixlore.dev>
-References: <107214@nixpkgs.nixlore.dev> <107214.patch.892998961458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] steamPackages.steam: 1.0.0.61 -> 1.0.0.68
+Date: Sun, 20 Dec 2020 23:37:14 +0000
+Message-ID: <107295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107214#discussion_r546453094
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107295
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -79,13 +77,18 @@ rec {
->        };
->        isStatic = final.isWasm || final.isRedox;
->  
-> -      kernelArch =
+###### Motivation for this change
+was trying to hack around and make NixOS work with the latest proton runtime... but just settled for updating the package today. And doing some minor cleanups
 
-I think this should be separate from platform / linux-kernel. This should be a direct mapping from cpu name to linux kernel name. We already have qemuArch and will soon have a "darwinArch" in https://github.com/NixOS/nixpkgs/pull/105026. This shouldn't be configurable like platform / kernel-arch is.
+udev rules are no longer shipped with steam, so I removed the related logic
+fixed the desktop file inside the unwrapped steam package, instead of the wrapper
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107295
+base-commit: e55f77277b59fabd3c220f4870a44de705b1babb
