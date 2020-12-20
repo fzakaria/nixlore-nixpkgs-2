@@ -1,22 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: build with broadway backend
-Date: Sun, 20 Dec 2020 08:01:08 +0000
-Message-ID: <107211.rc546338260@nixpkgs.nixlore.dev>
-In-Reply-To: <107211.patch.e8f4028f8558@nixpkgs.nixlore.dev>
-References: <107211@nixpkgs.nixlore.dev> <107211.patch.e8f4028f8558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
+Date: Sun, 20 Dec 2020 08:22:43 +0000
+Message-ID: <107086.c748578051@nixpkgs.nixlore.dev>
+In-Reply-To: <107086@nixpkgs.nixlore.dev>
+References: <107086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107211#discussion_r546338260
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#issuecomment-748578051
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -94,6 +94,7 @@ stdenv.mkDerivation rec {
->      "-Dgtk_doc=${boolToString withGtkDoc}"
->      "-Dtests=false"
->      "-Dtracker3=${boolToString trackerSupport}"
-> +    "-Dbroadway_backend=true"
+Tried to build my system config which depends on Lutris and `wineWowPackages.staging` now fails with:
 
-It would be nice if there was a conditional for this. In https://github.com/NixOS/nixpkgs/pull/106740 I noticed that for instance tracker support causes problems for an application packaged with autopatchelf and that uses gtk3, so I don't know if broadway_backend will cause issues in the future but you can never know.
+```
+configure flags: --prefix=/nix/store/j16xw0pz68mwjpvc2256xr40ckqgi20k-wine-wow-5.22-staging --enable-win64
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking whether make sets $(MAKE)... yes
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... configure: error: in `/build/wine64':
+configure: error: cannot run C compiled programs.
+If you meant to cross compile, use `--host'.
+See `config.log' for more details
+```
+
+Everything else builds fine and seems to work fine in a VM. 
+
+Bisecting...
