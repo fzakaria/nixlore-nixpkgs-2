@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-kimg: 0.3.0 -> 0.4.0
-Date: Sun, 20 Dec 2020 22:52:13 +0000
-Message-ID: <107261.merged.1608504733@nixpkgs.nixlore.dev>
-In-Reply-To: <107261@nixpkgs.nixlore.dev>
-References: <107261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapyaudio: init at 0.1.1
+Date: Sun, 20 Dec 2020 22:54:53 +0000
+Message-ID: <107288.c748682758@nixpkgs.nixlore.dev>
+In-Reply-To: <107288@nixpkgs.nixlore.dev>
+References: <107288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107288#issuecomment-748682758
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 643d16b7cf7eae58d76eca3c6bc9b084ad6ca193.
+Can you please make a separate commit for the addition of soapysdr to sdrangel.
