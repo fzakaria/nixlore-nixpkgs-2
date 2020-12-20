@@ -1,82 +1,40 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] nixos/initrd: add compressorArgs, make compressor option public
-Date: Sun, 20 Dec 2020 11:30:18 +0000
-Message-ID: <107249.patch.d4ef25db5d79@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] signal-desktop: 1.39.2 -> 1.39.3
+Date: Sun, 20 Dec 2020 11:30:19 +0000
+Message-ID: <107249.patch.552e036e205f@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/d4ef25db5d794474b2e1a0e5afc55d42d10ac49f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/552e036e205f40dd61cab49d1155f8e98b1235cc
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-1.nix | 29 ++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 0f5787a19210..3af80ed20cc5 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -308,7 +308,7 @@ let
-   # the initial RAM disk.
-   initialRamdisk = pkgs.makeInitrd {
-     name = "initrd-${kernel-name}";
--    inherit (config.boot.initrd) compressor prepend;
-+    inherit (config.boot.initrd) compressor compressorArgs prepend;
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 05d94b2ef715..e585aa1e2221 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -25,7 +25,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.39.2"; # Please backport all updates to the stable channel.
++  version = "1.39.3"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
  
-     contents =
-       [ { object = bootStage1;
-@@ -334,7 +334,9 @@ let
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "15lv8jpnn2cx7hmb7pn32cvq6nqvzjflf77bbnvxva5hf9zjkma9";
++    sha256 = "1zrmxg7x5y48h9chiar798rbxrz8v79qa3lbkm0rxcjqfrnmr63x";
+   };
  
-   # Script to add secret files to the initrd at bootloader update time
-   initialRamdiskSecretAppender =
--    pkgs.writeScriptBin "append-initrd-secrets"
-+    let
-+      compressorExe = initialRamdisk.compressorExecutableFunction pkgs;
-+    in pkgs.writeScriptBin "append-initrd-secrets"
-       ''
-         #!${pkgs.bash}/bin/bash -e
-         function usage {
-@@ -376,7 +378,7 @@ let
-          }
- 
-         (cd "$tmp" && find . -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null) | \
--          ${config.boot.initrd.compressor} >> "$1"
-+          ${compressorExe} ${lib.escapeShellArgs initialRamdisk.compressorArgs} >> "$1"
-       '';
- 
- in
-@@ -511,13 +513,26 @@ in
-     };
- 
-     boot.initrd.compressor = mkOption {
--      internal = true;
--      default = "gzip -9n";
--      type = types.str;
--      description = "The compressor to use on the initrd image.";
-+      default = "gzip";
-+      type = types.unspecified; # We don't have a function type...
-+      description = ''
-+        The compressor to use on the initrd image. May be any of:
-+
-+         - A string representing a command available in stdenv, e.g. "xz";
-+         - A function which, given the nixpkgs package set, returns the path to a compressor tool, e.g. pkgs: "''${pkgs.pigz}/bin/pigz"
-+         - (not recommended, because it does not work when cross-compiling) the full path to a compressor tool, e.g. "''${pkgs.pigz}/bin/pigz"
-+
-+        The given program should read data from stdin and write it to stdout compressed.
-+      '';
-       example = "xz";
-     };
- 
-+    boot.initrd.compressorArgs = mkOption {
-+      default = null;
-+      type = types.nullOr (types.listOf types.str);
-+      description = "Arguments to pass to the compressor for the initrd image, or null to use the compressor's defaults.";
-+    };
-+
-     boot.initrd.secrets = mkOption
-       { default = {};
-         type = types.attrsOf (types.nullOr types.path);
+   nativeBuildInputs = [
