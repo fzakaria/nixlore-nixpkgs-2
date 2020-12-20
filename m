@@ -1,34 +1,52 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpsm2: 11.2.156 -> 11.2.185
-Date: Sun, 20 Dec 2020 21:16:15 +0000
-Message-ID: <107287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpsm2: 11.2.156 -> 11.2.185
+Date: Sun, 20 Dec 2020 21:16:16 +0000
+Message-ID: <107287.patch.6078ad527080@nixpkgs.nixlore.dev>
+In-Reply-To: <107287@nixpkgs.nixlore.dev>
+References: <107287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107287/commits/6078ad527080773219b62de7add202e64388bd1a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update. Fixed the release naming scheme. Preparation for openmpi update (4.1.0).
-
-CC @bzizou
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107287
-base-commit: a333985d59dd190f7b3dd96c862962fc8a09c5fd
+ pkgs/os-specific/linux/libpsm2/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libpsm2/default.nix b/pkgs/os-specific/linux/libpsm2/default.nix
+index b9e41380da8c..501453b88216 100644
+--- a/pkgs/os-specific/linux/libpsm2/default.nix
++++ b/pkgs/os-specific/linux/libpsm2/default.nix
+@@ -2,8 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpsm2";
+-  version = "11.2.156";
+-  ifs_version = "10_10_2_0_44";
++  version = "11.2.185";
+ 
+   preConfigure= ''
+     export UDEVDIR=$out/etc/udev
+@@ -14,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ numactl pkgconfig ];
+ 
+-  installFlags = [ 
++  installFlags = [
+     "DESTDIR=$(out)"
+     "UDEVDIR=/etc/udev"
+     "LIBPSM2_COMPAT_CONF_DIR=/etc"
+@@ -23,8 +22,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "opa-psm2";
+-    rev = "IFS_RELEASE_${ifs_version}";
+-    sha256 = "0ckrfzih1ga9yvximxjdh0z05kn9l858ykqiblv18w6ka3gra1xz";
++    rev = "PSM2_${version}";
++    sha256 = "062hg4r6gz7pla9df70nqs5i2a3mp1wszmp4l0g771fykhhrxsjg";
+   };
+ 
+   postInstall = ''
