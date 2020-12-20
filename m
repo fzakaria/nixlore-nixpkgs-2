@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet core debugging
-Date: Sat, 19 Dec 2020 05:32:04 +0000
-Message-ID: <91179.c748422727@nixpkgs.nixlore.dev>
-In-Reply-To: <91179@nixpkgs.nixlore.dev>
-References: <91179@nixpkgs.nixlore.dev>
+Subject: Re: Onlykey package broken
+Date: Sun, 20 Dec 2020 00:22:12 +0000
+Message-ID: <91175.c748543771@nixpkgs.nixlore.dev>
+In-Reply-To: <91175@nixpkgs.nixlore.dev>
+References: <91175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91179#issuecomment-748422727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91175#issuecomment-748543771
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
