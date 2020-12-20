@@ -1,49 +1,42 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] html-proofer: 3.18.0 -> 3.18.1
-Date: Sun, 20 Dec 2020 11:30:21 +0000
-Message-ID: <107249.patch.0761aabdae4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] sequoia: 0.20.0 -> 1.0.0
+Date: Sun, 20 Dec 2020 11:30:22 +0000
+Message-ID: <107249.patch.7d8d8c1bcb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/0761aabdae4e15f65561ee37248f6c37187a4605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/7d8d8c1bcb9c5f148fef8c5581f3e055b60de315
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/html-proofer/Gemfile.lock | 2 +-
- pkgs/tools/misc/html-proofer/gemset.nix   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/sequoia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/html-proofer/Gemfile.lock b/pkgs/tools/misc/html-proofer/Gemfile.lock
-index 01b135dbf871..6ae042cb8ed3 100644
---- a/pkgs/tools/misc/html-proofer/Gemfile.lock
-+++ b/pkgs/tools/misc/html-proofer/Gemfile.lock
-@@ -6,7 +6,7 @@ GEM
-     ethon (0.12.0)
-       ffi (>= 1.3.0)
-     ffi (1.13.1)
--    html-proofer (3.18.0)
-+    html-proofer (3.18.1)
-       addressable (~> 2.3)
-       mercenary (~> 0.3)
-       nokogumbo (~> 2.0)
-diff --git a/pkgs/tools/misc/html-proofer/gemset.nix b/pkgs/tools/misc/html-proofer/gemset.nix
-index 13f3aed73378..1c96316711d0 100644
---- a/pkgs/tools/misc/html-proofer/gemset.nix
-+++ b/pkgs/tools/misc/html-proofer/gemset.nix
-@@ -37,10 +37,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1icjr9hg8gk1dsy9gnhffkamh4d8yfkmqa4kfzdpbnvr50qvfmwz";
-+      sha256 = "0mp8vbnb58z97gscrbp0q0yn4wmq8gcr914kb8g6pjv5laq9hfxn";
-       type = "gem";
-     };
--    version = "3.18.0";
-+    version = "3.18.1";
+diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
+index aa2a12fc351e..201b4c56f2b9 100644
+--- a/pkgs/tools/security/sequoia/default.nix
++++ b/pkgs/tools/security/sequoia/default.nix
+@@ -23,16 +23,16 @@ assert pythonSupport -> pythonPackages != null;
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sequoia";
+-  version = "0.20.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = "sequoia-pgp";
+     repo = "sequoia";
+     rev = "v${version}";
+-    sha256 = "sha256-br5GRzWprQTixNrE0WpNIB7Ayj5oEfyCg5JY4MnX5rA=";
++    sha256 = "0y80bl786m29ww3272qsl1ql0xc3pwd6iiqlkv3nmhnjsmygbn0d";
    };
-   mercenary = {
-     groups = ["default"];
+ 
+-  cargoSha256 = "sha256-SpCdoLCtvU9jpG/ivB/+4KhRdKZxN3/+7P/RlR6n9/c=";
++  cargoSha256 = "03ngywa5z0c7qmdmhynk13xcivhg8gpivvpzg2gxp34gfr7j438l";
+ 
+   nativeBuildInputs = [
+     pkg-config
