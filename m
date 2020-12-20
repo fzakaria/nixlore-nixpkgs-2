@@ -1,39 +1,46 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottom: 0.5.4 -> 0.5.6
-Date: Sun, 20 Dec 2020 00:42:49 +0000
-Message-ID: <107234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottom: 0.5.4 -> 0.5.6
+Date: Sun, 20 Dec 2020 00:42:50 +0000
+Message-ID: <107234.patch.9fc613d86115@nixpkgs.nixlore.dev>
+In-Reply-To: <107234@nixpkgs.nixlore.dev>
+References: <107234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107234/commits/9fc613d861156079a18c3673c436ce193ef268f3
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update https://github.com/ClementTsang/bottom
-
-Changes since 0.5.4:
-- Fixed temperature sensors not working on non-Linux platforms.
-- Fixed CPU graph colours not matching the legend in the "all" state.
-
-Update done automatically with `nix run 'nixpkgs#nix-update' -- --version 0.5.6 bottom`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107234
-base-commit: 3c6445b97e971a723999dbd5b2005eb0f149f69c
+ pkgs/tools/system/bottom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index c7835c5989cc..a4658aeb7206 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -2,20 +2,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bottom";
+-  version = "0.5.4";
++  version = "0.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+     repo = pname;
+     rev = version;
+-    sha256 = "1rpwgwgl05n0s89mhyvabzvsa33ibkd1msyrwfll4wbcbsn0ish7";
++    sha256 = "sha256-88uEEsb+coX8PTKrem+0t5AkamCmqJsFYsENFTZSsys=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
+ 
+-  cargoSha256 = "0ykl66gs7k49vfjpw5i8xsbc1blmqm79vrsci2irsl5w642lbig5";
++  cargoSha256 = "sha256-qnh4Tl6JRgxBJbu+t9IJX/XChIR15rTRLvsl+/ZvPxY=";
+ 
+   doCheck = false;
+ 
