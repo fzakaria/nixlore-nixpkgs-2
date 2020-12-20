@@ -1,27 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Clean up how linux and gcc config is specified
-Date: Sun, 20 Dec 2020 09:55:56 +0000
-Message-ID: <107214.rc546352759@nixpkgs.nixlore.dev>
-In-Reply-To: <107214.patch.892998961458@nixpkgs.nixlore.dev>
-References: <107214@nixpkgs.nixlore.dev> <107214.patch.892998961458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: updates
+Date: Sun, 20 Dec 2020 10:00:24 +0000
+Message-ID: <107244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107214#discussion_r546352759
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107244
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -61,139 +188,38 @@ rec {
-> [...]
-> +        # Kdb, for kernel troubles
-> +        KGDB y
-> +        KGDB_SERIAL_CONSOLE y
-> +        KGDB_KDB y
-> +      '';
-> +      makeFlags = [ "LOADADDR=0x0200000" ];
-> +      target = "uImage";
-> +      DBT = true; # Beyond 3.10
+###### Motivation for this change
 
-DTB (multiple occurrences of this typo)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107244
+base-commit: bc436535984e74a7e7d9f8cfbece4d654713c708
