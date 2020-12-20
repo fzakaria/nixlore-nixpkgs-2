@@ -1,38 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Marc Seeger" <mseeger@fb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pythonPackages.ansi2html: disable on python 2
-Date: Sun, 20 Dec 2020 11:29:45 +0000
-Message-ID: <107249.patch.819bfa36c702@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] libsolv: Enable darwin support.
+Date: Sun, 20 Dec 2020 11:29:46 +0000
+Message-ID: <107249.patch.35b1b29aa372@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/819bfa36c7020ebf92702e7991856942ab496482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/35b1b29aa372a45c657beeba4906131ee0c1d8dd
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansi2html/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libsolv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ansi2html/default.nix b/pkgs/development/python-modules/ansi2html/default.nix
-index 76775acb1632..df115cf7c470 100644
---- a/pkgs/development/python-modules/ansi2html/default.nix
-+++ b/pkgs/development/python-modules/ansi2html/default.nix
-@@ -4,6 +4,8 @@ buildPythonPackage rec {
-   pname = "ansi2html";
-   version = "1.6.0";
- 
-+  disabled = !isPy3k;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0f124ea7efcf3f24f1f9398e527e688c9ae6eab26b0b84e1299ef7f94d92c596";
-@@ -22,6 +24,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ralphbean/ansi2html";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ davidtwco ];
--    platforms = platforms.all;
+diff --git a/pkgs/development/libraries/libsolv/default.nix b/pkgs/development/libraries/libsolv/default.nix
+index 65ab87a0cf65..d75d9cc07805 100644
+--- a/pkgs/development/libraries/libsolv/default.nix
++++ b/pkgs/development/libraries/libsolv/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     description = "A free package dependency solver";
+     homepage    = "https://github.com/openSUSE/libsolv";
+     license     = licenses.bsd3;
+-    platforms   = platforms.linux;
++    platforms   = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ copumpkin ];
    };
  }
