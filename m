@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
-Date: Sun, 20 Dec 2020 20:27:03 +0000
-Message-ID: <104292.c748666532@nixpkgs.nixlore.dev>
-In-Reply-To: <104292@nixpkgs.nixlore.dev>
-References: <104292@nixpkgs.nixlore.dev>
+Subject: Re: Replace insync-portable 1.x with insync-headless 3.x
+Date: Sun, 20 Dec 2020 21:44:47 +0000
+Message-ID: <104515.c748675028@nixpkgs.nixlore.dev>
+In-Reply-To: <104515@nixpkgs.nixlore.dev>
+References: <104515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-748666532
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104515#issuecomment-748675028
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog I added the test. It's based on the ec2 stuff because it makes it fairly easy to test an actual image instead of a configuration, not sure if that's ok.
+> I'm not sure about the headless version, but I've got a working derivation for the GUI version of insync 3.0 that I need to push to nixpkgs. Would that work for you?
+
+@benley I am currently trying (and failing) to get the GUI version of insync working - would you be able to provide a link or pastebin to what you have?
+
+Mine is at: https://termbin.com/4j0k
