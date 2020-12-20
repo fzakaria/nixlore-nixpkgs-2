@@ -1,16 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport, staging-20.09] asciidoctor: add revealjs support
-Date: Sun, 20 Dec 2020 10:30:42 +0000
-Message-ID: <107246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciidoctor: add revealjs support
+Date: Sun, 20 Dec 2020 10:30:43 +0000
+Message-ID: <107246.patch.37758d11036c@nixpkgs.nixlore.dev>
+In-Reply-To: <107246@nixpkgs.nixlore.dev>
+References: <107246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107246/commits/37758d11036c4a03c9d4bb12712e5d49f6188fa2
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This allows creating HTML presentations with
 `asciidoctor-revealjs presentation.adoc`.
 
@@ -33,21 +34,128 @@ Implementation details:
 asciidoctor-revealjs program.
 
 (cherry picked from commit 8f13d3cadac4dd7f4dc147c5ee59d119efb3ddf5)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) Result: 323.0M -> 329.6M.
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107246
-base-commit: b618e0f6e3a025b7bcc471175cd64aba8428f6cc
+ pkgs/tools/typesetting/asciidoctor/Gemfile    |  1 +
+ .../typesetting/asciidoctor/Gemfile.lock      |  9 ++++
+ .../tools/typesetting/asciidoctor/default.nix |  1 +
+ pkgs/tools/typesetting/asciidoctor/gemset.nix | 42 +++++++++++++++++++
+ 4 files changed, 53 insertions(+)
+
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile b/pkgs/tools/typesetting/asciidoctor/Gemfile
+index f9329a80a815..702dabee2e07 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile
+@@ -4,6 +4,7 @@ gem 'asciidoctor-diagram'
+ gem 'asciidoctor-pdf'
+ gem 'asciidoctor-epub3'
+ gem 'asciidoctor-mathematical'
++gem 'asciidoctor-revealjs'
+ gem 'coderay'
+ gem 'pygments.rb'
+ gem 'rouge'
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+index c928e9548754..06a1716251a7 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+@@ -28,6 +28,11 @@ GEM
+       safe_yaml (~> 1.0.0)
+       thread_safe (~> 0.3.0)
+       treetop (~> 1.5.0)
++    asciidoctor-revealjs (4.0.1)
++      asciidoctor (>= 2.0.0, < 3.0.0)
++      concurrent-ruby (~> 1.0)
++      thread_safe (~> 0.3.5)
++    asciimath (2.0.1)
+     coderay (1.1.2)
+     concurrent-ruby (1.1.5)
+     css_parser (1.7.0)
+@@ -40,6 +45,9 @@ GEM
+       concurrent-ruby (~> 1.0)
+     mathematical (1.6.12)
+       ruby-enum (~> 0.4)
++    mime-types (3.3.1)
++      mime-types-data (~> 3.2015)
++    mime-types-data (3.2020.1104)
+     mini_portile2 (2.4.0)
+     multi_json (1.13.1)
+     nokogiri (1.10.3)
+@@ -88,6 +96,7 @@ DEPENDENCIES
+   asciidoctor-epub3
+   asciidoctor-mathematical
+   asciidoctor-pdf
++  asciidoctor-revealjs
+   coderay
+   pygments.rb
+   rouge
+diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
+index f875cc26311b..9750b88257b1 100644
+--- a/pkgs/tools/typesetting/asciidoctor/default.nix
++++ b/pkgs/tools/typesetting/asciidoctor/default.nix
+@@ -14,6 +14,7 @@ let
+       "asciidoctor-pdf"
+       "asciidoctor-safe"
+       "asciidoctor-epub3"
++      "asciidoctor-revealjs"
+     ];
+ 
+     buildInputs = [ makeWrapper ];
+diff --git a/pkgs/tools/typesetting/asciidoctor/gemset.nix b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+index 02700962eb28..db47fbf22857 100644
+--- a/pkgs/tools/typesetting/asciidoctor/gemset.nix
++++ b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+@@ -84,6 +84,27 @@
+     };
+     version = "1.5.0.alpha.18";
+   };
++  asciidoctor-revealjs = {
++    dependencies = ["asciidoctor" "concurrent-ruby" "thread_safe"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "084aq9frv4irzgd9ab3xad9i0ml9lb58w0wvg76gnwwr51plbpp4";
++      type = "gem";
++    };
++    version = "4.0.1";
++  };
++  asciimath = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1aapydwwkydbwgz07n7ma3a5jy9n3v0shy6q6j8mi4wr3crhx45a";
++      type = "gem";
++    };
++    version = "2.0.1";
++  };
+   coderay = {
+     groups = ["default"];
+     platforms = [];
+@@ -158,6 +179,27 @@
+     };
+     version = "1.6.12";
+   };
++  mime-types = {
++    dependencies = ["mime-types-data"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1zj12l9qk62anvk9bjvandpa6vy4xslil15wl6wlivyf51z773vh";
++      type = "gem";
++    };
++    version = "3.3.1";
++  };
++  mime-types-data = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0ipjyfwn9nlvpcl8knq3jk4g5f12cflwdbaiqxcq1s7vwfwfxcag";
++      type = "gem";
++    };
++    version = "3.2020.1104";
++  };
+   mini_portile2 = {
+     groups = ["default"];
+     platforms = [];
