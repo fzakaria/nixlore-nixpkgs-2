@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xkcdpass: 1.17.3 -> 1.17.6
-Date: Sun, 20 Dec 2020 14:38:24 +0000
-Message-ID: <107257.c748616217@nixpkgs.nixlore.dev>
-In-Reply-To: <107257@nixpkgs.nixlore.dev>
-References: <107257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrentRasterbar: 1.2.6 -> 2.0.1
+Date: Sun, 20 Dec 2020 14:39:05 +0000
+Message-ID: <107194.c748616305@nixpkgs.nixlore.dev>
+In-Reply-To: <107194@nixpkgs.nixlore.dev>
+References: <107194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107257#issuecomment-748616217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107194#issuecomment-748616305
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> NIXPKGS_ALLOW_BROKEN=1 nix build -f https://github.com/petabyteboy/nixpkgs/archive/feature/libtorrentrasterbar-1-2-11.tar.gz deluge
 
-  4 packages built:
-
-- python37Packages.xkcdpass
-- python38Packages.xkcdpass
-- python39Packages.xkcdpass
-- xkcdpass
+yeah it builds them.
