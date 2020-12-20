@@ -1,15 +1,16 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overridable VM options for idea-community (and other JetBrains projects)
-Date: Sat, 19 Dec 2020 22:22:32 +0000
-Message-ID: <107032.closed.1608416552@nixpkgs.nixlore.dev>
-In-Reply-To: <107032@nixpkgs.nixlore.dev>
-References: <107032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
+Date: Sun, 20 Dec 2020 07:13:03 +0000
+Message-ID: <106820.c748572603@nixpkgs.nixlore.dev>
+In-Reply-To: <106820@nixpkgs.nixlore.dev>
+References: <106820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107032
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106820#issuecomment-748572603
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+-- perlPackages.MacPasteboard excluded
+@GrahamcOfBorg build perlPackages.YAMLPP perlPackages.YAMLSyck perlPackages.XMLWriter perlPackages.XMLRSS perlPackages.XMLLibXML perlPackages.WWWMechanize perlPackages.Version perlPackages.UserIdentity perlPackages.URI perlPackages.TypesSerialiser perlPackages.TypeTiny perlPackages.TieRefHash perlPackages.TieHashIndexed perlPackages.TextSprintfNamed perlPackages.TextBalanced perlPackages.TestWWWMechanize perlPackages.TestSimple13 perlPackages.TestRunValgrind perlPackages.TestRunPluginTrimDisplayedFilenames perlPackages.TestRunPluginColorSummary perlPackages.TestRunPluginColorFileVerdicts perlPackages.TestRunPluginBreakOnFailure perlPackages.TestRunPluginAlternateInterpreters perlPackages.TestRunCmdLine perlPackages.TestRun perlPackages.TestMockModule perlPackages.TestEOL perlPackages.TestDataSplit perlPackages.Test2Suite perlPackages.TermShell perlPackages.TaskTestRunAllPlugins perlPackages.TaskFreecellSolverTesting perlPackages.SubHandlesVia perlPackages.StringRandom perlPackages.StringCRC32 perlPackages.StatisticsDescriptive perlPackages.SQLTranslator perlPackages.SQLStatement perlPackages.SQLAbstractLimit perlPackages.SearchXapian perlPackages.PodSimple perlPackages.PodMarkdown perlPackages.podlators perlPackages.PodChecker perlPackages.PadWalker perlPackages.PPIxRegexp perlPackages.PPIxQuoteLike perlPackages.Plack perlPackages.PkgConfig perlPackages.PerlTidy perlPackages.PerlIOutf8_strict perlPackages.PDL perlPackages.ParsePMFile perlPackages.PARDist perlPackages.ParamsValidate perlPackages.ParamsUtil perlPackages.PackageStash perlPackages.NetOpenSSH perlPackages.OggVorbisHeaderPurePerl perlPackages.NumberFraction perlPackages.NetPing perlPackages.NetLDAPSID perlPackages.NetDNS perlPackages.NetAmazonS3 perlPackages.MusicBrainzDiscID perlPackages.MooXHandlesVia perlPackages.Moo perlPackages.MojoPg perlPackages.MojoJWT perlPackages.MojoRedis perlPackages.MojoliciousPluginOpenAPI perlPackages.MojoliciousPluginAssetPack perlPackages.Minion perlPackages.MIMETypes perlPackages.MailMessage perlPackages.LWP perlPackages.LogLog4perl perlPackages.LocaleCodes perlPackages.ListMoreUtilsXS perlPackages.ListMoreUtils perlPackages.LinkEmbedder perlPackages.LinguaStem perlPackages.LinguaENInflect perlPackages.libnet perlPackages.libintl_perl perlPackages.JSONXS perlPackages.JSONValidator perlPackages.JSONMaybeXS perlPackages.IPCSysV perlPackages.IOTty perlPackages.IOPager perlPackages.IOHTML perlPackages.IOAIO perlPackages.HTTPMessage perlPackages.HTTPEntityParser perlPackages.HTTPDaemon perlPackages.HTTPCookies perlPackages.HTTPCookieJar perlPackages.HTMLTableExtract perlPackages.Graph perlPackages.Gnome2Canvas perlPackages.GlibObjectIntrospection perlPackages.GitAutofixup perlPackages.GD perlPackages.FileShareDir perlPackages.FileRemove perlPackages.FilePath perlPackages.FileMimeInfo perlPackages.FileLoadLines perlPackages.FileListing perlPackages.FileHomeDir perlPackages.ExtUtilsMakeMaker perlPackages.ExtUtilsInstall perlPackages.Encode perlPackages.EmailSender perlPackages.EmailOutlookMessage perlPackages.DistZilla perlPackages.DBIxClass perlPackages.DBFile perlPackages.DBDMock perlPackages.DBDCSV perlPackages.DevelPPPort perlPackages.DevelPatchPerl perlPackages.DevelCheckOS perlPackages.DateTimeTimeZone perlPackages.DateTimeFormatNatural perlPackages.DateTimeFormatISO8601 perlPackages.DateTime perlPackages.DateManip perlPackages.Curses perlPackages.CryptTwofish perlPackages.CryptRijndael perlPackages.CryptRIPEMD160 perlPackages.CPANPerlReleases perlPackages.CpanelJSONXS perlPackages.Connector perlPackages.ConfigAutoConf perlPackages.ClonePP perlPackages.ClassSingleton perlPackages.ClassC3 perlPackages.CGI perlPackages.CDB_File perlPackages.CatalystRuntime perlPackages.CatalystDevel perlPackages.CarpAssertMore perlPackages.Cairo perlPackages.CacheFastMmap perlPackages.BerkeleyDB perlPackages.AuthenRadius perlPackages.ArchiveTarWrapper perlPackages.ArrayCompare perlPackages.Appperlbrew perlPackages.Applify perlPackages.ApacheSession perlPackages.AlienLibxml2 perlPackages.AlienBuild perlPackages.AlgorithmC3
