@@ -1,21 +1,35 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue: remove deluge-1_x and libtorrent-rasterbar-1_1_x
-Date: Sun, 20 Dec 2020 19:54:44 +0000
-Message-ID: <107280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deluge-1_x: add removal warning
+Date: Sun, 20 Dec 2020 20:01:19 +0000
+Message-ID: <107281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107281
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should phase out deluge-1_x in favor of deluge-2_x over the course of two releases. 
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/107280
 
-- In 21.03, add an evaluation warning to encourage users to upgrade to deluge 2.x
-- In 21.09, remove the deluge-1_x and libtorrent-rasterbar-1_1_x packages
+If anyone knows a better way to add an evaluation warning for a package: Suggestions are much-appreciated.
 
-Any comments or suggestions are welcome.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107280
+GitHub: https://github.com/NixOS/nixpkgs/pull/107281
+base-commit: 50b8b330a65b9c2c5ed2e7d64f7895f5a47057d7
