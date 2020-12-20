@@ -1,15 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Sat, 19 Dec 2020 20:21:50 +0000
-Message-ID: <105439.c748520458@nixpkgs.nixlore.dev>
-In-Reply-To: <105439@nixpkgs.nixlore.dev>
-References: <105439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] pythonPackages.pyqtgraph: use pyqt5 vs pyqt4
+Date: Sun, 20 Dec 2020 12:31:52 +0000
+Message-ID: <105456.r556013504@nixpkgs.nixlore.dev>
+In-Reply-To: <105456@nixpkgs.nixlore.dev>
+References: <105456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-748520458
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105456#pullrequestreview-556013504
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to update this PR going from Bazel 3.3.1 -> 3.7.2. Marking as draft for the time being...
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
