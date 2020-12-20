@@ -1,41 +1,38 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_latest.evdi: unstable-20200416 -> unstable-20201214
-Date: Sun, 20 Dec 2020 19:23:48 +0000
-Message-ID: <107276.patch.9743bb852e48@nixpkgs.nixlore.dev>
-In-Reply-To: <107276@nixpkgs.nixlore.dev>
-References: <107276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_latest.evdi: apply patch for kernel >= 5.9
+Date: Sun, 20 Dec 2020 19:26:08 +0000
+Message-ID: <107277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107276/commits/9743bb852e48cc47deb5a6ccbd63c9486e5533c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107277
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails to build with kernel >= 5.9, and has been marked as
-broken on 20.09 in 4e5e46061e5ea38beb08446ee0779e6fc7b16fe7.
----
- pkgs/os-specific/linux/evdi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a more conservative backport of
+https://github.com/NixOS/nixpkgs/pull/107276, only applying the patch to
+get it to build with 5.9, which matches linuxPackages_latest on 20.09.
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index 119ba22ca264..383f803a6eea 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evdi";
--  version = "unstable-20200416";
-+  version = "unstable-20201214";
- 
-   src = fetchFromGitHub {
-     owner = "DisplayLink";
-     repo = pname;
--    rev = "dc595db636845aef39490496bc075f6bf067106c";
--    sha256 = "1yrny6jj9403z0rxbd3nxf49xc4w0rfpl7xsq03pq32pb3vlbqw7";
-+    rev = "f479047f7fd147ba9842cee93eb7579d72587a0c";
-+    sha256 = "0lrv3s6mbrpc4l16byvzjqx9i49yqy4nj2xngx8wd89kgz16vg6i";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+###### Motivation for this change
+Get displaylink to work on 20.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @supercoder3000 for testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107277
+base-commit: 3d2d8f281a27d466fa54b469b5993f7dde198375
