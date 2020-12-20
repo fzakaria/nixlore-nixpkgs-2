@@ -1,32 +1,52 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[20.09]_steamPackages.steam-runtime:_0.20200720.0_?= =?utf-8?q?=E2=86=92_0.20201203.1?=
-Date: Sun, 20 Dec 2020 19:46:16 +0000
-Message-ID: <107278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steamPackages.steam-runtime: add update script, fix pname
+Date: Sun, 20 Dec 2020 19:46:17 +0000
+Message-ID: <107278.patch.05419d75ccf8@nixpkgs.nixlore.dev>
+In-Reply-To: <107278@nixpkgs.nixlore.dev>
+References: <107278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107278/commits/05419d75ccf89d7c5100930c11833de81f75f1f3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport #106393
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e6bf8328806f19f8025bba23732117f7c2fb262d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107278
-base-commit: 3d2d8f281a27d466fa54b469b5993f7dde198375
+ pkgs/games/steam/runtime.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
+index 4f373b9be30f..19ee34f5ca4b 100644
+--- a/pkgs/games/steam/runtime.nix
++++ b/pkgs/games/steam/runtime.nix
+@@ -1,8 +1,12 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl
++
++# for update script
++, writeShellScript, curl, nix-update
++}:
+ 
+ stdenv.mkDerivation rec {
+ 
+-  name = "steam-runtime";
++  pname = "steam-runtime";
+   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
+   version = "0.20200720.0";
+ 
+@@ -17,6 +21,13 @@ stdenv.mkDerivation rec {
+     tar -C $out --strip=1 -x -f $src
+   '';
+ 
++  passthru = {
++    updateScript = writeShellScript "update.sh" ''
++      version=$(${curl}/bin/curl https://repo.steampowered.com/steamrt-images-scout/snapshots/latest-steam-client-general-availability/VERSION.txt)
++      ${nix-update}/bin/nix-update --version "$version" steamPackages.steam-runtime
++    '';
++  };
++
+   meta = with stdenv.lib; {
+     description = "The official runtime used by Steam";
+     homepage = "https://github.com/ValveSoftware/steam-runtime";
