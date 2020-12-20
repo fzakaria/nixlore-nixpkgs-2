@@ -1,27 +1,32 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firmware and kernel patch for Realtek RTL8761b
-Date: Sun, 20 Dec 2020 16:44:27 +0000
-Message-ID: <107263.rc546400758@nixpkgs.nixlore.dev>
-In-Reply-To: <107263.rc546400246@nixpkgs.nixlore.dev>
-References: <107263@nixpkgs.nixlore.dev> <107263.rc546400246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
+Date: Sun, 20 Dec 2020 16:52:19 +0000
+Message-ID: <107268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107263#discussion_r546400758
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/rtl8761b-firmware/default.nix b/pkgs/os-specific/linux/firmware/rtl8761b-firmware/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = "rtk1395";
-> +    sha256 = "sha256-vd9sZP7PGY+cmnqVty3sZibg01w8+UNinv8X85B+dzc=";
-> +  };
-> +
-> +  phases = [ "unpackPhase" "installPhase" ];
-> +
-> +  installPhase = ''
-> +    ls -la
+###### Motivation for this change
+[RDKit](https://www.rdkit.org/docs/index.html) is a very widely used package in computational chemistry.
 
-Good catch, left over from debugging.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107268
+base-commit: 68323cae4e2e72f8176568dc276aa8e6e4937f32
