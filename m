@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2020.6.9 -> 2020.11.21
-Date: Sun, 20 Dec 2020 22:38:03 +0000
-Message-ID: <107272.merged.1608503883@nixpkgs.nixlore.dev>
-In-Reply-To: <107272@nixpkgs.nixlore.dev>
-References: <107272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xed: init at 12.0.1
+Date: Sun, 20 Dec 2020 22:38:29 +0000
+Message-ID: <107273.rc546446406@nixpkgs.nixlore.dev>
+In-Reply-To: <107273.patch.84c9c2ae5437@nixpkgs.nixlore.dev>
+References: <107273@nixpkgs.nixlore.dev> <107273.patch.84c9c2ae5437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107273#discussion_r546446406
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cb4d2f4903c1403c098393bf49207ad43f58d58.
+> diff --git a/pkgs/development/libraries/xed/default.nix b/pkgs/development/libraries/xed/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +      src = fetchFromGitHub {
+> +        owner = "intelxed";
+> +        repo = "mbuild";
+> +        rev = "3e8eb33aada4153c21c4261b35e5f51f6e2019e8";
+> +        sha256 = "0yamgzkzw4v6x1a857psw9f7i62ydgd0zaqrf33dbdg8hfd2mq3q";
+> +      };
+> +    };
+
+Please intent with two spaces.
