@@ -1,15 +1,17 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qbittorrent doesn't see python
-Date: Sat, 19 Dec 2020 19:12:36 +0000
-Message-ID: <104221.closed.1608405156@nixpkgs.nixlore.dev>
-In-Reply-To: <104221@nixpkgs.nixlore.dev>
-References: <104221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sqlite-utils: depend on sqlite-fts4
+Date: Sun, 20 Dec 2020 06:16:55 +0000
+Message-ID: <104253.c748569092@nixpkgs.nixlore.dev>
+In-Reply-To: <104253@nixpkgs.nixlore.dev>
+References: <104253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104221
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253#issuecomment-748569092
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Reminder: Please review!**
+
+Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
