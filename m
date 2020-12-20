@@ -1,15 +1,25 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: 0.5.0 -> 0.5.2
-Date: Sun, 20 Dec 2020 13:26:14 +0000
-Message-ID: <107247.merged.1608470774@nixpkgs.nixlore.dev>
-In-Reply-To: <107247@nixpkgs.nixlore.dev>
-References: <107247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notsodeep: init at 2019.5.29
+Date: Sun, 20 Dec 2020 13:27:09 +0000
+Message-ID: <107254.rc546377158@nixpkgs.nixlore.dev>
+In-Reply-To: <107254.patch.b4e6563868ea@nixpkgs.nixlore.dev>
+References: <107254@nixpkgs.nixlore.dev> <107254.patch.b4e6563868ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107254#discussion_r546377158
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aab02ab31647dd9b7c6b6993d9f7744156ae4b9b.
+> diff --git a/pkgs/tools/networking/notsodeep/default.nix b/pkgs/tools/networking/notsodeep/default.nix
+> @@ -0,0 +1,27 @@
+> +{ pkgs, stdenv, fetchFromGitHub }:
+> +with stdenv;
+> +mkDerivation {
+
+```suggestion
+{ stdenv, fetchFromGitHub }:
+
+stdenv.mkDerivation rec {
+```
