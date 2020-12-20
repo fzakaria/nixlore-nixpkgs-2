@@ -1,20 +1,15 @@
-From: "lambdafu" <lambdafu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoom screen sharing on Gnome wayland
-Date: Sat, 19 Dec 2020 23:56:28 +0000
-Message-ID: <107233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluejeans: 2.17.0 -> 2.19.0
+Date: Sun, 20 Dec 2020 00:28:51 +0000
+Message-ID: <107157.merged.1608424131@nixpkgs.nixlore.dev>
+In-Reply-To: <107157@nixpkgs.nixlore.dev>
+References: <107157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233
-X-GitHub-Login: lambdafu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107157
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zoom has a static OS detection based on /etc/os-release, and a hard-coded list of OS that support screen sharing under Gnome/Wayland. If I copy a Debian-based os-release into /etc, screen sharing works (it's slower than on x11, because it is based on taking screenshots every couple of seconds, but it is functional), while with the standard NixOS os-release it will crap out with an error message.
-
-The solution can either be to give zoom a fake os-release file, or to coordinate with zoom upstream to add NixOS to the list of supported OSs.
-
-More details (picture of error message and some work arounds for a similar issue on Debian unstable) here: https://www.guyrutenberg.com/2020/06/22/fixing-zoom-screen-sharing-on-debian-unstable/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107233
+Merged into master as 3c6445b97e971a723999dbd5b2005eb0f149f69c.
