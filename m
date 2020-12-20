@@ -1,67 +1,68 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maeparser: init at 1.2.4
-Date: Sun, 20 Dec 2020 16:52:21 +0000
-Message-ID: <107268.patch.947ccc54ae22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] coordgenlibs: init at 1.4.2
+Date: Sun, 20 Dec 2020 16:52:22 +0000
+Message-ID: <107268.patch.4bbdff14c89a@nixpkgs.nixlore.dev>
 In-Reply-To: <107268@nixpkgs.nixlore.dev>
 References: <107268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268/commits/947ccc54ae22014d02883e20b219ce2820fbbffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268/commits/4bbdff14c89aa2bdaa0e392b58a016c4398718e9
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/maeparser/default.nix           | 28 +++++++++++++++++++
+ .../libraries/coordgenlibs/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/maeparser/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/coordgenlibs/default.nix
 
-diff --git a/pkgs/development/libraries/maeparser/default.nix b/pkgs/development/libraries/maeparser/default.nix
+diff --git a/pkgs/development/libraries/coordgenlibs/default.nix b/pkgs/development/libraries/coordgenlibs/default.nix
 new file mode 100644
-index 000000000000..cd7cc70907cc
+index 000000000000..f0f0718ab10c
 --- /dev/null
-+++ b/pkgs/development/libraries/maeparser/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/libraries/coordgenlibs/default.nix
+@@ -0,0 +1,29 @@
 +{ fetchFromGitHub
 +, lib
 +, stdenv
 +, boost
 +, zlib
 +, cmake
++, maeparser
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "maeparser";
-+  version = "1.2.4";
++  pname = "coordgenlibs";
++  version = "1.4.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "schrodinger";
-+    repo = "maeparser";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1qzp8d58ksy88y4fx1b0x65wycslm7zxzbb8ns28gkjh12xpzhwz";
++    sha256 = "18s3y9v6x246hapxy0cy4srnll4qqzqfx003j551l5f27b2ng8fn";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ boost zlib ];
++  buildInputs = [ boost zlib maeparser ];
 +
 +  meta = with lib; {
-+    description = "maestro file parser";
++    description = "Schrodinger-developed 2D Coordinate Generation";
 +    maintainers = [ maintainers.rmcgibbo ];
-+    license = licenses.mit;
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f69d035573f..04c90f4600c0 100644
+index 04c90f4600c0..ef336e839c63 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6033,6 +6033,8 @@ in
+@@ -212,6 +212,8 @@ in
  
-   madlang = haskell.lib.justStaticExecutables haskellPackages.madlang;
+   containerpilot = callPackage ../applications/networking/cluster/containerpilot { };
  
-+  maeparser = callPackage ../development/libraries/maeparser { };
++  coordgenlibs  = callPackage ../development/libraries/coordgenlibs { };
 +
-   mailcheck = callPackage ../applications/networking/mailreaders/mailcheck { };
+   cp437 = callPackage ../tools/misc/cp437 { };
  
-   maildrop = callPackage ../tools/networking/maildrop { };
+   cpu-x = callPackage ../applications/misc/cpu-x { };
