@@ -1,38 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python37Packages.pyvcd: 0.2.3 -> 0.2.4
-Date: Sun, 20 Dec 2020 11:29:42 +0000
-Message-ID: <107249.patch.3ee553df8de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pythonPackages.psautohint: 2.1.2 -> 2.2.0
+Date: Sun, 20 Dec 2020 11:29:43 +0000
+Message-ID: <107249.patch.cff40a91047a@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/3ee553df8de251b324519be6ee4c2f22dd6ac386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/cff40a91047a881f33dc0808e2c5875e2fcf76b5
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/psautohint/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index 11fe52d553a9..3684fee0d22e 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
+index 61828ddff009..68d151336706 100644
+--- a/pkgs/development/python-modules/psautohint/default.nix
++++ b/pkgs/development/python-modules/psautohint/default.nix
+@@ -1,12 +1,13 @@
+ { lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, fonttools, lxml, fs
++, fonttools
++, lxml, fs # for fonttools extras
+ , setuptools_scm
+ , pytestCheckHook, pytest_5, pytestcov, pytest_xdist
  }:
  
  buildPythonPackage rec {
--  version = "0.2.3";
-+  version = "0.2.4";
-   pname = "pyvcd";
+   pname = "psautohint";
+-  version = "2.1.2";
++  version = "2.2.0";
+ 
    disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c0fd7321143e821033f59dd41fc6b0350d1533ddccd4c8fc1d1f76e21cd667de";
-+    sha256 = "071e51a8362908ad5a2a12f078185639b98b20b653a56f01679de169d0fa425d";
+@@ -14,7 +15,7 @@ buildPythonPackage rec {
+     owner = "adobe-type-tools";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1s2l54gzn11y07zaggprwif7r3ia244qijjhkbvjdx4jsgc5df8n";
++    sha256 = "0gsgfr190xy2rnjf1gf7688xrh13ihgq10s19s4rv5hp6pmg9iaa";
+     fetchSubmodules = true; # data dir for tests
    };
  
-   buildInputs = [ setuptools_scm ];
