@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] kdev-python: 5.6.0 -> 5.6.1
-Date: Sun, 20 Dec 2020 11:29:59 +0000
-Message-ID: <107249.patch.a48898436899@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] wxsqlite3: 4.6.1 -> 4.6.2
+Date: Sun, 20 Dec 2020 11:30:00 +0000
+Message-ID: <107249.patch.58f45af9931f@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/a4889843689940fe630e5607d1b9c60cb8be716e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/58f45af9931ff5d821820dbeee856d398a33ec27
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/kdevelop5/kdev-python.nix | 4 ++--
+ pkgs/development/libraries/wxsqlite3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/kdevelop5/kdev-python.nix b/pkgs/applications/editors/kdevelop5/kdev-python.nix
-index 9af12b386a0b..041c25f1728c 100644
---- a/pkgs/applications/editors/kdevelop5/kdev-python.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdev-python.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+index 7bfc96fbf47c..db5e91b74d66 100644
+--- a/pkgs/development/libraries/wxsqlite3/default.nix
++++ b/pkgs/development/libraries/wxsqlite3/default.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "kdev-python";
--  version = "5.6.0";
-+  version = "5.6.1";
+   pname = "wxsqlite3";
+-  version = "4.6.1";
++  version = "4.6.2";
  
-   src = fetchurl {
-     url = "https://github.com/KDE/${pname}/archive/v${version}.tar.gz";
--    sha256 = "1bm6jk7gkl4vi579x99mja4znrzzp15zk66ss600dn8aq11jrxv2";
-+    sha256 = "1jma7j70imzxlyz8580m79jycif7zphga3zzfmqimn8syzz917hv";
+   src = fetchFromGitHub {
+     owner = "utelle";
+     repo = "wxsqlite3";
+     rev = "v${version}";
+-    sha256 = "0q5glzr49rjnpp6iqrx7zr9bz4n2ca0q0i0phk7y27rmxzrgpxk1";
++    sha256 = "10jlb4p3ahck9apcy2c2mrrjynv4c1dfwwbf1vwd8dl17pgv4kgs";
    };
  
-   cmakeFlags = [
+   nativeBuildInputs = [ autoreconfHook ];
