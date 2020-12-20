@@ -1,38 +1,45 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] moolticute: 0.44.17 -> 0.44.21
-Date: Sun, 20 Dec 2020 11:30:05 +0000
-Message-ID: <107249.patch.f186d66be2dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] mxt-app: 1.28 -> 1.32
+Date: Sun, 20 Dec 2020 11:30:06 +0000
+Message-ID: <107249.patch.27d5f86bf865@nixpkgs.nixlore.dev>
 In-Reply-To: <107249@nixpkgs.nixlore.dev>
 References: <107249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/f186d66be2dcee15d4fae4ed45a6e9eedaeb052a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107249/commits/27d5f86bf8653db6aa91ec6750aa6bcfa37a1631
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/moolticute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/mxt-app/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/moolticute/default.nix b/pkgs/applications/misc/moolticute/default.nix
-index bc825b94facb..804ba33209af 100644
---- a/pkgs/applications/misc/moolticute/default.nix
-+++ b/pkgs/applications/misc/moolticute/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/misc/mxt-app/default.nix b/pkgs/misc/mxt-app/default.nix
+index 6ceb4d6c1a3d..96d1c17fb294 100644
+--- a/pkgs/misc/mxt-app/default.nix
++++ b/pkgs/misc/mxt-app/default.nix
+@@ -1,19 +1,19 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, libtool }:
  
- mkDerivation rec {
-   pname = "moolticute";
--  version = "0.44.17";
-+  version = "0.44.21";
+ stdenv.mkDerivation rec {
+-  version="1.28";
++  version="1.32";
+   pname = "mxt-app";
  
    src = fetchFromGitHub {
-     owner = "mooltipass";
-     repo = pname;
+     owner = "atmel-maxtouch";
+     repo = "mxt-app";
      rev = "v${version}";
--    sha256 = "1bqp99n8cqr7kjiffbs39v0dd280f50hid5py3c4zgc7aqj9k0bx";
-+    sha256 = "1m3iy2v8mimyb25xisr7i4ga6qlggv1i2aji9qfgagns7ffp53nf";
+-    sha256 = "1z2mir4ib9xzxmy0daazzvlga41n80zch1xyp1iz98rrdsnvd1la";
++    sha256 = "1z1g5h14j3yw3r9phgir33s9j07ns9c0r5lkl49940pzqycnrwbj";
    };
  
-   outputs = [ "out" "udev" ];
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ libtool ];
+- 
++
+   hardeningDisable = [ "fortify" ];
+ 
+   meta = with stdenv.lib; {
