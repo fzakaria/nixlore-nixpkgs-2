@@ -1,72 +1,34 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sundials: reorder attributes
-Date: Sun, 20 Dec 2020 21:15:26 +0000
-Message-ID: <107286.patch.442f1ec54d73@nixpkgs.nixlore.dev>
-In-Reply-To: <107286@nixpkgs.nixlore.dev>
-References: <107286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpsm2: 11.2.156 -> 11.2.185
+Date: Sun, 20 Dec 2020 21:16:15 +0000
+Message-ID: <107287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107286/commits/442f1ec54d730e82b9bb0720749cd42f1010ad2c
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107287
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per
-https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-ordering.md
----
- .../libraries/sundials/default.nix            | 34 ++++++++++---------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+###### Motivation for this change
+Update. Fixed the release naming scheme. Preparation for openmpi update (4.1.0).
 
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index 86c556ae5329..a17b300d6be5 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -15,6 +15,24 @@ stdenv.mkDerivation rec {
-   pname = "sundials";
-   version = "5.6.1";
- 
-+  outputs = [ "out" "examples" ];
-+
-+  src = fetchurl {
-+    url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
-+    sha256 = "Frd5mex+fyFXqh0Eyh3kojccqBUOBW0klR0MWJZvKoM=";
-+  };
-+
-+  patches = [
-+    # Fixing an upstream regression in treating cmake prefix directories:
-+    # https://github.com/LLNL/sundials/pull/58
-+    (fetchpatch {
-+      url = "https://github.com/LLNL/sundials/commit/dd32ff9baa05618f36e44aadb420bbae4236ea1e.patch";
-+      sha256 = "kToAuma+2iHFyL1v/l29F3+nug4AdK5cPG6IcXv2afc=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [
-     python
-   ]
-@@ -31,22 +49,6 @@ stdenv.mkDerivation rec {
-   ++ stdenv.lib.optionals (kluSupport) [
-     suitesparse
-   ];
--  outputs = [ "out" "examples" ];
--
--  nativeBuildInputs = [ cmake ];
--
--  src = fetchurl {
--    url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
--    sha256 = "Frd5mex+fyFXqh0Eyh3kojccqBUOBW0klR0MWJZvKoM=";
--  };
--  patches = [
--    # Fixing an upstream regression in treating cmake prefix directories:
--    # https://github.com/LLNL/sundials/pull/58
--    (fetchpatch {
--      url = "https://github.com/LLNL/sundials/commit/dd32ff9baa05618f36e44aadb420bbae4236ea1e.patch";
--      sha256 = "kToAuma+2iHFyL1v/l29F3+nug4AdK5cPG6IcXv2afc=";
--    })
--  ];
- 
-   cmakeFlags = [
-     "-DEXAMPLES_INSTALL_PATH=${placeholder "examples"}/share/examples"
+CC @bzizou
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107287
+base-commit: a333985d59dd190f7b3dd96c862962fc8a09c5fd
