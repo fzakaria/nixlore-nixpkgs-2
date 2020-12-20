@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sqlite-utils: depend on sqlite-fts4
-Date: Sun, 20 Dec 2020 06:16:55 +0000
-Message-ID: <104253.c748569092@nixpkgs.nixlore.dev>
-In-Reply-To: <104253@nixpkgs.nixlore.dev>
-References: <104253@nixpkgs.nixlore.dev>
+Subject: Re: aarch64: missing packages binary cache
+Date: Sun, 20 Dec 2020 09:23:05 +0000
+Message-ID: <104550.c748583293@nixpkgs.nixlore.dev>
+In-Reply-To: <104550@nixpkgs.nixlore.dev>
+References: <104550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253#issuecomment-748569092
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104550#issuecomment-748583293
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+We have sufficient aarch64 capacity again.
