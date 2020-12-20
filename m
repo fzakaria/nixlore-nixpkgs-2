@@ -1,46 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rakudo: 2020.11 -> 2020.12
-Date: Sun, 20 Dec 2020 08:44:23 +0000
-Message-ID: <107243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moarvm: 2020.11 -> 2020.12
+Date: Sun, 20 Dec 2020 08:44:24 +0000
+Message-ID: <107243.patch.d40b2b8dd013@nixpkgs.nixlore.dev>
+In-Reply-To: <107243@nixpkgs.nixlore.dev>
+References: <107243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107243/commits/d40b2b8dd013bc5d4855af225039b7c7b8622de9
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/rakudo/rakudo/blob/2020.12/docs/ChangeLog
-
-dependencies:
-nqp: 2020.11 -> 2020.12
-moarvm: 2020.11 -> 2020.12
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- moarvm
-- nqp
-- rakudo
-- zef
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107243
-base-commit: bc436535984e74a7e7d9f8cfbece4d654713c708
+ pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index 5cd0b50e6958..54b487c25951 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "moarvm";
+-  version = "2020.11";
++  version = "2020.12";
+ 
+   src = fetchurl {
+     url = "https://www.moarvm.org/releases/MoarVM-${version}.tar.gz";
+-    sha256 = "1163zv1fglgwbk6pppzbjwcgzpp13ilg5cz7fawsfnzdnrrq40kd";
++    sha256 = "18iys1bdb92asggrsz7sg1hh76j7kq63c3fgg33fnla18qf4z488";
+    };
+ 
+   buildInputs = [ perl ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
