@@ -1,78 +1,33 @@
-From: "Morgan Jones" <me@numin.it>
+From: "andigi89" <andigi89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soapyaudio: init at 0.1.1
-Date: Sun, 20 Dec 2020 21:49:31 +0000
-Message-ID: <107288.patch.3c233e2692c1@nixpkgs.nixlore.dev>
-In-Reply-To: <107288@nixpkgs.nixlore.dev>
-References: <107288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update nitrokey-app towards 1.4.2
+Date: Sun, 20 Dec 2020 21:53:04 +0000
+Message-ID: <107289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107288/commits/3c233e2692c1ad413bf94a6e9e1991e2dd0683c3
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107289
+X-GitHub-Login: andigi89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/radio/soapyaudio/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/radio/soapyaudio/default.nix
+updated to the current version 1.4.2
 
-diff --git a/pkgs/applications/radio/soapyaudio/default.nix b/pkgs/applications/radio/soapyaudio/default.nix
-new file mode 100644
-index 000000000000..ce5811b009ee
---- /dev/null
-+++ b/pkgs/applications/radio/soapyaudio/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, cmake, pkg-config
-+, hamlib, rtaudio, alsaLib, libpulseaudio, libjack2, libusb1, soapysdr
-+} :
-+
-+stdenv.mkDerivation rec {
-+  pname = "soapyaudio";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "pothosware";
-+    repo = "SoapyAudio";
-+    rev = "soapy-audio-${version}";
-+    sha256 = "0minlsc1lvmqm20vn5hb4im7pz8qwklfy7sbr2xr73xkrbqdahc0";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ hamlib rtaudio alsaLib libpulseaudio libjack2 libusb1 soapysdr ];
-+
-+  cmakeFlags = [
-+    "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/"
-+    "-DUSE_HAMLIB=ON"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/pothosware/SoapyAudio";
-+    description = "SoapySDR plugin for amateur radio and audio devices";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ numinit ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d5766b7c656..6089d9a71c22 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16015,6 +16015,8 @@ in
- 
-   soapyairspy = callPackage ../applications/radio/soapyairspy { };
- 
-+  soapyaudio = callPackage ../applications/radio/soapyaudio { };
-+
-   soapybladerf = callPackage ../applications/radio/soapybladerf { };
- 
-   soapyhackrf = callPackage ../applications/radio/soapyhackrf { };
-@@ -16027,6 +16029,7 @@ in
-     extraPackages = [
-       limesuite
-       soapyairspy
-+      soapyaudio
-       soapybladerf
-       soapyhackrf
-       soapyremote
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107289
+base-commit: e1e614d3ddf5b213cd0fa868c794b57b9ed6164e
