@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix 2.4: include lowdown in both buildInputs and nativeBuildInputs.
-Date: Sun, 20 Dec 2020 14:20:33 +0000
-Message-ID: <107163.c748613967@nixpkgs.nixlore.dev>
-In-Reply-To: <107163@nixpkgs.nixlore.dev>
-References: <107163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Darwin support for directx-shader-compiler
+Date: Sun, 20 Dec 2020 14:37:25 +0000
+Message-ID: <107188.c748616114@nixpkgs.nixlore.dev>
+In-Reply-To: <107188@nixpkgs.nixlore.dev>
+References: <107188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107163#issuecomment-748613967
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107188#issuecomment-748616114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about adding `strictDeps = true` to prevent future regressions of this kind?
+Result of `nixpkgs-review pr 107188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- directx-shader-compiler
