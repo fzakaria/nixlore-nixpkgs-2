@@ -1,18 +1,34 @@
-From: "damhiya" <damhiya@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notsodeep: init at 2019.5.29
-Date: Sun, 20 Dec 2020 17:22:19 +0000
-Message-ID: <107254.c748635466@nixpkgs.nixlore.dev>
-In-Reply-To: <107254@nixpkgs.nixlore.dev>
-References: <107254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] MediaElch: init at 2.8.2
+Date: Sun, 20 Dec 2020 17:47:01 +0000
+Message-ID: <107270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107254#issuecomment-748635466
-X-GitHub-Login: damhiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107270
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, the repository you fetch sources from is archived - are you sure it's safe to package this software when the upstream does not want to maintain it?
+###### Motivation for this change
+A paket that is missing, which I use a lot. Maybe others are missing it too.
 
-Okay, I can't assure the safety of the package to other people, and maybe it was not appropriate to register unmaintained software on nixpkgs.
-May I let someone to make decision on this problem?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+this is my first submission, so any guidance is wanted.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107270
+base-commit: b94b61ce5930460e71a6c5d41a6f220724fc9457
