@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nixos-rebuild build-vm-with-booloader" with systemd-boot is broken again
-Date: Sun, 20 Dec 2020 13:31:10 +0000
-Message-ID: <107255.c748608135@nixpkgs.nixlore.dev>
-In-Reply-To: <107255@nixpkgs.nixlore.dev>
-References: <107255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notsodeep: init at 2019.5.29
+Date: Sun, 20 Dec 2020 13:31:22 +0000
+Message-ID: <107254.r556017714@nixpkgs.nixlore.dev>
+In-Reply-To: <107254@nixpkgs.nixlore.dev>
+References: <107254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107255#issuecomment-748608135
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107254#pullrequestreview-556017714
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this comment recommends NOT to set `boot.loader.efi.canTouchEfiVariables = true`, because it can wear out the NVRAM: https://github.com/NixOS/nixos-hardware/pull/134#discussion_r361146814
+Changes requested.
+
+Left a couple of comments to resolve.
+
+Also, the repository you fetch sources from is archived - are you sure it's safe to package this software when the upstream does not want to maintain it?
