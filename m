@@ -1,22 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manaplus: init at 1.9.3.23
-Date: Sun, 20 Dec 2020 13:01:14 +0000
-Message-ID: <107245.rc546374179@nixpkgs.nixlore.dev>
-In-Reply-To: <107245.patch.a59c33f33a80@nixpkgs.nixlore.dev>
-References: <107245@nixpkgs.nixlore.dev> <107245.patch.a59c33f33a80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] tor-browser-bundle-bin: 10.0.5 -> 10.0.7
+Date: Sun, 20 Dec 2020 13:05:21 +0000
+Message-ID: <107179.merged.1608469521@nixpkgs.nixlore.dev>
+In-Reply-To: <107179@nixpkgs.nixlore.dev>
+References: <107179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107245#discussion_r546374179
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107179
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/manaplus/default.nix b/pkgs/games/manaplus/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, lib, fetchurl, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, SDL2_net,
-> +SDL2_gfx, zlib, physfs, curl, libxml2, libpng, pkgconfig, mesa, autoreconfHook
-> +}:
-> +stdenv.mkDerivation rec {
-
-Please include `meta`.
+Merged into release-20.09 as d2d601901a76f32c5327b9203b2d025530ed4db5.
