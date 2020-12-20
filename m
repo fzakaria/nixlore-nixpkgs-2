@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sqlite-utils: depend on sqlite-fts4
-Date: Sun, 20 Dec 2020 11:19:00 +0000
-Message-ID: <104253.merged.1608463140@nixpkgs.nixlore.dev>
-In-Reply-To: <104253@nixpkgs.nixlore.dev>
-References: <104253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
+Date: Sun, 20 Dec 2020 20:27:03 +0000
+Message-ID: <104292.c748666532@nixpkgs.nixlore.dev>
+In-Reply-To: <104292@nixpkgs.nixlore.dev>
+References: <104292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-748666532
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d42077f347872c69b1c581bdb1219e978863ede.
+@Ekleog I added the test. It's based on the ec2 stuff because it makes it fairly easy to test an actual image instead of a configuration, not sure if that's ok.
