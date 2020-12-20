@@ -1,79 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems
-Date: Sun, 20 Dec 2020 19:06:44 +0000
-Message-ID: <107275.patch.39fad297fdc8@nixpkgs.nixlore.dev>
-In-Reply-To: <107275@nixpkgs.nixlore.dev>
-References: <107275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MediaElch: init at 2.8.2
+Date: Sun, 20 Dec 2020 19:21:27 +0000
+Message-ID: <107270.c748649226@nixpkgs.nixlore.dev>
+In-Reply-To: <107270@nixpkgs.nixlore.dev>
+References: <107270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107275/commits/39fad297fdc87f8718f654f0fdd01c4cacc5b1f8
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107270#issuecomment-748649226
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-rebuild build-vm-with-bootloader` currently fails with the
-default NixOS EFI configuration:
-
-  $ cat >configuration.nix <<EOF
-  {
-    fileSystems."/".device = "/dev/sda1";
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-  }
-  EOF
-
-  $ nixos-rebuild build-vm-with-bootloader -I nixos-config=$PWD/configuration.nix -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-20.09.tar.gz
-  [...]
-  insmod: ERROR: could not insert module /nix/store/1ibmgfr13r8b6xyn4f0wj115819f359c-linux-5.4.83/lib/modules/5.4.83/kernel/fs/efivarfs/efivarfs.ko.xz: No such device
-  mount: /sys/firmware/efi/efivars: mount point does not exist.
-  [    1.908328] reboot: Power down
-  builder for '/nix/store/dx2ycclyknvibrskwmii42sgyalagjxa-nixos-boot-disk.drv' failed with exit code 32
-  [...]
-
-Fix it by setting virtualisation.useEFIBoot = true in qemu-vm.nix, when
-efi is needed.
-
-And remove the now unneeded configuration in
-./nixos/tests/systemd-boot.nix, since it's handled globally.
-
-Before:
-* release-20.03: successful build, unsuccessful run
-* release-20.09 (and master): unsuccessful build
-
-After:
-* Successful build and run.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/107255
----
- nixos/modules/virtualisation/qemu-vm.nix | 4 ++++
- nixos/tests/systemd-boot.nix             | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 447d1f091c8c..b66ac1441864 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -605,6 +605,10 @@ in
- 
-     virtualisation.bootDevice = mkDefault (driveDeviceName 1);
- 
-+    virtualisation.useEFIBoot = mkDefault
-+      (config.boot.loader.systemd-boot.enable ||
-+       config.boot.loader.efi.canTouchEfiVariables);
-+
-     virtualisation.pathsInNixDB = [ config.system.build.toplevel ];
- 
-     # FIXME: Consolidate this one day.
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 7a663dd9b428..a37c87bccc28 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -9,7 +9,6 @@ with pkgs.lib;
- let
-   common = {
-     virtualisation.useBootLoader = true;
--    virtualisation.useEFIBoot = true;
-     boot.loader.systemd-boot.enable = true;
-     boot.loader.efi.canTouchEfiVariables = true;
-     environment.systemPackages = [ pkgs.efibootmgr ];
+hash is now correct and i ran `nixpkgs-fmt`
