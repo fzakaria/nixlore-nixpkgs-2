@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix GHC bootstrap in pkgsMusl and include patch for binutils/16177
-Date: Sat, 19 Dec 2020 16:20:26 +0000
-Message-ID: <103183.c748494193@nixpkgs.nixlore.dev>
-In-Reply-To: <103183@nixpkgs.nixlore.dev>
-References: <103183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Sun, 20 Dec 2020 14:51:39 +0000
+Message-ID: <103288.c748617718@nixpkgs.nixlore.dev>
+In-Reply-To: <103288@nixpkgs.nixlore.dev>
+References: <103288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103183#issuecomment-748494193
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#issuecomment-748617718
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer should we backport this?
+@jtojnar as you already did quite a bit ot review work, would you mind taking another look on this PR? Or maybe @ashkitten as the original author? Would be nice to get this merged eventually.
