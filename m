@@ -1,21 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: Start to break up static overlay
-Date: Sun, 20 Dec 2020 20:19:09 +0000
-Message-ID: <107238.c748665745@nixpkgs.nixlore.dev>
-In-Reply-To: <107238@nixpkgs.nixlore.dev>
-References: <107238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kakoune: add kakboard plugin
+Date: Sun, 20 Dec 2020 20:20:59 +0000
+Message-ID: <107283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107238#issuecomment-748665745
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107283
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 
 
-> I do not need them to build static executables (e.g. I don't need a statically linked curl exe; that just makes it more complicated)
+###### Motivation for this change
+I think it's a useful plugin.
 
-remember the `hostPlatform` part. For `pkgsCross`, `stdenv.buildPlatform.isStatic = false` while `stdenv.hostPlatform.isStatic = true`. A build-time `curl` won't be statically linked.
+###### Things done
 
-But stepping back a bit, `stdenv.buildPlatform.isStatic` already exists, and the overlay has all the same issues you describe as this PR. I would think actually think this is is closer to what you want, because it's much easier to make more parameters than make more overlays.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+  - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107283
+base-commit: 63be3d6498de5106aa88dc4bdb54dd806070d8d9
