@@ -1,19 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtorrentRasterbar: rename to libtorrent-rasterbar, move around some files
-Date: Sun, 20 Dec 2020 19:45:44 +0000
-Message-ID: <107256.r556056293@nixpkgs.nixlore.dev>
-In-Reply-To: <107256@nixpkgs.nixlore.dev>
-References: <107256@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[20.09]_steamPackages.steam-runtime:_0.20200720.0_?= =?utf-8?q?=E2=86=92_0.20201203.1?=
+Date: Sun, 20 Dec 2020 19:46:16 +0000
+Message-ID: <107278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107256#pullrequestreview-556056293
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107278
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+backport #106393
 
-Looks good to me. +1 for removing the useless version subdirectories.
+###### Things done
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107278
+base-commit: 3d2d8f281a27d466fa54b469b5993f7dde198375
