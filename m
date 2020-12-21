@@ -1,16 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.transformers: 4.0.1 -> 4.1.1
-Date: Mon, 21 Dec 2020 10:38:49 +0000
-Message-ID: <107317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.transformers: 4.0.1 -> 4.1.1
+Date: Mon, 21 Dec 2020 10:38:50 +0000
+Message-ID: <107317.patch.3fe5a241febc@nixpkgs.nixlore.dev>
+In-Reply-To: <107317@nixpkgs.nixlore.dev>
+References: <107317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107317/commits/3fe5a241febcb21d9f56624c135dafc5c0370079
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Pandas is added to checkInputs, because it is required for the TAPAS
 tokenization test.
@@ -18,21 +18,44 @@ tokenization test.
 Changelog:
 
 https://github.com/huggingface/transformers/releases/tag/v4.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107317
-base-commit: 652da3f4725fca67b702d5b6269486e2eaf6ab2d
+ pkgs/development/python-modules/transformers/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 49fbd953d536..bd9040668c08 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -7,6 +7,7 @@
+ , regex
+ , requests
+ , numpy
++, pandas
+ , parameterized
+ , protobuf
+ , sacremoses
+@@ -18,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "transformers";
+-  version = "4.0.1";
++  version = "4.1.1";
+   disabled = isPy39;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1h53a3n6fdrx3ns1h1ip273hzd9pkm9m1qh41si75csb8mi1dq3d";
++    sha256 = "1l1gxdsakjmzsgggypq45pnwm87brhlccjfzafs43460pz0wbd6k";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
++    pandas
+     parameterized
+     pytestCheckHook
+     timeout-decorator
