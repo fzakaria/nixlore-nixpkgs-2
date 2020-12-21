@@ -1,35 +1,54 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/thermald: Allow switching package
-Date: Mon, 21 Dec 2020 18:15:13 +0000
-Message-ID: <107338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/thermald: Allow switching package
+Date: Mon, 21 Dec 2020 18:15:14 +0000
+Message-ID: <107338.patch.4bded9255496@nixpkgs.nixlore.dev>
+In-Reply-To: <107338@nixpkgs.nixlore.dev>
+References: <107338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107338/commits/4bded92554967c3475702d32abc260e37bc2a2d2
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Sometimes newer versions than what nixpkgs provides is needed for certain
-hardware, especially for stable releases where I will backport this
-commit.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Sometimes newer versions than what nixpkgs provides is needed for
+certain hardware, especially for stable releases where I will backport
+this commit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107338
-base-commit: b7045dacc6d1b6a87acac3a6b805f5c30b01819a
+ nixos/modules/services/hardware/thermald.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
+index 6be255cebf1d..aa936ac09d1d 100644
+--- a/nixos/modules/services/hardware/thermald.nix
++++ b/nixos/modules/services/hardware/thermald.nix
+@@ -23,19 +23,26 @@ in {
+         default = null;
+         description = "the thermald manual configuration file.";
+       };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.thermald;
++        defaultText = "pkgs.thermald";
++        description = "Which thermald package to use.";
++      };
+     };
+   };
+ 
+   ###### implementation
+   config = mkIf cfg.enable {
+-    services.dbus.packages = [ pkgs.thermald ];
++    services.dbus.packages = [ cfg.package ];
+ 
+     systemd.services.thermald = {
+       description = "Thermal Daemon Service";
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         ExecStart = ''
+-          ${pkgs.thermald}/sbin/thermald \
++          ${cfg.package}/sbin/thermald \
+             --no-daemon \
+             ${optionalString cfg.debug "--loglevel=debug"} \
+             ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
