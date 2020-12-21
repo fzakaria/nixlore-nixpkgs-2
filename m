@@ -1,25 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 5.9.0 -> 5.10.0
-Date: Mon, 21 Dec 2020 21:24:58 +0000
-Message-ID: <107319.c749203257@nixpkgs.nixlore.dev>
-In-Reply-To: <107319@nixpkgs.nixlore.dev>
-References: <107319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] microdnf: init at 3.6.0, libdnf: init at 0.55.2
+Date: Mon, 21 Dec 2020 21:30:38 +0000
+Message-ID: <107348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107319#issuecomment-749203257
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107348
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TredwellGit thanks! :)
-I've notified upstream about the outdated version string but forgot to consider that they might re-upload the tarball... I've updated the hash in b9ede6493f7871d0cd7df6a666fdaf37762ba0f3.
+This PR adds derivations for microdnf and libdnf. Both support darwin and linux.
+I split this in two commits. libdnf first, microdnf after.
 
-```console
-$ diffoscope /nix/store/49v2zfa1cihv71wknz0lsyzr8yf8a7r4-iproute2-5.10.0.tar.xz /nix/store/hxdsz7k181miahdfyjfa1m72mc7d0ibb-iproute2-5.10.0.tar.xz
-[...] // The dates of all files have changed
-│ ├── iproute2-5.10.0/include/version.h
-│ │ @@ -1 +1 @@
-│ │ -static const char version[] = "5.9.0";
-│ │ +static const char version[] = "5.10.0";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107348
+base-commit: 4a8ea93127ce931748dfdbc0c7a9277842cb5e11
