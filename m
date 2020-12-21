@@ -1,19 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
-Date: Mon, 21 Dec 2020 21:07:58 +0000
-Message-ID: <107086.c749196366@nixpkgs.nixlore.dev>
-In-Reply-To: <107086@nixpkgs.nixlore.dev>
-References: <107086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsmartcols: init at v2.36.1
+Date: Mon, 21 Dec 2020 21:14:15 +0000
+Message-ID: <107207.merged.1608585255@nixpkgs.nixlore.dev>
+In-Reply-To: <107207@nixpkgs.nixlore.dev>
+References: <107207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#issuecomment-749196366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107207
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should revert the cc wrapper and bintools changes instead. Everything else looked fine. Stdenv changes need to be tested better before being merged into staging.
-
-I agree with @FRidh here. Let's revert the cc wrapper and bintools changes, run another hydra evaluation, and get channels unblocked.
-
-The other changes can be re-introduced in a followup PR, and be more thoroughly tested.
+Merged into master as 4de10624f6ef48b72fe6edf14ac5e0f2e0de5669.
