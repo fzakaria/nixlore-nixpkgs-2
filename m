@@ -1,8 +1,8 @@
 From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Mon, 21 Dec 2020 10:43:03 +0000
-Message-ID: <89793.closed.1608547383@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2020 10:44:25 +0000
+Message-ID: <89793.reopened.1608547465@nixpkgs.nixlore.dev>
 In-Reply-To: <89793@nixpkgs.nixlore.dev>
 References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
