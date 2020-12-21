@@ -1,15 +1,19 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom screen sharing on Gnome wayland
-Date: Mon, 21 Dec 2020 15:48:25 +0000
-Message-ID: <107233.c749042289@nixpkgs.nixlore.dev>
-In-Reply-To: <107233@nixpkgs.nixlore.dev>
-References: <107233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
+Date: Mon, 21 Dec 2020 15:49:07 +0000
+Message-ID: <107126.c749042684@nixpkgs.nixlore.dev>
+In-Reply-To: <107126@nixpkgs.nixlore.dev>
+References: <107126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-749042289
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#issuecomment-749042684
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of coordinating with Zoom, perhaps it would be possible to patch it on the Nixpkgs side?
+Upstream PR for adding darwin support to NDB/rpm: https://github.com/rpm-software-management/rpm/pull/1465
+
+Let me update this PR with the upstream patch
+
+(and retest to make sure)
