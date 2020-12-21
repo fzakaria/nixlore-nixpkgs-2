@@ -1,35 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vault: Support secure config file
-Date: Mon, 21 Dec 2020 13:21:29 +0000
-Message-ID: <107323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.vault: increase memorySize to 512
+Date: Mon, 21 Dec 2020 13:21:30 +0000
+Message-ID: <107323.patch.62dfa46b6be4@nixpkgs.nixlore.dev>
+In-Reply-To: <107323@nixpkgs.nixlore.dev>
+References: <107323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107323/commits/62dfa46b6be4c8cead03f590c2b011c6f6ba94d0
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-* use a configuration file outside the Nix store in order to protect sensitive configuration like database passwords.
-* fix vm test oom (unrelated)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107323
-base-commit: 4a55ebeca22d9a838bcc7d331a7a181fe1b029e9
+ nixos/tests/vault.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/vault.nix b/nixos/tests/vault.nix
+index ac8cf0703da5..20cc8f4c6922 100644
+--- a/nixos/tests/vault.nix
++++ b/nixos/tests/vault.nix
+@@ -8,6 +8,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+     environment.systemPackages = [ pkgs.vault ];
+     environment.variables.VAULT_ADDR = "http://127.0.0.1:8200";
+     services.vault.enable = true;
++    virtualisation.memorySize = 512;
+   };
+ 
+   testScript =
