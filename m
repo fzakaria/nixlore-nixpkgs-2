@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chroma: 0.8.1 -> 0.8.2
-Date: Mon, 21 Dec 2020 11:18:42 +0000
-Message-ID: <104494.rc546650388@nixpkgs.nixlore.dev>
-In-Reply-To: <104494.rc540749398@nixpkgs.nixlore.dev>
-References: <104494@nixpkgs.nixlore.dev> <104494.rc540749398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
+Date: Mon, 21 Dec 2020 11:47:48 +0000
+Message-ID: <104160.rc546662671@nixpkgs.nixlore.dev>
+In-Reply-To: <104160.rc526915681@nixpkgs.nixlore.dev>
+References: <104160@nixpkgs.nixlore.dev> <104160.rc526915681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104494#discussion_r546650388
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#discussion_r546662671
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/chroma/default.nix b/pkgs/tools/text/chroma/default.nix
-> @@ -1,16 +1,32 @@
+> diff --git a/pkgs/desktops/gnome-3/extensions/pop-os-shell/default.nix b/pkgs/desktops/gnome-3/extensions/pop-os-shell/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> -    owner  = "alecthomas";
-> -    repo   = "chroma";
-> +  src = fetchgit {
-> +    url    = "https://github.com/alecthomas/chroma.git";
->      rev    = "v${version}";
-> -    sha256 = "1gwwfn26aipzzvyy466gi6r54ypfy3ylnbi8c4xwch9pkgw16w98";
-> +    sha256 = "0q14i7gk6vlcfvqzp0h4qz4f27wnskgzshpkk2nw03nirdcjhpsd";
-> +    leaveDotGit = true;
+> +
+> +  nativeBuildInputs = [ glib nodePackages.typescript ];
+> +
+> +  makeFlags = [ "INSTALLBASE=$(out)/share/gnome-shell/extensions" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Keyboard-driven layer for GNOME Shell";
+> +    license = licenses.gpl3;
 
-Why did you switch away from fetchFromGitHub? IIRC it should have also an option to leave the ``.git`` directory.
+Yes, that is all that can be inferred without any more info. Though people often intend `-or-later` so it does not hurt to ask.
