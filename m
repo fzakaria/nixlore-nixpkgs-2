@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.26.0 -> 1.28.0
-Date: Mon, 21 Dec 2020 18:17:30 +0000
-Message-ID: <107306.r556574177@nixpkgs.nixlore.dev>
-In-Reply-To: <107306@nixpkgs.nixlore.dev>
-References: <107306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cling: fix on darwin
+Date: Mon, 21 Dec 2020 18:23:49 +0000
+Message-ID: <107337.c749123918@nixpkgs.nixlore.dev>
+In-Reply-To: <107337@nixpkgs.nixlore.dev>
+References: <107337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107306#pullrequestreview-556574177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107337#issuecomment-749123918
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+cc @thomasjm
