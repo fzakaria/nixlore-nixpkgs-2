@@ -1,64 +1,34 @@
-From: "cid-chan" <cid-chan@users.noreply.github.com>
+From: "tsmanner" <tsmanner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/borgbackup: If the activation-script populates $HOME, .config is created with root as owner.
-Date: Mon, 21 Dec 2020 16:28:04 +0000
-Message-ID: <107330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapidcheck: unstable-2018-09-27 -> unstable-2020-12-19
+Date: Mon, 21 Dec 2020 16:31:09 +0000
+Message-ID: <107331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107330
-X-GitHub-Login: cid-chan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107331
+X-GitHub-Login: tsmanner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`install -o USER -g GROUP -d FILE` recursively creates directories but does not correctly set the permissions of any parent directory created by the command.
+Updated to point at a much newer version of the library.  Moving forward before was difficult because of a segfault introduced to rapidcheck when it's static library was optimized or stripped.  That was fixed by a commit on 19 December 2020.
 
-Since the activation script is run very early during the boot-process, install creates the directories `$HOME/.config` and `$HOME/.cache` if they didn't exist before but they keep being owned by root.
+###### Motivation for this change
+The `rapidcheck` library is sitting at a version that is more than two years old.  There is functionality that has been added since that time that it would be nice to be able to access without having to override the package.
 
-This might result in `home-manager` unable to create directories if run in a tmpfs on root with tmpfs on home scenario.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Follow this https://elis.nu/blog/2020/05/nixos-tmpfs-as-root/
-2. Also follow this https://elis.nu/blog/2020/06/nixos-tmpfs-as-home/
-
-You will see that `$HOME/.config` is owned by root with a single directory `borg` in there. Only the directory `borg` will have the correct ownership set on it.
-
-**Expected behavior**
-3. Use home-manager as nixos-module
-`$HOME/.config` and `$HOME/.cache` is owned by the user.
-
-**Additional context**
-This only happens if the `$HOME`-directory is populated by the activation-script on boot.
-
-**Notify maintainers**
-@dotlambda 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.15, NixOS, 20.09.2331.7d57790bc12 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-20.09.2331.7d57790bc12"`
- - channels(cid): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: nixos/backups/borgbackup
-```
-
-**Making a PR was too much red-tape.**
-This fixed it for me but finding out everything needed for testing the change and finding out how to run the associated tests for borgbackup was too hard.
-
-https://github.com/cid-chan/nixpkgs/commit/9fb89dfd60df49a9e9277c5e9b0d5be3b773867d
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107330
+GitHub: https://github.com/NixOS/nixpkgs/pull/107331
+base-commit: 5ba85d6b34736da4ee3caba8e89c596f17e14a83
