@@ -1,46 +1,219 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/mysql: replace initialDatabases, ensureDatabases, and ensureUsers options with activationScripts option
-Date: Mon, 21 Dec 2020 20:01:05 +0000
-Message-ID: <107342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/mysql: add activationScripts option
+Date: Mon, 21 Dec 2020 20:01:06 +0000
+Message-ID: <107342.patch.b7c6bd6f0efa@nixpkgs.nixlore.dev>
+In-Reply-To: <107342@nixpkgs.nixlore.dev>
+References: <107342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342/commits/b7c6bd6f0efa21eb0104c01e20f783a4003f2f08
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have been ~~brainwashed~~ convinced by @grahamc that the `ensure*` options aren't a good fit for NixOS. I'm seeking to remove these options from both the `mysql` and `postgresql` modules, but still leave other module authors who wish to provision databases with a reasonable way to do so. My plan for `postgresql` and `mysql` was as follows:
-- remove the `initialDatabases`, `ensureDatabases` and `ensureUsers` options
-- add an `activationScripts` option which module authors (and NixOS users) can use to write idempotent sql statements, via shell code, which will be executed as the `mysql`/`postgresql` super admin user to do things like provision local accounts, databases, etc... (ie. replace the `ensureDatabases` and `ensureUsers` options with a new option that provides the same functionality, but with even more flexibility)
-- replace all usage of `initialDatabases`, `ensureDatabases` and `ensureUsers` in NixOS with the new `activationScripts` option
-- **strongly** caution NixOS users against carelessly using the `activationScripts` option, very explicitly explaining how it leads to systems which aren't reproducible and why that is bad
-- separate the execution of the sql in the `activationScripts` option from the `postgresql`/`mysql` `systemd` service so a full restart of `postgresql`/`mysql` is not required every time someone alters `activationScripts` - which is a **significant** advantage over simply tacking more snippets onto the `.postStart` of the database `systemd` units
-
-You might ask **why should we get rid of the `ensure*` options?**
-Aside from promoting systems which aren't reproducible, the `ensure*` options have a few other major problems with `postgresql`, mainly dealing with encoding and extensions. Currently all attempts to extend the `ensureDatabase` options have led to scenarios where a users `configuration.nix` could very easily not match the reality of what the database actually looks like. After investigating what it would take to make the `ensure*` options truly reproducible and actually enforce what they describe I came to the conclusion this is simply a bad idea because any database changes we might make can lead to data corruption and require a backup before making them - something we don't want to do every time the user does a rebuild.
-
-While some will argue that users can simply add sql statements to the `.postStart` of the `mysql`/`postgresql` `systemd` units I do see this as somewhat hacky, providing no documentation, and causes `mysql`/`postgresql` restarts with no easy and user-facing-api friendly way correct that.
-
-NOTE: this is to replace https://github.com/NixOS/nixpkgs/pull/84146 and https://github.com/NixOS/nixpkgs/pull/94048. The `postgresql` variant of this PR will follow shortly after, if this is merged.
-
-NOTE: @aszlig - I didn't provision a separate `systemd` unit for each snippet because I wanted to mimic `system.activationScripts` - I found that to be a reasonable interface with a good set of trade-offs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107342
-base-commit: a5a819e059ae7db805e0a5cc038bb6510be099ad
+ nixos/modules/services/databases/mysql.nix | 174 ++++++++++++++++-----
+ 1 file changed, 138 insertions(+), 36 deletions(-)
+
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 7d0a3f9afc48..6c70b29914ca 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -16,6 +16,58 @@ let
+     optionalString (cfg.extraOptions != null) "[mysqld]\n${cfg.extraOptions}"
+   );
+ 
++  addAttributeName = mapAttrs (a: v: v // {
++    text = ''
++      #### MySQL activation script snippet ${a}:
++      _localstatus=0
++      ${v.text}
++      if (( _localstatus > 0 )); then
++        printf "MySQL activation script snippet '%s' failed (%s)\n" "${a}" "$_localstatus"
++      fi
++    '';
++  });
++
++  scriptType = with types;
++    let scriptOptions =
++      { deps = mkOption
++          { type = types.listOf types.str;
++            default = [ ];
++            description = "List of dependencies. The script will run after these.";
++          };
++        text = mkOption
++          { type = types.lines;
++            description = "The content of the script.";
++          };
++      };
++    in either str (submodule { options = scriptOptions; });
++
++  commonServiceConfig = {
++    # User and group
++    User = cfg.user;
++    Group = cfg.group;
++    # Capabilities
++    CapabilityBoundingSet = "";
++    # Security
++    NoNewPrivileges = true;
++    # Sandboxing
++    ProtectSystem = "strict";
++    ProtectHome = true;
++    PrivateTmp = true;
++    PrivateDevices = true;
++    ProtectHostname = true;
++    ProtectKernelTunables = true;
++    ProtectKernelModules = true;
++    ProtectControlGroups = true;
++    RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++    LockPersonality = true;
++    MemoryDenyWriteExecute = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    PrivateMounts = true;
++    # System Call Filtering
++    SystemCallArchitectures = "native";
++  };
++
+ in
+ 
+ {
+@@ -178,6 +230,61 @@ in
+         description = "A file containing SQL statements to be executed on the first startup. Can be used for granting certain permissions on the database.";
+       };
+ 
++      activationScripts = mkOption {
++        type = types.attrsOf scriptType;
++        default = {};
++        description = ''
++          A set of shell script fragments that are executed when a NixOS
++          system configuration is activated, after MySQL has started. Since
++          these are executed every time you boot the system or run
++          <command>nixos-rebuild</command>, it's important that they are
++          idempotent and fast. Useful for:
++          <itemizedlist>
++            <listitem><para>creating databases</para></listitem>
++            <listitem><para>creating local accounts with socket authentication</para></listitem>
++            <listitem><para>granting certain permissions on a database</para></listitem>
++          </itemizedlist>
++          <warning>
++            <para>
++              This should <emphasis>NOT</emphasis> contain any sensitive data such as credentials
++              because the contents of this option will end up in the world readable nix store.
++            </para>
++            <para>
++              Using this option can result in systems which are not reproducible, working against
++              the general Nix philosophy. You are advised to exercise caution when using this
++              option, carefully weighing the pros and cons with respect to reproduciblity.
++            </para>
++          </warning>
++        '';
++        example = lib.literalExample ''
++          { nextcloud =
++            '''
++              ( echo "create database if not exists `nextcloud`;"
++                echo "create user if not exists 'nextcloud'@'localhost' identified with unix_socket;"
++                echo "grant all privileges on nextcloud.* to 'nextcloud'@'localhost';"
++              ) | ${pkgs.mariadb}/bin/mysql -N
++            ''';
++          }
++        '';
++        apply = set: {
++          script = ''
++            #! ${pkgs.runtimeShell}
++
++            _status=0
++            trap "_status=1 _localstatus=\$?" ERR
++
++            ${
++              let
++                set' = mapAttrs (n: v: if isString v then noDepEntry v else v) set;
++                withHeadlines = addAttributeName set';
++              in textClosureMap id (withHeadlines) (attrNames withHeadlines)
++            }
++
++            exit $_status
++          '';
++        };
++      };
++
+       ensureDatabases = mkOption {
+         type = types.listOf types.str;
+         default = [];
+@@ -477,44 +584,39 @@ in
+             '') cfg.ensureUsers}
+         '';
+ 
+-        serviceConfig = {
+-          Type = if hasNotify then "notify" else "simple";
+-          Restart = "on-abort";
+-          RestartSec = "5s";
+-          # The last two environment variables are used for starting Galera clusters
+-          ExecStart = "${cfg.package}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
+-          # User and group
+-          User = cfg.user;
+-          Group = cfg.group;
+-          # Runtime directory and mode
+-          RuntimeDirectory = "mysqld";
+-          RuntimeDirectoryMode = "0755";
+-          # Access write directories
+-          ReadWritePaths = [ cfg.dataDir ];
+-          # Capabilities
+-          CapabilityBoundingSet = "";
+-          # Security
+-          NoNewPrivileges = true;
+-          # Sandboxing
+-          ProtectSystem = "strict";
+-          ProtectHome = true;
+-          PrivateTmp = true;
+-          PrivateDevices = true;
+-          ProtectHostname = true;
+-          ProtectKernelTunables = true;
+-          ProtectKernelModules = true;
+-          ProtectControlGroups = true;
+-          RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+-          LockPersonality = true;
+-          MemoryDenyWriteExecute = true;
+-          RestrictRealtime = true;
+-          RestrictSUIDSGID = true;
+-          PrivateMounts = true;
+-          # System Call Filtering
+-          SystemCallArchitectures = "native";
+-        };
++        serviceConfig = mkMerge [
++          commonServiceConfig
++          {
++            Type = if hasNotify then "notify" else "simple";
++            Restart = "on-abort";
++            RestartSec = "5s";
++            # The last two environment variables are used for starting Galera clusters
++            ExecStart = "${cfg.package}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
++            # Runtime directory and mode
++            RuntimeDirectory = "mysqld";
++            RuntimeDirectoryMode = "0755";
++            # Access write directories
++            ReadWritePaths = [ cfg.dataDir ];
++          }
++        ];
+       };
+ 
++    systemd.services.mysql-activation-scripts = {
++      description = "Run MySQL-specific NixOS activation";
++      after = [ "mysql.service" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = mkMerge [
++        commonServiceConfig
++        {
++          Type = "oneshot";
++          RemainAfterExit = true;
++          SyslogIdentifier = "mysql-activation-scripts";
++          ExecStart = pkgs.writeScript "mysql-activation-scripts.sh" cfg.activationScripts.script;
++        }
++      ];
++    };
++
+   };
+ 
+ }
