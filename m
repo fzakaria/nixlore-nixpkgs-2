@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steamPackages.steam: 1.0.0.61 -> 1.0.0.68
-Date: Mon, 21 Dec 2020 06:38:09 +0000
-Message-ID: <107295.c748792749@nixpkgs.nixlore.dev>
-In-Reply-To: <107295@nixpkgs.nixlore.dev>
-References: <107295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry,mindustry-server: 120.2 -> 121.4
+Date: Mon, 21 Dec 2020 06:56:06 +0000
+Message-ID: <107290.c748800225@nixpkgs.nixlore.dev>
+In-Reply-To: <107290@nixpkgs.nixlore.dev>
+References: <107290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107295#issuecomment-748792749
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107290#issuecomment-748800225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-able to play csgo, CK III, ONI fine
+Result of `nixpkgs-review pr 107290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mindustry
+- mindustry-server
