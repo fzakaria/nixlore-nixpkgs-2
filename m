@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/x11: Respect XCOMPOSECACHE/XDG_DATA_HOME if set in xsession-wrapper
-Date: Wed, 16 Dec 2020 19:36:51 +0000
-Message-ID: <95019.c746892847@nixpkgs.nixlore.dev>
-In-Reply-To: <95019@nixpkgs.nixlore.dev>
-References: <95019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang, cc-wrapper: Move `--gcc-toolchain` logic into CC wrapper
+Date: Mon, 21 Dec 2020 21:31:59 +0000
+Message-ID: <94582.c749206349@nixpkgs.nixlore.dev>
+In-Reply-To: <94582@nixpkgs.nixlore.dev>
+References: <94582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95019#issuecomment-746892847
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94582#issuecomment-749206349
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/410
+This PR was reverted (for now).  Unfortunately it isn't possible to reopen the original PR, but you can create a new one.
