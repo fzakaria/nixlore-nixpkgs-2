@@ -1,15 +1,28 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.19.2 -> 0.19.3
-Date: Mon, 21 Dec 2020 16:00:28 +0000
-Message-ID: <107327.merged.1608566428@nixpkgs.nixlore.dev>
-In-Reply-To: <107327@nixpkgs.nixlore.dev>
-References: <107327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rakudo: 2020.11 -> 2020.12
+Date: Mon, 21 Dec 2020 16:07:16 +0000
+Message-ID: <107243.r556490106@nixpkgs.nixlore.dev>
+In-Reply-To: <107243@nixpkgs.nixlore.dev>
+References: <107243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107243#pullrequestreview-556490106
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37bcab3c1b53bfbe6d2280709714cf97b806fe02.
+Approved.
+
+LGTM. Some example programs work as expected.
+
+Result of `nixpkgs-review pr 107243` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- moarvm
+- nqp
+- rakudo
+- zef
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
