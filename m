@@ -1,27 +1,42 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireshark: 3.4.0 -> 3.4.2 (security)
-Date: Mon, 21 Dec 2020 22:16:22 +0000
-Message-ID: <107352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: 3.4.0 -> 3.4.2
+Date: Mon, 21 Dec 2020 22:16:23 +0000
+Message-ID: <107352.patch.58c52f0b4596@nixpkgs.nixlore.dev>
+In-Reply-To: <107352@nixpkgs.nixlore.dev>
+References: <107352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107352/commits/58c52f0b459659f48a3a126d21bd47df6643a112
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://www.wireshark.org/docs/relnotes/wireshark-3.4.1.html
 https://www.wireshark.org/docs/relnotes/wireshark-3.4.2.html
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-Tested wireshark-qt.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107352
-base-commit: 583470209f9d51f1c6884e0afb5a9949ac988bcd
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index c1464151eca1..66292e20c525 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
+ with stdenv.lib;
+ 
+ let
+-  version = "3.4.0";
++  version = "3.4.2";
+   variant = if withQt then "qt" else "cli";
+   pcap = libpcap.override { withBluez = stdenv.isLinux; };
+ 
+@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "1bm8jj2rviis9j9l6nixvhxcfx362y9iphkxssgmiz2kj6yypr37";
++    sha256 = "1i548w6zv6ni5n22rs90a12aakyq811493dxmadlcsj2krr6i66y";
+   };
+ 
+   cmakeFlags = [
