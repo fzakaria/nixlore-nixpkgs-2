@@ -1,17 +1,35 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mysql: replace initialDatabases, ensureDatabases, and ensureUsers options with activationScripts option
-Date: Mon, 21 Dec 2020 21:16:41 +0000
-Message-ID: <107342.r556654138@nixpkgs.nixlore.dev>
-In-Reply-To: <107342@nixpkgs.nixlore.dev>
-References: <107342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2020-11-09 -> 2020-12-21
+Date: Mon, 21 Dec 2020 21:20:27 +0000
+Message-ID: <107347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342#pullrequestreview-556654138
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107347
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have very mixed feelings about this, since this crams everything into one single unit running in a specific execution environment and also makes ordering way less flexible than with separate systemd service units.
+###### Motivation for this change
 
-However since I'm not using either the `ensure*` options nor this mechanism, I'm not having a particularly strong opinion on this.
+New version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @oxalica @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107347
+base-commit: 4de10624f6ef48b72fe6edf14ac5e0f2e0de5669
