@@ -1,23 +1,87 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Mon, 21 Dec 2020 12:34:13 +0000
-Message-ID: <100655.c748951566@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-trio: 0.6.0 -> 0.7.0
+Date: Mon, 21 Dec 2020 17:39:14 +0000
+Message-ID: <100977.c749103711@nixpkgs.nixlore.dev>
+In-Reply-To: <100977@nixpkgs.nixlore.dev>
+References: <100977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-748951566
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100977#issuecomment-749103711
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently on vacation, taking a much-needed break from Steam. I haven't forgotten about NixOS, and there are several changes in the pipeline that could help - but resources are limited, so please be patient.
+Result of `nixpkgs-review pr 100977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> is there way for you all to publish what libraries and library versions you expect to be present in the bwrapped namespace? And then allow for a way to disable containerization and inherit from the environment?
+  9 packages failed to build:
 
-Not in a way that's supportable in the long term. A large part of the purpose of this work is to make the runtime environment for each game be something that is under the control of Valve and the game vendor, and can be changed in a game update without having to go round all the major and minor distributions doing coordination (that's not something that can scale, because there are so many games and so many distributions). We need to get away from the idea that there is a single environment that will be used by both the Steam client and every game, because if we do that, it will never be safe to update it to something newer with ABI or behaviour changes, and we'll be stuck in 2012 forever.
+- datasette (python38Packages.datasette)
+- google-music-scripts
+- python37Packages.datasette
+- python37Packages.google-music
+- python37Packages.snowflake-connector-python
+- python37Packages.snowflake-sqlalchemy
+- python38Packages.google-music
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
 
-*Right now*, the only non-experimental container runtime environment is `soldier`, which is basically Debian 10, but has some libraries backported from newer versions, specially patched to work better in a container environment, or both. However, we want newer native Linux games or newer Proton versions to be able to run on newer runtimes, without coordination with distributions - hence pressure-vessel, which decouples the runtime versions from the host OS versions. If we can make `soldier` work on NixOS, then future runtimes should *also* work on NixOS, without additional work from either us or NixOS. There's already a CI job building a `sniper` runtime internally, provisionally based on Debian 11 (which hasn't even been released yet!), just to make sure that we still can - I can confidently predict that we will eventually want some native Linux games to depend on `sniper`, or on something else newer than `soldier`.
+  52 packages built:
 
-It looks as though NixOS is replicating the `scout` `LD_LIBRARY_PATH` Steam Runtime from first principles, similar to Arch Linux's "native Steam Runtime" (which is an ongoing support burden for both Valve and Arch Linux, and Valve specifically does not support it or recommend its use). Yes, in principle NixOS could repeat this process for `soldier`, and then again for `sniper`, and then again for `medic` or `pyro` or whatever we release after that, but please don't: this is absolutely not something we can provide support for, and it is not something that can scale. We need to be able to make changes to the runtime environment - some of which will be non-ABI-compatible! - without having every distribution's reinvention of the Steam Runtime regress and need distribution-specific fixes.
+- azure-cli
+- dvc-with-remotes
+- python37Packages.asgi-csrf
+- python37Packages.azure-appconfiguration
+- python37Packages.azure-core
+- python37Packages.azure-identity
+- python37Packages.azure-keyvault
+- python37Packages.azure-keyvault-administration
+- python37Packages.azure-keyvault-certificates
+- python37Packages.azure-keyvault-keys
+- python37Packages.azure-keyvault-secrets
+- python37Packages.azure-mgmt-appconfiguration
+- python37Packages.azure-mgmt-compute
+- python37Packages.azure-mgmt-core
+- python37Packages.azure-mgmt-eventhub
+- python37Packages.azure-mgmt-keyvault
+- python37Packages.azure-mgmt-monitor
+- python37Packages.azure-mgmt-network
+- python37Packages.azure-mgmt-resource
+- python37Packages.azure-mgmt-storage
+- python37Packages.azure-multiapi-storage
+- python37Packages.azure-storage-blob
+- python37Packages.azure-storage-file-share
+- python37Packages.azure-synapse-accesscontrol
+- python37Packages.azure-synapse-spark
+- python37Packages.httpx
+- python37Packages.pytest-trio
+- python38Packages.asgi-csrf
+- python38Packages.azure-appconfiguration
+- python38Packages.azure-core
+- python38Packages.azure-keyvault
+- python38Packages.azure-keyvault-administration
+- python38Packages.azure-keyvault-certificates
+- python38Packages.azure-keyvault-keys
+- python38Packages.azure-keyvault-secrets
+- python38Packages.azure-mgmt-appconfiguration
+- python38Packages.azure-mgmt-compute
+- python38Packages.azure-mgmt-core
+- python38Packages.azure-mgmt-eventhub
+- python38Packages.azure-mgmt-keyvault
+- python38Packages.azure-mgmt-monitor
+- python38Packages.azure-mgmt-network
+- python38Packages.azure-mgmt-resource
+- python38Packages.azure-mgmt-storage
+- python38Packages.azure-multiapi-storage
+- python38Packages.azure-storage-blob
+- python38Packages.azure-storage-file-share
+- python38Packages.azure-synapse-accesscontrol
+- python38Packages.azure-synapse-spark
+- python38Packages.brother
+- python38Packages.httpx
+- python38Packages.pytest-trio
+```
+  ERROR: Could not find a version that satisfies the requirement urllib3<1.26.0,>=1.20 (from snowflake-connector-python)
+  ERROR: No matching distribution found for urllib3<1.26.0,>=1.20
+cannot build derivation '/nix/store/0hwnqv0gsn10nkkgiqfzcnchkcr5lbb3-python3.7-snowflake-sqlalchemy-1.2.4.drv': 1 dependencies couldn't be built
+```
