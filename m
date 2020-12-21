@@ -1,32 +1,55 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: fix wrapper tests and building for darwin on staging-next
-Date: Mon, 21 Dec 2020 16:50:14 +0000
-Message-ID: <107336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cc-wrapper: disable dynamic linker for darwin
+Date: Mon, 21 Dec 2020 16:50:15 +0000
+Message-ID: <107336.patch.f6584a38440b@nixpkgs.nixlore.dev>
+In-Reply-To: <107336@nixpkgs.nixlore.dev>
+References: <107336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107336/commits/f6584a38440bddc6116097de48e805ceacffa352
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix darwin builds and the cc-wrapper-libcxx tests for staging-next. Opening as draft since I am not sure the first commit is the correct fix for this.
+Disable the dynamic linker if the platform is darwin. On darwin the
+dynamic linker cannot be passed using the -dynamic-linker argument, but
+needs to be explicitly set via environment variables. Passing the linker
+via -dynamic-linker results in an error:
 
-###### Things done
+  ld: unknown option: -dynamic-linker=/usr/lib/dyld
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Pass a isdarwin variable to the build script and disable the linker on
+darwin systems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107336
-base-commit: 85b7955180c6025f564ea05f02bd48dafc8b4c4c
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 4 ++++
+ pkgs/build-support/cc-wrapper/default.nix   | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 1c60beb9bf57..2ff8bb9d2f0e 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -30,6 +30,10 @@ cppInclude=1
+ cInclude=1
+ setDynamicLinker=1
+ 
++if [[ "@isdarwin@" = "1" ]]; then
++    setDynamicLinker=0
++fi
++
+ expandResponseParams "$@"
+ declare -i n=0
+ nParams=${#params[@]}
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index ad9d2e1b8416..9bde058c12dc 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -154,6 +154,7 @@ stdenv.mkDerivation {
+         local dst="$1"
+         local wrapper="$2"
+         export prog="$3"
++        export isdarwin="${toString targetPlatform.isDarwin or false}"
+         substituteAll "$wrapper" "$out/bin/$dst"
+         chmod +x "$out/bin/$dst"
+       }
