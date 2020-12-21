@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mpd2: 1.0.0 -> 2.0.1
-Date: Mon, 21 Dec 2020 03:01:45 +0000
-Message-ID: <107215.c748729983@nixpkgs.nixlore.dev>
-In-Reply-To: <107215@nixpkgs.nixlore.dev>
-References: <107215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-14_x: 14.15.1 -> 14.15.3
+Date: Mon, 21 Dec 2020 03:16:09 +0000
+Message-ID: <107123.merged.1608520569@nixpkgs.nixlore.dev>
+In-Reply-To: <107123@nixpkgs.nixlore.dev>
+References: <107123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107215#issuecomment-748729983
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107123
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll expect another bump shortly to fix an issue with the asyncio albumart/fetchpicture calls.
+Merged into master as 5306274c0e56fe20ecd0de730297a25f6243ed2b.
