@@ -1,15 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
-Date: Mon, 21 Dec 2020 02:13:41 +0000
-Message-ID: <107268.r556094731@nixpkgs.nixlore.dev>
-In-Reply-To: <107268@nixpkgs.nixlore.dev>
-References: <107268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docx2python: init at unstable-2020-11-15
+Date: Mon, 21 Dec 2020 02:14:41 +0000
+Message-ID: <107299.rc546476546@nixpkgs.nixlore.dev>
+In-Reply-To: <107299.patch.a877e6c8e554@nixpkgs.nixlore.dev>
+References: <107299@nixpkgs.nixlore.dev> <107299.patch.a877e6c8e554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268#pullrequestreview-556094731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107299#discussion_r546476546
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please have a commit per package added, and do you mind linting the files?
+> diff --git a/pkgs/development/python-modules/docx2python/default.nix b/pkgs/development/python-modules/docx2python/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = pname;
+> +    rev = "21b2edafc0a01a6cfb73aefc61747a65917e2cad";
+> +    sha256 = "1nwg17ziwm9a2x7yxsscj8zgc1d383ifsk5w7qa2fws6gf627kyi";
+> +  };
+> +
+> +  preCheck = "cd test"; # Tests require the `test/resources` folder to be accessible
+> +  checkInputs = [ pytestCheckHook ];
+> +  disabledTests = [ "test_docx2python.py" "test_docx_context.py" "test_google_docs.py" ]; # Failing tests
+
+it's fine to disable tests, but do you mind commenting on *why* they need to be disabled?
