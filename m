@@ -1,33 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mathematica: 12.1.1 -> 12.2.0
-Date: Mon, 21 Dec 2020 08:09:09 +0000
-Message-ID: <107309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mathematica: 12.1.1 -> 12.2.0
+Date: Mon, 21 Dec 2020 08:09:10 +0000
+Message-ID: <107309.patch.e80678636c24@nixpkgs.nixlore.dev>
+In-Reply-To: <107309@nixpkgs.nixlore.dev>
+References: <107309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107309/commits/e80678636c24c16fff721c5c11624958dfb29d1e
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-12.2.0 was released a few days ago.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107309
-base-commit: 832ae4311a44ddfee300d54e17268f448b8ea8ea
+ pkgs/applications/science/math/mathematica/l10ns.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/science/math/mathematica/l10ns.nix b/pkgs/applications/science/math/mathematica/l10ns.nix
+index 8ec6ac5048d5..554a3c8ac401 100644
+--- a/pkgs/applications/science/math/mathematica/l10ns.nix
++++ b/pkgs/applications/science/math/mathematica/l10ns.nix
+@@ -7,6 +7,12 @@
+ let allVersions = with lib; flip map
+   # N.B. Versions in this list should be ordered from newest to oldest.
+   [
++    {
++      version = "12.2.0";
++      lang = "en";
++      language = "English";
++      sha256 = "3b6676a203c6adb7e9c418a5484b037974287b5be09c64e7dfea74ddc0e400d7";
++    }
+     {
+       version = "12.1.1";
+       lang = "en";
