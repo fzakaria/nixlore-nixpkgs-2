@@ -1,64 +1,82 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libAfterImage: init at 1.20
-Date: Mon, 21 Dec 2020 16:49:08 +0000
-Message-ID: <107335.patch.823bc77463ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] glew{,110}: don't depend on mesa on darwin
+Date: Mon, 21 Dec 2020 16:49:09 +0000
+Message-ID: <107335.patch.5ba4eb2d2e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <107335@nixpkgs.nixlore.dev>
 References: <107335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107335/commits/823bc77463eea0938fb0f0b35d4efb92f5aea458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107335/commits/5ba4eb2d2e6f5d6536d9c0f61fbf1d6db4c8f4db
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libAfterImage/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/libAfterImage/default.nix
+ pkgs/development/libraries/glew/1.10.nix    | 7 +++----
+ pkgs/development/libraries/glew/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix             | 6 ++++--
+ 3 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libAfterImage/default.nix b/pkgs/development/libraries/libAfterImage/default.nix
-new file mode 100644
-index 000000000000..8936603d18b0
---- /dev/null
-+++ b/pkgs/development/libraries/libAfterImage/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl, zlib }:
-+
-+stdenv.mkDerivation {
-+  pname = "libAfterImage";
-+  version = "1.20";
-+
-+  src = fetchurl {
-+    name = "libAfterImage-1.20.tar.bz2";
-+    urls = [
-+      "https://sourceforge.net/projects/afterstep/files/libAfterImage/1.20/libAfterImage-1.20.tar.bz2/download"
-+      "ftp://ftp.afterstep.org/stable/libAfterImage/libAfterImage-1.20.tar.bz2"
-+    ];
-+    sha256 = "0n74rxidwig3yhr6fzxsk7y19n1nq1f296lzrvgj5pfiyi9k48vf";
-+  };
-+
-+  buildInputs = [ zlib ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://www.afterstep.org/afterimage/";
-+    description = "A generic image manipulation library";
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.veprbl ];
-+    license = licenses.lgpl21;
-+  };
-+}
+diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+index 02737143e0db..139b93c039ec 100644
+--- a/pkgs/development/libraries/glew/1.10.nix
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libGLU, xlibsWrapper, libXmu, libXi
+-, AGL ? null
++, AGL, OpenGL
+ }:
+ 
+ with stdenv.lib;
+@@ -12,9 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "01zki46dr5khzlyywr3cg615bcal32dazfazkf360s1znqh17i4r";
+   };
+ 
+-  buildInputs = [ xlibsWrapper libXmu libXi ]
+-              ++ optionals stdenv.isDarwin [ AGL ];
+-  propagatedBuildInputs = [ libGLU ]; # GL/glew.h includes GL/glu.h
++  buildInputs = if stdenv.isDarwin then [ AGL ] else [ xlibsWrapper libXmu libXi ];
++  propagatedBuildInputs = if stdenv.isDarwin then [ OpenGL ] else [ libGLU ]; # GL/glew.h includes GL/glu.h
+ 
+   patchPhase = ''
+     sed -i 's|lib64|lib|' config/Makefile.linux
+diff --git a/pkgs/development/libraries/glew/default.nix b/pkgs/development/libraries/glew/default.nix
+index 80a7759c5749..3b067e6d0f30 100644
+--- a/pkgs/development/libraries/glew/default.nix
++++ b/pkgs/development/libraries/glew/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, fetchurl, libGLU, xlibsWrapper, libXmu, libXi
++, OpenGL
+ }:
+ 
+ with stdenv.lib;
+@@ -13,8 +14,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "out" "dev" "doc" ];
+ 
+-  buildInputs = [ xlibsWrapper libXmu libXi ];
+-  propagatedBuildInputs = [ libGLU ]; # GL/glew.h includes GL/glu.h
++  buildInputs = optionals (!stdenv.isDarwin) [ xlibsWrapper libXmu libXi ];
++  propagatedBuildInputs = if stdenv.isDarwin then [ OpenGL ] else [ libGLU ]; # GL/glew.h includes GL/glu.h
+ 
+   patchPhase = ''
+     sed -i 's|lib64|lib|' config/Makefile.linux
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca6ec7381643..c0ae1a7581e1 100644
+index c0ae1a7581e1..a33890bc1903 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13725,6 +13725,8 @@ in
+@@ -13060,9 +13060,11 @@ in
  
-   lib3mf = callPackage ../development/libraries/lib3mf { };
+   gle = callPackage ../development/libraries/gle { };
  
-+  libAfterImage = callPackage ../development/libraries/libAfterImage { };
-+
-   libaacs = callPackage ../development/libraries/libaacs { };
+-  glew = callPackage ../development/libraries/glew { };
++  glew = callPackage ../development/libraries/glew {
++    inherit (darwin.apple_sdk.frameworks) OpenGL;
++  };
+   glew110 = callPackage ../development/libraries/glew/1.10.nix {
+-    inherit (darwin.apple_sdk.frameworks) AGL;
++    inherit (darwin.apple_sdk.frameworks) AGL OpenGL;
+   };
  
-   libaal = callPackage ../development/libraries/libaal { };
+   glfw = glfw3;
