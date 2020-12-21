@@ -1,47 +1,56 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mathematica: drop outdated version records for mathematica 12
-Date: Mon, 21 Dec 2020 08:09:11 +0000
-Message-ID: <107309.patch.cad11e18ec83@nixpkgs.nixlore.dev>
-In-Reply-To: <107309@nixpkgs.nixlore.dev>
-References: <107309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sundials: 5.3.0 -> 5.6.1
+Date: Mon, 21 Dec 2020 08:14:00 +0000
+Message-ID: <107286.c748835231@nixpkgs.nixlore.dev>
+In-Reply-To: <107286@nixpkgs.nixlore.dev>
+References: <107286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107309/commits/cad11e18ec837731c98dd6a569adcca015c09c95
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107286#issuecomment-748835231
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/mathematica/l10ns.nix         | 18 ------------------
- 1 file changed, 18 deletions(-)
-
-diff --git a/pkgs/applications/science/math/mathematica/l10ns.nix b/pkgs/applications/science/math/mathematica/l10ns.nix
-index 554a3c8ac401..896983ce1563 100644
---- a/pkgs/applications/science/math/mathematica/l10ns.nix
-+++ b/pkgs/applications/science/math/mathematica/l10ns.nix
-@@ -13,24 +13,6 @@ let allVersions = with lib; flip map
-       language = "English";
-       sha256 = "3b6676a203c6adb7e9c418a5484b037974287b5be09c64e7dfea74ddc0e400d7";
-     }
--    {
--      version = "12.1.1";
--      lang = "en";
--      language = "English";
--      sha256 = "02mk8gmv8idnakva1nc7r7mx8ld02lk7jgsj1zbn962aps3bhixd";
--    }
--    {
--      version = "12.1.0";
--      lang = "en";
--      language = "English";
--      sha256 = "15m9l20jvkxh5w6mbp81ys7mx2lx5j8acw5gz0il89lklclgb8z7";
--    }
--    {
--      version = "12.0.0";
--      lang = "en";
--      language = "English";
--      sha256 = "b9fb71e1afcc1d72c200196ffa434512d208fa2920e207878433f504e58ae9d7";
--    }
-     {
-       version = "11.3.0";
-       lang = "en";
+> Result of `nixpkgs-review pr 107286` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 3 packages failed to build:
+> 1 package built:
+>
+> ```
+>     return _bootstrap._gcd_import(name[level:], package, level)
+> test_on_funcs_ida.py:16: in <module>
+>     from scikits.odes.sundials.ida import StatusEnumIDA
+> E   ImportError: dlopen(/nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/sundials/ida.cpython-38-darwin.so, 2): Library not loaded: /nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1//nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1/lib/libsundials_ida.5.dylib
+> E     Referenced from: /nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/sundials/ida.cpython-38-darwin.so
+> E     Reason: image not found
+> _______________ ERROR collecting test_user_return_vals_cvode.py ________________
+> ImportError while importing test module '/nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/tests/test_user_return_vals_cvode.py'.
+> Hint: make sure your test modules/packages have valid Python names.
+> Traceback:
+> /nix/store/c56kq0k3f3rdgkj3s1z5hw0j4ack9gdg-python3-3.8.6/lib/python3.8/importlib/__init__.py:127: in import_module
+>     return _bootstrap._gcd_import(name[level:], package, level)
+> test_user_return_vals_cvode.py:5: in <module>
+>     from ..sundials.cvode import StatusEnum
+> E   ImportError: dlopen(/nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/sundials/cvode.cpython-38-darwin.so, 2): Library not loaded: /nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1//nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1/lib/libsundials_cvode.5.dylib
+> E     Referenced from: /nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/sundials/cvode.cpython-38-darwin.so
+> E     Reason: image not found
+> ________________ ERROR collecting test_user_return_vals_ida.py _________________
+> ImportError while importing test module '/nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/tests/test_user_return_vals_ida.py'.
+> Hint: make sure your test modules/packages have valid Python names.
+> Traceback:
+> /nix/store/c56kq0k3f3rdgkj3s1z5hw0j4ack9gdg-python3-3.8.6/lib/python3.8/importlib/__init__.py:127: in import_module
+>     return _bootstrap._gcd_import(name[level:], package, level)
+> test_user_return_vals_ida.py:5: in <module>
+>     from ..sundials.ida import StatusEnumIDA
+> E   ImportError: dlopen(/nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/sundials/ida.cpython-38-darwin.so, 2): Library not loaded: /nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1//nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1/lib/libsundials_ida.5.dylib
+> E     Referenced from: /nix/store/zckarm9nvz67fgg08w41b00nlf381ih3-python3.8-scikits.odes-2.6.1/lib/python3.8/site-packages/scikits/odes/sundials/ida.cpython-38-darwin.so
+> E     Reason: image not found
+> =========================== short test summary info ============================
+> ERROR test_dae.py
+> ERROR test_odeint.py
+> ERROR test_on_funcs.py
+> ERROR test_on_funcs_ida.py
+> ERROR test_user_return_vals_cvode.py
+> ERROR test_user_return_vals_ida.p
+> ```
+cc @flokli per https://github.com/bmcage/odes/issues/107#issuecomment-526141373 / https://github.com/LLNL/sundials/pull/19 ?
