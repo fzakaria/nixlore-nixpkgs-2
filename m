@@ -1,122 +1,31 @@
-From: "PLR" <51248199+plredmond@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/minecraft-server: add option to specify operators
-Date: Mon, 21 Dec 2020 07:36:14 +0000
-Message-ID: <107308.patch.f65ad6e39ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <107308@nixpkgs.nixlore.dev>
-References: <107308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapyaudio: init at 0.1.1
+Date: Mon, 21 Dec 2020 07:38:06 +0000
+Message-ID: <107288.c748818609@nixpkgs.nixlore.dev>
+In-Reply-To: <107288@nixpkgs.nixlore.dev>
+References: <107288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107308/commits/f65ad6e39ce350f41dfb5994c2d2320e86a183b8
-X-GitHub-Login: plredmond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107288#issuecomment-748818609
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* New ops.json file is treated similarly to the server.properties
-  stateful file (mc service rewrites ops.json too, and so we can't
-  symlick to nix store).
-* New ops.json file is similar in content to the whitelist.json file
-  (additional field is hardcoded: level=3).
----
- .../services/games/minecraft-server.nix       | 44 +++++++++++++++----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 107288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-index eb9288fca586..49490b8856bb 100644
---- a/nixos/modules/services/games/minecraft-server.nix
-+++ b/nixos/modules/services/games/minecraft-server.nix
-@@ -15,6 +15,10 @@ let
-     (builtins.toJSON
-       (mapAttrsToList (n: v: { name = n; uuid = v; }) cfg.whitelist));
- 
-+  opsFile = pkgs.writeText "ops.json"
-+    (builtins.toJSON
-+      (mapAttrsToList (n: v: { name = n; uuid = v; level = 3; }) cfg.ops));
-+
-   cfgToString = v: if builtins.isBool v then boolToString v else toString v;
- 
-   serverPropertiesFile = pkgs.writeText "server.properties" (''
-@@ -38,6 +42,13 @@ let
-     then cfg.serverProperties."query.port" or 25565
-     else null;
- 
-+  minecraftUuidType =
-+    let minecraftUUID = types.strMatching
-+      "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" // {
-+        description = "Minecraft UUID";
-+      };
-+    in types.attrsOf minecraftUUID;
-+
- in {
-   options = {
-     services.minecraft-server = {
-@@ -59,6 +70,7 @@ in {
-           Whether to use a declarative Minecraft server configuration.
-           Only if set to <literal>true</literal>, the options
-           <option>services.minecraft-server.whitelist</option> and
-+          <option>services.minecraft-server.ops</option> and
-           <option>services.minecraft-server.serverProperties</option> will be
-           applied.
-         '';
-@@ -92,12 +104,7 @@ in {
-       };
- 
-       whitelist = mkOption {
--        type = let
--          minecraftUUID = types.strMatching
--            "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" // {
--              description = "Minecraft UUID";
--            };
--          in types.attrsOf minecraftUUID;
-+        type = minecraftUuidType;
-         default = {};
-         description = ''
-           Whitelisted players, only has an effect when
-@@ -117,6 +124,25 @@ in {
-         '';
-       };
- 
-+      ops = mkOption {
-+        type = minecraftUuidType;
-+        default = {};
-+        description = ''
-+          Players who should be operators. Only has an effect when
-+          <option>services.minecraft-server.declarative</option> is
-+          <literal>true</literal>.
-+          This is a mapping from Minecraft usernames to UUIDs.
-+          You can use <link xlink:href="https://mcuuid.net/"/> to get a
-+          Minecraft UUID for a username.
-+        '';
-+        example = literalExample ''
-+          {
-+            username1 = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
-+            username2 = "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy";
-+          };
-+        '';
-+      };
-+
-       serverProperties = mkOption {
-         type = with types; attrsOf (oneOf [ bool int str ]);
-         default = {};
-@@ -190,17 +216,19 @@ in {
- 
-           # Was declarative before, no need to back up anything
-           ln -sf ${whitelistFile} whitelist.json
-+          cp -f ${opsFile} ops.json
-           cp -f ${serverPropertiesFile} server.properties
- 
-         else
- 
-           # Declarative for the first time, backup stateful files
-           ln -sb --suffix=.stateful ${whitelistFile} whitelist.json
-+          cp -b --suffix=.stateful ${opsFile} ops.json
-           cp -b --suffix=.stateful ${serverPropertiesFile} server.properties
- 
--          # server.properties must have write permissions, because every time
-+          # server.properties and ops.json must have write permissions, because every time
-           # the server starts it first parses the file and then regenerates it..
--          chmod +w server.properties
-+          chmod +w server.properties ops.json
-           echo "Autogenerated file that signifies that this server configuration is managed declaratively by NixOS" \
-             > .declarative
- 
+  13 packages built:
+
+- cubicsdr
+- gqrx
+- gr-ais
+- gr-gsm
+- gr-osmosdr
+- python37Packages.soapysdr-with-plugins
+- python38Packages.soapysdr-with-plugins
+- python39Packages.soapysdr-with-plugins
+- qradiolink
+- rtl_433
+- soapyaudio
+- soapysdr-with-plugins
+- welle-io
