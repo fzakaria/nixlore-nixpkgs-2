@@ -1,15 +1,22 @@
-From: "ctem" <ctem@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
-Date: Mon, 21 Dec 2020 08:25:30 +0000
-Message-ID: <107291.c748840937@nixpkgs.nixlore.dev>
-In-Reply-To: <107291@nixpkgs.nixlore.dev>
-References: <107291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
+Date: Mon, 21 Dec 2020 08:29:08 +0000
+Message-ID: <107086.c748842738@nixpkgs.nixlore.dev>
+In-Reply-To: <107086@nixpkgs.nixlore.dev>
+References: <107086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107291#issuecomment-748840937
-X-GitHub-Login: ctem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#issuecomment-748842738
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! This is my first Nixpkgs PR. I chose `nixos-20.09` as the base branch for the PR because my `fix/luksroot` branch is based on `3a02dc9edb2` to correspond with my NixOS version, `20.09.2181.3a02dc9edb2 (Nightingale)`. Perhaps I should have rebased my branch on `master` instead?
+Compilation is still broken for darwin (e.g. https://hydra.nixos.org/build/133372669/nixlog/8):
+```
+checking whether the C compiler works... no
+configure: error: in `/private/tmp/nix-build-libffi-3.3.drv-0/libffi-3.3/x86_64-apple-darwin17.7.0':
+configure: error: C compiler cannot create executables
+See `config.log' for more details
+builder for '/nix/store/83ish70q5ghw48q5g3h9yr9dxjczvxfg-libffi-3.3.drv' failed with exit code 77
+```
