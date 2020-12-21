@@ -1,84 +1,35 @@
-From: "cnnrro" <cnnrro@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Darktable not recognizing Sony A7 III camera
-Date: Mon, 21 Dec 2020 02:51:23 +0000
-Message-ID: <107304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonata: 1.7b1 -> git-20200822
+Date: Mon, 21 Dec 2020 02:52:42 +0000
+Message-ID: <107305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107304
-X-GitHub-Login: cnnrro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107305
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Darktable is unable to apply lens corrections for Sony a7 iii. (This camera model ILCE-7M3 does not appear in the camera model dropdown for the module.)
+Sonata was failing to run due to a KeyError.
+This updates the git revision to fix it.
+Upstream issue for release tag: https://github.com/multani/sonata/issues/117
 
-This is likely due to an out-of-date database for Lensfun (as was seen in #20209).
+###### Things done
 
-It may be resolved by fixing #99009.
-
-
-
-**To Reproduce**
-
-Steps to reproduce the behavior:
-1. Download any image from https://drive.google.com/drive/folders/1QEHecPmet47UQiDhc7cyX1gEwyeVmUq0
-2. Import the image into Darktable.
-3. Look at the "lens correction" module.
-4. The lens is being correctly detected, but the camera is unavailable.
-
-
-
-**Expected behavior**
-
-The camera model should be automatically detected by Darktable, as it is supported by the latest version of the Lensfun database.
-
-
-
-**Screenshots**
-
-![camera-not-found](https://user-images.githubusercontent.com/19591370/102734256-64d13480-430d-11eb-836b-1646022198bd.png)
-
-
-
-**Additional context**
-
-This camera is supported by Lensfun as noted on the [Lensfun coverage page](https://wilson.bronger.org/lensfun_coverage.html) and by Darktable as noted on the [Darktable camera support page](https://www.darktable.org/resources/camera-support/) (look for Sony ILCE-7M3).
-
-
-
-**Notify maintainers**
-
-Lensfun: @Enzime
-
-Darktable: @goibhniu @flosse @mrVanDalo
-
-
-
-**Metadata**
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.83, NixOS, 20.09.2331.7d57790bc12 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(connor): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/q6dlb2q3lfbs0wagf8vs4930hmpy1iyb-source`
-```
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-    - lensfun
-    - darktable
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107304
+GitHub: https://github.com/NixOS/nixpkgs/pull/107305
+base-commit: e55f77277b59fabd3c220f4870a44de705b1babb
