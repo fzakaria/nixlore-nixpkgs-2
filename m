@@ -1,24 +1,19 @@
-From: "lrworth" <lrworth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unused: init at 0.2.1
-Date: Mon, 21 Dec 2020 18:12:28 +0000
-Message-ID: <107077.rc546854779@nixpkgs.nixlore.dev>
-In-Reply-To: <107077.rc546377709@nixpkgs.nixlore.dev>
-References: <107077@nixpkgs.nixlore.dev> <107077.rc546377709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: 1.26.0 -> 1.28.0
+Date: Mon, 21 Dec 2020 18:13:17 +0000
+Message-ID: <107306.c749119263@nixpkgs.nixlore.dev>
+In-Reply-To: <107306@nixpkgs.nixlore.dev>
+References: <107306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077#discussion_r546854779
-X-GitHub-Login: lrworth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107306#issuecomment-749119263
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5222,6 +5222,10 @@
->      githubId = 10626;
->      name = "Andreas Wagner";
->    };
-> +  lrworth = {
-> +    email = "luke@worth.id.au";
-> +    name = "Luke Worth";
+Result of `nixpkgs-review pr 107306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In the interest of having this merged, I've removed myself as a maintainer.
+  1 package built:
+
+- netdata
