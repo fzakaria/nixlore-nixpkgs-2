@@ -1,69 +1,44 @@
-From: "DarthPJB" <DarthPJB@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Per-user packages fail to install with altered user.name
-Date: Mon, 21 Dec 2020 22:59:25 +0000
-Message-ID: <107353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump rtl8821cu for Linux 5.10 support
+Date: Mon, 21 Dec 2020 23:12:58 +0000
+Message-ID: <107351.r556720746@nixpkgs.nixlore.dev>
+In-Reply-To: <107351@nixpkgs.nixlore.dev>
+References: <107351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107353
-X-GitHub-Login: DarthPJB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107351#pullrequestreview-556720746
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you set users.users.\<name\>.packages to include a set of per-user packages, and proceed to define a value for user.users.<name>.name, the packages will not be available on the user.
+Approved.
 
-Considering this example for a configuration.nix :
-```
-   users.users.Foo = {
-     isNormalUser = true;
-     name = "Bar";
-     description = "Eighty Eight";
-     createHome = true;
-     home = "/home/FooBar";
-     packages = [ 
-        pkgs.cmatrix
-        ];
-   };
-```
-You would expect nixos-rebuild to:
+Result of `nixpkgs-review pr 107351` [1](https://github.com/Mic92/nixpkgs-review)
 
-1. create a user named 'Bar'
-2. create a home-folder named 'FooBar'
-3. symlink cmatrix into the per-user folder : /etc/profiles/per-user/**Bar**/
+  2 packages marked as broken and skipped:
 
-However Instead of this, it will:
+- linuxPackages_hardkernel_4_14.rtl8821cu
+- linuxPackages_hardkernel_latest.rtl8821cu
 
-1. create a user named 'Bar'
-2. create a home-folder named 'FooBar'
-3. symlink cmatrix into the per-user folder : /etc/profiles/per-user/**Foo**/
+  17 packages built:
 
-As such, the per user folder **Bar** does not exist, and the user does not have the expected packages available
+- linuxPackages-libre.rtl8821cu
+- linuxPackages.rtl8821cu (linuxPackages_5_4.rtl8821cu)
+- linuxPackages_4_14.rtl8821cu
+- linuxPackages_4_19.rtl8821cu
+- linuxPackages_4_4.rtl8821cu
+- linuxPackages_4_9.rtl8821cu
+- linuxPackages_5_10.rtl8821cu (linuxPackages_latest.rtl8821cu)
+- linuxPackages_5_9.rtl8821cu
+- linuxPackages_hardened.rtl8821cu
+- linuxPackages_latest-libre.rtl8821cu
+- linuxPackages_latest_hardened.rtl8821cu
+- linuxPackages_latest_xen_dom0.rtl8821cu
+- linuxPackages_latest_xen_dom0_hardened.rtl8821cu
+- linuxPackages_testing_bcachefs.rtl8821cu
+- linuxPackages_xen_dom0.rtl8821cu
+- linuxPackages_xen_dom0_hardened.rtl8821cu
+- linuxPackages_zen.rtl8821cu
 
-A brief investigation shows the error appears to be Here :
-https://github.com/NixOS/nixpkgs/blob/583470209f9d51f1c6884e0afb5a9949ac988bcd/nixos/modules/config/users-groups.nix#L583
-
-A few lines above the ${name} attribute is used however:
-https://github.com/NixOS/nixpkgs/blob/583470209f9d51f1c6884e0afb5a9949ac988bcd/nixos/modules/config/users-groups.nix#L572
-
-This is using the attribute name (users.users.**Foo**) rather than the users.users.name ( value to create the relevant folder.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.80, NixOS, 20.09.2122.2fbcd0b9df9 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: users.users
-# a list of nixos modules affected by the problem
-module: users-groups.nix
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107353
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
