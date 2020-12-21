@@ -1,19 +1,36 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "schvabodka-man" <schvabodka-man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rocm: 3.10.0 -> 4.0.0
-Date: Mon, 21 Dec 2020 18:56:00 +0000
-Message-ID: <107136.r556595313@nixpkgs.nixlore.dev>
-In-Reply-To: <107136@nixpkgs.nixlore.dev>
-References: <107136@nixpkgs.nixlore.dev>
+Subject: Mesa 20.3.1
+Date: Mon, 21 Dec 2020 19:07:18 +0000
+Message-ID: <107339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107136#pullrequestreview-556595313
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107339
+X-GitHub-Login: schvabodka-man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-`clinfo` output looks good to me, and I've updated the overlay including `hip`.
+There are currently new mesa version. It would be nice to see it in nixos unstable
 
-Reviewed-by: acowley <acowley@users.noreply.github.com>
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: mesa
+
+current version: 20.2.4
+desired version: 20.3.1
+
+###### Notify maintainers
+
+maintainers: @primeos
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107339
