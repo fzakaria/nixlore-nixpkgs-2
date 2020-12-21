@@ -1,33 +1,33 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalameta.metals: 1.9.7->1.9.10
-Date: Mon, 21 Dec 2020 19:26:58 +0000
-Message-ID: <107340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalameta.metals: 1.9.7->1.9.10
+Date: Mon, 21 Dec 2020 19:26:59 +0000
+Message-ID: <107340.patch.70ea8a189132@nixpkgs.nixlore.dev>
+In-Reply-To: <107340@nixpkgs.nixlore.dev>
+References: <107340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107340/commits/70ea8a18913211794b09786647032bf7e597166d
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-aligning scalameta.metals with last version of Scala 3.0.0-M3. This version of scala has full support for Scala.js and other improvements, so it would be very nice to have this in.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x ] Ensured that relevant documentation is up to date
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107340
-base-commit: a5a819e059ae7db805e0a5cc038bb6510be099ad
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 4c6446436585..23df8d30a7c4 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -253,8 +253,8 @@ let
+         mktplcRef = {
+           name = "metals";
+           publisher = "scalameta";
+-          version = "1.9.7";
+-          sha256 = "0v599yssvk358gxfxnyzzkyk0y5krsbp8n4rkp9wb2ncxqsqladr";
++          version = "1.9.10";
++          sha256 = "1afmqzlw3bl9bv59l9b2jrljhbq8djb7vl8rjv58c5wi7nvm2qab";
+         };
+         meta = {
+           license = stdenv.lib.licenses.asl20;
