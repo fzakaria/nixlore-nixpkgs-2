@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
-Date: Mon, 21 Dec 2020 19:44:09 +0000
-Message-ID: <104160.c749163217@nixpkgs.nixlore.dev>
-In-Reply-To: <104160@nixpkgs.nixlore.dev>
-References: <104160@nixpkgs.nixlore.dev>
+Subject: Re: Replace insync-portable 1.x with insync-headless 3.x
+Date: Mon, 21 Dec 2020 20:38:06 +0000
+Message-ID: <104515.c749184986@nixpkgs.nixlore.dev>
+In-Reply-To: <104515@nixpkgs.nixlore.dev>
+References: <104515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#issuecomment-749163217
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104515#issuecomment-749184986
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that would be better for us too, we did the same with [GSConnect](https://github.com/GSConnect/gnome-shell-extension-gsconnect/commit/71c86dbb1e3434859331de56bbf0bb38560c8baa). @remunds are you able to submit such patch upstream?
+oh yeah I will try to get what I have up in a PR this afternoon! Sorry I forgot all about this since starting a new job recently.
