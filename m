@@ -1,33 +1,122 @@
-From: "plredmond" <plredmond@users.noreply.github.com>
+From: "PLR" <51248199+plredmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minecraft-server: add ops (operators) option
-Date: Mon, 21 Dec 2020 07:36:13 +0000
-Message-ID: <107308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minecraft-server: add option to specify operators
+Date: Mon, 21 Dec 2020 07:36:14 +0000
+Message-ID: <107308.patch.f65ad6e39ce3@nixpkgs.nixlore.dev>
+In-Reply-To: <107308@nixpkgs.nixlore.dev>
+References: <107308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107308/commits/f65ad6e39ce350f41dfb5994c2d2320e86a183b8
 X-GitHub-Login: plredmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change extends the `minecraft-server` module with a new option `ops`. If specified, `ops` is a list of users who are "operators" of the minecraft server, and able to issue commands to it while playing.
-
-To test, I've deployed this modified nixpkgs to my server using nixops.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`~
-- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~
-- [ ] ~Determined the impact on package closure size (by running `nix path-info -S` before and after)~
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* New ops.json file is treated similarly to the server.properties
+  stateful file (mc service rewrites ops.json too, and so we can't
+  symlick to nix store).
+* New ops.json file is similar in content to the whitelist.json file
+  (additional field is hardcoded: level=3).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107308
-base-commit: 583470209f9d51f1c6884e0afb5a9949ac988bcd
+ .../services/games/minecraft-server.nix       | 44 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+index eb9288fca586..49490b8856bb 100644
+--- a/nixos/modules/services/games/minecraft-server.nix
++++ b/nixos/modules/services/games/minecraft-server.nix
+@@ -15,6 +15,10 @@ let
+     (builtins.toJSON
+       (mapAttrsToList (n: v: { name = n; uuid = v; }) cfg.whitelist));
+ 
++  opsFile = pkgs.writeText "ops.json"
++    (builtins.toJSON
++      (mapAttrsToList (n: v: { name = n; uuid = v; level = 3; }) cfg.ops));
++
+   cfgToString = v: if builtins.isBool v then boolToString v else toString v;
+ 
+   serverPropertiesFile = pkgs.writeText "server.properties" (''
+@@ -38,6 +42,13 @@ let
+     then cfg.serverProperties."query.port" or 25565
+     else null;
+ 
++  minecraftUuidType =
++    let minecraftUUID = types.strMatching
++      "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" // {
++        description = "Minecraft UUID";
++      };
++    in types.attrsOf minecraftUUID;
++
+ in {
+   options = {
+     services.minecraft-server = {
+@@ -59,6 +70,7 @@ in {
+           Whether to use a declarative Minecraft server configuration.
+           Only if set to <literal>true</literal>, the options
+           <option>services.minecraft-server.whitelist</option> and
++          <option>services.minecraft-server.ops</option> and
+           <option>services.minecraft-server.serverProperties</option> will be
+           applied.
+         '';
+@@ -92,12 +104,7 @@ in {
+       };
+ 
+       whitelist = mkOption {
+-        type = let
+-          minecraftUUID = types.strMatching
+-            "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" // {
+-              description = "Minecraft UUID";
+-            };
+-          in types.attrsOf minecraftUUID;
++        type = minecraftUuidType;
+         default = {};
+         description = ''
+           Whitelisted players, only has an effect when
+@@ -117,6 +124,25 @@ in {
+         '';
+       };
+ 
++      ops = mkOption {
++        type = minecraftUuidType;
++        default = {};
++        description = ''
++          Players who should be operators. Only has an effect when
++          <option>services.minecraft-server.declarative</option> is
++          <literal>true</literal>.
++          This is a mapping from Minecraft usernames to UUIDs.
++          You can use <link xlink:href="https://mcuuid.net/"/> to get a
++          Minecraft UUID for a username.
++        '';
++        example = literalExample ''
++          {
++            username1 = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
++            username2 = "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy";
++          };
++        '';
++      };
++
+       serverProperties = mkOption {
+         type = with types; attrsOf (oneOf [ bool int str ]);
+         default = {};
+@@ -190,17 +216,19 @@ in {
+ 
+           # Was declarative before, no need to back up anything
+           ln -sf ${whitelistFile} whitelist.json
++          cp -f ${opsFile} ops.json
+           cp -f ${serverPropertiesFile} server.properties
+ 
+         else
+ 
+           # Declarative for the first time, backup stateful files
+           ln -sb --suffix=.stateful ${whitelistFile} whitelist.json
++          cp -b --suffix=.stateful ${opsFile} ops.json
+           cp -b --suffix=.stateful ${serverPropertiesFile} server.properties
+ 
+-          # server.properties must have write permissions, because every time
++          # server.properties and ops.json must have write permissions, because every time
+           # the server starts it first parses the file and then regenerates it..
+-          chmod +w server.properties
++          chmod +w server.properties ops.json
+           echo "Autogenerated file that signifies that this server configuration is managed declaratively by NixOS" \
+             > .declarative
+ 
