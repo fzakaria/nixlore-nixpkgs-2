@@ -1,22 +1,30 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: use python3 by default
-Date: Mon, 21 Dec 2020 17:29:36 +0000
-Message-ID: <107119.c749099419@nixpkgs.nixlore.dev>
-In-Reply-To: <107119@nixpkgs.nixlore.dev>
-References: <107119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: fix wrapper tests and building for darwin on staging-next
+Date: Mon, 21 Dec 2020 17:34:51 +0000
+Message-ID: <107336.rc546837391@nixpkgs.nixlore.dev>
+In-Reply-To: <107336.patch.708cb80df84d@nixpkgs.nixlore.dev>
+References: <107336@nixpkgs.nixlore.dev> <107336.patch.708cb80df84d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107119#issuecomment-749099419
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107336#discussion_r546837391
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > PygmenTeX does not work with Python 3.
-> > [#75730 (comment)](https://github.com/NixOS/nixpkgs/pull/75730#issuecomment-566046388)
-> 
-> Perhaps a matter of getting version 0.9 to CTAN
-> https://bitbucket.org/romildo/pygmentex/commits/de3f9f62a3306bc858a819cd16386a94acfcda9a
-> сс @romildo regarding the status of that
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -154,6 +153,7 @@ stdenv.mkDerivation {
+>          local dst="$1"
+>          local wrapper="$2"
+>          export prog="$3"
+> +        export isdarwin="${toString targetPlatform.isDarwin or false}"
 
-I have just submitted version 0.10 to CTAN.
+As I almost expected, this does not work, the substitution is not performed in the wrapper script.
+
+Nevermind, was checking the wrong store file… working as expected,
+```
+if [[ "" = "1" ]]; then
+    setDynamicLinker=0
+fi
+```
+in the wrapper on my linux system.
