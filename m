@@ -1,31 +1,46 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute2: 5.9.0 -> 5.10.0
-Date: Mon, 21 Dec 2020 11:46:54 +0000
-Message-ID: <107319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute2: 5.9.0 -> 5.10.0
+Date: Mon, 21 Dec 2020 11:46:55 +0000
+Message-ID: <107319.patch.502f70aaef8a@nixpkgs.nixlore.dev>
+In-Reply-To: <107319@nixpkgs.nixlore.dev>
+References: <107319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107319/commits/502f70aaef8aac43f51b312a4fae758589a1af42
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107319
-base-commit: 1e0a7e0b00e31e6525e71439baa495ea32ed6b19
+ pkgs/os-specific/linux/iproute/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index b3de7ceedaad..291630032f00 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -5,19 +5,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.9.0";
++  version = "5.10.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1kys6dmhrl43iaq95n5sh02p39d7bq8i5y672qrzgwnwpjaaqpd2";
++    sha256 = "15pfijbiyv0adrchj3v379w898gxsji33q4ly0k7s22vd93wj20m";
+   };
+ 
+   preConfigure = ''
+     # Don't try to create /var/lib/arpd:
+     sed -e '/ARPDDIR/d' -i Makefile
+-    # TODO: Drop temporary version fix for 5.9 once 5.10 is out:
++    # TODO: Drop temporary version fix once 5.11 is out (hopefully :D):
+     substituteInPlace include/version.h \
+-      --replace "5.8.0" "${version}"
++      --replace "5.9.0" "${version}"
+   '';
+ 
+   outputs = [ "out" "dev" ];
