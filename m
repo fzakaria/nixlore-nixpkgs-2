@@ -1,24 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Mon, 21 Dec 2020 09:40:10 +0000
-Message-ID: <106846.rc546603745@nixpkgs.nixlore.dev>
-In-Reply-To: <106846.rc544038001@nixpkgs.nixlore.dev>
-References: <106846@nixpkgs.nixlore.dev> <106846.rc544038001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.9.14 -> 5.10.1
+Date: Mon, 21 Dec 2020 11:08:49 +0000
+Message-ID: <107003.c748916972@nixpkgs.nixlore.dev>
+In-Reply-To: <107003@nixpkgs.nixlore.dev>
+References: <107003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r546603745
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107003#issuecomment-748916972
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -188,7 +188,8 @@ let
->        postInstall = (optionalString installsFirmware ''
->          mkdir -p $out/lib/firmware
->        '') + (if (platform ? kernelDTB && platform.kernelDTB) then ''
-> -        make $makeFlags "''${makeFlagsArray[@]}" dtbs dtbs_install INSTALL_DTBS_PATH=$out/dtbs
-> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs INSTALL_DTBS_PATH=$out/dtbs
-> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+**Reminder: Please review!**
 
-as @atemu it is confusing enough to warrant a comment
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
