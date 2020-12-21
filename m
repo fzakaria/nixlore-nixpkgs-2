@@ -1,15 +1,15 @@
-From: "Staberinde" <Staberinde@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindforger: 1.48.2 -> 1.52.0
-Date: Mon, 21 Dec 2020 13:50:38 +0000
-Message-ID: <106741.c748983482@nixpkgs.nixlore.dev>
-In-Reply-To: <106741@nixpkgs.nixlore.dev>
-References: <106741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalameta: 1.9.7 -> 1.9.9
+Date: Mon, 21 Dec 2020 13:52:07 +0000
+Message-ID: <106747.closed.1608558727@nixpkgs.nixlore.dev>
+In-Reply-To: <106747@nixpkgs.nixlore.dev>
+References: <106747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106741#issuecomment-748983482
-X-GitHub-Login: Staberinde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106747
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha, I'll see what I can do
+Closed without merging.
