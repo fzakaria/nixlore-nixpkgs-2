@@ -1,26 +1,17 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki-bin: init at 2.1.36
-Date: Mon, 21 Dec 2020 17:37:11 +0000
-Message-ID: <106638.c749102786@nixpkgs.nixlore.dev>
-In-Reply-To: <106638@nixpkgs.nixlore.dev>
-References: <106638@nixpkgs.nixlore.dev>
+Subject: Re: steam can't run Cyberpunk 2077 via Proton 5.13 (even though it should)
+Date: Mon, 21 Dec 2020 23:02:11 +0000
+Message-ID: <106571.c749244629@nixpkgs.nixlore.dev>
+In-Reply-To: <106571@nixpkgs.nixlore.dev>
+References: <106571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#issuecomment-749102786
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106571#issuecomment-749244629
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timo Kaufmann <notifications@github.com> writes:
+I still get errors/crashes on the latest nvidia driver but figure upgrading wouldn't hurt: #107345.
 
->> If it works in XWayland and there's an easy way to force that via a wrapper, I could at least do that.
->
-> Since this already tripped up two people, I think we should add the wrapper. Clearing the environment seemed to work, do you know which variables were at fault? If not, @kisik21 could you try to find out?
-
-If you set `QT_QPA_PLATFORM=xcb`, Qt uses X11 to display windows. This
-variable should be set in the wrapper.
-
----
-Sincerely,
-Vika
+Can run with flatpak steam and proton (custom fork with 5.13-experimental)
