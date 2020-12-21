@@ -1,30 +1,41 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-trio: 0.6.0 -> 0.7.0
-Date: Mon, 21 Dec 2020 20:11:29 +0000
-Message-ID: <100977.r556636119@nixpkgs.nixlore.dev>
-In-Reply-To: <100977@nixpkgs.nixlore.dev>
-References: <100977@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Mon, 21 Dec 2020 22:56:04 +0000
+Message-ID: <100655.c749242610@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100977#pullrequestreview-556636119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-749242610
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is all under the assumption that runtimes need to be patched for nix, which they might if they are only used during game runtime:
 
-LGTM
+If all games will eventually use pressure vessel, we could eventually stop doing our own bwrapped steam, and just "nixify" (e.g. patchelf) steam + runtimes to work on NixOS. 
 
-failures are broken on target branch
+Providing a usable and consistent base for game vendors to use is difficult on Linux, and I don't there's a community more familiar with the pains of packaging software than NixOS (or other non-FHS compliant distros).
+
+I guess my ask is, allow some way for users to prevent binaries being pulled down at runtime. Trying to do "something for the user at runtime" is often detrimental to most nix workflows. Pre-compiled binaries don't work without some bwrapped/chroot'ed environment (or using something like `patchelf` to edit , and script may call a command that doesn't exist. Essentially we have to add "impurities", for it work, and then pressure_vessel is trying to remove the impurities.
+
+I would much rather package the various `scout`, `soldier`, `sniper`, `medic`, `pyro`, ... runtimes and tell steam where to find it:
 ```
-https://github.com/NixOS/nixpkgs/pull/100977
+# pressure_vessel.toml
+[runtimes]
+scout = /nix/store/....-steamrt-scout-0.20201203.1
+soldier = /nix/store/....-steamrt-soldier-...
+sniper = /nix/store/....-steamrt-sniper-...
+...
 
-9 packages failed to build:
-datasette google-music-scripts python37Packages.datasette python37Packages.google-music python37Packages.snowflake-connector-python python37Packages.snowflake-sqlalchemy python38Packages.google-music python38Packages.snowflake-connector-python python38Packages.snowflake-sqlalchemy
-
-52 packages built:
-azure-cli dvc-with-remotes python37Packages.asgi-csrf python37Packages.azure-appconfiguration python37Packages.azure-core python37Packages.azure-identity python37Packages.azure-keyvault python37Packages.azure-keyvault-administration python37Packages.azure-keyvault-certificates python37Packages.azure-keyvault-keys python37Packages.azure-keyvault-secrets python37Packages.azure-mgmt-appconfiguration python37Packages.azure-mgmt-compute python37Packages.azure-mgmt-core python37Packages.azure-mgmt-eventhub python37Packages.azure-mgmt-keyvault python37Packages.azure-mgmt-monitor python37Packages.azure-mgmt-network python37Packages.azure-mgmt-resource python37Packages.azure-mgmt-storage python37Packages.azure-multiapi-storage python37Packages.azure-storage-blob python37Packages.azure-storage-file-share python37Packages.azure-synapse-accesscontrol python37Packages.azure-synapse-spark python37Packages.httpx python37Packages.pytest-trio python38Packages.asgi-csrf python38Packages.azure-appconfiguration python38Packages.azure-core python38Packages.azure-keyvault python38Packages.azure-keyvault-administration python38Packages.azure-keyvault-certificates python38Packages.azure-keyvault-keys python38Packages.azure-keyvault-secrets python38Packages.azure-mgmt-appconfiguration python38Packages.azure-mgmt-compute python38Packages.azure-mgmt-core python38Packages.azure-mgmt-eventhub python38Packages.azure-mgmt-keyvault python38Packages.azure-mgmt-monitor python38Packages.azure-mgmt-network python38Packages.azure-mgmt-resource python38Packages.azure-mgmt-storage python38Packages.azure-multiapi-storage python38Packages.azure-storage-blob python38Packages.azure-storage-file-share python38Packages.azure-synapse-accesscontrol python38Packages.azure-synapse-spark python38Packages.brother python38Packages.httpx python38Packages.pytest-trio
+[options]
+fail_on_missing_runtime = true
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+and then in nix, we can just call steam through a wrapper:
+```
+# steam
+export PRESSURE_VESSEL_CONF=${PRESSURE_VESSEL_CONF:-/nix/store/...-pressure_vessel.toml}
+exec /nix/store/...-steam/bin/steam-unwrapped "$@"
+```
