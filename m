@@ -1,20 +1,35 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11.vulkan_beta: 455.46.02 -> 455.46.04
-Date: Mon, 21 Dec 2020 22:10:35 +0000
-Message-ID: <107345.c749224922@nixpkgs.nixlore.dev>
-In-Reply-To: <107345@nixpkgs.nixlore.dev>
-References: <107345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump rtl8821cu for Linux 5.10 support
+Date: Mon, 21 Dec 2020 22:14:25 +0000
+Message-ID: <107351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107345#issuecomment-749224922
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107351
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 107345"`:
+This makes rtl8821cu build on pkgs.linuxPackages_latest
 
-```
-17 packages updated:
-linuxPackages_4_14.nvidia_x11_vulkan_beta (455.46.02-4.14.212 → 455.46.04-4.14.212) linuxPackages_4_19.nvidia_x11_vulkan_beta (455.46.02-4.19.163 → 455.46.04-4.19.163) linuxPackages_4_4.nvidia_x11_vulkan_beta (455.46.02-4.4.248 → 455.46.04-4.4.248) linuxPackages_4_9.nvidia_x11_vulkan_beta (455.46.02-4.9.248 → 455.46.04-4.9.248) linuxPackages_zen.nvidia_x11_vulkan_beta (455.46.02-5.10.1 → 455.46.04-5.10.1) linuxPackages_latest_xen_dom0.nvidia_x11_vulkan_beta (455.46.02-5.10.2 → 455.46.04-5.10.2) linuxPackages_latest-libre.nvidia_x11_vulkan_beta (455.46.02-5.10.2 → 455.46.04-5.10.2) linuxPackages_5_10.nvidia_x11_vulkan_beta (455.46.02-5.10.2 → 455.46.04-5.10.2) linuxPackages_xen_dom0_hardened.nvidia_x11_vulkan_beta (455.46.02-5.4.85 → 455.46.04-5.4.85) linuxPackages_xen_dom0.nvidia_x11_vulkan_beta (455.46.02-5.4.85 → 455.46.04-5.4.85) linuxPackages.nvidia_x11_vulkan_beta (455.46.02-5.4.85 → 455.46.04-5.4.85) linuxPackages_hardened.nvidia_x11_vulkan_beta (455.46.02-5.4.85 → 455.46.04-5.4.85) linuxPackages-libre.nvidia_x11_vulkan_beta (455.46.02-5.4.85 → 455.46.04-5.4.85) linuxPackages_testing_bcachefs.nvidia_x11_vulkan_beta (455.46.02-5.8.0-2020.09.07 → 455.46.04-5.8.0-2020.09.07) linuxPackages_latest_hardened.nvidia_x11_vulkan_beta (455.46.02-5.9.16 → 455.46.04-5.9.16) linuxPackages_latest_xen_dom0_hardened.nvidia_x11_vulkan_beta (455.46.02-5.9.16 → 455.46.04-5.9.16) linuxPackages_5_9.nvidia_x11_vulkan_beta (455.46.02-5.9.16 → 455.46.04-5.9.16)
-```
+###### Motivation for this change
+
+Fix rtl8821cu driver to work on latest kernel.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107351
+base-commit: 583470209f9d51f1c6884e0afb5a9949ac988bcd
