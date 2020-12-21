@@ -1,33 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mysql: replace initialDatabases, ensureDatabases, and ensureUsers options with activationScripts option
-Date: Mon, 21 Dec 2020 20:47:39 +0000
-Message-ID: <107342.rc546922031@nixpkgs.nixlore.dev>
-In-Reply-To: <107342.patch.5bd2aae0d31a@nixpkgs.nixlore.dev>
-References: <107342@nixpkgs.nixlore.dev> <107342.patch.5bd2aae0d31a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces-systemd: fix IPv6 privacy extensions
+Date: Mon, 21 Dec 2020 20:49:47 +0000
+Message-ID: <107061.c749189672@nixpkgs.nixlore.dev>
+In-Reply-To: <107061@nixpkgs.nixlore.dev>
+References: <107061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342#discussion_r546922031
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107061#issuecomment-749189672
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -16,12 +16,79 @@ let
-> [...]
-> +            description = "List of dependencies. The script will run after these.";
-> +          };
-> +        text = mkOption
-> +          { type = types.lines;
-> +            description = "The content of the script.";
-> +          };
-> +      };
-> +    in either str (submodule { options = scriptOptions; });
+> Can we please make sure that systemd 247.1 is in master before the channels are unblocked?
 
-Why not use `coercedTo` here?
-
-Eg. like this:
-
-```suggestion
-    in coercedTo str (text: { inherit text; })  (submodule { options = scriptOptions; });
-```
+A down-side is that the lag is rather high &ndash; `nixos-unstable` channel is 12 days old at this moment (e9158eca70a) and it doesn't seem like we can manage to update it in the next couple days either. (unless breaking this "promise"... picking the fix to master would be easy)
