@@ -1,21 +1,15 @@
-From: "talw" <talw@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix GHC bootstrap in pkgsMusl and include patch for binutils/16177
-Date: Mon, 21 Dec 2020 01:29:16 +0000
-Message-ID: <103183.c748709391@nixpkgs.nixlore.dev>
-In-Reply-To: <103183@nixpkgs.nixlore.dev>
-References: <103183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.brotli: fix build
+Date: Mon, 21 Dec 2020 10:24:41 +0000
+Message-ID: <103489.c748897437@nixpkgs.nixlore.dev>
+In-Reply-To: <103489@nixpkgs.nixlore.dev>
+References: <103489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103183#issuecomment-748709391
-X-GitHub-Login: talw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103489#issuecomment-748897437
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314
-
-I see. I guess it is something different.
-I was pulled off temporarily from working on the project where I stumbled upon this case.
-But once I get back to it, I will try again with the latest revision at that time, and if it will still happen I shall make an issue for it.
-
-Thanks!
+I wonder if the same underlying filesystem is used for build directories…
