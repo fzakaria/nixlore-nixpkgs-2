@@ -1,25 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.discordpy: remove overly restrictive version constraints
-Date: Mon, 21 Dec 2020 15:44:05 +0000
-Message-ID: <106869.r556473480@nixpkgs.nixlore.dev>
-In-Reply-To: <106869@nixpkgs.nixlore.dev>
-References: <106869@nixpkgs.nixlore.dev>
+Subject: Re: RPCS3 not building
+Date: Mon, 21 Dec 2020 16:34:11 +0000
+Message-ID: <106955.c749064761@nixpkgs.nixlore.dev>
+In-Reply-To: <106955@nixpkgs.nixlore.dev>
+References: <106955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106869#pullrequestreview-556473480
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106955#issuecomment-749064761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes, this is expected behaviour. First you can use `sudo nix-channel --list` to check what channel you are on:
 
-LGTM
+```
+[pbb@onyx:~]$ sudo nix-channel --list
+nixos https://nixos.org/channels/nixos-unstable
 
-Result of nixpkgs-review pr 106869 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+[pbb@onyx:~]$
+```
 
-- python37Packages.discordpy
-- python38Packages.discordpy
-- python39Packages.discordpy
+Now you can check on https://status.nixos.org/ when the channel was last updated. In case of nixos-unstable it was last updated 12 days ago and it's currently stuck because of a failing test:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/issues/106858
+
+And the fix is pending with the next staging (mass-rebuild) iteration:
+
+https://github.com/NixOS/nixpkgs/pull/107086
+
+
+For now I suggest you use only rpcs3 from the latest master commit, which staying on the tested nixos-unstable commit. Soon(tm) the tests will pass again and you can add rpcs3 to your configuration again.
