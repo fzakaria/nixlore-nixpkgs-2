@@ -1,35 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ircstates: 0.11.6 -> 0.11.7
-Date: Mon, 21 Dec 2020 16:49:06 +0000
-Message-ID: <107334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ircstates: 0.11.6 -> 0.11.7
+Date: Mon, 21 Dec 2020 16:49:07 +0000
+Message-ID: <107334.patch.5e5139ea207a@nixpkgs.nixlore.dev>
+In-Reply-To: <107334@nixpkgs.nixlore.dev>
+References: <107334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107334/commits/5e5139ea207aa30455e9ce0524d65230eeff0c9f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstrem release.
-
-No changelog. https://github.com/jesopo/ircstates/commits/master
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107334
-base-commit: 5ba85d6b34736da4ee3caba8e89c596f17e14a83
+ pkgs/development/python-modules/ircstates/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ircstates/default.nix b/pkgs/development/python-modules/ircstates/default.nix
+index 3e54451eb362..b5404febfa3c 100644
+--- a/pkgs/development/python-modules/ircstates/default.nix
++++ b/pkgs/development/python-modules/ircstates/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "ircstates";
+-  version = "0.11.6";
++  version = "0.11.7";
+   disabled = pythonOlder "3.6";  # f-strings
+ 
+   src = fetchFromGitHub {
+     owner = "jesopo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0yhrd1nmf9fjwknbga8wspy3bab40lgp4qqnr7w75x9wq5ivmqhg";
++    sha256 = "00dyd6mry10na98x1gs92xnfpjf1wd9zpblx1wcx8ggv5rqvgqrm";
+   };
+ 
+   propagatedBuildInputs = [
