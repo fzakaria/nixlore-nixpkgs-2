@@ -1,19 +1,35 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] haskellPackages.gitit: jailbreak to unbreak gitit
-Date: Mon, 21 Dec 2020 12:59:53 +0000
-Message-ID: <107310.r556354390@nixpkgs.nixlore.dev>
-In-Reply-To: <107310@nixpkgs.nixlore.dev>
-References: <107310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchFromGitHub: also use git if deepClone or leaveDotGit is used
+Date: Mon, 21 Dec 2020 13:02:28 +0000
+Message-ID: <107322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107310#pullrequestreview-556354390
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107322
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Could you rebase this against the `release-20.09` branch (and change the base branch here on github)?
+leaveDotGit is only inherited if it is explicitly set, so fetchgit's default value leaveDotGit ? deepClone is respected. An alternative would be to set the default value in fetchFromGitHub as well, but we'd have to change the default value in both places if it ever was to change.
 
-The `nixos-20.09` branch tracks the corresponding `nixos-20.09` channel.  It is a protected branch, so we can't push into it.
+Fix #107556.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107322
+base-commit: 4aa87cfa367c6986bccd8f30553ddd629847c12f
