@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docx2python: init at unstable-2020-11-15
-Date: Mon, 21 Dec 2020 02:14:41 +0000
-Message-ID: <107299.rc546476546@nixpkgs.nixlore.dev>
-In-Reply-To: <107299.patch.a877e6c8e554@nixpkgs.nixlore.dev>
-References: <107299@nixpkgs.nixlore.dev> <107299.patch.a877e6c8e554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] f3d: 1.0.1 -> 1.1.0
+Date: Mon, 21 Dec 2020 02:15:50 +0000
+Message-ID: <107303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107299#discussion_r546476546
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107303
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docx2python/default.nix b/pkgs/development/python-modules/docx2python/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    repo = pname;
-> +    rev = "21b2edafc0a01a6cfb73aefc61747a65917e2cad";
-> +    sha256 = "1nwg17ziwm9a2x7yxsscj8zgc1d383ifsk5w7qa2fws6gf627kyi";
-> +  };
-> +
-> +  preCheck = "cd test"; # Tests require the `test/resources` folder to be accessible
-> +  checkInputs = [ pytestCheckHook ];
-> +  disabledTests = [ "test_docx2python.py" "test_docx_context.py" "test_google_docs.py" ]; # Failing tests
+###### Motivation for this change
 
-it's fine to disable tests, but do you mind commenting on *why* they need to be disabled?
+Routine package update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107303
+base-commit: e55f77277b59fabd3c220f4870a44de705b1babb
