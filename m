@@ -1,15 +1,25 @@
-From: "schvabodka-man" <schvabodka-man@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RPCS3 not building
-Date: Mon, 21 Dec 2020 15:20:31 +0000
-Message-ID: <106955.c749027602@nixpkgs.nixlore.dev>
-In-Reply-To: <106955@nixpkgs.nixlore.dev>
-References: <106955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.discordpy: remove overly restrictive version constraints
+Date: Mon, 21 Dec 2020 15:44:05 +0000
+Message-ID: <106869.r556473480@nixpkgs.nixlore.dev>
+In-Reply-To: <106869@nixpkgs.nixlore.dev>
+References: <106869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106955#issuecomment-749027602
-X-GitHub-Login: schvabodka-man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106869#pullrequestreview-556473480
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @petabyteboy . Your command works for me and rpcs3 runs. But then i tried sudo nixos-rebuild switch --upgrade but got same error. Is this ok behaviour(i'm not good with nixos internals and how updates roll out)
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 106869 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python37Packages.discordpy
+- python38Packages.discordpy
+- python39Packages.discordpy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
