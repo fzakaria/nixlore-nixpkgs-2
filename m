@@ -1,87 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jbalme" <jbalme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-trio: 0.6.0 -> 0.7.0
-Date: Mon, 21 Dec 2020 17:39:14 +0000
-Message-ID: <100977.c749103711@nixpkgs.nixlore.dev>
-In-Reply-To: <100977@nixpkgs.nixlore.dev>
-References: <100977@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Mon, 21 Dec 2020 19:38:24 +0000
+Message-ID: <100655.c749160359@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100977#issuecomment-749103711
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-749160359
+X-GitHub-Login: jbalme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 100977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'm currently on vacation, taking a much-needed break from Steam. I haven't forgotten about NixOS, and there are several changes in the pipeline that could help - but resources are limited, so please be patient.
 
-  9 packages failed to build:
+Happy holidays then!
 
-- datasette (python38Packages.datasette)
-- google-music-scripts
-- python37Packages.datasette
-- python37Packages.google-music
-- python37Packages.snowflake-connector-python
-- python37Packages.snowflake-sqlalchemy
-- python38Packages.google-music
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
+> > is there way for you all to publish what libraries and library versions you expect to be present in the bwrapped namespace? And then allow for a way to disable containerization and inherit from the environment?
+> 
+> Not in a way that's supportable in the long term.
 
-  52 packages built:
+Understandable.
 
-- azure-cli
-- dvc-with-remotes
-- python37Packages.asgi-csrf
-- python37Packages.azure-appconfiguration
-- python37Packages.azure-core
-- python37Packages.azure-identity
-- python37Packages.azure-keyvault
-- python37Packages.azure-keyvault-administration
-- python37Packages.azure-keyvault-certificates
-- python37Packages.azure-keyvault-keys
-- python37Packages.azure-keyvault-secrets
-- python37Packages.azure-mgmt-appconfiguration
-- python37Packages.azure-mgmt-compute
-- python37Packages.azure-mgmt-core
-- python37Packages.azure-mgmt-eventhub
-- python37Packages.azure-mgmt-keyvault
-- python37Packages.azure-mgmt-monitor
-- python37Packages.azure-mgmt-network
-- python37Packages.azure-mgmt-resource
-- python37Packages.azure-mgmt-storage
-- python37Packages.azure-multiapi-storage
-- python37Packages.azure-storage-blob
-- python37Packages.azure-storage-file-share
-- python37Packages.azure-synapse-accesscontrol
-- python37Packages.azure-synapse-spark
-- python37Packages.httpx
-- python37Packages.pytest-trio
-- python38Packages.asgi-csrf
-- python38Packages.azure-appconfiguration
-- python38Packages.azure-core
-- python38Packages.azure-keyvault
-- python38Packages.azure-keyvault-administration
-- python38Packages.azure-keyvault-certificates
-- python38Packages.azure-keyvault-keys
-- python38Packages.azure-keyvault-secrets
-- python38Packages.azure-mgmt-appconfiguration
-- python38Packages.azure-mgmt-compute
-- python38Packages.azure-mgmt-core
-- python38Packages.azure-mgmt-eventhub
-- python38Packages.azure-mgmt-keyvault
-- python38Packages.azure-mgmt-monitor
-- python38Packages.azure-mgmt-network
-- python38Packages.azure-mgmt-resource
-- python38Packages.azure-mgmt-storage
-- python38Packages.azure-multiapi-storage
-- python38Packages.azure-storage-blob
-- python38Packages.azure-storage-file-share
-- python38Packages.azure-synapse-accesscontrol
-- python38Packages.azure-synapse-spark
-- python38Packages.brother
-- python38Packages.httpx
-- python38Packages.pytest-trio
-```
-  ERROR: Could not find a version that satisfies the requirement urllib3<1.26.0,>=1.20 (from snowflake-connector-python)
-  ERROR: No matching distribution found for urllib3<1.26.0,>=1.20
-cannot build derivation '/nix/store/0hwnqv0gsn10nkkgiqfzcnchkcr5lbb3-python3.7-snowflake-sqlalchemy-1.2.4.drv': 1 dependencies couldn't be built
-```
+> It looks as though NixOS is replicating the `scout` `LD_LIBRARY_PATH` Steam Runtime from first principles, similar to Arch Linux's "native Steam Runtime"
+
+We do provide an option for that, but it is not the default, and I don't believe many people use it that way.
+
+In fact, what we do by default is very similar to how pressure vessel works, we create a bwrap environment and unpack the upstream Valve Scout runtime into it, with a few updated packages because many games depend on libraries newer than what Scout provides (and a couple other hacks.)
+
+Nix also provides a mechanism for using this bwrap environment to run non-Steam apps and games that expect a more traditional environment, but which we are unable to support because they're niche and unredistributable.
+
+I wonder if it might be worth it in the long run to drop our bwrap environment entirely and ship a (possibly modified but hopefully upstreamable) pressure-vessel itself instead, then you'd only need to support pressure-vessel-in-pressure-vessel. That way we become a downstream consumer for pressure-vessel in the same way that we consume Scout now.
+
+What would be the easiest way to start hacking on pressure vessel?
