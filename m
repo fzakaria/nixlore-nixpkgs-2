@@ -1,15 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
-Date: Sun, 20 Dec 2020 22:58:21 +0000
-Message-ID: <104580.c748683102@nixpkgs.nixlore.dev>
-In-Reply-To: <104580@nixpkgs.nixlore.dev>
-References: <104580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] herbstluftwm 0.8.3 -> 0.9.1 + add tests
+Date: Mon, 21 Dec 2020 15:12:47 +0000
+Message-ID: <104920.c749023146@nixpkgs.nixlore.dev>
+In-Reply-To: <104920@nixpkgs.nixlore.dev>
+References: <104920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-748683102
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104920#issuecomment-749023146
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zupo Opening a PR to the `release-20.09` branch with the commit(s) you'd like backported cherry-picked (with `-x`) is the way to go. See also https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches.
+> Also please squash all herbstluftwm init related commits together.
+
+What are "herbstluftwm init" commits? This is not an "init package" PR, herbstluftwm was already packaged.
+Each commit corresponds to 1 and only 1 thing:
+1. add maintainer
+2. add maintainership to the package
+3. update the package
+4. enable the package's test
+5. add a NixOS test for the module using the package.
+
+I'd rather prefer to not merge (3) and (4) (or even (5)), the distinction between the two can be useful when bisecting/cherry-picking/retrieving patchs/etc. But I will if you prefer.
