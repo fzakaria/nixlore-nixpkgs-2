@@ -1,27 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sundials: 5.3.0 -> 5.6.1
-Date: Mon, 21 Dec 2020 22:25:04 +0000
-Message-ID: <107286.rc546959892@nixpkgs.nixlore.dev>
-In-Reply-To: <107286.rc546445651@nixpkgs.nixlore.dev>
-References: <107286@nixpkgs.nixlore.dev> <107286.rc546445651@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] 3-minute delay at boot waiting for wpa_supplicant to restart; may also result in failure to configure the wireless interface
+Date: Mon, 21 Dec 2020 22:53:03 +0000
+Message-ID: <107341.c749241360@nixpkgs.nixlore.dev>
+In-Reply-To: <107341@nixpkgs.nixlore.dev>
+References: <107341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107286#discussion_r546959892
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107341#issuecomment-749241360
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-> @@ -30,37 +30,33 @@ stdenv.mkDerivation rec {
-> [...]
->    src = fetchurl {
->      url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
-> -    sha256 = "19xwi7pz35s2nqgldm6r0jl2k0bs36zhbpnmmzc56s1n3bhzgpw8";
-> +    sha256 = "Frd5mex+fyFXqh0Eyh3kojccqBUOBW0klR0MWJZvKoM=";
->    };
->  
-> -  patches = [
-> -    (fetchurl {
-
-Needed to fetch the main src.
+I think I have an idea but I don't know why it's hanging. Can you try setting this?
+```
+systemd.services.systemd-udev-settle.enable = false;
+```
