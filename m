@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: fix wrapper tests and building for darwin on staging-next
-Date: Mon, 21 Dec 2020 17:25:25 +0000
-Message-ID: <107336.c749097383@nixpkgs.nixlore.dev>
-In-Reply-To: <107336@nixpkgs.nixlore.dev>
-References: <107336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: use python3 by default
+Date: Mon, 21 Dec 2020 17:29:36 +0000
+Message-ID: <107119.c749099419@nixpkgs.nixlore.dev>
+In-Reply-To: <107119@nixpkgs.nixlore.dev>
+References: <107119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107336#issuecomment-749097383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107119#issuecomment-749099419
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @NixOS/darwin-maintainers I guess?
+> > PygmenTeX does not work with Python 3.
+> > [#75730 (comment)](https://github.com/NixOS/nixpkgs/pull/75730#issuecomment-566046388)
+> 
+> Perhaps a matter of getting version 0.9 to CTAN
+> https://bitbucket.org/romildo/pygmentex/commits/de3f9f62a3306bc858a819cd16386a94acfcda9a
+> сс @romildo regarding the status of that
+
+I have just submitted version 0.10 to CTAN.
