@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add fab
-Date: Mon, 21 Dec 2020 10:27:44 +0000
-Message-ID: <107315.patch.560dc49bff94@nixpkgs.nixlore.dev>
-In-Reply-To: <107315@nixpkgs.nixlore.dev>
-References: <107315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.0.3.1 -> 7.0.4.2
+Date: Mon, 21 Dec 2020 10:29:00 +0000
+Message-ID: <107300.c748899270@nixpkgs.nixlore.dev>
+In-Reply-To: <107300@nixpkgs.nixlore.dev>
+References: <107300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107315/commits/560dc49bff9409e00cc546d9b38de23b8c144f00
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107300#issuecomment-748899270
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e1b000529485..fe8ba2db8e85 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2905,6 +2905,16 @@
-     githubId = 11909469;
-     name = "Fabian Geiselhart";
-   };
-+  fab = {
-+    email = "mail@fabian-affolter.ch";
-+    name = "Fabian Affolter";
-+    github = "fabaff";
-+    githubId = 116184;
-+    keys = [{
-+      longkeyid = "dsa1024/0xE23CD2DD36A4397F";
-+      fingerprint = "2F6C 930F D3C4 7E38 6AFA  4EB4 E23C D2DD 36A4 397F";
-+    }];
-+  };
-   fabianhauser = {
-     email = "fabian.nixos@fh2.ch";
-     github = "fabianhauser";
+I don't just check the things done boxes without actually doing them.
