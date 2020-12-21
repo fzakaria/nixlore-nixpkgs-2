@@ -1,17 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mathematica: 12.1.1 -> 12.2.0
-Date: Mon, 21 Dec 2020 17:07:38 +0000
-Message-ID: <107309.r556531762@nixpkgs.nixlore.dev>
-In-Reply-To: <107309@nixpkgs.nixlore.dev>
-References: <107309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
+Date: Mon, 21 Dec 2020 17:11:48 +0000
+Message-ID: <107086.c749090881@nixpkgs.nixlore.dev>
+In-Reply-To: <107086@nixpkgs.nixlore.dev>
+References: <107086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107309#pullrequestreview-556531762
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#issuecomment-749090881
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: herberteuler <herberteuler@users.noreply.github.com>
+Tentative PR for the cc-wrapper problems: https://github.com/NixOS/nixpkgs/pull/107336, please review.
