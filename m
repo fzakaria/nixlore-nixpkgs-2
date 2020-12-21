@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
-Date: Mon, 21 Dec 2020 14:42:48 +0000
-Message-ID: <104160.c749008197@nixpkgs.nixlore.dev>
-In-Reply-To: <104160@nixpkgs.nixlore.dev>
-References: <104160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuspell: 4.0.1 -> 4.2.0
+Date: Mon, 21 Dec 2020 15:26:10 +0000
+Message-ID: <104291.c749030830@nixpkgs.nixlore.dev>
+In-Reply-To: <104291@nixpkgs.nixlore.dev>
+References: <104291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#issuecomment-749008197
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104291#issuecomment-749030830
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrapper likely will not work since extensions are usually scripts that will be loaded, not executed as programs, so there is nothing to wrap. And propagation only ensures that packages depending on package that propagates something have the propagated dependencies as if in `buildInputs` (or in case of Python before https://github.com/NixOS/nixpkgs/pull/102613, they will be propagated to wrapper) so that will not help either.
+**Reminder: Please review!**
 
-We need to patch those files with `gjs` paths, see https://github.com/NixOS/nixpkgs/blob/2a058487cb7a50e7650f1657ee0151a19c59ec3b/pkgs/desktops/gnome-3/extensions/drop-down-terminal/default.nix#L16-L21 for an example.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
