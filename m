@@ -1,28 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: init at 0.1.5
-Date: Mon, 21 Dec 2020 09:37:13 +0000
-Message-ID: <103754.c748875404@nixpkgs.nixlore.dev>
-In-Reply-To: <103754@nixpkgs.nixlore.dev>
-References: <103754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upwork: 5.4.7.1 -> 5.4.9.6
+Date: Mon, 21 Dec 2020 17:55:15 +0000
+Message-ID: <104016.c749110886@nixpkgs.nixlore.dev>
+In-Reply-To: <104016@nixpkgs.nixlore.dev>
+References: <104016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103754#issuecomment-748875404
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104016#issuecomment-749110886
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the extra flags to reduce size as requested.
-Results:
-
-```
-before:
-103.4 MB - waypoint
- 45.4 MB - waypoint-entrypoint
-
-after:
- 90.7 MB - waypoint
- 40.3 MB - waypoint-entrypoint
-```
-
-`waypoint init` and `waypoint build` still work on the waypoint-example projects (I tried `docker/static`)
+Who reviewed this?
