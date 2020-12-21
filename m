@@ -1,49 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: 1.18.0 -> 1.19.0
-Date: Mon, 21 Dec 2020 14:22:08 +0000
-Message-ID: <107324.patch.5dda0756790f@nixpkgs.nixlore.dev>
-In-Reply-To: <107324@nixpkgs.nixlore.dev>
-References: <107324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 5.9.0 -> 5.10.0
+Date: Mon, 21 Dec 2020 14:22:57 +0000
+Message-ID: <107319.merged.1608560577@nixpkgs.nixlore.dev>
+In-Reply-To: <107319@nixpkgs.nixlore.dev>
+References: <107319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107324/commits/5dda0756790fd6c218a0b3ae5854e7ebfe2fa5be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107319
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcements:
-- Alpha: https://lists.freedesktop.org/archives/wayland-devel/2020-December/041668.html
-- Beta: https://lists.freedesktop.org/archives/wayland-devel/2021-January/041683.html
-- RC1: https://lists.freedesktop.org/archives/wayland-devel/2021-January/041691.html
-- Final: https://lists.freedesktop.org/archives/wayland-devel/2021-January/041692.html
----
- pkgs/development/libraries/wayland/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 7ec8936267bb..fb7d1972c024 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -28,19 +28,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wayland";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchurl {
-     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0k995rn96xkplrapz5k648j651wc43kq817xk1x8280h16gsfxa6";
-+    sha256 = "05bd2vphyx8qwa1mhsj1zdaiv4m4v94wrlssrn0lad8d601dkk5s";
-   };
- 
-   patches = [
--    # Fix documentation to be reproducible.
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/wayland/wayland/-/commit/e53e0edf0f892670f3e8c5dd527b3bb22335d32d.patch";
--      sha256 = "15sbhi86m9k72lsj56p7zr20ph2b0y4svl639snsbafn2ir1zdb2";
--    })
-     (substituteAll {
-       src = ./0001-add-placeholder-for-nm.patch;
-       nm = "${stdenv.cc.targetPrefix}nm";
+Merged into staging as 21bb0f56c5ad09272aaeb5c311e36ce6076ce647.
