@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add fab
-Date: Mon, 21 Dec 2020 10:27:43 +0000
-Message-ID: <107315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add fab
+Date: Mon, 21 Dec 2020 10:27:44 +0000
+Message-ID: <107315.patch.560dc49bff94@nixpkgs.nixlore.dev>
+In-Reply-To: <107315@nixpkgs.nixlore.dev>
+References: <107315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107315/commits/560dc49bff9409e00cc546d9b38de23b8c144f00
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add myself to the maintainer-list
-
-Related to #107314
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107315
-base-commit: 1de5611574eafb8d1bf307209e69fd13a1e1c553
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e1b000529485..fe8ba2db8e85 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2905,6 +2905,16 @@
+     githubId = 11909469;
+     name = "Fabian Geiselhart";
+   };
++  fab = {
++    email = "mail@fabian-affolter.ch";
++    name = "Fabian Affolter";
++    github = "fabaff";
++    githubId = 116184;
++    keys = [{
++      longkeyid = "dsa1024/0xE23CD2DD36A4397F";
++      fingerprint = "2F6C 930F D3C4 7E38 6AFA  4EB4 E23C D2DD 36A4 397F";
++    }];
++  };
+   fabianhauser = {
+     email = "fabian.nixos@fh2.ch";
+     github = "fabianhauser";
