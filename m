@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glusterfs: 7.6 -> 8.3
-Date: Mon, 21 Dec 2020 09:57:15 +0000
-Message-ID: <107218.merged.1608544635@nixpkgs.nixlore.dev>
-In-Reply-To: <107218@nixpkgs.nixlore.dev>
-References: <107218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libschrift: init at 0.9.1
+Date: Mon, 21 Dec 2020 09:57:36 +0000
+Message-ID: <107285.c748884683@nixpkgs.nixlore.dev>
+In-Reply-To: <107285@nixpkgs.nixlore.dev>
+References: <107285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107218
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107285#issuecomment-748884683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dc6f850b3b4ad7ad0e6dc15dec3cc4d9e9e7ee7.
+Result of `nixpkgs-review pr 107285` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libschrift
