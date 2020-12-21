@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "plredmond" <plredmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapyaudio: init at 0.1.1
-Date: Mon, 21 Dec 2020 07:39:01 +0000
-Message-ID: <107288.merged.1608536341@nixpkgs.nixlore.dev>
-In-Reply-To: <107288@nixpkgs.nixlore.dev>
-References: <107288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minecraft-server: add ops (operators) option
+Date: Mon, 21 Dec 2020 07:42:24 +0000
+Message-ID: <107308.c748820572@nixpkgs.nixlore.dev>
+In-Reply-To: <107308@nixpkgs.nixlore.dev>
+References: <107308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107308#issuecomment-748820572
+X-GitHub-Login: plredmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 832ae4311a44ddfee300d54e17268f448b8ea8ea.
+Perhaps @costrouc is an appropriate reviewer, based on maintainership.
