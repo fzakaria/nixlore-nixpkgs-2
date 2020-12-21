@@ -1,31 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cling: fix on darwin
-Date: Mon, 21 Dec 2020 18:09:25 +0000
-Message-ID: <107337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cling: fix libc include path for non-glibc
+Date: Mon, 21 Dec 2020 18:09:26 +0000
+Message-ID: <107337.patch.9521efa60756@nixpkgs.nixlore.dev>
+In-Reply-To: <107337@nixpkgs.nixlore.dev>
+References: <107337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107337/commits/9521efa607568af7f81e77a0467d0169ceddf5c2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107337
-base-commit: e49c1a0027eb1d41cbc74f15f5a3295c62d4d040
+ pkgs/development/interpreters/cling/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
+index 68819fa7ab06..c22ad3f4cb0f 100644
+--- a/pkgs/development/interpreters/cling/default.nix
++++ b/pkgs/development/interpreters/cling/default.nix
+@@ -73,7 +73,7 @@ let
+   flags = [
+     "-nostdinc"
+     "-nostdinc++"
+-    "-isystem" "${glibc.dev}/include"
++    "-isystem" "${stdenv.lib.getDev stdenv.cc.libc}/include"
+     "-I" "${unwrapped}/include"
+     "-I" "${unwrapped}/lib/clang/5.0.2/include"
+   ];
