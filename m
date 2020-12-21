@@ -1,35 +1,39 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netdata: 1.26.0 -> 1.28.0
-Date: Mon, 21 Dec 2020 03:20:04 +0000
-Message-ID: <107306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netdata: go.d.plugin: 0.25.0 -> 0.26.2
+Date: Mon, 21 Dec 2020 03:20:05 +0000
+Message-ID: <107306.patch.def31099feb0@nixpkgs.nixlore.dev>
+In-Reply-To: <107306@nixpkgs.nixlore.dev>
+References: <107306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107306/commits/def31099feb09f0301b32f7c1a4d423722f3925c
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating the software and thus be able to make progress on #92782
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) <- they were already failing on the previous version and I can't figure out why :/
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @lethalman
-
+Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107306
-base-commit: 5306274c0e56fe20ecd0de730297a25f6243ed2b
+ pkgs/tools/system/netdata/go.d.plugin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
+index 3cf3a1b116bf..3b97747f8793 100644
+--- a/pkgs/tools/system/netdata/go.d.plugin.nix
++++ b/pkgs/tools/system/netdata/go.d.plugin.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "netdata-go.d.plugin";
+-  version = "0.25.0";
++  version = "0.26.2";
+ 
+   src = fetchFromGitHub {
+     owner = "netdata";
+     repo = "go.d.plugin";
+     rev = "v${version}";
+-    sha256 = "0cp1asw10a8ndndzq8r57mncrm8521aw3x081vrlfqvhp6qahr3j";
++    sha256 = "1jy5pc1ihyrg6sqyw0d48bsqa7kr7kqz10k3845g958vgfmfig59";
+   };
+ 
+   vendorSha256 = "16b6i9cpk8j7292qgjvida70rg7nixi6g94wayzikx01vmdbis5r";
