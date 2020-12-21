@@ -1,23 +1,19 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Mon, 21 Dec 2020 17:07:18 +0000
-Message-ID: <89793.rc546823855@nixpkgs.nixlore.dev>
-In-Reply-To: <89793.rc523732626@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev> <89793.rc523732626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: add python dependency
+Date: Mon, 21 Dec 2020 17:08:22 +0000
+Message-ID: <89778.c749089196@nixpkgs.nixlore.dev>
+In-Reply-To: <89778@nixpkgs.nixlore.dev>
+References: <89778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#discussion_r546823855
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89778#issuecomment-749089196
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-> @@ -32,7 +32,7 @@ if isPyPy then null else buildPythonPackage rec {
->    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang
->      "-Wno-unused-command-line-argument -Wno-unreachable-code";
->  
-> -  doCheck = !stdenv.hostPlatform.isMusl && !stdenv.isDarwin; # TODO: Investigate
-> +  doCheck = false; #!stdenv.hostPlatform.isMusl && !stdenv.isDarwin; # TODO: Investigate
+Result of `nixpkgs-review pr 89778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I fixed the tests on 3.7 and 3.8 by backporting a fix of ctypes.util.find_library.
+  1 package built:
+
+- SPAdes
