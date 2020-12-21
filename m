@@ -1,36 +1,24 @@
-From: "schvabodka-man" <schvabodka-man@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mesa 20.3.1
-Date: Mon, 21 Dec 2020 19:07:18 +0000
-Message-ID: <107339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unused: init at 0.2.1
+Date: Mon, 21 Dec 2020 19:22:25 +0000
+Message-ID: <107077.rc546886361@nixpkgs.nixlore.dev>
+In-Reply-To: <107077.rc546377709@nixpkgs.nixlore.dev>
+References: <107077@nixpkgs.nixlore.dev> <107077.rc546377709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107339
-X-GitHub-Login: schvabodka-man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077#discussion_r546886361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5222,6 +5222,10 @@
+>      githubId = 10626;
+>      name = "Andreas Wagner";
+>    };
+> +  lrworth = {
+> +    email = "luke@worth.id.au";
+> +    name = "Luke Worth";
 
-There are currently new mesa version. It would be nice to see it in nixos unstable
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: mesa
-
-current version: 20.2.4
-desired version: 20.3.1
-
-###### Notify maintainers
-
-maintainers: @primeos
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107339
+Adding new packages without maintainer is a merge blocker.
