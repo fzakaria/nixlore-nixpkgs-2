@@ -1,34 +1,100 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 28.16.0 -> 28.17.0
-Date: Mon, 21 Dec 2020 15:50:48 +0000
-Message-ID: <107329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 28.16.0 -> 28.17.0
+Date: Mon, 21 Dec 2020 15:50:49 +0000
+Message-ID: <107329.patch.4fb85359062c@nixpkgs.nixlore.dev>
+In-Reply-To: <107329@nixpkgs.nixlore.dev>
+References: <107329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107329/commits/4fb85359062c50e00ecab59411f5993557df00b1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> Security issues addressed: CVE-2020-26978 and CVE-2020-35112.
-> Unified XUL Platform Mozilla Security Patch Summary: 2 fixed, 1 deferred to the next release, 16 not applicable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107329
-base-commit: b9140da9e2a8e3a5b9eae87700f6c6ba058f05ab
+ .../networking/browsers/palemoon/default.nix  | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 5d299f3349ed..56acb453a80c 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, writeScript, desktop-file-utils
+-, pkgconfig, autoconf213, alsaLib, bzip2, cairo
+-, dbus, dbus-glib, ffmpeg_3, file, fontconfig, freetype
++, pkg-config, autoconf213, alsaLib, bzip2, cairo
++, dbus, dbus-glib, ffmpeg, file, fontconfig, freetype
+ , gnome2, gnum4, gtk2, hunspell, libevent, libjpeg
+ , libnotify, libstartup_notification, wrapGAppsHook
+ , libGLU, libGL, perl, python2, libpulseaudio
+@@ -11,19 +11,19 @@
+ 
+ let
+ 
+-  libPath = lib.makeLibraryPath [ ffmpeg_3 libpulseaudio ];
++  libPath = lib.makeLibraryPath [ ffmpeg libpulseaudio ];
+   gtkVersion = if withGTK3 then "3" else "2";
+ 
+ in stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "28.16.0";
++  version = "28.17.0";
+ 
+   src = fetchFromGitHub {
+     githubBase = "repo.palemoon.org";
+     owner = "MoonchildProductions";
+     repo = "Pale-Moon";
+     rev = "${version}_Release";
+-    sha256 = "1svwbiar7c38c8xfw249mwnvayqq5868nkks7cbv9nyf2m9yap56";
++    sha256 = "0478xn5skpls91hkraykc308hppdc8vj9xbgvlm5wkv0y4dp7h5x";
+     fetchSubmodules = true;
+   };
+ 
+@@ -43,11 +43,11 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    desktop-file-utils file gnum4 perl pkgconfig python2 wget which wrapGAppsHook
++    desktop-file-utils file gnum4 perl pkg-config python2 wget which wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    alsaLib bzip2 cairo dbus dbus-glib ffmpeg_3 fontconfig freetype
++    alsaLib bzip2 cairo dbus dbus-glib ffmpeg fontconfig freetype
+     gnome2.GConf gtk2 hunspell libevent libjpeg libnotify
+     libstartup_notification libGLU libGL
+     libpulseaudio unzip yasm zip zlib
+@@ -61,7 +61,7 @@ in stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   configurePhase = ''
+-    export MOZCONFIG=$(pwd)/mozconfig
++    export MOZCONFIG=$PWD/mozconfig
+     export MOZ_NOSPAM=1
+ 
+     # Keep this similar to the official .mozconfig file,
+@@ -114,18 +114,18 @@ in stdenv.mkDerivation rec {
+     '
+   '';
+ 
+-  buildPhase = "$src/mach build";
++  buildPhase = "./mach build";
+ 
+   installPhase = ''
+-    $src/mach install
++    ./mach install
+ 
+     desktop-file-install --dir=$out/share/applications \
+-      $src/palemoon/branding/official/palemoon.desktop
++      ./palemoon/branding/official/palemoon.desktop
+ 
+     for iconname in default{16,22,24,32,48,256} mozicon128; do
+       n=''${iconname//[^0-9]/}
+       size=$n"x"$n
+-      install -Dm644 $src/palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
++      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
+     done
+   '';
+ 
