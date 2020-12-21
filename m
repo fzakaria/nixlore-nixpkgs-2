@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] anki-bin: init at 2.1.36
-Date: Mon, 21 Dec 2020 05:33:26 +0000
-Message-ID: <106638.rc546516988@nixpkgs.nixlore.dev>
-In-Reply-To: <106638.patch.847b317a95f1@nixpkgs.nixlore.dev>
-References: <106638@nixpkgs.nixlore.dev> <106638.patch.847b317a95f1@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2020 05:45:48 +0000
+Message-ID: <106638.rc546519817@nixpkgs.nixlore.dev>
+In-Reply-To: <106638.rc546516988@nixpkgs.nixlore.dev>
+References: <106638@nixpkgs.nixlore.dev> <106638.rc546516988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#discussion_r546516988
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#discussion_r546519817
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-```suggestion
-  meta = with stdenv.lib; {
-```
-is a bit more common
+Is there any benefit to that?
