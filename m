@@ -1,36 +1,59 @@
 From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cc-wrapper: useGccForLibs for libcxx == null
-Date: Mon, 21 Dec 2020 16:50:16 +0000
-Message-ID: <107336.patch.708cb80df84d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fixup! cc-wrapper: disable dynamic linker for darwin
+Date: Mon, 21 Dec 2020 16:50:17 +0000
+Message-ID: <107336.patch.7b4f7dacbdc9@nixpkgs.nixlore.dev>
 In-Reply-To: <107336@nixpkgs.nixlore.dev>
 References: <107336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107336/commits/708cb80df84d78492377fc2346c9813a01e83209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107336/commits/7b4f7dacbdc9d064ad0e0744109ac6e2bb087862
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since commit 11302dc1cff7 ("clang, cc-wrapper: Move `--gcc-toolchain`
-logic into CC wrapper") --gcc-toolchain was only passed i useGccForLibs
-is true. However useGccForLibs is disabled if libcxx is null, which
-results in the libcxxStdenv failing, since the linker can't find libgcc
-while linking. Remove the condition check for libcxx == null, to let the
-wrapper tests pass again.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 10 ++++++----
+ pkgs/stdenv/darwin/default.nix              |  1 +
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 9bde058c12dc..aad5c0ada8b5 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -62,7 +62,6 @@ let
-     else "";
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 2ff8bb9d2f0e..42472f16f129 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -30,10 +30,6 @@ cppInclude=1
+ cInclude=1
+ setDynamicLinker=1
  
-   useGccForLibs = isClang
--    && libcxx == null
-     && !(stdenv.targetPlatform.useLLVM or false)
-     && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
-     && gccForLibs != null;
+-if [[ "@isdarwin@" = "1" ]]; then
+-    setDynamicLinker=0
+-fi
+-
+ expandResponseParams "$@"
+ declare -i n=0
+ nParams=${#params[@]}
+@@ -150,6 +146,12 @@ extraBefore=(${hardeningCFlags[@]+"${hardeningCFlags[@]}"} $NIX_CFLAGS_COMPILE_B
+ 
+ if [ "$dontLink" != 1 ]; then
+ 
++    # Disable the -dynamic-linker flag if NIX_DYNAMIC_LINKER is the special darwin
++    # value. -dynamic-linker is not supported on darwin systems.
++    if [[ "$NIX_DYNAMIC_LINKER_@suffixSalt@" = "darwin" ]]; then
++        setDynamicLinker=0
++    fi
++
+     # Add the flags that should only be passed to the compiler when
+     # linking.
+     extraAfter+=($NIX_CFLAGS_LINK_@suffixSalt@)
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index f07b1ee73b87..dd551fd3d485 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -36,6 +36,7 @@ in rec {
+     export NIX_ENFORCE_NO_NATIVE=''${NIX_ENFORCE_NO_NATIVE-1}
+     export NIX_ENFORCE_PURITY=''${NIX_ENFORCE_PURITY-1}
+     export NIX_IGNORE_LD_THROUGH_GCC=1
++    export NIX_DYNAMIC_LINKER="darwin"
+     unset SDKROOT
+ 
+     export MACOSX_DEPLOYMENT_TARGET=${macosVersionMin}
