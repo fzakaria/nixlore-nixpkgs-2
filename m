@@ -1,31 +1,24 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cling: fix libc include path for non-glibc
-Date: Mon, 21 Dec 2020 18:09:26 +0000
-Message-ID: <107337.patch.9521efa60756@nixpkgs.nixlore.dev>
-In-Reply-To: <107337@nixpkgs.nixlore.dev>
-References: <107337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unused: init at 0.2.1
+Date: Mon, 21 Dec 2020 18:12:28 +0000
+Message-ID: <107077.rc546854779@nixpkgs.nixlore.dev>
+In-Reply-To: <107077.rc546377709@nixpkgs.nixlore.dev>
+References: <107077@nixpkgs.nixlore.dev> <107077.rc546377709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107337/commits/9521efa607568af7f81e77a0467d0169ceddf5c2
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077#discussion_r546854779
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/cling/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5222,6 +5222,10 @@
+>      githubId = 10626;
+>      name = "Andreas Wagner";
+>    };
+> +  lrworth = {
+> +    email = "luke@worth.id.au";
+> +    name = "Luke Worth";
 
-diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-index 68819fa7ab06..c22ad3f4cb0f 100644
---- a/pkgs/development/interpreters/cling/default.nix
-+++ b/pkgs/development/interpreters/cling/default.nix
-@@ -73,7 +73,7 @@ let
-   flags = [
-     "-nostdinc"
-     "-nostdinc++"
--    "-isystem" "${glibc.dev}/include"
-+    "-isystem" "${stdenv.lib.getDev stdenv.cc.libc}/include"
-     "-I" "${unwrapped}/include"
-     "-I" "${unwrapped}/lib/clang/5.0.2/include"
-   ];
+In the interest of having this merged, I've removed myself as a maintainer.
