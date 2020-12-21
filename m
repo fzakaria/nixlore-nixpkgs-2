@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.14.0 -> 0.15.0
-Date: Mon, 21 Dec 2020 09:52:48 +0000
-Message-ID: <107311.c748882412@nixpkgs.nixlore.dev>
-In-Reply-To: <107311@nixpkgs.nixlore.dev>
-References: <107311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 7.6 -> 8.3
+Date: Mon, 21 Dec 2020 09:57:15 +0000
+Message-ID: <107218.merged.1608544635@nixpkgs.nixlore.dev>
+In-Reply-To: <107218@nixpkgs.nixlore.dev>
+References: <107218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107311#issuecomment-748882412
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107218
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- trivy
+Merged into master as 7dc6f850b3b4ad7ad0e6dc15dec3cc4d9e9e7ee7.
