@@ -1,58 +1,35 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notion: 4.0.1 -> 4.0.2
-Date: Mon, 21 Dec 2020 14:39:31 +0000
-Message-ID: <107325.patch.e8488ab54538@nixpkgs.nixlore.dev>
-In-Reply-To: <107325@nixpkgs.nixlore.dev>
-References: <107325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc/profiles/hardening: update User Namespaces info
+Date: Mon, 21 Dec 2020 14:42:34 +0000
+Message-ID: <107326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107325/commits/e8488ab545383da8e189ccaddc33c6d9ef5a5ef1
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107326
+X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's New
+See commit ad9bfe2254e6205f94baa9c988063b0737911a23, which re-enabled the security.allowUserNamespaces feature, but only for the root user.
 
-The highlight of this release is fixing the long-standing issue
-where Firefox popups would sometimes show up in the wrong place
-on multi-monitor setups (https://github.com/raboof/notion/issue/59),
-thanks to great detective work by @florolf . Thanks!
+Note: This is a quick sketch I made on GitHub, I might clean it up a bit later.
 
-* Initial implementation of _NET_FRAME_EXTENTS (https://github.com/raboof/notion/pull/303) @florolf/@raboof
-* Fix potential livelock in do_timer_set (https://github.com/raboof/notion/pull/302) @dnr
+###### Motivation for this change
 
-Docs
+###### Things done
 
-* Add more docs to cfg_notion.lua (https://github.com/raboof/notion/pull/283) @raboof
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Under the hood
-
-* Trigger release drafter from github actions (https://github.com/raboof/notion/pull/304) @raboof
-* Remove some colorful language (https://github.com/raboof/notion/pull/296) @raboof
-
-https://github.com/raboof/notion/releases/tag/4.0.2
 ---
- pkgs/applications/window-managers/notion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
-index 494bb9ff1b71..a00462e81113 100644
---- a/pkgs/applications/window-managers/notion/default.nix
-+++ b/pkgs/applications/window-managers/notion/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "notion";
--  version = "4.0.1";
-+  version = "4.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "raboof";
-     repo = pname;
-     rev = version;
--    sha256 = "1s0fyacygvc9iz7b9v3b2cmzzqc02nh4g1p9bfcxbg254iscd502";
-+    sha256 = "14swd0yqci8lxn259fkd9w92bgyf4rmjwgvgyqp78wlfix6ai4mv";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper groff ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/107326
+base-commit: 2a058487cb7a50e7650f1657ee0151a19c59ec3b
