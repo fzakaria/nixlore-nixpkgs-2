@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SPAdes: add python dependency
-Date: Sun, 20 Dec 2020 21:36:34 +0000
-Message-ID: <89778.c748674070@nixpkgs.nixlore.dev>
-In-Reply-To: <89778@nixpkgs.nixlore.dev>
-References: <89778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
+Date: Mon, 21 Dec 2020 02:10:29 +0000
+Message-ID: <89793.c748717680@nixpkgs.nixlore.dev>
+In-Reply-To: <89793@nixpkgs.nixlore.dev>
+References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89778#issuecomment-748674070
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-748717680
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed to python 3, rebased against current master, and verified functional.
+I can help test this, but it should be updated to binutils 2.35.1.
