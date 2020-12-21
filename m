@@ -1,33 +1,45 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-lnd-exporter: unstable-2020-01-09 -> unstable-2020-12-04
-Date: Mon, 21 Dec 2020 20:01:45 +0000
-Message-ID: <107343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-lnd-exporter: unstable-2020-01-09 -> unstable-2020-12-04
+Date: Mon, 21 Dec 2020 20:01:46 +0000
+Message-ID: <107343.patch.31e7bbc902d0@nixpkgs.nixlore.dev>
+In-Reply-To: <107343@nixpkgs.nixlore.dev>
+References: <107343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107343/commits/31e7bbc902d0c04daba4e4ef51f0bc7b3e41dd7d
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-More recent software version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107343
-base-commit: a5a819e059ae7db805e0a5cc038bb6510be099ad
+ pkgs/servers/monitoring/prometheus/lnd-exporter.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/lnd-exporter.nix b/pkgs/servers/monitoring/prometheus/lnd-exporter.nix
+index 9499f70e71bd..cdece1212433 100644
+--- a/pkgs/servers/monitoring/prometheus/lnd-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/lnd-exporter.nix
+@@ -1,17 +1,17 @@
+ { stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+ buildGoModule rec {
+-  pname = "lndmon-unstable";
+-  version = "2020-01-09";
++  pname = "lndmon";
++  version = "unstable-2020-12-04";
+ 
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "lndmon";
+-    sha256 = "0d4z8yv2459wsi4c91qs5an13acn73fd8s321xya5vxxiyf51q24";
+-    rev = "2c7c5ce0fcb4e7eef4df60efe8a644587a309f6c";
++    sha256 = "0q72jbkhw1vpwxd0r80l1v4ab71sakc315plfqbijy7al9ywq5nl";
++    rev = "f07d574320dd1a6a428fecd47f3a5bb46a0fc4d1";
+   };
+ 
+-  vendorSha256 = "083h2ksnqmcr48958r5pag9a28xvljpc3prip6wn70ifp2wpjpin";
++  vendorSha256 = "06if387b9m02ciqgcissih1x06l33djp87vgspwzz589f77vczk8";
+ 
+   doCheck = false;
+ 
