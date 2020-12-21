@@ -1,21 +1,19 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethminer: fix broken package by switching to clang
-Date: Mon, 21 Dec 2020 04:22:44 +0000
-Message-ID: <107239.c748748657@nixpkgs.nixlore.dev>
-In-Reply-To: <107239@nixpkgs.nixlore.dev>
-References: <107239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems
+Date: Mon, 21 Dec 2020 05:22:18 +0000
+Message-ID: <107275.r556135316@nixpkgs.nixlore.dev>
+In-Reply-To: <107275@nixpkgs.nixlore.dev>
+References: <107275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107239#issuecomment-748748657
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107275#pullrequestreview-556135316
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM
-> 
-> Result of nixpkgs-review pr 107239 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 
-> 1 package built:
+Approved.
 
-Thanks for the review!
+LGTM. This seems like the most reasonable place to put this, given the choices here: https://github.com/NixOS/nixpkgs/issues/107255#issuecomment-748618588
+
+Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
