@@ -1,46 +1,32 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 7.3.0 -> 7.3.1
-Date: Mon, 21 Dec 2020 16:32:34 +0000
-Message-ID: <107332.patch.c3f3eaad4478@nixpkgs.nixlore.dev>
-In-Reply-To: <107332@nixpkgs.nixlore.dev>
-References: <107332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bloop: fix darwin output sha
+Date: Mon, 21 Dec 2020 16:37:54 +0000
+Message-ID: <107333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107332/commits/c3f3eaad4478d2f2e980ef8ed4d5b8f475a4afc8
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107333
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix incorrect sha for darwin version of bloop 1.4.6. (cf #106286, cc @kubukoz)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 4e928ff34f06..a41ee209a0be 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbeaver-ce";
--  version = "7.3.0";
-+  version = "7.3.1";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,10 +30,13 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "sha256-JhEF2/97vo2FgzpCFkuc31aLl9qjKHV8RYXO5oBU1no=";
-+    sha256 = "sha256-4UVC5lBoGsW99L6AgM+1Rs07LCrvp2qVevBrooTbee4=";
-   };
- 
-   installPhase = ''
-+    # remove bundled jre
-+    rm -rf jre
-+
-     mkdir -p $out/
-     cp -r . $out/dbeaver
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107333
+base-commit: 5ba85d6b34736da4ee3caba8e89c596f17e14a83
