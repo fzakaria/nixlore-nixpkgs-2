@@ -1,35 +1,32 @@
-From: "laikq" <55911173+laikq@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/profiles/hardening: update User Namespaces info
-Date: Mon, 21 Dec 2020 14:42:35 +0000
-Message-ID: <107326.patch.92bde4cf4891@nixpkgs.nixlore.dev>
-In-Reply-To: <107326@nixpkgs.nixlore.dev>
-References: <107326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.19.2 -> 0.19.3
+Date: Mon, 21 Dec 2020 14:53:56 +0000
+Message-ID: <107327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107326/commits/92bde4cf489163b2fa618d34ba83846bd55ae75e
-X-GitHub-Login: laikq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107327
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit ad9bfe2254e6205f94baa9c988063b0737911a23, which re-enabled the security.allowUserNamespaces feature, but only for the root user.
----
- nixos/doc/manual/configuration/profiles/hardened.xml | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/kovidgoyal/kitty/releases/tag/v0.19.3
 
-diff --git a/nixos/doc/manual/configuration/profiles/hardened.xml b/nixos/doc/manual/configuration/profiles/hardened.xml
-index dc83fc837e2a..fbee799f4901 100644
---- a/nixos/doc/manual/configuration/profiles/hardened.xml
-+++ b/nixos/doc/manual/configuration/profiles/hardened.xml
-@@ -14,9 +14,8 @@
-   This includes a hardened kernel, and limiting the system information
-   available to processes through the <filename>/sys</filename> and
-   <filename>/proc</filename> filesystems. It also disables the User Namespaces
--  feature of the kernel, which stops Nix from being able to build anything
--  (this particular setting can be overriden via
--  <xref linkend="opt-security.allowUserNamespaces"/>). See the
-+  feature of the kernel for non-root users, which means you need to be root to
-+  build anything. See the
-   <literal
-    xlink:href="https://github.com/nixos/nixpkgs/tree/master/nixos/modules/profiles/hardened.nix">
-   profile source</literal> for further detail on which settings are altered.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107327
+base-commit: 2a058487cb7a50e7650f1657ee0151a19c59ec3b
