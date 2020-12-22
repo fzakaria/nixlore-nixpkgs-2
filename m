@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 logout button doesn't show
-Date: Sat, 19 Dec 2020 04:28:59 +0000
-Message-ID: <100108.c748417296@nixpkgs.nixlore.dev>
-In-Reply-To: <100108@nixpkgs.nixlore.dev>
-References: <100108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Tue, 22 Dec 2020 19:49:19 +0000
+Message-ID: <100057.c749743855@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100108#issuecomment-748417296
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-749743855
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Adding `KWIN_FORCE_OWN_QPA=1` and increasing limit (0004-start_kdeinit-environ-hard-limit.patch) to `1<<20` makes `startplasma_wayland` work for me
 
-https://discourse.nixos.org/t/my-gnome-experience-under-nixos/10550/4
+See #107472 #107476
