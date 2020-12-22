@@ -1,15 +1,41 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.greenclip: don't mark as broken
-Date: Tue, 22 Dec 2020 11:38:47 +0000
-Message-ID: <107380.c749498321@nixpkgs.nixlore.dev>
-In-Reply-To: <107380@nixpkgs.nixlore.dev>
-References: <107380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.apecs-physics: fix build on darwin
+Date: Tue, 22 Dec 2020 11:54:11 +0000
+Message-ID: <107395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107380#issuecomment-749498321
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107395
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh yes it's going to be picked up, I was just mentioning in case you want it to be reflected in your repo immediately, like it is the case for python/lua/vim. Haskell is a different beast for some reason.
+###### Motivation for this change
+
+apecs-physics was broken by glibc 2.32 which removed sys/sysctl.h. Since
+sysctl is only used on macOS in the offending source file, we patch it
+to only include the header on macOS, fixing the build on linux.
+
+Resolves #107358.
+
+Testing this fix on darwin may be a good idea.
+
+apecs-stm is broken for an unrelated reason, it seems.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107395
+base-commit: c4db269cfd5778a54117d45fad1fb33c6a70aa44
