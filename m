@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvimpager: init at 0.9
-Date: Tue, 22 Dec 2020 09:11:03 +0000
-Message-ID: <107057.merged.1608628263@nixpkgs.nixlore.dev>
-In-Reply-To: <107057@nixpkgs.nixlore.dev>
-References: <107057@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] 3-minute delay at boot waiting for wpa_supplicant to restart; may also result in failure to configure the wireless interface
+Date: Tue, 22 Dec 2020 09:13:34 +0000
+Message-ID: <107341.c749436536@nixpkgs.nixlore.dev>
+In-Reply-To: <107341@nixpkgs.nixlore.dev>
+References: <107341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107057
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107341#issuecomment-749436536
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d0c6c645cfe8410cf7bee5b175906b481dd64c3.
+It's not related to wpa_supplicant in particular. It looks like having any service waiting for udev-settle will hang a `systemctl restart` indefinitely.
