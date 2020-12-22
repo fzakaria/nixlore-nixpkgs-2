@@ -1,23 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-utils: fix for python2.7
-Date: Tue, 22 Dec 2020 17:56:58 +0000
-Message-ID: <107415.c749690049@nixpkgs.nixlore.dev>
-In-Reply-To: <107415@nixpkgs.nixlore.dev>
-References: <107415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MediaElch: init at 2.8.2
+Date: Tue, 22 Dec 2020 17:58:50 +0000
+Message-ID: <107270.c749690825@nixpkgs.nixlore.dev>
+In-Reply-To: <107270@nixpkgs.nixlore.dev>
+References: <107270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107415#issuecomment-749690049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107270#issuecomment-749690825
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I build python-utils on master I get the following:
+Result of `nixpkgs-review pr 107270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ nix-build -A python27Packages.python-utils
-error: pytest-flakes-4.0.3 not supported for interpreter python2.7
-(use '--show-trace' to show detailed location information)
-```
+  1 package built:
 
-We might want to drop python 2.7 completely.
+- mediaelch
