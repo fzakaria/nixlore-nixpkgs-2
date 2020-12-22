@@ -1,15 +1,15 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "joshuaclayton" <joshuaclayton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] telegram-desktop crashes on startup on wayland (GNOME)
-Date: Tue, 22 Dec 2020 13:57:54 +0000
-Message-ID: <107367.c749552702@nixpkgs.nixlore.dev>
-In-Reply-To: <107367@nixpkgs.nixlore.dev>
-References: <107367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unused: init at 0.2.1
+Date: Tue, 22 Dec 2020 13:59:54 +0000
+Message-ID: <107077.c749553599@nixpkgs.nixlore.dev>
+In-Reply-To: <107077@nixpkgs.nixlore.dev>
+References: <107077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107367#issuecomment-749552702
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107077#issuecomment-749553599
+X-GitHub-Login: joshuaclayton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be https://github.com/telegramdesktop/tdesktop/issues/8506
+@lrworth @grahamc @endgame @SuperSandro2000 thanks for helping get this merged!
