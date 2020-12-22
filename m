@@ -1,19 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 3.0.3 -> 3.0.4
-Date: Tue, 22 Dec 2020 13:49:51 +0000
-Message-ID: <107397.c749549165@nixpkgs.nixlore.dev>
-In-Reply-To: <107397@nixpkgs.nixlore.dev>
-References: <107397@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] telegram-desktop crashes on startup on wayland (GNOME)
+Date: Tue, 22 Dec 2020 13:53:28 +0000
+Message-ID: <107367.c749550667@nixpkgs.nixlore.dev>
+In-Reply-To: <107367@nixpkgs.nixlore.dev>
+References: <107367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107397#issuecomment-749549165
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107367#issuecomment-749550667
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107397` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- htop
+Well, this used to work on 20.09 - something was updated and introduced this regression.
