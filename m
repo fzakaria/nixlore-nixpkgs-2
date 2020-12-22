@@ -1,35 +1,30 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.greenclip: don't mark as broken
-Date: Tue, 22 Dec 2020 08:29:02 +0000
-Message-ID: <107380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.greenclip: don't mark as broken
+Date: Tue, 22 Dec 2020 08:29:03 +0000
+Message-ID: <107380.patch.94616e722fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <107380@nixpkgs.nixlore.dev>
+References: <107380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107380/commits/94616e722fe6c6f098d6e78cff62efe8ea6b074e
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package builds fine.
-
-###### Things done
-```
-$ NIXPKGS_ALLOW_BROKEN=1 nix-build -A haskellPackages.greenclip
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107380
-base-commit: 020e1e295a5868010ca2c456a246c8ce182eb80c
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fdc8651728e7..332813089df7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5698,7 +5698,6 @@ broken-packages:
+   - gray-code
+   - greencard
+   - greencard-lib
+-  - greenclip
+   - greg-client
+   - gremlin-haskell
+   - Grempa
