@@ -1,15 +1,16 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] php: build from github source
-Date: Tue, 15 Dec 2020 08:26:23 +0000
-Message-ID: <89329.c745133767@nixpkgs.nixlore.dev>
-In-Reply-To: <89329@nixpkgs.nixlore.dev>
-References: <89329@nixpkgs.nixlore.dev>
+Subject: Re: Pulseaudio bluetooth audio device profile always set to the highest priority profile after reconnect
+Date: Tue, 22 Dec 2020 12:44:39 +0000
+Message-ID: <89410.c749522505@nixpkgs.nixlore.dev>
+In-Reply-To: <89410@nixpkgs.nixlore.dev>
+References: <89410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89329#issuecomment-745133767
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89410#issuecomment-749522505
+X-GitHub-Login: Dehumanizer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/php
+The issue still persists in NixOS 20.09
+I'd be really glad if it would be solved...
