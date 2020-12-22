@@ -1,33 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-utils: fix for python2.7
-Date: Tue, 22 Dec 2020 16:58:48 +0000
-Message-ID: <107415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-utils: fix for python2.7
+Date: Tue, 22 Dec 2020 16:58:49 +0000
+Message-ID: <107415.patch.0a255247c574@nixpkgs.nixlore.dev>
+In-Reply-To: <107415@nixpkgs.nixlore.dev>
+References: <107415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107415/commits/0a255247c574889bd437ebbe9664ee933dbe995b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pytest-flakes is not available for python2.7 so we disable tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107415
-base-commit: 39fe2fc4dc46fbc030c8b4e39da8a6afba4d4823
+ pkgs/development/python-modules/python-utils/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
+index 60160d270b75..13565f672f09 100644
+--- a/pkgs/development/python-modules/python-utils/default.nix
++++ b/pkgs/development/python-modules/python-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pytestrunner, pytestcov, pytest-flakes, sphinx, six }:
++{ lib, pythonAtLeast, buildPythonPackage, fetchPypi, pytestCheckHook, pytestrunner, pytestcov, pytest-flakes, sphinx, six }:
+ 
+ buildPythonPackage rec {
+   pname = "python-utils";
+@@ -15,6 +15,7 @@ buildPythonPackage rec {
+     substituteInPlace pytest.ini --replace "--pep8" ""
+   '';
+ 
++  doCheck = pythonAtLeast "3.5";
+   checkInputs = [ pytestCheckHook pytestrunner pytestcov pytest-flakes sphinx ];
+ 
+   propagatedBuildInputs = [ six ];
