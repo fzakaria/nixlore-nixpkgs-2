@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
-Date: Tue, 22 Dec 2020 09:13:14 +0000
-Message-ID: <106454.c749436374@nixpkgs.nixlore.dev>
-In-Reply-To: <106454@nixpkgs.nixlore.dev>
-References: <106454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Merge ungoogled-chromium back into the chromium expressions
+Date: Tue, 22 Dec 2020 12:39:41 +0000
+Message-ID: <106475.c749520770@nixpkgs.nixlore.dev>
+In-Reply-To: <106475@nixpkgs.nixlore.dev>
+References: <106475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#issuecomment-749436374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106475#issuecomment-749520770
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106454` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nomad_1_0
+@r3v2d0g could you please test if 86ff1e45cece6f001cf0971559cdec6d25bb9db7 works as expected (I only verified that it builds)?
