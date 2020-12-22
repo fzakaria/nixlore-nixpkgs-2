@@ -1,43 +1,68 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] crystal: make things work again when using shards to build
-Date: Tue, 22 Dec 2020 04:19:20 +0000
-Message-ID: <107369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] shards: minor cleanups
+Date: Tue, 22 Dec 2020 04:19:21 +0000
+Message-ID: <107369.patch.972fd05c55bc@nixpkgs.nixlore.dev>
+In-Reply-To: <107369@nixpkgs.nixlore.dev>
+References: <107369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107369/commits/972fd05c55bc3de1d906d5fea5a0f5ee91876d64
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Shards 0.12 introduced a new lock file format as well as requiring a .shards.info file in the lib/ directory when building.
-
-So this does a few things:
-
-1. lib/ is no longer a symlink to the store as we need to be able to write to it
-2. .shards.info is put where it belongs
-3. crystal2nix has support for the new lock file format (still retaining backwards compatibilty with v1)
-4. crystal2nix moves out of tree and into it's own repository (this should move to nix-community)
-5. updates lucky-cli as an example application that works with the new shards format (this was really the reason for fixing all this stuff up in the first place...)
-
-Cc: @manveru - I stole your `crystal2nix` code - let me know if you have any issues with leaving it under the MIT license.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107369
-base-commit: af5b6f9ffdb8fd89776b110cfcd145932a2a8439
+ .../tools/build-managers/shards/default.nix   | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/shards/default.nix b/pkgs/development/tools/build-managers/shards/default.nix
+index dc990af910fe..cf422fc2e075 100644
+--- a/pkgs/development/tools/build-managers/shards/default.nix
++++ b/pkgs/development/tools/build-managers/shards/default.nix
+@@ -3,13 +3,9 @@
+ , crystal_0_34
+ , crystal_0_35
+ }:
+-
+ let
+-  generic = (
+-    { version
+-    , sha256
+-    , crystal
+-    }:
++  generic =
++    { version, sha256, crystal }:
+ 
+     crystal.buildCrystalPackage {
+       pname = "shards";
+@@ -17,12 +13,12 @@ let
+ 
+       src = fetchFromGitHub {
+         owner = "crystal-lang";
+-        repo  = "shards";
+-        rev   = "v${version}";
++        repo = "shards";
++        rev = "v${version}";
+         inherit sha256;
+       };
+ 
+-      # we cannot use `make` here as it would introduce a dependency on itself
++      # we cannot use `make` or `shards` here as it would introduce a cyclical dependency
+       format = "crystal";
+       shardsFile = ./shards.nix;
+       crystalBinaries.shards.src = "./src/shards.cr";
+@@ -36,10 +32,10 @@ let
+         maintainers = with maintainers; [ peterhoeg ];
+         inherit (crystal.meta) homepage platforms;
+       };
+-    }
+-  );
++    };
+ 
+-in rec {
++in
++rec {
+   shards_0_11 = generic {
+     version = "0.11.1";
+     sha256 = "05qnhc23xbmicdl4fwyxfpcvd8jq4inzh6v7jsjjw4n76vzb1f71";
