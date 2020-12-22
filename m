@@ -1,180 +1,96 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] crystal2nix: unstable-2018-07-31 -> 0.1.0
-Date: Tue, 22 Dec 2020 04:19:23 +0000
-Message-ID: <107369.patch.8bd312e4aeaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lucky-cli: 0.24 -> 0.25
+Date: Tue, 22 Dec 2020 04:19:24 +0000
+Message-ID: <107369.patch.4195b5dde9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <107369@nixpkgs.nixlore.dev>
 References: <107369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107369/commits/8bd312e4aeaab1571d5e69aabf020e214e448f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107369/commits/4195b5dde9a724fc7984afade89204d900673f51
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/crystal/crystal2nix.cr          | 42 -------------------
- .../compilers/crystal/crystal2nix.nix         | 22 ----------
- .../compilers/crystal2nix/default.nix         | 36 ++++++++++++++++
- .../compilers/crystal2nix/shards.nix          | 14 +++++++
- pkgs/top-level/all-packages.nix               |  5 ++-
- 5 files changed, 53 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/development/compilers/crystal/crystal2nix.cr
- delete mode 100644 pkgs/development/compilers/crystal/crystal2nix.nix
- create mode 100644 pkgs/development/compilers/crystal2nix/default.nix
- create mode 100644 pkgs/development/compilers/crystal2nix/shards.nix
+ pkgs/development/web/lucky-cli/default.nix |  5 +++--
+ pkgs/development/web/lucky-cli/shard.lock  | 15 ++++++++++++---
+ pkgs/development/web/lucky-cli/shards.nix  | 16 ++++++++++++++--
+ 3 files changed, 29 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/crystal/crystal2nix.cr b/pkgs/development/compilers/crystal/crystal2nix.cr
-deleted file mode 100644
-index 0610de5cfa4d..000000000000
---- a/pkgs/development/compilers/crystal/crystal2nix.cr
-+++ /dev/null
-@@ -1,42 +0,0 @@
--require "yaml"
--require "json"
--
--class PrefetchJSON
--  JSON.mapping(sha256: String)
--end
--
--class ShardLock
--  YAML.mapping(
--    version: Float32,
--    shards: Hash(String, Hash(String, String))
--  )
--end
--
--File.open "shards.nix", "w+" do |file|
--  file.puts %({)
--  yaml = ShardLock.from_yaml(File.read("shard.lock"))
--  yaml.shards.each do |key, value|
--    owner, repo = value["github"].split("/")
--    url = "https://github.com/#{value["github"]}"
--    rev = if value["version"]?
--            "v#{value["version"]}"
--          else
--            value["commit"]
--          end
--
--    sha256 = ""
--    args = ["--url", url, "--rev", rev]
--    Process.run("@nixPrefetchGit@", args: args) do |x|
--      x.error.each_line { |e| puts e }
--      sha256 = PrefetchJSON.from_json(x.output).sha256
--    end
--
--    file.puts %(  #{key} = {)
--    file.puts %(    owner = "#{owner}";)
--    file.puts %(    repo = "#{repo}";)
--    file.puts %(    rev = "#{rev}";)
--    file.puts %(    sha256 = "#{sha256}";)
--    file.puts %(  };)
--  end
--  file.puts %(})
--end
-diff --git a/pkgs/development/compilers/crystal/crystal2nix.nix b/pkgs/development/compilers/crystal/crystal2nix.nix
-deleted file mode 100644
-index 5fc40cd23741..000000000000
---- a/pkgs/development/compilers/crystal/crystal2nix.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ lib, crystal, nix-prefetch-git }:
--
--crystal.buildCrystalPackage {
--  pname = "crystal2nix";
--  version = "unstable-2018-07-31";
--
--  nixPrefetchGit = "${lib.getBin nix-prefetch-git}/bin/nix-prefetch-git";
--  unpackPhase = "substituteAll ${./crystal2nix.cr} crystal2nix.cr";
--
--  format = "crystal";
--
--  crystalBinaries.crystal2nix.src = "crystal2nix.cr";
--
--  # it will blow up without a shard.yml file
--  doInstallCheck = false;
--
--  meta = with lib; {
--    description = "Utility to convert Crystal's shard.lock files to a Nix file";
--    license = licenses.mit;
--    maintainers = with maintainers; [ manveru ];
--  };
--}
-diff --git a/pkgs/development/compilers/crystal2nix/default.nix b/pkgs/development/compilers/crystal2nix/default.nix
-new file mode 100644
-index 000000000000..25cbbd4d01aa
---- /dev/null
-+++ b/pkgs/development/compilers/crystal2nix/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, fetchFromGitHub, fetchgit, crystal, makeWrapper, nix-prefetch-git }:
-+
-+crystal.buildCrystalPackage rec {
-+  pname = "crystal2nix";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "peterhoeg";
-+    repo = "crystal2nix";
-+    rev = "v${version}";
-+    sha256 = "sha256-K1ElG8VC/D0axmSRaufH3cE50xNQisAmFucDkV+5O0s=";
-+  };
-+
-+  format = "shards";
-+
-+  shardsFile = ./shards.nix;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/crystal2nix \
-+      --prefix PATH : ${lib.makeBinPath [ nix-prefetch-git ]}
-+  '';
-+
-+  # temporarily off. We need the checks to execute the wrapped binary
-+  doCheck = false;
-+
-+  # it requires an internet connection when run
-+  doInstallCheck = false;
-+
-+  meta = with lib; {
-+    description = "Utility to convert Crystal's shard.lock files to a Nix file";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ manveru peterhoeg ];
-+  };
-+}
-diff --git a/pkgs/development/compilers/crystal2nix/shards.nix b/pkgs/development/compilers/crystal2nix/shards.nix
-new file mode 100644
-index 000000000000..abfc0f93072d
---- /dev/null
-+++ b/pkgs/development/compilers/crystal2nix/shards.nix
-@@ -0,0 +1,14 @@
-+{
-+  json_mapping = {
-+    owner = "crystal-lang";
-+    repo = "json_mapping.cr";
-+    rev = "v0.1.0";
-+    sha256 = "1qq5vs2085x7cwmp96rrjns0yz9kiz1lycxynfbz5psxll6b8p55";
-+  };
-+  yaml_mapping = {
-+    owner = "crystal-lang";
-+    repo = "yaml_mapping.cr";
-+    rev = "v0.1.0";
-+    sha256 = "02spz1521g59ar6rp0znnr01di766kknbjxjnygs39yn0cmpzqc1";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d4fab92a523..935a942895a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8957,8 +8957,9 @@ in
-     crystal_0_33
-     crystal_0_34
-     crystal_0_35
--    crystal
--    crystal2nix;
-+    crystal;
-+
-+  crystal2nix = callPackage ../development/compilers/crystal2nix { };
+diff --git a/pkgs/development/web/lucky-cli/default.nix b/pkgs/development/web/lucky-cli/default.nix
+index ffa6fba778a2..5085346e3eb6 100644
+--- a/pkgs/development/web/lucky-cli/default.nix
++++ b/pkgs/development/web/lucky-cli/default.nix
+@@ -2,13 +2,13 @@
  
-   icr = callPackage ../development/tools/icr { };
+ crystal.buildCrystalPackage rec {
+   pname = "lucky-cli";
+-  version = "0.24.0";
++  version = "0.25.0";
  
+   src = fetchFromGitHub {
+     owner = "luckyframework";
+     repo = "lucky_cli";
+     rev = "v${version}";
+-    sha256 = "1z1ns6lx5v6nd5s78brpx7jarc9aldca5yrqjrdb14iyw0jlxig4";
++    sha256 = "sha256-/DKDg2lJO6PikF7+kbwRX8ClS8rflH8KdrZNx7AR36g=";
+   };
+ 
+   # the integration tests will try to clone a remote repos
+@@ -38,5 +38,6 @@ crystal.buildCrystalPackage rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.unix;
++    broken = lib.versionOlder crystal.version "0.35.1";
+   };
+ }
+diff --git a/pkgs/development/web/lucky-cli/shard.lock b/pkgs/development/web/lucky-cli/shard.lock
+index 6564e86624f7..47c40af8c7df 100644
+--- a/pkgs/development/web/lucky-cli/shard.lock
++++ b/pkgs/development/web/lucky-cli/shard.lock
+@@ -1,5 +1,14 @@
+-version: 1.0
++version: 2.0
+ shards:
++  ameba:
++    git: https://github.com/crystal-ameba/ameba.git
++    version: 0.13.3
++
++  future:
++    git: https://github.com/crystal-community/future.cr.git
++    version: 0.1.0
++
+   teeplate:
+-    github: luckyframework/teeplate
+-    version: 0.8.1
++    git: https://github.com/luckyframework/teeplate.git
++    version: 0.8.2
++
+diff --git a/pkgs/development/web/lucky-cli/shards.nix b/pkgs/development/web/lucky-cli/shards.nix
+index 0fa5aec9e06d..2741583b681a 100644
+--- a/pkgs/development/web/lucky-cli/shards.nix
++++ b/pkgs/development/web/lucky-cli/shards.nix
+@@ -1,8 +1,20 @@
+ {
++  ameba = {
++    owner = "crystal-ameba";
++    repo = "ameba";
++    rev = "v0.13.3";
++    sha256 = "0yhb8vfrfzsm3a45h2jmcrn1n7jy3zn2hwims3dikgq8kaggws9y";
++  };
++  future = {
++    owner = "crystal-community";
++    repo = "future.cr";
++    rev = "v0.1.0";
++    sha256 = "1p88mfn1ab5hz4r81vjfm1vn9rww0lbbii8lyzfx9pkxanh9rp98";
++  };
+   teeplate = {
+     owner = "luckyframework";
+     repo = "teeplate";
+-    rev = "v0.8.1";
+-    sha256 = "022jmmg3d2wq2xnhc63afldm9vrcr8xqn43s9i39d7qflrzrfc7v";
++    rev = "v0.8.2";
++    sha256 = "1v7njslcpir52nnyd30mfnxvqmb7ycqnlq80qnx6myw20iy9dcww";
+   };
+ }
