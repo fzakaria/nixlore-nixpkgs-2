@@ -1,37 +1,58 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@siemens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libctemplate: 2.3 -> 2.4
-Date: Tue, 22 Dec 2020 21:07:31 +0000
-Message-ID: <107423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libctemplate: 2.3 -> 2.4
+Date: Tue, 22 Dec 2020 21:07:32 +0000
+Message-ID: <107423.patch.8befd4fe9c99@nixpkgs.nixlore.dev>
+In-Reply-To: <107423@nixpkgs.nixlore.dev>
+References: <107423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107423/commits/8befd4fe9c9963c3cab40e97c5f7017d018d866f
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-- Update to latest version
 - Switches to python3
 - Can now be cross compiled
 - Don't fetch the source tarball from github, use the fetcher instead
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107423
-base-commit: 1a553d53c7ff8a95e592d259281a991a51da5e78
+ .../libraries/libctemplate/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libctemplate/default.nix b/pkgs/development/libraries/libctemplate/default.nix
+index 35707834c086..97d67c8f1738 100644
+--- a/pkgs/development/libraries/libctemplate/default.nix
++++ b/pkgs/development/libraries/libctemplate/default.nix
+@@ -1,21 +1,26 @@
+-{ stdenv, fetchurl, python2 }:
++{ stdenv, fetchFromGitHub, python3, autoconf, automake, libtool }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ctemplate";
+ 
+-  version = "2.3";
++  version = "2.4";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/OlafvdSpek/ctemplate/archive/ctemplate-${version}.tar.gz";
+-    sha256 = "0mi5g2xlws10z1g4x0cj6kd1r673kkav35pgzyqxa1w47xnwprcr";
++
++  src = fetchFromGitHub {
++    owner = "OlafvdSpek";
++    repo = "ctemplate";
++    rev = "ctemplate-${version}";
++    sha256 = "1x0p5yym6vvcx70pm8ihnbxxrl2wnblfp72ih5vjyg8mzkc8cxrr";
+   };
+ 
+-  buildInputs = [ python2 ];
++  nativeBuildInputs = [ python3 autoconf automake libtool ];
+ 
+   postPatch = ''
+     patchShebangs .
+   '';
+ 
++  preConfigure = "./autogen.sh";
++
+   meta = {
+     description = "A simple but powerful template language for C++";
+     longDescription = ''
