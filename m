@@ -1,25 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] task-spooler: init at 1.0.1
-Date: Tue, 22 Dec 2020 10:30:40 +0000
-Message-ID: <107381.c749471093@nixpkgs.nixlore.dev>
-In-Reply-To: <107381@nixpkgs.nixlore.dev>
-References: <107381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: harmonize extraRules example
+Date: Tue, 22 Dec 2020 10:32:28 +0000
+Message-ID: <107385.r556979204@nixpkgs.nixlore.dev>
+In-Reply-To: <107385@nixpkgs.nixlore.dev>
+References: <107385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107381#issuecomment-749471093
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107385#pullrequestreview-556979204
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's ts in nixpkgs. Not 1.0.1 though.
+Approved.
 
-Aha! I searched for "task-spooler", which is the debian package name (and the name used on the internet, how I came across the tool in the first place).
+Makes sense to me.
 
-> (I wrote ts, so thank you :)
-
-:-)
-
-I'll update the PR later, to merge with the existing expression.
-
-How do you feel about the debian patches (renaming 'ts' to 'tsp')? I frequently use 'ts' from moreutils, so I enabled them by default in this expression, but applying the patches now would be a breaking change...
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
