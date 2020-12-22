@@ -1,30 +1,27 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.greenclip: don't mark as broken
-Date: Tue, 22 Dec 2020 08:29:03 +0000
-Message-ID: <107380.patch.94616e722fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <107380@nixpkgs.nixlore.dev>
-References: <107380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rocm: 3.10.0 -> 4.0.0
+Date: Tue, 22 Dec 2020 08:37:52 +0000
+Message-ID: <107136.c749420170@nixpkgs.nixlore.dev>
+In-Reply-To: <107136@nixpkgs.nixlore.dev>
+References: <107136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107380/commits/94616e722fe6c6f098d6e78cff62efe8ea6b074e
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107136#issuecomment-749420170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 107136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index fdc8651728e7..332813089df7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5698,7 +5698,6 @@ broken-packages:
-   - gray-code
-   - greencard
-   - greencard-lib
--  - greenclip
-   - greg-client
-   - gremlin-haskell
-   - Grempa
+  9 packages built:
+
+- rocclr
+- rocm-cmake
+- rocm-comgr
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+- rocm-smi
+- rocm-thunk
