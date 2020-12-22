@@ -1,29 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docker-buildx: init at 0.5.1
-Date: Tue, 22 Dec 2020 23:23:39 +0000
-Message-ID: <107302.rc547554364@nixpkgs.nixlore.dev>
-In-Reply-To: <107302.patch.e431ff7e2efc@nixpkgs.nixlore.dev>
-References: <107302@nixpkgs.nixlore.dev> <107302.patch.e431ff7e2efc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microdnf: init at 3.6.0, libdnf: init at 0.55.2
+Date: Tue, 22 Dec 2020 23:24:30 +0000
+Message-ID: <107348.rc547554643@nixpkgs.nixlore.dev>
+In-Reply-To: <107348.patch.dd5ffa7b94a1@nixpkgs.nixlore.dev>
+References: <107348@nixpkgs.nixlore.dev> <107348.patch.dd5ffa7b94a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107302#discussion_r547554364
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107348#discussion_r547554643
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/tools/package-management/libdnf/default.nix b/pkgs/tools/package-management/libdnf/default.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +    sha256 = "0l03ncs1x4lhgy0kf7bd1zq00md8fi93f8xq6k0ans4400divfzk";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/libexec/docker/cli-plugins
-> +    install -m755 $GOPATH/bin/buildx $out/libexec/docker/cli-plugins/docker-buildx
+> +    pkg-config
+> +    check
+> +    gpgme
+> +    openssl
+> +    json_c
+> +    libsmartcols
+> +    libyaml
+> +    libmodulemd
 
-```suggestion
-    install -D $GOPATH/bin/buildx $out/libexec/docker/cli-plugins/docker-buildx
-```
+These should be regular `buildInputs` – `nativeBuildInputs` are programs that need to run on the _build_ system, `buildInputs` are for the _host_ system (when cross-compiling, http://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html).
