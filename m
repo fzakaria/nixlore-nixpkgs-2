@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
-Date: Tue, 22 Dec 2020 18:08:43 +0000
-Message-ID: <107126.rc547424013@nixpkgs.nixlore.dev>
-In-Reply-To: <107126@nixpkgs.nixlore.dev>
-References: <107126@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2020 18:09:43 +0000
+Message-ID: <107126.rc547424442@nixpkgs.nixlore.dev>
+In-Reply-To: <107126.rc547424013@nixpkgs.nixlore.dev>
+References: <107126@nixpkgs.nixlore.dev> <107126.rc547424013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#discussion_r547424013
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#discussion_r547424442
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + #include <endian.h>
 > ++#endif /* __APPLE__ */
 
-cc @pmatilai Is this something upstream is interested in?
+https://github.com/rpm-software-management/rpm/pull/1465 :)
