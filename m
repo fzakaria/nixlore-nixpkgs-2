@@ -1,97 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] licenses: Mark unclear GPL licenses explicitly deprecated
-Date: Tue, 22 Dec 2020 18:40:30 +0000
-Message-ID: <107417.patch.9d5bd8b835dd@nixpkgs.nixlore.dev>
-In-Reply-To: <107417@nixpkgs.nixlore.dev>
-References: <107417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sundials: 5.3.0 -> 5.6.1
+Date: Tue, 22 Dec 2020 18:43:57 +0000
+Message-ID: <107286.c749713332@nixpkgs.nixlore.dev>
+In-Reply-To: <107286@nixpkgs.nixlore.dev>
+References: <107286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107417/commits/9d5bd8b835ddd62db5857b86fcda5af00c237bfa
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107286#issuecomment-749713332
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently switched to more explicit GPL license names in line
-with the SPDX change and GNU Foundation recommendations:
-https://www.gnu.org/licenses/identify-licenses-clearly.html
+> bash: direnv: command not found
 
-This followed up older change to use the recommended SPDX ID
-https://github.com/NixOS/nixpkgs/commit/18a5e8c36b2681f5fc4aecd79f4cc723365d2d94
-but using the `-only` variant for these deprecated licenses too
-makes it harder to check for them automatically.
+That's weird and seems unrelated to me - you just spawn a `nix-shell` so perhaps your Bash rc files have a `direnv` initialization command in them while you don't use `direnv` anymore?
 
-Let’s switch to the appropriate SPDX ID again.
----
- lib/licenses.nix | 60 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 50 insertions(+), 10 deletions(-)
+> I tried
+> 
+> ```
+> cd /nix/store/yxvhx5hm0jhcjpsmdj706kwywicaiwlf-sundials-5.6.1-examples/share/examples/arkode/C_serial/
+> make
+> ```
+> 
+> but got
+> 
+> ```
+> [nix-shell:/nix/store/yxvhx5hm0jhcjpsmdj706kwywicaiwlf-sundials-5.6.1-examples/share/examples/arkode/C_serial]$ make
+> make
+> /nix/store/511qa169fbxj18b3k2bjwxffqzxw0fag-clang-wrapper-7.1.0/bin/clang -O3 -DNDEBUG -O3 -DNDEBUG -I/nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1/include -I/nix/store/9qgpqsikqlg89w9i1hxsmv96rf7475gq-suitesparse-5.8.1-dev/include -c ark_analytic.c
+> error: unable to open output file 'ark_analytic.o': 'Permission denied'
+> ```
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 64f10a7f2527..ebeb1377339b 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -817,14 +817,54 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-   };
- } // {
-   # TODO: remove legacy aliases
--  agpl3 = lib.licenses.agpl3Only;
--  fdl11 = lib.licenses.fdl11Only;
--  fdl12 = lib.licenses.fdl12Only;
--  fdl13 = lib.licenses.fdl13Only;
--  gpl1 = lib.licenses.gpl1Only;
--  gpl2 = lib.licenses.gpl2Only;
--  gpl3 = lib.licenses.gpl3Only;
--  lgpl2 = lib.licenses.lgpl2Only;
--  lgpl21 = lib.licenses.lgpl21Only;
--  lgpl3 = lib.licenses.lgpl3Only;
-+  agpl3 = spdx {
-+    spdxId = "AGPL-3.0";
-+    fullName = "GNU Affero General Public License v3.0";
-+    deprecated = true;
-+  };
-+  fdl11 = spdx {
-+    spdxId = "GFDL-1.1";
-+    fullName = "GNU Free Documentation License v1.1";
-+    deprecated = true;
-+  };
-+  fdl12 = spdx {
-+    spdxId = "GFDL-1.2";
-+    fullName = "GNU Free Documentation License v1.2";
-+    deprecated = true;
-+  };
-+  fdl13 = spdx {
-+    spdxId = "GFDL-1.3";
-+    fullName = "GNU Free Documentation License v1.3";
-+    deprecated = true;
-+  };
-+  gpl1 = spdx {
-+    spdxId = "GPL-1.0";
-+    fullName = "GNU General Public License v1.0";
-+    deprecated = true;
-+  };
-+  gpl2 = spdx {
-+    spdxId = "GPL-2.0";
-+    fullName = "GNU General Public License v2.0";
-+    deprecated = true;
-+  };
-+  gpl3 = spdx {
-+    spdxId = "GPL-3.0";
-+    fullName = "GNU General Public License v3.0";
-+    deprecated = true;
-+  };
-+  lgpl2 = spdx {
-+    spdxId = "LGPL-2.0";
-+    fullName = "GNU Library General Public License v2";
-+    deprecated = true;
-+  };
-+  lgpl21 = spdx {
-+    spdxId = "LGPL-2.1";
-+    fullName = "GNU Lesser General Public License v2.1";
-+    deprecated = true;
-+  };
-+  lgpl3 = spdx {
-+    spdxId = "LGPL-3.0";
-+    fullName = "GNU Lesser General Public License v3.0";
-+    deprecated = true;
-+  };
- }
+That makes sense - you can't run commands that create files in directories in `/nix/store`. Maybe try:
+
+```
+cp -r /nix/store/yxvhx5hm0jhcjpsmdj706kwywicaiwlf-sundials-5.6.1-examples/share/examples/arkode/C_serial sundials-C_serial-example
+cd sundials-C_serial-example
+make
+```
