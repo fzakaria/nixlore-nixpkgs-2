@@ -1,27 +1,15 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microdnf: init at 3.6.0, libdnf: init at 0.55.2
-Date: Tue, 22 Dec 2020 22:55:40 +0000
-Message-ID: <107348.rc547546224@nixpkgs.nixlore.dev>
-In-Reply-To: <107348.rc547462538@nixpkgs.nixlore.dev>
-References: <107348@nixpkgs.nixlore.dev> <107348.rc547462538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docker-buildx: init at 0.5.1
+Date: Tue, 22 Dec 2020 22:55:55 +0000
+Message-ID: <107302.c749821675@nixpkgs.nixlore.dev>
+In-Reply-To: <107302@nixpkgs.nixlore.dev>
+References: <107302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107348#discussion_r547546224
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107302#issuecomment-749821675
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/libdnf/default.nix b/pkgs/tools/package-management/libdnf/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    rpm
-> +    libsolv
-> +    libsmartcols
-> +    libyaml
-> +    libmodulemd
-> +  ];
-> +
-> +  patches = stdenv.lib.optionals stdenv.isDarwin [ ./darwin.patch ];
-
-I think this one does break linux.
+cc `docker` package `maintainers`: @offlinehacker, @tailhook, @vdemeester, @periklis
