@@ -1,17 +1,38 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docker-buildx: init at 0.5.1
-Date: Mon, 21 Dec 2020 23:59:07 +0000
-Message-ID: <107302.c749261070@nixpkgs.nixlore.dev>
-In-Reply-To: <107302@nixpkgs.nixlore.dev>
-References: <107302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: 5.0 -> 5.1
+Date: Tue, 22 Dec 2020 00:03:54 +0000
+Message-ID: <107354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107302#issuecomment-749261070
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107354
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've split my changes into two commits as requested. 
+###### Motivation for this change
+[Bash 5.1 was released on 2020-12-07](https://lists.gnu.org/archive/html/info-gnu/2020-12/msg00003.html).
 
-Not sure if https://github.com/LnL7/nix-darwin/issues/112 is relevant here, since I'm adding `buildx` support on the client. Ultimately I want Docker client to be able to find `$HOME/.nix-profile/libexec/docker/cli-plugins/docker-buildx` when I type `docker buildx` the same way `man curl` is able to find `$HOME/.nix-profile/share/man/man1/curl.1.gz`. Any pointers describing how this sort of thing is implemented with Nix would be appreciated.
+Some of the formatting has changed due to using `nixpkgs-fmt`.
+
+I have little experience with this package but it may have far-reaching consequences; this is merely a proposal. I am happy to apply any changes or handoff to someone more experienced if necessary.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - `bash_5`: 45607480 (after) - 45515352 (before) = 92128
+  - `bashInteractive_5`: 54100984 (after) - 54062336 (before) = 38648
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107354
+base-commit: 583470209f9d51f1c6884e0afb5a9949ac988bcd
