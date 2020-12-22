@@ -1,19 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 247.1 -> 247.2
-Date: Tue, 22 Dec 2020 14:17:24 +0000
-Message-ID: <107067.c749561257@nixpkgs.nixlore.dev>
-In-Reply-To: <107067@nixpkgs.nixlore.dev>
-References: <107067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tqdm: 4.54.0 -> 4.54.1
+Date: Tue, 22 Dec 2020 14:18:14 +0000
+Message-ID: <107406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067#issuecomment-749561257
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107406
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MartinX3 considering the comment in https://github.com/systemd/systemd/issues/18025#issuecomment-748639581, this seems to be only happening when systemd-resolved is enabled, and [DNSOverTLS=](https://www.freedesktop.org/software/systemd/man/resolved.conf.html#DNSOverTLS=) is enabled too.
+###### Motivation for this change
 
-Both aren't enabled by default in NixOS, so I'm not sure if it's too much of a regression for now.
+* <https://github.com/tqdm/tqdm/releases/tag/v4.54.1>
+* requirement for afdko 3.6.0
 
-@petabyteboy could you reproduce the bug without setting `DNSOverTLS=`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107406
+base-commit: 66902323886e59bec01a68fdc27768e80356eb8a
