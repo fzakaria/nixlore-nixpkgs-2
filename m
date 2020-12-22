@@ -1,27 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Mon, 21 Dec 2020 21:49:35 +0000
-Message-ID: <106465.rc546946840@nixpkgs.nixlore.dev>
-In-Reply-To: <106465.rc546392852@nixpkgs.nixlore.dev>
-References: <106465@nixpkgs.nixlore.dev> <106465.rc546392852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_0: init at 1.0.1
+Date: Tue, 22 Dec 2020 08:47:33 +0000
+Message-ID: <106454.c749424326@nixpkgs.nixlore.dev>
+In-Reply-To: <106454@nixpkgs.nixlore.dev>
+References: <106454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r546946840
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106454#issuecomment-749424326
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-> @@ -1,12 +1,38 @@
-> [...]
-> +
-> +      substituteInPlace $out/bin/vpnc-script \
-> +        --replace "which" "type -P" \
-> +        --replace "/sbin/resolvconf" "${openresolv}/bin/resolvconf";
-> +
-> +      wrapProgram $out/bin/vpnc-script \
-> +        --set OS ${os} \
-> +        --prefix PATH : "${stdenv.lib.makeBinPath [ nettools gawk openresolv coreutils gnugrep ]}";
-
-this and all other formatting suggestions are in the latest force-push.
+@ofborg eval
