@@ -1,19 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.5.4 -> 2.5.5
-Date: Tue, 22 Dec 2020 20:42:16 +0000
-Message-ID: <107357.r557355057@nixpkgs.nixlore.dev>
-In-Reply-To: <107357@nixpkgs.nixlore.dev>
-References: <107357@nixpkgs.nixlore.dev>
+Subject: Re: umockdev: more tests broken
+Date: Tue, 22 Dec 2020 20:44:31 +0000
+Message-ID: <107420.c749766857@nixpkgs.nixlore.dev>
+In-Reply-To: <107420@nixpkgs.nixlore.dev>
+References: <107420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107357#pullrequestreview-557355057
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107420#issuecomment-749766857
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-WFM
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Uh I'm pretty sure I'm not the maintainer. I don't use fwupd anymore either (no particular reason) either.
