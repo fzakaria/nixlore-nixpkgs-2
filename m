@@ -1,15 +1,20 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Patch python-gnupg to fix tests on aarch64
-Date: Tue, 22 Dec 2020 20:22:07 +0000
-Message-ID: <107418.c749758099@nixpkgs.nixlore.dev>
-In-Reply-To: <107418@nixpkgs.nixlore.dev>
-References: <107418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polybar: 3.5.0 -> 3.5.2
+Date: Tue, 22 Dec 2020 20:26:49 +0000
+Message-ID: <107407.c749759991@nixpkgs.nixlore.dev>
+In-Reply-To: <107407@nixpkgs.nixlore.dev>
+References: <107407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107418#issuecomment-749758099
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107407#issuecomment-749759991
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch just got merged https://bitbucket.org/vinay.sajip/python-gnupg/commits/443fc58ed3ce5ea928d90c16d6cfac25e40c05ba
+Result of `nixpkgs-review pr 107407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- polybar
+- polybarFull
