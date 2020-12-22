@@ -1,33 +1,48 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.darling.src: fix build on case-sensitive filesystems
-Date: Tue, 22 Dec 2020 23:57:15 +0000
-Message-ID: <107431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.darling.src: fix build on case-sensitive filesystems
+Date: Tue, 22 Dec 2020 23:57:16 +0000
+Message-ID: <107431.patch.1a25e9b05cca@nixpkgs.nixlore.dev>
+In-Reply-To: <107431@nixpkgs.nixlore.dev>
+References: <107431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107431/commits/1a25e9b05cca2e2b0bfa3292798ffe37b5d2dcf8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #91480 as discussed in https://github.com/NixOS/nixpkgs/pull/101799#issuecomment-730722554
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Andrew Childs <lorne@cons.org.nz>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107431
-base-commit: 513b2647dc5fe5178d31054b72ce6d6a0cba000c
+ pkgs/os-specific/darwin/darling/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/darling/default.nix b/pkgs/os-specific/darwin/darling/default.nix
+index 846831d0a879..1a57a57947fc 100644
+--- a/pkgs/os-specific/darwin/darling/default.nix
++++ b/pkgs/os-specific/darwin/darling/default.nix
+@@ -8,11 +8,22 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz";
+     sha256 = "11b51fw47nl505h63bgx5kqiyhf3glhp1q6jkpb6nqfislnzzkrf";
+     postFetch = ''
+-      # Get rid of case conflict
+-      mkdir $out
++      # The archive contains both `src/opendirectory` and `src/OpenDirectory`,
++      # pre-create the directory to choose the canonical case on
++      # case-insensitive filesystems.
++      mkdir -p $out/src/OpenDirectory
++
+       cd $out
+       tar -xzf $downloadedFile --strip-components=1
+       rm -r $out/src/libm
++
++      # If `src/opendirectory` and `src/OpenDirectory` refer to different
++      # things, then combine them into `src/OpenDirectory` to match the result
++      # on case-insensitive filesystems.
++      if [ "$(stat -c %i src/opendirectory)" != "$(stat -c %i src/OpenDirectory)" ]; then
++        mv src/opendirectory/* src/OpenDirectory/
++        rmdir src/opendirectory
++      fi
+     '';
+   };
+ 
