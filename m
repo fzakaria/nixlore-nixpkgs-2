@@ -1,23 +1,26 @@
-From: "ruler501" <ruler501@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add some missing Vim packages
-Date: Tue, 22 Dec 2020 00:37:10 +0000
-Message-ID: <107356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
+Date: Tue, 22 Dec 2020 00:37:42 +0000
+Message-ID: <107291.c749273197@nixpkgs.nixlore.dev>
+In-Reply-To: <107291@nixpkgs.nixlore.dev>
+References: <107291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107356
-X-GitHub-Login: ruler501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107291#issuecomment-749273197
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Several vim plugins that don't require extra configuration to install with VimPlug.
-The requested plugins can be viewed in https://github.com/NixOS/nixpkgs/commit/73f1561145ecd43ca0a2e1f4d3d8b9aa249f7b52 I don't have the setup to test it at the moment or I'd create a PR for it instead.
+> Perhaps I should have rebased my branch on `master` instead?
 
-I'd also appreciate support for 
+@ctem That is correct. The common approach is to
 
-whonore/Coqtail which I haven't tested out with VimPlug yet so am not sure if it requires additional configuration
-iamcco/markdown-preview.nvim which requires `cd app & yarn install` to build it with VimPlug.
+* make a PR against `master`, merge it (it then becomes `nixos-unstable` after merge and Hydra CI), and then
+* if a backport to stable is desired, make a PR against `release-20.09` (which then becomes `nixos-20.09` after merge Hydra CI) using `git cherry-pick -x` to create a `cherry picked from commit ...` line referencing the `master` commit.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107356
+Having a 20.09 PR open is also useful for easy testability. The best steps you should take are:
+
+1. Make a PR against `master`
+2. Make this PR a `Draft PR`, and explain in the issue description that the 20.09 backport will be done after the master PR
+3. When the `master` PR is merged, replace the commit in this PR by one done with `git cherry-pick -x`, remove the `Draft` bit from the PR, and retarget this PR against `release-20.09` instead of `nixos-20.09`.
