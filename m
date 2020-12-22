@@ -1,34 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tqdm: 4.54.0 -> 4.54.1
-Date: Tue, 22 Dec 2020 14:18:14 +0000
-Message-ID: <107406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tqdm: 4.54.0 -> 4.54.1
+Date: Tue, 22 Dec 2020 14:18:15 +0000
+Message-ID: <107406.patch.a7245cebd01f@nixpkgs.nixlore.dev>
+In-Reply-To: <107406@nixpkgs.nixlore.dev>
+References: <107406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107406/commits/a7245cebd01f3c6fbdb4e1030b4fb5edbdab5e4b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* <https://github.com/tqdm/tqdm/releases/tag/v4.54.1>
-* requirement for afdko 3.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107406
-base-commit: 66902323886e59bec01a68fdc27768e80356eb8a
+ pkgs/development/python-modules/tqdm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index 5df20826dc76..ba40723e7ddd 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "tqdm";
+-  version = "4.54.0";
++  version = "4.54.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5c0d04e06ccc0da1bd3fa5ae4550effcce42fcad947b4a6cafa77bdc9b09ff22";
++    sha256 = "1x9chlh3msikddmq8p8p5s5kgqqs48bclxgzz3vb9ygcwjimidiq";
+   };
+ 
+   nativeBuildInputs = [
