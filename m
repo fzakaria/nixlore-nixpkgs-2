@@ -1,27 +1,98 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microdnf: init at 3.6.0, libdnf: init at 0.55.2
-Date: Tue, 22 Dec 2020 20:55:32 +0000
-Message-ID: <107348.rc547503421@nixpkgs.nixlore.dev>
-In-Reply-To: <107348.rc547464532@nixpkgs.nixlore.dev>
-References: <107348@nixpkgs.nixlore.dev> <107348.rc547464532@nixpkgs.nixlore.dev>
+Subject: saned crashes on scan
+Date: Tue, 22 Dec 2020 20:56:27 +0000
+Message-ID: <107422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107348#discussion_r547503421
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107422
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/microdnf/default.nix b/pkgs/tools/package-management/microdnf/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "rpm-software-management";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0a7lc3qsnblvznzsz3544l3n84184xi85zf7c3m3jhnmpmxsg39h";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgconfig pcre glib libpeas cmake gettext libsmartcols help2man libdnf ];
+**Describe the bug**
+getting `sh: awk: command not found` when trying to scan over network (scanning from the `client`, scanner device connected to `server` via usb)
 
-Ok, done!
+**To Reproduce**
+Steps to reproduce the behavior:
+
+server config:
+```
+hardware.sane = {
+    enable = true;
+    extraBackends = with pkgs; [ epkowa utsushi sane-airscan ];
+    snapshot = true;
+  };
+
+  services.udev.packages = [ pkgs.utsushi ];
+
+  services.saned = {
+    enable = true;
+    extraConfig = ''
+      10.0.0.0/24
+      XXXX
+      XXXX
+      [XXXXX::1]/60
+    '';
+  };
+```
+client config:
+```
+  hardware.sane = {
+    enable = true;
+    netConf = ''
+      XXXXX
+    '';
+    snapshot = true;
+    extraBackends = with pkgs; [ sane-airscan utsushi ];
+  };
+```
+on the `client`:
+2. `nix run nixpkgs.simple-scan -c simple-scan`
+3.  choose the network scanner
+4. press `scan`
+5. observe: `simple-scan` stops scanning immediately, server logs have an entry:  `sh: awk: command not found` from `saned`
+
+**Notify maintainers**
+
+Guessing here, looking at the commit log for the service definition, apologies for pinging a lot of people:
+@nckx @abbradar @ttuegel @zimbatm @shlevy @andir
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+server (managed via nixpkgs):
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.8.16, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.03.2882.51d115ac89d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+client:
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.8.16, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(cyryl): `"home-manager, unstable-21.03pre250162.34ad166a830"`
+ - channels(root): `"nixos-20.09.2344.a3a3dda3bac"`
+ - nixpkgs: `/nix/store/vffdfp5gnspq3mdid9wk5p15hmv3ci4z-20.09.tar.gz`
+ ```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+- hardware.sane
+- services.saned
+- 
+# a list of nixos modules affected by the problem
+module:
+- services/hardware/sane.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107422
