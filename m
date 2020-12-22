@@ -1,37 +1,21 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2020.12.14 -> 2020.12.22
-Date: Tue, 22 Dec 2020 03:24:35 +0000
-Message-ID: <107365.patch.1ebf7ecb9150@nixpkgs.nixlore.dev>
-In-Reply-To: <107365@nixpkgs.nixlore.dev>
-References: <107365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use newer libproc.h
+Date: Tue, 22 Dec 2020 03:32:08 +0000
+Message-ID: <107189.c749318549@nixpkgs.nixlore.dev>
+In-Reply-To: <107189@nixpkgs.nixlore.dev>
+References: <107189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107365/commits/1ebf7ecb9150d575e3004fd4e3a51c38ed9ac761
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107189#issuecomment-749318549
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.12.22
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm a bit confused by those versions, there's only one version of xnu in nixpkgs AFAIK.
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 9e2afd9b0683..9950a46be1b7 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.12.14";
-+  version = "2020.12.22";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0ws2nsvn0qlnnyxz9g95ffygscfmg5npzmwbq8iyyi6b2njsb0cn";
-+    sha256 = "0v7pyrdii8yqcx9pjl6r46qj7ljjmwmwkrd5sghf1vmgfwacx5fc";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+Sorry for not making myself clear. The xnu in nixpkgs now is [`xnu-3789.70.16 on macOS 10.12.6 Source`](https://opensource.apple.com/release/macos-10126.html), and we can find more on https://opensource.apple.com/ againest other version of macOS. Further more, we could find newer `libproc.h` in `/Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk` on our own macOS.
+
+What I reviewed is mainly the availability and compatibility of several versions of `libproc.h` itself, NOT the impact of the PR to nixpkgs. If we use `libproc.h` in `xnu`, and in the future update it with newer `xnu` and `Libsystem-osx`, I want to make sure it will be all right. (BTW, `Libsystem-osx-10.12.6` is too old and I have to backport 3 patches on headers for building webkitgtk.)
+
+For test against nixpkgs, I merely run `nix-build -A pkgs.darwin.Libsystem` with this PR and check its contents. No further test been done on libs and binaries depending `Libsystem-osx`.
