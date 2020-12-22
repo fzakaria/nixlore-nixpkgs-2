@@ -1,55 +1,54 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/{networkd,dhcpcd}: remove udev-settle hack
-Date: Tue, 22 Dec 2020 10:03:59 +0000
-Message-ID: <107382.patch.15d6eacb1564@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/stage-1: install networkd link files
+Date: Tue, 22 Dec 2020 10:04:00 +0000
+Message-ID: <107382.patch.65325292da4b@nixpkgs.nixlore.dev>
 In-Reply-To: <107382@nixpkgs.nixlore.dev>
 References: <107382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382/commits/15d6eacb1564c7c6467f9a50a91426000593dc33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382/commits/65325292da4b653fa5cae1dd8a0547015cfc0205
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-udev-settle is a terrible hack[1] and should never[2] ever[3]
-used, seriously it's very bad. It was used as a stop-gap solution for
-issue #39069, but thanks to PR #79532 it can be removed now.
+Renaming an interface must be done in stage-1: otherwise udev will
+report the interface as ready and network daemons (networkd, dhcpcd,
+etc.) will bring it up. Once up the interface can't be changed and the
+renaming will fail.
 
-[1]: https://github.com/systemd/systemd/issues/7293#issuecomment-592941764
-[2]: https://github.com/NixOS/nixpkgs/issues/73095
-[3]: https://github.com/NixOS/nixpkgs/issues/107341
+Note: link files are read directly by udev, so they can be used even
+without networkd enabled.
 ---
- nixos/modules/services/networking/dhcpcd.nix | 3 +--
- nixos/modules/system/boot/networkd.nix       | 3 ---
- 2 files changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/system/boot/stage-1.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index d10bffd91474..31e4b6ad2988 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -191,9 +191,8 @@ in
-       { description = "DHCP Client";
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 44287f3cf09b..4074f2e02352 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -205,13 +205,22 @@ let
+     ''; # */
  
-         wantedBy = [ "multi-user.target" ] ++ optional (!hasDefaultGatewaySet) "network-online.target";
--        wants = [ "network.target" "systemd-udev-settle.service" ];
-+        wants = [ "network.target" ];
-         before = [ "network-online.target" ];
--        after = [ "systemd-udev-settle.service" ];
  
-         restartTriggers = [ exitHook ];
++  # Networkd link files are used early by udev to set up interfaces early.
++  # This must be done in stage 1 to avoid race conditions between udev and
++  # network daemons.
+   linkUnits = pkgs.runCommand "link-units" {
+       allowedReferences = [ extraUtils ];
+       preferLocalBuild = true;
+-    } ''
++    } (''
+       mkdir -p $out
+       cp -v ${udev}/lib/systemd/network/*.link $out/
+-    '';
++      '' + (
++      let
++        links = filterAttrs (n: v: hasSuffix ".link" n) config.systemd.network.units;
++        files = mapAttrsToList (n: v: "${v.unit}/${n}") links;
++      in
++        concatMapStringsSep "\n" (file: "cp -v ${file} $out/") files
++      ));
  
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 3b01bc00bafa..914d3e62eb42 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -1553,9 +1553,6 @@ in
-         wantedBy = [ "multi-user.target" ];
-         aliases = [ "dbus-org.freedesktop.network1.service" ];
-         restartTriggers = map (x: x.source) (attrValues unitFiles);
--        # prevent race condition with interface renaming (#39069)
--        requires = [ "systemd-udev-settle.service" ];
--        after = [ "systemd-udev-settle.service" ];
-       };
- 
-       systemd.services.systemd-networkd-wait-online = {
+   udevRules = pkgs.runCommand "udev-rules" {
+       allowedReferences = [ extraUtils ];
