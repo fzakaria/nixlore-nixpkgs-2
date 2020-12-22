@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.66.3 -> 2.66.4
-Date: Tue, 22 Dec 2020 22:43:26 +0000
-Message-ID: <107426.patch.3938a7112014@nixpkgs.nixlore.dev>
-In-Reply-To: <107426@nixpkgs.nixlore.dev>
-References: <107426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: add support for enabling rbtrace
+Date: Tue, 22 Dec 2020 22:46:46 +0000
+Message-ID: <107427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107426/commits/3938a7112014f2bb349b175e189a6d27dc5e6cc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107427
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 3382af17c35d..57f05d410fbf 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.66.3";
-+  version = "2.66.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1cdmyyycw2mf5s0f5sfd59q91223s4smcqi8n2fwrccwm5ji7wvr";
-+    sha256 = "l9+GcOMvn9T3OSsJgOZh3WJQEgFdWDUNoeWOND9K+YQ=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+GitLab added support for using rbtrace with version 11.2.  The gem needs to be required by the unicorn process after the forking happens (see https://gitlab.com/gitlab-org/omnibus-gitlab/-/merge_requests/2672/diffs#diff-content-3fc76569158fe132ae9ac89640c05bcc53c4bfa6).  This change will add that support to the nixpkgs version of GitLab through a new option `services.gitlab.rbtrace = true`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107427
+base-commit: 51df49e2eaa1ed25d0e90a9a9f4aa128c927f29f
