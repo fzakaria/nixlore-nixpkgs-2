@@ -1,27 +1,17 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microdnf: init at 3.6.0, libdnf: init at 0.55.2
-Date: Tue, 22 Dec 2020 23:48:21 +0000
-Message-ID: <107348.rc547561248@nixpkgs.nixlore.dev>
-In-Reply-To: <107348.rc547559801@nixpkgs.nixlore.dev>
-References: <107348@nixpkgs.nixlore.dev> <107348.rc547559801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cleanups for waffle
+Date: Tue, 22 Dec 2020 23:50:38 +0000
+Message-ID: <107429.r557430675@nixpkgs.nixlore.dev>
+In-Reply-To: <107429@nixpkgs.nixlore.dev>
+References: <107429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107348#discussion_r547561248
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107429#pullrequestreview-557430675
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/microdnf/default.nix b/pkgs/tools/package-management/microdnf/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "rpm-software-management";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0a7lc3qsnblvznzsz3544l3n84184xi85zf7c3m3jhnmpmxsg39h";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config cmake gettext libdnf help2man ];
+Approved.
 
-Nope! removing this.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
