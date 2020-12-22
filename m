@@ -1,41 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sundials: 5.3.0 -> 5.6.1
-Date: Tue, 22 Dec 2020 18:43:57 +0000
-Message-ID: <107286.c749713332@nixpkgs.nixlore.dev>
-In-Reply-To: <107286@nixpkgs.nixlore.dev>
-References: <107286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Patch python-gnupg to fix tests on aarch64
+Date: Tue, 22 Dec 2020 18:50:51 +0000
+Message-ID: <107418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107286#issuecomment-749713332
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107418
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> bash: direnv: command not found
+###### Motivation for this change
 
-That's weird and seems unrelated to me - you just spawn a `nix-shell` so perhaps your Bash rc files have a `direnv` initialization command in them while you don't use `direnv` anymore?
+For some reason /etc/foo is writable during the nix build on some
+systems. I've observed it on an aarch64 Ubuntu 18.04 system.
 
-> I tried
-> 
-> ```
-> cd /nix/store/yxvhx5hm0jhcjpsmdj706kwywicaiwlf-sundials-5.6.1-examples/share/examples/arkode/C_serial/
-> make
-> ```
-> 
-> but got
-> 
-> ```
-> [nix-shell:/nix/store/yxvhx5hm0jhcjpsmdj706kwywicaiwlf-sundials-5.6.1-examples/share/examples/arkode/C_serial]$ make
-> make
-> /nix/store/511qa169fbxj18b3k2bjwxffqzxw0fag-clang-wrapper-7.1.0/bin/clang -O3 -DNDEBUG -O3 -DNDEBUG -I/nix/store/3gmnpv60l1qnvkgh6hd4fis7pqd644q7-sundials-5.6.1/include -I/nix/store/9qgpqsikqlg89w9i1hxsmv96rf7475gq-suitesparse-5.8.1-dev/include -c ark_analytic.c
-> error: unable to open output file 'ark_analytic.o': 'Permission denied'
-> ```
+This patch is also filed as an issues against the upstream package
+so once it lands we can remove it here.
 
-That makes sense - you can't run commands that create files in directories in `/nix/store`. Maybe try:
+See https://bitbucket.org/vinay.sajip/python-gnupg/issues/143/pr-fix-tests-when-etc-foo-is-writable
 
-```
-cp -r /nix/store/yxvhx5hm0jhcjpsmdj706kwywicaiwlf-sundials-5.6.1-examples/share/examples/arkode/C_serial sundials-C_serial-example
-cd sundials-C_serial-example
-make
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107418
+base-commit: 2688e2d3fe67f8b7f42a9b3bbb17171ca68e8ec9
