@@ -1,19 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: documentation.info.enable broken
-Date: Tue, 22 Dec 2020 05:18:37 +0000
-Message-ID: <107216.c749344255@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2020 05:23:13 +0000
+Message-ID: <107216.c749345579@nixpkgs.nixlore.dev>
 In-Reply-To: <107216@nixpkgs.nixlore.dev>
 References: <107216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107216#issuecomment-749344255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107216#issuecomment-749345579
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried and failed to reproduce this on [worldofpeace@d449e65](https://github.com/worldofpeace/nixpkgs/commit/d449e65b3178dce35df73ce785832d8f7833bc0a), even with relatively low available memory and every package I could find (>350) that had info pages in `environment.systemPackages`. @worldofpeace guessing your configuration isn’t public?
-
-Yeah, my configuration isn't public atm. The only other input in my configuration would be home-manager... but I don't think it would cause an issue in nixos?
-
-I'm wondering if I have a package in an overlay with an info page that causes an issue, but even then that's really weird and shouldn't happen. Btw, u did reproduce this with nix unstable and a `flake.nix`?
+I will note, I even thought I somehow killed my machine because this error was soo confusing that maybe my `nix store` was just done. (a good chance to repartition with a better filesystem anyways). That made no change and then I realized "wtf" and tracked it back to this. What lead me to think it was just my machine blowing up was, it seemed to happen suddenly. I'm now wondering if I can bisect my configuration to see if a change in one of the flakes caused it. (that being nixpkgs).
