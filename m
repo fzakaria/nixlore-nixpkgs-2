@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki-bin: init at 2.1.36
-Date: Tue, 22 Dec 2020 09:47:57 +0000
-Message-ID: <106638.c749452617@nixpkgs.nixlore.dev>
-In-Reply-To: <106638@nixpkgs.nixlore.dev>
-References: <106638@nixpkgs.nixlore.dev>
+Subject: Re: gnutar: reproducible by default?
+Date: Tue, 22 Dec 2020 12:04:44 +0000
+Message-ID: <106643.c749507655@nixpkgs.nixlore.dev>
+In-Reply-To: <106643@nixpkgs.nixlore.dev>
+References: <106643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106638#issuecomment-749452617
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106643#issuecomment-749507655
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for digging into this @kisik21 :) No hurry, I'll just change the status so that marvin won't nag us.
-
-/status awaiting_changes
+I'm almost tempted to patch gnutar to switch the default values when SOURCE_DATE_EPOCH is present. That should work in more cases, even when gnutar is invoked in some deep build script.
