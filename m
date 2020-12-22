@@ -1,25 +1,15 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] herbstluftwm 0.8.3 -> 0.9.1 + add tests
-Date: Mon, 21 Dec 2020 15:12:47 +0000
-Message-ID: <104920.c749023146@nixpkgs.nixlore.dev>
-In-Reply-To: <104920@nixpkgs.nixlore.dev>
-References: <104920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
+Date: Tue, 22 Dec 2020 18:08:04 +0000
+Message-ID: <104674.c749695103@nixpkgs.nixlore.dev>
+In-Reply-To: <104674@nixpkgs.nixlore.dev>
+References: <104674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104920#issuecomment-749023146
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-749695103
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also please squash all herbstluftwm init related commits together.
-
-What are "herbstluftwm init" commits? This is not an "init package" PR, herbstluftwm was already packaged.
-Each commit corresponds to 1 and only 1 thing:
-1. add maintainer
-2. add maintainership to the package
-3. update the package
-4. enable the package's test
-5. add a NixOS test for the module using the package.
-
-I'd rather prefer to not merge (3) and (4) (or even (5)), the distinction between the two can be useful when bisecting/cherry-picking/retrieving patchs/etc. But I will if you prefer.
+This PR is now almost 1 month old :cake:
