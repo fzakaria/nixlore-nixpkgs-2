@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docopts: init at 0.6.3-rc2
-Date: Tue, 22 Dec 2020 16:34:59 +0000
-Message-ID: <106917.merged.1608654899@nixpkgs.nixlore.dev>
-In-Reply-To: <106917@nixpkgs.nixlore.dev>
-References: <106917@nixpkgs.nixlore.dev>
+Subject: Re: ACME renew fails if there is a local DNS server configured as the system resolver
+Date: Tue, 22 Dec 2020 16:43:57 +0000
+Message-ID: <106862.c749647796@nixpkgs.nixlore.dev>
+In-Reply-To: <106862@nixpkgs.nixlore.dev>
+References: <106862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-749647796
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39fe2fc4dc46fbc030c8b4e39da8a6afba4d4823.
+> A quick but hacky solution to this to whoever may arrive here is to simply add a dependency on your DNS server to `acme-fixperms.service` like so:
+> 
+> ```nix
+> systemd.services."acme-fixperms".wants = [ "bind.service" ];
+> systemd.services."acme-fixperms".after = [ "bind.service" ];
+> ```
+> 
+> This works because all cert renewals already depend on `acme-fixperms.service`
+
+I don't believe a fix like that can actually work, since when you do `systemctl restart acme-fqdn.service unbound.service` AFAIK no dependency resolution happens.
+
+(Which basically repeats what Arian said in https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-744274632)
