@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero{,-gui}: 0.17.1.6 -> 0.17.1.7
-Date: Tue, 22 Dec 2020 18:26:18 +0000
-Message-ID: <107393.merged.1608661578@nixpkgs.nixlore.dev>
-In-Reply-To: <107393@nixpkgs.nixlore.dev>
-References: <107393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
+Date: Tue, 22 Dec 2020 18:31:02 +0000
+Message-ID: <107126.rc547437922@nixpkgs.nixlore.dev>
+In-Reply-To: <107126.rc547424013@nixpkgs.nixlore.dev>
+References: <107126@nixpkgs.nixlore.dev> <107126.rc547424013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107393
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#discussion_r547437922
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 275337c5b77e76ded930ebcd74b2e1919ee4b5f2.
+> diff --git a/pkgs/tools/package-management/rpm/darwin.patch b/pkgs/tools/package-management/rpm/darwin.patch
+> @@ -0,0 +1,33 @@
+> [...]
+> ++#ifdef __APPLE__
+> ++#include <machine/endian.h>
+> ++#include <libkern/OSByteOrder.h>
+> ++#define htole32(x) OSSwapHostToLittleInt32(x)
+> ++#define le32toh(x) OSSwapLittleToHostInt32(x)
+> ++#else
+> + #include <endian.h>
+> ++#endif /* __APPLE__ */
+
+Done
