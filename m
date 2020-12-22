@@ -1,17 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Mon, 21 Dec 2020 22:01:21 +0000
-Message-ID: <105439.c749220891@nixpkgs.nixlore.dev>
-In-Reply-To: <105439@nixpkgs.nixlore.dev>
-References: <105439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codimd: 1.6.0 -> 1.7.0, rename to hedgedoc
+Date: Tue, 22 Dec 2020 00:15:14 +0000
+Message-ID: <105385.c749266133@nixpkgs.nixlore.dev>
+In-Reply-To: <105385@nixpkgs.nixlore.dev>
+References: <105385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-749220891
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105385#issuecomment-749266133
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cherry-picked the old commit to mark bazel_3 as broken on darwin. Sorry for the confusion!
-
-BTW, I would really prefer fixing this on darwin than marking it as broken. Whatever I tried, either it failed finding standard header files, or it ran into the linker issue...
+I successfully deployed this to an existing installation and could not find any issues.
