@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pulp: 2.3.1 -> 2.4
-Date: Tue, 22 Dec 2020 08:42:22 +0000
-Message-ID: <107374.merged.1608626542@nixpkgs.nixlore.dev>
-In-Reply-To: <107374@nixpkgs.nixlore.dev>
-References: <107374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crystal: make things work again when using shards to build
+Date: Tue, 22 Dec 2020 08:44:31 +0000
+Message-ID: <107369.c749423009@nixpkgs.nixlore.dev>
+In-Reply-To: <107369@nixpkgs.nixlore.dev>
+References: <107369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107374
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107369#issuecomment-749423009
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3939a9b7513ae277cd78425a05278ba4387b154.
+No objections from me, gotta have a closer look at the code later, but looks quite good. Thanks a lot!
