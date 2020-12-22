@@ -1,36 +1,26 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.python-utils: fix for python2.7
-Date: Tue, 22 Dec 2020 16:58:49 +0000
-Message-ID: <107415.patch.0a255247c574@nixpkgs.nixlore.dev>
-In-Reply-To: <107415@nixpkgs.nixlore.dev>
-References: <107415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.toposort: 1.5 -> 1.6
+Date: Tue, 22 Dec 2020 16:59:09 +0000
+Message-ID: <107377.r557225932@nixpkgs.nixlore.dev>
+In-Reply-To: <107377@nixpkgs.nixlore.dev>
+References: <107377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107415/commits/0a255247c574889bd437ebbe9664ee933dbe995b
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107377#pullrequestreview-557225932
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-utils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index 60160d270b75..13565f672f09 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pytestrunner, pytestcov, pytest-flakes, sphinx, six }:
-+{ lib, pythonAtLeast, buildPythonPackage, fetchPypi, pytestCheckHook, pytestrunner, pytestcov, pytest-flakes, sphinx, six }:
- 
- buildPythonPackage rec {
-   pname = "python-utils";
-@@ -15,6 +15,7 @@ buildPythonPackage rec {
-     substituteInPlace pytest.ini --replace "--pep8" ""
-   '';
- 
-+  doCheck = pythonAtLeast "3.5";
-   checkInputs = [ pytestCheckHook pytestrunner pytestcov pytest-flakes sphinx ];
- 
-   propagatedBuildInputs = [ six ];
+LGTM
+
+Result of nixpkgs-review pr 107377 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python37Packages.toposort
+- python38Packages.toposort
+- python39Packages.toposort
+- snakemake
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
