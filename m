@@ -1,93 +1,37 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "nima2007" <nima2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password: 1.7.0 -> 1.8.0
-Date: Wed, 23 Dec 2020 05:50:39 +0000
-Message-ID: <107442.patch.e17b5b5b5f26@nixpkgs.nixlore.dev>
-In-Reply-To: <107442@nixpkgs.nixlore.dev>
-References: <107442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zchunk: 1.1.6-> 1.1.8 & Add darwin support
+Date: Wed, 23 Dec 2020 06:03:02 +0000
+Message-ID: <107443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107442/commits/e17b5b5b5f269b43260f69d6f54cc8f1c9ccf381
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107443
+X-GitHub-Login: nima2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password/default.nix | 35 ++++++++++++--------
- 1 file changed, 22 insertions(+), 13 deletions(-)
+###### Motivation for this change
+Zchunk previously did not compile on macOS, so it had to be disabled in librepo for macOS (#107104).
+With this change, Zchunk will compile on macOS and we will be able to enable Zchunk for librepo.
 
-diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-index 34b9b21f57d5..9e52e1ac2445 100644
---- a/pkgs/applications/misc/1password/default.nix
-+++ b/pkgs/applications/misc/1password/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchzip, autoPatchelfHook, fetchurl, xar, cpio }:
-+{ stdenv, fetchzip, fetchurl, installShellFiles, autoPatchelfHook, xar, cpio }:
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "1.7.0";
-+  version = "1.8.0";
-   src =
-     if stdenv.isLinux then fetchzip {
-       url = {
-@@ -10,13 +10,13 @@ stdenv.mkDerivation rec {
-         "x86_64-linux" = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
-       }.${stdenv.hostPlatform.system};
-       sha256 = {
--        "i686-linux" = "0fvi9pfcm6pfy628q2lg62bkikrgsisynrk3kkjisb9ldcyjgabw";
--        "x86_64-linux" = "1iskhls8g8w2zhk79gprz4vzrmm7r7fq87gwgd4xmj5md4nkzran";
-+        "i686-linux" = "107ziv8zh8ba6wi3m65cnky71pcyzaj7qb0dx5xldy57qsqk3smm";
-+        "x86_64-linux" = "0v3s0k0w526pzqa1r4n4zkfjkxfjw1blf7f0h57fwh915hcvc4lx";
-       }.${stdenv.hostPlatform.system};
-       stripRoot = false;
-     } else fetchurl {
-       url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.pkg";
--      sha256 = "0x6s26zgjryzmcg9qxmv5s2vml06q96yqbapasjfxqc3l205lnnn";
-+      sha256 = "0pycia75vdfh6gxfd2hr32cxrryfxydid804n0v76l2fpr9v9v3d";
-     };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ xar cpio ];
-@@ -26,13 +26,22 @@ stdenv.mkDerivation rec {
-     zcat Payload | cpio -i
-   '';
- 
-+  dontStrip = stdenv.isDarwin;
-+
-+  postPhases = [ "postInstall" ];
-+
-+  nativeBuildInputs = [ installShellFiles ] ++ stdenv.lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+
-   installPhase = ''
-     install -D op $out/bin/op
-   '';
- 
--  dontStrip = stdenv.isDarwin;
--
--  nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+  # This needs to be done after patchelf has been ran on the binary
-+  postInstall = ''
-+    $out/bin/op completion bash > op.bash
-+    $out/bin/op completion zsh > op.zsh
-+    installShellCompletion op.{bash,zsh}
-+  '';
- 
-   doInstallCheck = true;
- 
-@@ -41,11 +50,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description  = "1Password command-line tool";
--    homepage     = "https://support.1password.com/command-line/";
-+    description = "1Password command-line tool";
-+    homepage = "https://support.1password.com/command-line/";
-     downloadPage = "https://app-updates.agilebits.com/product_history/CLI";
--    maintainers  = with maintainers; [ joelburget marsam ];
--    license      = licenses.unfree;
--    platforms    = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-+    maintainers = with maintainers; [ joelburget marsam ];
-+    license = licenses.unfree;
-+    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-   };
- }
+###### Things done
+-Updated version and hash from 1.1.6 to 1.1.8
+-Added a patch to use the macOS location of endian if compiling on macOS
+-Added argp-standalone as a build input for macOS
+-Added a patch to find the arg library if compiling on macOS
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS **via nix-review bc I didn't know how to do it any other way**
+   - [X] macOS **On macOS Catalina and Big Sur via nix-build & nix-review. https://pastebin.com/tjxtikkn**
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) **Did not find any related tests**
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` **Ran nixpkgs-review pr successfully but I didn't use that exact command**
+- [X] Tested execution of all binary files (usually in `./result/bin/`) **https://pastebin.com/RDQwfGFV**
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date **No documentation**
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). **Squashed to a single commit following commit message format**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107443
+base-commit: 2b556ea6712cd4fa76a433093df0cb375a267e3d
