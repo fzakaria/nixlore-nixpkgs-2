@@ -1,34 +1,32 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
-Date: Wed, 23 Dec 2020 14:58:18 +0000
-Message-ID: <107473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Wed, 23 Dec 2020 14:58:19 +0000
+Message-ID: <107473.patch.99f3e33d291a@nixpkgs.nixlore.dev>
+In-Reply-To: <107473@nixpkgs.nixlore.dev>
+References: <107473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107473/commits/99f3e33d291a95bb8e4702e44e9eea81016cbbc2
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-~~stab at~~ fix https://github.com/NixOS/nixpkgs/issues/107346
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107473
-base-commit: 2688e2d3fe67f8b7f42a9b3bbb17171ca68e8ec9
+ pkgs/os-specific/linux/kernel/manual-config.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3bdb8c4f2973..c5ab3e413791 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -249,8 +249,7 @@ let
+         find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
+ 
+         # Keep root and arch-specific Makefiles
+-        chmod u-w Makefile
+-        chmod u-w arch/$arch/Makefile*
++        chmod u-w Makefile arch/"$arch"/Makefile*
+ 
+         # Keep whole scripts dir
+         chmod u-w -R scripts
