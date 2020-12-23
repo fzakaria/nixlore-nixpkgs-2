@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
-Date: Wed, 23 Dec 2020 14:08:47 +0000
-Message-ID: <105815.r557889531@nixpkgs.nixlore.dev>
-In-Reply-To: <105815@nixpkgs.nixlore.dev>
-References: <105815@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox-modules is marked as broken
+Date: Wed, 23 Dec 2020 17:36:31 +0000
+Message-ID: <105762.c750402190@nixpkgs.nixlore.dev>
+In-Reply-To: <105762@nixpkgs.nixlore.dev>
+References: <105762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#pullrequestreview-557889531
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105762#issuecomment-750402190
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+https://discourse.nixos.org/t/virtualbox-nixos-channel-20-09-failed-nixos-20-09-2152-e34208e1003/10381/2
