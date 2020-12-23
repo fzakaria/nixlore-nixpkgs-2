@@ -1,31 +1,49 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnice: 0.1.16 -> 0.1.18
-Date: Wed, 23 Dec 2020 16:05:10 +0000
-Message-ID: <107477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnice: 0.1.16 -> 0.1.18
+Date: Wed, 23 Dec 2020 16:05:11 +0000
+Message-ID: <107477.patch.d1271f2c5ea9@nixpkgs.nixlore.dev>
+In-Reply-To: <107477@nixpkgs.nixlore.dev>
+References: <107477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107477/commits/d1271f2c5ea92189f788e8ada428842e93018201
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107477
-base-commit: 5f6cdcb5dd2a63f7f08548a73a22510e3ca07fd8
+ pkgs/development/libraries/libnice/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnice/default.nix b/pkgs/development/libraries/libnice/default.nix
+index d2333ac0ca59..e7b01ca29cb1 100644
+--- a/pkgs/development/libraries/libnice/default.nix
++++ b/pkgs/development/libraries/libnice/default.nix
+@@ -16,13 +16,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libnice-0.1.16";
++  pname = "libnice";
++  version = "0.1.18";
+ 
+   outputs = [ "bin" "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+-    url = "https://nice.freedesktop.org/releases/${name}.tar.gz";
+-    sha256 = "1pzgxq0qrqlrhd78qnvpfgp8bl5c4znqh599ljaybpcldw37idh6";
++    url = "https://libnice.freedesktop.org/releases/${pname}-${version}.tar.gz";
++    sha256 = "1x3kj9b3dy9m2h6j96wgywfamas1j8k2ca43k5v82kmml9dx5asy";
+   };
+ 
+   patches = [
+@@ -77,7 +78,7 @@ stdenv.mkDerivation rec {
+ 
+       It provides a GLib-based library, libnice and a Glib-free library,
+       libstun as well as GStreamer elements.'';
+-    homepage = "https://nice.freedesktop.org/wiki/";
++    homepage = "https://libnice.freedesktop.org/";
+     platforms = platforms.linux;
+     license = with licenses; [ lgpl21 mpl11 ];
+   };
