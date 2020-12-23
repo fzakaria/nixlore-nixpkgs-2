@@ -1,25 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.clickhouse-driver: 0.1.5 -> 0.2.0
-Date: Wed, 23 Dec 2020 17:42:37 +0000
-Message-ID: <107464.r558141659@nixpkgs.nixlore.dev>
-In-Reply-To: <107464@nixpkgs.nixlore.dev>
-References: <107464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aresponses: 2.0.0 -> 2.0.2
+Date: Wed, 23 Dec 2020 17:47:31 +0000
+Message-ID: <107458.r558143974@nixpkgs.nixlore.dev>
+In-Reply-To: <107458@nixpkgs.nixlore.dev>
+References: <107458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107464#pullrequestreview-558141659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107458#pullrequestreview-558143974
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+regression in pyipp
 
-LGTM
+```
+https://github.com/NixOS/nixpkgs/pull/107458
 
-Result of nixpkgs-review pr 107464 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+3 packages failed to build:
+python37Packages.pyipp python38Packages.pyipp python39Packages.pyipp
 
-- python37Packages.clickhouse-driver
-- python38Packages.clickhouse-driver
-- python39Packages.clickhouse-driver
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+13 packages built:
+python37Packages.adguardhome python37Packages.aresponses python37Packages.pyairvisual python37Packages.pyhaversion python37Packages.wled python38Packages.adguardhome python38Packages.aresponses python38Packages.pyairvisual python38Packages.pyhaversion python38Packages.wled python39Packages.adguardhome python39Packages.aresponses python39Packages.pyhaversion
+```
