@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.Nikola: fix tests
-Date: Fri, 18 Dec 2020 09:18:32 +0000
-Message-ID: <95549.closed.1608283112@nixpkgs.nixlore.dev>
-In-Reply-To: <95549@nixpkgs.nixlore.dev>
-References: <95549@nixpkgs.nixlore.dev>
+Subject: Re: qt514.qtbase build broken on darwin
+Date: Wed, 23 Dec 2020 17:20:14 +0000
+Message-ID: <95199.c750396143@nixpkgs.nixlore.dev>
+In-Reply-To: <95199@nixpkgs.nixlore.dev>
+References: <95199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95549
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95199#issuecomment-750396143
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For reference:
+* update macOS SDK issue: https://github.com/NixOS/nixpkgs/issues/101229
