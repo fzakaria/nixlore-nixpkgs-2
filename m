@@ -1,15 +1,36 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11.vulkan_beta: 455.46.02 -> 455.46.04
-Date: Wed, 23 Dec 2020 01:11:13 +0000
-Message-ID: <107345.c749862074@nixpkgs.nixlore.dev>
-In-Reply-To: <107345@nixpkgs.nixlore.dev>
-References: <107345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] umockdev: disable tests
+Date: Wed, 23 Dec 2020 01:20:43 +0000
+Message-ID: <107436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107345#issuecomment-749862074
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107436
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @danieldk / @SuperSandro2000 hi, tagging you since no maintainers were requested for review by ofborg / github.
+Until https://github.com/martinpitt/umockdev/issues/115 is resolved.
+
+Reported-In: https://github.com/NixOS/nixpkgs/issues/107420
+
+###### Motivation for this change
+Get fwupd to build again.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107436
+base-commit: a1fb1e9ef855a84c89a5ef419dde18300dcbb336
