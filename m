@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-storages: 1.10.1 -> 1.11
-Date: Wed, 23 Dec 2020 17:32:28 +0000
-Message-ID: <107479.r558136937@nixpkgs.nixlore.dev>
-In-Reply-To: <107479@nixpkgs.nixlore.dev>
-References: <107479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.JPype1: 1.1.2 -> 1.2.0
+Date: Wed, 23 Dec 2020 17:32:55 +0000
+Message-ID: <107474.r558137117@nixpkgs.nixlore.dev>
+In-Reply-To: <107474@nixpkgs.nixlore.dev>
+References: <107474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107479#pullrequestreview-558136937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107474#pullrequestreview-558137117
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 107479 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 107474 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- python37Packages.django-storages
-- python38Packages.django-storages
-- python39Packages.django-storages
+- python37Packages.JPype1
+- python37Packages.JayDeBeApi
+- python38Packages.JPype1
+- python38Packages.JayDeBeApi
+- python39Packages.JPype1
+- python39Packages.JayDeBeApi
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
