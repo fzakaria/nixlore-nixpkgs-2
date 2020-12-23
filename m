@@ -1,21 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jonascarpay" <jonascarpay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docker-buildx: init at 0.5.1
-Date: Wed, 23 Dec 2020 06:47:35 +0000
-Message-ID: <107302.r557672499@nixpkgs.nixlore.dev>
-In-Reply-To: <107302@nixpkgs.nixlore.dev>
-References: <107302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.apecs-physics: fix build on darwin
+Date: Wed, 23 Dec 2020 06:48:22 +0000
+Message-ID: <107395.c749971269@nixpkgs.nixlore.dev>
+In-Reply-To: <107395@nixpkgs.nixlore.dev>
+References: <107395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107302#pullrequestreview-557672499
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107395#issuecomment-749971269
+X-GitHub-Login: jonascarpay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks, nice work :+1: 
-
-I'd like a second opinion from one of the docker package maintainers, but this all looks good to me
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+@cdepillabout Yeah, I think this is best fixed properly upstream. I'll push a new version today.
