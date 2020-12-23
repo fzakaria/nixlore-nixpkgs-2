@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Patch python-gnupg to fix tests on aarch64
-Date: Wed, 23 Dec 2020 17:50:36 +0000
-Message-ID: <107418.rc548087830@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2020 17:51:24 +0000
+Message-ID: <107418.rc548088522@nixpkgs.nixlore.dev>
 In-Reply-To: <107418.patch.6e680ab28888@nixpkgs.nixlore.dev>
 References: <107418@nixpkgs.nixlore.dev> <107418.patch.6e680ab28888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107418#discussion_r548087830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107418#discussion_r548088522
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +  ] ++ stdenv.lib.optionals (let cutoff = "0.4.6"; in version == cutoff || stdenv.lib.versionOlder version cutoff) [
 
-optionals will return `[ ]` if the condition is false
+I think this is easier to read, but dont feel strongly
 ```suggestion
-  patches = stdenv.lib.optionals (let cutoff = "0.4.6"; in version == cutoff || stdenv.lib.versionOlder version cutoff) [
+  patches = stdenv.lib.optionals (stdenv.lib.versionOlder version "0.4.7") [
 ```
