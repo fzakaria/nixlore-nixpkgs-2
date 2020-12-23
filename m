@@ -1,24 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt512: 5.12.7 -> 5.12.9
-Date: Wed, 23 Dec 2020 18:23:02 +0000
-Message-ID: <107483.rc548113660@nixpkgs.nixlore.dev>
-In-Reply-To: <107483.patch.845a46087979@nixpkgs.nixlore.dev>
-References: <107483@nixpkgs.nixlore.dev> <107483.patch.845a46087979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
+Date: Wed, 23 Dec 2020 18:23:54 +0000
+Message-ID: <107126.rc548114390@nixpkgs.nixlore.dev>
+In-Reply-To: <107126.rc548070891@nixpkgs.nixlore.dev>
+References: <107126@nixpkgs.nixlore.dev> <107126.rc548070891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483#discussion_r548113660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#discussion_r548114390
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23528,6 +23530,7 @@ in
+> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+> @@ -28,14 +29,17 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
 >  
->    plexamp = callPackage ../applications/audio/plexamp { };
->  
-> +  # Upstream says it supports only qt5.9 which is not packaged, and building with qt > 5.12 fails
+> -  postPatch = ''
+> -    # For Python3, the original expression evaluates as 'python3.4' but we want 'python3.4m' here
+> -    substituteInPlace configure.ac --replace 'python''${PYTHON_VERSION}' ${python.executable}
+> +  # Small fixes for ndb on darwin
+> +  # https://github.com/rpm-software-management/rpm/pull/1465
+> +  patches = [ ./darwin.patch ];
 
-```suggestion
-  # Upstream says it supports only qt5.9 which is not packaged, and building with qt newer than 5.12 fails
-```
+I guess there is a danger that the upstream folks as for a change which would require me to force-push which would inadvertently kill the URL/source which would kill the build.
+So it's probably better to only do that AFTER they merged it. (and leave this until then)
