@@ -1,17 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
-Date: Fri, 18 Dec 2020 18:19:34 +0000
-Message-ID: <96368.c748242296@nixpkgs.nixlore.dev>
-In-Reply-To: <96368@nixpkgs.nixlore.dev>
-References: <96368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z-lua: reveal bin name z to z.lua
+Date: Wed, 23 Dec 2020 16:32:50 +0000
+Message-ID: <96081.merged.1608741170@nixpkgs.nixlore.dev>
+In-Reply-To: <96081@nixpkgs.nixlore.dev>
+References: <96081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#issuecomment-748242296
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96081
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what your derivation is, but i feel like that failure indicates bad linkage, perhaps experiment with patchelf and ldd?
-
-Immediate edit: fwiw I might be talking out my arse here, I've not looked into this at all
+Merged into master as 043683f9fc899ec38e01172981dec4547c4a966a.
