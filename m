@@ -1,19 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qjackctl: add `jackSession` option
-Date: Wed, 23 Dec 2020 19:10:27 +0000
-Message-ID: <105382.c750435005@nixpkgs.nixlore.dev>
-In-Reply-To: <105382@nixpkgs.nixlore.dev>
-References: <105382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] passExtensions.pass-audit: Disable tests on darwin cause they just hang
+Date: Wed, 23 Dec 2020 19:14:28 +0000
+Message-ID: <105422.c750436434@nixpkgs.nixlore.dev>
+In-Reply-To: <105422@nixpkgs.nixlore.dev>
+References: <105422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105382#issuecomment-750435005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105422#issuecomment-750436434
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Did you investigate why that's happening?
 
-  1 package built:
-
-- qjackctl
+I did not.
