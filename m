@@ -1,27 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imapfilter: 2.6.16 -> 2.7.5
-Date: Wed, 23 Dec 2020 16:31:52 +0000
-Message-ID: <107475.rc548042003@nixpkgs.nixlore.dev>
-In-Reply-To: <107475.rc548036878@nixpkgs.nixlore.dev>
-References: <107475@nixpkgs.nixlore.dev> <107475.rc548036878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncmpcpp: 0.8.2 -> 0.9.1
+Date: Wed, 23 Dec 2020 16:38:17 +0000
+Message-ID: <107480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107475#discussion_r548042003
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107480
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/imapfilter.nix b/pkgs/applications/networking/mailreaders/imapfilter.nix
-> @@ -1,27 +1,27 @@
-> [...]
-> +  version = "2.7.5";
->  
->    src = fetchFromGitHub {
->      owner = "lefcha";
->      repo = "imapfilter";
->      rev = "v${version}";
-> -    sha256 = "0f65sg6hhv6778fxwsz4hvarbm97dsb8jj0mg7a9qs273r35pqck";
-> +    sha256 = "nbVwbPkNbJz4GHhvOp+QVgiBqKA/HR34p4x3NXJB7ig=";
+###### Motivation for this change
 
-To update the package of course.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107480
+base-commit: 043683f9fc899ec38e01172981dec4547c4a966a
