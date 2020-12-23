@@ -1,39 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang: make systemdSupport overridable
-Date: Wed, 23 Dec 2020 22:38:33 +0000
-Message-ID: <107500.patch.a5d8d22dc774@nixpkgs.nixlore.dev>
-In-Reply-To: <107500@nixpkgs.nixlore.dev>
-References: <107500@nixpkgs.nixlore.dev>
+Subject: Re: lib.generators.toINI cannot generate files without "sections"
+Date: Wed, 23 Dec 2020 22:42:28 +0000
+Message-ID: <107491.c750504978@nixpkgs.nixlore.dev>
+In-Reply-To: <107491@nixpkgs.nixlore.dev>
+References: <107491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107500/commits/a5d8d22dc774ee77abe6d0a4fb1afc8b86c324c7
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107491#issuecomment-750504978
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/generic-builder.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Hmm, with your above suggestion, what if one wants a file like
+```ini
+global=value
 
-diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-index 18b658ae37ce..91ea2fe57ab9 100644
---- a/pkgs/development/interpreters/erlang/generic-builder.nix
-+++ b/pkgs/development/interpreters/erlang/generic-builder.nix
-@@ -5,7 +5,7 @@
- , unixODBC ? null # odbcSupport
- , libGL ? null, libGLU ? null, wxGTK ? null, wxmac ? null, xorg ? null # wxSupport
- , parallelBuild ? false
--, withSystemd ? stdenv.isLinux, systemd # systemd support in epmd
-+, systemd
- }:
- 
- { baseName ? "erlang"
-@@ -20,6 +20,7 @@
- , enableKernelPoll ? true
- , javacSupport ? false, javacPackages ? [ openjdk8 ]
- , odbcSupport ? false, odbcPackages ? [ unixODBC ]
-+, withSystemd ? stdenv.isLinux # systemd support in epmd
- , wxSupport ? true, wxPackages ? [ libGL libGLU wxGTK xorg.libX11 ]
- , preUnpack ? "", postUnpack ? ""
- , patches ? [], patchPhase ? "", prePatch ? "", postPatch ? ""
+[global]
+foo=10
+```
+
+This can't be encoded with
+```nix
+{
+  global = "value";
+  global.foo = 10;
+}
+```
+
+Because that's invalid Nix
+
+Or would that be invalid INI too?
