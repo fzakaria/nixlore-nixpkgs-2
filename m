@@ -1,38 +1,43 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Kicad: 5.1.8 -> 5.1.9
-Date: Wed, 23 Dec 2020 13:01:14 +0000
-Message-ID: <107467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kicad: fix update.sh multiple tag reply handling
+Date: Wed, 23 Dec 2020 13:01:15 +0000
+Message-ID: <107467.patch.a50bbfc2b3ec@nixpkgs.nixlore.dev>
+In-Reply-To: <107467@nixpkgs.nixlore.dev>
+References: <107467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107467/commits/a50bbfc2b3ec193133e8fc8bc2dff5690b7dd234
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new stable version tagged
-
-###### Things done
-fixed update.sh to handle multiple responses from `git ls-remote --heads --tags` (taking the last rather than the first response)
-run update.sh to update stable and unstable
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
- - `8 packages updated:
-kicad-with-packages3d (5.1.8 → 5.1.9) kicad (5.1.8 → 5.1.9) python39Packages.kicad (5.1.8 → 5.1.9) python38Packages.kicad (5.1.8 → 5.1.9) python37Packages.kicad (5.1.8 → 5.1.9) kicad-small (5.1.8 → 5.1.9) kicad-unstable (2020-12-01 → 2020-12-23) kicad-unstable-small (2020-12-01 → 2020-12-23)`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - stable: `6347308864 -> 6764336248`
-  - unstable: `6925383008 -> 6926087408`
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+and fix tabs in update.sh
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107467
-base-commit: 08970e66abb4c599af819e3db864dc6106c34632
+ pkgs/applications/science/electronics/kicad/update.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/update.sh b/pkgs/applications/science/electronics/kicad/update.sh
+index cfd78323b77a..099440956ae7 100755
+--- a/pkgs/applications/science/electronics/kicad/update.sh
++++ b/pkgs/applications/science/electronics/kicad/update.sh
+@@ -144,7 +144,7 @@ for version in "${all_versions[@]}"; do
+           for lib in "${libs[@]}"; do
+             echo "Checking ${lib}" >&2
+             url="${gitlab}/libraries/kicad-${lib}.git"
+-            lib_rev="$(${get_rev} "${url}" "${version}" | cut -f1 | head -n1)"
++            lib_rev="$(${get_rev} "${url}" "${version}" | cut -f1 | tail -n1)"
+             has_rev="$(grep -sm 1 "\"${pname}\"" -A 19 "${file}" | grep -sm 1 "${lib_rev}" || true)"
+             has_hash="$(grep -sm 1 "\"${pname}\"" -A 20 "${file}" | grep -sm 1 "${lib}.sha256" || true)"
+             if [[ -n ${has_rev} && -n ${has_hash} && -z ${clean} ]]; then
+@@ -173,8 +173,8 @@ printf "}\n"
+ } > "${tmp}"
+ 
+ if grep '""' "${tmp}"; then
+-	echo "empty value detected, out of space?" >&2
+-	exit "1"
++  echo "empty value detected, out of space?" >&2
++  exit "1"
+ fi
+ 
+ mv "${tmp}" "${file}"
