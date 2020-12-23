@@ -1,23 +1,38 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: install shell completions
-Date: Wed, 23 Dec 2020 02:49:52 +0000
-Message-ID: <107434.c749895106@nixpkgs.nixlore.dev>
-In-Reply-To: <107434@nixpkgs.nixlore.dev>
-References: <107434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.netcdf4: 1.5.5 -> 1.5.5.1
+Date: Wed, 23 Dec 2020 02:50:11 +0000
+Message-ID: <107372.r557479589@nixpkgs.nixlore.dev>
+In-Reply-To: <107372@nixpkgs.nixlore.dev>
+References: <107372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107434#issuecomment-749895106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107372#pullrequestreview-557479589
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this change causes over 500 rebuilds, do you mind targeting the staging branch
+Approved.
 
-```
-git rebase --onto=staging HEAD~1
-git push .. ... --force
-```
-then change the base branch in the github PR from `master` -> `staging`
+LGTM
 
-See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
+Result of nixpkgs-review pr 107372 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+
+- python37Packages.arviz
+- python37Packages.pymc3    13 packages built:
+
+- python37Packages.boltztrap2
+- python37Packages.h5netcdf
+- python37Packages.netcdf4
+- python37Packages.pygmt
+- python37Packages.wrf-python
+- python38Packages.boltztrap2
+- python38Packages.h5netcdf
+- python38Packages.netcdf4
+- python38Packages.pygmt
+- python38Packages.wrf-python
+- python39Packages.boltztrap2
+- python39Packages.h5netcdf
+- python39Packages.netcdf4
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
