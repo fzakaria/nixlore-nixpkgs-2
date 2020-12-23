@@ -1,15 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next with systemd privacy fix
-Date: Wed, 23 Dec 2020 10:58:53 +0000
-Message-ID: <107086.c750141310@nixpkgs.nixlore.dev>
-In-Reply-To: <107086@nixpkgs.nixlore.dev>
-References: <107086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnats: format hardened flag isn't supported
+Date: Wed, 23 Dec 2020 11:04:29 +0000
+Message-ID: <107435.c750148349@nixpkgs.nixlore.dev>
+In-Reply-To: <107435@nixpkgs.nixlore.dev>
+References: <107435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107086#issuecomment-750141310
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107435#issuecomment-750148349
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh considering there's less than [500 queued jobs](https://hydra.nixos.org/eval/1637068?filter=x86_64-linux&compare=1636988&full=#tabs-unfinished) left for `x86_64-linux`, I assume this is good to merge (and we can trigger a NixOS eval afterwards?)
+Result of `nixpkgs-review pr 107435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- ghdl (ghdl-mcode)
+- ghdl-llvm
+- gnat (gnat9)
+- gnat10
+- gnat6
+- gnatboot
+
+Only took 4 hours to build...
