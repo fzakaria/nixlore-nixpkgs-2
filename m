@@ -1,32 +1,15 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
-Date: Wed, 23 Dec 2020 14:58:19 +0000
-Message-ID: <107473.patch.99f3e33d291a@nixpkgs.nixlore.dev>
-In-Reply-To: <107473@nixpkgs.nixlore.dev>
-References: <107473@nixpkgs.nixlore.dev>
+Subject: Re: Nixos-rebuild fails when trying to build a custom kernel as per wiki instructions
+Date: Wed, 23 Dec 2020 14:58:38 +0000
+Message-ID: <107346.c750337348@nixpkgs.nixlore.dev>
+In-Reply-To: <107346@nixpkgs.nixlore.dev>
+References: <107346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107473/commits/99f3e33d291a95bb8e4702e44e9eea81016cbbc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107346#issuecomment-750337348
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 3bdb8c4f2973..c5ab3e413791 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -249,8 +249,7 @@ let
-         find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
- 
-         # Keep root and arch-specific Makefiles
--        chmod u-w Makefile
--        chmod u-w arch/$arch/Makefile*
-+        chmod u-w Makefile arch/"$arch"/Makefile*
- 
-         # Keep whole scripts dir
-         chmod u-w -R scripts
+Can you check if https://github.com/NixOS/nixpkgs/pull/107473 fixes your issue?
