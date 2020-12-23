@@ -1,33 +1,38 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pipewire: install gstreamer plugins
-Date: Wed, 23 Dec 2020 20:34:46 +0000
-Message-ID: <107489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pipewire: move gstreamer plugins to separate output
+Date: Wed, 23 Dec 2020 20:34:47 +0000
+Message-ID: <107489.patch.6e24e3edd897@nixpkgs.nixlore.dev>
+In-Reply-To: <107489@nixpkgs.nixlore.dev>
+References: <107489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107489/commits/6e24e3edd8976ab3811f1540e8ea2b4ee55d7713
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Install gstreamer plugins by default so that they're found by `gst-launch`, etc.  (which will look in `/run/current-system/sw`).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107489
-base-commit: 57a787c9fa91f149c86a1ce83d57e07cfa589e07
+ pkgs/development/libraries/pipewire/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index c9697ee1a424..ce328f317c51 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
+     "lib"
+     "pulse"
+     "jack"
++    "gstreamer"
+     "dev"
+     "doc"
+     "installedTests"
+@@ -119,6 +120,7 @@ stdenv.mkDerivation rec {
+     moveToOutput "share/systemd/user/pipewire-pulse.*" "$pulse"
+     moveToOutput "lib/systemd/user/pipewire-pulse.*" "$pulse"
+     moveToOutput "bin/pipewire-pulse" "$pulse"
++    moveToOutput "lib/gstreamer-1.0/*" "$gstreamer"
+   '';
+ 
+   passthru.tests = {
