@@ -1,15 +1,17 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
-Date: Wed, 23 Dec 2020 20:37:27 +0000
-Message-ID: <107268.c750464373@nixpkgs.nixlore.dev>
-In-Reply-To: <107268@nixpkgs.nixlore.dev>
-References: <107268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus: 2.22.2 -> 2.23.0
+Date: Wed, 23 Dec 2020 20:38:00 +0000
+Message-ID: <107469.r558218064@nixpkgs.nixlore.dev>
+In-Reply-To: <107469@nixpkgs.nixlore.dev>
+References: <107469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268#issuecomment-750464373
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107469#pullrequestreview-558218064
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer: Thanks. Fixes applied.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
