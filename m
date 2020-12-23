@@ -1,28 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
-Date: Wed, 23 Dec 2020 20:27:25 +0000
-Message-ID: <107444.rc548208709@nixpkgs.nixlore.dev>
-In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
-References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pipewire: install gstreamer plugins
+Date: Wed, 23 Dec 2020 20:34:46 +0000
+Message-ID: <107489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r548208709
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107489
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
-> @@ -0,0 +1,32 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
-> +
-> +# This script is temporarily needed while we transition the manual to
-> +# CommonMark. It converts the .md files in the regular manual folder
-> +# into DocBook files in the from_md folder.
+###### Motivation for this change
 
-> but we also build half of firefox due to polkit rules being in javascript, so having pandoc in the build closure is a small problem
+Install gstreamer plugins by default so that they're found by `gst-launch`, etc.  (which will look in `/run/current-system/sw`).
 
-Bloat in one area shouldn't be an excuse for adding more bloat.
+###### Things done
 
-I'm strongly :-1: (as in "veto") on having a GHC dependency in the NixOS base system, even if it's just a build-time dependency.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107489
+base-commit: 57a787c9fa91f149c86a1ce83d57e07cfa589e07
