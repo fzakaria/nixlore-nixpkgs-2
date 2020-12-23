@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mpdscribble: init
-Date: Wed, 23 Dec 2020 20:53:28 +0000
-Message-ID: <97553.r558217968@nixpkgs.nixlore.dev>
-In-Reply-To: <97553@nixpkgs.nixlore.dev>
-References: <97553@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2020 22:00:10 +0000
+Message-ID: <97553.rc548276359@nixpkgs.nixlore.dev>
+In-Reply-To: <97553.rc548170485@nixpkgs.nixlore.dev>
+References: <97553@nixpkgs.nixlore.dev> <97553.rc548170485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97553#pullrequestreview-558217968
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97553#discussion_r548276359
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/audio/mpdscribble.nix b/nixos/modules/services/audio/mpdscribble.nix
+> @@ -0,0 +1,236 @@
+> [...]
+> +
+> +  };
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.mpdscribble = {
+> +      after = [ "mpd.service" "network.target" ];
 
-I think this module needs a few changes before it is ready. If you need any clarification, or even help, please don't hesitate to ping me and I'll do what I can. Thanks for working on this, it seems like a desired feature for our OS :+1:
+I've added a check on "localhost", however this does not work n the case where the user is connecting to the local mpd through the public ip. Not sure how to best solve this.
