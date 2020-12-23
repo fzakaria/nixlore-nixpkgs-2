@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.JPype1: 1.1.2 -> 1.2.0
-Date: Wed, 23 Dec 2020 17:32:55 +0000
-Message-ID: <107474.r558137117@nixpkgs.nixlore.dev>
-In-Reply-To: <107474@nixpkgs.nixlore.dev>
-References: <107474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] pam: 1.3.1 -> 1.5.1
+Date: Wed, 23 Dec 2020 17:33:09 +0000
+Message-ID: <107185.merged.1608744789@nixpkgs.nixlore.dev>
+In-Reply-To: <107185@nixpkgs.nixlore.dev>
+References: <107185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107474#pullrequestreview-558137117
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107185
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 107474 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python37Packages.JPype1
-- python37Packages.JayDeBeApi
-- python38Packages.JPype1
-- python38Packages.JayDeBeApi
-- python39Packages.JPype1
-- python39Packages.JayDeBeApi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into staging as d703c1ef25775dbe94e9120fe988db24c2df48c3.
