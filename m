@@ -1,32 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.setuptools-scm-git-archive: Disable tests
-Date: Wed, 23 Dec 2020 21:30:01 +0000
-Message-ID: <107492.patch.77d9213735c1@nixpkgs.nixlore.dev>
-In-Reply-To: <107492@nixpkgs.nixlore.dev>
-References: <107492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdbm: 1.18.1 -> 1.19
+Date: Wed, 23 Dec 2020 21:30:17 +0000
+Message-ID: <107493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107492/commits/77d9213735c11d0913b3bbbca42b39b910e80fad
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107493
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/setuptools-scm-git-archive/default.nix      | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix b/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix
-index 9c08871339a5..d2b464054969 100644
---- a/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix
-+++ b/pkgs/development/python-modules/setuptools-scm-git-archive/default.nix
-@@ -14,6 +14,9 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytest ];
- 
-+  doCheck = false;
-+  pythonImportsCheck = [ "setuptools_scm_git_archive" ];
-+
-   meta = with stdenv.lib; {
-     description = "setuptools_scm plugin for git archives";
-     homepage = "https://github.com/Changaco/setuptools_scm_git_archive";
+Updates gdbm, including the fix that was adressed by the local patch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107493
+base-commit: 1bf598874faf12791607cfa25d1067d35dc6ca32
