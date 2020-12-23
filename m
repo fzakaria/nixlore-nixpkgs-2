@@ -1,24 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
-Date: Wed, 23 Dec 2020 20:09:48 +0000
-Message-ID: <107444.rc548196559@nixpkgs.nixlore.dev>
-In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
-References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
+Subject: Re: Add a nixpkgs-unstable-darwin channel
+Date: Wed, 23 Dec 2020 20:10:59 +0000
+Message-ID: <107466.c750455180@nixpkgs.nixlore.dev>
+In-Reply-To: <107466@nixpkgs.nixlore.dev>
+References: <107466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r548196559
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107466#issuecomment-750455180
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
-> @@ -0,0 +1,32 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
-> +
-> +# This script is temporarily needed while we transition the manual to
-> +# CommonMark. It converts the .md files in the regular manual folder
-> +# into DocBook files in the from_md folder.
+> Important to consider is also what to do soon with the aarch64-based darwin builds. Another separate channel?
 
-Oh, wait, so pandoc is already in the closure? Then I don't think we should do it this way.
+There is not a separate channel for aarch64-based linux builds, or is it?
+
+I think having nixpkgs-unstable-darwin for both x86_64-darwin and aarch64-darwin would be enough. I'd be happy to fix packages that work on x86_64-darwin but are broken on aarch64-darwin to work on both platforms once the stdenv for aarch64-darwin is ready.
+
+Edit: one thing that might be important: aarch64-darwin runners are able to build binaries also for x86_64-darwin via Rosetta2, so in this regard they are different when compared to aarch64-linux runners not being able to build binaries for x86_64-linux.
