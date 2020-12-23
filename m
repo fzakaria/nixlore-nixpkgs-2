@@ -1,17 +1,27 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kstars,qolibri: migrate to Qt5.15
-Date: Wed, 23 Dec 2020 17:30:00 +0000
-Message-ID: <104438.c750399724@nixpkgs.nixlore.dev>
-In-Reply-To: <104438@nixpkgs.nixlore.dev>
-References: <104438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_testing_bcachefs: 5.8.0-2020.09.07 -> 5.9.0-2020.11.17 // bcachefs-tools: 2020-08-25 -> 2020-11-17
+Date: Wed, 23 Dec 2020 19:06:29 +0000
+Message-ID: <104197.rc548149176@nixpkgs.nixlore.dev>
+In-Reply-To: <104197.rc548010688@nixpkgs.nixlore.dev>
+References: <104197@nixpkgs.nixlore.dev> <104197.rc548010688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104438#issuecomment-750399724
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104197#discussion_r548149176
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @doronbehar if you can double check i didn't try to rebuild it after the rebase
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+> @@ -22,34 +22,22 @@ stdenv.mkDerivation {
+> [...]
+>    '';
+>  
+> -  enableParallelBuilding = true;
+> -
+> -  nativeBuildInputs = [
+> -    pkgconfig
+> -  ];
+> +  nativeBuildInputs = [ pkgconfig ];
 
-Thank you
+Yes, please!
