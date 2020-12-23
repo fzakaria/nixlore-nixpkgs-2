@@ -1,15 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.generators.toINI cannot generate files without "sections"
-Date: Wed, 23 Dec 2020 21:56:01 +0000
-Message-ID: <107491.c750488347@nixpkgs.nixlore.dev>
-In-Reply-To: <107491@nixpkgs.nixlore.dev>
-References: <107491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.steam: add udev rules
+Date: Wed, 23 Dec 2020 21:56:16 +0000
+Message-ID: <107481.rc548273889@nixpkgs.nixlore.dev>
+In-Reply-To: <107481.rc548189985@nixpkgs.nixlore.dev>
+References: <107481@nixpkgs.nixlore.dev> <107481.rc548189985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107491#issuecomment-750488347
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107481#discussion_r548273889
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like https://en.wikipedia.org/wiki/INI_file#Global_properties instead. Sounds like something worth implementing
+> diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+> @@ -27,6 +27,12 @@ in stdenv.mkDerivation {
+>        chmod +x $out/bin/steamdeps
+>      ''}
+>  
+> +    # install udev rules
+> +    mkdir -p $out/etc/udev/rules.d/
+> +    cp ./subprojects/steam-devices/*.rules $out/etc/udev/rules.d/
+> +    substituteInPlace $out/etc/udev/rules.d/60-steam-input.rules \
+> +      --replace "/bin/sh" "${bash}/bin/bash"
+
+yes, sh is a subset of bash
