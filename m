@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorls: 1.4.2 -> 1.4.3
-Date: Wed, 23 Dec 2020 20:22:47 +0000
-Message-ID: <107138.merged.1608754967@nixpkgs.nixlore.dev>
-In-Reply-To: <107138@nixpkgs.nixlore.dev>
-References: <107138@nixpkgs.nixlore.dev>
+Subject: Re: Nixos-rebuild fails when trying to build a custom kernel as per wiki instructions
+Date: Wed, 23 Dec 2020 20:23:24 +0000
+Message-ID: <107346.c750459394@nixpkgs.nixlore.dev>
+In-Reply-To: <107346@nixpkgs.nixlore.dev>
+References: <107346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107138
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107346#issuecomment-750459394
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf86f58ea095bcf5c5558d4d8291e8c564b4692.
+@xaverdh yes, I can confirm #107473 fixes the issue.
