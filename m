@@ -1,32 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steamPackages.steam: add udev rules
-Date: Wed, 23 Dec 2020 17:19:02 +0000
-Message-ID: <107481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steamPackages.steam: add udev rules
+Date: Wed, 23 Dec 2020 17:19:03 +0000
+Message-ID: <107481.patch.05cd7ed44457@nixpkgs.nixlore.dev>
+In-Reply-To: <107481@nixpkgs.nixlore.dev>
+References: <107481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107481/commits/05cd7ed444579afd4362f3ea3a75da707bb0de9e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #107446
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107481
-base-commit: 6ae253fd5f40eb18fe0dd3d19662e5a044bfca92
+ pkgs/games/steam/steam.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+index fa99f39d68cb..ed837c9f0bd2 100644
+--- a/pkgs/games/steam/steam.nix
++++ b/pkgs/games/steam/steam.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, runtimeShell, traceDeps ? false}:
++{ stdenv, fetchurl, runtimeShell, traceDeps ? false, bash }:
+ 
+ let
+   traceLog = "/tmp/steam-trace-dependencies.log";
+@@ -27,6 +27,12 @@ in stdenv.mkDerivation {
+       chmod +x $out/bin/steamdeps
+     ''}
+ 
++    # install udev rules
++    mkdir -p $out/etc/udev/rules.d/
++    cp ./subprojects/steam-devices/*.rules $out/etc/udev/rules.d/
++    substituteInPlace $out/etc/udev/rules.d/60-steam-input.rules \
++      --replace "/bin/sh" "${bash}/bin/bash"
++
+     # this just installs a link, "steam.desktop -> /lib/steam/steam.desktop"
+     rm $out/share/applications/steam.desktop
+     sed -e 's,/usr/bin/steam,steam,g' steam.desktop > $out/share/applications/steam.desktop
