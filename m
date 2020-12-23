@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnats: format hardened flag isn't supported
-Date: Wed, 23 Dec 2020 00:54:26 +0000
-Message-ID: <107435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnats: format hardened flag isn't supported
+Date: Wed, 23 Dec 2020 00:54:27 +0000
+Message-ID: <107435.patch.07c40561791f@nixpkgs.nixlore.dev>
+In-Reply-To: <107435@nixpkgs.nixlore.dev>
+References: <107435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107435/commits/07c40561791fc72fd2fc3e97aa490cd54a9b2d93
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,6 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 When invoking a simple Ada program with `gcc` from `gnats10`, the
 following warnings are shown:
+
 ```
 $ gcc -c conftest.adb
 gnat1: warning: command-line option ‘-Wformat=1’ is valid for C/C++/ObjC/ObjC++ but not for Ada
@@ -20,6 +23,7 @@ gnat1: warning: ‘-Werror=’ argument ‘-Werror=format-security’ is not val
 $ echo $?
 0
 ```
+
 This is only spammy when compiling Ada programs inside a Nix derivation,
 but certain configure scripts (such as the ./configure script from the
 gcc that's built by coreboot's `make crossgcc` command) fail entirely
@@ -34,34 +38,28 @@ isn't supported as a hardening flag seems to be the more canonical way
 to do this in nixpgks.
 
 After this, Ada programs still compile:
+
 ```
 $ gcc -c conftest.adb
 $ echo $?
 0
 ```
+
 And the compiler output is empty.
-
-cc @ajs124 due to the nixos wiki edit and @petabyteboy due to `coreboot-utils` :-)
-
-This shouldn't be a scary rebuild, as the default gcc doesn't have ada support enabled.
-
-###### Motivation for this change
-Build Coreboot on NixOS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107435
-base-commit: 00f6d352bd4598bdcd6b5c9884430e9e2d6084a6
+ pkgs/build-support/cc-wrapper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 09cef8b8678d..85d71996b397 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -437,7 +437,7 @@ stdenv.mkDerivation {
+     '' + optionalString targetPlatform.isNetBSD ''
+       hardening_unsupported_flags+=" stackprotector fortify"
+     '' + optionalString cc.langAda or false ''
+-      hardening_unsupported_flags+=" stackprotector strictoverflow"
++      hardening_unsupported_flags+=" format stackprotector strictoverflow"
+     '' + optionalString cc.langD or false ''
+       hardening_unsupported_flags+=" format"
+     '' + optionalString targetPlatform.isWasm ''
