@@ -1,33 +1,35 @@
-From: "sbond75" <sbond75@users.noreply.github.com>
+From: "sbond75" <43617712+sbond75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cakelisp: init at 0.1.0
-Date: Wed, 23 Dec 2020 04:14:44 +0000
-Message-ID: <107439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sbond75
+Date: Wed, 23 Dec 2020 04:14:45 +0000
+Message-ID: <107439.patch.2ada47296453@nixpkgs.nixlore.dev>
+In-Reply-To: <107439@nixpkgs.nixlore.dev>
+References: <107439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439/commits/2ada4729645359ad7571c1927231bead70dadb32
 X-GitHub-Login: sbond75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add cakelisp and add myself as a maintainer.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107439
-base-commit: a7331d1403e7480b2a68700977cef290491ababc
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e3a0e4beee2a..a8b7ae6346b9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7921,6 +7921,12 @@
+     githubId = 720864;
+     name = "Sébastien Bourdeauducq";
+   };
++  sbond75 = {
++    name = "sbond75";
++    email = "43617712+sbond75@users.noreply.github.com";
++    github = "sbond75";
++    githubId = 43617712;
++  };
+   sboosali = {
+     email = "SamBoosalis@gmail.com";
+     github = "sboosali";
