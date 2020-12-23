@@ -1,33 +1,44 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gama: 2.09 -> 2.12
-Date: Wed, 23 Dec 2020 17:24:00 +0000
-Message-ID: <107482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gama: 2.09 -> 2.12
+Date: Wed, 23 Dec 2020 17:24:01 +0000
+Message-ID: <107482.patch.fd4a486dead5@nixpkgs.nixlore.dev>
+In-Reply-To: <107482@nixpkgs.nixlore.dev>
+References: <107482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107482/commits/fd4a486dead5c5b8404f33f76fe5af5022308a5e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am forwarding here a patch received by mail, mainly for CI to kick in, to avoid direct push to master and allow others to review.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107482
-base-commit: 6ae253fd5f40eb18fe0dd3d19662e5a044bfca92
+ pkgs/applications/science/geometry/gama/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/geometry/gama/default.nix b/pkgs/applications/science/geometry/gama/default.nix
+index fe606125c552..c5e95d37b510 100644
+--- a/pkgs/applications/science/geometry/gama/default.nix
++++ b/pkgs/applications/science/geometry/gama/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchurl, lib, expat, octave, libxml2, texinfo }:
++{ stdenv, fetchurl, lib, expat, octave, libxml2, texinfo, zip }:
+ stdenv.mkDerivation rec {
+   pname = "gama";
+-  version = "2.09";
++  version = "2.12";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0c1b28frl6109arj09v4zr1xs859krn8871mkvis517g5pb55dc9";
++    sha256 = "0zfilasalsy29b7viw0iwgnl9bkvp0l87gpxl1hx7379l8agwqyj";
+   };
+ 
+   buildInputs = [ expat ];
+ 
+-  nativeBuildInputs = [ texinfo ];
++  nativeBuildInputs = [ texinfo zip ];
+ 
+   checkInputs = [ octave libxml2 ];
+   doCheck = true;
