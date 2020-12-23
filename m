@@ -1,17 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vm-test-run-boot-bios-usb blocker
-Date: Wed, 23 Dec 2020 11:04:56 +0000
-Message-ID: <104642.c750148913@nixpkgs.nixlore.dev>
-In-Reply-To: <104642@nixpkgs.nixlore.dev>
-References: <104642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vyper: init at 0.2.8
+Date: Wed, 23 Dec 2020 14:28:35 +0000
+Message-ID: <104758.rc547984922@nixpkgs.nixlore.dev>
+In-Reply-To: <104758.patch.86df2a78a34d@nixpkgs.nixlore.dev>
+References: <104758@nixpkgs.nixlore.dev> <104758.patch.86df2a78a34d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104642#issuecomment-750148913
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104758#discussion_r547984922
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a flaky test, but not a channel blocker. `nixos-20.09` advanced a day ago:
+> diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+> @@ -0,0 +1,71 @@
+> +{ stdenv, lib, python3, fetchPypi, git, asttokens, pycryptodome
+> +, pytest_xdist, pytestcov, recommonmark, semantic-version, sphinx
+> +, sphinx_rtd_theme, testfixtures, hypothesis, pytestCheckHook }:
+> +
+> +python3.pkgs.buildPythonPackage rec {
 
-![image](https://user-images.githubusercontent.com/183879/102990079-10010a00-4517-11eb-8b8c-ee29126338dd.png)
+```suggestion
+python3Packages.buildPythonPackage rec {
+```
