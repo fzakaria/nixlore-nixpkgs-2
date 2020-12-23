@@ -1,17 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus: 2.22.2 -> 2.23.0
-Date: Wed, 23 Dec 2020 20:38:00 +0000
-Message-ID: <107469.r558218064@nixpkgs.nixlore.dev>
-In-Reply-To: <107469@nixpkgs.nixlore.dev>
-References: <107469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pipewire: install gstreamer plugins
+Date: Wed, 23 Dec 2020 20:40:36 +0000
+Message-ID: <107489.c750465416@nixpkgs.nixlore.dev>
+In-Reply-To: <107489@nixpkgs.nixlore.dev>
+References: <107489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107469#pullrequestreview-558218064
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107489#issuecomment-750465416
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+I don't know if gstreamer applications (like totem) can automatically use the pipewire plugins when available.  If this is the case, then we should probably make an `GST_PLUGINS_SYSTEM_PATH_1_0` environment variable instead.
