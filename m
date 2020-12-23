@@ -1,15 +1,24 @@
-From: "ruler501" <ruler501@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add some missing Vim packages
-Date: Wed, 23 Dec 2020 21:19:16 +0000
-Message-ID: <107356.c750478133@nixpkgs.nixlore.dev>
-In-Reply-To: <107356@nixpkgs.nixlore.dev>
-References: <107356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
+Date: Wed, 23 Dec 2020 21:24:58 +0000
+Message-ID: <107444.rc548251369@nixpkgs.nixlore.dev>
+In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
+References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107356#issuecomment-750478133
-X-GitHub-Login: ruler501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r548251369
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just not sure what the requirements are for testing to get things added to nixpkgs. I've tested all the ones in the commit and only had issues with the nerd-tree git plugin so far with a manual implementation in my `home.nix`. I won't be able to test anymore until next week though.
+> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+> @@ -0,0 +1,32 @@
+> +#! /usr/bin/env nix-shell
+> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
+> +
+> +# This script is temporarily needed while we transition the manual to
+> +# CommonMark. It converts the .md files in the regular manual folder
+> +# into DocBook files in the from_md folder.
+
+@jtojnar What is currently adding pandoc to the NixOS closure?
