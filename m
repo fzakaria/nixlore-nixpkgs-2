@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.zstd: 1.4.5.1 -> 1.4.8.1
-Date: Wed, 23 Dec 2020 21:34:25 +0000
-Message-ID: <107494.patch.ed0c68df46de@nixpkgs.nixlore.dev>
-In-Reply-To: <107494@nixpkgs.nixlore.dev>
-References: <107494@nixpkgs.nixlore.dev>
+Subject: Meta issue for zoom-us
+Date: Wed, 23 Dec 2020 21:39:26 +0000
+Message-ID: <107495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107494/commits/ed0c68df46de55925730343119a23d6f53ab7d71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107495
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
-index d57416ac18a4..95626c802bad 100644
---- a/pkgs/development/python-modules/zstd/default.nix
-+++ b/pkgs/development/python-modules/zstd/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "zstd";
--  version = "1.4.5.1";
-+  version = "1.4.8.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2a1806d625bd2d8944ead4b3018fc6444a31467fa09935e9c1d4296275f024c6";
-+    sha256 = "b62b21eb850abd6b8c0046bfc1c5c773c873eeb94f1904ef1ff304e98b62b80e";
-   };
- 
-   postPatch = ''
+- [x] Outdated: ~~https://github.com/NixOS/nixpkgs/pull/105979~~ https://github.com/NixOS/nixpkgs/pull/109602
+- [x] Segfaults when launching a file explorer: ~~[`6fcf95e` (#105979)](https://github.com/NixOS/nixpkgs/pull/105979/commits/6fcf95efff9530dcc3ee6dc0527d46e4561cfd22)~~ - somehow got fixed with https://github.com/NixOS/nixpkgs/pull/109602 .
+- [x] Update script fix https://github.com/NixOS/nixpkgs/pull/110133 .
+- [ ] Possible workaround for gnome / wayland screen sharing? https://github.com/NixOS/nixpkgs/issues/107233
+- [ ] Pulseaudio sinks switch https://github.com/NixOS/nixpkgs/issues/80042
+- [ ] SSO sign in https://github.com/NixOS/nixpkgs/issues/73532
+- [ ] Doesn't work on non nixos? https://github.com/NixOS/nixpkgs/issues/94958
+- [x] Latest versions don't work at all due to opengl related issues a bit like the above and like in https://github.com/NixOS/nixpkgs/issues/52498 and similar to what I experience when I try to update it in https://github.com/NixOS/nixpkgs/pull/105979 .
+- [x] Wrong Qt version used? Upstream's bundled qt libraries seem like they intend it to be used with qt5.12.9 which is updated from 5.12.7 at https://github.com/NixOS/nixpkgs/pull/107483 .
+
+Ccing everyone involved in all issues mentioned above who use Zoom and might be able to help.
+
+@tadfisher @danbst @lambdafu @3noch @romildo @worldofpeace @lovesegfault @mkg20001 @kennyballou @samuela @katsar0v @knarrff @ConnorNovak @felixgolcher @svalaskevicius @eethann @jameysharp .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107495
