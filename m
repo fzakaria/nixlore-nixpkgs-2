@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtractor: 0.9.18 -> 0.9.19
-Date: Wed, 23 Dec 2020 05:07:02 +0000
-Message-ID: <107411.merged.1608700022@nixpkgs.nixlore.dev>
-In-Reply-To: <107411@nixpkgs.nixlore.dev>
-References: <107411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcrl2: 201707 -> 202006
+Date: Wed, 23 Dec 2020 05:22:19 +0000
+Message-ID: <107441.c749940090@nixpkgs.nixlore.dev>
+In-Reply-To: <107441@nixpkgs.nixlore.dev>
+References: <107441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107411
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107441#issuecomment-749940090
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ae527c50e049570dd25132f9325527aa2320e32.
+I think I figured out the Qt fix. GUI launches now.
