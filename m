@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Add service definition: lotide
-Date: Wed, 23 Dec 2020 23:52:29 +0000
-Message-ID: <107505.patch.328d1b0dd57d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Add service definition: hitide
+Date: Wed, 23 Dec 2020 23:52:30 +0000
+Message-ID: <107505.patch.4b6a6c8ab87e@nixpkgs.nixlore.dev>
 In-Reply-To: <107505@nixpkgs.nixlore.dev>
 References: <107505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505/commits/328d1b0dd57d1fd35dc89205d21dec8fe207ffbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505/commits/4b6a6c8ab87ebdc88d81472ed24ad9c6441f0946
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,124 +15,70 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
  nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/web-apps/lotide.nix | 99 ++++++++++++++++++++++
- 2 files changed, 100 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/lotide.nix
+ nixos/modules/services/web-apps/hitide.nix | 45 ++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/hitide.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 30fdde780098..f8d925a3d263 100644
+index f8d925a3d263..e38d409491ea 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -887,6 +887,7 @@
-   ./services/web-apps/jitsi-meet.nix
-   ./services/web-apps/keycloak.nix
-   ./services/web-apps/limesurvey.nix
-+  ./services/web-apps/lotide.nix
-   ./services/web-apps/mattermost.nix
-   ./services/web-apps/mediawiki.nix
-   ./services/web-apps/miniflux.nix
-diff --git a/nixos/modules/services/web-apps/lotide.nix b/nixos/modules/services/web-apps/lotide.nix
+@@ -880,6 +880,7 @@
+   ./services/web-apps/grocy.nix
+   ./services/web-apps/hedgedoc.nix
+   ./services/web-apps/hledger-web.nix
++  ./services/web-apps/hitide.nix
+   ./services/web-apps/icingaweb2/icingaweb2.nix
+   ./services/web-apps/icingaweb2/module-monitoring.nix
+   ./services/web-apps/ihatemoney
+diff --git a/nixos/modules/services/web-apps/hitide.nix b/nixos/modules/services/web-apps/hitide.nix
 new file mode 100644
-index 000000000000..c8c15e7871f5
+index 000000000000..2b021a6ef505
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/lotide.nix
-@@ -0,0 +1,99 @@
++++ b/nixos/modules/services/web-apps/hitide.nix
+@@ -0,0 +1,45 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
-+  cfg = config.services.lotide;
++  cfg = config.services.hitide;
 +in
 +{
-+  options.services.lotide = {
-+    enable = mkEnableOption "the lotide service";
++  options.services.hitide = {
++    enable = mkEnableOption "the hitide service";
 +
-+    databaseUrl = mkOption {
-+      default = null;
++    backendHost = mkOption {
++      default = "localhost";
 +      type = types.str;
-+      description = "Credentials for database connection.";
-+      example = "postgresql://user:passwort@somehost:5432/databasename";
++      description = "URL path to lotide.";
++      example = "http://localhost:3333/";
 +    };
 +
-+    hostUrlActivityPub = mkOption {
-+      default = null;
-+      type = types.str;
-+      description = "If using the recommended proxy setup, set this to your root address.";
-+      example = "https://example.com";
-+    };
-+
-+    hostUrlAPI = mkOption {
-+      default = null;
-+      type = types.str;
-+      description = "URL for API.";
-+
-+      example = "https://example.com/api";
-+    };
-+
-+    apubProxyRewrites= mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = "Set to `true` to make signatures work with the proxy setup.";
-+    };
-+
-+    allowForwarded = mkOption {
-+      default = null;
-+      type = types.str;
-+      description = "Set to true to make ratelimiting work with the proxy setup.";
-+    };
-+
-+    smtpUrl = mkOption {
-+      default = null;
-+      type = types.str;
-+      description = "URL used to access SMTP server, required for sending email.";
-+
-+      example = "smtps://username:password@smtp.example.com";
-+    };
-+
-+    smtpFrom = mkOption {
-+      default = null;
-+      type = types.str;
-+      description = "From value used in sent emails, required for sending email.";
-+    };
-+
-+    mediaLocation = mkOption {
-+      default = null;
-+      type = types.str;
-+      description = ''
-+        Directory on disk used for storing uploaded images. If not set, image uploads will be disabled.
-+        Must be created before this service is started.
-+      '';
-+
-+      example = "/var/lotide/imgs";
++    port = mkOption {
++      default = 4333;
++      type = types.port;
++      description = "Port number to bind to.";
 +    };
 +  };
 +
 +  config = mkIf cfg.enable {
-+    systemd.services.lotide = {
-+      description = "lotide Service";
++    systemd.services.hitide = {
++      description = "hitide Service";
 +      wantedBy = [ "multi-user.target" ];
-+      after = [ "networking.target" ];
++      after = [ "networking.target" ] ++ lib.optional (cfg.backendHost == "localhost") "lotide.service";
 +      environment = {
-+        DATABASE_URL         = cfg.databaseUrl;
-+        HOST_URL_ACTIVITYPUB = cfg.hostUrlActivityPub;
-+        HOST_URL_API         = cfg.hostUrlAPI;
-+        SMTP_URL             = cfg.smtpUrl;
-+        SMTP_FROM            = cfg.smtpFrom;
-+        MEDIA_LOCATION       = cfg.mediaLocation;
-+      }
-+      // lib.optional cfg.apubProxyRewrites { APUB_PROXY_REWRITES = "true"; }
-+      // lib.optional cfg.allowForwarded    { ALLOW_FORWARDED     = "true"; }
-+      ;
++        BACKEND_HOST = cfg.backendHost;
++        PORT         = builtins.toString cfg.port;
++      };
 +      serviceConfig = {
 +        DynamicUser = true;
-+        ExecStart = "${pkgs.lotide}/bin/lotide";
++        ExecStart = "${pkgs.hitide}/bin/hitide";
 +        PrivateTmp = true;
 +        Restart = "always";
-+        StateDirectory = "lotide";
-+        WorkingDirectory = "%S/lotide";
++        StateDirectory = "hitide";
++        WorkingDirectory = "%S/hitide";
 +      };
 +    };
 +  };
 +}
-+
