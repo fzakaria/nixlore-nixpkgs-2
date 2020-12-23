@@ -1,55 +1,33 @@
-From: "vakili" <vakili@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tarsnap service fails on restore (can't update time)
-Date: Wed, 23 Dec 2020 08:27:45 +0000
-Message-ID: <107447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spago: 0.17.0 -> 0.18.0
+Date: Wed, 23 Dec 2020 08:32:58 +0000
+Message-ID: <107448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107447
-X-GitHub-Login: vakili
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107448
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to use the [Tarsnap service](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/backup/tarsnap.nix) with the following configuration:
+###### Motivation for this change
 
-```nix
-services.tarsnap = {
-  enable = true;
-  archives = { test = { verbose=true; directories = [ "/home/infty/testdir" ]; };
-  };
-};
-```
+Update spago to 0.18.0: https://github.com/purescript/spago/releases/tag/0.18.0
 
-Running `systemctl start tarsnap-test.service` works as expected, but `systemctl start tarsnap-restore-test.service` fails, and `systemctl status tarsnap-restore-test.service` yields the following output
+###### Things done
 
-```
-tarsnap-restore-test-start[18043]: x home/infty/testdir/: Can't set user=1001/group=100 for home/infty/testdirCan't update time for home/infty/testdir
-tarsnap-restore-test-start[18043]: tarsnap: Error exit delayed from previous errors.
-arsnap-restore-test.service: Main process exited, code=exited, status=1/FAILURE
-tarsnap-restore-test.service: Failed with result 'exit-code'.
-Failed to start Tarsnap restore 'test'.
-```
-
-The error message "can't update time [...]" can be traced to [this branch in the tarsnap code](https://github.com/Tarsnap/tarsnap/blob/406578732c2170b747ce0df8dfec63b648839790/libarchive/archive_write_disk.c#L1925).
-
-The behavior of the _restore_ service is specified in `tarsnap.nix`:
-```nix
-        script = let
-          tarsnap = ''tarsnap --configfile "/etc/tarsnap/${name}.conf"'';
-          lastArchive = ''$(${tarsnap} --list-archives | sort | tail -1)'';
-          run = ''${tarsnap} -x -f "${lastArchive}" ${optionalString cfg.verbose "-v"}'';
-```
-
-And (surprisingly to me) `sudo tarsnap -x -f test-20201223075139 --keyfile /root/tarsnap.key` works as expected, i.e. it creates a new directory with the archived contents.
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: services.tarsnap
-# a list of nixos modules affected by the problem
-module: tarsnap
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107447
+GitHub: https://github.com/NixOS/nixpkgs/pull/107448
+base-commit: a159d6d03a886cc397bca6a8193236cc1229be48
