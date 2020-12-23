@@ -1,52 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nightmared" <nightmared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] sdrangel: 4.21.1 -> 6.4.0
-Date: Wed, 23 Dec 2020 17:36:19 +0000
-Message-ID: <107483.patch.845a46087979@nixpkgs.nixlore.dev>
-In-Reply-To: <107483@nixpkgs.nixlore.dev>
-References: <107483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yj: 4.0.0 -> 5.0.0
+Date: Wed, 23 Dec 2020 17:37:15 +0000
+Message-ID: <107484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483/commits/845a4608797976d17ba7a96eb53dddedf7860640
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107484
+X-GitHub-Login: nightmared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/sdrangel/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index 3197a7d0cc4a..96f6df2744be 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -32,13 +32,13 @@ uhd
- 
- mkDerivation rec {
-   pname = "sdrangel";
--  version = "4.21.1";
-+  version = "6.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "f4exb";
-     repo = "sdrangel";
-     rev = "v${version}";
--    sha256 = "y6BVwnSJXiapgm9pAuby1DLLeU5MSyB4uqEa3oS35/U=";
-+    sha256 = "4iJoKs0BHmBR6JRFuTIqs0GW3SjhPRMPRlqdyTI38T4=";
-     fetchSubmodules = false;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 769c94c44b83..aa0dc604079e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19156,7 +19156,7 @@ in
- 
-   sdparm = callPackage ../os-specific/linux/sdparm { };
- 
--  sdrangel = libsForQt512.callPackage ../applications/radio/sdrangel {  };
-+  sdrangel = libsForQt5.callPackage ../applications/radio/sdrangel {  };
- 
-   sepolgen = callPackage ../os-specific/linux/sepolgen { };
- 
+This PR is necessary to advance https://github.com/cargo2nix/cargo2nix/pull/165
+(older versions of yj didn't differenciate between integers and floats,
+which can break cargo manifests when converting from TOML to JSON and back).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107484
+base-commit: 57a787c9fa91f149c86a1ce83d57e07cfa589e07
