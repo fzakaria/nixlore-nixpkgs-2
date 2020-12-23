@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keystore-explorer: init at 5.4.4
-Date: Mon, 21 Dec 2020 08:26:55 +0000
-Message-ID: <96046.merged.1608539215@nixpkgs.nixlore.dev>
-In-Reply-To: <96046@nixpkgs.nixlore.dev>
-References: <96046@nixpkgs.nixlore.dev>
+Subject: Re: Support for Apple Silicon (aarch64-darwin)
+Date: Wed, 23 Dec 2020 12:29:58 +0000
+Message-ID: <95903.c750261581@nixpkgs.nixlore.dev>
+In-Reply-To: <95903@nixpkgs.nixlore.dev>
+References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96046
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-750261581
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf07ee632ab108535f743642f3b9a3a1804a889.
+We now have a total of 6 M1 Mac Minis. In the next week, I hope to have them online (our current provisioning system doesn't work with them, unfortunately). Will update this ticket once this is done.
