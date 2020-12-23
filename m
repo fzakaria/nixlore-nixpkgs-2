@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add some missing Vim packages
-Date: Wed, 23 Dec 2020 14:28:42 +0000
-Message-ID: <107356.c750324057@nixpkgs.nixlore.dev>
-In-Reply-To: <107356@nixpkgs.nixlore.dev>
-References: <107356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: init at 2.9.0
+Date: Wed, 23 Dec 2020 14:29:57 +0000
+Message-ID: <107454.c750324593@nixpkgs.nixlore.dev>
+In-Reply-To: <107454@nixpkgs.nixlore.dev>
+References: <107454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107356#issuecomment-750324057
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107454#issuecomment-750324593
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would you suggest to test them?
+Hmm I built it and am successfully using it on macos 10.14 - what errors are you getting?
