@@ -1,43 +1,44 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.delta: 0.4.4 -> 0.4.5
-Date: Wed, 23 Dec 2020 12:02:36 +0000
-Message-ID: <107460.patch.56139b3dfdff@nixpkgs.nixlore.dev>
-In-Reply-To: <107460@nixpkgs.nixlore.dev>
-References: <107460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gitui: 0.10.1 -> 0.11.0
+Date: Wed, 23 Dec 2020 12:04:21 +0000
+Message-ID: <107401.c750229259@nixpkgs.nixlore.dev>
+In-Reply-To: <107401@nixpkgs.nixlore.dev>
+References: <107401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107460/commits/56139b3dfdff5eac17578f1eea32fd143381dffb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107401#issuecomment-750229259
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dandavison/delta/releases/tag/0.4.5
----
- .../version-management/git-and-tools/delta/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @SuperSandro2000 
 
-diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-index f667a7b6d8c1..0fa30651170a 100644
---- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = pname;
-     rev = version;
--    sha256 = "1ng22g9h1l1v2yav8zh6w4nn6ifv8sfz8566m8155d0cza2iimw6";
-+    sha256 = "0rh902h76pn7ja5zizlfklmwcyyki4b0v4irw1j40cjjnah75ljp";
-   };
- 
--  cargoSha256 = "0b3qv1ksk8fmpawih2qrz29wlpj1gvq9hw4yqm7hdk6awl5h8lvv";
-+  cargoSha256 = "1rniihx1rb18n2bp4b2yhn4ayih5cbcyqmiv6jckas7jwrgk6wra";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I try several times with `nixpkgs-review` and the return code is still `0`, may you provide more about this.  Thanks.
+```bash
+$ nixpkgs-review pr -p gitAndTools.gitui 107401
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/107401/head:refs/nixpkgs-review/1
+$ git worktree add /home/yanganto/.cache/nixpkgs-review/pr-107401-4/nixpkgs b67ba0bfcc714453cdeb8d713e35751eb8b4c8f4
+Preparing worktree (detached HEAD b67ba0bfcc7)
+HEAD is now at b67ba0bfcc7 Merge pull request #107413 from 0x4A6F/master-dasel-upgrade
+$ git merge --no-commit 044cd65ef0559481eeb1750a0335bb9445fdc130
+Automatic merge went well; stopped before committing as requested
+warning: ignoring the user-specified setting 'experimental-features', because it is a restricted setting and you are not a trusted user
+warning: ignoring the user-specified setting 'experimental-features', because it is a restricted setting and you are not a trusted user
+warning: ignoring the user-specified setting 'experimental-features', because it is a restricted setting and you are not a trusted user
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/yanganto/.cache/nixpkgs-review/pr-107401-4/build.nix
+warning: ignoring the user-specified setting 'experimental-features', because it is a restricted setting and you are not a trusted user
+warning: ignoring the user-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/107401
+
+1 package built:
+gitAndTools.gitui
+
+warning: ignoring the user-specified setting 'experimental-features', because it is a restricted setting and you are not a trusted user
+$ nix-shell /home/yanganto/.cache/nixpkgs-review/pr-107401-4/shell.nix
+
+[nix-shell:~/.cache/nixpkgs-review/pr-107401-4]$ echo $?
+0
+```
