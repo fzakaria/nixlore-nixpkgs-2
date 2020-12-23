@@ -1,59 +1,31 @@
-From: "Le Anh Duc" <anhdle14@icloud.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtfutil: init at 0.34.0
-Date: Wed, 23 Dec 2020 08:36:53 +0000
-Message-ID: <107449.patch.953eed6cd3f7@nixpkgs.nixlore.dev>
-In-Reply-To: <107449@nixpkgs.nixlore.dev>
-References: <107449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remarkable-linux-client: init at unstable-2017-10-27
+Date: Wed, 23 Dec 2020 08:46:29 +0000
+Message-ID: <107450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107449/commits/953eed6cd3f7fc852565f8f6dc3a301fee0a9148
-X-GitHub-Login: anhdle14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107450
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wtfutil/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/misc/wtfutil/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/wtfutil/default.nix b/pkgs/tools/misc/wtfutil/default.nix
-new file mode 100644
-index 000000000000..58929b7c4b1b
---- /dev/null
-+++ b/pkgs/tools/misc/wtfutil/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "wtfutil";
-+  version = "0.34.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "wtfutil";
-+    repo = "wtf";
-+    rev = "v${version}";
-+    sha256 = "2feaem2ABxquEmNYJgoB2HqCAwDfyE5ch9IvxENu/gc=";
-+  };
-+
-+  vendorSha256 = "NO2pzKM5vX+u3SsQduDr4P2qxmaVZnqFNiCoqf3Glso=";
-+
-+  meta = with stdenv.lib; {
-+    description = "WTF is the personal information dashboard for your terminal.";
-+    homepage = "https://github.com/wtfutil/wtf";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ anhdle14 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36dafc455852..3bae9b988921 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28976,4 +28976,6 @@ in
-   lc3tools = callPackage ../development/tools/lc3tools {};
- 
-   zktree = callPackage ../applications/misc/zktree {};
-+
-+  wtfutil = callPackage ../tools/misc/wtfutil {};
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107450
+base-commit: 179eb032dfdce82e9c0cf1c2edfd531d9ecebab6
