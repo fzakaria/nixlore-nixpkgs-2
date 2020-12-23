@@ -1,15 +1,24 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tor-browser-bundle-bin:_10.0.5_=E2=86=92_10.0.7?=
-Date: Wed, 23 Dec 2020 02:03:38 +0000
-Message-ID: <107437.closed.1608689018@nixpkgs.nixlore.dev>
-In-Reply-To: <107437@nixpkgs.nixlore.dev>
-References: <107437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picocom: 3.1 -> 3.2a
+Date: Wed, 23 Dec 2020 02:16:33 +0000
+Message-ID: <107379.rc547602130@nixpkgs.nixlore.dev>
+In-Reply-To: <107379.rc547458398@nixpkgs.nixlore.dev>
+References: <107379@nixpkgs.nixlore.dev> <107379.rc547458398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107437
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107379#discussion_r547602130
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/misc/picocom/default.nix b/pkgs/tools/misc/picocom/default.nix
+> @@ -1,36 +1,50 @@
+> -{ stdenv, fetchFromGitHub, makeWrapper, lrzsz, IOKit }:
+> +{ stdenv
+> +, fetchFromGitHub
+> +, installShellFiles
+> +, lrzsz
+> +, IOKit ? null
+
+What's the reason for this change?
