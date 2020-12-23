@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upwork: 5.4.7.1 -> 5.4.9.6
-Date: Tue, 22 Dec 2020 23:46:30 +0000
-Message-ID: <104016.c749839082@nixpkgs.nixlore.dev>
-In-Reply-To: <104016@nixpkgs.nixlore.dev>
-References: <104016@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.18?= =?utf-8?q?.2?=
+Date: Wed, 23 Dec 2020 15:58:02 +0000
+Message-ID: <103818.c750362811@nixpkgs.nixlore.dev>
+In-Reply-To: <103818@nixpkgs.nixlore.dev>
+References: <103818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104016#issuecomment-749839082
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818#issuecomment-750362811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres no one yet. Posted on the wrong discourse thread. It requires review though.
+@ofborg build pythonPackages.fonttools
