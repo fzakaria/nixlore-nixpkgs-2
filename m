@@ -1,33 +1,69 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: switch to cmake to fix missing plug-ins
-Date: Wed, 23 Dec 2020 12:53:33 +0000
-Message-ID: <107465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: switch to cmake to fix missing plug-ins
+Date: Wed, 23 Dec 2020 12:53:34 +0000
+Message-ID: <107465.patch.de1d520b58f2@nixpkgs.nixlore.dev>
+In-Reply-To: <107465@nixpkgs.nixlore.dev>
+References: <107465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107465/commits/de1d520b58f2d9d771e54492dfda8b8981c9500d
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `share/audacity/plug-ins` directory was missing, because the audacity project changed to cmake.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107465
-base-commit: e3b15e2be279d20495221dc1173be2e6d74a2839
+ pkgs/applications/audio/audacity/default.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 20526c8c6c56..1a29ed8b9785 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchzip, wxGTK30, pkgconfig, file, gettext,
+   libvorbis, libmad, libjack2, lv2, lilv, serd, sord, sratom, suil, alsaLib, libsndfile, soxr, flac, lame,
+   expat, libid3tag, ffmpeg_3, soundtouch, /*, portaudio - given up fighting their portaudio.patch */
+-  autoconf, automake, libtool
+-  }:
++  cmake
++}:
+ 
+ with stdenv.lib;
+ 
+@@ -15,16 +15,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1xk0piv72d2xd3p7igr916fhcbrm76fhjr418k1rlqdzzg1hfljn";
+   };
+ 
+-  preConfigure = /* we prefer system-wide libs */ ''
+-    autoreconf -vi # use system libraries
+-
+-    # we will get a (possibly harmless) warning during configure without this
+-    substituteInPlace configure \
+-      --replace /usr/bin/file ${file}/bin/file
+-  '';
+-
+-  configureFlags = [
+-    "--with-libsamplerate"
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
+   ];
+ 
+   # audacity only looks for lame and ffmpeg at runtime, so we need to link them in manually
+@@ -43,15 +35,13 @@ stdenv.mkDerivation rec {
+     "-lswscale"
+   ];
+ 
+-  nativeBuildInputs = [ pkgconfig autoconf automake libtool ];
++  nativeBuildInputs = [ pkgconfig cmake ];
+   buildInputs = [
+     file gettext wxGTK30 expat alsaLib
+     libsndfile soxr libid3tag libjack2 lv2 lilv serd sord sratom suil wxGTK30.gtk
+     ffmpeg_3 libmad lame libvorbis flac soundtouch
+   ]; #ToDo: detach sbsms
+ 
+-  enableParallelBuilding = true;
+-
+   dontDisableStatic = true;
+   doCheck = false; # Test fails
+ 
