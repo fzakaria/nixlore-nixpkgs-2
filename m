@@ -1,37 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.eliot: 1.12.0 -> 1.13.0
-Date: Wed, 23 Dec 2020 14:11:47 +0000
-Message-ID: <107470.patch.a9544e450db6@nixpkgs.nixlore.dev>
-In-Reply-To: <107470@nixpkgs.nixlore.dev>
-References: <107470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] craftos-pc: init at 2.4.5
+Date: Wed, 23 Dec 2020 14:18:11 +0000
+Message-ID: <107471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107470/commits/a9544e450db626ea33f67a935f6e888e01c57945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107471
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eliot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Closes #107307
 
-diff --git a/pkgs/development/python-modules/eliot/default.nix b/pkgs/development/python-modules/eliot/default.nix
-index 557be014f86c..815167aefb5b 100644
---- a/pkgs/development/python-modules/eliot/default.nix
-+++ b/pkgs/development/python-modules/eliot/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "eliot";
--  version = "1.12.0";
-+  version = "1.13.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0wabv7hk63l12881f4zw02mmj06583qsx2im0yywdjlj8f56vqdn";
-+    sha256 = "5760194b308a7ab35514ae1b942d88e9f2359071556d82580383f09ca586fff7";
-   };
- 
-   checkInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107471
+base-commit: 156b9cc570b0ffeb7e75ef3ef9cc48d82218e745
