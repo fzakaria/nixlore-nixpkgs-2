@@ -1,24 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 1.7.0 -> 1.8.0
-Date: Wed, 23 Dec 2020 07:03:49 +0000
-Message-ID: <107442.rc547733075@nixpkgs.nixlore.dev>
-In-Reply-To: <107442.patch.e17b5b5b5f26@nixpkgs.nixlore.dev>
-References: <107442@nixpkgs.nixlore.dev> <107442.patch.e17b5b5b5f26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcrl2: 201707 -> 202006
+Date: Wed, 23 Dec 2020 07:04:55 +0000
+Message-ID: <107441.rc547734087@nixpkgs.nixlore.dev>
+In-Reply-To: <107441.patch.8b91d886e7c8@nixpkgs.nixlore.dev>
+References: <107441@nixpkgs.nixlore.dev> <107441.patch.8b91d886e7c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107442#discussion_r547733075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107441#discussion_r547734087
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-> @@ -26,13 +26,22 @@ stdenv.mkDerivation rec {
->      zcat Payload | cpio -i
->    '';
->  
-> +  dontStrip = stdenv.isDarwin;
-> +
-> +  postPhases = [ "postInstall" ];
+> diff --git a/pkgs/applications/science/logic/mcrl2/default.nix b/pkgs/applications/science/logic/mcrl2/default.nix
+> @@ -1,19 +1,20 @@
+> -{stdenv, fetchurl, cmake, libGLU, libGL, qt5, boost}:
+> +{stdenv, fetchurl, cmake, libGLU, libGL, qt5, boost }:
 
-I am not sure if it is cool overwriting this phase.
+```suggestion
+{ stdenv, fetchurl, cmake, libGLU, libGL, qt5, boost }:
+```
