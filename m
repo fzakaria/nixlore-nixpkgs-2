@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: install shell completions
-Date: Wed, 23 Dec 2020 19:50:31 +0000
-Message-ID: <107434.r558199243@nixpkgs.nixlore.dev>
-In-Reply-To: <107434@nixpkgs.nixlore.dev>
-References: <107434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnice: 0.1.16 -> 0.1.18
+Date: Wed, 23 Dec 2020 19:56:44 +0000
+Message-ID: <107477.r558201752@nixpkgs.nixlore.dev>
+In-Reply-To: <107477@nixpkgs.nixlore.dev>
+References: <107477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107434#pullrequestreview-558199243
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107477#pullrequestreview-558201752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-```
-$ nixpkgs-review pr 107434 --package-regex 'wayland*'
-...
-https://github.com/NixOS/nixpkgs/pull/107434
-
-4 packages built:
-wayland wayland-protocols wayland-utils waylandpp
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
