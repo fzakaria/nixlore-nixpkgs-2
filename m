@@ -1,42 +1,29 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam controller not recognized by steam after steam update
-Date: Wed, 23 Dec 2020 07:05:27 +0000
-Message-ID: <107446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcrl2: 201707 -> 202006
+Date: Wed, 23 Dec 2020 07:05:40 +0000
+Message-ID: <107441.rc547734687@nixpkgs.nixlore.dev>
+In-Reply-To: <107441.patch.8b91d886e7c8@nixpkgs.nixlore.dev>
+References: <107441@nixpkgs.nixlore.dev> <107441.patch.8b91d886e7c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107446
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107441#discussion_r547734687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-https://github.com/NixOS/nixpkgs/pull/107295 removed steam's udev rules.
-Which were used by [steam-hardware](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/hardware/steam-hardware.nix) module.
-As a result steam controller (and probably other controllers) are no longer recognized by steam.
+> diff --git a/pkgs/applications/science/logic/mcrl2/default.nix b/pkgs/applications/science/logic/mcrl2/default.nix
+> @@ -1,19 +1,20 @@
+> -{stdenv, fetchurl, cmake, libGLU, libGL, qt5, boost}:
+> +{stdenv, fetchurl, cmake, libGLU, libGL, qt5, boost }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "201707";
+> -  build_nr = "1";
+> +  version = "202006";
+>    pname = "mcrl2";
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install old steam version.
-2. Verify that `/etc/udev/rules.d` contains files `60-steam-input.rules` and `60-steam-vr.rules`
-3. Verify that steam controller is recognized by steam
-4. Update to latest steam
-5. Verify that files are no longer present
-6. Verify that steam controller is no longer recognized by steam
-
-**Expected behavior**
-Steam controller should be recognized by steam.
-
-**Notify maintainers**
-@jonringer 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: steam
-# a list of nixos modules affected by the problem
-module: steam-hardware
+```suggestion
+  pname = "mcrl2";
+  version = "202006.0";
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107446
