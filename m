@@ -1,26 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.steam: add udev rules
-Date: Wed, 23 Dec 2020 20:01:16 +0000
-Message-ID: <107481.rc548189985@nixpkgs.nixlore.dev>
-In-Reply-To: <107481.patch.05cd7ed44457@nixpkgs.nixlore.dev>
-References: <107481@nixpkgs.nixlore.dev> <107481.patch.05cd7ed44457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yj: 4.0.0 -> 5.0.0
+Date: Wed, 23 Dec 2020 20:02:09 +0000
+Message-ID: <107484.rc548190657@nixpkgs.nixlore.dev>
+In-Reply-To: <107484.patch.2a9b003ca794@nixpkgs.nixlore.dev>
+References: <107484@nixpkgs.nixlore.dev> <107484.patch.2a9b003ca794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107481#discussion_r548189985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107484#discussion_r548190657
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
-> @@ -27,6 +27,12 @@ in stdenv.mkDerivation {
->        chmod +x $out/bin/steamdeps
->      ''}
+> diff --git a/pkgs/development/tools/yj/default.nix b/pkgs/development/tools/yj/default.nix
+> @@ -1,20 +1,20 @@
+> [...]
 >  
-> +    # install udev rules
-> +    mkdir -p $out/etc/udev/rules.d/
-> +    cp ./subprojects/steam-devices/*.rules $out/etc/udev/rules.d/
-> +    substituteInPlace $out/etc/udev/rules.d/60-steam-input.rules \
-> +      --replace "/bin/sh" "${bash}/bin/bash"
+> -buildGoPackage rec {
+> +buildGoModule rec {
+>    pname = "yj";
+> -  version = "4.0.0";
+> -  rev = "d9a48607cc5c812e8cf4abccc8ad26f37ab51558";
+> +  version = "5.0.0";
+> +  rev = "c4c13b7641389c76ea028b48091f851f3efb6376";
 
-Do you think it is safe to replace sh with bash?
+```suggestion
+```
