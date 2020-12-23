@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add fab
-Date: Wed, 23 Dec 2020 01:09:37 +0000
-Message-ID: <107315.merged.1608685777@nixpkgs.nixlore.dev>
-In-Reply-To: <107315@nixpkgs.nixlore.dev>
-References: <107315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11.vulkan_beta: 455.46.02 -> 455.46.04
+Date: Wed, 23 Dec 2020 01:11:13 +0000
+Message-ID: <107345.c749862074@nixpkgs.nixlore.dev>
+In-Reply-To: <107345@nixpkgs.nixlore.dev>
+References: <107345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107315
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107345#issuecomment-749862074
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1fb1e9ef855a84c89a5ef419dde18300dcbb336.
+/cc @danieldk / @SuperSandro2000 hi, tagging you since no maintainers were requested for review by ofborg / github.
