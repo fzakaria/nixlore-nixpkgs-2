@@ -1,27 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jonascarpay" <jonascarpay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarkable-linux-client: init at unstable-2017-10-27
-Date: Wed, 23 Dec 2020 10:04:21 +0000
-Message-ID: <107450.rc547877685@nixpkgs.nixlore.dev>
-In-Reply-To: <107450.patch.6c004c06876a@nixpkgs.nixlore.dev>
-References: <107450@nixpkgs.nixlore.dev> <107450.patch.6c004c06876a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.apecs-physics: fix build on darwin
+Date: Wed, 23 Dec 2020 10:05:28 +0000
+Message-ID: <107395.c750071238@nixpkgs.nixlore.dev>
+In-Reply-To: <107395@nixpkgs.nixlore.dev>
+References: <107395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107450#discussion_r547877685
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107395#issuecomment-750071238
+X-GitHub-Login: jonascarpay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/remarkable-linux-client/default.nix b/pkgs/applications/office/remarkable-linux-client/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +    patchelf --set-interpreter \
-> +      "${glibc}/lib/ld-linux-x86-64.so.2" \
-> +      "$out/bin/reMarkable"
-> +
-> +    patchelf \
-> +      --set-rpath \
-> +      "$out/lib:${libsForQt512.karchive}/lib:${qtdeclarative}/lib:${qtsvg}/lib:${qtbase.out}/lib:${qtwebsockets}/lib:${libGLU}/lib:${stdenv.cc.cc.lib}/lib:${libGL}/lib" \
+> Judging from this comment, seems like the normal Chipmunk hasn't been really tested on macOS
 
-Consider `lib.makeSearchPath`
+ahh I see, thanks, I overlooked that line
+
+> As far as I understand in apec-physics Chipmunk is vendored anyways right?
+
+Yeah, just asking for my own edification.
