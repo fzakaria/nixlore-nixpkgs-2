@@ -1,15 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: add optional nvml support
-Date: Wed, 23 Dec 2020 12:29:58 +0000
-Message-ID: <107030.c750261572@nixpkgs.nixlore.dev>
-In-Reply-To: <107030@nixpkgs.nixlore.dev>
-References: <107030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protontricks: 1.4.2 -> 1.4.3
+Date: Wed, 23 Dec 2020 12:38:09 +0000
+Message-ID: <106800.c750271896@nixpkgs.nixlore.dev>
+In-Reply-To: <106800@nixpkgs.nixlore.dev>
+References: <106800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107030#issuecomment-750261572
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106800#issuecomment-750271896
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can this be merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/302
