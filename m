@@ -1,24 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
-Date: Wed, 23 Dec 2020 15:10:30 +0000
-Message-ID: <107444.rc548004587@nixpkgs.nixlore.dev>
-In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
-References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: init at 2.9.0
+Date: Wed, 23 Dec 2020 15:24:00 +0000
+Message-ID: <107454.c750347882@nixpkgs.nixlore.dev>
+In-Reply-To: <107454@nixpkgs.nixlore.dev>
+References: <107454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r548004587
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107454#issuecomment-750347882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
-> @@ -0,0 +1,32 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
-> +
-> +# This script is temporarily needed while we transition the manual to
-> +# CommonMark. It converts the .md files in the regular manual folder
-> +# into DocBook files in the from_md folder.
+> Hmm I built it and am successfully using it on macos 10.14 - what errors are you getting?
 
-I'll update this to add myself to CODEOWNERS so I can monitor/enforce proper changes to the files.
+they are probably related to the darwin sandbox which forbids network connections.
