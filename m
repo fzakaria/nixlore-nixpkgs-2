@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cling: fix on darwin
-Date: Wed, 23 Dec 2020 07:02:27 +0000
-Message-ID: <107337.merged.1608706947@nixpkgs.nixlore.dev>
-In-Reply-To: <107337@nixpkgs.nixlore.dev>
-References: <107337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.7.0 -> 1.8.0
+Date: Wed, 23 Dec 2020 07:03:49 +0000
+Message-ID: <107442.rc547733075@nixpkgs.nixlore.dev>
+In-Reply-To: <107442.patch.e17b5b5b5f26@nixpkgs.nixlore.dev>
+References: <107442@nixpkgs.nixlore.dev> <107442.patch.e17b5b5b5f26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107442#discussion_r547733075
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 179eb032dfdce82e9c0cf1c2edfd531d9ecebab6.
+> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+> @@ -26,13 +26,22 @@ stdenv.mkDerivation rec {
+>      zcat Payload | cpio -i
+>    '';
+>  
+> +  dontStrip = stdenv.isDarwin;
+> +
+> +  postPhases = [ "postInstall" ];
+
+I am not sure if it is cool overwriting this phase.
