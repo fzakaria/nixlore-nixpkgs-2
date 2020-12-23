@@ -1,33 +1,46 @@
-From: "dcbaker" <dcbaker@users.noreply.github.com>
+From: "Dylan Baker" <dylan@pnwbakers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: install shell completions
-Date: Wed, 23 Dec 2020 00:51:43 +0000
-Message-ID: <107434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: install shell completions
+Date: Wed, 23 Dec 2020 00:51:44 +0000
+Message-ID: <107434.patch.1a765d0f81c3@nixpkgs.nixlore.dev>
+In-Reply-To: <107434@nixpkgs.nixlore.dev>
+References: <107434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107434/commits/1a765d0f81c39a75446346b4d6426a2cdbafc6a4
 X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-meson ships with both bash and zsh completions, but they're not currently installed. The zsh completions are more complete than the bash ones.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+meson ships with both bash and zsh completions, the zsh completions are
+more complete than the bash ones.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107434
-base-commit: d703c1ef25775dbe94e9120fe988db24c2df48c3
+ pkgs/development/tools/build-managers/meson/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index cd506b970f60..890c457da059 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -4,6 +4,7 @@
+ , writeTextDir
+ , substituteAll
+ , fetchpatch
++, installShellFiles
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -77,6 +78,13 @@ python3.pkgs.buildPythonApplication rec {
+     rm $out/nix-support/propagated-build-inputs
+   '';
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --zsh data/shell-completions/zsh/_meson
++    installShellCompletion --bash data/shell-completions/bash/meson
++  '';
++
+   meta = with lib; {
+     homepage = "https://mesonbuild.com";
+     description = "SCons-like build system that use python as a front-end language and Ninja as a building backend";
