@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cakelisp: init at 0.1.0
-Date: Wed, 23 Dec 2020 15:37:03 +0000
-Message-ID: <107439.rc548017206@nixpkgs.nixlore.dev>
-In-Reply-To: <107439.rc547737028@nixpkgs.nixlore.dev>
-References: <107439@nixpkgs.nixlore.dev> <107439.rc547737028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wf-recorder-x: init at 20190712
+Date: Wed, 23 Dec 2020 15:40:16 +0000
+Message-ID: <107459.closed.1608738016@nixpkgs.nixlore.dev>
+In-Reply-To: <107459@nixpkgs.nixlore.dev>
+References: <107459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439#discussion_r548017206
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107459
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cakelisp/default.nix b/pkgs/development/compilers/cakelisp/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ jam ];
-> +
-> +  buildInputs = [ clang ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace src/Logging.hpp --replace 'log;' 'gLog;'
-
-Could you create a upstream PR and fetch that?
+Closed without merging.
