@@ -1,19 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 1.7.0 -> 1.8.0
-Date: Wed, 23 Dec 2020 07:05:59 +0000
-Message-ID: <107442.c749977416@nixpkgs.nixlore.dev>
-In-Reply-To: <107442@nixpkgs.nixlore.dev>
-References: <107442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zchunk: 1.1.6-> 1.1.8 & Add darwin support
+Date: Wed, 23 Dec 2020 07:06:04 +0000
+Message-ID: <107443.c749977446@nixpkgs.nixlore.dev>
+In-Reply-To: <107443@nixpkgs.nixlore.dev>
+References: <107443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107442#issuecomment-749977416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107443#issuecomment-749977446
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 107443` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- _1password
+- zchunk
