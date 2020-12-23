@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge ungoogled-chromium back into the chromium expressions?
-Date: Thu, 17 Dec 2020 18:02:22 +0000
-Message-ID: <102965.closed.1608228142@nixpkgs.nixlore.dev>
-In-Reply-To: <102965@nixpkgs.nixlore.dev>
-References: <102965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.20.1 -> 2.22.1
+Date: Wed, 23 Dec 2020 21:16:38 +0000
+Message-ID: <102951.c750477328@nixpkgs.nixlore.dev>
+In-Reply-To: <102951@nixpkgs.nixlore.dev>
+References: <102951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102965
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102951#issuecomment-750477328
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Backported to 20.09 in ff6013ac90b41e171e1eefafcb308113b143221d (see #107469)
