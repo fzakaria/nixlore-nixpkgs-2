@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
-Date: Tue, 22 Dec 2020 18:10:08 +0000
-Message-ID: <104674.c749696080@nixpkgs.nixlore.dev>
-In-Reply-To: <104674@nixpkgs.nixlore.dev>
-References: <104674@nixpkgs.nixlore.dev>
+Subject: Re: RFC fixing build-mix
+Date: Wed, 23 Dec 2020 04:32:43 +0000
+Message-ID: <105002.c749925902@nixpkgs.nixlore.dev>
+In-Reply-To: <105002@nixpkgs.nixlore.dev>
+References: <105002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-749696080
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105002#issuecomment-749925902
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- deno
+I've just added a PR for a first pass on a 'fetch-mix-deps'
+https://github.com/NixOS/nixpkgs/pull/107440
+It's not rocket surgery, but it should be a good first steps.
+Comments are more than welcome!
+Let's make elixir a first class citizen of Nix!
