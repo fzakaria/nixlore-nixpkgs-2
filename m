@@ -1,19 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protontricks: 1.4.2 -> 1.4.3
-Date: Wed, 23 Dec 2020 15:42:11 +0000
-Message-ID: <106800.c750355593@nixpkgs.nixlore.dev>
-In-Reply-To: <106800@nixpkgs.nixlore.dev>
-References: <106800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-wayland: fix ScreenCast #106812
+Date: Wed, 23 Dec 2020 16:19:00 +0000
+Message-ID: <106815.c750370816@nixpkgs.nixlore.dev>
+In-Reply-To: <106815@nixpkgs.nixlore.dev>
+References: <106815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106800#issuecomment-750355593
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815#issuecomment-750370816
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106800` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thank you @calbrecht!
+Unfortunately, I am still unable to get this working. I would love to see this working as this is my only current blocker for using a pure Wayland setup :)
 
-  1 package built:
+What I tried:
+* cherry-picked this PR commit on top of the current master (https://github.com/fadenb/nixpkgs/commits/firefox-wayland-screensharing-test) and built a system based on the config provided by @calbrecht 
+* (nixpkgs-wayland overlay, session variables, (potentially not needed) systemd user service, ...
 
-- protontricks
+Behaviour is the same as before.
+
+Does anyone have a more complete config they are willing to share?
