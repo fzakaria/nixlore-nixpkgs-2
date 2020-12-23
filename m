@@ -1,15 +1,15 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config generates incorrect config for Synology VMs
-Date: Wed, 23 Dec 2020 00:31:49 +0000
-Message-ID: <91300.closed.1608683509@nixpkgs.nixlore.dev>
-In-Reply-To: <91300@nixpkgs.nixlore.dev>
-References: <91300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_borgmatic_=E2=80=93_for_Linux_et_al.?=
+Date: Wed, 23 Dec 2020 07:43:20 +0000
+Message-ID: <91358.c749990264@nixpkgs.nixlore.dev>
+In-Reply-To: <91358@nixpkgs.nixlore.dev>
+References: <91358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91300
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91358#issuecomment-749990264
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Up!
