@@ -1,31 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.dulwich: update licensing (GPLv2+ and ASL 2.0)
-Date: Wed, 23 Dec 2020 09:03:52 +0000
-Message-ID: <107452.patch.a9de4bc483fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.build: adjust meta
+Date: Wed, 23 Dec 2020 09:03:53 +0000
+Message-ID: <107452.patch.477f4c06c983@nixpkgs.nixlore.dev>
 In-Reply-To: <107452@nixpkgs.nixlore.dev>
 References: <107452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107452/commits/a9de4bc483fca2cfe7f939c9d6631b40476c0f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107452/commits/477f4c06c9836ef87dadc8cba4f3888d98cbbb9a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/build/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index eb645453a3a0..5d4ac94f7fa0 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://www.dulwich.io/";
-     changelog = "https://github.com/dulwich/dulwich/blob/dulwich-${version}/NEWS";
--    license = licenses.gpl2Plus;
-+    license = with licenses; [ asl20 gpl2Plus];
-     maintainers = with maintainers; [ koral ];
+diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
+index 3433dad0e773..b7ae09d1f496 100644
+--- a/pkgs/development/python-modules/build/default.nix
++++ b/pkgs/development/python-modules/build/default.nix
+@@ -39,8 +39,14 @@ buildPythonPackage rec {
+   # No tests in archive
+   doCheck = false;
+ 
+-  meta = {
+-    description = "A simple, correct PEP517 package builder";
+-    license = lib.licenses.mit;
++  meta = with lib; {
++    description = "Simple, correct PEP517 package builder";
++    longDescription = ''
++      build will invoke the PEP 517 hooks to build a distribution package. It
++      is a simple build tool and does not perform any dependency management.
++    '';
++    homepage = "https://github.com/pypa/build";
++    maintainers = with maintainers; [ fab ];
++    license = licenses.mit;
    };
  }
