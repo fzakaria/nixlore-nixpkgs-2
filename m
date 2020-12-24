@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
-Date: Thu, 24 Dec 2020 22:02:15 +0000
-Message-ID: <107538.rc548754519@nixpkgs.nixlore.dev>
-In-Reply-To: <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
-References: <107538@nixpkgs.nixlore.dev> <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Update Haskell package set to ghc-8.10.3 (plus other fixes)
+Date: Thu, 24 Dec 2020 22:04:00 +0000
+Message-ID: <107549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#discussion_r548754519
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9525,6 +9525,13 @@ in
->      buildPackages = buildPackages // { stdenv = gcc8Stdenv; };
->    });
->  
-> +  go_2-dev = callPackage ../development/compilers/go/2-dev.nix ({
-> +    inherit (darwin.apple_sdk.frameworks) Security Foundation;
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-12-25 20:00 +01:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-```suggestion
-    inherit (darwin.apple_sdk.frameworks) Foundation Security;
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107549
+base-commit: 1e2571ac2160aed33b36d67ce6b1b1a84c2d125f
