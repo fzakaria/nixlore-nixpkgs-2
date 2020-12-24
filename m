@@ -1,22 +1,21 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.steam: add udev rules
-Date: Thu, 24 Dec 2020 06:25:25 +0000
-Message-ID: <107481.c750766159@nixpkgs.nixlore.dev>
-In-Reply-To: <107481@nixpkgs.nixlore.dev>
-References: <107481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
+Date: Thu, 24 Dec 2020 06:27:43 +0000
+Message-ID: <107520.r558368319@nixpkgs.nixlore.dev>
+In-Reply-To: <107520@nixpkgs.nixlore.dev>
+References: <107520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107481#issuecomment-750766159
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520#pullrequestreview-558368319
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I can verify that with this version udev rules are present
-```
-ls /etc/udev/rules.d/ | grep steam 
-60-steam-input.rules
-60-steam-vr.rules
-```
+Approved.
 
-and  controller is recognized by Steam.
+I like it.
+
+How do we trigger it?
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
