@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add iim
-Date: Thu, 24 Dec 2020 10:00:20 +0000
-Message-ID: <91657.c750831236@nixpkgs.nixlore.dev>
-In-Reply-To: <91657@nixpkgs.nixlore.dev>
-References: <91657@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: `lossless-cut`
+Date: Thu, 24 Dec 2020 19:11:29 +0000
+Message-ID: <91685.c750947791@nixpkgs.nixlore.dev>
+In-Reply-To: <91685@nixpkgs.nixlore.dev>
+References: <91685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91657#issuecomment-750831236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91685#issuecomment-750947791
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
