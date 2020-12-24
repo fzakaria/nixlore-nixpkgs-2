@@ -1,27 +1,29 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-parse: init at 1.2.0
-Date: Thu, 24 Dec 2020 21:54:17 +0000
-Message-ID: <107506.rc548753718@nixpkgs.nixlore.dev>
-In-Reply-To: <107506.rc548449849@nixpkgs.nixlore.dev>
-References: <107506@nixpkgs.nixlore.dev> <107506.rc548449849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
+Date: Thu, 24 Dec 2020 21:56:18 +0000
+Message-ID: <107538.rc548753948@nixpkgs.nixlore.dev>
+In-Reply-To: <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
+References: <107538@nixpkgs.nixlore.dev> <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107506#discussion_r548753718
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#discussion_r548753948
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pe-parse/default.nix b/pkgs/development/libraries/pe-parse/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/compilers/go/2-dev.nix b/pkgs/development/compilers/go/2-dev.nix
+> @@ -0,0 +1,262 @@
 > [...]
-> +    owner = "trailofbits";
-> +    repo = "pe-parse";
-> +    rev = "v${version}";
-> +    sha256 = "1jvfjaiwddczjlx4xdhpbgwvvpycab7ix35lwp3wfy44hs6qpjqv";
+> +  src = fetchgit {
+> +    url = https://go.googlesource.com/go;
+> +    rev = "abe4d3dce12252ed09216eaa67b7dab8c8922537";
+> +    sha256 = "sha256:1d46w8426148q81fvrifx9glgn402jvf29n44i8j8g1pvzkfckh6";
 > +  };
 > +
-> +  nativeBuildInputs = [ cmake ];
-> +
+> +  # perl is used for testing go vet
+> +  nativeBuildInputs = [ perl which pkgconfig patch procps ];
 
-I had some trouble building another library this way. Maybe I'll leave the single output for now as it's not big and refactor that later if needed.
+```suggestion
+  nativeBuildInputs = [ perl which pkg-config patch procps ];
+```
