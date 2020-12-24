@@ -1,15 +1,27 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "sbond75" <sbond75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meta issue for zoom-us
-Date: Thu, 24 Dec 2020 03:58:17 +0000
-Message-ID: <107495.c750728916@nixpkgs.nixlore.dev>
-In-Reply-To: <107495@nixpkgs.nixlore.dev>
-References: <107495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cakelisp: init at 0.1.0
+Date: Thu, 24 Dec 2020 03:59:16 +0000
+Message-ID: <107439.rc548372014@nixpkgs.nixlore.dev>
+In-Reply-To: <107439.rc547737028@nixpkgs.nixlore.dev>
+References: <107439@nixpkgs.nixlore.dev> <107439.rc547737028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107495#issuecomment-750728916
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439#discussion_r548372014
+X-GitHub-Login: sbond75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: Qt version, we should link against the version of qt5 in nixpkgs as Qt is ABI-compatible within major versions. I believe that if there are issues with using Qt from nixpkgs, we should identify and fix them, as there is no fundamental reason why our Qt shouldn't work beyond us breaking something with patches.
+> diff --git a/pkgs/development/compilers/cakelisp/default.nix b/pkgs/development/compilers/cakelisp/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ jam ];
+> +
+> +  buildInputs = [ clang ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/Logging.hpp --replace 'log;' 'gLog;'
+
+This could be done in the future, repo is changing a lot currently
