@@ -1,32 +1,36 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brave: 1.18.70 -> 1.18.75
-Date: Thu, 24 Dec 2020 06:57:58 +0000
-Message-ID: <107523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: 1.18.70 -> 1.18.75
+Date: Thu, 24 Dec 2020 06:57:59 +0000
+Message-ID: <107523.patch.156ce8d3984f@nixpkgs.nixlore.dev>
+In-Reply-To: <107523@nixpkgs.nixlore.dev>
+References: <107523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107523/commits/156ce8d3984f9178c67d5a2f4875aa9488aed094
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Browsers must be updated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107523
-base-commit: 972160461015767a1fba93114e1756e7e9645d98
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 241df5f0a034..c1926820ece1 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -88,11 +88,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.18.70";
++  version = "1.18.75";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "08v9r41knmvi3vi27hs8rsjiyrxiidx24zzwz2gbclf4l42sk88j";
++    sha256 = "1njgdw7ml30xs517brc7z7piy6lcylrfjhz6wn1dp7gywsxfgx1h";
+   };
+ 
+   dontConfigure = true;
