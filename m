@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osu-lazer: fix runtime error and bump to 2020.1225.0
-Date: Thu, 24 Dec 2020 19:59:09 +0000
-Message-ID: <106377.rc548741196@nixpkgs.nixlore.dev>
-In-Reply-To: <106377.patch.58e72782e377@nixpkgs.nixlore.dev>
-References: <106377@nixpkgs.nixlore.dev> <106377.patch.58e72782e377@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 20:10:55 +0000
+Message-ID: <106377.rc548742518@nixpkgs.nixlore.dev>
+In-Reply-To: <106377.rc548741196@nixpkgs.nixlore.dev>
+References: <106377@nixpkgs.nixlore.dev> <106377.rc548741196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106377#discussion_r548741196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106377#discussion_r548742518
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDeps}" \
 > +      --add-flags --tk # FIXME: Default SDL2 has cursor issues.
 
-Can we make this flag optional (with default to true)? This way, it would be easier to debug this SDL issue (and also allow someone to force SDL/Tk if they want).
+BTW, I tested without this flag and seems to work fine for me. I am using `i3wm`, are you using a Wayland desktop maybe @oxalica ?
