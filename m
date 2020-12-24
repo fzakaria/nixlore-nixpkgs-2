@@ -1,37 +1,15 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] brave: 1.18.70 -> 1.18.75
-Date: Thu, 24 Dec 2020 16:31:56 +0000
-Message-ID: <107542.patch.d23984991a98@nixpkgs.nixlore.dev>
-In-Reply-To: <107542@nixpkgs.nixlore.dev>
-References: <107542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Tree sitter fetch all grammars
+Date: Thu, 24 Dec 2020 16:33:41 +0000
+Message-ID: <107514.c750923268@nixpkgs.nixlore.dev>
+In-Reply-To: <107514@nixpkgs.nixlore.dev>
+References: <107514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107542/commits/d23984991a98fbbf430355a5c32d7fcd968abfcd
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107514#issuecomment-750923268
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 156ce8d3984f9178c67d5a2f4875aa9488aed094)
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d4fd8c27b3a3..fe8609b63a11 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -88,11 +88,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.18.70";
-+  version = "1.18.75";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "08v9r41knmvi3vi27hs8rsjiyrxiidx24zzwz2gbclf4l42sk88j";
-+    sha256 = "1njgdw7ml30xs517brc7z7piy6lcylrfjhz6wn1dp7gywsxfgx1h";
-   };
- 
-   dontConfigure = true;
+It’s easy to add, let me take a look.
