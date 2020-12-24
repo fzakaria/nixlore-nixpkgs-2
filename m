@@ -1,27 +1,23 @@
-From: "abvbv" <abvbv@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use different repo for ankisyncd
-Date: Thu, 24 Dec 2020 09:37:31 +0000
-Message-ID: <107526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pipewire: install gstreamer plugins
+Date: Thu, 24 Dec 2020 09:39:00 +0000
+Message-ID: <107489.c750825148@nixpkgs.nixlore.dev>
+In-Reply-To: <107489@nixpkgs.nixlore.dev>
+References: <107489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107526
-X-GitHub-Login: abvbv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107489#issuecomment-750825148
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+After a bit of research, I found that gstreamer can definitely pick up new sinks and sources automatically.  See the documentation for [autoaudiosink](https://gstreamer.freedesktop.org/documentation/autodetect/autoaudiosink.html):
 
-Currently ankisyncd [package](https://github.com/NixOS/nixpkgs/blob/e9158eca70ae59e73fae23be5d13d3fa0cfc78b4/pkgs/servers/ankisyncd/default.nix) uses [tsudoko/anki-sync-server](https://github.com/tsudoko/anki-sync-server) repository (latest version 2.1.0), but there's another more active repo [ankicommunity/anki-sync-server](https://github.com/ankicommunity/anki-sync-server). It doesn't have a tagged version, so I'm not sure what to do now.
+> It does so by scanning the registry for all elements that have "Sink" and "Audio" in the class field of their element information, and also have a non-zero autoplugging rank.
 
-There's [an issue](https://github.com/ankicommunity/anki-sync-server/issues/42) addressing the version problem. @VikashKothary or @AntonOfTheWoods plan to release version 2.2.0.
+However this does not apply to pipewiresink (yet?) because it has the Sink/Video class, and its autopluggin rank is 0.
 
-`nix search` name: ankisyncd
-current version: https://github.com/tsudoko/anki-sync-server/tree/2.1.0
-desired version: https://github.com/ankicommunity/anki-sync-server
+I'm not looking forward to add `pipewire.lib` as a buildInput to all gstreamer-based applications once pipewiresink becomes autopluggable though..
 
-maintainers: @matt-snider
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107526
+In retrospect, I'm not sure if this PR is really that useful after all.  If you want to use `gst-launch-1.0` you need `gst_all_1.gst-plugins-{base,good,bad,ugly}` anyhow and then you can just add `pipewire.lib` to the list.
