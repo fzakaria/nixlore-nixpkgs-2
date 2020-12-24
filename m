@@ -1,31 +1,52 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] haskellPackages.apecs-physics: depend on ApplicationServices on darwin
-Date: Thu, 24 Dec 2020 22:04:10 +0000
-Message-ID: <107549.patch.84104a01eb8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] haskellPackages.apecs-physics: push to 0.4.5 to unbreak build
+Date: Thu, 24 Dec 2020 22:04:11 +0000
+Message-ID: <107549.patch.13f0ab1e28e8@nixpkgs.nixlore.dev>
 In-Reply-To: <107549@nixpkgs.nixlore.dev>
 References: <107549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/84104a01eb8f0778aeae42eb5a7707620cd9c7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/13f0ab1e28e8bcb6c71b0dc8ca18551302b13833
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+apecs-physics was broken by the update of glibc to 2.32 due to the
+vendored Chipmunk2D using sys/sysctl.h on GNU/Linux. 0.4.5 updates the
+vendored version of Chipmunk2D which resolves this issue.
+
+Resolves #107358.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 ++-
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 58bb73e4445d..655199ca5be6 100644
+index 655199ca5be6..aa3a7386fc9b 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1543,4 +1543,8 @@ self: super: {
-   # https://github.com/yesodweb/yesod/issues/1714
+@@ -1544,7 +1544,8 @@ self: super: {
    yesod-core = dontCheck super.yesod-core;
  
-+  # Add ApplicationServices on darwin
-+  apecs-physics = addPkgconfigDepends super.apecs-physics
-+    (pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.ApplicationServices);
-+
+   # Add ApplicationServices on darwin
+-  apecs-physics = addPkgconfigDepends super.apecs-physics
++  # use 0.4.5 instead of 0.4.4 to fix build with glibc >= 2.32
++  apecs-physics = addPkgconfigDepends super.apecs-physics_0_4_5
+     (pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.ApplicationServices);
+ 
  } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 129b165d154b..95dce67b4beb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3150,9 +3150,6 @@ broken-packages:
+   - aos-signature
+   - aosd
+   - apart
+-  - apecs-gloss
+-  - apecs-physics
+-  - apecs-physics-gloss
+   - apecs-stm
+   - apelsin
+   - api-builder
