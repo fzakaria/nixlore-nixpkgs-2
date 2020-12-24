@@ -1,32 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fontparts: 0.9.6 -> 0.9.7
-Date: Thu, 24 Dec 2020 22:32:20 +0000
-Message-ID: <107534.c751125663@nixpkgs.nixlore.dev>
-In-Reply-To: <107534@nixpkgs.nixlore.dev>
-References: <107534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
+Date: Thu, 24 Dec 2020 22:32:54 +0000
+Message-ID: <107545.rc548757542@nixpkgs.nixlore.dev>
+In-Reply-To: <107545.rc548755242@nixpkgs.nixlore.dev>
+References: <107545@nixpkgs.nixlore.dev> <107545.rc548755242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107534#issuecomment-751125663
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548757542
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107534` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    longDescription = ''
+> +      Full-featured ground station application for the ArduPilot open source
+> +      autopilot project.  Lets you both flash, configure and control ArduPilot
+> +      Plane, Copter and Rover targets.
+> +    '';
+> +    homepage = http://www.gnu.org/software/hello/manual/;
+> +    license = licenses.gpl3Plus;
+> +    maintainers = [ maintainers.eelco ];
 
-  14 packages built:
-
-- noto-fonts-emoji
-- python37Packages.afdko
-- python37Packages.fontparts
-- python37Packages.nototools
-- python37Packages.ufoprocessor
-- python38Packages.afdko
-- python38Packages.fontparts
-- python38Packages.nototools
-- python38Packages.ufoprocessor
-- python39Packages.afdko
-- python39Packages.fontparts
-- python39Packages.nototools
-- python39Packages.ufoprocessor
-- twitter-color-emoji
+That was a mistake, fixed it!
