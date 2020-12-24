@@ -1,15 +1,15 @@
-From: "nima2007" <nima2007@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-completion: Update GitHub hash
-Date: Thu, 24 Dec 2020 22:28:01 +0000
-Message-ID: <107511.closed.1608848881@nixpkgs.nixlore.dev>
-In-Reply-To: <107511@nixpkgs.nixlore.dev>
-References: <107511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websocketpp: fix cross
+Date: Thu, 24 Dec 2020 22:29:41 +0000
+Message-ID: <107540.merged.1608848981@nixpkgs.nixlore.dev>
+In-Reply-To: <107540@nixpkgs.nixlore.dev>
+References: <107540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107511
-X-GitHub-Login: nima2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107540
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ae46445e62484b06e8e61acea54fda3e43a08252.
