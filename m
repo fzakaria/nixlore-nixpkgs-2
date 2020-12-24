@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Tree sitter fetch all grammars
-Date: Thu, 24 Dec 2020 12:59:38 +0000
-Message-ID: <107514.c750876097@nixpkgs.nixlore.dev>
-In-Reply-To: <107514@nixpkgs.nixlore.dev>
-References: <107514@nixpkgs.nixlore.dev>
+Subject: Re: kdeApplications.{calendarsupport,kaddressbook} broken on master
+Date: Thu, 24 Dec 2020 13:02:42 +0000
+Message-ID: <107503.c750876918@nixpkgs.nixlore.dev>
+In-Reply-To: <107503@nixpkgs.nixlore.dev>
+References: <107503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107514#issuecomment-750876097
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107503#issuecomment-750876918
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure yet but it would be nice to keep the lua grammar ( https://github.com/nvim-treesitter/tree-sitter-lua ): neovim may require it for its 0.5 release.
+This should be fixed by the KDE Applications 20.12.0 update.
