@@ -1,17 +1,22 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
-Date: Thu, 24 Dec 2020 20:23:46 +0000
-Message-ID: <107473.c750986258@nixpkgs.nixlore.dev>
-In-Reply-To: <107473@nixpkgs.nixlore.dev>
-References: <107473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-minimock: init at 3.0.8
+Date: Thu, 24 Dec 2020 20:27:00 +0000
+Message-ID: <107509.rc548744404@nixpkgs.nixlore.dev>
+In-Reply-To: <107509.patch.8b49787dfe63@nixpkgs.nixlore.dev>
+References: <107509@nixpkgs.nixlore.dev> <107509.patch.8b49787dfe63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107473#issuecomment-750986258
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107509#discussion_r548744404
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For future reference, you can just change the base the PR is supposed to be merged to using "Edit" button in the top right.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8573,6 +8573,12 @@
+>      githubId = 1040871;
+>      name = "Mathis Antony";
+>    };
+> +  svrana = {
 
-I have had issues with that in the past where the github messed up the rebase and the whole world was pinged for review..
+This should be in a seperate commit.
