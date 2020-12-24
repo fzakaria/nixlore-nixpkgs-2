@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: omit build id
-Date: Wed, 23 Dec 2020 15:31:06 +0000
-Message-ID: <106648.merged.1608737466@nixpkgs.nixlore.dev>
-In-Reply-To: <106648@nixpkgs.nixlore.dev>
-References: <106648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dockerTools: normalize arch to GOARCH
+Date: Thu, 24 Dec 2020 15:43:30 +0000
+Message-ID: <106703.c750914185@nixpkgs.nixlore.dev>
+In-Reply-To: <106703@nixpkgs.nixlore.dev>
+References: <106703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106648
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106703#issuecomment-750914185
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as de075d25c7f72c830e5f05bbacebc8d52929e49d.
+If GOARCH is taking on a significance beyond `Go`, we might move to the lib to match the GCC arch and darwin arch, CC @matthewbauer
