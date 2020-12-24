@@ -1,15 +1,27 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [20.09] brave: 1.17.73 -> 1.18.70
-Date: Thu, 24 Dec 2020 15:50:27 +0000
-Message-ID: <107087.closed.1608825027@nixpkgs.nixlore.dev>
-In-Reply-To: <107087@nixpkgs.nixlore.dev>
-References: <107087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
+Date: Thu, 24 Dec 2020 15:52:54 +0000
+Message-ID: <107520.rc548574568@nixpkgs.nixlore.dev>
+In-Reply-To: <107520.patch.f6ff4fd3feb4@nixpkgs.nixlore.dev>
+References: <107520@nixpkgs.nixlore.dev> <107520.patch.f6ff4fd3feb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107087
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520#discussion_r548574568
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/.github/workflows/rebase-staging.yml b/.github/workflows/rebase-staging.yml
+> @@ -0,0 +1,50 @@
+> [...]
+> +          fi
+> +          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+> +          git config --global user.name "github-actions[bot]"
+> +          git fetch origin
+> +          gh pr checkout "$PULL_REQUEST"
+> +          git rebase \
+> +            --onto="$(git merge-base origin/master origin/staging)" \
+> +            "HEAD~$(git rev-list --count HEAD ^master)"
+
+I think this could be extracted into a script that can be executed from the CLI
