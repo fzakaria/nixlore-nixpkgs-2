@@ -1,342 +1,38 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.18?= =?utf-8?q?.2?=
-Date: Thu, 24 Dec 2020 13:51:49 +0000
-Message-ID: <103818.c750888904@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 14:08:13 +0000
+Message-ID: <103818.c750892963@nixpkgs.nixlore.dev>
 In-Reply-To: <103818@nixpkgs.nixlore.dev>
 References: <103818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818#issuecomment-750888904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818#issuecomment-750892963
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103818` [1](https://github.com/Mic92/nixpkgs-review)
+Can reproduce all build failures on master as well, seem unrelated.
 
-  26 packages marked as broken and skipped:
-
-- apacheKafka_0_10
-- apacheKafka_0_11
-- apacheKafka_0_9
-- apacheKafka_1_0
-- apacheKafka_1_1
-- apacheKafka_2_0
-- apacheKafka_2_1
-- apacheKafka_2_2
-- apacheKafka_2_3
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- hol
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
-- octave-jit
-- openmodelica
-- pig
-- python37Packages.skein
-- python37Packages.zake
-- python38Packages.skein
-- python38Packages.zake
-- python39Packages.skein
-- python39Packages.zake
-- spark
-
-  22 packages failed to build:
-
-- apktool
-- avian
-- axoloti
-- foundationdb60
-- hadoop_3_0
-- hadoop_3_1
-- hdf_java
-- hdfview
-- linuxPackages_5_10.virtualbox (linuxPackages_latest.virtualbox)
-- linuxPackages_latest-libre.virtualbox
-- linuxPackages_latest_xen_dom0.virtualbox
-- linuxPackages_zen.virtualbox
-- patroni
-- processing
-- python37Packages.foundationdb60
-- python37Packages.slither-analyzer
-- python38Packages.foundationdb60
-- slither-analyzer (python38Packages.slither-analyzer)
-- python39Packages.foundationdb60
-- python39Packages.slither-analyzer
-- sourcetrail
-- tsm-client-withGui
-
-  270 packages built:
-
-- DisnixWebService
-- R
-- abcl
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- alloy (alloy5)
-- alloy4
-- antlr
-- antlr3 (antlr3_5)
-- antlr3_4
-- antlr4 (antlr4_8)
-- apache-jena
-- apache-jena-fuseki
-- apacheKafka (apacheKafka_2_5)
-- apacheKafka_2_4
-- ape
-- apeClex
-- areca
-- asciidoc-full
-- asciidoc-full-with-plugins
-- azureus
-- belle-sip
-- btrbk
-- buck
-- cassandra (cassandra_3_11)
-- cassandra_2_1
-- cassandra_2_2
-- cassandra_3_0
-- ccache
-- ccacheStdenv
-- ccacheWrapper
-- charles (charles4)
-- charles3
-- chrome-gnome-shell
-- chromium
-- clevis
-- collectd
-- collectd-data
-- cvc4
-- dbus_java
-- disorderfs
-- dotty
-- drip
-- dwarf-fortress-packages.dwarf-fortress-full
-- dwarf-fortress-packages.legends-browser
-- eclipses.eclipse-scala-sdk
-- elasticmq
-- elasticmq-server-bin
-- emojione
-- erlang_javac
-- erlang_odbc_javac
-- exhibitor
-- fop
-- foundationdb (foundationdb61)
-- foundationdb51
-- foundationdb52
-- freemind
-- freenet
-- freetts
-- frostwire
-- galen
-- gama
-- gcs
-- gephi
-- global-platform-pro
-- gnome3.gnome-session (gnome3.gnome_session)
-- gnome3.gnome-shell (gnome3.gnome_shell)
-- gnome3.gnome-terminal (gnome3.gnome_terminal)
-- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
-- gnome3.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- google-chrome
-- google-chrome-beta
-- google-chrome-dev
-- gradle (gradle_6)
-- gradle_4 (gradle_4_10)
-- gradle_5
-- gscan2pdf
-- haskellPackages.hevm
-- haskellPackages.hzk
-- haskellPackages.linearEqSolver
-- haskellPackages.sbv
-- herbstluftwm
-- i2p
-- ili2c
-- impressive
-- jadx
-- jasmin
-- java-service-wrapper
-- javaCup
-- javaPackages.jogl_2_3_2
-- javaPackages.junit_4_12
-- javaPackages.mavenHello_1_0
-- javaPackages.mavenHello_1_1
-- jd-gui
-- jdepend
-- jdk8 (openjdk8)
-- jing (jing-trang)
-- jitsi
-- jmol
-- jpexs
-- jre8
-- knightos-genkfs
-- knightos-kimg
-- knightos-mkrom
-- knightos-mktiupgrade
-- liberation-sans-narrow
-- liberation_ttf (liberation_ttf_v2)
-- liblinphone
-- libmatthew_java
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
-- libreoffice-unwrapped (libreoffice-still-unwrapped)
-- lime
-- linphone
-- linuxPackages-libre.virtualbox
-- linuxPackages.virtualbox (linuxPackages_5_4.virtualbox)
-- linuxPackages_4_14.virtualbox
-- linuxPackages_4_19.virtualbox
-- linuxPackages_4_4.virtualbox
-- linuxPackages_4_9.virtualbox
-- linuxPackages_5_9.virtualbox
-- linuxPackages_hardened.virtualbox
-- linuxPackages_latest_hardened.virtualbox
-- linuxPackages_latest_xen_dom0_hardened.virtualbox
-- linuxPackages_testing_bcachefs.virtualbox
-- linuxPackages_xen_dom0.virtualbox
-- linuxPackages_xen_dom0_hardened.virtualbox
-- luksmeta
-- ma1sd
-- maven (maven3)
-- mercury
-- minc_widgets
-- monosat
-- mucommander
-- multimc
-- mxisd
-- mysql-workbench
-- nco
-- neo4j
-- notmuch-bower
-- noto-fonts-emoji
-- octave
-- octaveFull
-- odpdown
-- openems
-- opentsdb
-- pakcs
-- pantheon.elementary-session-settings
-- pdftk
-- perl530Packages.InlineJava
-- perl530Packages.NetZooKeeper
-- perl532Packages.InlineJava
-- perl532Packages.NetZooKeeper
-- pmd
-- polymake
-- projectlibre
-- python37Packages.afdko
-- python37Packages.booleanoperations
-- python37Packages.cnvkit
-- python37Packages.defcon
-- python37Packages.fontmath
-- python37Packages.fontparts
-- python37Packages.fontpens
-- python37Packages.fonttools
-- python37Packages.foundationdb51
-- python37Packages.foundationdb52
-- python37Packages.foundationdb61
-- python37Packages.kazoo
-- python37Packages.monosat
-- python37Packages.mutatormath
-- python37Packages.nototools
-- python37Packages.psautohint
-- python37Packages.python-csxcad
-- python37Packages.python-openems
-- python37Packages.rpy2
-- python37Packages.ufoprocessor
-- python38Packages.afdko
-- python38Packages.booleanoperations
-- python38Packages.cnvkit
-- python38Packages.defcon
-- python38Packages.fontmath
-- python38Packages.fontparts
-- python38Packages.fontpens
-- python38Packages.fonttools
-- python38Packages.foundationdb51
-- python38Packages.foundationdb52
-- python38Packages.foundationdb61
-- python38Packages.kazoo
-- python38Packages.monosat
-- python38Packages.mutatormath
-- python38Packages.nototools
-- python38Packages.psautohint
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python38Packages.rpy2
-- python38Packages.ufoprocessor
-- python39Packages.afdko
-- python39Packages.booleanoperations
-- python39Packages.defcon
-- python39Packages.fontmath
-- python39Packages.fontparts
-- python39Packages.fontpens
-- python39Packages.fonttools
-- python39Packages.foundationdb51
-- python39Packages.foundationdb52
-- python39Packages.foundationdb61
-- python39Packages.kazoo
-- python39Packages.monosat
-- python39Packages.mutatormath
-- python39Packages.nototools
-- python39Packages.psautohint
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-- python39Packages.ufoprocessor
-- rWrapper
-- rabbitmq-java-client
-- rep
-- rhino
-- rictydiminished-with-firacode
-- ripcord
-- rstudio
-- rstudioWrapper
-- scala (scala_2_13)
-- scala_2_10
-- scala_2_11
-- scala_2_12
-- scalafix
-- scfbuild
-- shattered-pixel-dungeon
-- signal-cli
-- soapui
-- solc
-- sqlitebrowser
-- srcml
-- sweethome3d.application
-- sweethome3d.furniture-editor
-- sweethome3d.textures-editor
-- swiProlog
-- swiPrologWithGui
-- swt_jdk8
-- tang
-- tlaplus
-- twemoji-color-font
-- twitter-color-emoji
-- udiskie
-- ums
-- ungoogled-chromium
-- unoconv
-- virtualbox
-- virtualboxHardened
-- virtualboxHeadless
-- virtualboxWithExtpack
-- visidata
-- vmware-horizon-client
-- vuze
-- whirlpool-gui
-- xits-math
-- xmage
-- xmloscopy
-- xtreemfs
-- zap
-- zk-shell
-- zkfuse
-- zookeeper
-- zookeeper_mt
+Tested
+* apktools
+* patroni (#107425)
+* avian
+* axoloti
+* foundationdb60
+* hadoop_3_0, hadoop_3_1
+* hdf_java
+* hdfview
+* python38Packages.foundationdb60
+* python37Packages.foundationdb60
+* processing fails because jdk won't build without the src in /nix/store
+* python37Packages.slither-analyzer
+* python38Packages.slither-analyzer
+* python39Packages.foundationdb60
+* python39Packages.slither-analyzer
+* sourcetrail (#107533)
+* tsm-client-withGui
+* linuxPackages_5_10.virtualbox
+* linuxPackages_latest-libre.virtualbox
+* linuxPackages_latest_xen_dom0.virtualbox
+* linuxPackages_zen.virtualbox
