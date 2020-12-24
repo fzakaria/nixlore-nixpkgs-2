@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add lotide, hitide and service definitions for both
-Date: Thu, 24 Dec 2020 14:15:53 +0000
-Message-ID: <107505.rc548541837@nixpkgs.nixlore.dev>
-In-Reply-To: <107505.patch.8533f37963ca@nixpkgs.nixlore.dev>
-References: <107505@nixpkgs.nixlore.dev> <107505.patch.8533f37963ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.apecs-physics: fix build on darwin
+Date: Thu, 24 Dec 2020 14:18:16 +0000
+Message-ID: <107395.c750895321@nixpkgs.nixlore.dev>
+In-Reply-To: <107395@nixpkgs.nixlore.dev>
+References: <107395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#discussion_r548541837
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107395#issuecomment-750895321
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lotide.nix b/nixos/modules/services/web-apps/lotide.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +
-> +    smtpFrom = mkOption {
-> +      default = null;
-> +      type = types.string;
-> +      description = "From value used in sent emails, required for sending email";
-> +    };
-> +
-> +    mediaLocation = mkOption {
+@cdepillabout okay, then I'll wait till the new stackage-nightly is out.
 
-Should the default be `/var/lib/lotide` or `/var/lib/lotide/imgs`?
+Should I force push to drop the second commit then, so you can merge the darwin fix?
