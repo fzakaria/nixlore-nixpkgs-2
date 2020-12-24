@@ -1,15 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeApplications.{calendarsupport,kaddressbook} broken on master
-Date: Thu, 24 Dec 2020 13:02:42 +0000
-Message-ID: <107503.c750876918@nixpkgs.nixlore.dev>
-In-Reply-To: <107503@nixpkgs.nixlore.dev>
-References: <107503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arduino: core 1.8.12 -> 1.8.13
+Date: Thu, 24 Dec 2020 13:15:07 +0000
+Message-ID: <107529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107503#issuecomment-750876918
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107529
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed by the KDE Applications 20.12.0 update.
+###### Motivation for this change
+
+Tested verify'ing both a regular arduino patch and an esp32 one
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107529
+base-commit: e3b15e2be279d20495221dc1173be2e6d74a2839
