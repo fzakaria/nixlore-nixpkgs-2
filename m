@@ -1,81 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows: add rebase-staging.yml
-Date: Thu, 24 Dec 2020 05:02:12 +0000
-Message-ID: <107520.patch.f6ff4fd3feb4@nixpkgs.nixlore.dev>
-In-Reply-To: <107520@nixpkgs.nixlore.dev>
-References: <107520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python37Packages.hmmlearn: unbreak tests
+Date: Thu, 24 Dec 2020 05:04:35 +0000
+Message-ID: <107521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520/commits/f6ff4fd3feb4452359116dae7cf8719ad904cc96
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107521
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/rebase-staging.yml | 56 ++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 .github/workflows/rebase-staging.yml
+###### Motivation for this change
+I saw that this was broken on hydra. I aligned the tests a little bit better with how they're done upstream, so that we're not running some broken doctests that [upstream doesn't appear to use](https://github.com/hmmlearn/hmmlearn/blob/master/azure-pipelines.yml#L66)
 
-diff --git a/.github/workflows/rebase-staging.yml b/.github/workflows/rebase-staging.yml
-new file mode 100644
-index 000000000000..8214787778ed
---- /dev/null
-+++ b/.github/workflows/rebase-staging.yml
-@@ -0,0 +1,56 @@
-+on:
-+  issue_comment:
-+    types:
-+      - created
-+
-+# This action allows people with write access to the repo to rebase a PRs base branch from
-+# master to staging by commenting `/rebase-staging` on the PR while avoiding CODEOWNER notifications.
-+
-+jobs:
-+  rebase:
-+    runs-on: ubuntu-latest
-+    if: github.repository_owner == 'NixOS' && github.event.issue.pull_request != '' && contains(github.event.comment.body, '/rebase-staging')
-+    steps:
-+      - uses: scherermichael-oss/action-has-permission@1.0.6
-+        id: check-write-access
-+        with:
-+          required-permission: write
-+        env:
-+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+      - name: check base branch is master
-+        if: steps.check-write-access.outputs.has-permission
-+        run: |
-+          if [ "$(curl https://api.github.com/repos/NixOS/nixpkgs/pulls/${{ github.event.issue.number }} | jq -r '.base.ref')" != "master" ]; then
-+            echo "This action only works when the current base branch is master."
-+            exit 1
-+          fi
-+      - uses: actions/checkout@v2
-+        with:
-+          fetch-depth: 0
-+        if: steps.check-write-access.outputs.has-permission
-+      - name: rebase pull request
-+        if: steps.check-write-access.outputs.has-permission
-+        env:
-+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+          PULL_REQUEST: ${{ github.event.issue.number }}
-+        run: |
-+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-+          git config --global user.name "github-actions[bot]"
-+          git fetch origin
-+          gh pr checkout "$PULL_REQUEST"
-+          git rebase \
-+            --onto="$(git merge-base origin/master origin/staging)" \
-+            "HEAD~$(git rev-list --count HEAD ^master)"
-+          git push --force
-+          curl \
-+            -X POST \
-+            -H "Accept: application/vnd.github.v3+json" \
-+            -H "Authorization: token $GITHUB_TOKEN" \
-+            -d '{ "base": "staging" }' \
-+            "https://api.github.com/repos/NixOS/nixpkgs/pulls/$PULL_REQUEST"
-+      - uses: peter-evans/create-or-update-comment@v1
-+        if: ${{ failure() }}
-+        with:
-+          issue-number: ${{ github.event.issue.number }}
-+          body: |
-+            [Failed to rebase on `staging`](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }})
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107521
+base-commit: e24bf9062b4b23f4c11f57399d11ad73c86e0828
