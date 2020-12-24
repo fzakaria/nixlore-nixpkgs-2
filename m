@@ -1,16 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt514.qtbase build broken on darwin
-Date: Wed, 23 Dec 2020 17:20:14 +0000
-Message-ID: <95199.c750396143@nixpkgs.nixlore.dev>
-In-Reply-To: <95199@nixpkgs.nixlore.dev>
-References: <95199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyro-ppl: remove due to prolonged breakage
+Date: Thu, 24 Dec 2020 05:11:21 +0000
+Message-ID: <95350.c750744333@nixpkgs.nixlore.dev>
+In-Reply-To: <95350@nixpkgs.nixlore.dev>
+References: <95350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95199#issuecomment-750396143
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95350#issuecomment-750744333
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference:
-* update macOS SDK issue: https://github.com/NixOS/nixpkgs/issues/101229
+Is this still necessary? The package builds and works fine on current master.
