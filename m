@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.5.4 -> 2.5.5
-Date: Thu, 24 Dec 2020 16:37:45 +0000
-Message-ID: <107357.r558681570@nixpkgs.nixlore.dev>
-In-Reply-To: <107357@nixpkgs.nixlore.dev>
-References: <107357@nixpkgs.nixlore.dev>
+Subject: Re: pkgs is a mess
+Date: Thu, 24 Dec 2020 16:41:49 +0000
+Message-ID: <107539.c750924651@nixpkgs.nixlore.dev>
+In-Reply-To: <107539@nixpkgs.nixlore.dev>
+References: <107539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107357#pullrequestreview-558681570
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-750924651
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>I'd like to get rid of `pkgs.AAAAAASomeThingsFailToEvaluate`. Everything under `pkgs` should at least eval so far to be type-checkable. Completely broken or highly experimental stuff belongs elsewhere IMO.
 
-LGTM
-
-Result of nixpkgs-review pr 107357 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- picard
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This requires a ton of clarification. You will still not be able to nix-instantiate Nixpkgs in the current sense, because on any given platform _some_ packages fail to evaluate if only because they are for a different platform. That's before unfree and «insecure but fine for PDFs you have built with LaTeX» packages.
