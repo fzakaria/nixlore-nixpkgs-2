@@ -1,22 +1,27 @@
 From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go-minimock: init at 3.0.8
-Date: Thu, 24 Dec 2020 22:01:06 +0000
-Message-ID: <107509.rc548754404@nixpkgs.nixlore.dev>
-In-Reply-To: <107509.rc548744404@nixpkgs.nixlore.dev>
-References: <107509@nixpkgs.nixlore.dev> <107509.rc548744404@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 22:01:34 +0000
+Message-ID: <107509.rc548754447@nixpkgs.nixlore.dev>
+In-Reply-To: <107509.rc548744415@nixpkgs.nixlore.dev>
+References: <107509@nixpkgs.nixlore.dev> <107509.rc548744415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107509#discussion_r548754404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107509#discussion_r548754447
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8573,6 +8573,12 @@
->      githubId = 1040871;
->      name = "Mathis Antony";
->    };
-> +  svrana = {
+> diff --git a/pkgs/development/tools/go-minimock/default.nix b/pkgs/development/tools/go-minimock/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = "minimock";
+> +    rev = "v${version}";
+> +    sha256 = "0r0krbwvx5w1z0yv2qqi92irbsfhkvwvaigy350cvcz9gmcppj4h";
+> +  };
+> +
+> +  vendorSha256 = "1macwm6hybjinwnx62v146yxydcn5k5r587nxwkf4ffy76s2m3jc";
+> +
+> +  doCheck = false;
 
-Just removed it for now
+Updated, looks like it's getting all the tests now. Thank you!
