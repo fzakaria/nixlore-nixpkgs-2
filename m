@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: init at 2.4.5
-Date: Thu, 24 Dec 2020 15:13:19 +0000
-Message-ID: <107471.c750907927@nixpkgs.nixlore.dev>
-In-Reply-To: <107471@nixpkgs.nixlore.dev>
-References: <107471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cakelisp: init at 0.1.0
+Date: Thu, 24 Dec 2020 15:14:05 +0000
+Message-ID: <107439.rc548555833@nixpkgs.nixlore.dev>
+In-Reply-To: <107439.rc547736586@nixpkgs.nixlore.dev>
+References: <107439@nixpkgs.nixlore.dev> <107439.rc547736586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107471#issuecomment-750907927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439#discussion_r548555833
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/cakelisp/default.nix b/pkgs/development/compilers/cakelisp/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  buildPhase = ''jam "-j$NIX_BUILD_CORES"'';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bin/cakelisp $out/bin/
+> +  '';
+> +
+> +  meta = with lib; {
 
-  1 package built:
-
-- craftos-pc
+This is some cleanup to remove lib from inputs.
