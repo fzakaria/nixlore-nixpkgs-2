@@ -1,27 +1,19 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add lotide, hitide and service definitions for both
-Date: Thu, 24 Dec 2020 14:24:43 +0000
-Message-ID: <107505.rc548544048@nixpkgs.nixlore.dev>
-In-Reply-To: <107505.patch.4b6a6c8ab87e@nixpkgs.nixlore.dev>
-References: <107505@nixpkgs.nixlore.dev> <107505.patch.4b6a6c8ab87e@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 14:28:17 +0000
+Message-ID: <107505.r558535461@nixpkgs.nixlore.dev>
+In-Reply-To: <107505@nixpkgs.nixlore.dev>
+References: <107505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#discussion_r548544048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#pullrequestreview-558535461
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hitide.nix b/nixos/modules/services/web-apps/hitide.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.hitide = {
-> +      description = "hitide Service";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "networking.target" "lotide.service" ];
-> +      serviceConfig = {
+Changes requested.
 
-Maybe you should consider adding `DynamicUser = true;` here. We probably don't want this service to run as the `root` user.
+Thanks for the contribution. I have left some comments I hope that you will find helpful. If you need any clarification, etc... please don't hesitate to ask.
+
+There are a few options to test this. You could use `build-vm`, include these modules into your current system using `overlays` and `imports`, build your system against this branch, etc... In addition to any of these ways a NixOS test would be **greatly** appreciated. See the `nixos/tests` folder for examples of NixOS tests. These tests give committers unfamiliar with the software greater confidence in merging updates to your packages in the future.
