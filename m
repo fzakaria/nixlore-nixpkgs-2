@@ -1,29 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
-Date: Thu, 24 Dec 2020 21:11:04 +0000
-Message-ID: <107512.rc548749193@nixpkgs.nixlore.dev>
-In-Reply-To: <107512.rc548747030@nixpkgs.nixlore.dev>
-References: <107512@nixpkgs.nixlore.dev> <107512.rc548747030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk: 14.0.2 -> 15.0.1
+Date: Thu, 24 Dec 2020 21:15:42 +0000
+Message-ID: <107547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548749193
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107547
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
-> @@ -1,27 +1,37 @@
-> [...]
->  
-> -  propagatedBuildInputs = [ ];
-> +  propagatedBuildInputs = with pythonPackages; [
-> +    configparser
-> +    future
-> +  ];
-> +
-> +  patches = [ ./fix-parenthesis.patch ];
+###### Things done
 
-If you want I can point to this PR instead: https://github.com/lpechacek/cpuset/pull/36
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-WDYT @SuperSandro2000 ?
+I am off work until early January, so won't be able to confirm this survives a few workdays until then.  :)
+
+continues from #83116.  fixes #98784.
+
+cc @edwtjo @shlevy @NeQuissimus @lopsided98 @xfix @petabyteboy @lopsided98 @bachp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107547
+base-commit: 5afb1fed39a8fd035295475344a2145e49a81553
