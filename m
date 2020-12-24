@@ -1,33 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] websocketpp: fix cross
-Date: Thu, 24 Dec 2020 16:12:28 +0000
-Message-ID: <107540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] websocketpp: fix cross
+Date: Thu, 24 Dec 2020 16:12:29 +0000
+Message-ID: <107540.patch.3daa2557773c@nixpkgs.nixlore.dev>
+In-Reply-To: <107540@nixpkgs.nixlore.dev>
+References: <107540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107540/commits/3daa2557773c800e62b9fd480686203712e6012a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Apparently, that's all needed to get websocketpp to cross-compile.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107540
-base-commit: c505e57173cd71a9de599b2cbffd17ec7d8e7f64
+ pkgs/development/libraries/websocket++/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/websocket++/default.nix b/pkgs/development/libraries/websocket++/default.nix
+index 6a7b091b5367..d04cadb483b0 100644
+--- a/pkgs/development/libraries/websocket++/default.nix
++++ b/pkgs/development/libraries/websocket++/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "12ffczcrryh74c1xssww35ic6yiy2l2xgdd30lshiq9wnzl2brgy";
+   };
+ 
+-  buildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake ];
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://www.zaphoyd.com/websocketpp/";
