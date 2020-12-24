@@ -1,52 +1,31 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] haskellPackages.apecs-physics: push to 0.4.5 to unbreak build
-Date: Thu, 24 Dec 2020 22:04:11 +0000
-Message-ID: <107549.patch.13f0ab1e28e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] all-cabal-hashes: update to Hackage at 2020-12-24T01:16:25Z
+Date: Thu, 24 Dec 2020 22:04:12 +0000
+Message-ID: <107549.patch.d8d2e94f970c@nixpkgs.nixlore.dev>
 In-Reply-To: <107549@nixpkgs.nixlore.dev>
 References: <107549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/13f0ab1e28e8bcb6c71b0dc8ca18551302b13833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/d8d2e94f970c8b3d793830645171b4ae8e8dec7c
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apecs-physics was broken by the update of glibc to 2.32 due to the
-vendored Chipmunk2D using sys/sysctl.h on GNU/Linux. 0.4.5 updates the
-vendored version of Chipmunk2D which resolves this issue.
-
-Resolves #107358.
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 ++-
- .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ---
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 655199ca5be6..aa3a7386fc9b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1544,7 +1544,8 @@ self: super: {
-   yesod-core = dontCheck super.yesod-core;
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index c94efd4c3ead..351ca123df20 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
  
-   # Add ApplicationServices on darwin
--  apecs-physics = addPkgconfigDepends super.apecs-physics
-+  # use 0.4.5 instead of 0.4.4 to fix build with glibc >= 2.32
-+  apecs-physics = addPkgconfigDepends super.apecs-physics_0_4_5
-     (pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.ApplicationServices);
- 
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 129b165d154b..95dce67b4beb 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3150,9 +3150,6 @@ broken-packages:
-   - aos-signature
-   - aosd
-   - apart
--  - apecs-gloss
--  - apecs-physics
--  - apecs-physics-gloss
-   - apecs-stm
-   - apelsin
-   - api-builder
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/13d33ba1a0ce6acd583dee6a8a2c7e7398fa30cd.tar.gz";
+-  sha256 = "0ggm1iv2ilxj39icqjx4dk9p3sbndvrf90v2qssz9h49xsv9w0j7";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/f20dd1d767313d653d6f0c6dd9a82f92d36ecb4c.tar.gz";
++  sha256 = "1prawfbp6390dlgfvd3hxvgdab7rfkr88j35m5cbk3a4hxghkyj3";
+ }
