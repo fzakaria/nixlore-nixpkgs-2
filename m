@@ -1,66 +1,31 @@
 From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tup: fusermount not setuid when using nix-shell --pure
-Date: Thu, 24 Dec 2020 03:10:27 +0000
-Message-ID: <107516@nixpkgs.nixlore.dev>
+Subject: Re: tup: fusermount not setuid when using nix-shell --pure
+Date: Thu, 24 Dec 2020 03:22:03 +0000
+Message-ID: <107516.c750721539@nixpkgs.nixlore.dev>
+In-Reply-To: <107516@nixpkgs.nixlore.dev>
+References: <107516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107516#issuecomment-750721539
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+this works but like I mentioned I don't know the implications:
 
-When running tup via nix-shell --pure, tup does not have a setuid-available fusermount and gets an EPERM when running.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. touch Tupfile
-2. nix-shell --pure -p fuse -p tup --run "tup init"
-3. nix-shell --pure -p fuse -p tup --run "tup"
-
-**Expected behavior**
-
-tup should run and unmount .tup/mnt. 
-
-**Screenshots**
-
-> fusermount: failed to unmount /home/sheenobu/tmp/.tup/mnt: Operation not permitted
-tup error: Unable to unmount the fuse file-system on .tup/mnt (return code = 256). You may have to unmount this manually as root: umount -f .tup/mnt
-
-**Additional context**
-
-https://github.com/gittup/tup/issues/397.
-
-I imagine not putting setuid wrappers in PATH is expected behavior for --pure but it conflicts with the expectations of tup. Without --pure, `updater.full_deps` does not work properly since /run/current-sw /run/wrappers/bin changes on every boot. And with --pure, tup never unmounts its temporary fuse mount.
-
-There are possible fixes in nixpkgs, patching tup to ignore PATH and always run /run/wrappers/bin/fusermount, for example, but there are unintended consequences and tradeoffs I'm probably missing.
-
-Thanks.
-
-**Notify maintainers**
-
-@ehmry 
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.77, NixOS, 20.03.3258.86fa45b0ff1 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09.2344.a3a3dda3bac"`
- - channels(sheenobu): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+```
+    tup = pkgs.tup.overrideAttrs (oldAttrs: rec {
+      patchPhase = ''
+        substituteInPlace src/tup/server/fuse_server.c \
+          --replace "system(\"fusermount" "system(\"/run/wrappers/bin/fusermount";
+      '';
+    });
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107516
+```
+default 127 tmp > nix-shell --pure -p fuse -p tup -p utillinux --run "whereis tup"
+tup: /nix/store/6p6ik03j78rym178055mvnf0wf9nimqg-tup-0.7.9/bin/tup
+default 000 tmp > strings /nix/store/6p6ik03j78rym178055mvnf0wf9nimqg-tup-0.7.9/bin/tup | grep fusermount
+ /run/wrappers/bin/fusermount -u -z .tup/mnt
+ ```
