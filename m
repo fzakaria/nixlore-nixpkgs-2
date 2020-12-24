@@ -1,47 +1,22 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.fontparts: 0.9.6 -> 0.9.7
-Date: Thu, 24 Dec 2020 14:37:03 +0000
-Message-ID: <107534.patch.7a369982c18e@nixpkgs.nixlore.dev>
-In-Reply-To: <107534@nixpkgs.nixlore.dev>
-References: <107534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gitui: 0.10.1 -> 0.11.0
+Date: Thu, 24 Dec 2020 14:46:40 +0000
+Message-ID: <107401.rc548549435@nixpkgs.nixlore.dev>
+In-Reply-To: <107401.rc547439185@nixpkgs.nixlore.dev>
+References: <107401@nixpkgs.nixlore.dev> <107401.rc547439185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107534/commits/7a369982c18e5a7996c4e0dc2059d7c2f8fff2d6
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107401#discussion_r548549435
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontparts/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+> @@ -201,6 +201,7 @@ let
+>  
+>    gitui = callPackage ./gitui {
+>      inherit (darwin.apple_sdk.frameworks) Security AppKit;
+> +    inherit (pkgs) openssl perl;
 
-diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
-index 43fdae8ccafc..c694c15f5573 100644
---- a/pkgs/development/python-modules/fontparts/default.nix
-+++ b/pkgs/development/python-modules/fontparts/default.nix
-@@ -1,19 +1,21 @@
- { lib, buildPythonPackage, fetchPypi, python
- , fonttools, lxml, fs, unicodedata2
- , defcon, fontpens, fontmath, booleanoperations
--, pytest
-+, pytest, setuptools_scm
- }:
- 
- buildPythonPackage rec {
-   pname = "fontParts";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0q8ilc1ypmasci2x1nq69hnfsnvbi1czaxgsb3zgqd8777bn5v9z";
-+    sha256 = "183y1y11bqd4ky4anyv40qbvsm6i90gnydqzrjg7syspjsqvfqgy";
-     extension = "zip";
-   };
- 
-+  nativeBuildInputs = [ setuptools_scm ];
-+
-   propagatedBuildInputs = [
-     booleanoperations
-     fonttools
+You are sure you will remember this? I am not.
