@@ -1,22 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gitui: 0.10.1 -> 0.11.0
-Date: Thu, 24 Dec 2020 14:46:40 +0000
-Message-ID: <107401.rc548549435@nixpkgs.nixlore.dev>
-In-Reply-To: <107401.rc547439185@nixpkgs.nixlore.dev>
-References: <107401@nixpkgs.nixlore.dev> <107401.rc547439185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kicad: 5.1.8 -> 5.1.9
+Date: Thu, 24 Dec 2020 14:47:13 +0000
+Message-ID: <107467.c750902003@nixpkgs.nixlore.dev>
+In-Reply-To: <107467@nixpkgs.nixlore.dev>
+References: <107467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107401#discussion_r548549435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107467#issuecomment-750902003
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-> @@ -201,6 +201,7 @@ let
->  
->    gitui = callPackage ./gitui {
->      inherit (darwin.apple_sdk.frameworks) Security AppKit;
-> +    inherit (pkgs) openssl perl;
+> on x86_64-darwin
 
-You are sure you will remember this? I am not.
+i believe until #98538 is merged, our kicad can't work on darwin
+
+there's still a comment in default.nix calling out libngspice as linux only, but that has been fixed
+i don't have a way of confirming that issue is actually resolved though
