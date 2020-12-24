@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: InfinityGhost/OpenTabletDriver
-Date: Thu, 24 Dec 2020 17:41:34 +0000
-Message-ID: <107544.c750933855@nixpkgs.nixlore.dev>
-In-Reply-To: <107544@nixpkgs.nixlore.dev>
-References: <107544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
+Date: Thu, 24 Dec 2020 17:44:59 +0000
+Message-ID: <107268.rc548651872@nixpkgs.nixlore.dev>
+In-Reply-To: <107268.patch.8f1b6ae4519a@nixpkgs.nixlore.dev>
+References: <107268@nixpkgs.nixlore.dev> <107268.patch.8f1b6ae4519a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107544#issuecomment-750933855
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268#discussion_r548651872
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to create a package but I can't wrap my head on how to build a .NET 5 application. Trying to follow https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/osu-lazer/default.nix just made me more and more confused.
+> diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +  };
+> +
+> +  unpackPhase = ''
+> +    mkdir -p source/External/AvalonTools/avalon source/External/YAeHMOP/yaehmop source/External/FreeSASA/freesasa
+> +    cp -r ${src}/* source
+> +    cp -r ${external.avalon}/SourceDistribution/* source/External/AvalonTools/avalon
+> +    cp -r ${external.yaehmop}/* source/External/YAeHMOP/yaehmop
+> +    cp -r ${external.freesasa}/* source/External/FreeSASA/freesasa
 
-If it helps, here it is the `PKGBUILD` from Arch Linux: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=opentabletdriver-git
+all of these seem to have ebeen vendored: https://github.com/rdkit/rdkit/tree/master/External do we need to check them out?
