@@ -1,17 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neochat: init at 1.0
-Date: Thu, 24 Dec 2020 04:21:21 +0000
-Message-ID: <107496.c750733451@nixpkgs.nixlore.dev>
-In-Reply-To: <107496@nixpkgs.nixlore.dev>
-References: <107496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
+Date: Thu, 24 Dec 2020 04:23:58 +0000
+Message-ID: <107444.c750733972@nixpkgs.nixlore.dev>
+In-Reply-To: <107444@nixpkgs.nixlore.dev>
+References: <107444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107496#issuecomment-750733451
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#issuecomment-750733972
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No PR yet. I was working on one in the process of this and have something locally that I will try to get finished up soon. Thanks for marking it as a draft (I forgot to do that).
+> I don't think this should be merged as-is until we have tooling to ensure programmatically (enforced Github Actions maybe?) there's no different versions of the two different versions.
 
-Awesome, feel free to ping me whenever that PR goes up and I'm happy to review/test/merge :)
+I've added a GitHub Action to this PR to enforce consistency in the generated Markdown files. 
+
+
+For reference:
+
+* a success run https://github.com/NixOS/nixpkgs/runs/1603678811?check_suite_focus=true
+* a failure run https://github.com/NixOS/nixpkgs/runs/1603684254?check_suite_focus=true
