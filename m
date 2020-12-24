@@ -1,33 +1,38 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.dracula: unstable-2020-12-2 -> unstable-2020-12-28
-Date: Thu, 24 Dec 2020 23:59:08 +0000
-Message-ID: <107552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.dracula: unstable-2020-12-2 -> unstable-2020-12-24
+Date: Thu, 24 Dec 2020 23:59:09 +0000
+Message-ID: <107552.patch.ebd7f86dd842@nixpkgs.nixlore.dev>
+In-Reply-To: <107552@nixpkgs.nixlore.dev>
+References: <107552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107552/commits/ebd7f86dd842c11c4e0699ccf4ff651e0c08ec86
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107552
-base-commit: d0ecbe67b86731e0efd5c8de3c42d0b24ef28c32
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 28ac5e6f91f5..094d9f6c405e 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -129,12 +129,12 @@ in rec {
+ 
+   dracula = mkDerivation rec {
+     pluginName = "dracula";
+-    version = "unstable-2020-12-2";
++    version = "unstable-2020-12-28";
+     src = fetchFromGitHub {
+       owner = "dracula";
+       repo = "tmux";
+-      rev = "cc310e585acbeaf3304eda662476f7f657010b01";
+-      sha256 = "003nbv2rz2ihyqf3ryvdwn43ly0gi5z2r0pnqr9s9vw8dmwx0r3x";
++      rev = "6757a5329948f00addd66b02ea94f61dd94456f5";
++      sha256 = "0wwwzg3bwcrbr2nmf84prz7k4i79yq0960vs6zjp0x8nqn2fvziy";
+     };
+     meta = with stdenv.lib; {
+       homepage = "https://draculatheme.com/tmux";
