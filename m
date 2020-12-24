@@ -1,36 +1,17 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.18.70 -> 1.18.75
-Date: Thu, 24 Dec 2020 06:57:59 +0000
-Message-ID: <107523.patch.156ce8d3984f@nixpkgs.nixlore.dev>
-In-Reply-To: <107523@nixpkgs.nixlore.dev>
-References: <107523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 247.1 -> 247.2
+Date: Thu, 24 Dec 2020 07:00:39 +0000
+Message-ID: <107067.c750778494@nixpkgs.nixlore.dev>
+In-Reply-To: <107067@nixpkgs.nixlore.dev>
+References: <107067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107523/commits/156ce8d3984f9178c67d5a2f4875aa9488aed094
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067#issuecomment-750778494
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 241df5f0a034..c1926820ece1 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -88,11 +88,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.18.70";
-+  version = "1.18.75";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "08v9r41knmvi3vi27hs8rsjiyrxiidx24zzwz2gbclf4l42sk88j";
-+    sha256 = "1njgdw7ml30xs517brc7z7piy6lcylrfjhz6wn1dp7gywsxfgx1h";
-   };
- 
-   dontConfigure = true;
+Might be the upstream issue. I took a second look at the debug output of `resolved` on my system though, and it also complains about not being able to find `libidn2`:
+`libidn2 support is not installed: libidn2.so.0: cannot open shared object file: No such file or directory`
+Not sure if that's relevant
