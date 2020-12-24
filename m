@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update packages to Qt 5.15 for KDE Frameworks 5.76
-Date: Thu, 24 Dec 2020 11:27:06 +0000
-Message-ID: <106896.closed.1608809226@nixpkgs.nixlore.dev>
-In-Reply-To: <106896@nixpkgs.nixlore.dev>
-References: <106896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-DetectSpellLang: init at 2020-01-13
+Date: Thu, 24 Dec 2020 11:28:28 +0000
+Message-ID: <107026.c750855133@nixpkgs.nixlore.dev>
+In-Reply-To: <107026@nixpkgs.nixlore.dev>
+References: <107026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106896
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107026#issuecomment-750855133
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@symphorien Can you please review again this PR?
