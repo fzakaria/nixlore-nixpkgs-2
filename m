@@ -1,35 +1,31 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] haskell-ListLike: patch to fix the build with ghc-8.10.3
-Date: Thu, 24 Dec 2020 22:04:09 +0000
-Message-ID: <107549.patch.7963b444ca6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] haskellPackages.apecs-physics: depend on ApplicationServices on darwin
+Date: Thu, 24 Dec 2020 22:04:10 +0000
+Message-ID: <107549.patch.84104a01eb8f@nixpkgs.nixlore.dev>
 In-Reply-To: <107549@nixpkgs.nixlore.dev>
 References: <107549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/7963b444ca6a3d93ae05ef04cec4d31e55fa44d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/84104a01eb8f0778aeae42eb5a7707620cd9c7aa
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-8.10.x.nix            | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 60d3f4232464..8e53303e9feb 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -83,6 +83,12 @@ self: super: {
-     sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
-   });
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 58bb73e4445d..655199ca5be6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1543,4 +1543,8 @@ self: super: {
+   # https://github.com/yesodweb/yesod/issues/1714
+   yesod-core = dontCheck super.yesod-core;
  
-+  # Version 4.7.2 is broken by the bytestring library shipped by ghc-8.10.3.
-+  ListLike = appendPatch super.ListLike (pkgs.fetchpatch {
-+    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/ListLike-4.7.2.patch";
-+    sha256 = "1v392a74w0sxyn6x0bqixpmjbgla0i2b5hxzkcn1vaa3gaya7ag4";
-+  });
++  # Add ApplicationServices on darwin
++  apecs-physics = addPkgconfigDepends super.apecs-physics
++    (pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.ApplicationServices);
 +
-   # hnix 0.9.0 does not provide an executable for ghc < 8.10, so define completions here for now.
-   hnix = generateOptparseApplicativeCompletion "hnix"
-     (overrideCabal super.hnix (drv: {
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
