@@ -1,96 +1,67 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nameFromURL: drop use of nameFromURL in packages
-Date: Thu, 24 Dec 2020 02:28:32 +0000
-Message-ID: <107515.patch.7e7a6fb7f7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fetchurl: strip query from filename
+Date: Thu, 24 Dec 2020 02:28:33 +0000
+Message-ID: <107515.patch.474dfb425953@nixpkgs.nixlore.dev>
 In-Reply-To: <107515@nixpkgs.nixlore.dev>
 References: <107515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107515/commits/7e7a6fb7f7d480ecc6b09d866647a24056f24a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107515/commits/474dfb425953b2129b7925509ab4969bccb0cf3c
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../salut-a-toi/requirements.nix              | 21 ++++++++++---------
- pkgs/development/libraries/spdk/default.nix   |  1 +
- .../tools/poetry2nix/poetry2nix/overrides.nix |  3 ++-
- 3 files changed, 14 insertions(+), 11 deletions(-)
+ lib/strings.nix                         | 22 +++++++++-------------
+ pkgs/build-support/fetchurl/default.nix |  2 +-
+ 2 files changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix b/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
-index 1a6811182453..ed83553fff2c 100644
---- a/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
-+++ b/pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
-@@ -7,10 +7,11 @@ let
-   buildPythonPackage = pythonPackages.buildPythonPackage;
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 5010d9159cb8..4cec2d63ce9e 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -536,21 +536,17 @@ rec {
+       then parse x
+       else x.version or (parse x.name);
  
-   xe = buildPythonPackage rec {
--    url = "http://www.blarg.net/%7Esteveha/xe-0.7.4.tar.gz";
--    name = stdenv.lib.nameFromURL url ".tar";
-+    pname = "xe";
-+    version = "0.7.4";
-+
-     src = fetchurl {
--      inherit url;
-+      url = "http://www.blarg.net/%7Esteveha/${pname}-${version}.tar.gz";
-       sha256 = "0v9878cl0y9cczdsr6xjy8v9l139lc23h4m5f86p4kpf2wlnpi42";
-     };
+-  /* Extract name with version from URL. Ask for separator which is
+-     supposed to start extension.
++  /* Extract filename from URL, with query component or tailing slash striped.
  
-@@ -26,12 +27,11 @@ let
- in {
+      Example:
+-       nameFromURL "https://nixos.org/releases/nix/nix-1.7/nix-1.7-x86_64-linux.tar.bz2" "-"
+-       => "nix"
+-       nameFromURL "https://nixos.org/releases/nix/nix-1.7/nix-1.7-x86_64-linux.tar.bz2" "_"
+-       => "nix-1.7-x86"
+-  */
+-  nameFromURL = url: sep:
+-    let
+-      components = splitString "/" url;
+-      filename = lib.last components;
+-      name = head (splitString sep filename);
+-    in assert name != filename; name;
++       nameFromURL "https://bug-220081-attachments.webkit.org/attachment.cgi?id=416707&action=diff&format=raw"
++       => "attachment.cgi"
++       nameFromURL "http://git.savannah.gnu.org/cgit/mailutils.git/patch/?id=37713b42a501892469234b90454731d8d8b7a3e6"
++       => "patch"
++       nameFromURL "http://git.savannah.gnu.org/cgit/mailutils.git/patch/"
++       => "patch"
++  # */
++  nameFromURL = url: baseNameOf (head (splitString "?" url));
  
-   pyfeed = (buildPythonPackage rec {
--    url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
--
--    name = stdenv.lib.nameFromURL url ".tar";
-+    pname = "pyfeed";
-+    version = "0.7.4";
+   /* Create an --{enable,disable}-<feat> string that can be passed to
+      standard GNU Autoconf scripts.
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index c65738aef41a..b8b5fb761f5c 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -122,7 +122,7 @@ stdenvNoCC.mkDerivation {
+   name =
+     if showURLs then "urls"
+     else if name != "" then name
+-    else baseNameOf (toString (builtins.head urls_));
++    else lib.nameFromURL (toString (builtins.head urls_));
  
-     src = fetchurl {
--      inherit url;
-+      url = "http://www.blarg.net/%7Esteveha/${pname}-${version}.tar.gz";
-       sha256 = "1h4msq573m7wm46h3cqlx4rsn99f0l11rhdqgf50lv17j8a8vvy1";
-     };
+   builder = ./builder.sh;
  
-@@ -48,10 +48,11 @@ in {
-   });
- 
-   wokkel = buildPythonPackage (rec {
--    url = "http://wokkel.ik.nu/releases/0.7.0/wokkel-0.7.0.tar.gz";
--    name = stdenv.lib.nameFromURL url ".tar";
-+    pname = "wokkel";
-+    version = "0.7.0";
-+
-     src = fetchurl {
--      inherit url;
-+      url = "http://wokkel.ik.nu/releases/${version}/${pname}-${version}.tar.gz";
-       sha256 = "0rnshrzw8605x05mpd8ndrx3ri8h6cx713mp8sl4f04f4gcrz8ml";
-     };
- 
-diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
-index 1b5abe16f370..06990008a7b8 100644
---- a/pkgs/development/libraries/spdk/default.nix
-+++ b/pkgs/development/libraries/spdk/default.nix
-@@ -15,6 +15,7 @@
- 
- let
-   dpdk-compat-patch = fetchurl {
-+    name = "dpdk-compat-patch";
-     url = "https://review.spdk.io/gerrit/plugins/gitiles/spdk/spdk/+/6acb9a58755856fb9316baf9dbbb7239dc6b9446%5E%21/?format=TEXT";
-     sha256 = "18q0956fkjw19r29hp16x4pygkfv01alj9cld2wlqqyfgp41nhn0";
-   };
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-index 16d66c48af8b..fda7489dabed 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-@@ -576,7 +576,8 @@ self: super:
-     old:
-     let
-       blas = old.passthru.args.blas or pkgs.openblasCompat;
--      blasImplementation = lib.nameFromURL blas.name "-";
-+      # FIXME: Could use blas.implementation or base.pname or lib.getName ?
-+      blasImplementation = builtins.head (lib.splitString "-" blas.name);
-       cfg = pkgs.writeTextFile {
-         name = "site.cfg";
-         text = (
