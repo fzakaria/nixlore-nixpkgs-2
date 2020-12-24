@@ -1,17 +1,30 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Christian Luetke Stetzkamp" <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Update Haskell package set to ghc-8.10.3 (plus other fixes)
-Date: Thu, 24 Dec 2020 22:04:00 +0000
-Message-ID: <107549@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] haskellPackages.taffybar: Mark as unbroken
+Date: Thu, 24 Dec 2020 22:04:01 +0000
+Message-ID: <107549.patch.4fa7002636dc@nixpkgs.nixlore.dev>
+In-Reply-To: <107549@nixpkgs.nixlore.dev>
+References: <107549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107549/commits/4fa7002636dc764f07f0310ef53121d1ed5b204a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-12-25 20:00 +01:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107549
-base-commit: 1e2571ac2160aed33b36d67ce6b1b1a84c2d125f
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 9ffe8dff3450..9b8f7ab27369 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -10394,7 +10394,6 @@ broken-packages:
+   - Tablify
+   - tabloid
+   - tabs
+-  - taffybar
+   - tag-bits
+   - tag-stream
+   - tagged-exception-core
