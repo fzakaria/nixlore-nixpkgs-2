@@ -1,19 +1,49 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "h0m1" <h0m1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: provide a pre-made kernel signing key
-Date: Thu, 24 Dec 2020 16:30:51 +0000
-Message-ID: <107524.c750922846@nixpkgs.nixlore.dev>
-In-Reply-To: <107524@nixpkgs.nixlore.dev>
-References: <107524@nixpkgs.nixlore.dev>
+Subject: module services.prometheus.exporters.nginx is broken
+Date: Thu, 24 Dec 2020 16:31:33 +0000
+Message-ID: <107541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107524#issuecomment-750922846
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107541
+X-GitHub-Login: h0m1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I'm in favor of this. I get the reproducibility aspect, but now if someone turns on signature enforcement in their config (e.g. with `linuxManualConfig`) I'd say it's a reasonable assumption that this would lead to a kernel for which you cannot build modules later and load them. As in, you can only load modules from that kernel build.
+If you try to change the port of the nginx-exporter module it does not work. The exporter always uses the default port 9113.
 
-As is, this assumption would not be true anymore, in fact anyone could build modules and load them.
+It seems the arguments for nginx.ssl-verify are passed incorrectly. Thats a bool-argument (in golang). For boolean arguments it is not allowed to use a space between the parameter-name and the value. You can use an equal sign like "--nginx.ssl-verify=1" to make it work.
 
-Maybe this could be conditional on the relevant signature enforcement options? IIRC the kernel build already uses the module system to do that kind of config matching magic in other places.
+In the end everything after "--nginx.ssl-verify 1" is not parsed correctly. The default values are used.
+
+Another problem is that "--prometheus.const-labels" expects arguments (the last argument). But when the constLabels-Option from the module is empty (the default value), there are no arguments. Then the application does not start at all.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. activate the prometheus.exporters.nginx-module
+2. set the port option to something other than 9113
+3. check the output of "systemctl status prometheus-nginx-exporter.service"
+
+/nix/store/pgil3qyp1z5ncak9kg7mbqq4vy773add-nginx_exporter-0.6.0/bin/nginx-prometheus-exporter --nginx.scrape-uri http://localhost/nginx_status --nginx.ssl-verify 1 --web.listen-address 127.0.0.1:9004 --web.telemetry-path /metrics --prometheus.const-labels
+
+=> 2020/12/24 16:58:03 Listening on :9113
+
+**Expected behavior**
+pass the configured port correctly
+
+**Notify maintainers**
+@WilliButz 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.84, NixOS, 20.09.2344.a3a3dda3bac (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2344.a3a3dda3bac"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107541
