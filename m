@@ -1,40 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-doc: 1.33.0 -> 1.33.1
-Date: Thu, 24 Dec 2020 17:07:40 +0000
-Message-ID: <107543.patch.0eb3ceab92da@nixpkgs.nixlore.dev>
-In-Reply-To: <107543@nixpkgs.nixlore.dev>
-References: <107543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
+Date: Thu, 24 Dec 2020 17:09:24 +0000
+Message-ID: <107268.c750929056@nixpkgs.nixlore.dev>
+In-Reply-To: <107268@nixpkgs.nixlore.dev>
+References: <107268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107543/commits/0eb3ceab92da23c2d89ef8d486dcfa96f326a484
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268#issuecomment-750929056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 107268` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 4645c63e71da..10b48d511918 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -14,7 +14,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gtk-doc";
--  version = "1.33.0";
-+  version = "1.33.1";
- 
-   format = "other";
- 
-@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "ahOTEWwVVwHt8TDWBnPKHIAUq0GXllEvMRmaKul1Tq0=";
-+    sha256 = "L9CjhZ60F42xbo50x7cdKfJrav/9mf38pff8S4xkEVo=";
-   };
- 
-   patches = [
+  6 packages built:
+
+- coordgenlibs
+- inchi
+- maeparser
+- python37Packages.rdkit
+- python38Packages.rdkit
+- python39Packages.rdkit
