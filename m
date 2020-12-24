@@ -1,23 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-parse: init at 1.2.0
-Date: Thu, 24 Dec 2020 22:09:12 +0000
-Message-ID: <107506.r558719699@nixpkgs.nixlore.dev>
-In-Reply-To: <107506@nixpkgs.nixlore.dev>
-References: <107506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
+Date: Thu, 24 Dec 2020 22:12:57 +0000
+Message-ID: <107520.rc548755561@nixpkgs.nixlore.dev>
+In-Reply-To: <107520.rc548574568@nixpkgs.nixlore.dev>
+References: <107520@nixpkgs.nixlore.dev> <107520.rc548574568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107506#pullrequestreview-558719699
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520#discussion_r548755561
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/rebase-staging.yml b/.github/workflows/rebase-staging.yml
+> @@ -0,0 +1,50 @@
+> [...]
+> +          fi
+> +          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+> +          git config --global user.name "github-actions[bot]"
+> +          git fetch origin
+> +          gh pr checkout "$PULL_REQUEST"
+> +          git rebase \
+> +            --onto="$(git merge-base origin/master origin/staging)" \
+> +            "HEAD~$(git rev-list --count HEAD ^master)"
 
-Result of `nixpkgs-review pr 107506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pe-parse
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Making this into a script expands the scope of this significantly.
