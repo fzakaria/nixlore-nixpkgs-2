@@ -1,12 +1,12 @@
 From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
-Date: Thu, 24 Dec 2020 22:33:38 +0000
-Message-ID: <107545.rc548757639@nixpkgs.nixlore.dev>
-In-Reply-To: <107545.rc548755158@nixpkgs.nixlore.dev>
-References: <107545@nixpkgs.nixlore.dev> <107545.rc548755158@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 22:33:58 +0000
+Message-ID: <107545.rc548757663@nixpkgs.nixlore.dev>
+In-Reply-To: <107545.rc548755085@nixpkgs.nixlore.dev>
+References: <107545@nixpkgs.nixlore.dev> <107545.rc548755085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548757639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548757663
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
 > @@ -0,0 +1,62 @@
 > [...]
+> +    for file in $AOT_FILES
 > +    do
 > +      mono --aot $file
 > +    done
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 > +    # create target directoryies
-> +    mkdir -p $out/{bin,opt/mission-planner}
 
-Why is more repetition better?
+Why are comments bad?
