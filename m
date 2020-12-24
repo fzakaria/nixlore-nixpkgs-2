@@ -1,46 +1,34 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] zanshin: patch for kontactinterface >= 5.14.42
-Date: Thu, 24 Dec 2020 11:28:52 +0000
-Message-ID: <107527.patch.754d97f8a043@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] lxqt: use qt515
+Date: Thu, 24 Dec 2020 11:28:53 +0000
+Message-ID: <107527.patch.266a6b296833@nixpkgs.nixlore.dev>
 In-Reply-To: <107527@nixpkgs.nixlore.dev>
 References: <107527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107527/commits/754d97f8a04300a01aa44d9b93ddfeedca5b3d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107527/commits/266a6b296833d8346441c5b958bd405714475d30
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/zanshin/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
-index e3b9408ed96d..c724c239a459 100644
---- a/pkgs/applications/office/zanshin/default.nix
-+++ b/pkgs/applications/office/zanshin/default.nix
-@@ -1,6 +1,7 @@
- { mkDerivation
- , lib
- , fetchurl
-+, fetchpatch
- , extra-cmake-modules
- , qtbase
- , boost
-@@ -24,6 +25,15 @@ mkDerivation rec {
-     sha256 = "0b316ddcd46sawva84x5d8nsp19v66gbm83djrra7fv3k8nkv4xh";
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a173b391dd59..76a739e45c6c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26504,10 +26504,9 @@ in
+   lumina = recurseIntoAttrs (callPackage ../desktops/lumina { });
  
-+  patches = [
-+    # Build with kontactinterface >= 5.14.42.
-+    # Remove after next release.
-+    (fetchpatch {
-+      url = "https://invent.kde.org/pim/zanshin/-/commit/4850c08998b33b37af99c3312d193b063b3e8174.diff";
-+      sha256 = "sha256:0lh0a035alhmws3zyfnkb814drq5cqxvzpwl4g1g5d435gy8k4ps";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     extra-cmake-modules
-   ];
+   lxqt = recurseIntoAttrs (import ../desktops/lxqt {
+-    inherit qt5;
+-    inherit libsForQt5;
+     inherit pkgs;
+     inherit (lib) makeScope;
++    inherit qt5 libsForQt5;
+   });
+ 
+   mate = recurseIntoAttrs (callPackage ../desktops/mate { });
