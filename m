@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kicad: 5.1.8 -> 5.1.9
-Date: Thu, 24 Dec 2020 15:04:00 +0000
-Message-ID: <107467.c750905824@nixpkgs.nixlore.dev>
-In-Reply-To: <107467@nixpkgs.nixlore.dev>
-References: <107467@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qgis:_3.10.11_=E2=86=92_3.10.13,_mark_unbroken?=
+Date: Thu, 24 Dec 2020 15:04:28 +0000
+Message-ID: <107391.merged.1608822268@nixpkgs.nixlore.dev>
+In-Reply-To: <107391@nixpkgs.nixlore.dev>
+References: <107391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107467#issuecomment-750905824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107391
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- kicad-small
-- kicad-unstable-small
-- python37Packages.kicad
-- python38Packages.kicad
-- python39Packages.kicad
+Merged into master as a24ea365e705acd6ea57fa2957a445e842f624e3.
