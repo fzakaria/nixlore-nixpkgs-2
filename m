@@ -1,13 +1,13 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] netdata: facilitate building netdata with cloud support
-Date: Wed, 23 Dec 2020 15:46:57 +0000
-Message-ID: <92782.rc548021693@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 07:33:01 +0000
+Message-ID: <92782.rc548430007@nixpkgs.nixlore.dev>
 In-Reply-To: <92782.rc524325487@nixpkgs.nixlore.dev>
 References: <92782@nixpkgs.nixlore.dev> <92782.rc524325487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#discussion_r548021693
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#discussion_r548430007
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -r "${mosquitto}/lib" externaldeps/mosquitto;
 > +    cp -r "${libwebsockets_3_2}/lib" externaldeps/libwebsockets;
 
-Well the actual work I put in this is in #107306, I just applied the changes from this PR to it. However, if you want to add someone as a co-author, you can always add a tag at the end of your commit message like this:
-```
-Co-authored-by: Name <email>
-```
+I will use the `Co-authored-by` tag so that I can also include your update to mosquitto.
