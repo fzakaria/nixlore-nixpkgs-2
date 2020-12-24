@@ -1,131 +1,165 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] tree-sitter: rename library.nix to grammar.nix
-Date: Thu, 24 Dec 2020 02:23:39 +0000
-Message-ID: <107514.patch.a629257ec5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] tree-sitter: improve update script to fetch all available grammars
+Date: Thu, 24 Dec 2020 02:23:40 +0000
+Message-ID: <107514.patch.c0a4b41afeb0@nixpkgs.nixlore.dev>
 In-Reply-To: <107514@nixpkgs.nixlore.dev>
 References: <107514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107514/commits/a629257ec5e28992ad92316362a4f4662a3001a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107514/commits/c0a4b41afeb066b0d5eb6c0adbf6be6244966a88
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/default.nix     |  2 +-
- .../tools/parsing/tree-sitter/grammar.nix     | 42 +++++++++++++++++++
- .../tools/parsing/tree-sitter/library.nix     | 42 -------------------
- 3 files changed, 43 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammar.nix
- delete mode 100644 pkgs/development/tools/parsing/tree-sitter/library.nix
+The update script would only fetch the few grammars listed in the
+tree-sitter repository previously. But the tree-sitter github orga has
+a rather large amount of officially supported grammars.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index 57c12cce93ea..2cfa63981136 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -43,7 +43,7 @@ let
+Thus we change the script to query the github APIs for repositories
+instead (up to 100 this is supported without paging).
+
+Since the repository list also contains some that are not grammars,
+there is a bash script which lists all repos we are aware of and the
+ones we want to ignore. It will make sure we don’t forget any
+repositories in the future, by comparing to the actual list with jq.
+---
+ .../tools/parsing/tree-sitter/update.nix      | 94 +++++++++++++++++--
+ 1 file changed, 86 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index 2a3575a44d20..430d2ead0262 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -3,11 +3,70 @@
+ , src }:
  
-   builtGrammars = let
-     change = name: grammar:
--      callPackage ./library.nix {} {
-+      callPackage ./grammar.nix {} {
-         language = name;
-         inherit version;
-         source = fetchGrammar grammar;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammar.nix b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-new file mode 100644
-index 000000000000..f92e0d79426c
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-@@ -0,0 +1,42 @@
-+{ stdenv
-+, tree-sitter
-+}:
-+
-+# Build a parser grammar and put the resulting shared object in `$out/parser`
-+
-+{
-+  # language name
-+  language
-+  # version of tree-sitter
-+, version
-+  # source for the language grammar
-+, source
-+}:
-+
-+stdenv.mkDerivation {
-+
-+  pname = "${language}-grammar";
-+  inherit version;
-+
-+  src = source;
-+
-+  buildInputs = [ tree-sitter ];
-+
-+  dontUnpack = true;
-+  configurePhase= ":";
-+  buildPhase = ''
-+    runHook preBuild
-+    scanner_cc="$src/src/scanner.cc"
-+    if [ ! -f "$scanner_cc" ]; then
-+      scanner_cc=""
+ let
+-  # print all the grammar names mentioned in the fetch-fixtures script
+-  getGrammarNames = writeShellScript "get-grammars.sh" ''
++  # check in the list of grammars, whether we know all of them.
++  checkKnownGrammars = writeShellScript "get-grammars.sh" ''
+     set -euo pipefail
+-    sed -ne 's/^fetch_grammar \(\S*\).*$/\1/p' \
+-      ${src}/script/fetch-fixtures
++    known='
++    [ "tree-sitter-javascript"
++    , "tree-sitter-c"
++    , "tree-sitter-swift"
++    , "tree-sitter-json"
++    , "tree-sitter-cpp"
++    , "tree-sitter-ruby"
++    , "tree-sitter-razor"
++    , "tree-sitter-go"
++    , "tree-sitter-c-sharp"
++    , "tree-sitter-python"
++    , "tree-sitter-typescript"
++    , "tree-sitter-rust"
++    , "tree-sitter-bash"
++    , "tree-sitter-php"
++    , "tree-sitter-java"
++    , "tree-sitter-scala"
++    , "tree-sitter-ocaml"
++    , "tree-sitter-julia"
++    , "tree-sitter-agda"
++    , "tree-sitter-fluent"
++    , "tree-sitter-html"
++    , "tree-sitter-haskell"
++    , "tree-sitter-regex"
++    , "tree-sitter-css"
++    , "tree-sitter-verilog"
++    , "tree-sitter-jsdoc"
++    , "tree-sitter-ql"
++    ]'
++    ignore='
++    [ "tree-sitter"
++    , "tree-sitter-cli"
++    , "tree-sitter-embedded-template"
++    ${/*this is the haskell language bindings, tree-sitter-haskell is the grammar*/""}
++    , "haskell-tree-sitter"
++    ${/*this is the ruby language bindings, tree-sitter-ruby is the grammar*/""}
++    , "ruby-tree-sitter"
++    ${/*this is the (unmaintained) rust language bindings, tree-sitter-rust is the grammar*/""}
++    , "rust-tree-sitter"
++    ${/*this is the nodejs language bindings, tree-sitter-javascript is the grammar*/""}
++    , "node-tree-sitter"
++    ${/*this is the python language bindings, tree-sitter-python is the grammar*/""}
++    , "py-tree-sitter"
++    ${/*afl fuzzing for tree sitter*/""}
++    , "afl-tree-sitter"
++    ${/*archived*/""}
++    , "highlight-schema"
++    ${/*website*/""}
++    , "tree-sitter.github.io"
++    ]'
++    res=$(${jq}/bin/jq \
++      --argjson known "$known" \
++      --argjson ignore "$ignore" \
++      '. - ($known + $ignore)' \
++      )
++    if [ ! "$res" == "[]" ]; then
++      echo "These repositories are neither known nor ignored:" 1>&2
++      echo "$res" 1>&2
++      exit 1
 +    fi
-+    $CC -I$src/src/ -shared -o parser -Os $src/src/parser.c $scanner_cc -lstdc++
-+    runHook postBuild
++    printf '%s' "$known"
+   '';
+ 
+   # TODO
+@@ -22,7 +81,7 @@ let
+     res=$(${curl}/bin/curl \
+       --silent \
+       "https://api.github.com/repos/${urlEscape owner}/$(${urlEscapeSh} "$repo")/releases/latest")
+-    if [[ "$(printf "%s" "$res" | ${jq}/bin/jq '.message')" =~ "rate limit" ]]; then
++    if [[ "$(printf "%s" "$res" | ${jq}/bin/jq '.message?')" =~ "rate limit" ]]; then
+       echo "rate limited" >&2
+     fi
+     release=$(printf "%s" "$res" | ${jq}/bin/jq '.tag_name')
+@@ -34,6 +93,21 @@ let
+     echo "$release"
+   '';
+ 
++  # find the latest repos of a github organization
++  latestGithubRepos = { orga }: writeShellScript "latest-github-repos" ''
++    set -euo pipefail
++    res=$(${curl}/bin/curl \
++      --silent \
++      'https://api.github.com/orgs/${orga}/repos?per_page=100')
++
++    if [[ "$(printf "%s" "$res" | ${jq}/bin/jq '.message?')" =~ "rate limit" ]]; then
++      echo "rate limited" >&2
++    fi
++
++    printf "%s" "$res" | ${jq}/bin/jq 'map(.name)' \
++      || echo "failed $res"
 +  '';
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir $out
-+    mv parser $out/
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/library.nix b/pkgs/development/tools/parsing/tree-sitter/library.nix
-deleted file mode 100644
-index f78939b22ff9..000000000000
---- a/pkgs/development/tools/parsing/tree-sitter/library.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ stdenv
--, tree-sitter
--}:
--
--# Build a parser grammar and put the resulting shared object in `$out/parser`
--
--{
--  # language name
--  language
--  # version of tree-sitter
--, version
--  # source for the language grammar
--, source
--}:
--
--stdenv.mkDerivation {
--
--  pname = "tree-sitter-${language}-library";
--  inherit version;
--
--  src = source;
--
--  buildInputs = [ tree-sitter ];
--
--  dontUnpack = true;
--  configurePhase= ":";
--  buildPhase = ''
--    runHook preBuild
--    scanner_cc="$src/src/scanner.cc"
--    if [ ! -f "$scanner_cc" ]; then
--      scanner_cc=""
--    fi
--    $CC -I$src/src/ -shared -o parser -Os $src/src/parser.c $scanner_cc -lstdc++
--    runHook postBuild
--  '';
--  installPhase = ''
--    runHook preInstall
--    mkdir $out
--    mv parser $out/
--    runHook postInstall
--  '';
--}
++
+   # update one tree-sitter grammar repo and print their nix-prefetch-git output
+   updateGrammar = { owner }: writeShellScript "update-grammar.sh" ''
+     set -euo pipefail
+@@ -49,18 +123,22 @@ let
+ 
+   update-all-grammars = writeShellScript "update-all-grammars.sh" ''
+     set -euo pipefail
+-    grammarNames=$(${getGrammarNames})
++    echo "fetching list of grammars" 1>&2
++    grammars=$(${latestGithubRepos { orga = "tree-sitter"; }})
++    echo "checking against the list of grammars we know" 1>&2
++    knownGrammars=$(printf '%s' "$grammars" | ${checkKnownGrammars})
++    # change the json list into a item-per-line bash format
++    grammarNames=$(printf '%s' "$knownGrammars" | ${jq}/bin/jq --raw-output '.[]')
+     outputDir="${toString ./.}/grammars"
+     mkdir -p "$outputDir"
+     updateCommand=$(printf \
+       '${updateGrammar { owner = "tree-sitter"; }} "$1" > "%s/$1.json"' \
+       "$outputDir")
+     printf '%s' "$grammarNames" \
+-      | ${xe}/bin/xe printf "tree-sitter-%s\n" {} \
+       | ${xe}/bin/xe -j2 -s "$updateCommand"
+     ( echo "{"
+       printf '%s' "$grammarNames" \
+-        | ${xe}/bin/xe -s 'printf "  %s = (builtins.fromJSON (builtins.readFile ./tree-sitter-%s.json));\n" "$1" "$1"'
++        | ${xe}/bin/xe -s 'printf "  %s = (builtins.fromJSON (builtins.readFile ./%s.json));\n" "$1" "$1"'
+       echo "}" ) \
+       > "$outputDir/default.nix"
+   '';
