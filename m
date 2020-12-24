@@ -1,27 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
-Date: Thu, 24 Dec 2020 18:12:33 +0000
-Message-ID: <107512.rc548671200@nixpkgs.nixlore.dev>
-In-Reply-To: <107512.rc548361992@nixpkgs.nixlore.dev>
-References: <107512@nixpkgs.nixlore.dev> <107512.rc548361992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xed: init at 12.0.1
+Date: Thu, 24 Dec 2020 18:21:54 +0000
+Message-ID: <107273.c750940449@nixpkgs.nixlore.dev>
+In-Reply-To: <107273@nixpkgs.nixlore.dev>
+References: <107273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548671200
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107273#issuecomment-750940449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
-> @@ -1,27 +1,37 @@
-> [...]
-> +pythonPackages.buildPythonApplication rec {
->    pname = "cpuset";
-> -  version = "1.5.8";
-> +  version = "1.6";
->  
-> -  propagatedBuildInputs = [ ];
-> +  propagatedBuildInputs = with pythonPackages; [
-> +    configparser
+Result of `nixpkgs-review pr 107273` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, me too, I am ok either way.
+  1 package built:
+
+- xed
