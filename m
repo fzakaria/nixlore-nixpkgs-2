@@ -1,32 +1,37 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "nasirhm" <nasirhussainm14@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] brave: 1.17.73 -> 1.18.75
-Date: Thu, 24 Dec 2020 16:31:53 +0000
-Message-ID: <107542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] brave: version updated: 1.16.76 -> 1.17.73
+Date: Thu, 24 Dec 2020 16:31:54 +0000
+Message-ID: <107542.patch.a7daa0f2a0b5@nixpkgs.nixlore.dev>
+In-Reply-To: <107542@nixpkgs.nixlore.dev>
+References: <107542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107542/commits/a7daa0f2a0b5d768eaa1e675b67e95216eb22a99
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport https://github.com/NixOS/nixpkgs/pull/107523
+Version updated for Brave Browser from 1.16.76 to 1.17.73:
 
-###### Things done
+- Added a dependency for libxkbcommon.
+- Updated SHA256 for the version bumped brave browser.
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: nasirhm <nasirhussainm14@gmail.com>
+(cherry picked from commit 1f6d64de276c874e48f547f4ecb2760d209f2458)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107542
-base-commit: ca119749d86f484066fae7680af8a44ea1f11ca8
+ pkgs/applications/networking/browsers/brave/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 613943cf15f9..4987988eb3e5 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -62,6 +62,7 @@ rpath = lib.makeLibraryPath [
+   libdrm
+   libpulseaudio
+   libX11
++  libxkbcommon
+   libXScrnSaver
+   libXcomposite
+   libXcursor
