@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.8.29 -> 1.8.30
-Date: Thu, 24 Dec 2020 12:09:02 +0000
-Message-ID: <107485.c750864642@nixpkgs.nixlore.dev>
-In-Reply-To: <107485@nixpkgs.nixlore.dev>
-References: <107485@nixpkgs.nixlore.dev>
+Subject: Re: lib.generators.toINI cannot generate files without "sections"
+Date: Thu, 24 Dec 2020 12:53:58 +0000
+Message-ID: <107491.c750874724@nixpkgs.nixlore.dev>
+In-Reply-To: <107491@nixpkgs.nixlore.dev>
+References: <107491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107485#issuecomment-750864642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107491#issuecomment-750874724
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107485` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Hmm... that could work.
 
-  1 package marked as broken and skipped:
+I think we should try to cover the majority of use cases (no section with the same name as a global key) and people who fall outside of this can continue to write their own solution (as is currently the situation). If we start getting too complicated it makes it harder for module authors.
 
-- mavproxy
+My opinion isn't too strong, though.
