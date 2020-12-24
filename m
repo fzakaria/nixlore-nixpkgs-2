@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.generators.toINI cannot generate files without "sections"
-Date: Thu, 24 Dec 2020 12:53:58 +0000
-Message-ID: <107491.c750874724@nixpkgs.nixlore.dev>
-In-Reply-To: <107491@nixpkgs.nixlore.dev>
-References: <107491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: patch out web-ui by default, to drop emscripten
+Date: Thu, 24 Dec 2020 12:54:06 +0000
+Message-ID: <107513.r558496111@nixpkgs.nixlore.dev>
+In-Reply-To: <107513@nixpkgs.nixlore.dev>
+References: <107513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107491#issuecomment-750874724
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107513#pullrequestreview-558496111
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... that could work.
+Approved.
 
-I think we should try to cover the majority of use cases (no section with the same name as a global key) and people who fall outside of this can continue to write their own solution (as is currently the situation). If we start getting too complicated it makes it harder for module authors.
-
-My opinion isn't too strong, though.
+Reviewed-by: teto <teto@users.noreply.github.com>
