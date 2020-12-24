@@ -1,19 +1,81 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows: add rebase-staging.yml
-Date: Thu, 24 Dec 2020 05:02:11 +0000
-Message-ID: <107520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/workflows: add rebase-staging.yml
+Date: Thu, 24 Dec 2020 05:02:12 +0000
+Message-ID: <107520.patch.f6ff4fd3feb4@nixpkgs.nixlore.dev>
+In-Reply-To: <107520@nixpkgs.nixlore.dev>
+References: <107520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520/commits/f6ff4fd3feb4452359116dae7cf8719ad904cc96
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows committers to rebase PRs to staging without CODEOWNER notification spam or running git commands manually.
-
-cc @FRidh @jonringer @zimbatm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107520
-base-commit: e89ecac0a26cdf4546298c565e880f00d4ab8649
+ .github/workflows/rebase-staging.yml | 56 ++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 .github/workflows/rebase-staging.yml
+
+diff --git a/.github/workflows/rebase-staging.yml b/.github/workflows/rebase-staging.yml
+new file mode 100644
+index 000000000000..8214787778ed
+--- /dev/null
++++ b/.github/workflows/rebase-staging.yml
+@@ -0,0 +1,56 @@
++on:
++  issue_comment:
++    types:
++      - created
++
++# This action allows people with write access to the repo to rebase a PRs base branch from
++# master to staging by commenting `/rebase-staging` on the PR while avoiding CODEOWNER notifications.
++
++jobs:
++  rebase:
++    runs-on: ubuntu-latest
++    if: github.repository_owner == 'NixOS' && github.event.issue.pull_request != '' && contains(github.event.comment.body, '/rebase-staging')
++    steps:
++      - uses: scherermichael-oss/action-has-permission@1.0.6
++        id: check-write-access
++        with:
++          required-permission: write
++        env:
++          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++      - name: check base branch is master
++        if: steps.check-write-access.outputs.has-permission
++        run: |
++          if [ "$(curl https://api.github.com/repos/NixOS/nixpkgs/pulls/${{ github.event.issue.number }} | jq -r '.base.ref')" != "master" ]; then
++            echo "This action only works when the current base branch is master."
++            exit 1
++          fi
++      - uses: actions/checkout@v2
++        with:
++          fetch-depth: 0
++        if: steps.check-write-access.outputs.has-permission
++      - name: rebase pull request
++        if: steps.check-write-access.outputs.has-permission
++        env:
++          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++          PULL_REQUEST: ${{ github.event.issue.number }}
++        run: |
++          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
++          git config --global user.name "github-actions[bot]"
++          git fetch origin
++          gh pr checkout "$PULL_REQUEST"
++          git rebase \
++            --onto="$(git merge-base origin/master origin/staging)" \
++            "HEAD~$(git rev-list --count HEAD ^master)"
++          git push --force
++          curl \
++            -X POST \
++            -H "Accept: application/vnd.github.v3+json" \
++            -H "Authorization: token $GITHUB_TOKEN" \
++            -d '{ "base": "staging" }' \
++            "https://api.github.com/repos/NixOS/nixpkgs/pulls/$PULL_REQUEST"
++      - uses: peter-evans/create-or-update-comment@v1
++        if: ${{ failure() }}
++        with:
++          issue-number: ${{ github.event.issue.number }}
++          body: |
++            [Failed to rebase on `staging`](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }})
