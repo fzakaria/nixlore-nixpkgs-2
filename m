@@ -1,21 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.hmmlearn: unbreak tests
-Date: Thu, 24 Dec 2020 08:53:58 +0000
-Message-ID: <107521.c750811816@nixpkgs.nixlore.dev>
-In-Reply-To: <107521@nixpkgs.nixlore.dev>
-References: <107521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 247.1 -> 247.2
+Date: Thu, 24 Dec 2020 09:00:41 +0000
+Message-ID: <107067.c750813601@nixpkgs.nixlore.dev>
+In-Reply-To: <107067@nixpkgs.nixlore.dev>
+References: <107067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107521#issuecomment-750811816
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107067#issuecomment-750813601
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Does it only fail on a punycode domain?
 
-  3 packages built:
-
-- python37Packages.hmmlearn
-- python38Packages.hmmlearn
-- python39Packages.hmmlearn
+Nope, also on ordinary domains.
+Still its strange that it can't find `libidn2`, since its clearly in the `buildInputs` for systemd, and the corresponding build flag is set to `true`..
