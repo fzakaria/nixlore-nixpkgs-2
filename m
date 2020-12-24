@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-completion: Update GitHub hash
-Date: Thu, 24 Dec 2020 11:34:44 +0000
-Message-ID: <107511.c750856819@nixpkgs.nixlore.dev>
-In-Reply-To: <107511@nixpkgs.nixlore.dev>
-References: <107511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: switch to cmake to fix missing plug-ins
+Date: Thu, 24 Dec 2020 11:41:57 +0000
+Message-ID: <107465.c750858486@nixpkgs.nixlore.dev>
+In-Reply-To: <107465@nixpkgs.nixlore.dev>
+References: <107465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107511#issuecomment-750856819
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107465#issuecomment-750858486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both ofborg and I cannot reproduce on NixOS.
+Result of `nixpkgs-review pr 107465` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
