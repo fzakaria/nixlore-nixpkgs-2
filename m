@@ -1,20 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yj: 4.0.0 -> 5.0.0
-Date: Thu, 24 Dec 2020 11:55:17 +0000
-Message-ID: <107484.c750861630@nixpkgs.nixlore.dev>
-In-Reply-To: <107484@nixpkgs.nixlore.dev>
-References: <107484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: switch to cmake to fix missing plug-ins
+Date: Thu, 24 Dec 2020 11:56:43 +0000
+Message-ID: <107465.rc548508322@nixpkgs.nixlore.dev>
+In-Reply-To: <107465.rc548502143@nixpkgs.nixlore.dev>
+References: <107465@nixpkgs.nixlore.dev> <107465.rc548502143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107484#issuecomment-750861630
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107465#discussion_r548508322
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107484` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+> @@ -15,16 +15,8 @@ stdenv.mkDerivation rec {
+> [...]
+> -
+> -    # we will get a (possibly harmless) warning during configure without this
+> -    substituteInPlace configure \
+> -      --replace /usr/bin/file ${file}/bin/file
+> -  '';
+> -
+> -  configureFlags = [
+> -    "--with-libsamplerate"
 
-  2 packages built:
-
-- poetry
-- yj
+AFAICT, this seems to be the default now.
