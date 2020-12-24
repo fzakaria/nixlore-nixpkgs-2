@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: init at 2.4.5
-Date: Thu, 24 Dec 2020 18:12:27 +0000
-Message-ID: <107471.merged.1608833547@nixpkgs.nixlore.dev>
-In-Reply-To: <107471@nixpkgs.nixlore.dev>
-References: <107471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
+Date: Thu, 24 Dec 2020 18:12:33 +0000
+Message-ID: <107512.rc548671200@nixpkgs.nixlore.dev>
+In-Reply-To: <107512.rc548361992@nixpkgs.nixlore.dev>
+References: <107512@nixpkgs.nixlore.dev> <107512.rc548361992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548671200
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46ceea4666911e35c29d5b051b77f6a01bc22682.
+> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
+> @@ -1,27 +1,37 @@
+> [...]
+> +pythonPackages.buildPythonApplication rec {
+>    pname = "cpuset";
+> -  version = "1.5.8";
+> +  version = "1.6";
+>  
+> -  propagatedBuildInputs = [ ];
+> +  propagatedBuildInputs = with pythonPackages; [
+> +    configparser
+
+Yeah, me too, I am ok either way.
