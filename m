@@ -1,33 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
-Date: Thu, 24 Dec 2020 22:00:44 +0000
-Message-ID: <107538.rc548754381@nixpkgs.nixlore.dev>
-In-Reply-To: <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
-References: <107538@nixpkgs.nixlore.dev> <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-minimock: init at 3.0.8
+Date: Thu, 24 Dec 2020 22:01:06 +0000
+Message-ID: <107509.rc548754404@nixpkgs.nixlore.dev>
+In-Reply-To: <107509.rc548744404@nixpkgs.nixlore.dev>
+References: <107509@nixpkgs.nixlore.dev> <107509.rc548744404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#discussion_r548754381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107509#discussion_r548754404
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/2-dev.nix b/pkgs/development/compilers/go/2-dev.nix
-> @@ -0,0 +1,262 @@
-> [...]
-> +    (cd src && ./make.bash)
-> +  '';
-> +
-> +  doCheck = stdenv.hostPlatform == stdenv.targetPlatform && !stdenv.isDarwin;
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    (cd src && HOME=$TMPDIR GOCACHE=$TMPDIR/go-cache ./run.bash --no-rebuild)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8573,6 +8573,12 @@
+>      githubId = 1040871;
+>      name = "Mathis Antony";
+>    };
+> +  svrana = {
 
-```suggestion
-
-   pushd src
-   HOME=$TMPDIR GOCACHE=$TMPDIR/go-cache ./run.bash --no-rebuild
-   popd
-
-```
+Just removed it for now
