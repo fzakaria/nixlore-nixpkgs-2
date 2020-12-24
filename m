@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.auth0-python: 3.13.0 -> 3.14.0
-Date: Thu, 24 Dec 2020 16:37:19 +0000
-Message-ID: <107488.r558681489@nixpkgs.nixlore.dev>
-In-Reply-To: <107488@nixpkgs.nixlore.dev>
-References: <107488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 2.5.4 -> 2.5.5
+Date: Thu, 24 Dec 2020 16:37:45 +0000
+Message-ID: <107357.r558681570@nixpkgs.nixlore.dev>
+In-Reply-To: <107357@nixpkgs.nixlore.dev>
+References: <107357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107488#pullrequestreview-558681489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107357#pullrequestreview-558681570
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 107488 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 107357 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- python37Packages.auth0-python
-- python38Packages.auth0-python
-- python39Packages.auth0-python
+- picard
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
