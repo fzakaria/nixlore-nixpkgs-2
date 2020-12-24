@@ -1,49 +1,32 @@
-From: "h0m1" <h0m1@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: module services.prometheus.exporters.nginx is broken
-Date: Thu, 24 Dec 2020 16:31:33 +0000
-Message-ID: <107541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] brave: 1.17.73 -> 1.18.75
+Date: Thu, 24 Dec 2020 16:31:53 +0000
+Message-ID: <107542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107541
-X-GitHub-Login: h0m1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107542
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you try to change the port of the nginx-exporter module it does not work. The exporter always uses the default port 9113.
+###### Motivation for this change
+Backport https://github.com/NixOS/nixpkgs/pull/107523
 
-It seems the arguments for nginx.ssl-verify are passed incorrectly. Thats a bool-argument (in golang). For boolean arguments it is not allowed to use a space between the parameter-name and the value. You can use an equal sign like "--nginx.ssl-verify=1" to make it work.
+###### Things done
 
-In the end everything after "--nginx.ssl-verify 1" is not parsed correctly. The default values are used.
-
-Another problem is that "--prometheus.const-labels" expects arguments (the last argument). But when the constLabels-Option from the module is empty (the default value), there are no arguments. Then the application does not start at all.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. activate the prometheus.exporters.nginx-module
-2. set the port option to something other than 9113
-3. check the output of "systemctl status prometheus-nginx-exporter.service"
-
-/nix/store/pgil3qyp1z5ncak9kg7mbqq4vy773add-nginx_exporter-0.6.0/bin/nginx-prometheus-exporter --nginx.scrape-uri http://localhost/nginx_status --nginx.ssl-verify 1 --web.listen-address 127.0.0.1:9004 --web.telemetry-path /metrics --prometheus.const-labels
-
-=> 2020/12/24 16:58:03 Listening on :9113
-
-**Expected behavior**
-pass the configured port correctly
-
-**Notify maintainers**
-@WilliButz 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.84, NixOS, 20.09.2344.a3a3dda3bac (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-20.09.2344.a3a3dda3bac"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107541
+GitHub: https://github.com/NixOS/nixpkgs/pull/107542
+base-commit: ca119749d86f484066fae7680af8a44ea1f11ca8
