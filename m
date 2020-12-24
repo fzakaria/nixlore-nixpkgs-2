@@ -1,19 +1,26 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: update processor architecture info
-Date: Thu, 24 Dec 2020 04:24:49 +0000
-Message-ID: <107507.r558329540@nixpkgs.nixlore.dev>
-In-Reply-To: <107507@nixpkgs.nixlore.dev>
-References: <107507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
+Date: Thu, 24 Dec 2020 04:27:08 +0000
+Message-ID: <107444.rc548376811@nixpkgs.nixlore.dev>
+In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
+References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107507#pullrequestreview-558329540
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r548376811
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+> @@ -0,0 +1,32 @@
+> +#! /usr/bin/env nix-shell
+> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
+> +
+> +# This script is temporarily needed while we transition the manual to
+> +# CommonMark. It converts the .md files in the regular manual folder
+> +# into DocBook files in the from_md folder.
 
-Looks correct to me too
+> What's the plan on rendering these NixOS docs in the base system after the migration to markdown is done? What's the closure size of that?
 
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+We do not have a plan.
