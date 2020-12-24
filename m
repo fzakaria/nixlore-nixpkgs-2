@@ -1,27 +1,19 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpd: support passwords in separate files
-Date: Thu, 24 Dec 2020 00:36:38 +0000
-Message-ID: <107508.rc548331944@nixpkgs.nixlore.dev>
-In-Reply-To: <107508.patch.dcbfdf1a71de@nixpkgs.nixlore.dev>
-References: <107508@nixpkgs.nixlore.dev> <107508.patch.dcbfdf1a71de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perldevel: 5.33.4 -> 5.33.5, perl-cross: 6c11560 -> b444794
+Date: Thu, 24 Dec 2020 00:36:49 +0000
+Message-ID: <107468.c750645208@nixpkgs.nixlore.dev>
+In-Reply-To: <107468@nixpkgs.nixlore.dev>
+References: <107468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107508#discussion_r548331944
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107468#issuecomment-750645208
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -152,6 +162,37 @@ in {
-> [...]
-> +        default = [];
-> +        example = [
-> +          {passwordFile = "/var/lib/secrets/mpd_readonly_password"; permissions = [ "read" ];}
-> +          {passwordFile = "/var/lib/secrets/mpd_admin_password"; permissions = ["read" "add" "control" "admin"];}
-> +        ];
-> +      };
-> +
->        credentialsFile = mkOption {
+Result of `nixpkgs-review pr 107468` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It would probably make sense to remove this option in favor of the newly introduced option or at least add a deprecation notice.
+  1 package built:
+
+- perldevel
