@@ -1,27 +1,33 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Patch python-gnupg to fix tests on aarch64
-Date: Thu, 24 Dec 2020 01:53:58 +0000
-Message-ID: <107418.rc548347021@nixpkgs.nixlore.dev>
-In-Reply-To: <107418.rc548088522@nixpkgs.nixlore.dev>
-References: <107418@nixpkgs.nixlore.dev> <107418.rc548088522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
+Date: Thu, 24 Dec 2020 01:55:58 +0000
+Message-ID: <107512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107418#discussion_r548347021
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-gnupg/default.nix b/pkgs/development/python-modules/python-gnupg/default.nix
-> @@ -1,16 +1,25 @@
-> [...]
->  
->    src = fetchPypi {
->      inherit pname version;
->      sha256 = "3aa0884b3bd414652c2385b9df39e7b87272c2eca1b8fcc3089bc9e58652019a";
->    };
->  
-> +  patches = [
-> +  ] ++ stdenv.lib.optionals (let cutoff = "0.4.6"; in version == cutoff || stdenv.lib.versionOlder version cutoff) [
+###### Motivation for this change
 
-I didn't want to presume what the next version number would be. If he chooses 0.4.6.1 then this won't work.
+Switch from wykurz to lpechacek fork, so we can use Python 3 instead of Python 2. However, Python 2 should still works.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107512
+base-commit: 74826cd912379e788b448d634d7aad6166c916a7
