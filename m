@@ -1,30 +1,33 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sourcetrail: mark SourceTrailPythonIndexer as broken on darwin
-Date: Thu, 24 Dec 2020 14:34:55 +0000
-Message-ID: <107533.patch.be7c07f471c6@nixpkgs.nixlore.dev>
-In-Reply-To: <107533@nixpkgs.nixlore.dev>
-References: <107533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.fontparts: 0.9.6 -> 0.9.7
+Date: Thu, 24 Dec 2020 14:37:02 +0000
+Message-ID: <107534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107533/commits/be7c07f471c6f19b12ada755c80b5fed862b29c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107534
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sourcetrail/python.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/sourcetrail/python.nix b/pkgs/development/tools/sourcetrail/python.nix
-index ecd18c14bf30..8ec9c9a2297f 100644
---- a/pkgs/development/tools/sourcetrail/python.nix
-+++ b/pkgs/development/tools/sourcetrail/python.nix
-@@ -64,5 +64,7 @@ stdenv.mkDerivation rec {
-     description = "Python indexer for Sourcetrail";
-     homepage = "https://github.com/CoatiSoftware/SourcetrailPythonIndexer";
-     license = licenses.gpl3;
-+    broken = stdenv.isDarwin;
-+    # https://github.com/NixOS/nixpkgs/pull/107533#issuecomment-751063675
-   };
- }
+<https://github.com/robotools/fontParts/releases/tag/v0.9.7>
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107534
+base-commit: 0be042b6761611bb068cdb7866ec78a0dd295236
