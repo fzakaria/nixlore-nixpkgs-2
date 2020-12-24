@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perldevel: 5.33.4 -> 5.33.5, perl-cross: 6c11560 -> b444794
-Date: Thu, 24 Dec 2020 01:00:05 +0000
-Message-ID: <107468.c750674049@nixpkgs.nixlore.dev>
-In-Reply-To: <107468@nixpkgs.nixlore.dev>
-References: <107468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: update processor architecture info
+Date: Thu, 24 Dec 2020 01:00:11 +0000
+Message-ID: <107507.r558289177@nixpkgs.nixlore.dev>
+In-Reply-To: <107507@nixpkgs.nixlore.dev>
+References: <107507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107468#issuecomment-750674049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107507#pullrequestreview-558289177
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107468` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+I'm no expert, but seems legit.
 
-- perldevel
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
