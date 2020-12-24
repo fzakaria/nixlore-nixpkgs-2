@@ -1,24 +1,138 @@
 From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-wayland: fix ScreenCast #106812
-Date: Thu, 24 Dec 2020 23:26:13 +0000
-Message-ID: <106815.c751129627@nixpkgs.nixlore.dev>
+Date: Thu, 24 Dec 2020 23:48:46 +0000
+Message-ID: <106815.c751131412@nixpkgs.nixlore.dev>
 In-Reply-To: <106815@nixpkgs.nixlore.dev>
 References: <106815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815#issuecomment-751129627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106815#issuecomment-751131412
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does anyone have a more complete config they are willing to share?
+and then i do have this modified `test.sh` script for testing the screencast without Firefox being involved
+```shell
+#!/usr/bin/env nix-shell
+#!nix-shell -i python3 -p "python3.withPackages(ps: [ ps.dbus-python ps.gst-python ])" pipewire gst_all_1.gst-plugins-base gobject-introspection
+import re
+import signal
+import dbus
+from gi.repository import GLib
+from dbus.mainloop.glib import DBusGMainLoop
 
-Hmm, i think, somewhere i read about the `exec sway` being the key to getting screencasting with Firefox on `sway` to work, in contrast to starting it via any displaymanager (but i could be remembering wrong).
+import gi
+gi.require_version('Gst', '1.0')
+from gi.repository import GObject, Gst
 
-Also, i do have these two lines at the end of my `~/.config/sway/config` file
+GObject.threads_init()
+DBusGMainLoop(set_as_default=True)
+Gst.init(None)
+
+loop = GLib.MainLoop()
+
+bus = dbus.SessionBus()
+request_iface = 'org.freedesktop.portal.Request'
+screen_cast_iface = 'org.freedesktop.portal.ScreenCast'
+
+pipeline = None
+
+def terminate():
+    if pipeline is not None:
+        self.player.set_state(Gst.State.NULL)
+    loop.quit()
+
+request_token_counter = 0
+session_token_counter = 0
+sender_name = re.sub(r'\.', r'_', bus.get_unique_name()[1:])
+
+def new_request_path():
+    global request_token_counter
+    request_token_counter = request_token_counter + 1
+    token = 'u%d'%request_token_counter
+    path = '/org/freedesktop/portal/desktop/request/%s/%s'%(sender_name, token)
+    return (path, token)
+
+def new_session_path():
+    global session_token_counter
+    session_token_counter = session_token_counter + 1
+    token = 'u%d'%session_token_counter
+    path = '/org/freedesktop/portal/desktop/session/%s/%s'%(sender_name, token)
+    return (path, token)
+
+def screen_cast_call(method, callback, *args, options={}):
+    (request_path, request_token) = new_request_path()
+    bus.add_signal_receiver(callback,
+                            'Response',
+                            request_iface,
+                            'org.freedesktop.portal.Desktop',
+                            request_path)
+    options['handle_token'] = request_token
+    method(*(args + (options, )),
+           dbus_interface=screen_cast_iface)
+
+def on_gst_message(bus, message):
+    type = message.type
+    if type == Gst.MessageType.EOS or type == Gst.MessageType.ERROR:
+        terminate()
+
+def play_pipewire_stream(node_id):
+    empty_dict = dbus.Dictionary(signature="sv")
+    fd_object = portal.OpenPipeWireRemote(session, empty_dict,
+                                          dbus_interface=screen_cast_iface)
+    fd = fd_object.take()
+    pipeline = Gst.parse_launch('pipewiresrc fd=%d path=%u ! videoconvert ! xvimagesink'%(fd, node_id))
+    pipeline.set_state(Gst.State.PLAYING)
+    pipeline.get_bus().connect('message', on_gst_message)
+
+def on_start_response(response, results):
+    if response != 0:
+        print("Failed to start: %s"%response)
+        terminate()
+        return
+
+    print("streams:")
+    for (node_id, stream_properties) in results['streams']:
+        print("stream {}".format(node_id))
+        play_pipewire_stream(node_id)
+
+def on_select_sources_response(response, results):
+    if response != 0:
+        print("Failed to select sources: %d"%response)
+        terminate()
+        return
+
+    print("sources selected")
+    global session
+    screen_cast_call(portal.Start, on_start_response,
+                     session, '')
+
+def on_create_session_response(response, results):
+    if response != 0:
+        print("Failed to create session: %d"%response)
+        terminate()
+        return
+
+    global session
+    session = results['session_handle']
+    print("session %s created"%session)
+
+    screen_cast_call(portal.SelectSources, on_select_sources_response,
+                     session,
+                     options={ 'multiple': False,
+                               'types': dbus.UInt32(1|2) })
+
+portal = bus.get_object('org.freedesktop.portal.Desktop',
+                             '/org/freedesktop/portal/desktop')
+
+(session_path, session_token) = new_session_path()
+screen_cast_call(portal.CreateSession, on_create_session_response,
+                 options={ 'session_handle_token': session_token })
+
+try:
+    loop.run()
+except KeyboardInterrupt:
+    terminate()
 ```
-  exec systemctl --user import-environment
-  exec systemctl --user start graphical-session.target
-```
--- edit Oh, and i hope you did notice the expandable \<details\> markup above?
+from https://gitlab.gnome.org/snippets/19 found in [emersion/xdg-desktop-portal-wlr/wiki/Screencast-Compatibility](https://github.com/emersion/xdg-desktop-portal-wlr/wiki/Screencast-Compatibility) which might also be helpful in getting things running.
