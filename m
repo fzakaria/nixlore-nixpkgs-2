@@ -1,27 +1,29 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed: init at 12.0.1
-Date: Thu, 24 Dec 2020 21:57:50 +0000
-Message-ID: <107273.rc548754122@nixpkgs.nixlore.dev>
-In-Reply-To: <107273.rc548702099@nixpkgs.nixlore.dev>
-References: <107273@nixpkgs.nixlore.dev> <107273.rc548702099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
+Date: Thu, 24 Dec 2020 21:58:09 +0000
+Message-ID: <107538.rc548754168@nixpkgs.nixlore.dev>
+In-Reply-To: <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
+References: <107538@nixpkgs.nixlore.dev> <107538.patch.fd6f76bf9bb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107273#discussion_r548754122
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#discussion_r548754168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xed/default.nix b/pkgs/development/libraries/xed/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/compilers/go/2-dev.nix b/pkgs/development/compilers/go/2-dev.nix
+> @@ -0,0 +1,262 @@
 > [...]
-> +    sha256 = "07zfff8zf29c2n0wal87hiqfq3cwcjn80zz78mz0nyjfj09nd39f";
-> +  };
+> +      --replace '#!/usr/bin/env bash' '#!${runtimeShell}'
 > +
-> +  nativeBuildInputs = [ mbuild ];
+> +    # Patch the mimetype database location which is missing on NixOS.
+> +    # but also allow static binaries built with NixOS to run outside nix
+> +    sed -i 's,\"/etc/mime.types,"${mailcap}/etc/mime.types\"\,\n\t&,' src/mime/type_unix.go
 > +
-> +  buildPhase = ''
-> +    # this will build, test and install
-> +    ./mfile.py test --prefix $out
+> +    # Disabling the 'os/http/net' tests (they want files not available in
+> +    # chroot builds)
 
-fixed
+```suggestion
+    # Disabling the 'os/http/net' tests (they want files not available in chroot builds)
+```
