@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: fix cross-compilation with CGO_ENABLED=1
-Date: Fri, 25 Dec 2020 00:45:00 +0000
-Message-ID: <107553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: fix cross-compilation with CGO_ENABLED=1
+Date: Fri, 25 Dec 2020 00:45:01 +0000
+Message-ID: <107553.patch.3c8981ee8bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <107553@nixpkgs.nixlore.dev>
+References: <107553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107553/commits/3c8981ee8bc18e62e5f16b9d323bfe1065ebee0a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 When building a go binary that's linking against some .so/.a, while
 cross-compiling, we need to pass the correct compiler, otherwise
 `go build` will fail with the not-so helpful error message:
+
 ```
 gcc_arm64.S: Assembler messages:
 gcc_arm64.S:28: Error: no such instruction: `stp x29,x30,[sp,'
@@ -34,22 +37,29 @@ gcc_arm64.S:66: Error: no such instruction: `ldp x21,x22,[sp,'
 gcc_arm64.S:69: Error: no such instruction: `ldp x19,x20,[sp,'
 gcc_arm64.S:72: Error: no such instruction: `ldp x29,x30,[sp],'
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107553
-base-commit: d26e8bdd9e0fe0fa21df80af6696d9b432595126
+ pkgs/development/go-modules/generic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 58716d371709..130387a97b0e 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -46,7 +46,7 @@ with builtins;
+ let
+   args = removeAttrs args' [ "overrideModAttrs" "vendorSha256" "disabled" ];
+ 
+-  go-modules = if vendorSha256 != null then go.stdenv.mkDerivation (let modArgs = {
++  go-modules = if vendorSha256 != null then stdenv.mkDerivation (let modArgs = {
+ 
+     name = "${name}-go-modules";
+ 
+@@ -119,7 +119,7 @@ let
+       }
+   ) // overrideModAttrs modArgs) else "";
+ 
+-  package = go.stdenv.mkDerivation (args // {
++  package = stdenv.mkDerivation (args // {
+     nativeBuildInputs = [ go ] ++ nativeBuildInputs;
+ 
+     inherit (go) GOOS GOARCH;
