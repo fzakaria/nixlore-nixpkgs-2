@@ -1,21 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: provide a pre-made kernel signing key
-Date: Fri, 25 Dec 2020 08:48:43 +0000
-Message-ID: <107524.c751211655@nixpkgs.nixlore.dev>
-In-Reply-To: <107524@nixpkgs.nixlore.dev>
-References: <107524@nixpkgs.nixlore.dev>
+Subject: Re: pkgs is a mess
+Date: Fri, 25 Dec 2020 09:33:14 +0000
+Message-ID: <107539.c751220142@nixpkgs.nixlore.dev>
+In-Reply-To: <107539@nixpkgs.nixlore.dev>
+References: <107539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107524#issuecomment-751211655
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-751220142
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: This does not improve or worsen kernel security since we don't enforce signatures
+> Note that the attribute is added specifically because the helpful message is super unhelpful when you evaluate the entire nixpkgs because of messing up arguments and have no idea why some package would even be evaluated. The intentional failure actually mentions the idea of entire Nixpkgs being evaluated, so it is useful.
 
-I don't think this is *strictly* speaking true, in theory: we enable SECURITY_LOCKDOWN_LSM by default, and users could be doing "echo 'confidentiality' > /sys/kernel/security/lockdown". Without this PR, this would protect against loading malicious kernel modules. With this PR, it would no longer protect against it, since the attacker could use the private key from the repo to sign their malicious modules.
+We could add an `AAAAfullEvaluationWarning = builtins.trace "Warning: You're evaluating the full Nixpkgs! This can take a lot of resources and time!." { };` to "catch" cases like that but I'd rather come to edge cases like these later and first lay out a plan on how we should even begin to improve things.
 
-That said, I think it is also somewhat unlikely people are actually using SECURITY_LOCKDOWN_LSM. Specifically, I think people are unlikely to use SECURITY_LOCKDOWN_LSM on 'regular' NixOS machines: since this feature is intended to protect you even when the attacker has gained root, I think this is a feature you would use on machines where you don't build new kernels on the machine itself, but you'd generate images with something like nixos-generators. In that context you'd probably want to edit your kernel config to only ship the modules you want to be available (and possibly use `SECURITY_LOCKDOWN_LSM` to protect against loading others, with a private key that doesn't leave the machine that builds images), or indeed just `CONFIG_MODULE=n` them.
+A goal I'd like to reach in the process of that because its somewhat related is to make nixpkgs fully evaluable with only a few well-defined exceptions that you *simply* exclude but that can come later. Should've been clearer on that.
 
-Given this, I think it would be better to disable `MODULE_SIG` and `SECURITY_LOCKDOWN_LSM` by default, instead of including a "publicly-known private key" in the repo. I suspect there will be few users actually using the `SECURITY_LOCKDOWN_LSM` features, and for those who do want it, we can document how to lock down things even better when using Nix. Including a "publicly-known private key" would be surprising for those users, and because of that a dangerous default.
+> make things like wrapper functions and the like more easily discoverable.
+
+Very good point! I only learned about such things because I had some closer looks at the pkgs set while adding packages or working on packages.json but I can't imagine non-Nixpkgs contributors ever doing that.
