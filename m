@@ -1,37 +1,43 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] kdeconnect-kde: remove obsolete patch
-Date: Fri, 25 Dec 2020 11:23:54 +0000
-Message-ID: <107570.patch.0ed2d3b23f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] kaddressbook: patch for Qt 5.15.2
+Date: Fri, 25 Dec 2020 11:23:55 +0000
+Message-ID: <107570.patch.a191bb9fc3e7@nixpkgs.nixlore.dev>
 In-Reply-To: <107570@nixpkgs.nixlore.dev>
 References: <107570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107570/commits/0ed2d3b23f7eb752af760a7a6aa81f7c54977565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107570/commits/a191bb9fc3e73c0127bc9b0b4b782cf40753884c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kdeconnect-kde.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/applications/kde/kaddressbook.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/kdeconnect-kde.nix b/pkgs/applications/kde/kdeconnect-kde.nix
-index 83e54d1fa80c..da2d1db5c791 100644
---- a/pkgs/applications/kde/kdeconnect-kde.nix
-+++ b/pkgs/applications/kde/kdeconnect-kde.nix
-@@ -28,14 +28,6 @@
- mkDerivation {
-   name = "kdeconnect-kde";
- 
--  patches = [
--    # https://invent.kde.org/network/kdeconnect-kde/-/merge_requests/328
--    (fetchpatch {
--      url = "https://invent.kde.org/network/kdeconnect-kde/-/commit/6101ef3ad07d865958d58a3d2736f5536f1c5719.diff";
--      sha256 = "17mr7k13226vzcgxlmfs6q2mdc5j7vwp4iri9apmh6xlf6r591ac";
--    })
--  ];
--
+diff --git a/pkgs/applications/kde/kaddressbook.nix b/pkgs/applications/kde/kaddressbook.nix
+index b4b0450e78bf..de4f1f5aa82c 100644
+--- a/pkgs/applications/kde/kaddressbook.nix
++++ b/pkgs/applications/kde/kaddressbook.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation, lib, kdepimTeam,
++  mkDerivation, lib, kdepimTeam, fetchpatch,
+   extra-cmake-modules, kdoctools,
+   akonadi, akonadi-search, grantlee, grantleetheme, kcmutils, kcompletion,
+   kcrash, kdbusaddons, kdepim-apps-libs, ki18n, kontactinterface, kparts,
+@@ -13,6 +13,13 @@ mkDerivation {
+     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+     maintainers = kdepimTeam;
+   };
++  patches = [
++    # Patch for Qt 5.15.2 until version 20.12.0
++    (fetchpatch {
++      url = "https://invent.kde.org/pim/kaddressbook/-/commit/8aee8d40ae2a1c920d3520163d550d3b49720226.patch";
++      sha256 = "sha256:0dsy119cd5w9khiwgk6fb7xnjzmj94rfphf327k331lf15zq4853";
++    })
++  ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
-     kcmutils
-     kconfigwidgets
+     akonadi akonadi-search grantlee grantleetheme kcmutils kcompletion kcrash
