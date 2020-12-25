@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xkb-switch-i3: init at 1.8.1
-Date: Fri, 25 Dec 2020 16:47:01 +0000
-Message-ID: <107579.rc548891937@nixpkgs.nixlore.dev>
-In-Reply-To: <107579.patch.d8235e3b1b16@nixpkgs.nixlore.dev>
-References: <107579@nixpkgs.nixlore.dev> <107579.patch.d8235e3b1b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] epkowa: add support for 'Perfection V37/V370' scanners
+Date: Fri, 25 Dec 2020 16:47:06 +0000
+Message-ID: <107584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579#discussion_r548891937
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107584
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xkb-switch-i3/default.nix b/pkgs/tools/X11/xkb-switch-i3/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pname = "xkb-switch-i3";
-> +  version = "1.8.1";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/Zebradil/xkb-switch-i3";
-> +    rev = version;
-> +    sha256 = "15c19hp0n1k3w15qn97j6wp5b8hbk0mq6x3xjfn6dkkjfz1fl6cn";
-> +    fetchSubmodules = true;
+###### Motivation for this change
 
-I would prefer if we add a package for https://github.com/drmgc/i3ipcpp instead of using the vendored version to more easily patch it.
+Scanner support for the model I own was missing.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107584
+base-commit: c1951a1fb3342586da16558ec764f32d872ab304
