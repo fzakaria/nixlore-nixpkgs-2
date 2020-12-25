@@ -1,31 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-update: 0.2 -> 0.3
-Date: Fri, 25 Dec 2020 20:00:15 +0000
-Message-ID: <107592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-update: 0.2 -> 0.3
+Date: Fri, 25 Dec 2020 20:00:16 +0000
+Message-ID: <107592.patch.cfef9737e634@nixpkgs.nixlore.dev>
+In-Reply-To: <107592@nixpkgs.nixlore.dev>
+References: <107592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107592/commits/cfef9737e63462297ac51c53b1cbcf406d0f1aae
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107592
-base-commit: 520d00dd7d32094d3a0a7958591c3bf67f61d73f
+ pkgs/tools/package-management/nix-update/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-update/default.nix b/pkgs/tools/package-management/nix-update/default.nix
+index 54492d173e82..34f635936124 100644
+--- a/pkgs/tools/package-management/nix-update/default.nix
++++ b/pkgs/tools/package-management/nix-update/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "nix-update";
+-  version = "0.2";
++  version = "0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = pname;
+     rev = version;
+-    sha256 = "12fsxy2rv2dgk8l10ymp10j01jkcbn9w0fv5iyb5db85q4xsrsm5";
++    sha256 = "sha256-cMllWFPK6pwqrocjkZKjnELIdtW4tj5Yu6AMw7Zd2JU=";
+   };
+ 
+   makeWrapperArgs = [
