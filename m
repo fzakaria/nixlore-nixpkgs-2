@@ -1,62 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bcachefs: unable to boot from
-Date: Fri, 25 Dec 2020 12:08:04 +0000
-Message-ID: <107571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-minimap: init at 0.4.3
+Date: Fri, 25 Dec 2020 12:45:51 +0000
+Message-ID: <107563.rc548868116@nixpkgs.nixlore.dev>
+In-Reply-To: <107563.patch.3fb1e542e793@nixpkgs.nixlore.dev>
+References: <107563@nixpkgs.nixlore.dev> <107563.patch.3fb1e542e793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107571
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107563#discussion_r548868116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-![signal-2020-12-22-110143](https://user-images.githubusercontent.com/91113/103134497-c993e280-46b1-11eb-866d-9ab1d8c9acef.jpeg)
+> diff --git a/pkgs/tools/misc/code-minimap/default.nix b/pkgs/tools/misc/code-minimap/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "03azqy4i15kfpd0gzjaw2di9xva4xdf95yb65b93z3y9y5wy4krc";
+> +  };
+> +
+> +  cargoSha256 = "1rxrdavj07i7qa5rf1i3aj7zdcp7c6lrg8yiy75r6lm4g98izzww";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A high performance code minimap render.";
 
-I fixed it with
-```
-  # needed to boot from bcachefs
-  boot.initrd.availableKernelModules = [ "sha256" ];
-```
-a proper fix would be to add it to https://github.com/NixOS/nixpkgs/blob/e7fe577d9803885d1191c6612b95c246cb605dde/nixos/modules/tasks/filesystems/bcachefs.nix#L53
-
-i will create a PR and test it later
-
-this issue is for reference and so i don't forget
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.0, NixOS, 21.03.git.2ae527c50e0 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"home-manager-20.09, nixos-20.09.2344.a3a3dda3bac, nixos-hardware, nixos-unstable-21.03pre257780.e9158eca70a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+```suggestion
+    description = "A high performance code minimap render";
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107571
+see https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes
