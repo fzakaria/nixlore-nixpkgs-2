@@ -1,27 +1,20 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add lotide, hitide and service definitions for both
-Date: Fri, 25 Dec 2020 09:42:57 +0000
-Message-ID: <107505.rc548845077@nixpkgs.nixlore.dev>
-In-Reply-To: <107505.rc548539342@nixpkgs.nixlore.dev>
-References: <107505@nixpkgs.nixlore.dev> <107505.rc548539342@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2020 09:46:55 +0000
+Message-ID: <107505.c751222395@nixpkgs.nixlore.dev>
+In-Reply-To: <107505@nixpkgs.nixlore.dev>
+References: <107505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#discussion_r548845077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#issuecomment-751222395
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hitide.nix b/nixos/modules/services/web-apps/hitide.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +      default = 4333;
-> +      type = types.int;
-> +      description = "Port number to bind to";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.hitide = {
+Thanks for your suggestions, I will resolve them in the coming days.
 
-Not sure whether they would accept such patches upstream, but I will see what I can do and then report back here.
+---
+
+BTW: What did the github engineers think when they built the "Commit suggestion" feature? Why doesn't this create `!fixup` commits by default? This feature is complete bullshit if it does not create fixup commits... 
+(not your fault of course, I just wanted to say this loud)
