@@ -1,19 +1,19 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: provide libidn2 for systemd-resolved
-Date: Fri, 25 Dec 2020 12:48:30 +0000
-Message-ID: <107572.r558813397@nixpkgs.nixlore.dev>
-In-Reply-To: <107572@nixpkgs.nixlore.dev>
-References: <107572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-minimap: init at 0.4.3
+Date: Fri, 25 Dec 2020 12:50:39 +0000
+Message-ID: <107563.c751244948@nixpkgs.nixlore.dev>
+In-Reply-To: <107563@nixpkgs.nixlore.dev>
+References: <107563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107572#pullrequestreview-558813397
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107563#issuecomment-751244948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested a similar change locally, with success.
+  1 package built:
 
-Reviewed-by: jpotier <jpotier@users.noreply.github.com>
+- code-minimap
