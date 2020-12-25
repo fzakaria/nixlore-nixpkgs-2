@@ -1,16 +1,15 @@
-From: "Stekke" <Stekke@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: wrap rdm-mailhandler.rb for inbound e-mail capabilities
-Date: Fri, 25 Dec 2020 10:55:13 +0000
-Message-ID: <107155.c751231999@nixpkgs.nixlore.dev>
-In-Reply-To: <107155@nixpkgs.nixlore.dev>
-References: <107155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: fix cross-compilation
+Date: Fri, 25 Dec 2020 11:28:56 +0000
+Message-ID: <107518.merged.1608895736@nixpkgs.nixlore.dev>
+In-Reply-To: <107518@nixpkgs.nixlore.dev>
+References: <107518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107155#issuecomment-751231999
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107518
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is cool 👍
-Not sure if I can test it with "simple-nixos-mailserver", I don't know much about postfix configuration.
+Merged into master as 2cab4879c1fa563910e4f7a82e3a0ba3285b51b5.
