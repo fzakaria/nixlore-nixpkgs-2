@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.globus-sdk: 1.9.1 -> 1.10.0
-Date: Fri, 25 Dec 2020 11:22:54 +0000
-Message-ID: <107569.patch.8a0881c54894@nixpkgs.nixlore.dev>
-In-Reply-To: <107569@nixpkgs.nixlore.dev>
-References: <107569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] KDE Applications 20.08.3
+Date: Fri, 25 Dec 2020 11:23:51 +0000
+Message-ID: <107570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107569/commits/8a0881c54894fda80d00da477f57203208d4a1f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107570
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 7956a31492c0..20d47dfe7e94 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "1.9.1";
-+  version = "1.10.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "883a862ddd17b0f4868ec55d6697a64c13d91c41b9fa5103198d2140053abac2";
-+    sha256 = "b33021b58edacc16bf2ba8453efbb26a8b04242ee3f4d62dcdaa3c6e199f136f";
-   };
- 
-   checkPhase = ''
+This is a regular bugfix update in the KDE Applications 20.08 series. I am going ahead with this release instead of skipping ahead to 20.12.0 because this version needs to be backported to NixOS 20.09 and I expect the 20.08.2 -> 20.08.3 bump will not cause many problems.
+
+Fixes #107503.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107570
+base-commit: 2efcf6dc260dea45238c9378653b5066d2dfad04
