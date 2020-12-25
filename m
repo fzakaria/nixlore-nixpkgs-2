@@ -1,31 +1,35 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "Shaw Vrana" <shaw@vranix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add svrana
-Date: Fri, 25 Dec 2020 03:45:13 +0000
-Message-ID: <107559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add svrana
+Date: Fri, 25 Dec 2020 03:45:14 +0000
+Message-ID: <107559.patch.8e3fd023dd78@nixpkgs.nixlore.dev>
+In-Reply-To: <107559@nixpkgs.nixlore.dev>
+References: <107559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107559/commits/8e3fd023dd780f900c340dd751716a0624e303c9
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107559
-base-commit: 4c0f6b3c81f02330f392d7f7b4f3d53620afa7c1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0fa804c1f9c1..a80ec598ea6a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8573,6 +8573,12 @@
+     githubId = 1040871;
+     name = "Mathis Antony";
+   };
++  svrana = {
++    email = "shaw@vranix.com";
++    github = "svrana";
++    githubId = 850665;
++    name = "Shaw Vrana";
++  };
+   svsdep = {
+     email = "svsdep@gmail.com";
+     github = "svsdep";
