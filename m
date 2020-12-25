@@ -1,37 +1,47 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] WIP [20.09] minecraft: 2.1.16102 -> 2.2.909
-Date: Fri, 25 Dec 2020 19:57:01 +0000
-Message-ID: <107591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] minecraft: 2.1.16102 -> 2.1.17417
+Date: Fri, 25 Dec 2020 19:57:02 +0000
+Message-ID: <107591.patch.897ca2d4f246@nixpkgs.nixlore.dev>
+In-Reply-To: <107591@nixpkgs.nixlore.dev>
+References: <107591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107591/commits/897ca2d4f246bde93be73bf9f021250246478911
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Launcher 2.1.15852 removed GConf dependency.
 
-After several minecraft launcher bumps, mojang blocks the game from launching until update.  This has resulted in the version in 20.09 failing to launch.  This PR updates us to the latest version.
-
-###### Things done
-
-NOTE: What is NOT done - I'm away from my desktop at the moment so have no way to test this properly (as it's a graphical application.  Hopefully either someone else can test it or I can test it when I get back to it in a few days.
-
-Thanks.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d7ac5bd4c06af8d88160a84a2c5b76f531383b9f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107591
-base-commit: ae1b121d9a68518dbf46124397e34e465d3cdf6c
+ pkgs/games/minecraft/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index 9d23515c0394..4ac888831f04 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -59,7 +59,6 @@ let
+     freetype
+     gdk-pixbuf
+     glib
+-    gnome2.GConf
+     gnome2.pango
+     gtk3-x11
+     gtk2-x11
+@@ -87,11 +86,11 @@ in
+ stdenv.mkDerivation rec {
+   pname = "minecraft-launcher";
+ 
+-  version = "2.1.16102";
++  version = "2.1.17417";
+ 
+   src = fetchurl {
+     url = "https://launcher.mojang.com/download/linux/x86_64/minecraft-launcher_${version}.tar.gz";
+-    sha256 = "17zgxmijk9mq651h7ymkr7h2099cw23kc0r7jyfkdccp60dfd60i";
++    sha256 = "16f2zsd70yi0r41x8xi0n8kjx68dk2zn6z4aqkq6jgcsx07afki2";
+   };
+ 
+   icon = fetchurl {
