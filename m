@@ -1,17 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.combine: set allowSubstitutes = true
-Date: Fri, 25 Dec 2020 15:59:41 +0000
-Message-ID: <107204.c751266191@nixpkgs.nixlore.dev>
-In-Reply-To: <107204@nixpkgs.nixlore.dev>
-References: <107204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
+Date: Fri, 25 Dec 2020 16:05:25 +0000
+Message-ID: <107545.rc548888268@nixpkgs.nixlore.dev>
+In-Reply-To: <107545.patch.54c2534c3bd7@nixpkgs.nixlore.dev>
+References: <107545@nixpkgs.nixlore.dev> <107545.patch.54c2534c3bd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107204#issuecomment-751266191
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548888268
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Turns out that `buildEnv` hardcodes it for false, which makes sense, but in our case we also do a `postBuild` that is somewhat heavy.
+> diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    for file in $AOT_FILES
+> +    do
+> +      mono --aot $file
+> +    done
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,opt/mission-planner}
 
-Ah I see!
+Missing hooks here and also for the buildPhase. Read https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/explicit-phases.md .
