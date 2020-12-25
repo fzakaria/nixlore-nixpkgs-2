@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 2.0.0 -> 2.1.0
-Date: Fri, 25 Dec 2020 03:35:03 +0000
-Message-ID: <107554.rc548791013@nixpkgs.nixlore.dev>
-In-Reply-To: <107554.rc548789128@nixpkgs.nixlore.dev>
-References: <107554@nixpkgs.nixlore.dev> <107554.rc548789128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix cross-compilation with CGO_ENABLED=1
+Date: Fri, 25 Dec 2020 03:37:19 +0000
+Message-ID: <107553.c751160684@nixpkgs.nixlore.dev>
+In-Reply-To: <107553@nixpkgs.nixlore.dev>
+References: <107553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107554#discussion_r548791013
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107553#issuecomment-751160684
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-> @@ -1,37 +1,21 @@
-> [...]
-> -, fetchFromGitHub
-> -, makeWrapper
-> -, nixosTests
-> -, systemd
-> -, fetchpatch
-> -}:
-> +{ stdenv, lib, buildGoModule, fetchFromGitHub, makeWrapper, nixosTests, systemd
-> +, fetchpatch }:
-
-Of course! Thanks!
+Is there a reason why the cc-wrapper setup hook isn't setting it?
