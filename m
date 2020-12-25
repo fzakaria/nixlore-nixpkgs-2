@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.17.13 -> 0.18.1
-Date: Fri, 25 Dec 2020 00:03:14 +0000
-Message-ID: <107510.merged.1608854594@nixpkgs.nixlore.dev>
-In-Reply-To: <107510@nixpkgs.nixlore.dev>
-References: <107510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: manually activate dlm.service
+Date: Fri, 25 Dec 2020 00:11:56 +0000
+Message-ID: <107294.c751133243@nixpkgs.nixlore.dev>
+In-Reply-To: <107294@nixpkgs.nixlore.dev>
+References: <107294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107510
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107294#issuecomment-751133243
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 064cf56d0268adfd8d03581667f3ad4aa525250a.
+@peterhoeg do you agree? Is this good to merge?
