@@ -1,18 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/uwsgi: fix compiling and linking the php plugin in uwsgi
-Date: Fri, 25 Dec 2020 23:09:58 +0000
-Message-ID: <107403.c751298438@nixpkgs.nixlore.dev>
-In-Reply-To: <107403@nixpkgs.nixlore.dev>
-References: <107403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix cross-compilation with CGO_ENABLED=1
+Date: Fri, 25 Dec 2020 23:51:54 +0000
+Message-ID: <107553.rc548923369@nixpkgs.nixlore.dev>
+In-Reply-To: <107553.patch.3c8981ee8bc1@nixpkgs.nixlore.dev>
+References: <107553@nixpkgs.nixlore.dev> <107553.patch.3c8981ee8bc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107403#issuecomment-751298438
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107553#discussion_r548923369
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The backport process to stable branches (20.09 now) is manual and the policy is to only backport security or bug fixes.
-This PR is technically fixing PHP supports, but it's really adding a new feature and does non-trivial changes to uwsgi: I don't think it's a good idea to backport it.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -145,7 +145,7 @@ let
+>  
+>      buildPhase = args.buildPhase or ''
+>        runHook preBuild
+> -
+> +    '' + ''
 
-If you need it, you could pick the uwsgi package from the unstable channel while staying on 20.09. I can't find a guide or example right know, if you're interested I can explain it to you.
+Is this intentional?
