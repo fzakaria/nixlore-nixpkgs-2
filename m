@@ -1,27 +1,31 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
-Date: Fri, 25 Dec 2020 16:05:25 +0000
-Message-ID: <107545.rc548888268@nixpkgs.nixlore.dev>
-In-Reply-To: <107545.patch.54c2534c3bd7@nixpkgs.nixlore.dev>
-References: <107545@nixpkgs.nixlore.dev> <107545.patch.54c2534c3bd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 14.0.2 -> 15.0.1
+Date: Fri, 25 Dec 2020 16:10:36 +0000
+Message-ID: <107547.rc548888761@nixpkgs.nixlore.dev>
+In-Reply-To: <107547.patch.13e3d2bc4bce@nixpkgs.nixlore.dev>
+References: <107547@nixpkgs.nixlore.dev> <107547.patch.13e3d2bc4bce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548888268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107547#discussion_r548888761
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+> @@ -64,8 +64,10 @@ let
 > [...]
-> +    for file in $AOT_FILES
-> +    do
-> +      mono --aot $file
-> +    done
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,opt/mission-planner}
+>      # Downloaded AWT jars differ by platform.
+>      outputHash = {
+> -      x86_64-linux = "077zss95iq6iskx7ghz1c57ymydpzj0wm7r1pkznw99l9xwvdmqi";
+> -      i686-linux = "03gglr2sh77cyg16qw9g45ji33dg7i93s5s30hz3mh420g112qa0";
+> +      x86_64-linux = "0hmyr5nnjgwyw3fcwqf0crqg9lny27jfirycg3xmkzbcrwqd6qkw";
+> +      # The build-time dependencies don't currently build for i686, so no
+> +      # reason to fetch this one correctly either...
+> +      i686-linux = "0000000000000000000000000000000000000000000000000000";
 
-Missing hooks here and also for the buildPhase. Read https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/explicit-phases.md .
+Hash:
+
+```suggestion
+      i686-linux = "0000000000000000000000000000000000000000000000000000";
+```
