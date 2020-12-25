@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pygame: 2.0.0 -> 2.0.1
-Date: Fri, 25 Dec 2020 16:59:55 +0000
-Message-ID: <107586.patch.c284ef69e4b0@nixpkgs.nixlore.dev>
-In-Reply-To: <107586@nixpkgs.nixlore.dev>
-References: <107586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.19.1 -> 3.19.2
+Date: Fri, 25 Dec 2020 17:05:45 +0000
+Message-ID: <107581.rc548893488@nixpkgs.nixlore.dev>
+In-Reply-To: <107581.patch.dfb2a526e34e@nixpkgs.nixlore.dev>
+References: <107581@nixpkgs.nixlore.dev> <107581.patch.dfb2a526e34e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107586/commits/c284ef69e4b01596438a8145d094dde82a67aacc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107581#discussion_r548893488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygame/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -38,12 +38,6 @@ stdenv.mkDerivation rec {
+>      # Derived from https://github.com/libuv/libuv/commit/1a5d4f08238dd532c3718e210078de1186a5920d
+>      ./libuv-application-services.patch
+>  
+> -    # Fix namelink failures, can be removed in 3.19.2+
+> -    (fetchpatch {
 
-diff --git a/pkgs/development/python-modules/pygame/default.nix b/pkgs/development/python-modules/pygame/default.nix
-index 673b14bfe4fc..333312d6aa0b 100644
---- a/pkgs/development/python-modules/pygame/default.nix
-+++ b/pkgs/development/python-modules/pygame/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "pygame";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "63b038da116a643046181b02173fd894d87d2f85ecfd6aa7d5ece73c6ef501e9";
-+    sha256 = "8b1e7b63f47aafcdd8849933b206778747ef1802bd3d526aca45ed77141e4001";
-   };
- 
-   nativeBuildInputs = [
+I think this can be removed from inputs again.
