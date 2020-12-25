@@ -1,30 +1,22 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-minimock: init at 3.0.8
-Date: Fri, 25 Dec 2020 10:28:56 +0000
-Message-ID: <107509.rc548851992@nixpkgs.nixlore.dev>
-In-Reply-To: <107509.rc548744404@nixpkgs.nixlore.dev>
-References: <107509@nixpkgs.nixlore.dev> <107509.rc548744404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: use gtk3
+Date: Fri, 25 Dec 2020 10:30:43 +0000
+Message-ID: <107530.c751228937@nixpkgs.nixlore.dev>
+In-Reply-To: <107530@nixpkgs.nixlore.dev>
+References: <107530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107509#discussion_r548851992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107530#issuecomment-751228937
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8573,6 +8573,12 @@
->      githubId = 1040871;
->      name = "Mathis Antony";
->    };
-> +  svrana = {
+Result of `nixpkgs-review pr 107530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@svrana
-your PR should have eventually two commits:
-```
-maintainers: add svrana
-<package-name>: init at <version>
-```
-And in the 2nd commit put yourself in the maintainers list.
+  4 packages built:
 
-Closed https://github.com/NixOS/nixpkgs/pull/107559 for the sake of this.
+- arduino
+- arduino-core
+- ino
+- teensyduino
