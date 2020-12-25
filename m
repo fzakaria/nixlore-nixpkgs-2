@@ -1,33 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpd: support passwords in separate files
-Date: Fri, 25 Dec 2020 16:14:17 +0000
-Message-ID: <107508.rc548889067@nixpkgs.nixlore.dev>
-In-Reply-To: <107508.rc548331944@nixpkgs.nixlore.dev>
-References: <107508@nixpkgs.nixlore.dev> <107508.rc548331944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
+Date: Fri, 25 Dec 2020 16:14:59 +0000
+Message-ID: <107545.rc548889106@nixpkgs.nixlore.dev>
+In-Reply-To: <107545.rc548887718@nixpkgs.nixlore.dev>
+References: <107545@nixpkgs.nixlore.dev> <107545.rc548887718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107508#discussion_r548889067
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548889106
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -152,6 +162,37 @@ in {
+> diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +        default = [];
-> +        example = [
-> +          {passwordFile = "/var/lib/secrets/mpd_readonly_password"; permissions = [ "read" ];}
-> +          {passwordFile = "/var/lib/secrets/mpd_admin_password"; permissions = ["read" "add" "control" "admin"];}
-> +        ];
-> +      };
-> +
->        credentialsFile = mkOption {
+> +  meta = with stdenv.lib; {
+> +    description = "An ArduPilot ground station";
+> +    longDescription = ''
+> +      Full-featured ground station application for the ArduPilot open source
+> +      autopilot project.  Lets you both flash, configure and control ArduPilot
+> +      Plane, Copter and Rover targets.
+> +    '';
+> +    homepage = http://www.gnu.org/software/hello/manual/;
 
-There's this for instance:
-
-https://github.com/NixOS/nixpkgs/blob/57e9cb9112297a0a9ebaf7521f76371ab5971e54/nixos/modules/services/network-filesystems/samba.nix#L64-L72
-
-And:
-
-https://github.com/NixOS/nixpkgs/blob/57e9cb9112297a0a9ebaf7521f76371ab5971e54/lib/modules.nix#L786-L804
+Oh no, that's a nifty one :D
