@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "duairc" <duairc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tarball: packages.json is missing a couple thousand packages
-Date: Thu, 24 Dec 2020 15:31:03 +0000
-Message-ID: <102508.closed.1608823863@nixpkgs.nixlore.dev>
-In-Reply-To: <102508@nixpkgs.nixlore.dev>
-References: <102508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
+Date: Fri, 25 Dec 2020 17:48:50 +0000
+Message-ID: <102225.c751275884@nixpkgs.nixlore.dev>
+In-Reply-To: <102225@nixpkgs.nixlore.dev>
+References: <102225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102508
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#issuecomment-751275884
+X-GitHub-Login: duairc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't want to bikeshed, but by analogy with fetchFromGit**H**ub, I would have expected this to be called fetchFromSource**H**ut.
