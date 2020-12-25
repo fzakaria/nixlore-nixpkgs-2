@@ -1,26 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine (with mingw support)
-Date: Tue, 22 Dec 2020 05:11:34 +0000
-Message-ID: <103102.c749342289@nixpkgs.nixlore.dev>
-In-Reply-To: <103102@nixpkgs.nixlore.dev>
-References: <103102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-iris: 3.50.0 -> 3.54.0
+Date: Fri, 25 Dec 2020 20:38:52 +0000
+Message-ID: <103428.merged.1608928732@nixpkgs.nixlore.dev>
+In-Reply-To: <103428@nixpkgs.nixlore.dev>
+References: <103428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102#issuecomment-749342289
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103428
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cawilliamson Did you eventually get WoW 9.0.2 running? Starting `Wow.exe` ends in an Access Violation popup for me.
-
-https://gist.github.com/mweinelt/241d77476daf8efa2439731a398add82
-
-This is on wine 5.22:
-
-```
-      (wineWowPackages.unstable.override {
-        mingwSupport = true;
-        vulkanSupport = true;
-      })
-```
+Merged into master as e89ecac0a26cdf4546298c565e880f00d4ab8649.
