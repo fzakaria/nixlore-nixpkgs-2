@@ -1,46 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydicom: 2.1.1 -> 2.1.2
-Date: Fri, 25 Dec 2020 01:52:25 +0000
-Message-ID: <107550.c751145084@nixpkgs.nixlore.dev>
-In-Reply-To: <107550@nixpkgs.nixlore.dev>
-References: <107550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-loki: 2.0.0 -> 2.1.0
+Date: Fri, 25 Dec 2020 02:03:24 +0000
+Message-ID: <107554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107550#issuecomment-751145084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107554
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107550` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+upgrade loki to latest version
 
-  3 packages failed to build:
+###### Things done
 
-- python37Packages.nitime
-- python38Packages.nipype
-- python39Packages.nipype
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  22 packages built:
+Here is the result of nix path-info after
+`/nix/store/g86z7wl67kq2vr9c25ip5l8sn92qwyw7-grafana-loki-2.1.0    442635888`
 
-- python37Packages.dcmstack
-- python37Packages.dicom2nifti
-- python37Packages.dipy
-- python37Packages.heudiconv
-- python37Packages.nibabel
-- python37Packages.nilearn
-- python37Packages.nipy
-- python37Packages.nipype
-- python37Packages.pybids
-- python37Packages.pydicom
-- python38Packages.dicom2nifti
-- python38Packages.dipy
-- python38Packages.nibabel
-- python38Packages.nilearn
-- python38Packages.nipy
-- python38Packages.pybids
-- python38Packages.pydicom
-- python39Packages.dicom2nifti
-- python39Packages.dipy
-- python39Packages.nibabel
-- python39Packages.nipy
-- python39Packages.pydicom
+@WilliButz  
+@globin  @mmahut 
+When you have a moment, please check
+
+I've removed the patch as it was for version 1.6 and the issue is now closed
+
+I've used nixfmt so there is a slight change in the format of the topline, I hope that's not a problem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107554
+base-commit: 4c0f6b3c81f02330f392d7f7b4f3d53620afa7c1
