@@ -1,31 +1,72 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stochas: init at 1.3.4
-Date: Fri, 25 Dec 2020 14:25:56 +0000
-Message-ID: <107577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stochas: init at 1.3.4
+Date: Fri, 25 Dec 2020 14:25:57 +0000
+Message-ID: <107577.patch.4dc9fff596a7@nixpkgs.nixlore.dev>
+In-Reply-To: <107577@nixpkgs.nixlore.dev>
+References: <107577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107577/commits/4dc9fff596a74d555fc8464029efa16e23702a0b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107577
-base-commit: 74826cd912379e788b448d634d7aad6166c916a7
+ pkgs/applications/audio/stochas/default.nix | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/audio/stochas/default.nix
+
+diff --git a/pkgs/applications/audio/stochas/default.nix b/pkgs/applications/audio/stochas/default.nix
+new file mode 100644
+index 000000000000..402d3f1b6fa2
+--- /dev/null
++++ b/pkgs/applications/audio/stochas/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, cmake, pkg-config, libX11, libXrandr, libXinerama, libXext, libXcursor, freetype, alsaLib, libjack2 }:
++
++stdenv.mkDerivation rec {
++  pname = "stochas";
++  version = "1.3.4";
++
++  src = fetchFromGitHub {
++    owner = "surge-synthesizer";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0b26mbj727dnygavz4kihnhmnnvwsr9l145w6kydq7bd7nwiw7lq";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = [
++    libX11 libXrandr libXinerama libXext libXcursor freetype alsaLib libjack2
++  ];
++
++  installPhase = ''
++    mkdir -p $out/lib/vst3
++    cp -r stochas_artefacts/Release/VST3/Stochas.vst3 $out/lib/vst3
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Probabilistic polyrhythmic sequencer plugin";
++    homepage = "https://stochas.org/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ magnetophon ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32bba34a798f..1480ea2f49b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23113,6 +23113,8 @@ in
+ 
+   station = callPackage ../applications/networking/station { };
+ 
++  stochas = callPackage ../applications/audio/stochas { };
++
+   synapse = callPackage ../applications/misc/synapse { };
+ 
+   synapse-bt = callPackage ../applications/networking/p2p/synapse-bt {
