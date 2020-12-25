@@ -1,20 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 4.19 -> 5.10
-Date: Fri, 25 Dec 2020 22:38:23 +0000
-Message-ID: <107597.c751296661@nixpkgs.nixlore.dev>
-In-Reply-To: <107597@nixpkgs.nixlore.dev>
-References: <107597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Fix swapped longkeyid/fingerprint
+Date: Fri, 25 Dec 2020 22:38:30 +0000
+Message-ID: <107602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107597#issuecomment-751296661
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107602
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @TredwellGit done
-> > @lovesegfault I'll see if I can figure out what's happening with samba4Full (and scylladb). Are they actually working on master?
-> 
-> Let me check
+When adding key information for my own GPG keys, I did a small check via `mapAttrs (_: a: a.keys) (filterAttrs (_: a: a ? keys) maintainers)` and quickly found this entry, which for some reason swapped the `longkeyid` and `fingerprint` attributes.
 
-Both are broken in master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107602
+base-commit: e2a631ccfca4fc281b15ad4b3e32abbc92eb7092
