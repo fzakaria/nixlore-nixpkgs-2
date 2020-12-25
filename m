@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-minimap: init at 0.4.3
-Date: Fri, 25 Dec 2020 18:31:30 +0000
-Message-ID: <107563.c751279990@nixpkgs.nixlore.dev>
-In-Reply-To: <107563@nixpkgs.nixlore.dev>
-References: <107563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.py-air-control-exporter: 0.2.0 -> 0.3.0
+Date: Fri, 25 Dec 2020 18:46:58 +0000
+Message-ID: <107582.r558832835@nixpkgs.nixlore.dev>
+In-Reply-To: <107582@nixpkgs.nixlore.dev>
+References: <107582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107563#issuecomment-751279990
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107582#pullrequestreview-558832835
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107563` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- code-minimap
+Reviewed-by: urbas <urbas@users.noreply.github.com>
