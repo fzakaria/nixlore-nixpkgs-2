@@ -1,17 +1,16 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 2.1.1-1 -> 4.1.1; fix build
-Date: Fri, 25 Dec 2020 08:19:25 +0000
-Message-ID: <107184.c751206212@nixpkgs.nixlore.dev>
-In-Reply-To: <107184@nixpkgs.nixlore.dev>
-References: <107184@nixpkgs.nixlore.dev>
+Subject: Re: pkgs is a mess
+Date: Fri, 25 Dec 2020 08:23:19 +0000
+Message-ID: <107539.c751206935@nixpkgs.nixlore.dev>
+In-Reply-To: <107539@nixpkgs.nixlore.dev>
+References: <107539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107184#issuecomment-751206212
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-751206935
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, I didn't get a chance to get to it last weekend.
-
-It is syncing now, so far so good - about 10% of the way through
+I support the idea of having a cleaner structured interface like that.
+As mentioned already, this would allow to easily walk just the "proper" packages for `packages.json`, but also make things like wrapper functions and the like more easily discoverable. Currently things are very hard to find, especially if you don't even know they exist in the first place (thinking of `wrapMpv` and friends).
