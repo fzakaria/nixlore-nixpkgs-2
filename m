@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: 0.2 -> 0.3
-Date: Fri, 25 Dec 2020 20:14:23 +0000
-Message-ID: <107592.c751287190@nixpkgs.nixlore.dev>
-In-Reply-To: <107592@nixpkgs.nixlore.dev>
-References: <107592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Synchronize cross-stdenv LLVM input with pkgs.llvmPackages
+Date: Fri, 25 Dec 2020 20:15:16 +0000
+Message-ID: <107594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107592#issuecomment-751287190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107594
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Refer to the unversioned `llvmPackages` in `pkgs/stdenv/cross/default.nix` so that it can overriden via an overlay. As a prerequisite `llvmPackages` must be updated for consistency with the current cross LLVM.
 
-- nix-update
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107594
+base-commit: b6af78fdf5c1017ada336cc642684287945d24d5
