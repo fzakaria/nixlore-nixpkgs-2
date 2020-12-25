@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpm: 4.15.1 -> 4.16.1.2
-Date: Fri, 25 Dec 2020 22:39:18 +0000
-Message-ID: <107126.rc548918368@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2020 22:40:34 +0000
+Message-ID: <107126.rc548918432@nixpkgs.nixlore.dev>
 In-Reply-To: <107126.rc548070891@nixpkgs.nixlore.dev>
 References: <107126@nixpkgs.nixlore.dev> <107126.rc548070891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#discussion_r548918368
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107126#discussion_r548918432
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/rpm-software-management/rpm/pull/1465
 > +  patches = [ ./darwin.patch ];
 
-> would inadvertently kill the URL/source
-
-I don't think so. Your first commit of this PR is still available https://github.com/NixOS/nixpkgs/commit/26a04c7fe3b53648767e8d3a2b4ccc43a71c25cf.
+Woah! Well in that case... let me change that :)
