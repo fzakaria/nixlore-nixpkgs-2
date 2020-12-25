@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] checkov: init at 1.0.674
-Date: Fri, 25 Dec 2020 23:23:18 +0000
-Message-ID: <107028.rc548921369@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2020 23:24:23 +0000
+Message-ID: <107028.rc548921450@nixpkgs.nixlore.dev>
 In-Reply-To: <107028.patch.a0a4feb0de05@nixpkgs.nixlore.dev>
 References: <107028@nixpkgs.nixlore.dev> <107028.patch.a0a4feb0de05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107028#discussion_r548921369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107028#discussion_r548921450
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28908,4 +28908,6 @@ in
->    lc3tools = callPackage ../development/tools/lc3tools {};
->  
->    zktree = callPackage ../applications/misc/zktree {};
+> diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "bridgecrewio";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "/S8ic5ZVxA2vd/rjRPX5gslbmnULL7BSx34vgWIsheQ=";
+> +  };
 > +
-> +  checkov = callPackage ../development/tools/analysis/checkov {};
+> +  disabled = python3.pkgs.pythonOlder "3.7";
 
-Please sort this into a category.
+```suggestion
+  disabled = python3Packages.pythonOlder "3.7";
+```
