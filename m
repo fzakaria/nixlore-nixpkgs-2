@@ -1,27 +1,22 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpd: support passwords in separate files
-Date: Fri, 25 Dec 2020 20:53:29 +0000
-Message-ID: <107508.rc548910870@nixpkgs.nixlore.dev>
-In-Reply-To: <107508.rc548331944@nixpkgs.nixlore.dev>
-References: <107508@nixpkgs.nixlore.dev> <107508.rc548331944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync-v3: init at 3.2.4.40856
+Date: Fri, 25 Dec 2020 21:03:47 +0000
+Message-ID: <107478.rc548911592@nixpkgs.nixlore.dev>
+In-Reply-To: <107478.patch.b49473e6679c@nixpkgs.nixlore.dev>
+References: <107478@nixpkgs.nixlore.dev> <107478.patch.b49473e6679c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107508#discussion_r548910870
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107478#discussion_r548911592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -152,6 +162,37 @@ in {
-> [...]
-> +        default = [];
-> +        example = [
-> +          {passwordFile = "/var/lib/secrets/mpd_readonly_password"; permissions = [ "read" ];}
-> +          {passwordFile = "/var/lib/secrets/mpd_admin_password"; permissions = ["read" "add" "control" "admin"];}
-> +        ];
-> +      };
-> +
->        credentialsFile = mkOption {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24022,6 +24022,8 @@ in
+>  
+>    insync = callPackage ../applications/networking/insync { };
+>  
+> +  insync-v3 = libsForQt5.callPackage ../applications/networking/insync/v3.nix { };
 
-Since the option has not made it to a stable release yet, maybe we can just completely remove it? Otherwise your suggestion of using `mkRemoveOptionModule` also looks good to me.
+You can change the 5 here to 515 or 514 or some other version in the future to pin a QT version.
