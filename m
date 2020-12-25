@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neochat: init at 1.0
-Date: Fri, 25 Dec 2020 21:26:52 +0000
-Message-ID: <107496.merged.1608931612@nixpkgs.nixlore.dev>
-In-Reply-To: <107496@nixpkgs.nixlore.dev>
-References: <107496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umockdev: 0.13.1 -> 0.15.2
+Date: Fri, 25 Dec 2020 21:32:47 +0000
+Message-ID: <107457.r558837486@nixpkgs.nixlore.dev>
+In-Reply-To: <107457@nixpkgs.nixlore.dev>
+References: <107457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107496
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107457#pullrequestreview-558837486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29f7ba6fe3c10012c6c056bb54a8252d8e8c203b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
