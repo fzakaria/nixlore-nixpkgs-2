@@ -1,17 +1,29 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 13.6.1 -> 13.7.1
-Date: Fri, 25 Dec 2020 03:59:08 +0000
-Message-ID: <107558.c751163146@nixpkgs.nixlore.dev>
-In-Reply-To: <107558@nixpkgs.nixlore.dev>
-References: <107558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.11.0
+Date: Fri, 25 Dec 2020 04:06:57 +0000
+Message-ID: <107557.rc548795154@nixpkgs.nixlore.dev>
+In-Reply-To: <107557.rc548792266@nixpkgs.nixlore.dev>
+References: <107557@nixpkgs.nixlore.dev> <107557.rc548792266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107558#issuecomment-751163146
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107557#discussion_r548795154
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you where using an older version of vgo2nix. Could you regenerate the files with the newest version?
+> diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+> @@ -1,42 +1,53 @@
+> [...]
+> +    owner = "timberio";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "xyk/6WYCzD1IM/jgt+6VT2GTNClE8qdUSEXWQlpY/Bg=";
+>    };
+>  
+> -  cargoSha256 = "Y/vDYXWQ65zZ86vTwP4aCZYCMZuqbz6tpfv4uRkFAzc=";
+> +  cargoSha256 = "";
 
-I'm adding the changes using the new version from c60ef6a249b952ed975c51a8701d1bd22a6185d1.
+Agreed. I wanted to make it clear that this needs to be updated. But you are perfectly right!
+I'll leave this here until the build issue has been solved.
+Thanks!
