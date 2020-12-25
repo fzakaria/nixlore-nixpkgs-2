@@ -1,32 +1,35 @@
-From: "ewok-old" <ewok-old@users.noreply.github.com>
+From: "Artur Taranchiev" <ewok@ewok.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xkb-switch-i3: init at 1.8.1
-Date: Fri, 25 Dec 2020 15:26:20 +0000
-Message-ID: <107579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ewok
+Date: Fri, 25 Dec 2020 15:26:21 +0000
+Message-ID: <107579.patch.26d6d0fcfb77@nixpkgs.nixlore.dev>
+In-Reply-To: <107579@nixpkgs.nixlore.dev>
+References: <107579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579/commits/26d6d0fcfb774e78c2ae05297d3f550561d06fbc
 X-GitHub-Login: ewok-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding xkb-switch with i3 support
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107579
-base-commit: eb2913551fb152f2ff757c51a3f7fa9b058c4457
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0fa804c1f9c1..5241beb7cedc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2863,6 +2863,12 @@
+     githubId = 30512529;
+     name = "Evils";
+   };
++  ewok = {
++    email = "ewok@ewok.ru";
++    github = "ewok";
++    githubId = 454695;
++    name = "Artur Taranchiev";
++  };
+   exfalso = {
+     email = "0slemi0@gmail.com";
+     github = "exfalso";
