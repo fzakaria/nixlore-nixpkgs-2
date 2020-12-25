@@ -1,117 +1,78 @@
 From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Thu, 24 Dec 2020 20:43:21 +0000
-Message-ID: <105026.c751010578@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2020 03:58:33 +0000
+Message-ID: <105026.c751163086@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-751010578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-751163086
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak in my initial comment I compare `aarch64-darwin` vs `x86_64-darwin`, aren't they both compiled with clang?
+I was getting this error for `mcedit` built natively on `aarch64-darwin`:
 
-Could it be that clang version is at play here? I have 7.1.0 for x86_64 and 10.0.1 for aarch64 in my `/nix/store`:
 ```
-$ file /nix/store/*-clang-*/bin/clang | fgrep Mach
-/nix/store/xkwl96h8ls93ggcm3xm02qij7vm7bww5-clang-7.1.0/bin/clang:                           Mach-O 64-bit executable x86_64
-/nix/store/zpvpxvmly0nw4yhj10hjqcj8mbppjwrq-clang-10.0.1/bin/clang:                          Mach-O 64-bit executable arm64
+$ mcedit --version
+Killed: 9
 ```
-Here's my test:
-```
-$ cat hello.c
-```
-```c
-#include <stdio.h>
 
-int main() {
-  printf("howdy, fellas\n");
-  return 0;
-}
-```
-With clang 10.0.1 from aarch64:
-```
-$ ~/projects/nix/result/bin/nix-env --file . --install --attr clang_10
-$ cc -o hello.nix_aarch64 hello.c
-```
-With clang 7.1.0 from x86_64:
-```
-$ arch -x86_64 nix-env --install --attr nixpkgs.clang_7
-$ arch -x86_64 cc -o hello.nix_x86_64 hello.c
-```
-And comparing the resulting binaries:
-```
-$ file hello.nix_*
-hello.nix_aarch64: Mach-O 64-bit executable arm64
-hello.nix_x86_64:  Mach-O 64-bit executable x86_64
-```
-```
-$ ls -l hello.nix_*
--rwxr-xr-x  1 ivan  wheel  49958 Dec 24 12:24 hello.nix_aarch64
--rwxr-xr-x  1 ivan  wheel  12556 Dec 24 12:26 hello.nix_x86_64
-```
-Compiling x86_64 with clang10 produces the same size as clang7, which means it's not the clang version by itself.
+Debugging it with lldb didn't show the symptom:
 
-Looking at the output of `size -m` I can see that it's likely page size related (4k x86_64 vs 16k aarch64):
 ```
-$ size -m hello.nix_aarch64
-Segment __PAGEZERO: 4294967296
-Segment __TEXT: 16384
-	Section __text: 56
-	Section __stubs: 12
-	Section __stub_helper: 36
-	Section __cstring: 15
-	Section __unwind_info: 72
-	total 191
-Segment __DATA_CONST: 16384
-	Section __got: 8
-	total 8
-Segment __DATA: 16384
-	Section __la_symbol_ptr: 8
-	Section __data: 8
-	total 16
-Segment __LINKEDIT: 16384
-total 4295032832
+$ lldb mcedit
+(lldb) target create "mcedit"
+Current executable set to 'mcedit' (arm64).
+(lldb) process launch -- --version
+warning: (arm64) /nix/store/w43lfkhi442vs6d9bwr3dmg28vfjc0iv-mc-4.8.25/bin/mc(0x0000000100000000) address 0x0000000100000000 maps to more than one section: mc.__TEXT and mc.__TEXT
+warning: (arm64) /nix/store/w43lfkhi442vs6d9bwr3dmg28vfjc0iv-mc-4.8.25/bin/mc(0x0000000100000000) address 0x00000001000e0000 maps to more than one section: mc.__DATA and mc.__DATA
+Process 19950 launched: '/Users/ivan/.nix-profile/bin/mcedit' (arm64)
+warning: (arm64) /Users/ivan/.nix-profile/bin/mcedit address 0x0000000100000000 maps to more than one section: mcedit.__TEXT and mc.__TEXT
+warning: (arm64) /Users/ivan/.nix-profile/bin/mcedit address 0x00000001000e0000 maps to more than one section: mcedit.__DATA and mc.__DATA
+GNU Midnight Commander 4.8.25
+Built with GLib 2.66.2
+Built with S-Lang 2.3.2 with terminfo database
+With builtin Editor
+With subshell support as default
+With support for background operations
+With mouse support on xterm
+With support for X11 events
+With internationalization support
+With multiple codepages support
+Virtual File Systems:
+ cpiofs, tarfs, sfs, extfs, ftpfs, sftpfs, fish, smbfs
+Data types:
+ char: 8; int: 32; long: 64; void *: 64; size_t: 64; off_t: 64;
+Process 19950 exited with status = 0 (0x00000000)
 ```
-```
-$ size -m hello.nix_x86_64
-Segment __PAGEZERO: 4294967296
-Segment __TEXT: 4096
-	Section __text: 42
-	Section __stubs: 6
-	Section __stub_helper: 26
-	Section __cstring: 15
-	Section __unwind_info: 72
-	total 161
-Segment __DATA_CONST: 4096
-	Section __got: 8
-	total 8
-Segment __DATA: 4096
-	Section __la_symbol_ptr: 8
-	Section __data: 8
-	total 16
-Segment __LINKEDIT: 4096
-total 4294983680
-```
-The difference goes away as binaries themself get larger. This makes sense, since on tiny binaries pages are sparsely populated, while in larger ones they are mostly full. Here's git for example:
-```
-$ ls -l /nix/store/*-git-2.29.2/bin/git
--r-xr-xr-x  1 ivan  admin  3195680 Dec 31  1969 /nix/store/8c5lmv9ydl1h24q3q3swdz8k3kjpa8ai-git-2.29.2/bin/git
--r-xr-xr-x  1 ivan  admin  3197216 Dec 31  1969 /nix/store/g19kz8hz4b5wxgpibvmcdf996qmkrcz3-git-2.29.2/bin/git
--r-xr-xr-x  1 ivan  admin  3318612 Dec 31  1969 /nix/store/zqbi6byni1x9dszwkfipyh9qq54m4sib-git-2.29.2/bin/git
 
-$ file /nix/store/*-git-2.29.2/bin/git
-/nix/store/8c5lmv9ydl1h24q3q3swdz8k3kjpa8ai-git-2.29.2/bin/git: Mach-O 64-bit executable arm64
-/nix/store/g19kz8hz4b5wxgpibvmcdf996qmkrcz3-git-2.29.2/bin/git: Mach-O 64-bit executable arm64
-/nix/store/zqbi6byni1x9dszwkfipyh9qq54m4sib-git-2.29.2/bin/git: Mach-O 64-bit executable x86_64
+Turns out the signature was corrupted:
+
 ```
-Compressing tiny binaries brings them closer together as you discard mostly empty page aligned space:
+$ codesign --verify --verbose $(which mcedit)
+/Users/ivan/.nix-profile/bin/mcedit: invalid signature (code or signature have been modified)
+In architecture: arm64
 ```
-$ cat hello.x86_64 | zstd | wc -c
-     789
-$ cat hello.aarch64 | zstd | wc -c
-    1075
+
+It doesn't happen with x86_64 binary that runs under rosetta, because in that case there's no signature to break:
+
 ```
+$ codesign --verify --verbose /nix/store/7r77c3n2ni62wzavdwaaba8fb1l30f74-mc-4.8.25/bin/mcedit
+/nix/store/7r77c3n2ni62wzavdwaaba8fb1l30f74-mc-4.8.25/bin/mcedit: code object is not signed at all
+In architecture: x86_64
+```
+
+I was able to fix this by not running `postFixup`:
+
+* https://github.com/NixOS/nixpkgs/blob/4c0f6b3c81f0233/pkgs/tools/misc/mc/default.nix#L55-L58
+
+```
+  postFixup = ''
+    # remove unwanted build-dependency references
+    sed -i -e "s!PKG_CONFIG_PATH=''${PKG_CONFIG_PATH}!PKG_CONFIG_PATH=$(echo "$PKG_CONFIG_PATH" | sed -e 's/./0/g')!" $out/bin/mc
+  '';
+```
+
+The same can be achieved by moving this step from `postFixup` to `preFixup`, but it seems like there should be a safeguard for this error, especially since it's a non-trivial thing to debug.
