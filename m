@@ -1,21 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: InfinityGhost/OpenTabletDriver
-Date: Fri, 25 Dec 2020 22:56:45 +0000
-Message-ID: <107544.c751297637@nixpkgs.nixlore.dev>
-In-Reply-To: <107544@nixpkgs.nixlore.dev>
-References: <107544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgs/uwsgi: fix compiling and linking the php plugin in uwsgi
+Date: Fri, 25 Dec 2020 23:09:58 +0000
+Message-ID: <107403.c751298438@nixpkgs.nixlore.dev>
+In-Reply-To: <107403@nixpkgs.nixlore.dev>
+References: <107403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107544#issuecomment-751297637
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107403#issuecomment-751298438
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cidkidnix I tested your recipe in overlay and seems to work well. Still need to figure how to fix some of the following issues, though:
+The backport process to stable branches (20.09 now) is manual and the policy is to only backport security or bug fixes.
+This PR is technically fixing PHP supports, but it's really adding a new feature and does non-trivial changes to uwsgi: I don't think it's a good idea to backport it.
 
-- Generate the `opentabletdriver-deps.nix` file automatically, so we can update this package without updating every dependency by hand
-- Wrap the launcher script so the daemon is launched automatically (as it happens in the Debian package I think?). Or as an alternative, just start this as a systemd service (as the AUR package does)
-- Generate the udev rules and copy it to the appropriate place. Alternatively we can just extract the udev file from the .deb package, but this involves some manual operation
-
-Except for the first issue, for the other ones I think maybe it would be better to have a module (for example, `hardware.opentabletdriver`) so we could automatically enable the systemd service, set the udev rules and add the GUI to the `environment.systemPrograms`. This seems the cleanest way to fix those issues.
+If you need it, you could pick the uwsgi package from the unstable channel while staying on 20.09. I can't find a guide or example right know, if you're interested I can explain it to you.
