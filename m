@@ -1,38 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.18?= =?utf-8?q?.2?=
-Date: Thu, 24 Dec 2020 14:08:13 +0000
-Message-ID: <103818.c750892963@nixpkgs.nixlore.dev>
-In-Reply-To: <103818@nixpkgs.nixlore.dev>
-References: <103818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augustus: 1.4.1a -> 2.0.1
+Date: Fri, 25 Dec 2020 02:21:56 +0000
+Message-ID: <103826.rc548780891@nixpkgs.nixlore.dev>
+In-Reply-To: <103826.patch.8992e8d5fcb4@nixpkgs.nixlore.dev>
+References: <103826@nixpkgs.nixlore.dev> <103826.patch.8992e8d5fcb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818#issuecomment-750892963
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103826#discussion_r548780891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce all build failures on master as well, seem unrelated.
+> diff --git a/pkgs/games/augustus/default.nix b/pkgs/games/augustus/default.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://github.com/Keriew/augustus";
+>      license = licenses.agpl3;
 
-Tested
-* apktools
-* patroni (#107425)
-* avian
-* axoloti
-* foundationdb60
-* hadoop_3_0, hadoop_3_1
-* hdf_java
-* hdfview
-* python38Packages.foundationdb60
-* python37Packages.foundationdb60
-* processing fails because jdk won't build without the src in /nix/store
-* python37Packages.slither-analyzer
-* python38Packages.slither-analyzer
-* python39Packages.foundationdb60
-* python39Packages.slither-analyzer
-* sourcetrail (#107533)
-* tsm-client-withGui
-* linuxPackages_5_10.virtualbox
-* linuxPackages_latest-libre.virtualbox
-* linuxPackages_latest_xen_dom0.virtualbox
-* linuxPackages_zen.virtualbox
+`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
