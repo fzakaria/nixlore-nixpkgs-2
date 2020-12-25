@@ -1,27 +1,22 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 4.19 -> 5.10
-Date: Fri, 25 Dec 2020 21:47:53 +0000
-Message-ID: <107597.rc548914747@nixpkgs.nixlore.dev>
-In-Reply-To: <107597.r558837828@nixpkgs.nixlore.dev>
-References: <107597@nixpkgs.nixlore.dev> <107597.r558837828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: skip dynamic linker for static binaries
+Date: Fri, 25 Dec 2020 21:48:22 +0000
+Message-ID: <107596.rc548914800@nixpkgs.nixlore.dev>
+In-Reply-To: <107596.rc548914588@nixpkgs.nixlore.dev>
+References: <107596@nixpkgs.nixlore.dev> <107596.rc548914588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107597#discussion_r548914747
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107596#discussion_r548914800
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libinih/default.nix b/pkgs/development/libraries/libinih/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "";
+> diff --git a/pkgs/build-support/bintools-wrapper/add-flags.sh b/pkgs/build-support/bintools-wrapper/add-flags.sh
+> @@ -25,6 +26,10 @@ if [ -e @out@/nix-support/libc-ldflags ]; then
+>      NIX_LDFLAGS_@suffixSalt@+=" $(< @out@/nix-support/libc-ldflags)"
+>  fi
+> 
+> +if [ -z "$NIX_DYNAMIC_LINKER_@suffixSalt@" ] && [ -e @out@/nix-support/dynamic-linker ]; then
 
-Why did you remove the homepage and changelog?
+That's not how shell works
