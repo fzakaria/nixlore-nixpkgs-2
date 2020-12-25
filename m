@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailspring started to fail to launch
-Date: Fri, 25 Dec 2020 18:06:33 +0000
-Message-ID: <106732.c751277707@nixpkgs.nixlore.dev>
-In-Reply-To: <106732@nixpkgs.nixlore.dev>
-References: <106732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox: fix running wayland firefox built with LTO and some miscellaneous improvements
+Date: Fri, 25 Dec 2020 18:36:52 +0000
+Message-ID: <106617.c751280358@nixpkgs.nixlore.dev>
+In-Reply-To: <106617@nixpkgs.nixlore.dev>
+References: <106617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106732#issuecomment-751277707
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106617#issuecomment-751280358
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone experience this issue I'd like to get a :+1: on https://github.com/NixOS/nixpkgs/pull/106740 . If no one will do it, I'll conclude I'm the only user of this package (on unstable I guess?) and I'll merge that PR.
+IMHO just switch to clang stdenv as that is the only upstream tested compiler...
