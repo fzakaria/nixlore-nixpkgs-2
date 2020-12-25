@@ -1,16 +1,27 @@
-From: "zeta-00" <zeta-00@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: help packaging the `Eclipse JDT Language Server` with nix, and placing it in nixpkgs:
-Date: Wed, 23 Dec 2020 04:26:31 +0000
-Message-ID: <97814.c749924157@nixpkgs.nixlore.dev>
-In-Reply-To: <97814@nixpkgs.nixlore.dev>
-References: <97814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: use cmake rules
+Date: Fri, 25 Dec 2020 20:33:02 +0000
+Message-ID: <97703.rc548909415@nixpkgs.nixlore.dev>
+In-Reply-To: <97703.patch.1571ac51caa6@nixpkgs.nixlore.dev>
+References: <97703@nixpkgs.nixlore.dev> <97703.patch.1571ac51caa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97814#issuecomment-749924157
-X-GitHub-Login: zeta-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97703#discussion_r548909415
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matt-snider , Hello again, thanks for the response, substituting pkgs.CallPackage for import worked for me, and java-lsp is working in emacs with my (direnv+nix-direnv+emacs-direnv) setup, to work in isolated nix environments!
-Anyways, thanks again for packaging java-lsp with nix!
+> diff --git a/pkgs/development/libraries/science/math/magma/default.nix b/pkgs/development/libraries/science/math/magma/default.nix
+> @@ -23,25 +23,7 @@ in stdenv.mkDerivation {
+> [...]
+> -    cat ../lib/pkgconfig/magma.pc.in                   | \
+> -    sed -e s:@INSTALL_PREFIX@:"$out":          | \
+> -    sed -e s:@CFLAGS@:"-I$out/include":    | \
+> -    sed -e s:@LIBS@:"-L$out/lib -lmagma -lmagma_sparse": | \
+> -    sed -e s:@MAGMA_REQUIRED@::                       \
+> -        > $out/lib/pkgconfig/magma.pc
+> -  '';
+> +  enableParallelBuilding = true;
+
+Enabled by default for cmake builds IIRC.
