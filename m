@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS broke for most programs after recent update on the nixos-unstable channel
-Date: Fri, 25 Dec 2020 12:47:22 +0000
-Message-ID: <107537.c751244624@nixpkgs.nixlore.dev>
-In-Reply-To: <107537@nixpkgs.nixlore.dev>
-References: <107537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perldevel: 5.33.4 -> 5.33.5, perl-cross: 6c11560 -> b444794
+Date: Fri, 25 Dec 2020 13:03:47 +0000
+Message-ID: <107468.merged.1608901427@nixpkgs.nixlore.dev>
+In-Reply-To: <107468@nixpkgs.nixlore.dev>
+References: <107468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107537#issuecomment-751244624
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107468
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR at https://github.com/NixOS/nixpkgs/pull/107572.
+Merged into master as d4f19a218cbb15a242864a49f8b9f16fb7d48ec8.
