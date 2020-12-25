@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glow: 1.2.1 -> 1.3.0
-Date: Fri, 25 Dec 2020 17:57:12 +0000
-Message-ID: <107574.merged.1608919032@nixpkgs.nixlore.dev>
-In-Reply-To: <107574@nixpkgs.nixlore.dev>
-References: <107574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stochas: init at 1.3.4
+Date: Fri, 25 Dec 2020 18:11:05 +0000
+Message-ID: <107577.rc548898705@nixpkgs.nixlore.dev>
+In-Reply-To: <107577.rc548890593@nixpkgs.nixlore.dev>
+References: <107577@nixpkgs.nixlore.dev> <107577.rc548890593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107574
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107577#discussion_r548898705
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b38687d6968f0e1243e8e2dcba7d09319e69e85.
+> diff --git a/pkgs/applications/audio/stochas/default.nix b/pkgs/applications/audio/stochas/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  version = "1.3.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "surge-synthesizer";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0b26mbj727dnygavz4kihnhmnnvwsr9l145w6kydq7bd7nwiw7lq";
+> +    leaveDotGit = true; # for SURGE_VERSION
+
+Please elaborate, I'm not following.
