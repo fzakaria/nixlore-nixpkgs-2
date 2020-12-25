@@ -1,55 +1,47 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] Add more jailbreaks for QuickCheck.
-Date: Fri, 25 Dec 2020 20:11:28 +0000
-Message-ID: <107593.patch.f21de210fe4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/25] data-fix & vector-binary-instances needs jailbreaks for building with ghc.9.0.x.
+Date: Fri, 25 Dec 2020 20:11:29 +0000
+Message-ID: <107593.patch.7383e33b0930@nixpkgs.nixlore.dev>
 In-Reply-To: <107593@nixpkgs.nixlore.dev>
 References: <107593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107593/commits/f21de210fe4dff7b389f34aa954341e5ab0a545a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107593/commits/7383e33b09308eee74081491927f75124a97a099
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-ghc-8.10.x.nix            | 6 ------
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8d9e67863a1e..e09f83a056c4 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1532,8 +1532,14 @@ self: super: {
-     (pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.ApplicationServices);
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index ccddbdea2079..c6be07918316 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -59,6 +59,7 @@ self: super: {
+   # Jailbreaks & Version Updates
+   async = doJailbreak super.async;
+   ChasingBottoms = markBrokenVersion "1.3.1.9" super.ChasingBottoms;
++  data-fix = doJailbreak super.data-fix;
+   dec = doJailbreak super.dec;
+   ed25519 = doJailbreak super.ed25519;
+   hashable = overrideCabal (doJailbreak (dontCheck super.hashable)) (drv: { postPatch = "sed -i -e 's,integer-gmp .*<1.1,integer-gmp < 2,' hashable.cabal"; });
+@@ -66,14 +67,15 @@ self: super: {
+   integer-logarithms = overrideCabal (doJailbreak super.integer-logarithms) (drv: { postPatch = "sed -i -e 's,integer-gmp <1.1,integer-gmp < 2,' integer-logarithms.cabal"; });
+   lukko = doJailbreak super.lukko;
+   parallel = doJailbreak super.parallel;
++  primitive = doJailbreak (dontCheck super.primitive);
+   regex-posix = doJailbreak super.regex-posix;
+   resolv = doJailbreak super.resolv;
+   singleton-bool = doJailbreak super.singleton-bool;
+   split = doJailbreak super.split;
+   tar = doJailbreak super.tar;
+   time-compat = doJailbreak super.time-compat;
+-  primitive = doJailbreak (dontCheck super.primitive);
+   vector = doJailbreak (dontCheck super.vector);
++  vector-binary-instances = doJailbreak super.vector-binary-instances;
+   zlib = doJailbreak super.zlib;
  
-   # Break out of overspecified constraint on QuickCheck.
-+  algebraic-graphs = dontCheck super.algebraic-graphs;
-   attoparsec = doJailbreak super.attoparsec;      # https://github.com/haskell/attoparsec/pull/168
-   cassava = doJailbreak super.cassava;
-+  filepath-bytestring = doJailbreak super.filepath-bytestring;
-+  ghc-source-gen = doJailbreak super.ghc-source-gen;
-+  haddock-library = doJailbreak super.haddock-library;
-+  HsYAML = doJailbreak super.HsYAML;
-+  http-api-data = doJailbreak super.http-api-data;
-   lzma = doJailbreak super.lzma;
-   psqueues = doJailbreak super.psqueues;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 0ec47558bec1..c162740b8d78 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -83,12 +83,6 @@ self: super: {
-     sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
-   });
- 
--  # Version 4.7.2 is broken by the bytestring library shipped by ghc-8.10.3.
--  ListLike = appendPatch super.ListLike (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/ListLike-4.7.2.patch";
--    sha256 = "1v392a74w0sxyn6x0bqixpmjbgla0i2b5hxzkcn1vaa3gaya7ag4";
--  });
--
-   # hnix 0.9.0 does not provide an executable for ghc < 8.10, so define completions here for now.
-   hnix = generateOptparseApplicativeCompletion "hnix"
-     (overrideCabal super.hnix (drv: {
+   # Apply patches from head.hackage.
