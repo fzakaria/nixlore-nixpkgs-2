@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stochas: init at 1.3.4
-Date: Fri, 25 Dec 2020 16:45:38 +0000
-Message-ID: <107577.c751270427@nixpkgs.nixlore.dev>
-In-Reply-To: <107577@nixpkgs.nixlore.dev>
-References: <107577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xkb-switch-i3: init at 1.8.1
+Date: Fri, 25 Dec 2020 16:45:51 +0000
+Message-ID: <107579.rc548891786@nixpkgs.nixlore.dev>
+In-Reply-To: <107579.patch.26d6d0fcfb77@nixpkgs.nixlore.dev>
+References: <107579@nixpkgs.nixlore.dev> <107579.patch.26d6d0fcfb77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107577#issuecomment-751270427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579#discussion_r548891786
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107577` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2863,6 +2863,12 @@
+>      githubId = 30512529;
+>      name = "Evils";
+>    };
+> +  ewok = {
 
-  1 package failed to build:
-
-- stochas
+Please put this into a separate commit with the message ``maintainers: add ewok``.
