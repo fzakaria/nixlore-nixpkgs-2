@@ -1,27 +1,19 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inih: init at r52
-Date: Fri, 25 Dec 2020 22:01:22 +0000
-Message-ID: <107010.rc548915649@nixpkgs.nixlore.dev>
-In-Reply-To: <107010.rc545821943@nixpkgs.nixlore.dev>
-References: <107010@nixpkgs.nixlore.dev> <107010.rc545821943@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2020 22:17:07 +0000
+Message-ID: <107010.c751295405@nixpkgs.nixlore.dev>
+In-Reply-To: <107010@nixpkgs.nixlore.dev>
+References: <107010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107010#discussion_r548915649
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107010#issuecomment-751295405
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/inih/default.nix b/pkgs/development/libraries/inih/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    "-Dwith_INIReader=true"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Simple .INI file parser in C, good for embedded systems";
-> +    homepage = "https://github.com/benhoyt/inih";
-> +    changelog = "https://github.com/benhoyt/inih/releases/tag/${version}";
-> +    license = licenses.bsd3;
+Result of `nixpkgs-review pr 107010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let me add myself as a maintainer.
+  1 package built:
+
+- inih
