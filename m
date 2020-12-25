@@ -1,35 +1,15 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add svrana
-Date: Fri, 25 Dec 2020 03:45:14 +0000
-Message-ID: <107559.patch.8e3fd023dd78@nixpkgs.nixlore.dev>
-In-Reply-To: <107559@nixpkgs.nixlore.dev>
-References: <107559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.6.1 -> 13.7.1
+Date: Fri, 25 Dec 2020 03:46:56 +0000
+Message-ID: <107558.r558747671@nixpkgs.nixlore.dev>
+In-Reply-To: <107558@nixpkgs.nixlore.dev>
+References: <107558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107559/commits/8e3fd023dd780f900c340dd751716a0624e303c9
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107558#pullrequestreview-558747671
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0fa804c1f9c1..a80ec598ea6a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8573,6 +8573,12 @@
-     githubId = 1040871;
-     name = "Mathis Antony";
-   };
-+  svrana = {
-+    email = "shaw@vranix.com";
-+    github = "svrana";
-+    githubId = 850665;
-+    name = "Shaw Vrana";
-+  };
-   svsdep = {
-     email = "svsdep@gmail.com";
-     github = "svsdep";
+I think you where using an older version of vgo2nix. Could you regenerate the files with the newest version?
