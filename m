@@ -1,23 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
-Date: Fri, 25 Dec 2020 20:35:32 +0000
-Message-ID: <107520.c751288817@nixpkgs.nixlore.dev>
-In-Reply-To: <107520@nixpkgs.nixlore.dev>
-References: <107520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpd: support passwords in separate files
+Date: Fri, 25 Dec 2020 20:53:29 +0000
+Message-ID: <107508.rc548910870@nixpkgs.nixlore.dev>
+In-Reply-To: <107508.rc548331944@nixpkgs.nixlore.dev>
+References: <107508@nixpkgs.nixlore.dev> <107508.rc548331944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520#issuecomment-751288817
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107508#discussion_r548910870
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How can this be documented so that people know about its existence? (maybe update the PR template?)
-> 
-> I don't think that this needs to be documented on the PR template or anywhere else really, it's a committers only tool.
-> 
-> > I'm not sure that it would work for third-party contributors.
-> 
-> I don't understand what you mean?
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -152,6 +162,37 @@ in {
+> [...]
+> +        default = [];
+> +        example = [
+> +          {passwordFile = "/var/lib/secrets/mpd_readonly_password"; permissions = [ "read" ];}
+> +          {passwordFile = "/var/lib/secrets/mpd_admin_password"; permissions = ["read" "add" "control" "admin"];}
+> +        ];
+> +      };
+> +
+>        credentialsFile = mkOption {
 
-I think only maintainers needs to be aware of this as they demand branch switches most of the time. I think we had something in the nixpkgs manual for rebasing.
+Since the option has not made it to a stable release yet, maybe we can just completely remove it? Otherwise your suggestion of using `mkRemoveOptionModule` also looks good to me.
