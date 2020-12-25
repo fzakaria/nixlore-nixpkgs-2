@@ -1,34 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: disable kerberos support on armv6l
-Date: Fri, 25 Dec 2020 13:57:57 +0000
-Message-ID: <107576.patch.aca4ecaee606@nixpkgs.nixlore.dev>
-In-Reply-To: <107576@nixpkgs.nixlore.dev>
-References: <107576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stochas: init at 1.3.4
+Date: Fri, 25 Dec 2020 14:25:56 +0000
+Message-ID: <107577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107576/commits/aca4ecaee6068a4f4553b5b18bbded7e92d64f9c
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107577
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build of `pkgsCross.raspberryPi.openssh`.
+###### Motivation for this change
 
-Apparently, the kerberos stuff doesn't work on armv6l.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/openssh/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index c9e75f39e9b8..6ff0c82441a2 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -9,7 +9,7 @@
- , autoreconfHook
- , etcDir ? null
- , hpnSupport ? false
--, withKerberos ? true
-+, withKerberos ? (stdenv.hostPlatform.system != "armv6l-linux")
- , withGssapiPatches ? false
- , kerberos
- , libfido2
+GitHub: https://github.com/NixOS/nixpkgs/pull/107577
+base-commit: 74826cd912379e788b448d634d7aad6166c916a7
