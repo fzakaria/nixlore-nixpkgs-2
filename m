@@ -1,17 +1,19 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS broke for most programs after recent update on the nixos-unstable channel
-Date: Fri, 25 Dec 2020 02:59:48 +0000
-Message-ID: <107537.c751155749@nixpkgs.nixlore.dev>
-In-Reply-To: <107537@nixpkgs.nixlore.dev>
-References: <107537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: 0.6.0 -> 0.7.1
+Date: Fri, 25 Dec 2020 03:09:30 +0000
+Message-ID: <107535.c751157205@nixpkgs.nixlore.dev>
+In-Reply-To: <107535@nixpkgs.nixlore.dev>
+References: <107535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107537#issuecomment-751155749
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107535#issuecomment-751157205
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli that worked! (though I have to manually edit the service file since automatic GC kicked in and I cannot rebuild my system:facepalm:)
+Result of `nixpkgs-review pr 107535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also, I feel like there should be a basic network connectivity test to prevent bugs like this from being merged into the unstable channel.
+  1 package built:
+
+- zig
