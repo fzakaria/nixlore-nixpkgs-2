@@ -1,42 +1,30 @@
 From: "Nicolas Martin" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glow: 1.2.1 -> 1.3.0
-Date: Fri, 25 Dec 2020 13:37:47 +0000
-Message-ID: <107574.patch.6f400cf29006@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glow: add changelog meta-attribute
+Date: Fri, 25 Dec 2020 13:37:48 +0000
+Message-ID: <107574.patch.ff42b4ae551d@nixpkgs.nixlore.dev>
 In-Reply-To: <107574@nixpkgs.nixlore.dev>
 References: <107574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107574/commits/6f400cf29006e204c4b737b6c45b42e32f9de42c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107574/commits/ff42b4ae551db026bf9410f8a3fe55bfb5cfcdff
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/glow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/glow/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/editors/glow/default.nix b/pkgs/applications/editors/glow/default.nix
-index d941c85e2c6f..462127d0a790 100644
+index 462127d0a790..06013b50d63b 100644
 --- a/pkgs/applications/editors/glow/default.nix
 +++ b/pkgs/applications/editors/glow/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "glow";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "glow";
-     rev = "v${version}";
--    sha256 = "1jf9d8zwhvg9pc5g29lwz2r0lc59h1smwb5mjswxlvljpgbj7jwh";
-+    sha256 = "1y5cdqmyc2z2qk74l0r2c4mnw0jfibrf2ry7qcnmh96nhalq9m7j";
+@@ -20,6 +20,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Render markdown on the CLI, with pizzazz!";
+     homepage = "https://github.com/charmbracelet/glow";
++    changelog = "https://github.com/charmbracelet/glow/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ Br1ght0ne penguwin ];
    };
- 
--  vendorSha256 = "1p50qr7hbc8vyifa23z7xr43b4fpmwdzg7hqs503c124kpbpk45z";
-+  vendorSha256 = "11x6hshbqg1a39a1hwpfivgrhyk7ykw2aqylira3dqv039b1f639";
- 
-   doCheck = false;
- 
