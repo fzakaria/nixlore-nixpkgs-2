@@ -1,20 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inih: init at r52
-Date: Fri, 25 Dec 2020 21:58:36 +0000
-Message-ID: <107010.c751294265@nixpkgs.nixlore.dev>
-In-Reply-To: <107010@nixpkgs.nixlore.dev>
-References: <107010@nixpkgs.nixlore.dev>
+Date: Fri, 25 Dec 2020 22:01:22 +0000
+Message-ID: <107010.rc548915649@nixpkgs.nixlore.dev>
+In-Reply-To: <107010.rc545821943@nixpkgs.nixlore.dev>
+References: <107010@nixpkgs.nixlore.dev> <107010.rc545821943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107010#issuecomment-751294265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107010#discussion_r548915649
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Force pushed to make stuck ofborg try again.
+> diff --git a/pkgs/development/libraries/inih/default.nix b/pkgs/development/libraries/inih/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    "-Dwith_INIReader=true"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Simple .INI file parser in C, good for embedded systems";
+> +    homepage = "https://github.com/benhoyt/inih";
+> +    changelog = "https://github.com/benhoyt/inih/releases/tag/${version}";
+> +    license = licenses.bsd3;
 
-you can also do
-```
-@ofborg eval
-```
+Let me add myself as a maintainer.
