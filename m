@@ -1,32 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed: init at 12.0.1
-Date: Fri, 25 Dec 2020 21:06:12 +0000
-Message-ID: <107273.rc548911781@nixpkgs.nixlore.dev>
-In-Reply-To: <107273.patch.84c9c2ae5437@nixpkgs.nixlore.dev>
-References: <107273@nixpkgs.nixlore.dev> <107273.patch.84c9c2ae5437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
+Date: Fri, 25 Dec 2020 21:08:19 +0000
+Message-ID: <107512.rc548911986@nixpkgs.nixlore.dev>
+In-Reply-To: <107512.rc548747030@nixpkgs.nixlore.dev>
+References: <107512@nixpkgs.nixlore.dev> <107512.rc548747030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107273#discussion_r548911781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548911986
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xed/default.nix b/pkgs/development/libraries/xed/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
+> @@ -1,27 +1,37 @@
 > [...]
-> +  };
+>  
+> -  propagatedBuildInputs = [ ];
+> +  propagatedBuildInputs = with pythonPackages; [
+> +    configparser
+> +    future
+> +  ];
 > +
-> +  nativeBuildInputs = [ mbuild ];
-> +
-> +  buildPhase = ''
-> +    # this will build, test and install
-> +    patchShebangs mfile.py
-> +    ./mfile.py test --prefix $out
+> +  patches = [ ./fix-parenthesis.patch ];
 
-```suggestion
-    patchShebangs mfile.py
-
-    # this will build, test and install
-    ./mfile.py test --prefix $out
-```
+Either commit is fine for me.
