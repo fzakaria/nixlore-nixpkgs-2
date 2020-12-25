@@ -1,31 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-minimap: init at 0.4.3
-Date: Fri, 25 Dec 2020 12:45:51 +0000
-Message-ID: <107563.rc548868116@nixpkgs.nixlore.dev>
-In-Reply-To: <107563.patch.3fb1e542e793@nixpkgs.nixlore.dev>
-References: <107563@nixpkgs.nixlore.dev> <107563.patch.3fb1e542e793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: provide libidn2 for systemd-resolved
+Date: Fri, 25 Dec 2020 12:47:13 +0000
+Message-ID: <107572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107563#discussion_r548868116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107572
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/code-minimap/default.nix b/pkgs/tools/misc/code-minimap/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "03azqy4i15kfpd0gzjaw2di9xva4xdf95yb65b93z3y9y5wy4krc";
-> +  };
-> +
-> +  cargoSha256 = "1rxrdavj07i7qa5rf1i3aj7zdcp7c6lrg8yiy75r6lm4g98izzww";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A high performance code minimap render.";
+systemd started using dlopen() for some of their "optional"
+dependencies.
 
-```suggestion
-    description = "A high performance code minimap render";
-```
+Apparently, `libidn2` isn't so optional, and systemd-resolved doesn't
+work without libidn2 present, breaking DNS resolution.
 
-see https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes
+Fixes https://github.com/NixOS/nixpkgs/issues/107537
+
+Upstream bug: https://github.com/systemd/systemd/issues/18078
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107572
+base-commit: 6180ee52432fff9f1f54103673c56d3fbd245c02
