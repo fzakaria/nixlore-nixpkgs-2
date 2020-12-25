@@ -1,31 +1,59 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] QuickCheck: drop obsolete override for ghc-9.0.x
-Date: Fri, 25 Dec 2020 20:11:14 +0000
-Message-ID: <107593.patch.09caba2adf21@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] splitmix: drop obsolete override
+Date: Fri, 25 Dec 2020 20:11:15 +0000
+Message-ID: <107593.patch.0a069fb1ef5b@nixpkgs.nixlore.dev>
 In-Reply-To: <107593@nixpkgs.nixlore.dev>
 References: <107593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107593/commits/09caba2adf213828a58981a8591a0b37b802e87e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107593/commits/0a069fb1ef5b7c852da6362ed1a2b6e79ff4dc71
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 2.14.2 version is now the default.
+The 0.1.0.3 version is now the default.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix    | 3 ---
  pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-nix.nix       | 1 -
+ 3 files changed, 5 deletions(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index dc156f9bf20a..ea66efa0206a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -363,9 +363,6 @@ self: super: {
+   punycode = dontCheck super.punycode;
+   pwstore-cli = dontCheck super.pwstore-cli;
+   quantities = dontCheck super.quantities;
+-  QuickCheck_2_14_2 = super.QuickCheck_2_14_2.override( {
+-    splitmix = self.splitmix_0_1_0_3;
+-  });
+   redis-io = dontCheck super.redis-io;
+   rethinkdb = dontCheck super.rethinkdb;
+   Rlang-QQ = dontCheck super.Rlang-QQ;
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 0471ca1b7601..3e057f892148 100644
+index 3e057f892148..b6b4e8ab9a0b 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -93,7 +93,6 @@ self: super: {
-     url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/language-haskell-extract-0.2.4.patch";
-     sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
-   });
--  QuickCheck = super.QuickCheck_2_14_2;
-   regex-base = appendPatch (doJailbreak super.regex-base) (pkgs.fetchpatch {
-     url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/regex-base-0.94.0.0.patch";
-     sha256 = "0k5fglbl7nnhn8400c4cpnflxcbj9p3xi5prl9jfmszr31jwdy5d";
+@@ -70,7 +70,6 @@ self: super: {
+   resolv = doJailbreak super.resolv;
+   singleton-bool = doJailbreak super.singleton-bool;
+   split = doJailbreak super.split;
+-  splitmix = self.splitmix_0_1_0_3;
+   tar = doJailbreak super.tar;
+   time-compat = doJailbreak super.time-compat;
+   vector = doJailbreak (dontCheck super.vector);
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index edf463d360e3..9cc048125172 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -550,7 +550,6 @@ self: super: builtins.intersectAttrs super {
+ 
+   # Break infinite recursion cycle between QuickCheck and splitmix.
+   splitmix = dontCheck super.splitmix;
+-  splitmix_0_1_0_3 = dontCheck super.splitmix_0_1_0_3;
+ 
+   # Break infinite recursion cycle between tasty and clock.
+   clock = dontCheck super.clock;
