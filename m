@@ -1,28 +1,24 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
-Date: Fri, 25 Dec 2020 05:42:10 +0000
-Message-ID: <100141.c751177466@nixpkgs.nixlore.dev>
-In-Reply-To: <100141@nixpkgs.nixlore.dev>
-References: <100141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Fri, 25 Dec 2020 18:30:03 +0000
+Message-ID: <100057.c751279900@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-751177466
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-751279900
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> Thanks for providing the example `compileRestart` function. I found that in order to get it working, I had to add the following to my `environment.systemPackages`:
-> 
-> ```nix
-> (haskellPackages.ghcWithPackages (ps: with ps; [xmonad xmonad-contrib]))
-> ```
-> 
-> Is that expected? I ask because I didn't need to do this previously, and while I don't mind adding it, I'd like to better understand what changed.
+For anyone wondering: plasma on wayland is not quite stable on NixOS, screenshots can't be taken because of `X-KDE-DBUS-Restricted-Interfaces` attribute absence, and plasmashell has some bugs (Task manager shows no apps) because of missing `X-KDE-Wayland-Interfaces`
 
-Yes that's actually expected (probably should've added that to the docs as well).
+Kwin even can't find desktop files for anything, because of wrappers?
+```
+KWIN_UTILS: Could not find the desktop file for "/nix/store/v24qakxc15pnj60i7ydqzsd9svdjdjp6-plasma-workspace-5.20.4/bin/.plasmashell-wrapped"
+KWIN_UTILS: Could not find the desktop file for "/nix/store/0kbrkb257806lgx5q46gw59scgd2vhqm-yakuake/bin/.yakuake-wrapped"
+KWIN_UTILS: Could not find the desktop file for "/nix/store/rabb2qzn14fvq4ksvd063fwcj6d9hwq8-spectacle/bin/.spectacle-wrapped"
+```
 
-The `vanilla xmonad` has a [wrapper](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/window-managers/xmonad/wrapper.nix), that puts `ghc` in place. Now prior to this pr, the running `xmonad with config` used to exec the `xmonad` from `PATH` (i.e. the vanilla one), which then in turn did the recompilation and executed the newly compiled binary. So the compiling was done by the vanilla version, which had knowledge of `ghc` and friends due to the wrapper.
-
-Now in your setup the `xmonad with config` does not do the double exec but rather does the recompilation step directly, so it will not know about `ghc`, unless you put it in `PATH`.
+See #107595
