@@ -1,31 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: add passthru.tests
-Date: Sat, 26 Dec 2020 02:51:32 +0000
-Message-ID: <107607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: add passthru.tests
+Date: Sat, 26 Dec 2020 02:51:33 +0000
+Message-ID: <107607.patch.eeeb3dc7d0cc@nixpkgs.nixlore.dev>
+In-Reply-To: <107607@nixpkgs.nixlore.dev>
+References: <107607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107607/commits/eeeb3dc7d0ccecdeb88227ab9a8a98f7b85d75bf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107607
-base-commit: 92bdf27e6287f2acf33f00bb07a1096ebd267e1f
+ .../networking/cluster/kubernetes/default.nix             | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index d4ec9cf5ef30..637d310487e7 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -7,6 +7,7 @@
+ , makeWrapper
+ , rsync
+ , installShellFiles
++, nixosTests
+ 
+ , components ? [
+     "cmd/kubelet"
+@@ -81,6 +82,13 @@ stdenv.mkDerivation rec {
+     find $out/bin $pause/bin -type f -exec remove-references-to -t ${go} '{}' +
+   '';
+ 
++  passthru.tests = with nixosTests.kubernetes; {
++    dns-multinode = dns.multinode;
++    dns-singlenode = dns.singlenode;
++    rbac-multinode = rbac.multinode;
++    rbac-singlenode = rbac.singlenode;
++  };
++
+   meta = with lib; {
+     description = "Production-Grade Container Scheduling and Management";
+     license = licenses.asl20;
