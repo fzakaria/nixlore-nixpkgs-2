@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: fix runtime error and bump to 2020.1225.0
-Date: Fri, 25 Dec 2020 22:37:40 +0000
-Message-ID: <106377.c751296616@nixpkgs.nixlore.dev>
-In-Reply-To: <106377@nixpkgs.nixlore.dev>
-References: <106377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwig-studio3: 3.2.8 -> 3.3
+Date: Sat, 26 Dec 2020 13:54:50 +0000
+Message-ID: <106460.c751357818@nixpkgs.nixlore.dev>
+In-Reply-To: <106460@nixpkgs.nixlore.dev>
+References: <106460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106377#issuecomment-751296616
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106460#issuecomment-751357818
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can we have this merged :thinking: ?
+The problem was not static linking, but patchelf corrupting the ELF file. Fixed in #107630.
