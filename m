@@ -1,22 +1,36 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
-Date: Sat, 26 Dec 2020 01:53:45 +0000
-Message-ID: <107599.c751308570@nixpkgs.nixlore.dev>
-In-Reply-To: <107599@nixpkgs.nixlore.dev>
-References: <107599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: fix cross-compilation
+Date: Sat, 26 Dec 2020 01:53:54 +0000
+Message-ID: <107606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599#issuecomment-751308570
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107606
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I at least tried forcing ovftool to use OpenSSL 1.1 and testing by signing a .ova file. It seems to _specifically_ want to use 1.0.2 rather than 1.1. I can sign an OVA if it depends on OpenSSL 1.0.2, but bait-and-switch to 1.1 makes ovftool crash.
+###### Motivation for this change
 
-strace shows it looking for 1.0.2 - since our OpenSSL 1.0.2 is named 1.0.0, symlinking that into lib seemed to satisfy it. But lying it to it and symlinking 1.1 as 1.0.2 makes it look elsewhere and eventually give up/abort.
+krb5-config from the host platform needs to be added to `PATH` so it can be run during build. This works because `krb5-config` is a platform independent shell-script. Before #100906, `krb5-config` was not used, so we didn't run into this problem.
 
-This gives us a couple options if we don't want to add new dependencies on insecure libraries:
+cc @KAction @nh2
+cc @Ericson2314 Is this the best way of solving this problem?
 
-- Use VMWare's OpenSSL. VMWare bundles an OpenSSL 1.0.2 .so with ovftool, but I deliberately didn't copy it into $out because we can provide one ourselves. It seemed better to warn users of using an old OpenSSL version by forcing them to use NIXPKGS_ALLOW_INSECURE or similar.
-- Maybe try [openssl-compat](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes#Downloads)? Do we have any other packages that need to do this?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107606
+base-commit: 117ea111df0dd61770169c41cd128b7ea22c684a
