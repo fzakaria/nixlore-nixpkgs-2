@@ -1,23 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: fix cross-compilation with CGO_ENABLED=1
-Date: Fri, 25 Dec 2020 23:51:54 +0000
-Message-ID: <107553.rc548923369@nixpkgs.nixlore.dev>
-In-Reply-To: <107553.patch.3c8981ee8bc1@nixpkgs.nixlore.dev>
-References: <107553@nixpkgs.nixlore.dev> <107553.patch.3c8981ee8bc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
+Date: Sat, 26 Dec 2020 00:00:53 +0000
+Message-ID: <107512.rc548923979@nixpkgs.nixlore.dev>
+In-Reply-To: <107512.patch.563ce8741238@nixpkgs.nixlore.dev>
+References: <107512@nixpkgs.nixlore.dev> <107512.patch.563ce8741238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107553#discussion_r548923369
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548923979
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -145,7 +145,7 @@ let
->  
->      buildPhase = args.buildPhase or ''
->        runHook preBuild
-> -
-> +    '' + ''
+> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
+> @@ -1,27 +1,42 @@
+> [...]
+> -  propagatedBuildInputs = [ ];
+> +  propagatedBuildInputs = with pythonPackages; [
+> +    configparser
+> +    future
+> +  ];
+> +
+> +  # https://github.com/lpechacek/cpuset/pull/36
+> +  patches = fetchpatch {
 
-Is this intentional?
+isn't `patches` usually a list?
