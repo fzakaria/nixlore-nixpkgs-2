@@ -1,31 +1,29 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fix vtk alias in python-packages.nix
-Date: Sat, 26 Dec 2020 10:38:11 +0000
-Message-ID: <107617.patch.eb94333412c1@nixpkgs.nixlore.dev>
-In-Reply-To: <107617@nixpkgs.nixlore.dev>
-References: <107617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vtk: clean up / reduce code repetition
+Date: Sat, 26 Dec 2020 10:44:37 +0000
+Message-ID: <107617.rc548969774@nixpkgs.nixlore.dev>
+In-Reply-To: <107617.patch.4b59bae7a456@nixpkgs.nixlore.dev>
+References: <107617@nixpkgs.nixlore.dev> <107617.patch.4b59bae7a456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107617/commits/eb94333412c1f271868f7a7b24dd88a90f89905c
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107617#discussion_r548969774
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +, Cocoa, CoreServices, DiskArbitration, IOKit, CFNetwork, Security, GLUT, OpenGL
+> +, ApplicationServices, CoreText, IOSurface, ImageIO, xpc, libobjc
+> +}:
+> +
+> +let
+> +  inherit (lib) optionalString optionals optional;
+> +
+> +  pythonMajor = if pythonInterpreter.isPy3 then "3" else if pythonInterpreter.isPy2 then "2" else throw "vtk: vtk only supports python 2.x and 3.x";
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 70e9aad6cbb0..71c53e238f7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7746,7 +7746,7 @@ in {
- 
-   vsts-cd-manager = callPackage ../development/python-modules/vsts-cd-manager { };
- 
--  vtk = vtk_7;
-+  vtk = self.vtk_7;
-   vtk_7 = toPythonModule (pkgs.vtk_7.override {
-     pythonInterpreter = python;
-     enablePython = true;
+```
+pythonMajor = lib.strings.substring 0 1 pythonInterpreter.pythonVersion;
+```
