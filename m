@@ -1,19 +1,28 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
-Date: Sat, 26 Dec 2020 17:30:30 +0000
-Message-ID: <98915.c751377643@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2020 19:20:33 +0000
+Message-ID: <98915.c751387547@nixpkgs.nixlore.dev>
 In-Reply-To: <98915@nixpkgs.nixlore.dev>
 References: <98915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-751377643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-751387547
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this fixes https://github.com/NixOS/nixpkgs/issues/107578.
+I pushed the cherry-pick to `cpython-headers-cross`.
 
-I cherry-picked this on top of currently master locally and will run some more tests.
+~~This reproducibly breaks the test of `libuv` (on x86_64-linux), which is a dependency of cmake:~~
 
-@FRidh is this pushed somewhere to a jobset?
+```
+not ok 72 - fs_fstat
+# exit code 134
+# Output from process `fs_fstat`:
+# Assertion failed in test/test-fs.c on line 1389: s->st_dev == (uint64_t) t.st_dev
+```
+
+`pkgs.pkgsCross.raspberryPi.libuv` builds, however.
+
+Edit: Ouch, ignore that. Apparently, this seems to be have been a bitflip.
