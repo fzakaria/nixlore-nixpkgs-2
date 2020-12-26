@@ -1,89 +1,180 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] aws-sdk-cpp: 1.7.90 -> 1.8.113
-Date: Sat, 26 Dec 2020 11:46:10 +0000
-Message-ID: <107623.patch.ff3f5bb60c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nix: update aws-sdk-cpp TransferManager ContentEncoding patch for 1.8.113
+Date: Sat, 26 Dec 2020 11:46:11 +0000
+Message-ID: <107623.patch.4cb0e9e1c48e@nixpkgs.nixlore.dev>
 In-Reply-To: <107623@nixpkgs.nixlore.dev>
 References: <107623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623/commits/ff3f5bb60c7f27c45832ae73eeacce931f77b625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623/commits/4cb0e9e1c48e30b3c566384872fd502effb933fc
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/aws-sdk-cpp/cmake-dirs.patch       | 10 ----------
- .../libraries/aws-sdk-cpp/default.nix            | 16 ++++++----------
- 2 files changed, 6 insertions(+), 20 deletions(-)
+ ...-cpp-TransferManager-ContentEncoding.patch | 127 ++++++++++++++++++
+ pkgs/tools/package-management/nix/default.nix |   9 +-
+ 2 files changed, 131 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/tools/package-management/nix/aws-sdk-cpp-TransferManager-ContentEncoding.patch
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/cmake-dirs.patch b/pkgs/development/libraries/aws-sdk-cpp/cmake-dirs.patch
-index 6e4cad9e73cf..b2f12e77025c 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/cmake-dirs.patch
-+++ b/pkgs/development/libraries/aws-sdk-cpp/cmake-dirs.patch
-@@ -1,15 +1,5 @@
--diff --git a/cmake/AWSSDKConfig.cmake b/cmake/AWSSDKConfig.cmake
--index e87252123e..5457bd5910 100644
- --- a/cmake/AWSSDKConfig.cmake
- +++ b/cmake/AWSSDKConfig.cmake
--@@ -82,6 +82,7 @@ if (AWSSDK_ROOT_DIR)
--             )
-- else()
--     find_file(AWSSDK_CORE_HEADER_FILE Aws.h
--+        "/${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
--         "/usr/${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
--         "/usr/local/${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
--         "C:/Progra~1/AWSSDK/${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
- @@ -97,14 +98,18 @@ if (NOT AWSSDK_CORE_HEADER_FILE)
-      message(FATAL_ERROR "AWS SDK for C++ is missing, please install it first")
-  endif()
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 94827743bf3d..fc3f7896dbee 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, fetchFromGitHub, cmake, curl, openssl, zlib, fetchpatch
--, aws-c-common, aws-c-event-stream, aws-checksums
-+{ lib, stdenv, fetchFromGitHub, cmake, curl, openssl, s2n, zlib
-+, aws-c-cal, aws-c-common, aws-c-event-stream, aws-c-io, aws-checksums
- , CoreAudio, AudioToolbox
- , # Allow building a limited set of APIs, e.g. ["s3" "ec2"].
-   apis ? ["*"]
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/tools/package-management/nix/aws-sdk-cpp-TransferManager-ContentEncoding.patch b/pkgs/tools/package-management/nix/aws-sdk-cpp-TransferManager-ContentEncoding.patch
+new file mode 100644
+index 000000000000..59cc305a60bc
+--- /dev/null
++++ b/pkgs/tools/package-management/nix/aws-sdk-cpp-TransferManager-ContentEncoding.patch
+@@ -0,0 +1,127 @@
++From 7d58e303159b2fb343af9a1ec4512238efa147c7 Mon Sep 17 00:00:00 2001
++From: Eelco Dolstra <edolstra@gmail.com>
++Date: Mon, 6 Aug 2018 17:15:04 +0200
++Subject: [PATCH] TransferManager: Allow setting a content-encoding for S3 uploads
++
++--- a/aws-cpp-sdk-transfer/include/aws/transfer/TransferHandle.h
+++++ b/aws-cpp-sdk-transfer/include/aws/transfer/TransferHandle.h
++@@ -297,6 +297,14 @@ namespace Aws
++              * Content type of the object being transferred
++              */
++             inline void SetContentType(const Aws::String& value) { std::lock_guard<std::mutex> locker(m_getterSetterLock); m_contentType = value; }
+++            /**
+++             * Content encoding of the object being transferred
+++             */
+++            inline const Aws::String GetContentEncoding() const { std::lock_guard<std::mutex> locker(m_getterSetterLock); return m_contentEncoding; }
+++            /**
+++             * Content type of the object being transferred
+++             */
+++            inline void SetContentEncoding(const Aws::String& value) { std::lock_guard<std::mutex> locker(m_getterSetterLock); m_contentEncoding = value; }
++             /**
++              * In case of an upload, this is the metadata that was placed on the object when it was uploaded.
++              * In the case of a download, this is the object metadata from the GetObject operation.
++@@ -383,6 +391,7 @@ namespace Aws
++             Aws::String m_key;
++             Aws::String m_fileName;
++             Aws::String m_contentType;
+++            Aws::String m_contentEncoding;
++             Aws::String m_versionId;
++             Aws::Map<Aws::String, Aws::String> m_metadata;
++             TransferStatus m_status;
++--- a/aws-cpp-sdk-transfer/include/aws/transfer/TransferManager.h
+++++ b/aws-cpp-sdk-transfer/include/aws/transfer/TransferManager.h
++@@ -154,7 +154,8 @@ namespace Aws
++                                                        const Aws::String& keyName,
++                                                        const Aws::String& contentType, 
++                                                        const Aws::Map<Aws::String, Aws::String>& metadata,
++-                                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr);
+++                                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+++                                                       const Aws::String& contentEncoding = "");
++ 
++             /**
++              * Downloads the contents of bucketName/keyName in S3 to the file specified by writeToFile. This will perform a GetObject operation.
++@@ -246,7 +247,8 @@ namespace Aws
++                                                                    const Aws::Map<Aws::String,
++                                                                    Aws::String>& metadata,
++                                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context,
++-                                                                   const Aws::String& fileName = "");
+++                                                                   const Aws::String& fileName = "",
+++                                                                   const Aws::String& contentEncoding = "");
++ 
++             /**
++              * Submits the actual task to task schecduler
++@@ -262,7 +264,8 @@ namespace Aws
++                                                          const Aws::String& keyName,
++                                                          const Aws::String& contentType,
++                                                          const Aws::Map<Aws::String, Aws::String>& metadata,
++-                                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context);
+++                                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context,
+++                                                         const Aws::String& contentEncoding);
++ 
++             /**
++              * Uploads the contents of file, to bucketName/keyName in S3. contentType and metadata will be added to the object. If the object is larger than the configured bufferSize,
++--- a/aws-cpp-sdk-transfer/source/transfer/TransferManager.cpp
+++++ b/aws-cpp-sdk-transfer/source/transfer/TransferManager.cpp
++@@ -87,9 +87,10 @@ namespace Aws
++                                                                     const Aws::String& bucketName,
++                                                                     const Aws::String& keyName, const Aws::String& contentType,
++                                                                     const Aws::Map<Aws::String, Aws::String>& metadata,
++-                                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context)
+++                                                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context,
+++                                                                    const Aws::String& contentEncoding)
++         {
++-            return this->DoUploadFile(fileStream, bucketName, keyName, contentType, metadata, context);
+++            return this->DoUploadFile(fileStream, bucketName, keyName, contentType, metadata, context, contentEncoding);
++         }
++ 
++         std::shared_ptr<TransferHandle> TransferManager::DownloadFile(const Aws::String& bucketName,
++@@ -286,6 +287,9 @@ namespace Aws
++                 createMultipartRequest.WithKey(handle->GetKey());
++                 createMultipartRequest.WithMetadata(handle->GetMetadata());
++ 
+++                if (handle->GetContentEncoding() != "")
+++                    createMultipartRequest.WithContentEncoding(handle->GetContentEncoding());
+++
++                 auto createMultipartResponse = m_transferConfig.s3Client->CreateMultipartUpload(createMultipartRequest);
++                 if (createMultipartResponse.IsSuccess())
++                 {
++@@ -441,6 +445,9 @@ namespace Aws
++ 
++             putObjectRequest.SetContentType(handle->GetContentType());
++ 
+++            if (handle->GetContentEncoding() != "")
+++                putObjectRequest.SetContentEncoding(handle->GetContentEncoding());
+++
++             auto buffer = m_bufferManager.Acquire();
++ 
++             auto lengthToWrite = (std::min)(m_transferConfig.bufferSize, handle->GetBytesTotalSize());
++@@ -1140,12 +1147,15 @@ namespace Aws
++                                                                                 const Aws::String& contentType,
++                                                                                 const Aws::Map<Aws::String, Aws::String>& metadata,
++                                                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context,
++-                                                                                const Aws::String& fileName)
+++                                                                                const Aws::String& fileName,
+++                                                                                const Aws::String& contentEncoding)
++         {
++             auto handle = Aws::MakeShared<TransferHandle>(CLASS_TAG, bucketName, keyName, 0, fileName);
++             handle->SetContentType(contentType);
++             handle->SetMetadata(metadata);
++             handle->SetContext(context);
+++            if (contentEncoding != "")
+++                handle->SetContentEncoding(contentEncoding);
++ 
++             if (!fileStream->good())
++             {
++@@ -1213,9 +1223,10 @@ namespace Aws
++                                                                       const Aws::String& keyName,
++                                                                       const Aws::String& contentType,
++                                                                       const Aws::Map<Aws::String, Aws::String>& metadata,
++-                                                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context)
+++                                                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context,
+++                                                                      const Aws::String& contentEncoding)
++         {
++-            auto handle = CreateUploadFileHandle(fileStream.get(), bucketName, keyName, contentType, metadata, context);
+++            auto handle = CreateUploadFileHandle(fileStream.get(), bucketName, keyName, contentType, metadata, context, "", contentEncoding);
++             return SubmitUpload(handle, fileStream);
++         }
++ 
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 868be79c1a49..9e9f667732b8 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -8,7 +8,7 @@
+ let
  
- stdenv.mkDerivation rec {
-   pname = "aws-sdk-cpp";
--  version = "1.7.90";
-+  version = "1.8.113";
+ common =
+-  { lib, stdenv, fetchpatch, perl, curl, bzip2, sqlite, openssl ? null, xz
++  { lib, stdenv, perl, curl, bzip2, sqlite, openssl ? null, xz
+   , bash, coreutils, gzip, gnutar
+   , pkgconfig, boehmgc, perlPackages, libsodium, brotli, boost, editline, nlohmann_json
+   , autoreconfHook, autoconf-archive, bison, flex
+@@ -60,10 +60,9 @@ common =
+               apis = ["s3" "transfer"];
+               customMemoryManagement = false;
+             }).overrideDerivation (args: {
+-              patches = args.patches or [] ++ [(fetchpatch {
+-                url = "https://github.com/edolstra/aws-sdk-cpp/commit/7d58e303159b2fb343af9a1ec4512238efa147c7.patch";
+-                sha256 = "103phn6kyvs1yc7fibyin3lgxz699qakhw671kl207484im55id1";
+-              })];
++              patches = args.patches or [] ++ [
++                ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
++              ];
+             }));
  
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-sdk-cpp";
-     rev = version;
--    sha256 = "0zpqi612qmm0n53crxiisv0vdif43ymg13kafy6vv43j2wmh66ga";
-+    sha256 = "0y784cjrxgrin3ck5f2lk0riyy9kv928kcb9y0gzka65imgma48c";
-   };
- 
-   # FIXME: might be nice to put different APIs in different outputs
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake curl ];
- 
-   buildInputs = [
--    curl openssl zlib
--    aws-c-common aws-c-event-stream aws-checksums
-+    curl openssl s2n zlib
-+    aws-c-cal aws-c-common aws-c-event-stream aws-c-io aws-checksums
-   ] ++ lib.optionals (stdenv.isDarwin &&
-                         ((builtins.elem "text-to-speech" apis) ||
-                          (builtins.elem "*" apis)))
-@@ -59,10 +59,6 @@ stdenv.mkDerivation rec {
-   __darwinAllowLocalNetworking = true;
- 
-   patches = [
--    (fetchpatch {
--      url = "https://github.com/aws/aws-sdk-cpp/commit/42991ab549087c81cb630e5d3d2413e8a9cf8a97.patch";
--      sha256 = "0myq5cm3lvl5r56hg0sc0zyn1clbkd9ys0wr95ghw6bhwpvfv8gr";
--    })
-     ./cmake-dirs.patch
-   ];
- 
+       propagatedBuildInputs = [ boehmgc ];
