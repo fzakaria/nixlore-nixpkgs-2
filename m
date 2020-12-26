@@ -1,32 +1,41 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpy: unbreak on python3.9
-Date: Sat, 26 Dec 2020 18:17:22 +0000
-Message-ID: <107653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python39Packages.paramz: fix infinite loop on darwin
+Date: Sat, 26 Dec 2020 18:17:23 +0000
+Message-ID: <107653.patch.aaef07f51aab@nixpkgs.nixlore.dev>
+In-Reply-To: <107653@nixpkgs.nixlore.dev>
+References: <107653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107653/commits/aaef07f51aabd12a65a3f19633ad75e8fac6e324
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Gpy is currently not compiling on python3.9 (https://hydra.nixos.org/build/133670737)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107653
-base-commit: 69a194eafe04fbdab806ddb987880d8489604cbc
+ pkgs/development/python-modules/paramz/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/paramz/default.nix b/pkgs/development/python-modules/paramz/default.nix
+index 430d91a60ecc..63014647880d 100644
+--- a/pkgs/development/python-modules/paramz/default.nix
++++ b/pkgs/development/python-modules/paramz/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, numpy, scipy, six, decorator }:
++{ stdenv, buildPythonPackage, fetchPypi, numpy, scipy, six, decorator, nose }:
+ 
+ buildPythonPackage rec {
+   pname = "paramz";
+@@ -10,6 +10,12 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [ numpy scipy six decorator ];
++  checkInputs = [ nose ];
++
++  # Ran 113 tests in 3.082s
++  checkPhase = ''
++      nosetests -v paramz/tests
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Parameterization framework for parameterized model creation and handling";
