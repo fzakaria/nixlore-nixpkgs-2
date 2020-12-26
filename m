@@ -1,68 +1,69 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] s2n: init at 0.10.23
-Date: Sat, 26 Dec 2020 11:46:06 +0000
-Message-ID: <107623.patch.09fdc4553bb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] aws-c-cal: init at 0.4.5
+Date: Sat, 26 Dec 2020 11:46:07 +0000
+Message-ID: <107623.patch.6bb19efc8200@nixpkgs.nixlore.dev>
 In-Reply-To: <107623@nixpkgs.nixlore.dev>
 References: <107623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623/commits/09fdc4553bb894f3bef77bc3a1097fd38af94df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623/commits/6bb19efc8200623d6b085a1e23b0e0a0a3e5fb53
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/s2n/default.nix | 29 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/s2n/default.nix
+ .../libraries/aws-c-cal/default.nix           | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/aws-c-cal/default.nix
 
-diff --git a/pkgs/development/libraries/s2n/default.nix b/pkgs/development/libraries/s2n/default.nix
+diff --git a/pkgs/development/libraries/aws-c-cal/default.nix b/pkgs/development/libraries/aws-c-cal/default.nix
 new file mode 100644
-index 000000000000..3ec66ebf52d1
+index 000000000000..5a39e39390db
 --- /dev/null
-+++ b/pkgs/development/libraries/s2n/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, openssl }:
++++ b/pkgs/development/libraries/aws-c-cal/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, cmake, aws-c-common, openssl }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "s2n";
-+  version = "0.10.23";
++  pname = "aws-c-cal";
++  version = "0.4.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "awslabs";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "063wqpszhfcbxm7a7s6d6kinqd6b6dxij85lk9jjkrslg5fgqbki";
++    sha256 = "04acra1mnzw9q7jycs5966akfbgnx96hkrq90nq0dhw8pvarlyv6";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  propagatedBuildInputs = [ openssl ]; # s2n-config has find_dependency(LibCrypto).
++  buildInputs = [ aws-c-common openssl ];
 +
 +  cmakeFlags = [
 +    "-DBUILD_SHARED_LIBS=ON"
++    "-DCMAKE_MODULE_PATH=${aws-c-common}/lib/cmake"
 +  ];
 +
 +  meta = with lib; {
-+    description = "C99 implementation of the TLS/SSL protocols";
-+    homepage = "https://github.com/awslabs/s2n";
++    description = "AWS Crypto Abstraction Layer ";
++    homepage = "https://github.com/awslabs/aws-c-cal";
 +    license = licenses.asl20;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ orivej ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7cacc4b682b..1d0e35fba6d2 100644
+index 1d0e35fba6d2..7e3584296c65 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16150,6 +16150,8 @@ in
+@@ -12578,6 +12578,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) AudioUnit CoreServices;
+   };
  
-   graphite2 = callPackage ../development/libraries/silgraphite/graphite2.nix {};
- 
-+  s2n = callPackage ../development/libraries/s2n { };
++  aws-c-cal = callPackage ../development/libraries/aws-c-cal { };
 +
-   simavr = callPackage ../development/tools/simavr {
-     avrgcc = pkgsCross.avr.buildPackages.gcc;
-     avrlibc = pkgsCross.avr.libcCross;
+   aws-c-common = callPackage ../development/libraries/aws-c-common { };
+ 
+   aws-c-event-stream = callPackage ../development/libraries/aws-c-event-stream { };
