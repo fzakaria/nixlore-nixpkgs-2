@@ -1,45 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.django_contrib_comments: 1.9.2 -> 2.0.0
-Date: Sat, 26 Dec 2020 22:55:21 +0000
-Message-ID: <107673.patch.0b4e4bcb0557@nixpkgs.nixlore.dev>
-In-Reply-To: <107673@nixpkgs.nixlore.dev>
-References: <107673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pykka: 2.0.1 -> 2.0.3
+Date: Sat, 26 Dec 2020 22:55:24 +0000
+Message-ID: <107629.rc549039816@nixpkgs.nixlore.dev>
+In-Reply-To: <107629.patch.22a277f655d9@nixpkgs.nixlore.dev>
+References: <107629@nixpkgs.nixlore.dev> <107629.patch.22a277f655d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107673/commits/0b4e4bcb05574d993e3bf560d755f737b0bfc461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629#discussion_r549039816
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django_contrib_comments/default.nix     | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
+> @@ -1,27 +1,20 @@
+> [...]
+> -, fetchFromGitHub
+> -}:
+> +{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pytest-mock }:
+>  
+>  buildPythonPackage rec {
+> -  pname = "pykka";
+> -  version = "2.0.1";
+> +  pname = "Pykka";
 
-diff --git a/pkgs/development/python-modules/django_contrib_comments/default.nix b/pkgs/development/python-modules/django_contrib_comments/default.nix
-index 303d6d95a460..3f5371e397af 100644
---- a/pkgs/development/python-modules/django_contrib_comments/default.nix
-+++ b/pkgs/development/python-modules/django_contrib_comments/default.nix
-@@ -2,19 +2,18 @@
- , buildPythonPackage
- , fetchPypi
- , django
--, six
- }:
- 
- buildPythonPackage rec {
-   pname = "django-contrib-comments";
--  version = "1.9.2";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d1232bade3094de07dcc205fc833204384e71ba9d30caadcb5bb2882ce8e8d31";
-+    sha256 = "26350b2c353816570a74b7fb19c558ce00288625ac32886a5274f4f931c098f9";
-   };
- 
--  propagatedBuildInputs = [ django six ];
-+  propagatedBuildInputs = [ django ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/django/django-contrib-comments";
+Does this require a rename in all-packages?
