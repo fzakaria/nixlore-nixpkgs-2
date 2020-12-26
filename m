@@ -1,33 +1,36 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sympy: 1.6.2 -> 1.7.1
-Date: Sat, 26 Dec 2020 20:38:21 +0000
-Message-ID: <107663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sympy: 1.6.2 -> 1.7.1
+Date: Sat, 26 Dec 2020 20:38:22 +0000
+Message-ID: <107663.patch.0e3874c318ec@nixpkgs.nixlore.dev>
+In-Reply-To: <107663@nixpkgs.nixlore.dev>
+References: <107663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107663/commits/0e3874c318ec52385b7120d6fea2c7659993439d
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Required by Mathics (https://github.com/NixOS/nixpkgs/pull/107652).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107663
-base-commit: 02262c67cea7ce02ed003150ec80044c8fdc2b40
+ pkgs/development/python-modules/sympy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
+index 9c3353aa2e74..c935176e0d51 100644
+--- a/pkgs/development/python-modules/sympy/default.nix
++++ b/pkgs/development/python-modules/sympy/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sympy";
+-  version = "1.6.2";
++  version = "1.7.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cfadcc80506e4b793f5b088558ca1fcbeaec24cd6fc86f1fdccaa3ee1d48708";
++    sha256 = "sha256-o96SYel1Nbg7uGB7DaLH0DEmZQ+v6isniWV7Ipwkay4=";
+   };
+ 
+   checkInputs = [ glibcLocales ];
