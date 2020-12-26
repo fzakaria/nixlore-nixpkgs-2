@@ -1,35 +1,53 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.zarith:_1.10_=E2=86=92_1.11?=
-Date: Sat, 26 Dec 2020 11:09:59 +0000
-Message-ID: <107620.patch.187e69fbbffc@nixpkgs.nixlore.dev>
-In-Reply-To: <107620@nixpkgs.nixlore.dev>
-References: <107620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonata: 1.7b1 -> 1.7.0
+Date: Sat, 26 Dec 2020 11:23:35 +0000
+Message-ID: <107605.c751346319@nixpkgs.nixlore.dev>
+In-Reply-To: <107605@nixpkgs.nixlore.dev>
+References: <107605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107620/commits/187e69fbbffc1f14c48c5cd2031cdd296189aa43
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107605#issuecomment-751346319
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/zarith/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+1.7.0 (2020-12-25)
 
-diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
-index f9996eb6af62..175004c71bba 100644
---- a/pkgs/development/ocaml-modules/zarith/default.nix
-+++ b/pkgs/development/ocaml-modules/zarith/default.nix
-@@ -6,9 +6,9 @@
- let source =
-   if stdenv.lib.versionAtLeast ocaml.version "4.02"
-   then {
--    version = "1.10";
--    url = "https://github.com/ocaml/Zarith/archive/release-1.10.tar.gz";
--    sha256 = "1qxrl0v2mk9wghc1iix3n0vfz2jbg6k5wpn1z7p02m2sqskb0zhb";
-+    version = "1.11";
-+    url = "https://github.com/ocaml/Zarith/archive/release-1.11.tar.gz";
-+    sha256 = "111n33flg4aq5xp5jfksqm4yyz6mzxx9ps9a4yl0dz8h189az5pr";
-   } else {
-     version = "1.3";
-     url = "http://forge.ocamlcore.org/frs/download.php/1471/zarith-1.3.tgz";
+It's has been a beta since a long time, let's make it official :)
+
+Sonata now requires [python-mpd](https://github.com/Mic92/python-mpd2) >= 2.0.
+
+New features
+
+* Rewind to the begin of track when pressing the "Previous" button, if the song
+  has been read for more than 5 seconds (@supergln)
+  https://github.com/multani/sonata/pull/102
+* add "Shuffle by album"
+  https://github.com/multani/sonata/pull/59
+* repeat single song (Corentin Néau)
+  https://github.com/multani/sonata/pull/95
+
+
+Bug Fixes
+
+* fix refreshing profiles upon connections add/delete (Corentin Néau)
+  https://github.com/multani/sonata/pull/92
+* fix update of cover and text in fullscreen mode (Corentin Néau)
+  https://github.com/multani/sonata/pull/93
+* removed Gtk CSS warnings (Benjamin Debeerst)
+  https://github.com/multani/sonata/pull/97
+* mpd does not report volume when state is stopped
+  https://github.com/multani/sonata/pull/105
+* Compatibility fix with newer Python, GObject, python-mpd (Simon McVittie)
+  https://github.com/multani/sonata/pull/107
+  https://github.com/multani/sonata/pull/108
+  https://github.com/multani/sonata/pull/109
+  https://github.com/multani/sonata/pull/110
+  https://github.com/multani/sonata/pull/112
+* Add keywords to the .desktop file (Javi Merino)
+  https://github.com/multani/sonata/pull/111
+* Improve downloading lyrics from LyricsWiki
+  https://github.com/multani/sonata/pull/115
+  ```
