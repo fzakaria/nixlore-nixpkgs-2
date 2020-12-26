@@ -1,27 +1,15 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpd: support passwords in separate files
-Date: Sat, 26 Dec 2020 17:07:37 +0000
-Message-ID: <107508.rc549011612@nixpkgs.nixlore.dev>
-In-Reply-To: <107508.rc548331944@nixpkgs.nixlore.dev>
-References: <107508@nixpkgs.nixlore.dev> <107508.rc548331944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 14.0.2 -> 15.0.1
+Date: Sat, 26 Dec 2020 17:10:30 +0000
+Message-ID: <107547.c751375656@nixpkgs.nixlore.dev>
+In-Reply-To: <107547@nixpkgs.nixlore.dev>
+References: <107547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107508#discussion_r549011612
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107547#issuecomment-751375656
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -152,6 +162,37 @@ in {
-> [...]
-> +        default = [];
-> +        example = [
-> +          {passwordFile = "/var/lib/secrets/mpd_readonly_password"; permissions = [ "read" ];}
-> +          {passwordFile = "/var/lib/secrets/mpd_admin_password"; permissions = ["read" "add" "control" "admin"];}
-> +        ];
-> +      };
-> +
->        credentialsFile = mkOption {
-
-I've removed it.
+Just force-pushed a new commit that includes a patch for `jitsi-videobridge`.  `nixos/tests/jitsi-meet.nix` passes now.
