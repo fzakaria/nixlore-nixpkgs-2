@@ -1,18 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: disable module signing
-Date: Sat, 26 Dec 2020 12:27:58 +0000
-Message-ID: <107625.c751351310@nixpkgs.nixlore.dev>
-In-Reply-To: <107625@nixpkgs.nixlore.dev>
-References: <107625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jhead: list known vulnerabilities
+Date: Sat, 26 Dec 2020 12:33:11 +0000
+Message-ID: <107627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107625#issuecomment-751351310
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107627
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR breaks work the lockdown module:
-```
-boot.kernelParams = [ "lockdown=confidentiality" ];
-```
+###### Motivation for this change
+
+Jhead is having a few insecurities, label these.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107627
+base-commit: 1e40e796af18f0bd83ff4d98f1b39a2eaeca6b33
