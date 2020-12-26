@@ -1,17 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: take care of vendorSha256 in updater script
-Date: Sat, 26 Dec 2020 23:05:12 +0000
-Message-ID: <107670.r558895113@nixpkgs.nixlore.dev>
-In-Reply-To: <107670@nixpkgs.nixlore.dev>
-References: <107670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pykka: 2.0.1 -> 2.0.3
+Date: Sat, 26 Dec 2020 23:05:56 +0000
+Message-ID: <107629.c751405103@nixpkgs.nixlore.dev>
+In-Reply-To: <107629@nixpkgs.nixlore.dev>
+References: <107629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107670#pullrequestreview-558895113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629#issuecomment-751405103
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  14 packages built:
+
+- mopidy-iris
+- mopidy-local
+- mopidy-mopify
+- mopidy-mpd
+- mopidy-mpris
+- mopidy-musicbox-webclient
+- mopidy-somafm
+- mopidy-soundcloud
+- mopidy-spotify-tunigo
+- mopidy-tunein
+- mopidy-youtube
+- python37Packages.pykka
+- python38Packages.pykka
+- python39Packages.pykka
