@@ -1,30 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pykka: add marsam to maintainers
-Date: Sat, 26 Dec 2020 13:25:50 +0000
-Message-ID: <107629.patch.22a277f655d9@nixpkgs.nixlore.dev>
-In-Reply-To: <107629@nixpkgs.nixlore.dev>
-References: <107629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bitwig Studio : 3.2.8 -> 3.3.1
+Date: Sat, 26 Dec 2020 13:53:18 +0000
+Message-ID: <107630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629/commits/22a277f655d9342bf05852ed9ccd4a388844c26a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107630
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pykka/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
-index 020e946699d7..075b607c772e 100644
---- a/pkgs/development/python-modules/pykka/default.nix
-+++ b/pkgs/development/python-modules/pykka/default.nix
-@@ -15,6 +15,7 @@ buildPythonPackage rec {
-     homepage = "https://www.pykka.org/";
-     description = "A Python implementation of the actor model";
-     changelog = "https://github.com/jodal/pykka/blob/v${version}/docs/changes.rst";
-+    maintainers = [ maintainers.marsam ];
-     license = licenses.asl20;
-   };
- }
+- Version bump
+- Made bitwig-studio3.nix independant of bitwig-studio1.nix (allowed some clean up)
+- Manuel paching of binary files as autoPatchElf corrupts BitwigStudioEngine
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107630
+base-commit: 4c59687c01f2c7bcb27fcb2c0da8d482208fb4be
