@@ -1,12 +1,12 @@
 From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
-Date: Sat, 26 Dec 2020 20:38:29 +0000
-Message-ID: <107545.rc549029319@nixpkgs.nixlore.dev>
-In-Reply-To: <107545.rc548888268@nixpkgs.nixlore.dev>
-References: <107545@nixpkgs.nixlore.dev> <107545.rc548888268@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2020 20:39:28 +0000
+Message-ID: <107545.rc549029408@nixpkgs.nixlore.dev>
+In-Reply-To: <107545.rc548887729@nixpkgs.nixlore.dev>
+References: <107545@nixpkgs.nixlore.dev> <107545.rc548887729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r549029319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r549029408
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
 > @@ -0,0 +1,55 @@
 > [...]
-> +    for file in $AOT_FILES
-> +    do
-> +      mono --aot $file
-> +    done
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,opt/mission-planner}
+> +    longDescription = ''
+> +      Full-featured ground station application for the ArduPilot open source
+> +      autopilot project.  Lets you both flash, configure and control ArduPilot
+> +      Plane, Copter and Rover targets.
+> +    '';
+> +    homepage = http://www.gnu.org/software/hello/manual/;
+> +    license = licenses.gpl3Plus;
+> +    maintainers = [ maintainers.wucke13 ];
 
-Ah, thank you! Adjusted accordingly.
+Well then
