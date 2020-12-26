@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litecli: 1.4.1 -> 1.5.0
-Date: Sat, 26 Dec 2020 16:12:09 +0000
-Message-ID: <107631.merged.1608999129@nixpkgs.nixlore.dev>
-In-Reply-To: <107631@nixpkgs.nixlore.dev>
-References: <107631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] raspberrypi: update firmware, linux, tools to latest (~2020-12-01)
+Date: Sat, 26 Dec 2020 16:14:06 +0000
+Message-ID: <107637.r558881161@nixpkgs.nixlore.dev>
+In-Reply-To: <107637@nixpkgs.nixlore.dev>
+References: <107637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107631
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107637#pullrequestreview-558881161
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae7e558cd4b31f07520b7a7ceb77f84a5187d5ef.
+Approved.
+
+untested, changes look fine
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
