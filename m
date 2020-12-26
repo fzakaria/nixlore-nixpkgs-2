@@ -1,20 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 121.4 -> 122
-Date: Sat, 26 Dec 2020 22:03:04 +0000
-Message-ID: <107646.c751400526@nixpkgs.nixlore.dev>
-In-Reply-To: <107646@nixpkgs.nixlore.dev>
-References: <107646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpy: unbreak on python3.9
+Date: Sat, 26 Dec 2020 22:07:16 +0000
+Message-ID: <107653.rc549036234@nixpkgs.nixlore.dev>
+In-Reply-To: <107653.rc549035713@nixpkgs.nixlore.dev>
+References: <107653@nixpkgs.nixlore.dev> <107653.rc549035713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107646#issuecomment-751400526
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107653#discussion_r549036234
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107646` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/gpy/default.nix b/pkgs/development/python-modules/gpy/default.nix
+> @@ -19,6 +19,14 @@ buildPythonPackage rec {
+> [...]
+> +  # Force cython-generated .c files to be re-built since the included
+> +  # ones were built with an older version of cython that produces .c
+> +  # files which are incompatible with python3.9
+> +  preConfigure = ''
+> +    echo "[build_ext]" >> setup.cfg
+> +    echo "force=1" >> setup.cfg
+> +  '';
+> +
 
-  2 packages marked as broken and skipped:
-
-- mindustry
-- mindustry-server
+Just tried it -- apparently no. I do think another tactic that would work is just removing the generated .c files, which would force cython to re-translate them.
