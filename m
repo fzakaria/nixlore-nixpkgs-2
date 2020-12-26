@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_4.12.0~?= =?utf-8?q?=CE=B12_=E2=86=92_4.12.0~=CE=B13?=
-Date: Sat, 26 Dec 2020 07:12:50 +0000
-Message-ID: <107191.merged.1608966770@nixpkgs.nixlore.dev>
-In-Reply-To: <107191@nixpkgs.nixlore.dev>
-References: <107191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: provide a pre-made kernel signing key
+Date: Sat, 26 Dec 2020 07:27:16 +0000
+Message-ID: <107524.c751330044@nixpkgs.nixlore.dev>
+In-Reply-To: <107524@nixpkgs.nixlore.dev>
+References: <107524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107191
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107524#issuecomment-751330044
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d69a0a27ee9262805e6a7a605f00e654b75a28.
+By default, there is no security issue here. The kernels built by hydra would be just as ~~in~~secure as before.  
+The only potential security issue here exists for people who manually customise and build their own kernels with signature enforcement and rely on the ephermerality of the generated key.  
+As I said though, it is questionable whether we as upstream should have to worry about breaking such custom configs.
+
+Out of tree module loading should not have changed. I didn't check but logic dictates that, previously, you should not have been able to load OOT modules with signature enforcement because the key required by the kernel was generated during its build process and deleted by the nix-daemon afterwards.  
+It would theoretically be possible now actually because the key is known and could be passed to the OOT modules' derivations but since enabling signature enforcement wouldn't provide a security benefit anymore, I don't count that.
+
+I'll check if disabling module signatures completely is possible as that is indeed a cleaner solution, builds are running...
