@@ -1,27 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add lotide, hitide and service definitions for both
-Date: Sat, 26 Dec 2020 19:14:42 +0000
-Message-ID: <107505.rc549021789@nixpkgs.nixlore.dev>
-In-Reply-To: <107505.rc548538493@nixpkgs.nixlore.dev>
-References: <107505@nixpkgs.nixlore.dev> <107505.rc548538493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
+Date: Sat, 26 Dec 2020 19:41:21 +0000
+Message-ID: <107444.rc549024583@nixpkgs.nixlore.dev>
+In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
+References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#discussion_r549021789
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r549024583
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hitide.nix b/nixos/modules/services/web-apps/hitide.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +let
-> +  cfg = config.services.hitide;
-> +in
-> +{
-> +  options.services.hitide = {
-> +    enable = mkEnableOption "the hitide service";
+> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+> @@ -0,0 +1,32 @@
+> +#! /usr/bin/env nix-shell
+> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
 > +
-> +    package = mkOption {
+> +# This script is temporarily needed while we transition the manual to
+> +# CommonMark. It converts the .md files in the regular manual folder
+> +# into DocBook files in the from_md folder.
 
-After some more thinking, I guess you're right here.
+Let's do that discussion in https://github.com/NixOS/nixpkgs/issues/63513 I think.
