@@ -1,39 +1,27 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kermit: fix build
-Date: Sat, 26 Dec 2020 19:38:47 +0000
-Message-ID: <107658.patch.7bd7b5bea9bc@nixpkgs.nixlore.dev>
-In-Reply-To: <107658@nixpkgs.nixlore.dev>
-References: <107658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pykka: 2.0.1 -> 2.0.3
+Date: Sat, 26 Dec 2020 19:47:49 +0000
+Message-ID: <107629.rc549025128@nixpkgs.nixlore.dev>
+In-Reply-To: <107629.patch.22a277f655d9@nixpkgs.nixlore.dev>
+References: <107629@nixpkgs.nixlore.dev> <107629.patch.22a277f655d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107658/commits/7bd7b5bea9bc09f031cd516d5ea86bdf34596019
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629#discussion_r549025128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... by explicitly selecting the Linux code paths in the source.
----
- pkgs/tools/misc/kermit/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
+> @@ -1,27 +1,20 @@
+> [...]
+> -  meta = with stdenv.lib; {
+> -    homepage = "http://www.pykka.org";
+> +  meta = with lib; {
+> +    homepage = "https://www.pykka.org/";
+>      description = "A Python implementation of the actor model";
+> +    changelog = "https://github.com/jodal/pykka/blob/v${version}/docs/changes.rst";
+>      license = licenses.asl20;
+> -    maintainers = [];
 
-diff --git a/pkgs/tools/misc/kermit/default.nix b/pkgs/tools/misc/kermit/default.nix
-index f81d9b7266b6..ddb51adc6c93 100644
---- a/pkgs/tools/misc/kermit/default.nix
-+++ b/pkgs/tools/misc/kermit/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
-       -e 's@/usr/local@'"$out"@ makefile
-   '';
- 
--  buildPhase = "make -f makefile linux LNKFLAGS='-lcrypt -lresolv'";
-+  buildPhase = "make -f makefile linux KFLAGS='-D_IO_file_flags' LNKFLAGS='-lcrypt -lresolv'";
- 
-   installPhase = ''
-     mkdir -p $out/bin
-@@ -35,6 +35,5 @@ stdenv.mkDerivation {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ pSub ];
-     platforms = with platforms; linux;
--    broken = true;
-   };
- }
+We should probably add one maintainer here.
