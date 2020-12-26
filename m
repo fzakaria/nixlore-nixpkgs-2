@@ -1,40 +1,36 @@
 From: "Andreas" <hamburger1984@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] plasma-workspace: add dependencies
-Date: Sat, 26 Dec 2020 21:04:31 +0000
-Message-ID: <107666.patch.80ea242b51bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] qca2: 2.2.1 -> 2.3.1
+Date: Sat, 26 Dec 2020 21:04:32 +0000
+Message-ID: <107666.patch.29d6068ad032@nixpkgs.nixlore.dev>
 In-Reply-To: <107666@nixpkgs.nixlore.dev>
 References: <107666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666/commits/80ea242b51bb3974ac93d50e5f672c40b0de133d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666/commits/29d6068ad0328dbe133e0d9ce3f46745bbe2c600
 X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/plasma-workspace/default.nix | 4 ++--
+ pkgs/development/libraries/qca2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-index e1becaab95b6..151d0345c58a 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-@@ -4,7 +4,7 @@
-   extra-cmake-modules, kdoctools,
+diff --git a/pkgs/development/libraries/qca2/default.nix b/pkgs/development/libraries/qca2/default.nix
+index bb89d6926815..af85d9f1f3cd 100644
+--- a/pkgs/development/libraries/qca2/default.nix
++++ b/pkgs/development/libraries/qca2/default.nix
+@@ -2,11 +2,11 @@
  
-   coreutils, dbus, gnugrep, gnused, isocodes, libdbusmenu, libSM, libXcursor,
--  libXtst, libXft, pam, wayland, xmessage, xprop, xrdb, xsetroot,
-+  libXdmcp, libXtst, libXft, pam, wayland, xmessage, xprop, xrdb, xsetroot,
+ stdenv.mkDerivation rec {
+   pname = "qca";
+-  version = "2.2.1";
++  version = "2.3.1";
  
-   baloo, breeze-qt5, kactivities, kactivities-stats, kcmutils, kconfig, kcrash,
-   kdbusaddons, kdeclarative, kdelibs4support, kdesu, kglobalaccel, kidletime,
-@@ -25,7 +25,7 @@ mkDerivation {
+   src = fetchurl {
+     url = "http://download.kde.org/stable/qca/${version}/qca-${version}.tar.xz";
+-    sha256 = "00kv1vsrc8fp556hm8s6yw3240vx3l4067q6vfxrb3gdwgcd45np";
++    sha256 = "c13851109abefc4623370989fae3a745bf6b1acb3c2a13a8958539823e974e4b";
+   };
  
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    isocodes libdbusmenu libSM libXcursor libXtst libXft pam wayland
-+    isocodes libdbusmenu libSM libXcursor libXdmcp libXtst libXft pam wayland
- 
-     baloo kactivities kactivities-stats kcmutils kconfig kcrash kdbusaddons
-     kdeclarative kdelibs4support kdesu kglobalaccel kidletime kjsembed knewstuff
+   nativeBuildInputs = [ cmake pkgconfig ];
