@@ -1,27 +1,27 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
-Date: Sat, 26 Dec 2020 00:11:32 +0000
-Message-ID: <107512.rc548924657@nixpkgs.nixlore.dev>
-In-Reply-To: <107512.rc548923979@nixpkgs.nixlore.dev>
-References: <107512@nixpkgs.nixlore.dev> <107512.rc548923979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
+Date: Sat, 26 Dec 2020 00:19:03 +0000
+Message-ID: <107545.rc548925230@nixpkgs.nixlore.dev>
+In-Reply-To: <107545.rc548887729@nixpkgs.nixlore.dev>
+References: <107545@nixpkgs.nixlore.dev> <107545.rc548887729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548924657
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r548925230
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
-> @@ -1,27 +1,42 @@
+> diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> -  propagatedBuildInputs = [ ];
-> +  propagatedBuildInputs = with pythonPackages; [
-> +    configparser
-> +    future
-> +  ];
-> +
-> +  # https://github.com/lpechacek/cpuset/pull/36
-> +  patches = fetchpatch {
+> +    longDescription = ''
+> +      Full-featured ground station application for the ArduPilot open source
+> +      autopilot project.  Lets you both flash, configure and control ArduPilot
+> +      Plane, Copter and Rover targets.
+> +    '';
+> +    homepage = http://www.gnu.org/software/hello/manual/;
+> +    license = licenses.gpl3Plus;
+> +    maintainers = [ maintainers.wucke13 ];
 
-ah, ok then.
+Actually, I'd only do this if there'd be multiple maintainers. Are you in? :smile:
