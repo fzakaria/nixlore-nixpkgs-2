@@ -1,24 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
-Date: Sat, 26 Dec 2020 19:41:21 +0000
-Message-ID: <107444.rc549024583@nixpkgs.nixlore.dev>
-In-Reply-To: <107444.rc547892744@nixpkgs.nixlore.dev>
-References: <107444@nixpkgs.nixlore.dev> <107444.rc547892744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: 2.1.1 -> 2.1.2
+Date: Sat, 26 Dec 2020 20:12:29 +0000
+Message-ID: <107550.c751391829@nixpkgs.nixlore.dev>
+In-Reply-To: <107550@nixpkgs.nixlore.dev>
+References: <107550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r549024583
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107550#issuecomment-751391829
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
-> @@ -0,0 +1,32 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -I nixpkgs=channel:nixpkgs-unstable -i bash -p pandoc
-> +
-> +# This script is temporarily needed while we transition the manual to
-> +# CommonMark. It converts the .md files in the regular manual folder
-> +# into DocBook files in the from_md folder.
-
-Let's do that discussion in https://github.com/NixOS/nixpkgs/issues/63513 I think.
+@SuperSandro2000 thanks! Please, can you try to build nitime and nipype in Mac with the previous version of Pydicom? I think it'll not work because Pydicom wasn't building before.
