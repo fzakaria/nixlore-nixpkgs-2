@@ -1,45 +1,43 @@
 From: "Andreas" <hamburger1984@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/40] kio-extras: add dependency kactivities-stats
-Date: Sat, 26 Dec 2020 21:04:48 +0000
-Message-ID: <107666.patch.31bce18d58bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/40] kscreenlocker: add dependency libXdmcp
+Date: Sat, 26 Dec 2020 21:04:49 +0000
+Message-ID: <107666.patch.90aebf0cc2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <107666@nixpkgs.nixlore.dev>
 References: <107666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666/commits/31bce18d58bd537dd25af0faad6fa1c8f70b9016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666/commits/90aebf0cc2f14fcd4bcc4e0d8ee6180a6ba08aa2
 X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kio-extras.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/desktops/plasma-5/kscreenlocker.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-index 3135dd987118..84fcea221fed 100644
---- a/pkgs/applications/kde/kio-extras.nix
-+++ b/pkgs/applications/kde/kio-extras.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
+index ace14b385e6b..00fd8ba7fba6 100644
+--- a/pkgs/desktops/plasma-5/kscreenlocker.nix
++++ b/pkgs/desktops/plasma-5/kscreenlocker.nix
+@@ -1,9 +1,8 @@
  {
-   mkDerivation, lib, extra-cmake-modules, kdoctools, shared-mime-info,
--  exiv2, kactivities, karchive, kbookmarks, kconfig, kconfigwidgets,
-+  exiv2, kactivities, kactivities-stats, karchive, kbookmarks, kconfig, kconfigwidgets,
-   kcoreaddons, kdbusaddons, kdsoap, kguiaddons, kdnssd, kiconthemes, ki18n, kio,
-   khtml, kdelibs4support, kpty, syntax-highlighting, libmtp, libssh, libtirpc, openexr,
-   ilmbase, openslp, phonon, qtsvg, samba, solid, gperf, taglib
-@@ -14,10 +14,10 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools shared-mime-info ];
+   mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+-  kcmutils, kcrash, kdeclarative, kdelibs4support, kglobalaccel, kidletime,
+-  kwayland, libXcursor, pam, plasma-framework, qtbase, qtdeclarative, qtx11extras,
+-  wayland,
++  kcmutils, kcrash, kdeclarative, kdelibs4support, kglobalaccel, kidletime, kwayland,
++  libXcursor, libXdmcp, pam, plasma-framework, qtbase, qtdeclarative, qtx11extras, wayland,
+ }:
+ 
+ mkDerivation {
+@@ -12,7 +11,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
--    exiv2 kactivities karchive kbookmarks kconfig kconfigwidgets kcoreaddons
--    kdbusaddons kdsoap kguiaddons kdnssd kiconthemes ki18n kio khtml
--    kdelibs4support kpty syntax-highlighting libmtp libssh libtirpc openexr openslp
--    phonon qtsvg samba solid gperf taglib
-+    exiv2 kactivities kactivities-stats karchive kbookmarks kconfig kconfigwidgets
-+    kcoreaddons kdbusaddons kdsoap kguiaddons kdnssd kiconthemes ki18n kio
-+    khtml kdelibs4support kpty syntax-highlighting libmtp libssh libtirpc openexr
-+    openslp phonon qtsvg samba solid gperf taglib
+     kcmutils kcrash kdeclarative kdelibs4support kglobalaccel kidletime kwayland
+-    libXcursor pam plasma-framework qtdeclarative qtx11extras wayland
++    libXcursor libXdmcp pam plasma-framework qtdeclarative qtx11extras wayland
    ];
-   CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
+   outputs = [ "out" "dev" ];
  }
