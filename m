@@ -1,32 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bitwig Studio : 3.2.8 -> 3.3.1
-Date: Sat, 26 Dec 2020 16:26:30 +0000
-Message-ID: <107630.rc549008333@nixpkgs.nixlore.dev>
-In-Reply-To: <107630.patch.0863300f1739@nixpkgs.nixlore.dev>
-References: <107630@nixpkgs.nixlore.dev> <107630.patch.0863300f1739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: disable module signing
+Date: Sat, 26 Dec 2020 16:27:45 +0000
+Message-ID: <107625.c751371756@nixpkgs.nixlore.dev>
+In-Reply-To: <107625@nixpkgs.nixlore.dev>
+References: <107625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107630#discussion_r549008333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107625#issuecomment-751371756
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-> @@ -1,23 +1,74 @@
-> [...]
-> -    ${oldAttrs.installPhase}
-> +    mkdir -p $out
-> +    cp -r opt/bitwig-studio $out/libexec
-> +
-> +    mkdir -p $out/bin
-> +    ln -s $out/libexec/bitwig-studio $out/bin/bitwig-studio
-> +
-> +    cp -r usr/share $out/share
-
-```suggestion
-    cp -r opt/bitwig-studio $out/libexec
-    ln -s $out/libexec/bitwig-studio $out/bin/bitwig-studio
-    cp -r usr/share $out/share
-
-```
+I thought lockdown does enforce signatures? [This](https://man7.org/linux/man-pages/man7/kernel_lockdown.7.html) says that, at least.
