@@ -1,31 +1,39 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aiomysql: unbreak build
-Date: Sat, 26 Dec 2020 19:28:55 +0000
-Message-ID: <107656.patch.fde0f4ba42ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aiomysql: unbreak build
+Date: Sat, 26 Dec 2020 19:31:15 +0000
+Message-ID: <107656.c751388508@nixpkgs.nixlore.dev>
 In-Reply-To: <107656@nixpkgs.nixlore.dev>
 References: <107656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107656/commits/fde0f4ba42add41fae2430e13c8cbcb350dd6485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107656#issuecomment-751388508
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiomysql/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 107656` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
-index 4de8eaba3d8f..803f642406c8 100644
---- a/pkgs/development/python-modules/aiomysql/default.nix
-+++ b/pkgs/development/python-modules/aiomysql/default.nix
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "PyMySQL>=0.9,<=0.9.2" "PyMySQL"
-+      --replace "PyMySQL>=0.9,<=0.9.3" "PyMySQL"
-   '';
- 
-   checkPhase = ''
+  4 packages marked as broken and skipped:
+
+- python39Packages.databases
+- python39Packages.fastapi
+- python39Packages.orm
+- python39Packages.starlette
+
+  3 packages failed to build:
+
+- python37Packages.fastapi
+- python38Packages.fastapi
+- python38Packages.orm
+
+  8 packages built:
+
+- python37Packages.aiomysql
+- python37Packages.databases
+- python37Packages.orm
+- python37Packages.starlette
+- python38Packages.aiomysql
+- python38Packages.databases
+- python38Packages.starlette
+- python39Packages.aiomysql
