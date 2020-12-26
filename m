@@ -1,16 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: disable module signing
-Date: Sat, 26 Dec 2020 12:16:31 +0000
-Message-ID: <107625.c751350466@nixpkgs.nixlore.dev>
-In-Reply-To: <107625@nixpkgs.nixlore.dev>
-References: <107625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google-crc32c: 1.0.0 -> 1.1.0
+Date: Sat, 26 Dec 2020 12:21:42 +0000
+Message-ID: <107567.c751350820@nixpkgs.nixlore.dev>
+In-Reply-To: <107567@nixpkgs.nixlore.dev>
+References: <107567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107625#issuecomment-751350466
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107567#issuecomment-751350820
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Big query failures look like false negatives, they build correctly here,
+For the `google_cloud_storage` there is a problem
