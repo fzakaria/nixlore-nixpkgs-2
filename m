@@ -1,15 +1,29 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jhead: list known vulnerabilities
-Date: Sat, 26 Dec 2020 16:15:32 +0000
-Message-ID: <107627.merged.1608999332@nixpkgs.nixlore.dev>
-In-Reply-To: <107627@nixpkgs.nixlore.dev>
-References: <107627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bitwig Studio : 3.2.8 -> 3.3.1
+Date: Sat, 26 Dec 2020 16:24:54 +0000
+Message-ID: <107630.rc549008191@nixpkgs.nixlore.dev>
+In-Reply-To: <107630.patch.0863300f1739@nixpkgs.nixlore.dev>
+References: <107630@nixpkgs.nixlore.dev> <107630.patch.0863300f1739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107627
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107630#discussion_r549008191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bcf45556cf3c7cc30b3467dff787871544d0ac3.
+> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+> @@ -1,23 +1,74 @@
+> [...]
+> +{ stdenv, fetchurl, alsaLib, cairo, dpkg, freetype
+> +, gtk3, lib, xorg, libglvnd, libjack2, ffmpeg_3
+> +, libxkbcommon, xdg_utils, zlib, pulseaudio
+> +, makeWrapper }:
+>  
+> -bitwig-studio1.overrideAttrs (oldAttrs: rec {
+> +stdenv.mkDerivation rec {
+>    name = "bitwig-studio-${version}";
+
+```suggestion
+  pname = "bitwig-studio";
+```
