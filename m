@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: Unable to compile VirtualBox kernel modules with kernel 5.10
-Date: Sat, 26 Dec 2020 17:23:20 +0000
-Message-ID: <107648.c751376942@nixpkgs.nixlore.dev>
-In-Reply-To: <107648@nixpkgs.nixlore.dev>
-References: <107648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: fix cross-compilation
+Date: Sat, 26 Dec 2020 17:25:21 +0000
+Message-ID: <107606.c751377112@nixpkgs.nixlore.dev>
+In-Reply-To: <107606@nixpkgs.nixlore.dev>
+References: <107606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107648#issuecomment-751376942
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107606#issuecomment-751377112
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug: https://www.virtualbox.org/ticket/20055
+@Ericson2314 That is very much appreciated!
