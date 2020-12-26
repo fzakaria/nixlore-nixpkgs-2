@@ -1,32 +1,40 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: removing symfollow
-Date: Sat, 26 Dec 2020 14:36:37 +0000
-Message-ID: <107634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: removing symfollow
+Date: Sat, 26 Dec 2020 14:36:38 +0000
+Message-ID: <107634.patch.c12fdec39d60@nixpkgs.nixlore.dev>
+In-Reply-To: <107634@nixpkgs.nixlore.dev>
+References: <107634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107634/commits/c12fdec39d60c59279b78625f8dcfed1e8e1eeff
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-linux-utils 2.36.1 breaks user mounts on kernels. A patch is already in master and will be included in 2.36.2. See https://github.com/karelzak/util-linux/issues/1193. This backports the patch already to 2.36.1.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107634
-base-commit: 8cc82534db38614b0b96b274a516bb800553e5ee
+ pkgs/os-specific/linux/util-linux/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 4f8f7cae7f8a..600d10888c56 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkgconfig, zlib, shadow
++{ lib, stdenv, fetchurl, fetchpatch, pkgconfig, zlib, shadow
+ , ncurses ? null, perl ? null, pam, systemd ? null, minimal ? false }:
+ 
+ stdenv.mkDerivation rec {
+@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./rtcwake-search-PATH-for-shutdown.patch
++    # Remove patch below in 2.36.2, see https://github.com/karelzak/util-linux/issues/1193
++    (fetchpatch {
++      url = "https://github.com/karelzak/util-linux/commit/52f730e47869ce630fafb24fd46f755dc7ffc691.patch";
++      sha256 = "1fz3p9127lfvmrdj1j1s8jds0jjz2dzkvmia66555ihv7hcfajbg";
++    })
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" ];
