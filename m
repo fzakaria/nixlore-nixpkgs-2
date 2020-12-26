@@ -1,27 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-planner: init at version 1.3.74
-Date: Sat, 26 Dec 2020 20:39:28 +0000
-Message-ID: <107545.rc549029408@nixpkgs.nixlore.dev>
-In-Reply-To: <107545.rc548887729@nixpkgs.nixlore.dev>
-References: <107545@nixpkgs.nixlore.dev> <107545.rc548887729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: move custom_hooks_dir into gitaly config
+Date: Sat, 26 Dec 2020 21:44:37 +0000
+Message-ID: <107174.merged.1609019077@nixpkgs.nixlore.dev>
+In-Reply-To: <107174@nixpkgs.nixlore.dev>
+References: <107174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107545#discussion_r549029408
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107174
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/mission-planner/default.nix b/pkgs/applications/science/robotics/mission-planner/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    longDescription = ''
-> +      Full-featured ground station application for the ArduPilot open source
-> +      autopilot project.  Lets you both flash, configure and control ArduPilot
-> +      Plane, Copter and Rover targets.
-> +    '';
-> +    homepage = http://www.gnu.org/software/hello/manual/;
-> +    license = licenses.gpl3Plus;
-> +    maintainers = [ maintainers.wucke13 ];
-
-Well then
+Merged into master as 4bc2573a15cf595867fb8b6b9f6db5a4774a4910.
