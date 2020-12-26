@@ -1,15 +1,27 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libuv fails to build on certain systems
-Date: Sat, 26 Dec 2020 19:55:49 +0000
-Message-ID: <107657.c751390480@nixpkgs.nixlore.dev>
-In-Reply-To: <107657@nixpkgs.nixlore.dev>
-References: <107657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
+Date: Sat, 26 Dec 2020 19:56:12 +0000
+Message-ID: <107652.rc549025821@nixpkgs.nixlore.dev>
+In-Reply-To: <107652.patch.cb086e1e17c9@nixpkgs.nixlore.dev>
+References: <107652@nixpkgs.nixlore.dev> <107652.patch.cb086e1e17c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107657#issuecomment-751390480
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#discussion_r549025821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No reason to think this is cpu related. https://github.com/libuv/libuv/blob/v1.x/test/test-fs.c#L1439 , might be FS, kernel or env related. Works 4/4 times on my 3950x
+> diff --git a/pkgs/applications/science/math/mathics/default.nix b/pkgs/applications/science/math/mathics/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    propagatedBuildInputs = deps;
+> +
+> +    postPatch = ''
+> +      substituteInPlace mathics/server.py \
+> +        --replace "sys.executable, " ""
+> +    '';
+> +
+> +    doCheck = false;
+
+Please add a comment why tests are disabled.
