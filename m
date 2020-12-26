@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: enable homed
-Date: Tue, 22 Dec 2020 14:24:52 +0000
-Message-ID: <98299.rc547305908@nixpkgs.nixlore.dev>
-In-Reply-To: <98299.rc496440859@nixpkgs.nixlore.dev>
-References: <98299@nixpkgs.nixlore.dev> <98299.rc496440859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: init at 0.14.0
+Date: Sat, 26 Dec 2020 20:05:16 +0000
+Message-ID: <98479.c751391261@nixpkgs.nixlore.dev>
+In-Reply-To: <98479@nixpkgs.nixlore.dev>
+References: <98479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#discussion_r547305908
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98479#issuecomment-751391261
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -337,6 +345,8 @@ let
->          (''
->            # Account management.
->            account required pam_unix.so
-> +          ${optionalString cfg.enableHomed
-> +            "-account [success=1 default=ignore] ${pkgs.systemd}/lib/security/pam_systemd_home.so"}
-
-The PAM refactor is ongoing in https://github.com/NixOS/nixpkgs/pull/105319.
+Would be helpful to get this packaged!
