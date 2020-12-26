@@ -1,17 +1,15 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: explain where the "pkgs" comes from in a module
-Date: Fri, 25 Dec 2020 23:53:14 +0000
-Message-ID: <107601.c751300878@nixpkgs.nixlore.dev>
-In-Reply-To: <107601@nixpkgs.nixlore.dev>
-References: <107601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Fix swapped longkeyid/fingerprint
+Date: Sat, 26 Dec 2020 00:07:19 +0000
+Message-ID: <107602.merged.1608941239@nixpkgs.nixlore.dev>
+In-Reply-To: <107602@nixpkgs.nixlore.dev>
+References: <107602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107601#issuecomment-751300878
-X-GitHub-Login: laikq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107602
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this explanation, I guess I can update my PR based on that.
-
-It also seems like this could benefit from an overview section in the manual, something like "Anatomy of NixOS modules"
+Merged into master as 117ea111df0dd61770169c41cd128b7ea22c684a.
