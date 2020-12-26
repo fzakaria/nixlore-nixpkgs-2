@@ -1,40 +1,59 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixUnstable: 2.4pre20201201_5a6ddb3 -> 2.4pre20201205_a5d85d0
-Date: Sat, 26 Dec 2020 11:46:13 +0000
-Message-ID: <107623.patch.4e2a4fc13398@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] hydraUnstable: patch to support nixUnstable 2.4pre20201205_a5d85d0
+Date: Sat, 26 Dec 2020 11:46:14 +0000
+Message-ID: <107623.patch.de753c64f9d5@nixpkgs.nixlore.dev>
 In-Reply-To: <107623@nixpkgs.nixlore.dev>
 References: <107623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623/commits/4e2a4fc1339814bc242ec760d2fc87ffcfcac057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623/commits/de753c64f9d5c67a178fcea016bb9ac3df57a11c
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It support newer aws-cpp-sdk since https://github.com/NixOS/nix/pull/4316
+Upstream PR: https://github.com/NixOS/hydra/pull/840
 ---
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/hydra/default.nix  |  3 +++
+ .../misc/hydra/hydra-nix-receiveContents.patch | 18 ++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/hydra/hydra-nix-receiveContents.patch
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index f54719f1c57d..d997a0a87d61 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -210,13 +210,13 @@ in rec {
- 
-   nixUnstable = lib.lowPrio (callPackage common rec {
-     name = "nix-2.4${suffix}";
--    suffix = "pre20201201_5a6ddb3";
-+    suffix = "pre20201205_a5d85d0";
- 
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "5a6ddb3de14a1684af6c793d663764d093fa7846";
--      sha256 = "0qhd3nxvqzszzsfvh89xhd239ycqb0kq2n0bzh9br78pcb60vj3g";
-+      rev = "a5d85d07faa94cf3518e98273be4bee3d495f06a";
-+      sha256 = "0g9jjhh0vs4hjrff5yx88x6sh7rk87ngvni3gnyxajqia957dipg";
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index 7aa1e05a88e4..1636ad6dd71f 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -9,6 +9,9 @@
+       rev = "79d34ed7c93af2daf32cf44ee0e3e0768f13f97c";
+       sha256 = "1lql899430137l6ghnhyz0ivkayy83fdr087ck2wq3gf1jv8pccj";
      };
++    patches = [
++      ./hydra-nix-receiveContents.patch
++    ];
+     nix = nixFlakes;
  
-     patches = [
+     tests = {
+diff --git a/pkgs/development/tools/misc/hydra/hydra-nix-receiveContents.patch b/pkgs/development/tools/misc/hydra/hydra-nix-receiveContents.patch
+new file mode 100644
+index 000000000000..61957e2190cd
+--- /dev/null
++++ b/pkgs/development/tools/misc/hydra/hydra-nix-receiveContents.patch
+@@ -0,0 +1,18 @@
++Update for https://github.com/NixOS/nix/commit/faa31f40
++
++--- a/src/hydra-queue-runner/nar-extractor.cc
+++++ b/src/hydra-queue-runner/nar-extractor.cc
++@@ -48,9 +48,9 @@
++-    void receiveContents(unsigned char * data, size_t len) override
+++    void receiveContents(std::string_view data) override
++     {
++         assert(expectedSize);
++         assert(curMember);
++         assert(hashSink);
++-        *curMember->fileSize += len;
++-        (*hashSink)(data, len);
+++        *curMember->fileSize += data.size();
+++        (*hashSink)(data);
++         if (curMember->contents) {
++-            curMember->contents->append((char *) data, len);
+++            curMember->contents->append(data);
