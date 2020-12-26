@@ -1,17 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prometheus-json-exporter: unstable-2017-10-06 -> 0.2.0
-Date: Sat, 26 Dec 2020 08:11:59 +0000
-Message-ID: <107587.c751333877@nixpkgs.nixlore.dev>
-In-Reply-To: <107587@nixpkgs.nixlore.dev>
-References: <107587@nixpkgs.nixlore.dev>
+Subject: Broken override function with callPackagesWith
+Date: Sat, 26 Dec 2020 09:09:27 +0000
+Message-ID: <107614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107587#issuecomment-751333877
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107614
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An option in the service definition to overwrite the package would be nice, too!
+**Describe the bug**
+Derivations of an attribute set configured with `lib.callPackagesWith` have an empty override function.
+The attribute set itself has no override function.
 
-Why is this needed? `.package`-options are usually implemented if modifying the package in question with an overlay is a bad idea because it would mean that a lot of leaf-packages would require a rebuild as well. An example for that would be `systemd`.
+A working override function is needed to propagate overlay changes to the packages.
+
+**To Reproduce**
+The package set `vdrPlugins` which is configured with `callPackages` has no override function.
+The package `vdrPlugins.xinelibout` which is configured with `callPacakge` has an empty override function.
+
+**Expected behavior**
+The override function should be the same as for `lib.callPackageWith`.
+
+**To be discussed workaround**
+Use `lib.callPackageWith` instead of `lib.callPackagesWith`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107614
