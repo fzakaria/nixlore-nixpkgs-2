@@ -1,32 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libuv fails to build on certain systems
-Date: Sat, 26 Dec 2020 19:36:49 +0000
-Message-ID: <107657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kermit: fix build
+Date: Sat, 26 Dec 2020 19:38:46 +0000
+Message-ID: <107658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107657
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107658
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I happened to have rebuilt `libuv` on my machine while testing a PR (https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-751387547), and it failed. I thought it was due to that PR (cause on nixpkgs master it wasfetched it from the binary cache). I built master again with `nix-build --check libuv`, and was able to also get the build to fail there.
+... by explicitly selecting the Linux code paths in the source. This is the solution that other people have also suggested, e.g. in the Arch community: https://bugs.archlinux.org/task/62918
 
-I suspected this to be somewhat CPU related. My workstation has a AMD Ryzen 9 3900X. On another machine (Intel Xeon CPUs) I seem to be able to build it.
+I've tested kermit with a USB serial adapter and it works.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1.  `nix-build --check libuv` on current master
-```
-not ok 72 - fs_fstat
-# exit code 134
-# Output from process `fs_fstat`:
-# Assertion failed in test/test-fs.c on line 1389: s->st_dev == (uint64_t) t.st_dev
-```
+###### Motivation for this change
 
-**Expected behavior**
-I'd expect it to build.
+Kermit is still useful when interacting with boot loaders and other serial communication.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107657
+GitHub: https://github.com/NixOS/nixpkgs/pull/107658
+base-commit: 7543a5bf7129098a7c41aeee3d58b17c4ab5ba98
