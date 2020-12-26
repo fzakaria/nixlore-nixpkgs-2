@@ -1,69 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hakrawler: init at 20201224-e39a514
-Date: Sat, 26 Dec 2020 10:33:39 +0000
-Message-ID: <107616.patch.93b5742b157e@nixpkgs.nixlore.dev>
-In-Reply-To: <107616@nixpkgs.nixlore.dev>
-References: <107616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vtk: clean up / reduce code repetition
+Date: Sat, 26 Dec 2020 10:38:06 +0000
+Message-ID: <107617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107616/commits/93b5742b157ea6291345e0fcbb9377a1c51394d8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107617
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hakrawler/default.nix | 30 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/security/hakrawler/default.nix
+###### Motivation for this change
+This refactors the vtk expressions to use a generic base expression,
+which is used for all 3 versions.
 
-diff --git a/pkgs/tools/security/hakrawler/default.nix b/pkgs/tools/security/hakrawler/default.nix
-new file mode 100644
-index 000000000000..fc5ee32bcbab
---- /dev/null
-+++ b/pkgs/tools/security/hakrawler/default.nix
-@@ -0,0 +1,30 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "hakrawler";
-+  version = "20201224-${lib.strings.substring 0 7 rev}";
-+  rev = "e39a514d0e179d33362ee244c017fb65cc2c12a5";
-+
-+  src = fetchFromGitHub {
-+    owner = "hakluke";
-+    repo = "hakrawler";
-+    inherit rev;
-+    sha256 = "0wpqfbpgnr94q5n7i4zh806k8n0phyg0ncnz43hqh4bbdh7l1y8a";
-+  };
-+
-+  vendorSha256 = "18zs2l77ds0a3wxfqcd91h269g0agnwhginrx3j6gj30dbfls8a1";
-+
-+  meta = with lib; {
-+    description = "Web crawler for the discovery of endpoints and assets";
-+    homepage = "https://github.com/hakluke/hakrawler";
-+    longDescription =  ''
-+      Simple, fast web crawler designed for easy, quick discovery of endpoints
-+      and assets within a web application.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2df5a25414c2..74d5cde73ebc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1261,6 +1261,8 @@ in
- 
-   google-amber = callPackage ../tools/graphics/amber { };
- 
-+  hakrawler = callPackage ../tools/security/hakrawler { };
-+
-   hime = callPackage ../tools/inputmethods/hime {};
- 
-   hostctl = callPackage ../tools/system/hostctl { };
+vtk 7.x no longer uses gcc 8, since the quirk of it not building with
+gcc 9 seems to have been fixed.
+
+This also makes the python bindings available for all 3 versions, and
+fixes building them for vtk 8 by adding a patch.
+
+cc @tfmoraes @knedlsepp I've listed you as maintainers for all 3 versions, hope that's alright — if not we can of course change that back. I've also added myself.
+
+###### Things done
+
+- [x] Built all combinations of (pkgs, python3Packages, python2Packages).(vtk_7, vtk_8, vtk_9)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107617
+base-commit: 75d69a0a27ee9262805e6a7a605f00e654b75a28
