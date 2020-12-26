@@ -1,15 +1,24 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
-Date: Sat, 26 Dec 2020 16:22:27 +0000
-Message-ID: <106118.c751371273@nixpkgs.nixlore.dev>
-In-Reply-To: <106118@nixpkgs.nixlore.dev>
-References: <106118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-gitignore: Optimise performance
+Date: Sat, 26 Dec 2020 17:48:39 +0000
+Message-ID: <106172.c751379374@nixpkgs.nixlore.dev>
+In-Reply-To: <106172@nixpkgs.nixlore.dev>
+References: <106172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-751371273
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106172#issuecomment-751379374
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same question. 20.09 is in it's current state just garbage and unusable by any means. One of my main programs I use for performances crashes regularly because of this.
+This appears to break negative patterns in some way. With this commit there are no files included where as in the parent commit the files are included as expected.
+
+```nix
+src = pkgs.nix-gitignore.gitignoreSource [
+	"*"
+	"!Gemfile*"
+] ./.;
+```
+
+Since this is just a performance optimization should we revert now and debug later?
