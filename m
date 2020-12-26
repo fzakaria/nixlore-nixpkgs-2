@@ -1,23 +1,32 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Synchronize cross-stdenv LLVM input with pkgs.llvmPackages
-Date: Sat, 26 Dec 2020 18:08:06 +0000
-Message-ID: <107594.rc549016542@nixpkgs.nixlore.dev>
-In-Reply-To: <107594.patch.ee74ca3aa678@nixpkgs.nixlore.dev>
-References: <107594@nixpkgs.nixlore.dev> <107594.patch.ee74ca3aa678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gpy: unbreak on python3.9
+Date: Sat, 26 Dec 2020 18:17:22 +0000
+Message-ID: <107653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107594#discussion_r549016542
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107653
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9865,7 +9865,7 @@ in
->    llvm_6  = llvmPackages_6.llvm;
->    llvm_5  = llvmPackages_5.llvm;
->  
-> -  llvmPackages = recurseIntoAttrs llvmPackages_7;
-> +  llvmPackages = recurseIntoAttrs llvmPackages_8;
+###### Motivation for this change
+Gpy is currently not compiling on python3.9 (https://hydra.nixos.org/build/133670737)
 
-Given that LLVM 11 is out, why are we so conservative here?
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107653
+base-commit: 69a194eafe04fbdab806ddb987880d8489604cbc
