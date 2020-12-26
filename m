@@ -1,39 +1,41 @@
 From: "Andreas" <hamburger1984@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/40] plasma-pa: add dependency
-Date: Sat, 26 Dec 2020 21:04:36 +0000
-Message-ID: <107666.patch.5f40928e450b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/40] frmeworkintegration: add dependencies
+Date: Sat, 26 Dec 2020 21:04:37 +0000
+Message-ID: <107666.patch.5595eeb61ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <107666@nixpkgs.nixlore.dev>
 References: <107666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666/commits/5f40928e450b97125ef843fc03a3d33446d97335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666/commits/5595eeb61ff374f739dca6096e85f9539e5c235c
 X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/plasma-pa.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/kde-frameworks/frameworkintegration.nix        | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-pa.nix b/pkgs/desktops/plasma-5/plasma-pa.nix
-index 00f5fefdc434..940dd8a49177 100644
---- a/pkgs/desktops/plasma-5/plasma-pa.nix
-+++ b/pkgs/desktops/plasma-5/plasma-pa.nix
-@@ -3,14 +3,14 @@
-   extra-cmake-modules, kdoctools,
-   kconfigwidgets, kcoreaddons, kdeclarative, kglobalaccel, ki18n, kwindowsystem, plasma-framework,
-   qtbase, qtdeclarative,
--  gconf, glib, libcanberra-gtk3, libpulseaudio, sound-theme-freedesktop
-+  gconf, glib, pcre, libcanberra-gtk3, libpulseaudio, sound-theme-freedesktop
+diff --git a/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix b/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix
+index 58b064806e52..1da3a19b7ba5 100644
+--- a/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix
++++ b/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix
+@@ -2,7 +2,8 @@
+   mkDerivation, lib,
+   extra-cmake-modules,
+   kbookmarks, kcompletion, kconfig, kconfigwidgets, ki18n, kiconthemes, kio,
+-  knewstuff, knotifications, kpackage, kwidgetsaddons, libXcursor, qtx11extras
++  knewstuff, knotifications, kpackage, kwidgetsaddons, libXcursor, qtx11extras,
++  appstream-qt, packagekit-qt
  }:
  
  mkDerivation {
-   name = "plasma-pa";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+@@ -11,7 +12,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules ];
    buildInputs = [
--    gconf glib libcanberra-gtk3 libpulseaudio sound-theme-freedesktop
-+    gconf glib pcre libcanberra-gtk3 libpulseaudio sound-theme-freedesktop
- 
-     kconfigwidgets kcoreaddons kdeclarative kglobalaccel ki18n plasma-framework
-     kwindowsystem
+     kbookmarks kcompletion kconfig ki18n kio knewstuff knotifications kpackage
+-    kwidgetsaddons libXcursor qtx11extras
++    kwidgetsaddons libXcursor qtx11extras appstream-qt packagekit-qt
+   ];
+   propagatedBuildInputs = [ kconfigwidgets kiconthemes ];
+ }
