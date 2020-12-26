@@ -1,34 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
-Date: Sat, 26 Dec 2020 19:56:48 +0000
-Message-ID: <107652.rc549025883@nixpkgs.nixlore.dev>
-In-Reply-To: <107652.patch.cb086e1e17c9@nixpkgs.nixlore.dev>
-References: <107652@nixpkgs.nixlore.dev> <107652.patch.cb086e1e17c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
+Date: Sat, 26 Dec 2020 19:57:46 +0000
+Message-ID: <107654.rc549025962@nixpkgs.nixlore.dev>
+In-Reply-To: <107654.patch.8d1983120d4a@nixpkgs.nixlore.dev>
+References: <107654@nixpkgs.nixlore.dev> <107654.patch.8d1983120d4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#discussion_r549025883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549025962
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathics/default.nix b/pkgs/applications/science/math/mathics/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/servers/matrix-registration/default.nix b/pkgs/servers/matrix-registration/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +    meta = {
-> +      broken = false;
 > +
-> +      description = "A free, light-weight alternative to Mathematica";
-> +      homepage = https://mathics.github.io/;
-> +      license = lib.licenses.gpl3Only;
-> +      maintainers = [ lib.maintainers.suhr ];
-> +    };
+> +with python3Packages;
+> +let
+> +  # officially supported database drivers
+> +  dbDrivers = [
+> +    psycopg2
+> +    # sqlite driver is already shipped with python by default
+> +  ];
 
 ```suggestion
-    meta = with stdenv.lib; {
-      description = "A free, light-weight alternative to Mathematica";
-      homepage = https://mathics.github.io/;
-      license = licenses.gpl3Only;
-      maintainers = with maintainers; [ suhr ];
-    };
+let
+  # officially supported database drivers
+  dbDrivers = with python3Packages; [
+    psycopg2
+    # sqlite driver is already shipped with python by default
+  ];
 ```
