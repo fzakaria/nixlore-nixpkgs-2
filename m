@@ -1,34 +1,75 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datasette: 0.46 -> 0.53
-Date: Sat, 26 Dec 2020 17:43:14 +0000
-Message-ID: <107651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datasette: 0.46 -> 0.53
+Date: Sat, 26 Dec 2020 17:43:15 +0000
+Message-ID: <107651.patch.7e0c92bf4c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <107651@nixpkgs.nixlore.dev>
+References: <107651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107651/commits/7e0c92bf4c5afeed97c92e9399f6964e654cd73b
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unbreak datasette on hydra (https://hydra.nixos.org/build/133682915) by upgrading to latest release.
-
-Checked that the datasette binary works. Verified license is still correct.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107651
-base-commit: a76d69addf1bc24a165e8b3b69ede70162159f87
+ .../development/python-modules/datasette/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
+index 3ae214218164..2e0039b23179 100644
+--- a/pkgs/development/python-modules/datasette/default.nix
++++ b/pkgs/development/python-modules/datasette/default.nix
+@@ -14,6 +14,7 @@
+ , python-baseconv
+ , pyyaml
+ , uvicorn
++, httpx
+ # Check Inputs
+ , pytestCheckHook
+ , pytestrunner
+@@ -26,13 +27,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "datasette";
+-  version = "0.46";
++  version = "0.53";
+ 
+   src = fetchFromGitHub {
+     owner = "simonw";
+     repo = "datasette";
+     rev = version;
+-    sha256 = "0g4dfq5ykifa9628cb4i7gvx98p8hvb99gzfxk3bkvq1v9p4kcqq";
++    sha256 = "1rsgxkvav1qy2ia2csm1jvabd8klh3ly8719979gdlx2il1cjjkz";
+   };
+ 
+   nativeBuildInputs = [ pytestrunner ];
+@@ -52,6 +53,8 @@ buildPythonPackage rec {
+     pyyaml
+     uvicorn
+     setuptools
++    httpx
++    asgiref
+   ];
+ 
+   checkInputs = [
+@@ -59,7 +62,6 @@ buildPythonPackage rec {
+     pytest-asyncio
+     aiohttp
+     beautifulsoup4
+-    asgiref
+   ];
+ 
+   postConfigure = ''
+@@ -75,9 +77,9 @@ buildPythonPackage rec {
+ 
+   # takes 30-180 mins to run entire test suite, not worth the cpu resources, slows down reviews
+   # with pytest-xdist, it still takes around 10mins with 32 cores
+-  # just run the messages tests, as this should give some indictation of correctness
++  # just run the csv tests, as this should give some indictation of correctness
+   pytestFlagsArray = [
+-    "tests/test_messages.py"
++    "tests/test_csv.py"
+   ];
+   disabledTests = [
+     "facet"
