@@ -2,14 +2,14 @@ From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitaly: add patch to support libgit2 1.1.0
 Date: Sat, 26 Dec 2020 21:14:10 +0000
-Message-ID: <106909.c751396775@nixpkgs.nixlore.dev>
+Message-ID: <106909.closed.1609017250@nixpkgs.nixlore.dev>
 In-Reply-To: <106909@nixpkgs.nixlore.dev>
 References: <106909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106909#issuecomment-751396775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106909
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was handled by https://github.com/NixOS/nixpkgs/pull/107558
+Closed without merging.
