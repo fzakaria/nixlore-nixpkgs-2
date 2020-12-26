@@ -1,42 +1,37 @@
-From: "kvwu" <kvwu@transienterror.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sccache: 0.2.13 -> 0.2.14
-Date: Sat, 26 Dec 2020 07:56:51 +0000
-Message-ID: <107612.patch.0efeb2e10068@nixpkgs.nixlore.dev>
-In-Reply-To: <107612@nixpkgs.nixlore.dev>
-References: <107612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcachefs: add sha256 kernel module
+Date: Sat, 26 Dec 2020 07:57:52 +0000
+Message-ID: <107613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107612/commits/0efeb2e10068dcb497276475bd8a73c30c5f2f41
-X-GitHub-Login: TransientError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107613
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/sccache/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
-index 51c22199cc15..843059b33562 100644
---- a/pkgs/development/tools/misc/sccache/default.nix
-+++ b/pkgs/development/tools/misc/sccache/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, fetchFromGitHub, cargo, rustc, rustPlatform, pkgconfig, glib, openssl, darwin }:
- 
- rustPlatform.buildRustPackage rec {
--  version = "0.2.13";
-+  version = "0.2.14";
-   pname = "sccache";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "sccache";
-     rev = version;
--    sha256 = "19z9fdkn3bnr8q33m66h2by6bs6kmhw3a2lq2n8bywmnhrjwhxpw";
-+    sha256 = "1ahg3cpb9pbgpdjglnfxm5c8r8qrgwaxwz5s394478ix7f9dxind";
-   };
--  cargoSha256 = "1pm7il0x7i9mqx4vsmkcs8nq0dqr5ck3x3x7la6k39igaxn9vkwz";
-+  cargoSha256 = "0jphs0frr399iywi9ch8g271igayzv1vi3wa4v3yx19xdxawlgda";
- 
-   cargoBuildFlags = [ "--features=all" ];
-   nativeBuildInputs = [
+needed to mount as root fs
+
+fixes #107571
+
+cc other maintainer @chiiruno
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107613
+base-commit: 75d69a0a27ee9262805e6a7a605f00e654b75a28
