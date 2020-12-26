@@ -1,53 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonata: 1.7b1 -> 1.7.0
-Date: Sat, 26 Dec 2020 11:23:35 +0000
-Message-ID: <107605.c751346319@nixpkgs.nixlore.dev>
-In-Reply-To: <107605@nixpkgs.nixlore.dev>
-References: <107605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] qtwebkit: unbreak
+Date: Sat, 26 Dec 2020 11:23:40 +0000
+Message-ID: <107621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107605#issuecomment-751346319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107621
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-1.7.0 (2020-12-25)
+###### Motivation for this change
 
-It's has been a beta since a long time, let's make it official :)
+Fix Qt Webkit on the release branch.
 
-Sonata now requires [python-mpd](https://github.com/Mic92/python-mpd2) >= 2.0.
+See also: #104474
 
-New features
+###### Things done
 
-* Rewind to the begin of track when pressing the "Previous" button, if the song
-  has been read for more than 5 seconds (@supergln)
-  https://github.com/multani/sonata/pull/102
-* add "Shuffle by album"
-  https://github.com/multani/sonata/pull/59
-* repeat single song (Corentin Néau)
-  https://github.com/multani/sonata/pull/95
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-Bug Fixes
-
-* fix refreshing profiles upon connections add/delete (Corentin Néau)
-  https://github.com/multani/sonata/pull/92
-* fix update of cover and text in fullscreen mode (Corentin Néau)
-  https://github.com/multani/sonata/pull/93
-* removed Gtk CSS warnings (Benjamin Debeerst)
-  https://github.com/multani/sonata/pull/97
-* mpd does not report volume when state is stopped
-  https://github.com/multani/sonata/pull/105
-* Compatibility fix with newer Python, GObject, python-mpd (Simon McVittie)
-  https://github.com/multani/sonata/pull/107
-  https://github.com/multani/sonata/pull/108
-  https://github.com/multani/sonata/pull/109
-  https://github.com/multani/sonata/pull/110
-  https://github.com/multani/sonata/pull/112
-* Add keywords to the .desktop file (Javi Merino)
-  https://github.com/multani/sonata/pull/111
-* Improve downloading lyrics from LyricsWiki
-  https://github.com/multani/sonata/pull/115
-  ```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107621
+base-commit: ae1b121d9a68518dbf46124397e34e465d3cdf6c
