@@ -1,91 +1,31 @@
-From: "Thibaut Robert" <thibaut.robert@gmail.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] conduktor: init at 2.15.1
-Date: Sat, 26 Dec 2020 16:42:50 +0000
-Message-ID: <107642.patch.365db22b059d@nixpkgs.nixlore.dev>
-In-Reply-To: <107642@nixpkgs.nixlore.dev>
-References: <107642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmesode: 0.9.3 -> 0.10.1
+Date: Sat, 26 Dec 2020 16:47:48 +0000
+Message-ID: <107643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642/commits/365db22b059dd2e7cf488a7aaf81c458ce6f2d0e
-X-GitHub-Login: trobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107643
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/conduktor/default.nix | 52 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/misc/conduktor/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/conduktor/default.nix b/pkgs/applications/misc/conduktor/default.nix
-new file mode 100644
-index 000000000000..32d9e527dd49
---- /dev/null
-+++ b/pkgs/applications/misc/conduktor/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, lib, fetchurl, fetchzip, jdk11, unzip, makeWrapper, makeDesktopItem, copyDesktopItems }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "conduktor";
-+  version = "2.15.1";
-+
-+  src = fetchzip {
-+    url = "https://github.com/conduktor/builds/releases/download/v${version}/Conduktor-linux-${version}.zip";
-+    sha256 = "1kr5yh9piqbl6njsnxgh6jzf3vifw8ja5x4qm4znmzi3r49sw0gx";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
-+
-+  desktopItems = makeDesktopItem {
-+    type = "Application";
-+    name = pname;
-+    desktopName = "Conduktor";
-+    genericName = meta.description;
-+    exec = pname;
-+    icon = fetchurl {
-+      url = "https://github.com/conduktor/builds/raw/v${version}/.github/resources/Conduktor.png";
-+      sha256 = "0s7p74qclvac8xj2m22gfxx5m2c7cf0nqpk5sb049p2wvryhn2j4";
-+    };
-+    comment = "A beautiful and fully-featured desktop client for Apache Kafka";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/applications
-+    mv * $out
-+    wrapProgram "$out/bin/conduktor" --set JAVA_HOME "${jdk11.home}"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Apache Kafka Desktop Client";
-+    longDescription = ''
-+      Conduktor is a GUI over the Kafka ecosystem, to make the development
-+      and management of Apache Kafka clusters as easy as possible.
-+    '';
-+    homepage = "https://www.conduktor.io/";
-+    changelog = "https://www.conduktor.io/changelog/#${version}";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ trobert ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index edc547a7964a..30d94aa8d335 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3726,6 +3726,8 @@ in
- 
-   conda = callPackage ../tools/package-management/conda { };
- 
-+  conduktor = callPackage ../applications/misc/conduktor { };
-+
-   console-bridge = callPackage ../development/libraries/console-bridge { };
- 
-   convbin = callPackage ../tools/misc/convbin { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107643
+base-commit: eb2913551fb152f2ff757c51a3f7fa9b058c4457
