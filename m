@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monsoon: init at 0.6.0
-Date: Sat, 26 Dec 2020 23:49:55 +0000
-Message-ID: <107640.rc549043754@nixpkgs.nixlore.dev>
-In-Reply-To: <107640.rc549025480@nixpkgs.nixlore.dev>
-References: <107640@nixpkgs.nixlore.dev> <107640.rc549025480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpy: unbreak on python3.9
+Date: Sat, 26 Dec 2020 23:58:13 +0000
+Message-ID: <107653.rc549044348@nixpkgs.nixlore.dev>
+In-Reply-To: <107653.rc549035713@nixpkgs.nixlore.dev>
+References: <107653@nixpkgs.nixlore.dev> <107653.rc549035713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107640#discussion_r549043754
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107653#discussion_r549044348
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/monsoon/default.nix b/pkgs/tools/security/monsoon/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/development/python-modules/gpy/default.nix b/pkgs/development/python-modules/gpy/default.nix
+> @@ -19,6 +19,14 @@ buildPythonPackage rec {
 > [...]
-> +    longDescription = ''
-> +      A fast HTTP enumerator that allows you to execute a large number of HTTP
-> +      requests, filter the responses and display them in real-time.
-> +    '';
-> +    homepage = "https://github.com/RedTeamPentesting/monsoon";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ fab ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+> +  # Force cython-generated .c files to be re-built since the included
+> +  # ones were built with an older version of cython that produces .c
+> +  # files which are incompatible with python3.9
+> +  preConfigure = ''
+> +    echo "[build_ext]" >> setup.cfg
+> +    echo "force=1" >> setup.cfg
+> +  '';
+> +
 
-Removed
+Agreed. Simply removing them didn't do it though, but I force-pushed a new version that just regenerates the cython files ourselves in preBuild.
