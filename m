@@ -1,12 +1,12 @@
 From: "ewok-old" <ewok-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xkb-switch-i3: init at 1.8.1
-Date: Sat, 26 Dec 2020 21:17:04 +0000
-Message-ID: <107579.rc549032428@nixpkgs.nixlore.dev>
-In-Reply-To: <107579.rc548891945@nixpkgs.nixlore.dev>
-References: <107579@nixpkgs.nixlore.dev> <107579.rc548891945@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2020 21:18:18 +0000
+Message-ID: <107579.rc549032497@nixpkgs.nixlore.dev>
+In-Reply-To: <107579.rc548891937@nixpkgs.nixlore.dev>
+References: <107579@nixpkgs.nixlore.dev> <107579.rc548891937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579#discussion_r549032428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579#discussion_r549032497
 X-GitHub-Login: ewok-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/X11/xkb-switch-i3/default.nix b/pkgs/tools/X11/xkb-switch-i3/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
+> +  pname = "xkb-switch-i3";
+> +  version = "1.8.1";
+> +
+> +  src = fetchgit {
 > +    url = "https://github.com/Zebradil/xkb-switch-i3";
 > +    rev = version;
 > +    sha256 = "15c19hp0n1k3w15qn97j6wp5b8hbk0mq6x3xjfn6dkkjfz1fl6cn";
 > +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ i3 jsoncpp libsigcxx libX11 libxkbfile pkg-config ];
 
-Changed that too, thank you
+I am not sure yet how to do that. I am confused by the message from the repo:
+> Yet the only way of using is to add this repo as a submodule
