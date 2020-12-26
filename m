@@ -1,20 +1,39 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgcli: 3.0.0 -> 3.1.0
-Date: Sat, 26 Dec 2020 22:13:54 +0000
-Message-ID: <107628.c751401387@nixpkgs.nixlore.dev>
-In-Reply-To: <107628@nixpkgs.nixlore.dev>
-References: <107628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aiomysql: unbreak build
+Date: Sat, 26 Dec 2020 22:15:16 +0000
+Message-ID: <107656.c751401499@nixpkgs.nixlore.dev>
+In-Reply-To: <107656@nixpkgs.nixlore.dev>
+References: <107656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107628#issuecomment-751401387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107656#issuecomment-751401499
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 107656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  4 packages marked as broken and skipped:
 
-- pgcli (python38Packages.pgcli)
-- python37Packages.pgcli
+- python39Packages.databases
+- python39Packages.fastapi
+- python39Packages.orm
+- python39Packages.starlette
+
+  3 packages failed to build:
+
+- python37Packages.fastapi
+- python38Packages.fastapi
+- python38Packages.orm
+
+  8 packages built:
+
+- python37Packages.aiomysql
+- python37Packages.databases
+- python37Packages.orm
+- python37Packages.starlette
+- python38Packages.aiomysql
+- python38Packages.databases
+- python38Packages.starlette
+- python39Packages.aiomysql
