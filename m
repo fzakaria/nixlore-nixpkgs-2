@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpy: unbreak on python3.9
-Date: Sat, 26 Dec 2020 22:08:52 +0000
-Message-ID: <107653.c751400964@nixpkgs.nixlore.dev>
-In-Reply-To: <107653@nixpkgs.nixlore.dev>
-References: <107653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntirpc: 3.3 -> 3.4
+Date: Sat, 26 Dec 2020 22:10:27 +0000
+Message-ID: <107655.merged.1609020627@nixpkgs.nixlore.dev>
+In-Reply-To: <107655@nixpkgs.nixlore.dev>
+References: <107655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107653#issuecomment-751400964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107655
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python37Packages.gpy
-- python37Packages.gpyopt
-- python38Packages.gpy
-- python38Packages.gpyopt
-- python39Packages.gpy
-- python39Packages.gpyopt
+Merged into master as 348a547e24039753c7e49934b8cf3d51c678bf29.
