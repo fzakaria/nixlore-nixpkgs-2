@@ -1,37 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcachefs: add sha256 kernel module
-Date: Sat, 26 Dec 2020 07:57:52 +0000
-Message-ID: <107613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcachefs: add sha256 kernel module
+Date: Sat, 26 Dec 2020 07:57:53 +0000
+Message-ID: <107613.patch.d42e2cc24e84@nixpkgs.nixlore.dev>
+In-Reply-To: <107613@nixpkgs.nixlore.dev>
+References: <107613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107613/commits/d42e2cc24e846f1c8d81774f14098a448cf361c6
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 needed to mount as root fs
-
-fixes #107571
-
-cc other maintainer @chiiruno
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107613
-base-commit: 75d69a0a27ee9262805e6a7a605f00e654b75a28
+ nixos/modules/tasks/filesystems/bcachefs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 5fda24adb978..ac41ba5f93a4 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -49,8 +49,8 @@ in
+     }
+ 
+     (mkIf ((elem "bcachefs" config.boot.initrd.supportedFilesystems) || (bootFs != {})) {
+-      # the cryptographic modules are required only for decryption attempts
+-      boot.initrd.availableKernelModules = [ "bcachefs" "chacha20" "poly1305" ];
++      # chacha20 and poly1305 are required only for decryption attempts
++      boot.initrd.availableKernelModules = [ "bcachefs" "sha256" "chacha20" "poly1305" ];
+ 
+       boot.initrd.extraUtilsCommands = ''
+         copy_bin_and_libs ${pkgs.bcachefs-tools}/bin/bcachefs
