@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add freeciv service
-Date: Fri, 25 Dec 2020 21:28:00 +0000
-Message-ID: <104460.rc548913352@nixpkgs.nixlore.dev>
-In-Reply-To: <104460.patch.a9383489204c@nixpkgs.nixlore.dev>
-References: <104460@nixpkgs.nixlore.dev> <104460.patch.a9383489204c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
+Date: Sat, 26 Dec 2020 01:34:34 +0000
+Message-ID: <104419.rc548930064@nixpkgs.nixlore.dev>
+In-Reply-To: <104419.patch.06edbabe06c4@nixpkgs.nixlore.dev>
+References: <104419@nixpkgs.nixlore.dev> <104419.patch.06edbabe06c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104460#discussion_r548913352
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r548930064
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
-> @@ -28,7 +28,8 @@ in stdenv.mkDerivation rec {
->      done
->    '';
->  
-> -  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig ]
+> diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +
+> +      serviceConfig = {
+> +        Restart = "on-failure";
+> +        ExecStart = "${pkgs.shellhub-agent}/bin/agent";
+> +      };
+> +    };
+> +
+> +    environment.systemPackages = [ pkgs.shellhub-agent ];
 
-```suggestion
-  nativeBuildInputs = [ autoreconfHook pkg-config ]
-```
+I would also expose this as an option `services.shellhub-agent.package`, so that people can override the version with a specific version that they may need
