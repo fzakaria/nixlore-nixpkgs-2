@@ -1,31 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntirpc: 3.3 -> 3.4
-Date: Sat, 26 Dec 2020 19:04:37 +0000
-Message-ID: <107655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntirpc: 3.3 -> 3.4
+Date: Sat, 26 Dec 2020 19:04:38 +0000
+Message-ID: <107655.patch.75c25b3092fd@nixpkgs.nixlore.dev>
+In-Reply-To: <107655@nixpkgs.nixlore.dev>
+References: <107655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107655/commits/75c25b3092fd8da6d26563090bfd9839f8ac0c66
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107655
-base-commit: 92ba35f8d81459e3d233ef11b5e1d652ea089f18
+ pkgs/development/libraries/ntirpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ntirpc/default.nix b/pkgs/development/libraries/ntirpc/default.nix
+index 6654cc563d1a..48ef98dab499 100644
+--- a/pkgs/development/libraries/ntirpc/default.nix
++++ b/pkgs/development/libraries/ntirpc/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ntirpc";
+-  version = "3.3";
++  version = "3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "nfs-ganesha";
+     repo = "ntirpc";
+     rev = "v${version}";
+-    sha256 = "08vc2z9sl1p9mk1mx0zn4xv7dw12gamhciy41fbavm90iavf3vqm";
++    sha256 = "1xdwqyc9m4lbsgr7ll1g0f84c2h8jrfkg67cgvsp424i1a7r9mm1";
+   };
+ 
+   postPatch = ''
