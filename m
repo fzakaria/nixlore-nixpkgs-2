@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
-Date: Sat, 26 Dec 2020 00:07:34 +0000
-Message-ID: <107512.rc548924441@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2020 00:11:32 +0000
+Message-ID: <107512.rc548924657@nixpkgs.nixlore.dev>
 In-Reply-To: <107512.rc548923979@nixpkgs.nixlore.dev>
 References: <107512@nixpkgs.nixlore.dev> <107512.rc548923979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548924441
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#discussion_r548924657
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/lpechacek/cpuset/pull/36
 > +  patches = fetchpatch {
 
-If I put `fetchpatch` inside a list it returns an error.
+ah, ok then.
