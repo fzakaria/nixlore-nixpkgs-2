@@ -1,32 +1,37 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python38Packages.macropy, python39Packages.macropy: mark as broken
-Date: Sat, 26 Dec 2020 20:58:49 +0000
-Message-ID: <107665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python38Packages.macropy, python39Packages.macropy: mark as broken
+Date: Sat, 26 Dec 2020 20:58:50 +0000
+Message-ID: <107665.patch.ca1f0aaa2d0c@nixpkgs.nixlore.dev>
+In-Reply-To: <107665@nixpkgs.nixlore.dev>
+References: <107665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107665/commits/ca1f0aaa2d0c7608be6259adbf012bb64c2e5603
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package is broken for python3.8 and python3.9 (https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.macropy.x86_64-linux/all, https://hydra.nixos.org/job/nixpkgs/trunk/python39Packages.macropy.x86_64-linux/all) because of an upstream incompatibility. It's unclear to me if this package is still maintained at all.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107665
-base-commit: 9e5bb1566eed0d945bcd2e70a3da1237336fb72e
+ pkgs/development/python-modules/macropy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/macropy/default.nix b/pkgs/development/python-modules/macropy/default.nix
+index 9048166773ec..9345573e9a24 100644
+--- a/pkgs/development/python-modules/macropy/default.nix
++++ b/pkgs/development/python-modules/macropy/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , python
+ , isPy27
++, pythonAtLeast
+ , pinqSupport ? false, sqlalchemy
+ , pyxlSupport ? false, pyxl3
+ }:
+@@ -34,5 +35,6 @@ buildPythonPackage rec {
+     description = "Macros in Python: quasiquotes, case classes, LINQ and more";
+     license = licenses.mit;
+     maintainers = [ maintainers.costrouc ];
++    broken = pythonAtLeast "3.8"; # see https://github.com/lihaoyi/macropy/issues/103
+   };
+ }
