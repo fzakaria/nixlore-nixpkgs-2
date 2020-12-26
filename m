@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
-Date: Sat, 26 Dec 2020 03:49:55 +0000
-Message-ID: <104419.rc548939053@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2020 16:41:15 +0000
+Message-ID: <104419.rc549009553@nixpkgs.nixlore.dev>
 In-Reply-To: <104419.rc548930064@nixpkgs.nixlore.dev>
 References: <104419@nixpkgs.nixlore.dev> <104419.rc548930064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r548939053
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r549009553
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.systemPackages = [ pkgs.shellhub-agent ];
 
-Or overlays. Don't forget those!
+Absolutely. I reworked the commits as suggested by @jonringer, so I think it is fine now. @aanderse, please take a look as well.
