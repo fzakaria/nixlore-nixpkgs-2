@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kermit: fix build
-Date: Sat, 26 Dec 2020 20:34:35 +0000
-Message-ID: <107658.c751393556@nixpkgs.nixlore.dev>
-In-Reply-To: <107658@nixpkgs.nixlore.dev>
-References: <107658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
+Date: Sat, 26 Dec 2020 20:37:40 +0000
+Message-ID: <107654.r558890461@nixpkgs.nixlore.dev>
+In-Reply-To: <107654@nixpkgs.nixlore.dev>
+References: <107654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107658#issuecomment-751393556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#pullrequestreview-558890461
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kermit
-
-Please do not overwrite patchPhase but use postPatch instead.
+Thanks for contributing this. I left a few remarks on the package. No time to review the module currently.
