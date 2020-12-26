@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonata: 1.7b1 -> 1.7.0
-Date: Sat, 26 Dec 2020 00:16:30 +0000
-Message-ID: <107605.patch.62eed247ed30@nixpkgs.nixlore.dev>
-In-Reply-To: <107605@nixpkgs.nixlore.dev>
-References: <107605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
+Date: Sat, 26 Dec 2020 01:53:45 +0000
+Message-ID: <107599.c751308570@nixpkgs.nixlore.dev>
+In-Reply-To: <107599@nixpkgs.nixlore.dev>
+References: <107599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107605/commits/62eed247ed30a8c3a107cb3127b3ec5ecfbf2455
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599#issuecomment-751308570
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sonata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+So, I at least tried forcing ovftool to use OpenSSL 1.1 and testing by signing a .ova file. It seems to _specifically_ want to use 1.0.2 rather than 1.1. I can sign an OVA if it depends on OpenSSL 1.0.2, but bait-and-switch to 1.1 makes ovftool crash.
 
-diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
-index cf3f173a096e..afb027689602 100644
---- a/pkgs/applications/audio/sonata/default.nix
-+++ b/pkgs/applications/audio/sonata/default.nix
-@@ -5,13 +5,13 @@ let
-   inherit (python3Packages) buildPythonApplication isPy3k dbus-python pygobject3 mpd2 setuptools;
- in buildPythonApplication rec {
-   pname = "sonata";
--  version = "1.7b1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "multani";
-     repo = "sonata";
-     rev = "v${version}";
--    sha256 = "1npbxlrg6k154qybfd250nq2p96kxdsdkj9wwnp93gljnii3g8wh";
-+    sha256 = "0rl8w7s2asff626clzfvyz987l2k4ml5dg417mqp9v8a962q0v2x";
-   };
- 
-   disabled = !isPy3k;
+strace shows it looking for 1.0.2 - since our OpenSSL 1.0.2 is named 1.0.0, symlinking that into lib seemed to satisfy it. But lying it to it and symlinking 1.1 as 1.0.2 makes it look elsewhere and eventually give up/abort.
+
+This gives us a couple options if we don't want to add new dependencies on insecure libraries:
+
+- Use VMWare's OpenSSL. VMWare bundles an OpenSSL 1.0.2 .so with ovftool, but I deliberately didn't copy it into $out because we can provide one ourselves. It seemed better to warn users of using an old OpenSSL version by forcing them to use NIXPKGS_ALLOW_INSECURE or similar.
+- Maybe try [openssl-compat](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes#Downloads)? Do we have any other packages that need to do this?
