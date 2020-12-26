@@ -1,37 +1,55 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] raspberrypi: update firmware, linux, tools to latest (~2020-12-01)
-Date: Sat, 26 Dec 2020 16:05:27 +0000
-Message-ID: <107637@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] linux_rpi: 4.19.118 -> 5.4.51
+Date: Sat, 26 Dec 2020 16:05:28 +0000
+Message-ID: <107637.patch.44dae8d0c8d0@nixpkgs.nixlore.dev>
+In-Reply-To: <107637@nixpkgs.nixlore.dev>
+References: <107637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107637/commits/44dae8d0c8d096ee0cde77115700a41f6e3a40bf
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Various packages in the Raspberry Pi ecosystem were out of date.
-
-Some commits might need squashed, wanted to leave them separate for now to clarify why/what I did.
-
-**Potentially controversial**: noticed duplicate ``raspberrypi-tools`` && ``libraspberrypi``. These have the same source & practically the same derivation. I chose to keep ``libraspberrypi`` because it had a slightly cleaner derivation, but I'll leave it up to the maintainers to decide.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Update to the new default branch for the Raspberry Pi vendor kernel.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107637
-base-commit: 4c7b05e26dc9a78054a29028d68972541406f6b4
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index a3d2bfd4836c..f96ab2797799 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, buildPackages, fetchFromGitHub, perl, buildLinux, rpiVersion, ... } @ args:
+ 
+ let
+-  modDirVersion = "4.19.118";
+-  tag = "1.20200601";
++  modDirVersion = "5.4.51";
++  tag = "1.20200819";
+ in
+ lib.overrideDerivation (buildLinux (args // {
+   version = "${modDirVersion}-${tag}";
+@@ -12,7 +12,7 @@ lib.overrideDerivation (buildLinux (args // {
+     owner = "raspberrypi";
+     repo = "linux";
+     rev = "raspberrypi-kernel_${tag}-1";
+-    sha256 = "11jzsmnd1qry2ir9vmsv0nfdzjpgkn5yab5ylxcz406plc073anp";
++    sha256 = "0n23q5mm2jyi42m0a45mx0add12pcc5jmfkd858s3v2d5g3bb1f0";
+   };
+ 
+   defconfig = {
+@@ -22,6 +22,11 @@ lib.overrideDerivation (buildLinux (args // {
+     "4" = "bcm2711_defconfig";
+   }.${toString rpiVersion};
+ 
++  extraConfig = ''
++    # ../drivers/pci/controller/pcie-altera.c:679:8: error: too few arguments to function 'devm_of_pci_get_host_bridge_resources'
++    PCIE_ALTERA n
++  '';
++
+   features = {
+     efiBootStub = false;
+   } // (args.features or {});
