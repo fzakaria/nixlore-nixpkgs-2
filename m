@@ -1,19 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megapixels: init at 0.14.0
-Date: Sun, 27 Dec 2020 01:26:37 +0000
-Message-ID: <98479.c751414291@nixpkgs.nixlore.dev>
-In-Reply-To: <98479@nixpkgs.nixlore.dev>
-References: <98479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxwidgets-kicad-macos init at 3.0.4
+Date: Sun, 27 Dec 2020 01:33:40 +0000
+Message-ID: <98538.rc549051056@nixpkgs.nixlore.dev>
+In-Reply-To: <98538.patch.1832b2aedc57@nixpkgs.nixlore.dev>
+References: <98538@nixpkgs.nixlore.dev> <98538.patch.1832b2aedc57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98479#issuecomment-751414291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98538#discussion_r549051056
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/wxwidgets/3.0/kicad.nix b/pkgs/development/libraries/wxwidgets/3.0/kicad.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +# will use a stock wxwidgets on macOS, obviating the need for this packages.
+> +
+> +{ stdenv, fetchgit, fetchurl, pkgconfig
+> +, libXinerama, libSM, libXxf86vm, gtk3, xorgproto, gst_all_1
+> +, libGLU, libGL
+> +, compat24 ? false, compat26 ? true
+> +, setfile, AGL, Carbon, Cocoa, Kernel, QTKit, WebKit, AVFoundation, AVKit
+> +, ...
 
-  1 package built:
-
-- megapixels
+```suggestion
+```
