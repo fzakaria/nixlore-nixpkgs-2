@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonata: 1.7b1 -> git-20200822
-Date: Sun, 27 Dec 2020 09:26:43 +0000
-Message-ID: <107305.closed.1609061203@nixpkgs.nixlore.dev>
-In-Reply-To: <107305@nixpkgs.nixlore.dev>
-References: <107305@nixpkgs.nixlore.dev>
+Subject: Re: Meta issue for zoom-us
+Date: Sun, 27 Dec 2020 13:08:17 +0000
+Message-ID: <107495.c751465889@nixpkgs.nixlore.dev>
+In-Reply-To: <107495@nixpkgs.nixlore.dev>
+References: <107495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107305
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107495#issuecomment-751465889
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Zoom and Zoom Launcher differ. That sounds significant to me.
