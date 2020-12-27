@@ -1,21 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-collect-garbage -d fails when the disk is full (disk is out of free space)
-Date: Sun, 27 Dec 2020 13:57:43 +0000
-Message-ID: <107688.c751470882@nixpkgs.nixlore.dev>
-In-Reply-To: <107688@nixpkgs.nixlore.dev>
-References: <107688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: 3.8.6 -> 3.8.7.
+Date: Sun, 27 Dec 2020 14:04:40 +0000
+Message-ID: <107725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107688#issuecomment-751470882
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107725
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse That's because ZFS is copy-on-write, which means to delete a file some blocks have to written which of course fails when you're out of space.  You can use reservations to reserve disk space for these cases.  This is also documented in the Wiki: https://nixos.wiki/wiki/NixOS_on_ZFS#Reservations
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-If you are already in trouble, then instead of deleting you can just overwrite files with empty ones using
-```bash
-echo > huge-ass-file
-```
-to free up space.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107725
+base-commit: bb0fa750db6e325061d6d4624ea6401b1a091d3c
