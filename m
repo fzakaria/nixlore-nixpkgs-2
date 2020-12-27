@@ -1,27 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
-Date: Sun, 27 Dec 2020 14:17:27 +0000
-Message-ID: <107654.rc549118628@nixpkgs.nixlore.dev>
-In-Reply-To: <107654.rc549109494@nixpkgs.nixlore.dev>
-References: <107654@nixpkgs.nixlore.dev> <107654.rc549109494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.demjson: fix tests, enable on Python 3.x
+Date: Sun, 27 Dec 2020 14:18:20 +0000
+Message-ID: <107718.rc549118740@nixpkgs.nixlore.dev>
+In-Reply-To: <107718.patch.2b51f96c073f@nixpkgs.nixlore.dev>
+References: <107718@nixpkgs.nixlore.dev> <107718.patch.2b51f96c073f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549118628
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107718#discussion_r549118740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-registration.nix b/nixos/modules/services/misc/matrix-registration.nix
-> @@ -0,0 +1,218 @@
+> diff --git a/pkgs/development/python-modules/demjson/default.nix b/pkgs/development/python-modules/demjson/default.nix
+> @@ -3,13 +3,18 @@
 > [...]
-> +            description = "The server_name";
-> +            example = "example.tld";
-> +            default = optionalString config.services.matrix-synapse.enable
-> +              config.services.matrix-synapse.server_name;
-> +          };
-> +          registration_shared_secret = mkOption {
-> +            type = types.str;
-> +            description =
+>      inherit pname version;
+>      sha256 = "0ygbddpnvp5lby6mr5kz60la3hkvwwzv3wwb3z0w9ngxl0w21pii";
+>    };
+>  
+> +  checkPhase = stdenv.lib.optionalString isPy3k ''
+> +    2to3 -w test/test_demjson.py
+> +  '' + ''
+> +    PYTHONPATH=build/lib python test/test_demjson.py
 
-I assume the `--secrets-path` argument would allow you to keep secrets out of the configuration file - is that not the case?
+```suggestion
+    PYTHONPATH=build/lib ${python.interpreter} test/test_demjson.py
+```
+
+I am not sure how to get the interpreter from buildPythonPackage but we can't use python here or it breaks on pypy.
