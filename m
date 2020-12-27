@@ -1,21 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: ease src override
-Date: Sun, 27 Dec 2020 14:21:41 +0000
-Message-ID: <107717.c751473338@nixpkgs.nixlore.dev>
-In-Reply-To: <107717@nixpkgs.nixlore.dev>
-References: <107717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstrophe: 0.10.0 -> 0.10.1
+Date: Sun, 27 Dec 2020 14:22:59 +0000
+Message-ID: <107644.rc549119166@nixpkgs.nixlore.dev>
+In-Reply-To: <107644.rc549111398@nixpkgs.nixlore.dev>
+References: <107644@nixpkgs.nixlore.dev> <107644.rc549111398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107717#issuecomment-751473338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107644#discussion_r549119166
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
+> @@ -1,35 +1,33 @@
+> [...]
+> -    sha256 = "1hizw695fw0cy88h1dpl9pvniapml2zw9yvxck8xvxbqfz54jwja";
+> +    sha256 = "11d341avsfr0z4lq15cy5dkmff6qpy91wkgzdpfdy31l27pa1g79";
+>    };
+>  
+> -  nativeBuildInputs = [ automake autoconf pkgconfig libtool check ];
+> -  buildInputs = [ openssl expat ];
+> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+> +  buildInputs = [ openssl expat libtool check ];
 
-  1 package built:
-
-- burpsuite
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+No problem. Can you please mark it as broken on darwin? So I won't nag you about this on the next update.
