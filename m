@@ -1,77 +1,57 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/spacecookie: add openFirewall option
-Date: Sun, 27 Dec 2020 23:19:06 +0000
-Message-ID: <107766.patch.878e58141592@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/spacecookie: add address option customizing listen address
+Date: Sun, 27 Dec 2020 23:19:07 +0000
+Message-ID: <107766.patch.19cf01599b05@nixpkgs.nixlore.dev>
 In-Reply-To: <107766@nixpkgs.nixlore.dev>
 References: <107766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107766/commits/878e5814159232b84915fe1446f840a1629854da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107766/commits/19cf01599b0530b639a7b23f9a64b47bcd327cda
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convenience shortcut which automatically configures the firewall to open
-the port which is also configured for the spacecookie service.
+This configuration option reflects a new feature from the unreleased
+spacecookie version allowing to customize the address spacecookie will
+listen on (e. g. "::1" to bind on link-local addresses only). We will
+not use this feature in the future, since the configuration option of
+spacecookie naturally only has an effect if we don't use socket
+activation (and spacecookie sets up its own socket), but having the same
+functionality in the service seems like a good idea.
+
+We can luckily emulate this behavior with socket activation as well.
 ---
- nixos/modules/services/networking/spacecookie.nix | 15 +++++++++++++--
- nixos/tests/spacecookie.nix                       |  2 +-
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/spacecookie.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-index 4ddb137876d2..adba0fbfbf22 100644
+index adba0fbfbf22..4b908eee0541 100644
 --- a/nixos/modules/services/networking/spacecookie.nix
 +++ b/nixos/modules/services/networking/spacecookie.nix
-@@ -37,12 +37,19 @@ in {
+@@ -60,6 +60,16 @@ in {
+           The root directory spacecookie serves via gopher.
          '';
        };
- 
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
++
++      address = mkOption {
++        type = types.str;
++        default = "[::]";
 +        description = ''
-+          Whether to open the necessary port in the firewall for spacecookie.
++          Address to listen on. Must be in the
++          <literal>ListenStream=</literal> syntax of
++          <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.socket.html">systemd.socket(5)</link>.
 +        '';
 +      };
-+
-       port = mkOption {
-         type = types.port;
-         default = 70;
-         description = ''
--          Port the gopher service should be exposed on. The
--          firewall is not opened automatically.
-+          Port the gopher service should be exposed on.
-         '';
-       };
- 
-@@ -100,5 +107,9 @@ in {
-         RestrictAddressFamilies = "AF_UNIX AF_INET6";
-       };
      };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
    };
- }
-diff --git a/nixos/tests/spacecookie.nix b/nixos/tests/spacecookie.nix
-index d3411da8e925..19db520984be 100644
---- a/nixos/tests/spacecookie.nix
-+++ b/nixos/tests/spacecookie.nix
-@@ -9,7 +9,6 @@ in
-     name = "spacecookie";
-     nodes = {
-       ${gopherHost} = {
--        networking.firewall.allowedTCPPorts = [ 70 ];
-         systemd.services.spacecookie = {
-           preStart = ''
-             mkdir -p ${gopherRoot}/directory
-@@ -21,6 +20,7 @@ in
-           enable = true;
-           root = gopherRoot;
-           hostname = gopherHost;
-+          openFirewall = true;
-         };
-       };
  
+@@ -68,7 +78,7 @@ in {
+     systemd.sockets.spacecookie = {
+       description = "Socket for the Spacecookie Gopher Server";
+       wantedBy = [ "sockets.target" ];
+-      listenStreams = [ "[::]:${toString cfg.port}" ];
++      listenStreams = [ "${cfg.address}:${toString cfg.port}" ];
+       socketConfig = {
+         BindIPv6Only = "both";
+       };
