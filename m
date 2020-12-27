@@ -1,12 +1,12 @@
 From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
-Date: Sun, 27 Dec 2020 13:34:41 +0000
-Message-ID: <107654.rc549114039@nixpkgs.nixlore.dev>
-In-Reply-To: <107654.rc549109005@nixpkgs.nixlore.dev>
-References: <107654@nixpkgs.nixlore.dev> <107654.rc549109005@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2020 13:35:04 +0000
+Message-ID: <107654.rc549114071@nixpkgs.nixlore.dev>
+In-Reply-To: <107654.rc549109826@nixpkgs.nixlore.dev>
+References: <107654@nixpkgs.nixlore.dev> <107654.rc549109826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549114039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549114071
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/matrix-registration.nix b/nixos/modules/services/misc/matrix-registration.nix
 > @@ -0,0 +1,218 @@
 > [...]
-> +        --add-flags "--config-path='${matrix-registration-config}'"
-> +    '';
-> +  };
-> +
-> +in
-> +{
-> +  options.services.matrix-registration = {
-> +    enable = mkEnableOption "Start Matrix Registration";
+> +            type = types.attrs;
+> +            description = "Python logging configuration";
+> +            default = {
+> +              disable_existing_loggers = false;
+> +              version = 1;
+> +              root = {
+> +                level = "DEBUG";
+> +                handlers = [ "console" "file" ];
 
-Should I end every description with '.'? I've seen both so I am unsure.
+No not necessary, I'm going to remove `file`
