@@ -1,32 +1,38 @@
-From: "mayjs" <mayjs@users.noreply.github.com>
+From: "Johannes May" <johannes@may-se.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: 3.2.1 -> 3.4.0
-Date: Sun, 27 Dec 2020 12:02:22 +0000
-Message-ID: <107708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: 3.2.1 -> 3.4.0
+Date: Sun, 27 Dec 2020 12:02:23 +0000
+Message-ID: <107708.patch.15ff43f8d37e@nixpkgs.nixlore.dev>
+In-Reply-To: <107708@nixpkgs.nixlore.dev>
+References: <107708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107708/commits/15ff43f8d37e37c309b7cb2c0630e01917e01dd1
 X-GitHub-Login: mayjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Release information: https://www.darktable.org/2020/12/darktable-340-released/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107708
-base-commit: 84d5863595984bcc0d09aa121b0a9acf00d26ca0
+ pkgs/applications/graphics/darktable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+index 71c2de08a569..27d4a4ab0e2e 100644
+--- a/pkgs/applications/graphics/darktable/default.nix
++++ b/pkgs/applications/graphics/darktable/default.nix
+@@ -7,12 +7,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.2.1";
++  version = "3.4.0";
+   pname = "darktable";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    sha256 = "035rvqmw386hm0jpi14lf4dnpr5rjkalzjkyprqh42nwi3m86dkf";
++    sha256 = "6dd3de1f5ea9f94af92838c0be5ff30fdaa599aa1d737dcb562f9e0b2b2dbdda";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja llvm pkgconfig intltool perl desktop-file-utils wrapGAppsHook ];
