@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: allow other blas/lapack
-Date: Sun, 27 Dec 2020 22:06:44 +0000
-Message-ID: <99130.merged.1609106804@nixpkgs.nixlore.dev>
-In-Reply-To: <99130@nixpkgs.nixlore.dev>
-References: <99130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uudeview: don't hardeningDisable format
+Date: Sun, 27 Dec 2020 23:21:32 +0000
+Message-ID: <99403.c751527766@nixpkgs.nixlore.dev>
+In-Reply-To: <99403@nixpkgs.nixlore.dev>
+References: <99403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99130
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99403#issuecomment-751527766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee0a3c3daff5aac1fc32f2190dda1d0b42dd47ce.
+Result of `nixpkgs-review pr 99403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- uudeview
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
