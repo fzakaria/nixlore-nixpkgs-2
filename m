@@ -1,8 +1,8 @@
 From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash-completion: fix sha256 hash
-Date: Sun, 27 Dec 2020 17:13:00 +0000
-Message-ID: <107736.closed.1609089180@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2020 17:14:04 +0000
+Message-ID: <107736.reopened.1609089244@nixpkgs.nixlore.dev>
 In-Reply-To: <107736@nixpkgs.nixlore.dev>
 References: <107736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
