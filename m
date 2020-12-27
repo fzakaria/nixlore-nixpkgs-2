@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakrawler: init at 20201224-e39a514
-Date: Sun, 27 Dec 2020 01:18:55 +0000
-Message-ID: <107616.c751413900@nixpkgs.nixlore.dev>
-In-Reply-To: <107616@nixpkgs.nixlore.dev>
-References: <107616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calls: 0.1.5 -> 0.2.0 with init of callaudiod and feedbackd
+Date: Sun, 27 Dec 2020 01:21:49 +0000
+Message-ID: <107681.rc549050256@nixpkgs.nixlore.dev>
+In-Reply-To: <107681.rc549049471@nixpkgs.nixlore.dev>
+References: <107681@nixpkgs.nixlore.dev> <107681.rc549049471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107616#issuecomment-751413900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107681#discussion_r549050256
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107616` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    json-glib
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A daemon to provide haptic (and later more) feedback on events";
+> +    homepage = "https://source.puri.sm/Librem5/feedbackd";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ masipcat pacman99 ];
 
-  1 package built:
-
-- hakrawler
+I'm in the maintainer-list.nix, https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L6734
