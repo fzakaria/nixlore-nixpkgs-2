@@ -1,15 +1,15 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tor: services.tor.torsocks.server not honored
-Date: Mon, 21 Dec 2020 14:32:05 +0000
-Message-ID: <94236.c749003108@nixpkgs.nixlore.dev>
-In-Reply-To: <94236@nixpkgs.nixlore.dev>
-References: <94236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugin-kvantum-qt4: 0.15.3 -> 0.16.0
+Date: Sun, 27 Dec 2020 22:09:46 +0000
+Message-ID: <94300.merged.1609106986@nixpkgs.nixlore.dev>
+In-Reply-To: <94300@nixpkgs.nixlore.dev>
+References: <94300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94236#issuecomment-749003108
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94300
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also getting this
+Merged into master as 5520049b391f384516da514e5075d5d5ff2cecd7.
