@@ -1,28 +1,21 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "VikashKothary" <VikashKothary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarkable-linux-client: init at unstable-2017-10-27
-Date: Sun, 27 Dec 2020 20:39:23 +0000
-Message-ID: <107450.rc549161483@nixpkgs.nixlore.dev>
-In-Reply-To: <107450.patch.6c004c06876a@nixpkgs.nixlore.dev>
-References: <107450@nixpkgs.nixlore.dev> <107450.patch.6c004c06876a@nixpkgs.nixlore.dev>
+Subject: Re: Use different repo for ankisyncd
+Date: Sun, 27 Dec 2020 20:47:59 +0000
+Message-ID: <107526.c751514291@nixpkgs.nixlore.dev>
+In-Reply-To: <107526@nixpkgs.nixlore.dev>
+References: <107526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107450#discussion_r549161483
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107526#issuecomment-751514291
+X-GitHub-Login: VikashKothary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/remarkable-linux-client/default.nix b/pkgs/applications/office/remarkable-linux-client/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      --set-rpath \
-> +      "$out/lib:${libsForQt512.karchive}/lib:${qtdeclarative}/lib:${qtsvg}/lib:${qtbase.out}/lib:${qtwebsockets}/lib:${libGLU}/lib:${stdenv.cc.cc.lib}/lib:${libGL}/lib" \
-> +      "$out/bin/reMarkable"
-> +  '';
-> +  meta = with stdenv.lib; {
-> +    description = "Linux client for interacting with reMarkable cloud";
-> +    homepage = "https://remarkable.engineering";
-> +    license = licenses.unfree; # no source or license in tarball
+Hi @abvbv and @matt-snider,
 
-In the about menu there's a "Legal information" button which shows licenses of opensource libs used, though still not clearly saying which license is used for the app itself
-![image](https://user-images.githubusercontent.com/158999/103179376-b3da1500-488b-11eb-92c1-fba7fdea6341.png)
+Thanks for notifying me of this issue. I can help with that. 
+
+I've released 2.2.0 which is the latest from the tsudoko's branch. There's is also a version 2.3.0 in process. See: https://github.com/ankicommunity/anki-sync-server/pull/65. 
+
+I hope that should resolve your blocker.
