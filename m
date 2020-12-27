@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 84.0.1
-Date: Sun, 27 Dec 2020 19:44:34 +0000
-Message-ID: <107603.r558954986@nixpkgs.nixlore.dev>
-In-Reply-To: <107603@nixpkgs.nixlore.dev>
-References: <107603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: fix Darwin cross compilation for 2.32
+Date: Sun, 27 Dec 2020 19:48:31 +0000
+Message-ID: <107744.c751508688@nixpkgs.nixlore.dev>
+In-Reply-To: <107744@nixpkgs.nixlore.dev>
+References: <107744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107603#pullrequestreview-558954986
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107744#issuecomment-751508688
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Have you tried running a resulting binary on Linux? In #103517 (which I think this might be a dupe of), I needed another fix to make that work.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+edit: oops, running, not building
