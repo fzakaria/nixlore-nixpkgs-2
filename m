@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.18?= =?utf-8?q?.2?=
-Date: Sun, 27 Dec 2020 01:38:29 +0000
-Message-ID: <103818.merged.1609033109@nixpkgs.nixlore.dev>
-In-Reply-To: <103818@nixpkgs.nixlore.dev>
-References: <103818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq: fix path to jq
+Date: Sun, 27 Dec 2020 12:46:32 +0000
+Message-ID: <103737.merged.1609073192@nixpkgs.nixlore.dev>
+In-Reply-To: <103737@nixpkgs.nixlore.dev>
+References: <103737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103737
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c304aa09649e6ccbbd58d6a4bf6da8a29e84304.
+Merged into master as b5bf9da14d28952b2b88a4c51d556014e2d69397.
