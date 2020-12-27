@@ -1,75 +1,33 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blink1-tool: 1.98a -> 2.1.0
-Date: Sun, 27 Dec 2020 16:53:41 +0000
-Message-ID: <107734.patch.fc65f3448a1f@nixpkgs.nixlore.dev>
-In-Reply-To: <107734@nixpkgs.nixlore.dev>
-References: <107734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.18.0 -> 2.19.0
+Date: Sun, 27 Dec 2020 16:54:51 +0000
+Message-ID: <107735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107734/commits/fc65f3448a1fc0db4cc5ac4608eae534f8306349
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107735
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/blink1-tool/default.nix | 39 ++++++++++++++-----------
- 1 file changed, 22 insertions(+), 17 deletions(-)
+https://github.com/LedgerHQ/ledger-live-desktop/releases/tag/v2.19.0
 
-diff --git a/pkgs/tools/misc/blink1-tool/default.nix b/pkgs/tools/misc/blink1-tool/default.nix
-index 5bf38f1b0e7a..e01ddde6be94 100644
---- a/pkgs/tools/misc/blink1-tool/default.nix
-+++ b/pkgs/tools/misc/blink1-tool/default.nix
-@@ -1,30 +1,35 @@
--{ stdenv, fetchurl, libusb1, pkgconfig, ... }:
-+{ stdenv, fetchFromGitHub, libusb1, udev, pkg-config }:
- 
- stdenv.mkDerivation rec {
--  pname = "blink1";
--  version = "1.98a";
-+  pname = "blink1-tool";
-+  version = "2.1.0";
- 
--  src = fetchurl {
--    url = "https://github.com/todbot/blink1/archive/v${version}.tar.gz";
--    sha256 = "1waci6hccv5i50v5d3z7lx4h224fbkj66ywfynnsgn46w0jm6imv";
-+  src = fetchFromGitHub {
-+    owner = "todbot";
-+    repo = "blink1-tool";
-+    rev = "v${version}";
-+    sha256 = "Wsbc6KAs804sx2Nhlqu1zXgZ1iX/44zNQQj32g2j7zQ=";
-+    fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libusb1 ];
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libusb1 udev ];
- 
--  configurePhase = ''
--    cd commandline
--  '';
-+  makeFlags = [ "GIT_TAG=v${version}" ];
-+
-+  buildFlags = [ "blink1-tool" "lib" ];
- 
--  installPhase = ''
--    PREFIX=$out make install
-+  installFlags = [ "PREFIX=${placeholder "out"}" ];
-+  installTargets = [ "install-lib" ];
-+  postInstall = ''
-+    install -D blink1-tool $out/bin/blink1-tool
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Command line client for the blink(1) notification light";
-     homepage = "https://blink1.thingm.com/";
--    license = stdenv.lib.licenses.cc-by-sa-30;
--    maintainers = [ stdenv.lib.maintainers.cransom ];
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.cc-by-sa-30;
-+    maintainers = with maintainers; [ cransom ];
-+    platforms = platforms.linux;
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107735
+base-commit: 534a3330a6885eaab301a1d6b4298191be11154b
