@@ -1,31 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beep: 1.3 -> 1.4.9
-Date: Sun, 27 Dec 2020 15:37:50 +0000
-Message-ID: <107729.rc549127119@nixpkgs.nixlore.dev>
-In-Reply-To: <107729.patch.b414387e0155@nixpkgs.nixlore.dev>
-References: <107729@nixpkgs.nixlore.dev> <107729.patch.b414387e0155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
+Date: Sun, 27 Dec 2020 15:40:27 +0000
+Message-ID: <107730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107729#discussion_r549127119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/beep/default.nix b/pkgs/misc/beep/default.nix
-> @@ -1,25 +1,24 @@
-> [...]
-> -  name = "beep-1.3";
-> -  src = fetchurl {
-> -    url = "http://www.johnath.com/beep/beep-1.3.tar.gz";
-> -    sha256 = "0bgch6jq5cahakk3kbr9549iysf2dik09afixxy5brbxk1xfzb2r";
-> +stdenv.mkDerivation rec {
-> +  pname = "beep";
-> +  version = "1.4.9";
-> +  src = fetchFromGitHub {
+###### Motivation for this change
 
-```suggestion
-  version = "1.4.9";
+Wanted to test AdaptiveSync/LFC without launching a huge game.
 
-  src = fetchFromGitHub {
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107730
+base-commit: 97a9ceefd0ff66ae4066b9d3984008d8ed31d953
