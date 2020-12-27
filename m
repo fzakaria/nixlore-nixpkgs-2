@@ -1,33 +1,38 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "Dmitry Ivankov" <divanorama@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger-live-desktop: 2.18.0 -> 2.19.0
-Date: Sun, 27 Dec 2020 16:54:51 +0000
-Message-ID: <107735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger-live-desktop: 2.18.0 -> 2.19.0
+Date: Sun, 27 Dec 2020 16:54:52 +0000
+Message-ID: <107735.patch.d68dcf97d7fd@nixpkgs.nixlore.dev>
+In-Reply-To: <107735@nixpkgs.nixlore.dev>
+References: <107735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107735/commits/d68dcf97d7fd5ce6cec43d3e4a104b64e30cb49e
 X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/LedgerHQ/ledger-live-desktop/releases/tag/v2.19.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107735
-base-commit: 534a3330a6885eaab301a1d6b4298191be11154b
+ pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+index 4c64c595fefb..bb2fc8933993 100644
+--- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
++++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "ledger-live-desktop";
+-  version = "2.18.0";
++  version = "2.19.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
+-    sha256 = "19sx9n5mij68v07vy65h1c16rgbpll3kagr437cjb7r95k3nk2zn";
++    sha256 = "13z4v64z58b8fxph3rgjqy1z1y2agmarfr8cihlkf0ndssicasdl";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
