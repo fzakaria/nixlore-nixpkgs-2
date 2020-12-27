@@ -1,66 +1,35 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meslo-lgs-nf: init at 2020-03-22
-Date: Sun, 27 Dec 2020 18:24:46 +0000
-Message-ID: <107745.patch.4e9e2ed1a603@nixpkgs.nixlore.dev>
-In-Reply-To: <107745@nixpkgs.nixlore.dev>
-References: <107745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.09] ungoogled-chromium: 85.0.4183.102-1 -> 87.0.4280.88-1
+Date: Sun, 27 Dec 2020 18:25:09 +0000
+Message-ID: <107746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107745/commits/4e9e2ed1a603ad93f2f55b9612bff46c45b3dd0f
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107746
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/data/fonts/meslo-lgs-nf/default.nix | 26 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/data/fonts/meslo-lgs-nf/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/meslo-lgs-nf/default.nix b/pkgs/data/fonts/meslo-lgs-nf/default.nix
-new file mode 100644
-index 000000000000..36ce33cd7d2d
---- /dev/null
-+++ b/pkgs/data/fonts/meslo-lgs-nf/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "meslo-lgs-nf";
-+  version = "2020-03-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "romkatv";
-+    repo = "powerlevel10k-media";
-+    rev = "32c7d40239c93507277f14522be90b5750f442c9";
-+    sha256 = "10hq4whai1rqj495w4n80p0y21am8rihm4rc40xq7241d6dzilrd";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/truetype
-+    cp $src/*.ttf $out/share/fonts/truetype
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Meslo Nerd Font patched for Powerlevel10k";
-+    homepage = "https://github.com/romkatv/powerlevel10k-media";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ bbigras ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0817904c93b..2b994c1a9daa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19884,6 +19884,8 @@ in
- 
-   meslo-lg = callPackage ../data/fonts/meslo-lg {};
- 
-+  meslo-lgs-nf = callPackage ../data/fonts/meslo-lgs-nf {};
-+
-   migmix = callPackage ../data/fonts/migmix {};
- 
-   migu = callPackage ../data/fonts/migu {};
+This'll help a bit when backporting #106475 (and obviously this'll fix quite a few security issues too).
+
+I'll try to test this using Chromium's VM test. But it'll likely fail on 20.09 due to too old system dependencies (for Chromium we never backported #100110 and #101467 to 20.09 and it'll likely have to remain that way for this release).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107746
+base-commit: 6b61c1d13a910a1f29ec20b79d4107cce67267b7
