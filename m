@@ -1,32 +1,38 @@
 From: "ivanbrennan" <ivan.brennan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/xmonad: install man pages
-Date: Sun, 27 Dec 2020 05:39:40 +0000
-Message-ID: <107696.patch.63d81e627866@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos/xmonad: comment grammar fixups
+Date: Sun, 27 Dec 2020 05:39:41 +0000
+Message-ID: <107696.patch.747e59bfcd8e@nixpkgs.nixlore.dev>
 In-Reply-To: <107696@nixpkgs.nixlore.dev>
 References: <107696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696/commits/63d81e62786622c54eb9c0ac98fb77c60c7acebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696/commits/747e59bfcd8eaf5d21494066593dcac580ef85d0
 X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit, man pages were not installed if the "config"
-option was set.
 ---
- nixos/modules/services/x11/window-managers/xmonad.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/x11/window-managers/xmonad.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-index c24a4f5632c8..d3bca49d27cf 100644
+index d3bca49d27cf..018d112d31aa 100644
 --- a/nixos/modules/services/x11/window-managers/xmonad.nix
 +++ b/nixos/modules/services/x11/window-managers/xmonad.nix
-@@ -27,6 +27,7 @@ let
-       pkgs.runCommandLocal "xmonad" {
-         nativeBuildInputs = [ pkgs.makeWrapper ];
-       } ''
-+        install -D ${xmonadEnv}/share/man/man1/xmonad.1.gz $out/share/man/man1/xmonad.1.gz
-         makeWrapper ${configured}/bin/xmonad $out/bin/xmonad \
-           --set NIX_GHC "${xmonadEnv}/bin/ghc" \
-           --set XMONAD_XMESSAGE "${pkgs.xorg.xmessage}/bin/xmessage"
+@@ -84,13 +84,13 @@ in {
+           This setup is then analogous to other (non-NixOS) linux distributions.
+ 
+           If you do set this option, you likely want to use "launch" as your
+-          entry point for xmonad (as in the example), to avoid xmonads
++          entry point for xmonad (as in the example), to avoid xmonad's
+           recompilation logic on startup. Doing so will render the default
+           "mod+q" restart key binding dysfunctional though, because that attempts
+           to call your binary with the "--restart" command line option, unless
+           you implement that yourself. You way mant to bind "mod+q" to
+           <literal>(restart "xmonad" True)</literal> instead, which will just restart
+-          xmonad from PATH. This allows e.g. switching to the new xmonad binary,
++          xmonad from PATH. This allows e.g. switching to the new xmonad binary
+           after rebuilding your system with nixos-rebuild.
+ 
+           If you actually want to run xmonad with a config specified here, but
