@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazygit: 0.23.7 -> 0.24.2
-Date: Sun, 27 Dec 2020 12:26:25 +0000
-Message-ID: <107710.c751461749@nixpkgs.nixlore.dev>
-In-Reply-To: <107710@nixpkgs.nixlore.dev>
-References: <107710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: skip dynamic linker for static binaries
+Date: Sun, 27 Dec 2020 12:29:52 +0000
+Message-ID: <107596.c751462094@nixpkgs.nixlore.dev>
+In-Reply-To: <107596@nixpkgs.nixlore.dev>
+References: <107596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107710#issuecomment-751461749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107596#issuecomment-751462094
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lazygit
+@Mic92 since others seem to do the build stuff, I'll unsubscribe here. Feel free to ping me if you need me again
