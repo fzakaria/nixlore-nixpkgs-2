@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
-Date: Sun, 27 Dec 2020 15:36:41 +0000
-Message-ID: <105010.c751481707@nixpkgs.nixlore.dev>
-In-Reply-To: <105010@nixpkgs.nixlore.dev>
-References: <105010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
+Date: Sun, 27 Dec 2020 18:30:00 +0000
+Message-ID: <104694.c751501074@nixpkgs.nixlore.dev>
+In-Reply-To: <104694@nixpkgs.nixlore.dev>
+References: <104694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-751481707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#issuecomment-751501074
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105010` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Please fix that no tests are run or disable them and add a pythonImportCheck.
 
-  1 package built:
-
-- pulumi-bin
+Done!
