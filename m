@@ -1,29 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_haskellPackages.Agda:_Fix_build_for_ghc_8.10.2_?= =?utf-8?q?=E2=86=92_8.10.3_upgrade?=
-Date: Sun, 27 Dec 2020 12:51:47 +0000
-Message-ID: <107695.rc549109779@nixpkgs.nixlore.dev>
-In-Reply-To: <107695.rc549073624@nixpkgs.nixlore.dev>
-References: <107695@nixpkgs.nixlore.dev> <107695.rc549073624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
+Date: Sun, 27 Dec 2020 12:52:13 +0000
+Message-ID: <107654.rc549109826@nixpkgs.nixlore.dev>
+In-Reply-To: <107654.patch.8d1983120d4a@nixpkgs.nixlore.dev>
+References: <107654@nixpkgs.nixlore.dev> <107654.patch.8d1983120d4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107695#discussion_r549109779
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549109826
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-> @@ -98,4 +98,10 @@ self: super: {
+> diff --git a/nixos/modules/services/misc/matrix-registration.nix b/nixos/modules/services/misc/matrix-registration.nix
+> @@ -0,0 +1,218 @@
 > [...]
->    # Break out of "Cabal < 3.2" constraint.
->    stylish-haskell = doJailbreak super.stylish-haskell;
-> +
-> +  # Agda 2.6.1.2 only declares a transformers dependency for ghc < 8.10.3.
-> +  Agda = appendPatch super.Agda (pkgs.fetchpatch {
-> +    url = "https://github.com/agda/agda/commit/76278c23d447b49f59fac581ca4ac605792aabbc.patch";
-> +    sha256 = "1g34g8a09j73h89pk4cdmri0nb0qg664hkff45amcr9kyz14a9f3";
-> +  });
+> +            type = types.attrs;
+> +            description = "Python logging configuration";
+> +            default = {
+> +              disable_existing_loggers = false;
+> +              version = 1;
+> +              root = {
+> +                level = "DEBUG";
+> +                handlers = [ "console" "file" ];
 
-Thanks for asking upstream.
-
-Feel free to ping me here in a few days if they don't end up getting back to you about doing a Hackage revision, and I'll merge this in for you.
+Do we need 2 loggers? Generally we try to stick to `journald` logging (in this case via `stdout`).
