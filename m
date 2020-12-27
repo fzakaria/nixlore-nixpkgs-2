@@ -1,32 +1,19 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kermit: use postPatch instead of patchPhase
-Date: Sun, 27 Dec 2020 00:36:30 +0000
-Message-ID: <107683.patch.a48184dccc8a@nixpkgs.nixlore.dev>
-In-Reply-To: <107683@nixpkgs.nixlore.dev>
-References: <107683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naabu: init at 2.0.3
+Date: Sun, 27 Dec 2020 00:38:20 +0000
+Message-ID: <107615.c751411411@nixpkgs.nixlore.dev>
+In-Reply-To: <107615@nixpkgs.nixlore.dev>
+References: <107615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107683/commits/a48184dccc8a62ac2f4b104e7ea8ea2247fb6cf1
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107615#issuecomment-751411411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary to regain the ability to add patches via overrides.
----
- pkgs/tools/misc/kermit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 107615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/kermit/default.nix b/pkgs/tools/misc/kermit/default.nix
-index ddb51adc6c93..2155b8676bec 100644
---- a/pkgs/tools/misc/kermit/default.nix
-+++ b/pkgs/tools/misc/kermit/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     tar xvzf $src
-   '';
- 
--  patchPhase = ''
-+  postPatch = ''
-     sed -i -e 's@-I/usr/include/ncurses@@' \
-       -e 's@/usr/local@'"$out"@ makefile
-   '';
+  1 package built:
+
+- naabu
