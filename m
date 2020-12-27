@@ -1,24 +1,23 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: build on darwin
-Date: Sun, 27 Dec 2020 15:19:52 +0000
-Message-ID: <97101.rc549125319@nixpkgs.nixlore.dev>
-In-Reply-To: <97101.rc549050900@nixpkgs.nixlore.dev>
-References: <97101@nixpkgs.nixlore.dev> <97101.rc549050900@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2020 15:22:36 +0000
+Message-ID: <97101.c751479980@nixpkgs.nixlore.dev>
+In-Reply-To: <97101@nixpkgs.nixlore.dev>
+References: <97101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101#discussion_r549125319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101#issuecomment-751479980
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-> @@ -26,8 +29,16 @@ buildPythonPackage rec {
->  
->    doCheck = false;
->  
-> -  nativeBuildInputs = [ pkgconfig which doxygen wxGTK ];
-> -  buildInputs = [ ncurses wxGTK.gtk ];
-> +  nativeBuildInputs = [ pkgconfig which doxygen ]
+Now I'm stuck, because I cannot even start to build `wxmac` locally. `nixpkgs-review rev HEAD -p wxmac` fails:
 
-Everything in `pkgs/top-level/python-packages.nix` passes `pkgs.pkgconfig`. Doesn't look to me that we should change that here.
+```log
+  checking whether we are cross compiling... configure: error: in `/private/var/folders/8v/x5w4x7t942b6czr737rd1x0m0000gn/T/nix-build-wxmac-3.0.5.1.drv-0/source':
+  configure: error: cannot run C compiled programs.
+  If you meant to cross compile, use `--host'.
+```
+
+@SuperSandro2000 How did you get this to work in the first place?
