@@ -1,31 +1,49 @@
 From: "ivanbrennan" <ivan.brennan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/xmonad: add ivanbrennan to maintainers
-Date: Sun, 27 Dec 2020 05:39:43 +0000
-Message-ID: <107696.patch.a53ac621b948@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixos/xmonad: adjust compileRestart example
+Date: Sun, 27 Dec 2020 05:39:44 +0000
+Message-ID: <107696.patch.88eee47d5d55@nixpkgs.nixlore.dev>
 In-Reply-To: <107696@nixpkgs.nixlore.dev>
 References: <107696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696/commits/a53ac621b9484e2e28e940e1f3f9644abb3999e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696/commits/88eee47d5d55a5ad6152e0e38a094b3b7910a378
 X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/window-managers/xmonad.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../services/x11/window-managers/xmonad.nix       | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-index 9a757212245c..d35d6e3d8ac5 100644
+index d35d6e3d8ac5..c0793002a749 100644
 --- a/nixos/modules/services/x11/window-managers/xmonad.nix
 +++ b/nixos/modules/services/x11/window-managers/xmonad.nix
-@@ -35,7 +35,7 @@ let
+@@ -111,16 +111,21 @@ in {
  
-   xmonad = if (cfg.config != null) then xmonad-config else xmonad-vanilla;
- in {
--  meta.maintainers = with maintainers; [ lassulus xaverdh ];
-+  meta.maintainers = with maintainers; [ lassulus xaverdh ivanbrennan ];
+           compiledConfig = printf "xmonad-%s-%s" arch os
  
-   options = {
-     services.xserver.windowManager.xmonad = {
+-          compileRestart = whenX (recompile True) . catchIO $ do
+-              dir  <- getXMonadDataDir
+-              args <- getArgs
+-              executeFile (dir </> compiledConfig) False args Nothing
++          compileRestart resume =
++            whenX (recompile True) $
++              when resume writeStateToFile
++                *> catchIO
++                  ( do
++                      dir <- getXMonadDataDir
++                      args <- getArgs
++                      executeFile (dir </> compiledConfig) False args Nothing
++                  )
+ 
+           main = launch defaultConfig
+               { modMask = mod4Mask -- Use Super instead of Alt
+               , terminal = "urxvt" }
+               `additionalKeys`
+-              [ ( (mod4Mask,xK_r), writeStateToFile >> compileRestart )
++              [ ( (mod4Mask,xK_r), compileRestart True)
+               , ( (mod4Mask,xK_q), restart "xmonad" True ) ]
+         '';
+       };
