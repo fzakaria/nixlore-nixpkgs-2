@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 0.27.0 -> 0.36.10
-Date: Sun, 27 Dec 2020 02:57:27 +0000
-Message-ID: <106779.merged.1609037847@nixpkgs.nixlore.dev>
-In-Reply-To: <106779@nixpkgs.nixlore.dev>
-References: <106779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode, vscodium: 1.51.1 -> 1.52.1 & add aarch64-linux, armv7l-linux builds
+Date: Sun, 27 Dec 2020 04:57:53 +0000
+Message-ID: <107052.c751426449@nixpkgs.nixlore.dev>
+In-Reply-To: <107052@nixpkgs.nixlore.dev>
+References: <107052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106779
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107052#issuecomment-751426449
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ee6c35110d21286cde2ad2e5f85db133bb95cf.
+It works on my Pinebook Pro (and my regular `x86_64-linux` desktop). Thanks!
