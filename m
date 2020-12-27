@@ -1,28 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] xfce: update src to use new git repository
-Date: Sun, 27 Dec 2020 18:12:24 +0000
-Message-ID: <107742.rc549147706@nixpkgs.nixlore.dev>
-In-Reply-To: <107742.patch.237ea07b9b32@nixpkgs.nixlore.dev>
-References: <107742@nixpkgs.nixlore.dev> <107742.patch.237ea07b9b32@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2020 18:13:42 +0000
+Message-ID: <107742.r558950456@nixpkgs.nixlore.dev>
+In-Reply-To: <107742@nixpkgs.nixlore.dev>
+References: <107742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107742#discussion_r549147706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107742#pullrequestreview-558950456
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
-> @@ -2,13 +2,13 @@
->  , gtk2, libwnck, libxfce4util, xfce4-panel, wafHook }:
->  
->  stdenv.mkDerivation rec {
-> -  ver = "0.3.1";
-> +  pname = "xfce4-namebar-plugin";
-> +  version = "0.3.1";
-
-latest is 1.0.0
-
-```suggestion
-  version = "1.0.0";
-```
+Changes requested.
