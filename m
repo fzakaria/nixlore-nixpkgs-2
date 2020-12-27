@@ -1,21 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] banner: 1.3.4 -> 1.3.5
-Date: Sun, 27 Dec 2020 14:21:14 +0000
-Message-ID: <107722.c751473299@nixpkgs.nixlore.dev>
-In-Reply-To: <107722@nixpkgs.nixlore.dev>
-References: <107722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neochat / spectral cleanups
+Date: Sun, 27 Dec 2020 14:21:28 +0000
+Message-ID: <107700.c751473314@nixpkgs.nixlore.dev>
+In-Reply-To: <107700@nixpkgs.nixlore.dev>
+References: <107700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107722#issuecomment-751473299
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107700#issuecomment-751473314
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I noticed you dropped kitemmodels
 
-  1 package built:
+Not needed.
 
-- banner
+> along with the qt wrap hook)? 
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+When we use `mkDerivation` from `libsForQt5` this is handled for us.
