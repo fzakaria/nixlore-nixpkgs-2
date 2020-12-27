@@ -1,29 +1,52 @@
-From: "DarthPJB" <DarthPJB@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Per-user packages fail to install with altered user.name
-Date: Sun, 27 Dec 2020 19:34:43 +0000
-Message-ID: <107353.c751507508@nixpkgs.nixlore.dev>
-In-Reply-To: <107353@nixpkgs.nixlore.dev>
-References: <107353@nixpkgs.nixlore.dev>
+Subject: Re: pkgs is a mess
+Date: Sun, 27 Dec 2020 19:40:08 +0000
+Message-ID: <107539.c751507992@nixpkgs.nixlore.dev>
+In-Reply-To: <107539@nixpkgs.nixlore.dev>
+References: <107539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107353#issuecomment-751507508
-X-GitHub-Login: DarthPJB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-751507992
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having difficulty unfortunately;
+> when you are doing a thing that will eventually fail (unfree/wrong platform will not go away)
 
-```
-    environment.etc = (mapAttrs' (name: { packages, ... }: {
-      name = "profiles/per-user/${user.name}";
-```
-This line is resolving user.name as 'Foo' rather than 'Bar' (as per my previous example)
-```
-    environment.profiles = [ "$HOME/.nix-profile" ]
-      ++ map (user: "/etc/profiles/per-user/${user.name}")
-      (builtins.attrValues cfg.users);
-```
-This line below resolves as 'Bar' (the correct result)
+The problem isn't *that* it's doing that, it's *how*. It's a dumb abort as soon as you try to touch it.
 
-I've just learnt the correct process to use nix repl to query the state of these variables, which is much better than nixos-rebuilding every time :smile:
+Packages that aren't available for your platform, are unfree, broken or have some other well-defined defect don't behave like that.
+
+> A simple well-defined exception of darwin?
+
+I think you're misunderstanding me, I don't want everything under pkgs to be a derivation that can be instantiated or even built, I want to get pkgs into a state where I can work with its attributes without `abort`ing unexpectedly (or worse).
+
+Quote:
+
+>> Everything under pkgs should at least eval so far to be type-checkable. 
+
+Something simple like `filterAttrs (n: v: !v.meta.broken) pkgs` should be possible in a well-behaved set of pkgs IMO.
+
+> Note that a ton of such wrappers need to be maintained together with some package
+
+Why would that be an issue?
+
+Wrappers/generators go to their respective sets and the packages set can then freely use them to make actual packages.
+
+> So is your first step to find what should be in pkgs-lib?
+
+I think a good first step would be to define what categories of user-visible things there are in nixpkgs.
+
+What I can think of on the top of my head:
+
+* constants: just values (e.g. lib.trivial.release)
+* pkgs: constants that can be instantiated to a single drv when not defect and have some metadata (pname, version, meta)
+* functions: lambdas with a name
+* generators: functions that eval to a pkg (or set of pkgs?) given some arguments (e.g. pkgs.runCommand, fetchers)
+* wrappers: generators that take a pkg and return a new pkg that extends the old one
+* sets of all the above
+
+What else is there?
+
+After we've done that we think about how to integrate them into nixpkgs data structure, move around all the things that are in the wrong place and then throw them together to get back a superset of the current pkgs.
