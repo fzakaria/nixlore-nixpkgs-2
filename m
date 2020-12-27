@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gospider: init at 1.1.4
-Date: Sun, 27 Dec 2020 14:26:12 +0000
-Message-ID: <107726.c751473767@nixpkgs.nixlore.dev>
-In-Reply-To: <107726@nixpkgs.nixlore.dev>
-References: <107726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] XMonad: configured recompile
+Date: Sun, 27 Dec 2020 14:26:22 +0000
+Message-ID: <107696.c751473780@nixpkgs.nixlore.dev>
+In-Reply-To: <107696@nixpkgs.nixlore.dev>
+References: <107696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107726#issuecomment-751473767
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696#issuecomment-751473780
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> So if I have a xmonad config specified, have a binding for `restart "xmonad" True` and I then rebuild my system. Will pressing the recompile button bring me to the xmonad before the rebuild or the one after the rebuild?
 
-  1 package built:
-
-- gospider
+@Lassulus Pressing the key (triggering `restart "xmonad" True`) will bring you to the xmonad after the rebuild.
