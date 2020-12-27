@@ -1,15 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-collect-garbage -d fails when the disk is full (disk is out of free space)
-Date: Sun, 27 Dec 2020 13:01:34 +0000
-Message-ID: <107688.c751465191@nixpkgs.nixlore.dev>
-In-Reply-To: <107688@nixpkgs.nixlore.dev>
-References: <107688@nixpkgs.nixlore.dev>
+Subject: josm: build from source
+Date: Sun, 27 Dec 2020 13:01:59 +0000
+Message-ID: <107714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107688#issuecomment-751465191
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107714
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also experienced this on a pure `zfs` system once.
+**Describe the bug**
+it was criticized that josm is not properly build from source
+
+https://chaos.social/web/statuses/105447352890290401
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/josm/default.nix
+
+**Notify maintainers**
+@rycee @sikmir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107714
