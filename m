@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode, vscodium: 1.51.1 -> 1.52.1 & add aarch64-linux, armv7l-linux builds
-Date: Sun, 27 Dec 2020 04:57:53 +0000
-Message-ID: <107052.c751426449@nixpkgs.nixlore.dev>
-In-Reply-To: <107052@nixpkgs.nixlore.dev>
-References: <107052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlarchive2maildir: 0.0.8 -> 0.0.9
+Date: Sun, 27 Dec 2020 11:56:26 +0000
+Message-ID: <106853.merged.1609070186@nixpkgs.nixlore.dev>
+In-Reply-To: <106853@nixpkgs.nixlore.dev>
+References: <106853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107052#issuecomment-751426449
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106853
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works on my Pinebook Pro (and my regular `x86_64-linux` desktop). Thanks!
+Merged into master as 84d5863595984bcc0d09aa121b0a9acf00d26ca0.
