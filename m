@@ -1,15 +1,29 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: ease src override
-Date: Sun, 27 Dec 2020 15:56:35 +0000
-Message-ID: <107717.c751483946@nixpkgs.nixlore.dev>
-In-Reply-To: <107717@nixpkgs.nixlore.dev>
-References: <107717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstrophe: 0.10.0 -> 0.10.1
+Date: Sun, 27 Dec 2020 15:59:55 +0000
+Message-ID: <107644.rc549129476@nixpkgs.nixlore.dev>
+In-Reply-To: <107644.rc549111398@nixpkgs.nixlore.dev>
+References: <107644@nixpkgs.nixlore.dev> <107644.rc549111398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107717#issuecomment-751483946
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107644#discussion_r549129476
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the hooks
+> diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
+> @@ -1,35 +1,33 @@
+> [...]
+> -    sha256 = "1hizw695fw0cy88h1dpl9pvniapml2zw9yvxck8xvxbqfz54jwja";
+> +    sha256 = "11d341avsfr0z4lq15cy5dkmff6qpy91wkgzdpfdy31l27pa1g79";
+>    };
+>  
+> -  nativeBuildInputs = [ automake autoconf pkgconfig libtool check ];
+> -  buildInputs = [ openssl expat ];
+> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+> +  buildInputs = [ openssl expat libtool check ];
+
+> No problem. Can you please mark it as broken on darwin? So I won't nag you about this on the next update.
+
+All done :)
