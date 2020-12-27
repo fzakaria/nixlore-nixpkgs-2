@@ -1,69 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httpx: init at 1.0.3
-Date: Sun, 27 Dec 2020 12:02:37 +0000
-Message-ID: <107709.patch.0bb9615b320b@nixpkgs.nixlore.dev>
-In-Reply-To: <107709@nixpkgs.nixlore.dev>
-References: <107709@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: won't trigger rebuild when args updated
+Date: Sun, 27 Dec 2020 12:03:51 +0000
+Message-ID: <107701.c751459624@nixpkgs.nixlore.dev>
+In-Reply-To: <107701@nixpkgs.nixlore.dev>
+References: <107701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107709/commits/0bb9615b320bc72b31276a758ba1b0eb3ce07ca2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107701#issuecomment-751459624
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/httpx/default.nix | 30 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/security/httpx/default.nix
+This is not a bug, but caused by `fetchpatch` producing a so called [fixed-output derivation](https://nixos.org/manual/nix/stable/#fixed-output-drvs).
 
-diff --git a/pkgs/tools/security/httpx/default.nix b/pkgs/tools/security/httpx/default.nix
-new file mode 100644
-index 000000000000..c7d83075e9da
---- /dev/null
-+++ b/pkgs/tools/security/httpx/default.nix
-@@ -0,0 +1,30 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, stdenv
-+}:
-+
-+buildGoModule rec {
-+  pname = "httpx";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "projectdiscovery";
-+    repo = "httpx";
-+    rev = "v${version}";
-+    sha256 = "15ihc5926kbai16i59c7bmvgd162qq9dpd52g4vrp7dq4jrz155m";
-+  };
-+
-+  vendorSha256 = "0fg93vhwpx113fpw8qg4ram4bdh6a8x3a36pr1c962s4vhrabwy2";
-+
-+  meta = with stdenv.lib; {
-+    description = "Fast and multi-purpose HTTP toolkit";
-+    longDescription = ''
-+      httpx is a fast and multi-purpose HTTP toolkit allow to run multiple
-+      probers using retryablehttp library, it is designed to maintain the
-+      result reliability with increased threads.
-+    '';
-+    homepage = "https://github.com/projectdiscovery/httpx";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81139998f00e..a0aa276a8a2f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4752,6 +4752,8 @@ in
- 
-   httptunnel = callPackage ../tools/networking/httptunnel { };
- 
-+  httpx = callPackage ../tools/security/httpx { };
-+
-   hubicfuse = callPackage ../tools/filesystems/hubicfuse { };
- 
-   humanfriendly = with python3Packages; toPythonApplication humanfriendly;
+This means the derivation is identified by its output hash rather than its inputs and therefore not rebuilt if the output hash is the same as already present in `/nix/store`.
+
+This has several reasons:
+
+* We need to pin the output hash of stuff fetched from the internet to prevent arbitrary stuff is injected into a derivation by someone controlling the used server.
+* We avoid unnecessary rebuilds if an url changes because we switch to a different mirror or the upstream directory layout changes.
+* …
+
+The easiest workflow for situations as yours is to change the `sha256` value: You can replace the first view characters of it with `0` and the hash will still be valid, but different causing nix to try to rebuild the derivation. For some fetchers you can use specialized [`nix-prefetch-*](https://search.nixos.org/packages?channel=20.09&from=0&size=30&sort=relevance&query=nix-prefetch) tools to determine the needed hash.
