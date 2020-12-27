@@ -1,27 +1,28 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
-Date: Sun, 27 Dec 2020 02:05:23 +0000
-Message-ID: <107654.rc549053522@nixpkgs.nixlore.dev>
-In-Reply-To: <107654.rc549028909@nixpkgs.nixlore.dev>
-References: <107654@nixpkgs.nixlore.dev> <107654.rc549028909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapyuhd: 0.3.6 -> 0.4.1
+Date: Sun, 27 Dec 2020 02:05:53 +0000
+Message-ID: <107687.rc549053570@nixpkgs.nixlore.dev>
+In-Reply-To: <107687.patch.b3e155a11b56@nixpkgs.nixlore.dev>
+References: <107687@nixpkgs.nixlore.dev> <107687.patch.b3e155a11b56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549053522
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107687#discussion_r549053570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-registration/default.nix b/pkgs/servers/matrix-registration/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  # which has `matrix-registration` in its environment.
-> +  passthru.alembic = alembic.overrideAttrs (old: {
-> +    propagatedBuildInputs = old.propagatedBuildInputs ++ dbDrivers ++ [
-> +      pkgs.matrix-registration
-> +    ];
-> +  });
-> +
-> +  meta = with stdenv.lib; {
+> diff --git a/pkgs/applications/radio/soapyuhd/default.nix b/pkgs/applications/radio/soapyuhd/default.nix
+> @@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+>      owner = "pothosware";
+>      repo = "SoapyUHD";
+>      rev = "soapy-uhd-${version}";
+> -    sha256 = "11kp5iv21k8lqwjjydzqmcxdgpm6yicw6d3jhzvcvwcavd41crs7";
+> +    sha256 = "14rk9ap9ayks2ma6mygca08yfds9bgfmip8cvwl87l06hwhnlwhj";
+>    };
+>  
+>    nativeBuildInputs = [ cmake pkgconfig ];
 
-Id actually recommend dropping lib entirely and just using stdenv.lib.
+```suggestion
+  nativeBuildInputs = [ cmake pkg-config ];
+```
