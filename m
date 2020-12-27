@@ -1,33 +1,28 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server: nuked references to GHC causes hlint plugin to fail
-Date: Sun, 27 Dec 2020 20:12:32 +0000
-Message-ID: <107098.c751510940@nixpkgs.nixlore.dev>
-In-Reply-To: <107098@nixpkgs.nixlore.dev>
-References: <107098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarkable-linux-client: init at unstable-2017-10-27
+Date: Sun, 27 Dec 2020 20:39:23 +0000
+Message-ID: <107450.rc549161483@nixpkgs.nixlore.dev>
+In-Reply-To: <107450.patch.6c004c06876a@nixpkgs.nixlore.dev>
+References: <107450@nixpkgs.nixlore.dev> <107450.patch.6c004c06876a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107098#issuecomment-751510940
-X-GitHub-Login: jul1u5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107450#discussion_r549161483
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply. I have found that `NIX_GHC_LIBDIR` does indeed fix the issue. Here is an environment that works for me:
-```nix
-with import <nixpkgs> {};
-mkShell {
-  buildInputs = [
-    ghc
-    cabal-install
-    haskell-language-server
-  ];
+> diff --git a/pkgs/applications/office/remarkable-linux-client/default.nix b/pkgs/applications/office/remarkable-linux-client/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +      --set-rpath \
+> +      "$out/lib:${libsForQt512.karchive}/lib:${qtdeclarative}/lib:${qtsvg}/lib:${qtbase.out}/lib:${qtwebsockets}/lib:${libGLU}/lib:${stdenv.cc.cc.lib}/lib:${libGL}/lib" \
+> +      "$out/bin/reMarkable"
+> +  '';
+> +  meta = with stdenv.lib; {
+> +    description = "Linux client for interacting with reMarkable cloud";
+> +    homepage = "https://remarkable.engineering";
+> +    license = licenses.unfree; # no source or license in tarball
 
-  shellHook = ''
-    export NIX_GHC="${ghc}/bin/ghc"
-    export NIX_GHCPKG="${ghc}/bin/ghc-pkg"
-    export NIX_GHC_DOCDIR="${ghc}/share/doc/ghc/html"
-    export NIX_GHC_LIBDIR="${ghc}/lib/ghc-$($NIX_GHC --numeric-version)"
-  '';
-}
-```
-However, I am now quite confused why these environment variables are not needed to be set up for the language server under `haskellPackages`.
+In the about menu there's a "Legal information" button which shows licenses of opensource libs used, though still not clearly saying which license is used for the app itself
+![image](https://user-images.githubusercontent.com/158999/103179376-b3da1500-488b-11eb-92c1-fba7fdea6341.png)
