@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
-Date: Sun, 27 Dec 2020 10:22:33 +0000
-Message-ID: <104292.c751449755@nixpkgs.nixlore.dev>
-In-Reply-To: <104292@nixpkgs.nixlore.dev>
-References: <104292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: add plugin option-type
+Date: Sun, 27 Dec 2020 10:55:13 +0000
+Message-ID: <104111.closed.1609066513@nixpkgs.nixlore.dev>
+In-Reply-To: <104111@nixpkgs.nixlore.dev>
+References: <104111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-751449755
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104111
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand, I'll just vendor the file for now :)
+Closed without merging.
