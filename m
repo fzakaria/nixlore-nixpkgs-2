@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Sun, 27 Dec 2020 22:31:19 +0000
-Message-ID: <102512.rc549171797@nixpkgs.nixlore.dev>
-In-Reply-To: <102512.patch.aa691f07224b@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev> <102512.patch.aa691f07224b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexicon: 3.4.3 -> 3.4.4
+Date: Sun, 27 Dec 2020 23:33:26 +0000
+Message-ID: <102223.c751528933@nixpkgs.nixlore.dev>
+In-Reply-To: <102223@nixpkgs.nixlore.dev>
+References: <102223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r549171797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102223#issuecomment-751528933
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-> @@ -0,0 +1,66 @@
-> +{ stdenv, requireFile, fetchpatch, kernel }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "decklink";
-> +  version = "11.6";
-
-```suggestion
-  version = "11.6a26";
-```
+@flyfloh Please resolve the merge conflict.
