@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: fix runtime error and bump to 2020.1225.0
-Date: Sat, 26 Dec 2020 19:10:51 +0000
-Message-ID: <106377.merged.1609009851@nixpkgs.nixlore.dev>
-In-Reply-To: <106377@nixpkgs.nixlore.dev>
-References: <106377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
+Date: Sun, 27 Dec 2020 12:53:38 +0000
+Message-ID: <106118.c751464409@nixpkgs.nixlore.dev>
+In-Reply-To: <106118@nixpkgs.nixlore.dev>
+References: <106118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106118#issuecomment-751464409
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81181e752ad6aa8137ce23318b7405286ba66a1c.
+I opened #107713 to port this update to NixOS 20.09. Please note that this change must go through the staging branch, so it may take several weeks to reach the release channel.
