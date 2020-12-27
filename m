@@ -1,24 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] XMonad: configured recompile
-Date: Sun, 27 Dec 2020 14:20:42 +0000
-Message-ID: <107696.rc549118963@nixpkgs.nixlore.dev>
-In-Reply-To: <107696.patch.231992cbf5fc@nixpkgs.nixlore.dev>
-References: <107696@nixpkgs.nixlore.dev> <107696.patch.231992cbf5fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Iwd: fix cross compilation
+Date: Sun, 27 Dec 2020 14:20:52 +0000
+Message-ID: <107712.merged.1609078852@nixpkgs.nixlore.dev>
+In-Reply-To: <107712@nixpkgs.nixlore.dev>
+References: <107712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696#discussion_r549118963
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107712
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-> @@ -108,7 +120,7 @@ in {
->                { modMask = mod4Mask -- Use Super instead of Alt
->                , terminal = "urxvt" }
->                `additionalKeys`
-> -              [ ( (mod4Mask,xK_r), compileRestart )
-> +              [ ( (mod4Mask,xK_r), writeStateToFile >> compileRestart )
-
-good catch adding `writeStateToFile`, I forgot about layout in my original pr..
-But we probably want to add that in `compileRestart` itself instead of here, I think.
+Merged into master as 5bfb673137d95ea3339b491edcd04dff6c271580.
