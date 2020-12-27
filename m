@@ -1,39 +1,58 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charliecloud: 0.20 -> 0.21
-Date: Sun, 27 Dec 2020 21:35:06 +0000
-Message-ID: <107758.patch.8ab8ada2f58f@nixpkgs.nixlore.dev>
-In-Reply-To: <107758@nixpkgs.nixlore.dev>
-References: <107758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kea: 1.5.0-P1 -> 1.8.2
+Date: Sun, 27 Dec 2020 21:41:34 +0000
+Message-ID: <107759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107758/commits/8ab8ada2f58f0e4d16ff91899d378aa8c8183c89
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107759
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/charliecloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/charliecloud/default.nix b/pkgs/applications/virtualization/charliecloud/default.nix
-index d6cbc25d883b..79e32007144f 100644
---- a/pkgs/applications/virtualization/charliecloud/default.nix
-+++ b/pkgs/applications/virtualization/charliecloud/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
- 
--  version = "0.20";
-+  version = "0.21";
-   pname = "charliecloud";
- 
-   src = fetchFromGitHub {
-     owner = "hpc";
-     repo = "charliecloud";
-     rev = "v${version}";
--    sha256 = "15ihffwhpjnzgz0ir5vc9la4fwkqj91vmrcsb2r58ikq7h9sk45j";
-+    sha256 = "Y/tH6Znq//HBA/FHfIm2Wpppx6TiL7CqKtZFDc/XSNc=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook makeWrapper ];
+A whole bunch of releases. <s>Haven't skimmed the release notes yet, only made sure stuff builds.</s>
+
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.8.2
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.8.1
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.8.0
+
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.10
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.9
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.8
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.7
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.6
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.5
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.4
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.3
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.2
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.1
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.7.0
+
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.6.3
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.6.2
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.6.1
+https://gitlab.isc.org/isc-projects/kea/-/wikis/release%20notes/release-notes-1.6-final
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  ```
+  /nix/store/4bk4p1pl6gxsqzrncf7b7yd0rxq99nh2-kea-1.5.0-P1	 341.1M
+  /nix/store/whjp7zcavl3ydkkmdn06xil7224fpq1c-kea-1.8.2		 395.6M
+  ```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107759
+base-commit: 7092dd52f81e72a19249f29bd02306fbcd1ad46a
