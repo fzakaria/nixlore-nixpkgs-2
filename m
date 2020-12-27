@@ -1,33 +1,47 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bacula: 9.6.6 -> 11.0.0
-Date: Sun, 27 Dec 2020 13:45:19 +0000
-Message-ID: <107720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bacula: 9.6.6 -> 11.0.0
+Date: Sun, 27 Dec 2020 13:45:20 +0000
+Message-ID: <107720.patch.b66f058803e2@nixpkgs.nixlore.dev>
+In-Reply-To: <107720@nixpkgs.nixlore.dev>
+References: <107720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107720/commits/b66f058803e2767f33f8e78bb4d8d72c2002c126
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107720
-base-commit: f71e439688e4c4b231e0f419f81df6610fdaa231
+ pkgs/tools/backup/bacula/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/bacula/default.nix b/pkgs/tools/backup/bacula/default.nix
+index 823fd000aee3..818c866390a2 100644
+--- a/pkgs/tools/backup/bacula/default.nix
++++ b/pkgs/tools/backup/bacula/default.nix
+@@ -3,11 +3,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bacula-9.6.6";
++  pname = "bacula";
++  version = "11.0.0";
+ 
+   src = fetchurl {
+-    url    = "mirror://sourceforge/bacula/${name}.tar.gz";
+-    sha256 = "10c25igfvff09nz5ll8rxc46f659rnwimj1v9cdhr67lwdswk1k2";
++    url    = "mirror://sourceforge/bacula/${pname}-${version}.tar.gz";
++    sha256 = "JmBTwI/wUEytkhu0SYbTX6/dDQG6xvN2odEYTVpztok=";
+   };
+ 
+   buildInputs = [ postgresql sqlite zlib ncurses openssl readline ]
+@@ -39,7 +40,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Enterprise ready, Network Backup Tool";
+     homepage    = "http://bacula.org/";
+-    license     = licenses.gpl2;
++    license     = with licenses; [ agpl3Only bsd2 ];
+     maintainers = with maintainers; [ domenkozar lovek323 eleanor ];
+     platforms   = platforms.all;
+   };
