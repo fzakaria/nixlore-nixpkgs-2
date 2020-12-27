@@ -1,64 +1,29 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iwd: fix cross compilation
-Date: Sun, 27 Dec 2020 12:50:27 +0000
-Message-ID: <107712.patch.d24918b70e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <107712@nixpkgs.nixlore.dev>
-References: <107712@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_haskellPackages.Agda:_Fix_build_for_ghc_8.10.2_?= =?utf-8?q?=E2=86=92_8.10.3_upgrade?=
+Date: Sun, 27 Dec 2020 12:51:47 +0000
+Message-ID: <107695.rc549109779@nixpkgs.nixlore.dev>
+In-Reply-To: <107695.rc549073624@nixpkgs.nixlore.dev>
+References: <107695@nixpkgs.nixlore.dev> <107695.rc549073624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107712/commits/d24918b70e5aaa41aaa55b393cd1341377acfb00
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107695#discussion_r549109779
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This derivation uses wrapPython to wrap some "test scripts" that are
-shipped in the "test" output.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+> @@ -98,4 +98,10 @@ self: super: {
+> [...]
+>    # Break out of "Cabal < 3.2" constraint.
+>    stylish-haskell = doJailbreak super.stylish-haskell;
+> +
+> +  # Agda 2.6.1.2 only declares a transformers dependency for ghc < 8.10.3.
+> +  Agda = appendPatch super.Agda (pkgs.fetchpatch {
+> +    url = "https://github.com/agda/agda/commit/76278c23d447b49f59fac581ca4ac605792aabbc.patch";
+> +    sha256 = "1g34g8a09j73h89pk4cdmri0nb0qg664hkff45amcr9kyz14a9f3";
+> +  });
 
-As these test scripts require gobject-introspection, which doesn't
-cross-compile at all, let's only patch and ship them when not
-cross-compiling.
----
- pkgs/os-specific/linux/iwd/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Thanks for asking upstream.
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 64ac3342acf2..0cbd7ff3a3ad 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -21,7 +21,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0gzpdgfwzlqj2n3amf2zhi2hlpa412878yphgx79y6b5gn1y1lm2";
-   };
- 
--  outputs = [ "out" "man" "test" ];
-+  outputs = [ "out" "man" ]
-+    ++ stdenv.lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "test";
- 
-   nativeBuildInputs = [
-     autoreconfHook
-@@ -38,7 +39,9 @@ stdenv.mkDerivation rec {
- 
-   checkInputs = [ openssl ];
- 
--  pythonPath = [
-+  # wrapPython wraps the scripts in $test. They pull in gobject-introspection,
-+  # which doesn't cross-compile.
-+  pythonPath = stdenv.lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
-     python3Packages.dbus-python
-     python3Packages.pygobject3
-   ];
-@@ -61,11 +64,12 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   postInstall = ''
--    mkdir -p $test/bin
--    cp -a test/* $test/bin/
-     mkdir -p $out/share
-     cp -a doc $out/share/
-     cp -a README AUTHORS TODO $out/share/doc/
-+  '' + stdenv.lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-+    mkdir -p $test/bin
-+    cp -a test/* $test/bin/
-   '';
- 
-   preFixup = ''
+Feel free to ping me here in a few days if they don't end up getting back to you about doing a Hackage revision, and I'll merge this in for you.
