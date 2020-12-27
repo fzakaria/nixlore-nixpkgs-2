@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydantic: 1.5.1 -> 1.7.3
-Date: Sun, 27 Dec 2020 15:30:45 +0000
-Message-ID: <107727.c751480982@nixpkgs.nixlore.dev>
-In-Reply-To: <107727@nixpkgs.nixlore.dev>
-References: <107727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hakrawler: init at 20201224-e39a514
+Date: Sun, 27 Dec 2020 15:32:39 +0000
+Message-ID: <107616.rc549126556@nixpkgs.nixlore.dev>
+In-Reply-To: <107616.rc548974272@nixpkgs.nixlore.dev>
+References: <107616@nixpkgs.nixlore.dev> <107616.rc548974272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107727#issuecomment-751480982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107616#discussion_r549126556
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/hakrawler/default.nix b/pkgs/tools/security/hakrawler/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    repo = "hakrawler";
+> +    inherit rev;
+> +    sha256 = "0wpqfbpgnr94q5n7i4zh806k8n0phyg0ncnz43hqh4bbdh7l1y8a";
+> +  };
+> +
+> +  vendorSha256 = "18zs2l77ds0a3wxfqcd91h269g0agnwhginrx3j6gj30dbfls8a1";
+> +
+> +  doCheck = true;
 
-  1 package marked as broken and skipped:
-
-- python39Packages.fastapi
-
-  7 packages built:
-
-- python37Packages.fastapi
-- python37Packages.hypothesis-auto
-- python37Packages.pydantic
-- python38Packages.fastapi
-- python38Packages.hypothesis-auto
-- python38Packages.pydantic
-- python39Packages.pydantic
+I think you did something wrong when force pushing because the line is back.
