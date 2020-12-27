@@ -1,27 +1,113 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: 3.8.6 -> 3.8.7.
-Date: Sun, 27 Dec 2020 14:04:40 +0000
-Message-ID: <107725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: 3.8.6 -> 3.8.7.
+Date: Sun, 27 Dec 2020 14:04:41 +0000
+Message-ID: <107725.patch.3ed5968d010b@nixpkgs.nixlore.dev>
+In-Reply-To: <107725@nixpkgs.nixlore.dev>
+References: <107725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107725/commits/3ed5968d010bf918cf903622d99ca8f7dbb37922
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107725
-base-commit: bb0fa750db6e325061d6d4624ea6401b1a091d3c
+ .../python/cpython/3.8/no-ldconfig.patch      | 44 +++++++++++--------
+ .../interpreters/python/default.nix           |  4 +-
+ 2 files changed, 27 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/3.8/no-ldconfig.patch b/pkgs/development/interpreters/python/cpython/3.8/no-ldconfig.patch
+index a1f9d68eb166..41d3ab52345b 100644
+--- a/pkgs/development/interpreters/python/cpython/3.8/no-ldconfig.patch
++++ b/pkgs/development/interpreters/python/cpython/3.8/no-ldconfig.patch
+@@ -1,19 +1,19 @@
+-From 597e73f2a4b2f0b508127931b36d5540d6941823 Mon Sep 17 00:00:00 2001
+-From: Frederik Rietdijk <fridh@fridh.nl>
+-Date: Mon, 28 Aug 2017 09:24:06 +0200
++From 66f492d2eda94bd64db833839a325caf6ba0fed5 Mon Sep 17 00:00:00 2001
++From: Greg Roodt <greg@canva.com>
++Date: Wed, 9 Dec 2020 17:59:24 +1100
+ Subject: [PATCH] Don't use ldconfig
+ 
+ ---
+- Lib/ctypes/util.py | 70 ++----------------------------------------------------
+- 1 file changed, 2 insertions(+), 68 deletions(-)
++ Lib/ctypes/util.py | 77 ++--------------------------------------------
++ 1 file changed, 2 insertions(+), 75 deletions(-)
+ 
+ diff --git a/Lib/ctypes/util.py b/Lib/ctypes/util.py
+-index 5e8b31a854..7b45ce6c15 100644
++index 0c2510e161..7fb98af308 100644
+ --- a/Lib/ctypes/util.py
+ +++ b/Lib/ctypes/util.py
+-@@ -94,46 +94,7 @@ elif os.name == "posix":
+-     import re, tempfile
+- 
++@@ -100,53 +100,7 @@ elif os.name == "posix":
++             return thefile.read(4) == elf_header
++
+      def _findLib_gcc(name):
+ -        # Run GCC's linker with the -t (aka --trace) option and examine the
+ -        # library name it prints out. The GCC command will fail because we
+@@ -51,17 +51,24 @@ index 5e8b31a854..7b45ce6c15 100644
+ -                # Raised if the file was already removed, which is the normal
+ -                # behaviour of GCC if linking fails
+ -                pass
+--        res = re.search(expr, trace)
++-        res = re.findall(expr, trace)
+ -        if not res:
+ -            return None
+--        return os.fsdecode(res.group(0))
++-
++-        for file in res:
++-            # Check if the given file is an elf file: gcc can report
++-            # some files that are linker scripts and not actual
++-            # shared objects. See bpo-41976 for more details
++-            if not _is_elf(file):
++-                continue
++-            return os.fsdecode(file)
+ +        return None
+- 
+- 
++
++
+      if sys.platform == "sunos5":
+-@@ -255,34 +216,7 @@ elif os.name == "posix":
++@@ -268,34 +222,7 @@ elif os.name == "posix":
+      else:
+- 
++
+          def _findSoname_ldconfig(name):
+ -            import struct
+ -            if struct.calcsize('l') == 4:
+@@ -92,9 +99,8 @@ index 5e8b31a854..7b45ce6c15 100644
+ -            except OSError:
+ -                pass
+ +            return None
+- 
++
+          def _findLib_ld(name):
+              # See issue #9998 for why this is needed
+--- 
+-2.15.0
+-
++--
++2.24.3 (Apple Git-128)
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index a217f62986db..70a4731ea6d6 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -154,10 +154,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "8";
+-      patch = "6";
++      patch = "7";
+       suffix = "";
+     };
+-    sha256 = "qeC3nSeqBW65zOjWOkJ7X5urFGXe4/lC3P2yWoL0q4o=";
++    sha256 = "sha256-3cwd8Wu1uHqkLsXSCluQLy0IjKommyjgFZD5enmOxQo=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };
