@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffuf: init at 1.1.0
-Date: Sun, 27 Dec 2020 16:04:13 +0000
-Message-ID: <107732.c751484977@nixpkgs.nixlore.dev>
-In-Reply-To: <107732@nixpkgs.nixlore.dev>
-References: <107732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] raspberrypi: update firmware, linux, tools to latest (~2020-12-01)
+Date: Sun, 27 Dec 2020 16:06:34 +0000
+Message-ID: <107637.c751485271@nixpkgs.nixlore.dev>
+In-Reply-To: <107637@nixpkgs.nixlore.dev>
+References: <107637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107732#issuecomment-751484977
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107637#issuecomment-751485271
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ffuf
+I rebased this on latest master, incorporated the fixes from https://github.com/NixOS/nixpkgs/pull/107689/files and fixed the duplicate attribute in the kernel expression.
