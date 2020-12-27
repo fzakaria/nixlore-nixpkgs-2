@@ -1,27 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nickfraser" <nickfraser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pykka: 2.0.1 -> 2.0.3
-Date: Sun, 27 Dec 2020 00:17:36 +0000
-Message-ID: <107629.rc549045764@nixpkgs.nixlore.dev>
-In-Reply-To: <107629.rc549039816@nixpkgs.nixlore.dev>
-References: <107629@nixpkgs.nixlore.dev> <107629.rc549039816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] tremor: fix src link
+Date: Sun, 27 Dec 2020 00:21:57 +0000
+Message-ID: <107678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629#discussion_r549045764
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107678
+X-GitHub-Login: nickfraser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
-> @@ -1,27 +1,20 @@
-> [...]
-> -, fetchFromGitHub
-> -}:
-> +{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pytest-mock }:
->  
->  buildPythonPackage rec {
-> -  pname = "pykka";
-> -  version = "2.0.1";
-> +  pname = "Pykka";
+###### Motivation for this change
 
-I don't think it's needed, since this change _just_ updates the derivation name
+Tremor build broken due to change in URL of the source repo.
+
+###### Things done
+
+Backported change from master (#90464).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107678
+base-commit: 929768261a3ede470eafb58d5b819e1a848aa8bf
