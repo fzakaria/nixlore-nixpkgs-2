@@ -1,15 +1,33 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcal: 1.9 -> 2.2
-Date: Sun, 27 Dec 2020 16:52:54 +0000
-Message-ID: <107731.c751490546@nixpkgs.nixlore.dev>
-In-Reply-To: <107731@nixpkgs.nixlore.dev>
-References: <107731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blink1-tool: 1.98a -> 2.1.0
+Date: Sun, 27 Dec 2020 16:53:40 +0000
+Message-ID: <107734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107731#issuecomment-751490546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107734
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated
+###### Motivation for this change
+
+Upstream update, the product now has its own github repository
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107734
+base-commit: 534a3330a6885eaab301a1d6b4298191be11154b
