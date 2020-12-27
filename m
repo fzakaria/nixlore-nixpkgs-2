@@ -1,88 +1,100 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kquickimageedit: 0.1 -> 0.1.2 and fix up casing
-Date: Sun, 27 Dec 2020 09:54:41 +0000
-Message-ID: <107700.patch.d2da2cb5725c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] neochat: clean up
+Date: Sun, 27 Dec 2020 09:54:42 +0000
+Message-ID: <107700.patch.0e9ce618eab1@nixpkgs.nixlore.dev>
 In-Reply-To: <107700@nixpkgs.nixlore.dev>
 References: <107700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107700/commits/d2da2cb5725cd18c82dbc9917af161a322cf001d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107700/commits/0e9ce618eab170b1fd56f59c623d04e9c7bff5e2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/KQuickImageEdit/default.nix     | 22 -------------------
- .../libraries/kquickimageedit/default.nix     | 19 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 20 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/development/libraries/KQuickImageEdit/default.nix
- create mode 100644 pkgs/development/libraries/kquickimageedit/default.nix
+ .../instant-messengers/neochat/default.nix    | 59 +++++++++++++------
+ 1 file changed, 40 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/KQuickImageEdit/default.nix b/pkgs/development/libraries/KQuickImageEdit/default.nix
-deleted file mode 100644
-index a62bf54df642..000000000000
---- a/pkgs/development/libraries/KQuickImageEdit/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ stdenv
--, fetchFromGitLab
--, extra-cmake-modules
--, qtbase
--, qtquickcontrols2
--}:
--
--stdenv.mkDerivation rec {
--  pname = "KQuickImageEditor";
--  version = "0.1";
--
--  src = fetchFromGitLab {
--    domain = "invent.kde.org";
--    owner = "libraries";
--    repo = pname;
--    rev = version;
--    sha256 = "0krx9bq6nfmpjjangis8gaz8rx3z35f6m3cpsrcfdwpgpm22fqll";
--  };
--
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtbase qtquickcontrols2 ];
--}
-diff --git a/pkgs/development/libraries/kquickimageedit/default.nix b/pkgs/development/libraries/kquickimageedit/default.nix
-new file mode 100644
-index 000000000000..f7cac0c03726
---- /dev/null
-+++ b/pkgs/development/libraries/kquickimageedit/default.nix
-@@ -0,0 +1,19 @@
+diff --git a/pkgs/applications/networking/instant-messengers/neochat/default.nix b/pkgs/applications/networking/instant-messengers/neochat/default.nix
+index 141b887ef9b4..39a298b122d8 100644
+--- a/pkgs/applications/networking/instant-messengers/neochat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/neochat/default.nix
+@@ -1,23 +1,28 @@
+-{ mkDerivation, stdenv, fetchFromGitLab
+-, pkgconfig, wrapQtAppsHook
 +{ mkDerivation
++, stdenv
 +, fetchFromGitLab
++, pkg-config
+ , cmake
+-, qtbase, qttools, qtquickcontrols2, qtmultimedia, qtkeychain
++, qtbase
++, qttools
++, qtquickcontrols2
++, qtmultimedia
++, qtkeychain
+ , libpulseaudio
+-# Not mentioned but seems needed
+-, qtgraphicaleffects
+-, qtdeclarative
+-, qtmacextras
+-, olm, libsecret, cmark, extra-cmake-modules, kirigami2, ki18n, knotifications, kdbusaddons, kconfig, libquotient
+-, KQuickImageEdit, kitemmodels
++, olm
++, libsecret
++, cmark
 +, extra-cmake-modules
-+}:
-+
++, kirigami2
++, ki18n
++, knotifications
++, kdbusaddons
++, kconfig
++, libquotient
++, kquickimageedit
+ }:
+ 
+-let
+-qtkeychain-qt5 = qtkeychain.override {
+-  inherit qtbase qttools;
+-  withQt5 = true;
+-};
+-
+-in mkDerivation rec {
 +mkDerivation rec {
-+  pname = "kquickimageeditor";
-+  version = "0.1.2";
+   pname = "neochat";
+   version = "v1.0";
+ 
+@@ -29,13 +34,29 @@ in mkDerivation rec {
+     sha256 = "1r9n83kvc5v215lzmzh6hyc5q9i3w6znbf508qk0mdwdzxz4zry9";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig cmake extra-cmake-modules wrapQtAppsHook ];
+-  buildInputs = [ qtbase qtkeychain-qt5 qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative olm libsecret cmark kirigami2 ki18n knotifications kdbusaddons kconfig libquotient KQuickImageEdit kitemmodels libpulseaudio ];
++  nativeBuildInputs = [ cmake extra-cmake-modules pkg-config ];
 +
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "libraries";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-4X3GO/NPzA3c9KiGIkznLHUjLfNNNnPXif7IFwY5dOM=";
-+  };
-+
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c57837e0381..cbf6b6c2bcd2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15663,7 +15663,7 @@ in
++  buildInputs = [
++    qtkeychain
++    qtquickcontrols2
++    qtmultimedia
++    olm
++    libsecret
++    cmark
++    kirigami2
++    ki18n
++    knotifications
++    kdbusaddons
++    kconfig
++    libquotient
++    kquickimageedit
++    libpulseaudio
++  ];
  
-     kreport = callPackage ../development/libraries/kreport { };
- 
--    KQuickImageEdit = callPackage ../development/libraries/KQuickImageEdit { };
-+    kquickimageedit = callPackage ../development/libraries/kquickimageedit { };
- 
-     ldutils = callPackage ../development/libraries/ldutils { };
- 
+   meta = with stdenv.lib; {
+     description = "A client for matrix, the decentralized communication protocol.";
+     homepage = "https://apps.kde.org/en/neochat";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     platforms = with platforms; linux;
+   };
+ }
