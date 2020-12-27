@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] electrum: qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-Date: Sat, 26 Dec 2020 01:49:49 +0000
-Message-ID: <99982.c751308308@nixpkgs.nixlore.dev>
-In-Reply-To: <99982@nixpkgs.nixlore.dev>
-References: <99982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iconnconfig: init at 0.5.2-beta
+Date: Sun, 27 Dec 2020 19:20:58 +0000
+Message-ID: <99598.c751506131@nixpkgs.nixlore.dev>
+In-Reply-To: <99598@nixpkgs.nixlore.dev>
+References: <99598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99982#issuecomment-751308308
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99598#issuecomment-751506131
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works on master, but fails on 20.09 with the above xcb error for me.  For me personally, at least, I'm fine working around with a master branch build, but it might be nice to get it going on 21.09 too.
+Result of `nixpkgs-review pr 99598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- iconnconfig
