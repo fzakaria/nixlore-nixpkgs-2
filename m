@@ -1,15 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] qtwebkit: unbreak
-Date: Sun, 27 Dec 2020 11:16:28 +0000
-Message-ID: <107621.merged.1609067788@nixpkgs.nixlore.dev>
-In-Reply-To: <107621@nixpkgs.nixlore.dev>
-References: <107621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsx: init at 1.0.1
+Date: Sun, 27 Dec 2020 11:17:28 +0000
+Message-ID: <107704.c751455149@nixpkgs.nixlore.dev>
+In-Reply-To: <107704@nixpkgs.nixlore.dev>
+References: <107704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107621
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107704#issuecomment-751455149
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 6b61c1d13a910a1f29ec20b79d4107cce67267b7.
+Result of `nixpkgs-review pr 107704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dnsx
