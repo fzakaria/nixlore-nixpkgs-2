@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.115.0_=E2=86=92_1.118.2?=
-Date: Sun, 27 Dec 2020 01:18:47 +0000
-Message-ID: <104982.merged.1609031927@nixpkgs.nixlore.dev>
-In-Reply-To: <104982@nixpkgs.nixlore.dev>
-References: <104982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kstars: 3.4.3 -> 3.5.0
+Date: Sun, 27 Dec 2020 08:59:30 +0000
+Message-ID: <104848.rc549085847@nixpkgs.nixlore.dev>
+In-Reply-To: <104848.patch.17646687c6cd@nixpkgs.nixlore.dev>
+References: <104848@nixpkgs.nixlore.dev> <104848.patch.17646687c6cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104848#discussion_r549085847
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 441ccfeb5be815f228ec88667cfe4f789cc28591.
+> diff --git a/pkgs/development/libraries/stellarsolver/default.nix b/pkgs/development/libraries/stellarsolver/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  cmakeFlags = [
+> +    "-DBUILD_TESTER=${if withTester then "on" else "off"}"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/rlancaste/stellarsolver";
+> +    description = "Astrometric plate solving library";
+> +    license = licenses.gpl3;
+
+gpl3 is deprecated.. https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206 Should be gpl3Plus IMO.
