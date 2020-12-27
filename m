@@ -1,25 +1,68 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchpatch: won't trigger rebuild when args updated
-Date: Sun, 27 Dec 2020 12:03:51 +0000
-Message-ID: <107701.c751459624@nixpkgs.nixlore.dev>
-In-Reply-To: <107701@nixpkgs.nixlore.dev>
-References: <107701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: 0.7.4 -> 0.7.5
+Date: Sun, 27 Dec 2020 12:04:39 +0000
+Message-ID: <107705.c751459701@nixpkgs.nixlore.dev>
+In-Reply-To: <107705@nixpkgs.nixlore.dev>
+References: <107705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107701#issuecomment-751459624
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107705#issuecomment-751459701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a bug, but caused by `fetchpatch` producing a so called [fixed-output derivation](https://nixos.org/manual/nix/stable/#fixed-output-drvs).
+Result of `nixpkgs-review pr 107705` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This means the derivation is identified by its output hash rather than its inputs and therefore not rebuilt if the output hash is the same as already present in `/nix/store`.
+  5 packages failed to build:
 
-This has several reasons:
+- disnix
+- dydisnix
+- nix-update
+- nixFlakes (nixUnstable)
+- nixpkgs-review
 
-* We need to pin the output hash of stuff fetched from the internet to prevent arbitrary stuff is injected into a derivation by someone controlling the used server.
-* We avoid unnecessary rebuilds if an url changes because we switch to a different mirror or the upstream directory layout changes.
-* …
+  1 package built:
 
-The easiest workflow for situations as yours is to change the `sha256` value: You can replace the first view characters of it with `0` and the hash will still be valid, but different causing nix to try to rebuild the derivation. For some fetchers you can use specialized [`nix-prefetch-*](https://search.nixos.org/packages?channel=20.09&from=0&size=30&sort=relevance&query=nix-prefetch) tools to determine the needed hash.
+- lowdown
+
+Probably a sandbox issue
+```
+    this derivation will be built:
+      /private/tmp/nix-build-nix-2.4pre20201201_5a6ddb3.drv-0/nix-test/user-envs/store/0kdjir4fg6qaxfz4mpn9qymvdmzlxysk-foo-1.0.drv
+    building '/private/tmp/nix-build-nix-2.4pre20201201_5a6ddb3.drv-0/nix-test/user-envs/store/0kdjir4fg6qaxfz4mpn9qymvdmzlxysk-foo-1.0.drv'...
+    building '/private/tmp/nix-build-nix-2.4pre20201201_5a6ddb3.drv-0/nix-test/user-envs/store/p988qpmdy34dkxyr00kg213dkfy2npy2-user-environment.drv'...
+    ++ nix-env -q '*'
+    ++ wc -l
+    + test 1 -eq 1
+    + nix-env -q '*'
+    + grep -q foo-1.0
+    ++ /private/tmp/nix-build-nix-2.4pre20201201_5a6ddb3.drv-0/nix-test/user-envs/var/nix/profiles/test/bin/foo
+    + test foo-1.0 = foo-1.0
+    + nix-env -qc '*'
+    + grep -q '< 2.0'
+    + nix-env -qac '*'
+    + grep -q '> 1.0'
+    ++ nix-env -qab
+    ++ wc -l
+    + '[' 1 -eq 1 ']'
+    + nix-env -qas
+    + grep -q 'IP-  foo-1.0'
+    + nix-env -qas
+    + grep -q -- '---  bar-0.1'
+    + nix-env --set-flag active false foo
+    setting flag on 'foo-1.0'
+    building '/private/tmp/nix-build-nix-2.4pre20201201_5a6ddb3.drv-0/nix-test/user-envs/store/8barkd4bfzwc6sl360xfzqjpxjxr1329-user-environment.drv'...
+    + '[' -e /private/tmp/nix-build-nix-2.4pre20201201_5a6ddb3.drv-0/nix-test/user-envs/var/nix/profiles/test/bin/foo ']'
+    + nix-env --set-flag active true foo
+    setting flag on 'foo-1.0'
+    error: --- EndOfFile --- nix-env
+    unexpected EOF reading a line
+make: *** [mk/lib.mk:111: tests/user-envs.sh.test] Error 1
+make: *** Waiting for unfinished jobs....
+ran test tests/lang.sh... [PASS]
+ran test tests/gc-auto.sh... [PASS]
+builder for '/nix/store/z9q7b3lj7nh5bl96507aa58cy7gya0rj-nix-2.4pre20201201_5a6ddb3.drv' failed with exit code 2
+cannot build derivation '/nix/store/dkabg8anyc9xswmisxbccw5wc4mvh0j3-disnix-0.10.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/dkabg8anyc9xswmisxbccw5wc4mvh0j3-disnix-0.10.drv' failed
+```
