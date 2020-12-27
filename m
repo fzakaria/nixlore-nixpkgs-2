@@ -1,31 +1,50 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] soapyuhd: 0.3.6 -> 0.4.1
-Date: Sun, 27 Dec 2020 02:01:09 +0000
-Message-ID: <107687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] soapyuhd: 0.3.6 -> 0.4.1
+Date: Sun, 27 Dec 2020 02:01:10 +0000
+Message-ID: <107687.patch.a915c8f33b57@nixpkgs.nixlore.dev>
+In-Reply-To: <107687@nixpkgs.nixlore.dev>
+References: <107687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107687/commits/a915c8f33b5734be0f5165c8f2d22e873a1f4622
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107687
-base-commit: 9c304aa09649e6ccbbd58d6a4bf6da8a29e84304
+ pkgs/applications/radio/soapyuhd/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/radio/soapyuhd/default.nix b/pkgs/applications/radio/soapyuhd/default.nix
+index a169116c29a1..a5169ec06a9b 100644
+--- a/pkgs/applications/radio/soapyuhd/default.nix
++++ b/pkgs/applications/radio/soapyuhd/default.nix
+@@ -1,22 +1,19 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig
++{ stdenv, fetchFromGitHub, cmake, pkg-config
+ , uhd, boost, soapysdr
+ } :
+ 
+-let
+-  version = "0.3.6";
+-
+-in stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "soapyuhd";
+-  inherit version;
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pothosware";
+     repo = "SoapyUHD";
+     rev = "soapy-uhd-${version}";
+-    sha256 = "11kp5iv21k8lqwjjydzqmcxdgpm6yicw6d3jhzvcvwcavd41crs7";
++    sha256 = "14rk9ap9ayks2ma6mygca08yfds9bgfmip8cvwl87l06hwhnlwhj";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ uhd boost soapysdr ];
+ 
+   cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
