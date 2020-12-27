@@ -1,24 +1,31 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdctags: init at unstable-2020-06-11
-Date: Sun, 27 Dec 2020 18:03:19 +0000
-Message-ID: <107738.r558950052@nixpkgs.nixlore.dev>
-In-Reply-To: <107738@nixpkgs.nixlore.dev>
-References: <107738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circleci-cli: 0.1.11508 -> 0.1.11540
+Date: Sun, 27 Dec 2020 18:07:46 +0000
+Message-ID: <107743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107738#pullrequestreview-558950052
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107743
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Result of `nix-review pr 107738` [1](https://github.com/Mic92/nix-review)
+###### Things done
 
-  1 package were built:
-- mdctags
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Runs fine with the provided example.
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107743
+base-commit: dcbe3b47796b50e0f333680248b804c500ee7f04
