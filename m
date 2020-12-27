@@ -1,15 +1,17 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.11.0
-Date: Sun, 27 Dec 2020 19:41:34 +0000
-Message-ID: <107557.c751508120@nixpkgs.nixlore.dev>
-In-Reply-To: <107557@nixpkgs.nixlore.dev>
-References: <107557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 84.0.1
+Date: Sun, 27 Dec 2020 19:44:34 +0000
+Message-ID: <107603.r558954986@nixpkgs.nixlore.dev>
+In-Reply-To: <107603@nixpkgs.nixlore.dev>
+References: <107603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107557#issuecomment-751508120
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107603#pullrequestreview-558954986
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also related https://github.com/rust-lang/cargo/issues/7285
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
