@@ -1,31 +1,63 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beep: 1.3 -> 1.4.9
-Date: Sun, 27 Dec 2020 15:36:29 +0000
-Message-ID: <107729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beep: 1.3 -> 1.4.9
+Date: Sun, 27 Dec 2020 15:36:30 +0000
+Message-ID: <107729.patch.b414387e0155@nixpkgs.nixlore.dev>
+In-Reply-To: <107729@nixpkgs.nixlore.dev>
+References: <107729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107729/commits/b414387e015550d33424fa410a6bfac5e810453d
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107729
-base-commit: eb2913551fb152f2ff757c51a3f7fa9b058c4457
+ pkgs/misc/beep/default.nix | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/misc/beep/default.nix b/pkgs/misc/beep/default.nix
+index 40a8849ba3f1..bb62271a3109 100644
+--- a/pkgs/misc/beep/default.nix
++++ b/pkgs/misc/beep/default.nix
+@@ -1,25 +1,25 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub }:
+ 
+ # this package is working only as root
+ # in order to work as a non privileged user you would need to suid the bin
+ 
+-stdenv.mkDerivation {
+-  name = "beep-1.3";
+-  src = fetchurl {
+-    url = "http://www.johnath.com/beep/beep-1.3.tar.gz";
+-    sha256 = "0bgch6jq5cahakk3kbr9549iysf2dik09afixxy5brbxk1xfzb2r";
++stdenv.mkDerivation rec {
++  pname = "beep";
++  version = "1.4.9";
++
++  src = fetchFromGitHub {
++    owner = "spkr-beep";
++    repo = "beep";
++    rev = "v${version}";
++    sha256 = "JLaoiINHpIFWSqsRl8wJ/NeBu7SCcPuT/BzY8szEu0o=";
+   };
+ 
+-  makeFlags = [ "INSTALL_DIR=\${out}/bin/" "MAN_DIR=\${out}/man/man1/" ];
++  makeFlags = [ "DESTDIR=\${out}" "prefix="];
+ 
+-  preInstall = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/man/man1
+-  '';
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "The advanced PC speaker beeper";
+-    homepage = "http://www.johnath.com/beep/";
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.linux;
++    homepage = "https://github.com/spkr-beep/beep";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
+   };
+ }
