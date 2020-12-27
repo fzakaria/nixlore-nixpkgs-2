@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/msmtp: add msmtp module
-Date: Sun, 27 Dec 2020 09:29:01 +0000
-Message-ID: <105831.c751444911@nixpkgs.nixlore.dev>
-In-Reply-To: <105831@nixpkgs.nixlore.dev>
-References: <105831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickfix: init at 1.15.1
+Date: Sun, 27 Dec 2020 15:21:28 +0000
+Message-ID: <105843.c751479847@nixpkgs.nixlore.dev>
+In-Reply-To: <105843@nixpkgs.nixlore.dev>
+References: <105843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105831#issuecomment-751444911
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105843#issuecomment-751479847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 105843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/305
+  1 package built:
+
+- quickfix
