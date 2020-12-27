@@ -1,30 +1,19 @@
-From: "ivanbrennan" <ivan.brennan@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/xmonad: add missing import to example config
-Date: Sun, 27 Dec 2020 05:39:45 +0000
-Message-ID: <107696.patch.231992cbf5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <107696@nixpkgs.nixlore.dev>
-References: <107696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: skip dynamic linker for static binaries
+Date: Sun, 27 Dec 2020 05:42:31 +0000
+Message-ID: <107596.c751429253@nixpkgs.nixlore.dev>
+In-Reply-To: <107596@nixpkgs.nixlore.dev>
+References: <107596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696/commits/231992cbf5fce1e37c39cb09089cc55b192c5c19
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107596#issuecomment-751429253
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/window-managers/xmonad.nix | 1 +
- 1 file changed, 1 insertion(+)
+@SuperSandro2000 what did you try to build? Can you disable the sandbox just for:
 
-diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-index c0793002a749..2bb4827be9d5 100644
---- a/nixos/modules/services/x11/window-managers/xmonad.nix
-+++ b/nixos/modules/services/x11/window-managers/xmonad.nix
-@@ -103,6 +103,7 @@ in {
-         example = ''
-           import XMonad
-           import XMonad.Util.EZConfig (additionalKeys)
-+          import Control.Monad (when)
-           import Text.Printf (printf)
-           import System.Posix.Process (executeFile)
-           import System.Info (arch,os)
+```console
+$ nix-build -A tests.cc-wrapper -A tests.cc-wrapper-clang
+```
