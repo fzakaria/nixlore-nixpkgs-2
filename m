@@ -1,31 +1,34 @@
-From: "kvtb" <76634406+kvtb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.orage: fix dead link
-Date: Sun, 27 Dec 2020 10:40:30 +0000
-Message-ID: <107702.patch.c7ef70f6c86b@nixpkgs.nixlore.dev>
-In-Reply-To: <107702@nixpkgs.nixlore.dev>
-References: <107702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapyuhd: 0.3.6 -> 0.4.1
+Date: Sun, 27 Dec 2020 10:41:14 +0000
+Message-ID: <107687.c751451613@nixpkgs.nixlore.dev>
+In-Reply-To: <107687@nixpkgs.nixlore.dev>
+References: <107687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107702/commits/c7ef70f6c86b3fa67bd7ab501de4e4e8b5f15640
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107687#issuecomment-751451613
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/applications/orage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 107687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/xfce/applications/orage/default.nix b/pkgs/desktops/xfce/applications/orage/default.nix
-index 08b78ec40067..31438a1fc79e 100644
---- a/pkgs/desktops/xfce/applications/orage/default.nix
-+++ b/pkgs/desktops/xfce/applications/orage/default.nix
-@@ -28,7 +28,7 @@ mkXfceDerivation {
-     # Fix build with libical 3.0
-     (fetchpatch {
-       name = "fix-libical3.patch";
--      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/libical3.patch?h=packages/orage&id=7b1b06c42dda034d538977b9f3550b28e370057f";
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/libical3.patch?h=orage-4.10";
-       sha256 = "1l8s106mcidmbx2p8c2pi8v9ngbv2x3fsgv36j8qk8wyd4qd1jbf";
-     })
-   ];
+  14 packages built:
+
+- cubicsdr
+- gqrx
+- gr-ais
+- gr-gsm
+- gr-osmosdr
+- python37Packages.soapysdr-with-plugins
+- python38Packages.soapysdr-with-plugins
+- python39Packages.soapysdr-with-plugins
+- qradiolink
+- rtl_433
+- sdrangel
+- soapysdr-with-plugins
+- soapyuhd
+- welle-io
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
