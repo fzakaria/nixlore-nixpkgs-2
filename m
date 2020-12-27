@@ -1,17 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] XMonad: configured recompile
-Date: Sun, 27 Dec 2020 15:18:36 +0000
-Message-ID: <107696.r558936369@nixpkgs.nixlore.dev>
-In-Reply-To: <107696@nixpkgs.nixlore.dev>
-References: <107696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gospider: init at 1.1.4
+Date: Sun, 27 Dec 2020 15:23:03 +0000
+Message-ID: <107726.c751480046@nixpkgs.nixlore.dev>
+In-Reply-To: <107726@nixpkgs.nixlore.dev>
+References: <107726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696#pullrequestreview-558936369
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107726#issuecomment-751480046
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107726` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
+  1 package built:
+
+- gospider
