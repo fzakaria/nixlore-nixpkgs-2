@@ -1,35 +1,32 @@
-From: "nickfraser" <nickfraser@users.noreply.github.com>
+From: "Nick Fraser" <icanlosh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] icu: Fixed source download URL.
-Date: Sun, 27 Dec 2020 00:28:49 +0000
-Message-ID: <107680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icu: Fixed source download URL.
+Date: Sun, 27 Dec 2020 00:28:50 +0000
+Message-ID: <107680.patch.1da03f0c4bed@nixpkgs.nixlore.dev>
+In-Reply-To: <107680@nixpkgs.nixlore.dev>
+References: <107680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107680/commits/1da03f0c4bed1c446e1db67350c76c5332258f8f
 X-GitHub-Login: nickfraser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build broken due to an outdated URL source.
-
-###### Things done
-
-Partially applied fix from master (#85743). Note, I didn't cherry-pick a specific commit, as no commit only applied this change.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107680
-base-commit: 929768261a3ede470eafb58d5b819e1a848aa8bf
+ pkgs/development/libraries/icu/base.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/icu/base.nix b/pkgs/development/libraries/icu/base.nix
+index e51224433e8b..ea2f3ce94292 100644
+--- a/pkgs/development/libraries/icu/base.nix
++++ b/pkgs/development/libraries/icu/base.nix
+@@ -9,8 +9,7 @@ let
+ 
+   baseAttrs = {
+     src = fetchurl {
+-      url = "http://download.icu-project.org/files/${pname}/${version}/${pname}-"
+-        + (stdenv.lib.replaceChars ["."] ["_"] version) + "-src.tgz";
++      url = "https://github.com/unicode-org/icu/releases/download/release-${lib.replaceChars [ "." ] [ "-" ] version}/icu4c-${lib.replaceChars [ "." ] [ "_" ] version}-src.tgz";
+       inherit sha256;
+     };
+ 
