@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsa: init at unstable-2020-12-16
-Date: Sun, 27 Dec 2020 02:53:49 +0000
-Message-ID: <91203.merged.1609037629@nixpkgs.nixlore.dev>
-In-Reply-To: <91203@nixpkgs.nixlore.dev>
-References: <91203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poica: init at 0.2.0
+Date: Sun, 27 Dec 2020 23:38:57 +0000
+Message-ID: <91211.c751529472@nixpkgs.nixlore.dev>
+In-Reply-To: <91211@nixpkgs.nixlore.dev>
+References: <91211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91203
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91211#issuecomment-751529472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 086946df119fea386448a3110f257aafa29e9bed.
+Result of `nixpkgs-review pr 91211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- poica
