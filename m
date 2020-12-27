@@ -1,28 +1,15 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
-Date: Sun, 27 Dec 2020 13:14:11 +0000
-Message-ID: <107654.rc549111999@nixpkgs.nixlore.dev>
-In-Reply-To: <107654.rc549109494@nixpkgs.nixlore.dev>
-References: <107654@nixpkgs.nixlore.dev> <107654.rc549109494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmesode: 0.9.3 -> 0.10.1
+Date: Sun, 27 Dec 2020 13:23:40 +0000
+Message-ID: <107643.r558929020@nixpkgs.nixlore.dev>
+In-Reply-To: <107643@nixpkgs.nixlore.dev>
+References: <107643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549111999
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107643#pullrequestreview-558929020
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-registration.nix b/nixos/modules/services/misc/matrix-registration.nix
-> @@ -0,0 +1,218 @@
-> [...]
-> +            description = "The server_name";
-> +            example = "example.tld";
-> +            default = optionalString config.services.matrix-synapse.enable
-> +              config.services.matrix-synapse.server_name;
-> +          };
-> +          registration_shared_secret = mkOption {
-> +            type = types.str;
-> +            description =
-
-right makes sense, will change that.
-My initial thought was just since afaik this secret ends up in the nix store eitherway, since matrix-synapse doesn't have any other mechanism to set it, it doesn't really matter.
+Thanks @SuperSandro2000, I don't know what to do about it failing on darwin, I don't have a Mac to test this with.
