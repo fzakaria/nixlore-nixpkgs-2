@@ -1,21 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neochat / spectral cleanups
-Date: Sun, 27 Dec 2020 14:21:28 +0000
-Message-ID: <107700.c751473314@nixpkgs.nixlore.dev>
-In-Reply-To: <107700@nixpkgs.nixlore.dev>
-References: <107700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: ease src override
+Date: Sun, 27 Dec 2020 14:21:41 +0000
+Message-ID: <107717.c751473338@nixpkgs.nixlore.dev>
+In-Reply-To: <107717@nixpkgs.nixlore.dev>
+References: <107717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107700#issuecomment-751473314
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107717#issuecomment-751473338
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I noticed you dropped kitemmodels
+Result of `nixpkgs-review pr 107717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not needed.
+  1 package built:
 
-> along with the qt wrap hook)? 
+- burpsuite
 
-When we use `mkDerivation` from `libsForQt5` this is handled for us.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
