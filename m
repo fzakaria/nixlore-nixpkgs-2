@@ -1,17 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: lego run when account is missing
-Date: Sun, 27 Dec 2020 22:52:20 +0000
-Message-ID: <101482.c751525285@nixpkgs.nixlore.dev>
-In-Reply-To: <101482@nixpkgs.nixlore.dev>
-References: <101482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zalgo: init at unstable-2020-08-26
+Date: Sun, 27 Dec 2020 23:18:33 +0000
+Message-ID: <101428.c751527550@nixpkgs.nixlore.dev>
+In-Reply-To: <101428@nixpkgs.nixlore.dev>
+References: <101428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101482#issuecomment-751525285
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101428#issuecomment-751527550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, it could be argued that has always been an issue so there's no harm in back porting it now. I'll let someone else cast the deciding vote.
+Result of `nixpkgs-review pr 101428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@m1cr0man Please do backport it, I just found this to block me in the middle of a server migration, and I had to apply these patches to fix it.
+  1 package built:
+
+- zalgo
