@@ -1,31 +1,57 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clac: 0.0.0.20170503 -> 0.3.3
-Date: Sun, 27 Dec 2020 17:40:52 +0000
-Message-ID: <107739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clac: 0.0.0.20170503 -> 0.3.3
+Date: Sun, 27 Dec 2020 17:40:53 +0000
+Message-ID: <107739.patch.e33b84db0ce0@nixpkgs.nixlore.dev>
+In-Reply-To: <107739@nixpkgs.nixlore.dev>
+References: <107739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107739/commits/e33b84db0ce0aef165a7532957bcc57ae0d7acfd
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107739
-base-commit: 74854fa3b9a5c4dbb70789bedadfa4fee6f0b117
+ pkgs/tools/misc/clac/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/clac/default.nix b/pkgs/tools/misc/clac/default.nix
+index 8aea37ebddff..8d6e464e9bb0 100644
+--- a/pkgs/tools/misc/clac/default.nix
++++ b/pkgs/tools/misc/clac/default.nix
+@@ -1,13 +1,14 @@
+ { stdenv, fetchFromGitHub }:
++
+ stdenv.mkDerivation rec {
+   pname = "clac";
+-  version = "0.0.0.20170503";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "soveran";
+     repo = "clac";
+-    rev = "e92bd5cbab0d694cef945e3478820c9505e06f04";
+-    sha256 = "0j8p1npgq32s377c9lw959h5i2csq4yb27cvg7av17bji46816bv";
++    rev = version;
++    sha256 = "rsag8MWl/udwXC0Gj864fAuQ6ts1gzrN2N/zelazqjE=";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -17,12 +18,12 @@ stdenv.mkDerivation rec {
+     cp README* LICENSE "$out/share/doc/${pname}"
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     inherit version;
+     description = "Interactive stack-based calculator";
+-    license = stdenv.lib.licenses.bsd2;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.unix;
+     homepage = "https://github.com/soveran/clac";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.unix;
+   };
+ }
