@@ -1,29 +1,36 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-collect-garbage -d fails when the disk is full (disk is out of free space)
-Date: Sun, 27 Dec 2020 02:28:18 +0000
-Message-ID: <107688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raspberrypi-tools: fix build on x86_64-linux
+Date: Sun, 27 Dec 2020 02:33:46 +0000
+Message-ID: <107689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107688
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107689
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+This allows using tools such as `dtmerge` on x86_64-linux.
 
-I wasn't in tmux so I don't have the console scrollback to show for it, but `nix-collect-garbage -d` was just failing on my pinebook pro, due to it having no remaining free disk space. I had to go in and delete a random directory from my homedir (same partition as `/nix`).
+Motivated by https://github.com/kwohlfahrt/nixpkgs/commit/7ba456e500addef74ca30f7bcefecbef1f94ae96.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Fill up disk
-2. Try to `nix-collect-garbage -d` to clear out space from the store.
+###### Motivation for this change
+Use `dtmerge` on x86_64-linux (while cross-compiling raspberry pi images)
 
-**Expected behavior**
-Maybe `nix` reserves a large-enough file in /nix that it can delete when it needs to, in order to perform GC.
+###### Things done
 
-**Metadata**
-`nix (Nix) 2.4pre20201201_5a6ddb3`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107688
+GitHub: https://github.com/NixOS/nixpkgs/pull/107689
+base-commit: 1cf19342f45702ffb4081287cc9a3eb394167c6c
