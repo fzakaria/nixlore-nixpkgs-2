@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkbcomp: 1.4.2 -> 1.4.4
-Date: Sun, 27 Dec 2020 14:02:59 +0000
-Message-ID: <103712.r558931401@nixpkgs.nixlore.dev>
-In-Reply-To: <103712@nixpkgs.nixlore.dev>
-References: <103712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: init at 6.9
+Date: Sun, 27 Dec 2020 19:04:42 +0000
+Message-ID: <104054.rc549152748@nixpkgs.nixlore.dev>
+In-Reply-To: <104054.patch.f66f47dd8c5f@nixpkgs.nixlore.dev>
+References: <104054@nixpkgs.nixlore.dev> <104054.patch.f66f47dd8c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103712#pullrequestreview-558931401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104054#discussion_r549152748
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/getmail6/default.nix b/pkgs/tools/networking/getmail6/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "09ii5z6nah21y6d49jfqrbqg6y6rvk764jg27yxlq4wlklhb4lmq";
+> +  };
+> +
+> +  doCheck = false;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Why are tests disabled?
