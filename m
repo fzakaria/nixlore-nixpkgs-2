@@ -1,23 +1,22 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] XMonad: configured recompile
-Date: Sun, 27 Dec 2020 14:35:00 +0000
-Message-ID: <107696.rc549120498@nixpkgs.nixlore.dev>
-In-Reply-To: <107696.rc549118963@nixpkgs.nixlore.dev>
-References: <107696@nixpkgs.nixlore.dev> <107696.rc549118963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] raspberrypi: update firmware, linux, tools to latest (~2020-12-01)
+Date: Sun, 27 Dec 2020 14:36:33 +0000
+Message-ID: <107637.rc549120732@nixpkgs.nixlore.dev>
+In-Reply-To: <107637.patch.e89369fae6fd@nixpkgs.nixlore.dev>
+References: <107637@nixpkgs.nixlore.dev> <107637.patch.e89369fae6fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696#discussion_r549120498
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107637#discussion_r549120732
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-> @@ -108,7 +120,7 @@ in {
->                { modMask = mod4Mask -- Use Super instead of Alt
->                , terminal = "urxvt" }
->                `additionalKeys`
-> -              [ ( (mod4Mask,xK_r), compileRestart )
-> +              [ ( (mod4Mask,xK_r), writeStateToFile >> compileRestart )
+> diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
+> @@ -1,25 +1,31 @@
+> -{ stdenv, cmake, fetchFromGitHub }:
+> +{ stdenv
 
-In my opinion though, it's cleaner and clearer if `compileRestart` remains as it was and the call site handles writing (or skipping) the state file.
+Sorry, this raced with https://github.com/NixOS/nixpkgs/pull/107689/files.
+
+Can you incorporate the changes (`x86_64-linux` support) from there into here?
