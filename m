@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
-Date: Sun, 27 Dec 2020 01:13:53 +0000
-Message-ID: <107654.rc549049723@nixpkgs.nixlore.dev>
-In-Reply-To: <107654.rc549025989@nixpkgs.nixlore.dev>
-References: <107654@nixpkgs.nixlore.dev> <107654.rc549025989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.flask_testing: 0.8.0 -> 0.8.1
+Date: Sun, 27 Dec 2020 01:15:47 +0000
+Message-ID: <107671.c751413713@nixpkgs.nixlore.dev>
+In-Reply-To: <107671@nixpkgs.nixlore.dev>
+References: <107671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549049723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107671#issuecomment-751413713
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-registration/default.nix b/pkgs/servers/matrix-registration/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  # which has `matrix-registration` in its environment.
-> +  passthru.alembic = alembic.overrideAttrs (old: {
-> +    propagatedBuildInputs = old.propagatedBuildInputs ++ dbDrivers ++ [
-> +      pkgs.matrix-registration
-> +    ];
-> +  });
-> +
-> +
+Result of `nixpkgs-review pr 107671` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I always forget that github does not properly display removed extra new lines.
+  6 packages built:
+
+- python37Packages.flask_testing
+- python37Packages.ihatemoney
+- python38Packages.flask_testing
+- python38Packages.ihatemoney
+- python39Packages.flask_testing
+- python39Packages.ihatemoney
