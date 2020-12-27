@@ -1,27 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstrophe: 0.10.0 -> 0.10.1
-Date: Sun, 27 Dec 2020 13:07:39 +0000
-Message-ID: <107644.rc549111398@nixpkgs.nixlore.dev>
-In-Reply-To: <107644.patch.58899f1454bf@nixpkgs.nixlore.dev>
-References: <107644@nixpkgs.nixlore.dev> <107644.patch.58899f1454bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proxify: init at 0.0.3
+Date: Sun, 27 Dec 2020 13:07:59 +0000
+Message-ID: <107716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107644#discussion_r549111398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107716
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
-> @@ -1,35 +1,33 @@
-> [...]
-> -    sha256 = "1hizw695fw0cy88h1dpl9pvniapml2zw9yvxck8xvxbqfz54jwja";
-> +    sha256 = "11d341avsfr0z4lq15cy5dkmff6qpy91wkgzdpfdy31l27pa1g79";
->    };
->  
-> -  nativeBuildInputs = [ automake autoconf pkgconfig libtool check ];
-> -  buildInputs = [ openssl expat ];
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-> +  buildInputs = [ openssl expat libtool check ];
+###### Motivation for this change
+This tool supports multiple operations such as request/response dump, filtering
+and manipulation via DSL language, upstream HTTP/Socks5 proxy. Additionally a
+replay utility allows to import the dumped traffic (request/responses with correct
+domain name) into other tools by simply setting the upstream proxy to proxify.
 
-I am not sure if lobtool and check belong into nativeBuildInputs. Are they required at runtime?
+https://github.com/projectdiscovery/proxify
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107716
+base-commit: b5bf9da14d28952b2b88a4c51d556014e2d69397
