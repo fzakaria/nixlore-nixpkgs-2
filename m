@@ -1,21 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: skip dynamic linker for static binaries
-Date: Sun, 27 Dec 2020 15:15:07 +0000
-Message-ID: <107596.c751479121@nixpkgs.nixlore.dev>
-In-Reply-To: <107596@nixpkgs.nixlore.dev>
-References: <107596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] XMonad: configured recompile
+Date: Sun, 27 Dec 2020 15:16:58 +0000
+Message-ID: <107696.rc549124993@nixpkgs.nixlore.dev>
+In-Reply-To: <107696.rc549118963@nixpkgs.nixlore.dev>
+References: <107696@nixpkgs.nixlore.dev> <107696.rc549118963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107596#issuecomment-751479121
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696#discussion_r549124993
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 what did you try to build? Can you disable the sandbox just for:
-> 
-> ```
-> $ nix-build -A tests.cc-wrapper -A tests.cc-wrapper-clang
-> ```
+> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+> @@ -108,7 +120,7 @@ in {
+>                { modMask = mod4Mask -- Use Super instead of Alt
+>                , terminal = "urxvt" }
+>                `additionalKeys`
+> -              [ ( (mod4Mask,xK_r), compileRestart )
+> +              [ ( (mod4Mask,xK_r), writeStateToFile >> compileRestart )
 
-Works without sandbox 👍🏼
+The commit you pushed is the cleanest solution I think, because its the same signature as `restart "xmonad"` :)
