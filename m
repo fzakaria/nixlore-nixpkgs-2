@@ -1,27 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sddm: use attrs instead of plain text
-Date: Sun, 27 Dec 2020 18:30:58 +0000
-Message-ID: <107724.rc549149491@nixpkgs.nixlore.dev>
-In-Reply-To: <107724.patch.8ae4f3c5f0d4@nixpkgs.nixlore.dev>
-References: <107724@nixpkgs.nixlore.dev> <107724.patch.8ae4f3c5f0d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meslo-lgs-nf: init at git-2020-03-22
+Date: Sun, 27 Dec 2020 18:31:31 +0000
+Message-ID: <107745.rc549149543@nixpkgs.nixlore.dev>
+In-Reply-To: <107745.patch.4e9e2ed1a603@nixpkgs.nixlore.dev>
+References: <107745@nixpkgs.nixlore.dev> <107745.patch.4e9e2ed1a603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107724#discussion_r549149491
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107745#discussion_r549149543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-> @@ -1,97 +1,95 @@
-> [...]
-> +      [ "services" "xserver" "displayManager" "sddm" "autoLogin" "enable" ]
-> +      [ "services" "xserver" "displayManager" "autoLogin" "enable" ]
-> +    )
-> +    (mkRenamedOptionModule
-> +      [ "services" "xserver" "displayManager" "sddm" "autoLogin" "user" ]
-> +      [ "services" "xserver" "displayManager" "autoLogin" "user" ]
-> +    )
-> +    (mkRenamedOptionModule
+> diff --git a/pkgs/data/fonts/meslo-lgs-nf/default.nix b/pkgs/data/fonts/meslo-lgs-nf/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "meslo-lgs-nf";
+> +  version = "git-2020-03-22";
 
-Different type so you should use `mkRemovedOptionModule` and mention the new option.
+```suggestion
+  version = "2020-03-22";
+```
