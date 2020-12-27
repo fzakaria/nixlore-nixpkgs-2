@@ -1,26 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kernel: use zstd
-Date: Sun, 27 Dec 2020 23:34:07 +0000
-Message-ID: <107703.rc549176580@nixpkgs.nixlore.dev>
-In-Reply-To: <107703.patch.9461f0a73432@nixpkgs.nixlore.dev>
-References: <107703@nixpkgs.nixlore.dev> <107703.patch.9461f0a73432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.17.1 -> 3.2.35.1
+Date: Sun, 27 Dec 2020 23:34:19 +0000
+Message-ID: <107749.c751529035@nixpkgs.nixlore.dev>
+In-Reply-To: <107749@nixpkgs.nixlore.dev>
+References: <107749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107703#discussion_r549176580
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107749#issuecomment-751529035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -654,7 +654,10 @@ let
->  
->        MODULE_COMPRESS    = yes;
->        MODULE_COMPRESS_XZ = yes;
-> -      KERNEL_XZ          = yes;
-> +
-> +      # use zstd for kernel compression if newer than 5.9, else xz.
-> +      KERNEL_XZ          = { optional = true; tristate = whenOlder "5.9" "y";};
-> +      KERNEL_ZSTD        = { optional = true; tristate = whenAtLeast "5.9" "y";};
+Result of `nixpkgs-review pr 107749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think these need to be `optional`? The version conditions should be enough to determine if it's available, and if it's not available in spite of the version theoretically supporting it then there's something funky going on and we should probably error out.
+  1 package built:
+
+- calamares
+
+cmake is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+`patchPhase` should not be overridden, use `postPatch` instead.
