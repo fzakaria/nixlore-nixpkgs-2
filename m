@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitaly: add patch to support libgit2 1.1.0
-Date: Sat, 26 Dec 2020 21:14:10 +0000
-Message-ID: <106909.closed.1609017250@nixpkgs.nixlore.dev>
-In-Reply-To: <106909@nixpkgs.nixlore.dev>
-References: <106909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode, vscodium: 1.51.1 -> 1.52.1 & add aarch64-linux, armv7l-linux builds
+Date: Sun, 27 Dec 2020 00:11:45 +0000
+Message-ID: <107052.c751409658@nixpkgs.nixlore.dev>
+In-Reply-To: <107052@nixpkgs.nixlore.dev>
+References: <107052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106909
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107052#issuecomment-751409658
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This appears to obsolete my old, unrebased PR: https://github.com/NixOS/nixpkgs/pull/100641
