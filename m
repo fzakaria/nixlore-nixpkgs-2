@@ -1,30 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kernel: use zstd
-Date: Sun, 27 Dec 2020 15:13:43 +0000
-Message-ID: <107703.rc549124580@nixpkgs.nixlore.dev>
-In-Reply-To: <107703.patch.a6b5693a71fa@nixpkgs.nixlore.dev>
-References: <107703@nixpkgs.nixlore.dev> <107703.patch.a6b5693a71fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gospider: init at 1.1.4
+Date: Sun, 27 Dec 2020 15:14:38 +0000
+Message-ID: <107726.c751479056@nixpkgs.nixlore.dev>
+In-Reply-To: <107726@nixpkgs.nixlore.dev>
+References: <107726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107703#discussion_r549124580
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107726#issuecomment-751479056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -513,7 +513,13 @@ in
->      };
->  
->      boot.initrd.compressor = mkOption {
-> -      default = "gzip";
-> +      default = (
-> +        if lib.versionAtLeast config.boot.kernelPackages.kernel.version "5.9" then
-> +          "${lib.getBin pkgs.zstd}/bin/zstd -10"
+Result of `nixpkgs-review pr 107726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The right way to do this after #97145 is just
-```nix
-{ 
-  default = if lib.versionAtLeast config.boot.kernelPackages.kernel.version "5.9" then "zstd" else "gzip";
-}
-```
+  1 package built:
+
+- gospider
