@@ -1,15 +1,19 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: slash-terminate comp-eln-load-path
-Date: Sat, 26 Dec 2020 23:50:56 +0000
-Message-ID: <107551.c751408083@nixpkgs.nixlore.dev>
-In-Reply-To: <107551@nixpkgs.nixlore.dev>
-References: <107551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuset: 1.5.8 -> 1.6
+Date: Sun, 27 Dec 2020 00:05:01 +0000
+Message-ID: <107512.c751409151@nixpkgs.nixlore.dev>
+In-Reply-To: <107512@nixpkgs.nixlore.dev>
+References: <107512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107551#issuecomment-751408083
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107512#issuecomment-751409151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would consider this a bug to report upstream; `comp-eln-load-path` entries should always be treated as directory paths, so the routine to generate the absolute ELN path should append a directory separator if necessary. @collares if you would like me to file a bug report, let me know.
+Result of `nixpkgs-review pr 107512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cpuset
