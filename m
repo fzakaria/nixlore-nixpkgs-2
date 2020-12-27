@@ -1,15 +1,19 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.19.2 -> 0.19.3
-Date: Sun, 27 Dec 2020 08:10:30 +0000
-Message-ID: <107327.r558910694@nixpkgs.nixlore.dev>
-In-Reply-To: <107327@nixpkgs.nixlore.dev>
-References: <107327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 14.0.2 -> 15.0.1
+Date: Sun, 27 Dec 2020 08:53:29 +0000
+Message-ID: <107547.r558913034@nixpkgs.nixlore.dev>
+In-Reply-To: <107547@nixpkgs.nixlore.dev>
+References: <107547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107327#pullrequestreview-558910694
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107547#pullrequestreview-558913034
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
+Approved.
+
+I too didn't test a thing but all changes look good and I believe the OP has tested what they tested to be functional.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
