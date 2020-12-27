@@ -1,27 +1,23 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.demjson: fix tests, enable on Python 3.x
-Date: Sun, 27 Dec 2020 14:33:03 +0000
-Message-ID: <107718.rc549120243@nixpkgs.nixlore.dev>
-In-Reply-To: <107718.rc549118740@nixpkgs.nixlore.dev>
-References: <107718@nixpkgs.nixlore.dev> <107718.rc549118740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] XMonad: configured recompile
+Date: Sun, 27 Dec 2020 14:35:00 +0000
+Message-ID: <107696.rc549120498@nixpkgs.nixlore.dev>
+In-Reply-To: <107696.rc549118963@nixpkgs.nixlore.dev>
+References: <107696@nixpkgs.nixlore.dev> <107696.rc549118963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107718#discussion_r549120243
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107696#discussion_r549120498
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/demjson/default.nix b/pkgs/development/python-modules/demjson/default.nix
-> @@ -3,13 +3,18 @@
-> [...]
->      inherit pname version;
->      sha256 = "0ygbddpnvp5lby6mr5kz60la3hkvwwzv3wwb3z0w9ngxl0w21pii";
->    };
->  
-> +  checkPhase = stdenv.lib.optionalString isPy3k ''
-> +    2to3 -w test/test_demjson.py
-> +  '' + ''
-> +    PYTHONPATH=build/lib python test/test_demjson.py
+> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+> @@ -108,7 +120,7 @@ in {
+>                { modMask = mod4Mask -- Use Super instead of Alt
+>                , terminal = "urxvt" }
+>                `additionalKeys`
+> -              [ ( (mod4Mask,xK_r), compileRestart )
+> +              [ ( (mod4Mask,xK_r), writeStateToFile >> compileRestart )
 
-Thanks for pointing that out. I looked through the nixpkgs documentation and also looked at the environment variables visible from inside `nix-shell -A pypy3Packages.demjson`, and didn't find any way to get the path to the interpreter. It seems to have already been substituted in place in the various bash functions visible in the bash shell.
+In my opinion though, it's cleaner and clearer if `compileRestart` remains as it was and the call site handles writing (or skipping) the state file.
