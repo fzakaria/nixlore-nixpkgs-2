@@ -1,27 +1,44 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
-Date: Sun, 27 Dec 2020 13:35:35 +0000
-Message-ID: <107654.rc549114118@nixpkgs.nixlore.dev>
-In-Reply-To: <107654.rc549110285@nixpkgs.nixlore.dev>
-References: <107654@nixpkgs.nixlore.dev> <107654.rc549110285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.demjson: fix tests, enable on Python 3.x
+Date: Sun, 27 Dec 2020 13:40:00 +0000
+Message-ID: <107718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549114118
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107718
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-registration.nix b/nixos/modules/services/misc/matrix-registration.nix
-> @@ -0,0 +1,218 @@
-> [...]
-> +        File containing variables to be passed to the matrix-registration service,
-> +        in which secret tokens can be specified securely by defining values for
-> +        <literal>REGISTRATION_SHARED_SECRET</literal>,
-> +        <literal>ADMIN_SECRET</literal>
-> +      '';
-> +    };
-> +
-> +    serviceDependencies = mkOption {
+In commit 6ba044c1667a4966a69debe73940972307225301, the demjson package was
+disabled on Python 3.x with the comment that it doesn't seem to support any
+Python 3.x versions.  But looking at the upstream repository, they do seem to
+attempt to support Python 3 -- it turns out the failure on our end was caused by
+some issue with trying to run `setup.py test` on a 2to3-using codebase with no
+test suite (?).
 
-Right that makes sense to me
+In any case, this package's test suite doesn't seem to use the setuptools
+mechanism, so in this commit I override the checkPhase to run the upstream tests
+in the correct way.  This fixes the build on all Python versions.
+
+###### Motivation for this change
+
+Our expression for `demjson` is broken on Python 3.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107718
+base-commit: 9ff1aa8d2ce70fa2c4417eab055d182623f98429
