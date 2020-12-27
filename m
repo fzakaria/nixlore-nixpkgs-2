@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.firebase-tools: init at 9.0.1
-Date: Sun, 27 Dec 2020 15:18:40 +0000
-Message-ID: <107200.c751479549@nixpkgs.nixlore.dev>
-In-Reply-To: <107200@nixpkgs.nixlore.dev>
-References: <107200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonfield: init at 3.1.0
+Date: Sun, 27 Dec 2020 15:29:12 +0000
+Message-ID: <107536.rc549126242@nixpkgs.nixlore.dev>
+In-Reply-To: <107536.rc548753572@nixpkgs.nixlore.dev>
+References: <107536@nixpkgs.nixlore.dev> <107536.rc548753572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107200#issuecomment-751479549
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107536#discussion_r549126242
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/jsonfield/default.nix b/pkgs/development/python-modules/jsonfield/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "0yl828cd0m8jsyr4di6hcjdqmi31ijh5vk57mbpfl7p2gmcq8kky";
+> +  };
+> +
+> +  checkInputs = [ pytest pytest-django ];
+> +
+> +  checkPhase = ''
+> +    PYTHONPATH="$(pwd):$PYTHONPATH" \
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/413
+I think I've found a way to use pytestCheckHook by exporting just the DJANGO_SETTING_MODULE in the preCheck phase
