@@ -1,31 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] soapyuhd: fix license
-Date: Sun, 27 Dec 2020 02:01:11 +0000
-Message-ID: <107687.patch.b3e155a11b56@nixpkgs.nixlore.dev>
-In-Reply-To: <107687@nixpkgs.nixlore.dev>
-References: <107687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
+Date: Sun, 27 Dec 2020 02:05:23 +0000
+Message-ID: <107654.rc549053522@nixpkgs.nixlore.dev>
+In-Reply-To: <107654.rc549028909@nixpkgs.nixlore.dev>
+References: <107654@nixpkgs.nixlore.dev> <107654.rc549028909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107687/commits/b3e155a11b5687fe07ef5acd9d0a0c6fdac9e943
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#discussion_r549053522
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/soapyuhd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/matrix-registration/default.nix b/pkgs/servers/matrix-registration/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  # which has `matrix-registration` in its environment.
+> +  passthru.alembic = alembic.overrideAttrs (old: {
+> +    propagatedBuildInputs = old.propagatedBuildInputs ++ dbDrivers ++ [
+> +      pkgs.matrix-registration
+> +    ];
+> +  });
+> +
+> +  meta = with stdenv.lib; {
 
-diff --git a/pkgs/applications/radio/soapyuhd/default.nix b/pkgs/applications/radio/soapyuhd/default.nix
-index a5169ec06a9b..b2223d1abb70 100644
---- a/pkgs/applications/radio/soapyuhd/default.nix
-+++ b/pkgs/applications/radio/soapyuhd/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/pothosware/SoapyAirspy";
-     description = "SoapySDR plugin for UHD devices";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ markuskowa ];
-     platforms = platforms.linux;
-   };
+Id actually recommend dropping lib entirely and just using stdenv.lib.
