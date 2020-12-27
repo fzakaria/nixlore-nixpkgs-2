@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "xwallpaper: remove libseccomp dependency"
-Date: Sun, 27 Dec 2020 14:49:32 +0000
-Message-ID: <107661.c751476211@nixpkgs.nixlore.dev>
-In-Reply-To: <107661@nixpkgs.nixlore.dev>
-References: <107661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: 0.23.7 -> 0.24.2
+Date: Sun, 27 Dec 2020 14:52:06 +0000
+Message-ID: <107710.merged.1609080726@nixpkgs.nixlore.dev>
+In-Reply-To: <107710@nixpkgs.nixlore.dev>
+References: <107710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107661#issuecomment-751476211
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107710
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/306
+Merged into master as 548511929f840ba09f2f8714920c14a45ddcfa4f.
