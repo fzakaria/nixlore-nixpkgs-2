@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xkb-switch-i3: init at 1.8.1
-Date: Sun, 27 Dec 2020 01:02:45 +0000
-Message-ID: <107579.rc549048871@nixpkgs.nixlore.dev>
-In-Reply-To: <107579.rc548891937@nixpkgs.nixlore.dev>
-References: <107579@nixpkgs.nixlore.dev> <107579.rc548891937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgcli: 3.0.0 -> 3.1.0
+Date: Sun, 27 Dec 2020 01:04:09 +0000
+Message-ID: <107628.c751413005@nixpkgs.nixlore.dev>
+In-Reply-To: <107628@nixpkgs.nixlore.dev>
+References: <107628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579#discussion_r549048871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107628#issuecomment-751413005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xkb-switch-i3/default.nix b/pkgs/tools/X11/xkb-switch-i3/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pname = "xkb-switch-i3";
-> +  version = "1.8.1";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/Zebradil/xkb-switch-i3";
-> +    rev = version;
-> +    sha256 = "15c19hp0n1k3w15qn97j6wp5b8hbk0mq6x3xjfn6dkkjfz1fl6cn";
-> +    fetchSubmodules = true;
+Result of `nixpkgs-review pr 107628` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Then we just keep it this way. I thought this would be easier.
+  3 packages built:
+
+- pgcli (python38Packages.pgcli)
+- python37Packages.pgcli
+- python39Packages.pgcli
