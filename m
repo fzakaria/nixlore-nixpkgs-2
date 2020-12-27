@@ -1,31 +1,37 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.rider: 2020.2.4 -> 2020.3.1
-Date: Sun, 27 Dec 2020 21:34:04 +0000
-Message-ID: <107757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.rider: 2020.2.4 -> 2020.3.1
+Date: Sun, 27 Dec 2020 21:34:05 +0000
+Message-ID: <107757.patch.d9dfb8200e86@nixpkgs.nixlore.dev>
+In-Reply-To: <107757@nixpkgs.nixlore.dev>
+References: <107757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107757/commits/d9dfb8200e86d54aba8bd823dd993313c4108e7c
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107757
-base-commit: b19ae92d505f48b81d55ecdb1956a0e4340306ef
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 9638bea60c9a..de43aa34226f 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -386,12 +386,12 @@ in
+ 
+   rider = buildRider rec {
+     name = "rider-${version}";
+-    version = "2020.2.4"; /* updated by script */
++    version = "2020.3.1"; /* updated by script */
+     description = "A cross-platform .NET IDE based on the IntelliJ platform and ReSharper";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
+-      sha256 = "1anl48ifv5ayqn876dqckxc1b5fw1271pvamzf1vvk501wv6dpaf"; /* updated by script */
++      sha256 = "0946j0yd0jl25icqnvq4kzy4fqir7pwd82szzqnyk4226vf27csc"; /* updated by script */
+     };
+     wmClass = "jetbrains-rider";
+     update-channel = "Rider RELEASE";
