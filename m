@@ -1,19 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazygit: 0.23.7 -> 0.24.2
-Date: Mon, 28 Dec 2020 00:15:25 +0000
-Message-ID: <107710.c751533035@nixpkgs.nixlore.dev>
-In-Reply-To: <107710@nixpkgs.nixlore.dev>
-References: <107710@nixpkgs.nixlore.dev>
+Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
+Date: Mon, 28 Dec 2020 00:15:34 +0000
+Message-ID: <107768.c751533044@nixpkgs.nixlore.dev>
+In-Reply-To: <107768@nixpkgs.nixlore.dev>
+References: <107768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107710#issuecomment-751533035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751533044
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107710` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Oddly, I can clone the repo itself:
 
-  1 package built:
+```
+mseeger@mseeger-mbp Downloads % git clone https://github.com/scop/bash-completion.git
+Cloning into 'bash-completion'...
+remote: Enumerating objects: 75, done.
+remote: Counting objects: 100% (75/75), done.
+remote: Compressing objects: 100% (65/65), done.
+remote: Total 36534 (delta 25), reused 19 (delta 9), pack-reused 36459
+Receiving objects: 100% (36534/36534), 5.59 MiB | 6.85 MiB/s, done.
+Resolving deltas: 100% (27787/27787), done.
+```
 
-- lazygit
+I wonder if there's some sort of zip issue?
