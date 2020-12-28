@@ -1,32 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] smesh, pythonPackages.{pythonocc-core,cadquery}: Fix building on darwin
-Date: Mon, 28 Dec 2020 15:49:56 +0000
-Message-ID: <107806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] smesh: Fix building on darwin
+Date: Mon, 28 Dec 2020 15:49:57 +0000
+Message-ID: <107806.patch.01ed591460ea@nixpkgs.nixlore.dev>
+In-Reply-To: <107806@nixpkgs.nixlore.dev>
+References: <107806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806/commits/01ed591460eac6a232009d8607c46ca83b10b4a2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#106433
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107806
-base-commit: b24e814e14d16bd76abda0017237dc1e2054d798
+ pkgs/development/libraries/smesh/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix              | 4 +++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/smesh/default.nix b/pkgs/development/libraries/smesh/default.nix
+index 9a52c42c9397..1b1f590109fd 100644
+--- a/pkgs/development/libraries/smesh/default.nix
++++ b/pkgs/development/libraries/smesh/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, ninja, opencascade }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, ninja, opencascade
++, Cocoa }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "smesh";
+@@ -20,7 +21,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake ninja ];
+-  buildInputs = [ opencascade ];
++  buildInputs = [ opencascade ] ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
+ 
+   meta = with stdenv.lib; {
+     description = "Extension to OCE providing advanced meshing features";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b183ed808f06..9b58a806e953 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7411,7 +7411,9 @@ in
+ 
+   smenu = callPackage ../tools/misc/smenu { };
+ 
+-  smesh = callPackage ../development/libraries/smesh {};
++  smesh = callPackage ../development/libraries/smesh {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
+ 
+   smu = callPackage ../tools/text/smu { };
+ 
