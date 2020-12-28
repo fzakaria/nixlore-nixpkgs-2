@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] verilog: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:31 +0000
-Message-ID: <107783.patch.d94842b9e7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] souffle: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:32 +0000
+Message-ID: <107783.patch.045995fe804a@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/d94842b9e7cd9829b013d54b0b35dc1619ab9ba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/045995fe804a64edc4db34a37633c580fbfa8ed3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 015a25638b52..0eeb775ce24b 100644
+index 0eeb775ce24b..ee7f8fc2a358 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8059,7 +8059,9 @@ in
+@@ -10241,7 +10241,9 @@ in
  
-   verilator = callPackage ../applications/science/electronics/verilator {};
+   solc = callPackage ../development/compilers/solc { };
  
--  verilog = callPackage ../applications/science/electronics/verilog {};
-+  verilog = callPackage ../applications/science/electronics/verilog {
-+    autoconf = autoconf269;
+-  souffle = callPackage ../development/compilers/souffle { };
++  souffle = callPackage ../development/compilers/souffle {
++    autoreconfHook = autoreconfHook269;
 +  };
  
-   versus = callPackage ../applications/networking/versus { };
+   spasm-ng = callPackage ../development/compilers/spasm-ng { };
  
