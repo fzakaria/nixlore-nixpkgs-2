@@ -1,44 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smesh, pythonPackages.{pythonocc-core,cadquery}: Fix building on darwin
-Date: Mon, 28 Dec 2020 19:42:03 +0000
-Message-ID: <107806.c751841317@nixpkgs.nixlore.dev>
-In-Reply-To: <107806@nixpkgs.nixlore.dev>
-References: <107806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.29.2 -> 2.30.0
+Date: Mon, 28 Dec 2020 19:44:01 +0000
+Message-ID: <107828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806#issuecomment-751841317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107828
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The removed patch was merged into Git 2.30:
+https://github.com/git/git/commit/3569e11d6999cf18549626356784c9fd74f3d43e
 
-  1 package failed to build:
+And the disabled test is new in Git 2.30.
 
-- cq-editor
+###### Motivation for this change
 
-  9 packages built:
+###### Things done
 
-- inkcut
-- inkscape-extensions.inkcut
-- python37Packages.cadquery
-- python37Packages.enamlx
-- python37Packages.pythonocc-core
-- python38Packages.enamlx
-- python38Packages.pythonocc-core
-- python39Packages.enamlx
-- python39Packages.pythonocc-core
-```
-rootdir: /build/source
-plugins: flaky-3.7.0
-collected 45 items
-============================ no tests ran in 3.21s =============================
-ERROR: Wrong expression passed to '-k': \
-not test_turtle_launch \
-and not test_umr_skip_cython \
-and not test_umr_pathlist: at column 1: unexpected character "\"
-cannot build derivation '/nix/store/n5y6cjihxrd3bip0whnngha6awgymfrd-python3.7-spyder-3.3.6.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wsv0ngmv33n4lpghdq8d13a3bw2l54d3-cq-editor-0.1.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/8zw108br8blaavdr5xc96116zhnxq1mq-env.drv': 1 dependencies couldn't be built
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107828
+base-commit: 92bdf27e6287f2acf33f00bb07a1096ebd267e1f
