@@ -1,20 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quicktemplate: unstable-2019-07-08 -> 1.6.3
-Date: Mon, 28 Dec 2020 18:57:14 +0000
-Message-ID: <107823.c751828912@nixpkgs.nixlore.dev>
-In-Reply-To: <107823@nixpkgs.nixlore.dev>
-References: <107823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmod: fix depmod crash on darwin
+Date: Mon, 28 Dec 2020 19:08:58 +0000
+Message-ID: <107824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107823#issuecomment-751828912
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107824
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The `kmod` tools, most importantly `depmod` are needed when cross-compiling a Linux kernel on macOS (Darwin). Currently `depmod` will just segfault and I diagnosed the problem as follows:
+* all `kmod` tools are symlinked to one binary
+* this binary uses `basename(argv[0])` to determine its personality
+* `basename()` requires the `libgen.h` header on Darwin, which is not included
+* the return type is thus assumed to be `int`
+* this causes the resulting `char *` (the actual return type) to be truncated to 32 bit
+* `depmod` crashes
 
-  2 packages built:
+The fix is to include `libgen.h` at a prominent location so that all invocations of `basename()` are covered.
 
-- hydron
-- quicktemplate
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107824
+base-commit: 90d95d451393d46712ebac906c13d1cdbd43de5a
