@@ -1,44 +1,33 @@
-From: "Ivan Jager" <aij+git@mrph.org>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.ceph: Test ceph-volume for both filestore and bluestore
-Date: Mon, 28 Dec 2020 18:21:21 +0000
-Message-ID: <107822.patch.650dda7f8f73@nixpkgs.nixlore.dev>
-In-Reply-To: <107822@nixpkgs.nixlore.dev>
-References: <107822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quicktemplate: unstable-2019-07-08 -> 1.6.3
+Date: Mon, 28 Dec 2020 18:21:59 +0000
+Message-ID: <107823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107822/commits/650dda7f8f73071a37535b00b741fcc7411d03a0
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107823
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ceph-volume insists on using an exernal XFS journal when using
-filestore.
----
- nixos/tests/ceph-single-node.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
-index 29c557cdaf85..c07981c0cc7d 100644
---- a/nixos/tests/ceph-single-node.nix
-+++ b/nixos/tests/ceph-single-node.nix
-@@ -31,7 +31,7 @@ let
-   generateHost = { pkgs, cephConfig, networkConfig, ... }: {
-     virtualisation = {
-       memorySize = 512;
--      emptyDiskImages = [ 20480 20480 20480 ];
-+      emptyDiskImages = [ 20480 20480 20480 1024 ];
-       vlans = [ 1 ];
-     };
- 
-@@ -124,8 +124,8 @@ let
- 
-     # Bootstrap osd 2 and 3 as bluestore, using ceph-volume
-     monA.succeed(
--        "ceph-volume lvm create --no-systemd --data /dev/vdc",
--        "ceph-volume lvm create --no-systemd --data /dev/vdd",
-+        "ceph-volume lvm create --no-systemd --bluestore --data /dev/vdc",
-+        "ceph-volume lvm create --no-systemd --filestore --data /dev/vdd --journal /dev/vde",
-         "systemctl start ceph-osd-${cfg.osd1.name}",
-         "systemctl start ceph-osd-${cfg.osd2.name}",
-     )
+Related to #67666
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107823
+base-commit: 90d95d451393d46712ebac906c13d1cdbd43de5a
