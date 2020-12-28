@@ -1,15 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.iagno: remove stale patch
-Date: Mon, 28 Dec 2020 22:21:53 +0000
-Message-ID: <107832.merged.1609194113@nixpkgs.nixlore.dev>
-In-Reply-To: <107832@nixpkgs.nixlore.dev>
-References: <107832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs2nix: update to fix locale issues and a missing elpa package
+Date: Mon, 28 Dec 2020 22:22:56 +0000
+Message-ID: <107839.r559321121@nixpkgs.nixlore.dev>
+In-Reply-To: <107839@nixpkgs.nixlore.dev>
+References: <107839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107839#pullrequestreview-559321121
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee11ab44a69d5e1f13abba0cad9689fe055196ea.
+Changes requested.
+
+Please change the PR title and commit to:
+``emacs2nix: update``
