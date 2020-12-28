@@ -1,29 +1,29 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zulu: add support for GTK+ Look and Feel
-Date: Mon, 28 Dec 2020 08:23:22 +0000
-Message-ID: <107784.patch.6e3d7fbb7cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] zulu8: add support for GTK+ Look and Feel
+Date: Mon, 28 Dec 2020 08:23:23 +0000
+Message-ID: <107784.patch.20b4ec51515d@nixpkgs.nixlore.dev>
 In-Reply-To: <107784@nixpkgs.nixlore.dev>
 References: <107784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784/commits/6e3d7fbb7cec2fd23699d676dce4096b229eded9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784/commits/20b4ec51515d3d86b70b81bda6d51395943c11b1
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/zulu/default.nix | 80 ++++++++++++++-------
- 1 file changed, 55 insertions(+), 25 deletions(-)
+ pkgs/development/compilers/zulu/8.nix | 83 ++++++++++++++++++---------
+ 1 file changed, 55 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-index cbfa9997b8db..000530e66a74 100644
---- a/pkgs/development/compilers/zulu/default.nix
-+++ b/pkgs/development/compilers/zulu/default.nix
-@@ -1,7 +1,25 @@
+diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
+index 2bc90539be1e..dd1660d9fec7 100644
+--- a/pkgs/development/compilers/zulu/8.nix
++++ b/pkgs/development/compilers/zulu/8.nix
+@@ -1,7 +1,24 @@
 -{ stdenv, lib, fetchurl, unzip, makeWrapper, setJavaClassPath
 -, zulu, glib, libxml2, ffmpeg_3, libxslt, libGL, alsaLib
--, fontconfig, freetype, pango, gtk2, cairo, gdk-pixbuf, atk, xorg, zlib
+-, fontconfig, freetype, pango, gtk2, cairo, gdk-pixbuf, atk, xorg
 -, swingSupport ? true }:
 +{ stdenv
 +, lib
@@ -37,7 +37,6 @@ index cbfa9997b8db..000530e66a74 100644
 +, alsaLib
 +, fontconfig
 +, freetype
-+, zlib
 +, xorg
 +# runtime dependencies
 +, cups
@@ -49,15 +48,15 @@ index cbfa9997b8db..000530e66a74 100644
 +}:
  
  let
-   version = "11.41.23";
-@@ -14,14 +32,12 @@ let
+   version = "8.48.0.53";
+@@ -14,14 +31,12 @@ let
    hash = if stdenv.isDarwin then sha256_darwin else sha256_linux;
    extension = if stdenv.isDarwin then "zip" else "tar.gz";
  
 -  libraries = [
 -    stdenv.cc.libc glib libxml2 ffmpeg_3 libxslt libGL
 -    xorg.libXxf86vm alsaLib fontconfig freetype pango
--    gtk2 cairo gdk-pixbuf atk zlib
+-    gtk2 cairo gdk-pixbuf atk
 -  ] ++ (lib.optionals swingSupport (with xorg; [
 -    xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp
 -    xorg.libXt xorg.libXrender stdenv.cc.cc
@@ -71,7 +70,7 @@ index cbfa9997b8db..000530e66a74 100644
  
  in stdenv.mkDerivation {
    inherit version openjdk platform hash extension;
-@@ -33,23 +49,29 @@ in stdenv.mkDerivation {
+@@ -33,26 +48,28 @@ in stdenv.mkDerivation {
      sha256 = hash;
    };
  
@@ -86,7 +85,6 @@ index cbfa9997b8db..000530e66a74 100644
 +    xorg.libXi
 +    xorg.libXrender
 +    xorg.libXtst
-+    zlib
 +  ];
 +
 +  nativeBuildInputs = [
@@ -99,9 +97,12 @@ index cbfa9997b8db..000530e66a74 100644
      mkdir -p $out
      cp -r ./* "$out/"
  
--    rpath=$rpath''${rpath:+:}$out/lib/jli
--    rpath=$rpath''${rpath:+:}$out/lib/server
--    rpath=$rpath''${rpath:+:}$out/lib
+-    jrePath="$out/jre"
+-
+-    rpath=$rpath''${rpath:+:}$jrePath/lib/amd64/jli
+-    rpath=$rpath''${rpath:+:}$jrePath/lib/amd64/server
+-    rpath=$rpath''${rpath:+:}$jrePath/lib/amd64/xawt
+-    rpath=$rpath''${rpath:+:}$jrePath/lib/amd64
 -
 -    # set all the dynamic linkers
 -    find $out -type f -perm -0100 \
@@ -113,14 +114,16 @@ index cbfa9997b8db..000530e66a74 100644
      mkdir -p $out/nix-support
      printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
  
-@@ -57,9 +79,17 @@ in stdenv.mkDerivation {
+@@ -60,9 +77,19 @@ in stdenv.mkDerivation {
      cat <<EOF >> $out/nix-support/setup-hook
      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
      EOF
 +  '' + lib.optionalString stdenv.isLinux ''
 +    # We cannot use -exec since wrapProgram is a function but not a command.
 +    for bin in $( find "$out" -executable -type f ); do
-+      wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
++      if patchelf --print-interpreter "$bin" &> /dev/null; then
++        wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
++      fi
 +    done
    '';
  
