@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wfuzz: 2.4.2 -> 3.1.0
-Date: Mon, 28 Dec 2020 15:13:32 +0000
-Message-ID: <107789.rc549382240@nixpkgs.nixlore.dev>
-In-Reply-To: <107789.patch.24ad2c84c824@nixpkgs.nixlore.dev>
-References: <107789@nixpkgs.nixlore.dev> <107789.patch.24ad2c84c824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptraf-ng: 1.1.4 -> 1.2.1
+Date: Mon, 28 Dec 2020 15:13:51 +0000
+Message-ID: <107793.c751745008@nixpkgs.nixlore.dev>
+In-Reply-To: <107793@nixpkgs.nixlore.dev>
+References: <107793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107789#discussion_r549382240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107793#issuecomment-751745008
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-> @@ -8,38 +9,49 @@
-> [...]
-> +  ] ++ lib.optionals stdenv.hostPlatform.isWindows [
-> +    colorama
->    ];
->  
-> -  checkInputs = [ netaddr pytest ] ++ lib.optionals isPy27 [ mock ];
-> +  checkInputs = [
-> +    netaddr
-> +    pytest
+Result of `nixpkgs-review pr 107793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can we use pytestCheckHook here?
+  1 package built:
+
+- iptraf-ng
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
