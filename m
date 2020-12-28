@@ -1,72 +1,72 @@
 From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nemo-qml-plugin-dbus: init at 2.1.23
-Date: Mon, 28 Dec 2020 21:03:30 +0000
-Message-ID: <107836.patch.76b4a48399a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mapbox-gl-native: init at 2020.06.07
+Date: Mon, 28 Dec 2020 21:03:31 +0000
+Message-ID: <107836.patch.e9fe70c13ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <107836@nixpkgs.nixlore.dev>
 References: <107836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836/commits/76b4a48399a7c6fbb6c6298d1c0c4255bba882b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836/commits/e9fe70c13ed5da5adebc3c09207499cd85d10c80
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nemo-qml-plugin-dbus/default.nix          | 33 +++++++++++++++++++
+ .../libraries/mapbox-gl-native/default.nix    | 33 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/nemo-qml-plugin-dbus/default.nix
+ create mode 100644 pkgs/development/libraries/mapbox-gl-native/default.nix
 
-diff --git a/pkgs/development/libraries/nemo-qml-plugin-dbus/default.nix b/pkgs/development/libraries/nemo-qml-plugin-dbus/default.nix
+diff --git a/pkgs/development/libraries/mapbox-gl-native/default.nix b/pkgs/development/libraries/mapbox-gl-native/default.nix
 new file mode 100644
-index 000000000000..5a680b9da9a5
+index 000000000000..e98903e3a83e
 --- /dev/null
-+++ b/pkgs/development/libraries/nemo-qml-plugin-dbus/default.nix
++++ b/pkgs/development/libraries/mapbox-gl-native/default.nix
 @@ -0,0 +1,33 @@
-+{ mkDerivation, lib, fetchFromGitLab, qmake, qtbase }:
++{ lib, mkDerivation, fetchFromGitHub, cmake, pkg-config
++, qtbase, curl, libuv, glfw3 }:
 +
 +mkDerivation rec {
-+  pname = "nemo-qml-plugin-dbus";
-+  version = "2.1.23";
++  pname = "mapbox-gl-native";
++  version = "2020.06.07";
 +
-+  src = fetchFromGitLab {
-+    domain = "git.sailfishos.org";
-+    owner = "mer-core";
-+    repo = "nemo-qml-plugin-dbus";
-+    rev = version;
-+    sha256 = "0ww478ds7a6h4naa7vslj6ckn9cpsgcml0q7qardkzmdmxsrv1ag";
++  src = fetchFromGitHub {
++    owner = "mapbox";
++    repo = "mapbox-gl-native";
++    rev = "e18467d755f470b26f61f6893eddd76ecf0816e6";
++    sha256 = "1x271gg9h81jpi70pv63i6lsa1zg6bzja9mbz7bsa4s02fpqy7wh";
++    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ curl libuv glfw3 qtbase ];
 +
-+  postPatch = ''
-+    substituteInPlace dbus.pro --replace ' tests' ""
-+    substituteInPlace src/nemo-dbus/nemo-dbus.pro \
-+      --replace /usr $out \
-+      --replace '$$[QT_INSTALL_LIBS]' $out'/lib'
-+    substituteInPlace src/plugin/plugin.pro \
-+      --replace '$$[QT_INSTALL_QML]' $out'/${qtbase.qtQmlPrefix}'
-+  '';
++  cmakeFlags = [
++    "-DMBGL_WITH_QT=ON"
++    "-DMBGL_WITH_QT_LIB_ONLY=ON"
++    "-DMBGL_WITH_QT_HEADLESS=OFF"
++  ];
++  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations -Wno-error=type-limits";
 +
 +  meta = with lib; {
-+    description = "Nemo DBus plugin for qml";
-+    homepage = "https://git.sailfishos.org/mer-core/nemo-qml-plugin-dbus/";
-+    license = licenses.lgpl2Only;
++    description = "Interactive, thoroughly customizable maps in native Android, iOS, macOS, Node.js, and Qt applications, powered by vector tiles and OpenGL";
++    homepage = "https://mapbox.com/mobile";
++    license = licenses.bsd2;
 +    maintainers = [ maintainers.Thra11 ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 750af7e772fe..a604ddc4358a 100644
+index a604ddc4358a..ce4a27b500d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16004,6 +16004,8 @@ in
+@@ -15857,6 +15857,8 @@ in
  
-   ndpi = callPackage ../development/libraries/ndpi { };
+   opencl-clang = callPackage ../development/libraries/opencl-clang { };
  
-+  nemo-qml-plugin-dbus = libsForQt5.callPackage ../development/libraries/nemo-qml-plugin-dbus { };
++  mapbox-gl-native = libsForQt5.callPackage ../development/libraries/mapbox-gl-native { };
 +
-   nifticlib = callPackage ../development/libraries/science/biology/nifticlib { };
+   mapnik = callPackage ../development/libraries/mapnik { };
  
-   notify-sharp = callPackage ../development/libraries/notify-sharp { };
+   marisa = callPackage ../development/libraries/marisa {};
