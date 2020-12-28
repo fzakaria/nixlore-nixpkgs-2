@@ -1,18 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs2nix: update to fix locale issues and a missing elpa package
-Date: Mon, 28 Dec 2020 22:22:56 +0000
-Message-ID: <107839.r559321121@nixpkgs.nixlore.dev>
-In-Reply-To: <107839@nixpkgs.nixlore.dev>
-References: <107839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
+Date: Mon, 28 Dec 2020 22:25:15 +0000
+Message-ID: <107783.c751882910@nixpkgs.nixlore.dev>
+In-Reply-To: <107783@nixpkgs.nixlore.dev>
+References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107839#pullrequestreview-559321121
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-751882910
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It checks twice a day what to build and builds only what is necessary.
+Nothing wrong here.
 
-Please change the PR title and commit to:
-``emacs2nix: update``
+On Mon, 28 Dec 2020, 23:17 Fabián Heredia Montiel, <notifications@github.com>
+wrote:
+
+> Just as a heads up, it seems like the staging-next hydra job runs too
+> often and currently has 2 runs building the world:
+> https://hydra.nixos.org/jobset/nixpkgs/staging-next (
+> https://hydra.nixos.org/eval/1638082 and
+> https://hydra.nixos.org/eval/1637973 )
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-751881056>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAQHZ333YDIJPVJFVNGQWZTSXD7WJANCNFSM4VLWPFEQ>
+> .
+>
