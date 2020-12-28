@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
-Date: Mon, 28 Dec 2020 22:44:48 +0000
-Message-ID: <107520.merged.1609195488@nixpkgs.nixlore.dev>
-In-Reply-To: <107520@nixpkgs.nixlore.dev>
-References: <107520@nixpkgs.nixlore.dev>
+Subject: Re: Use different repo for ankisyncd
+Date: Mon, 28 Dec 2020 22:57:36 +0000
+Message-ID: <107526.c751889158@nixpkgs.nixlore.dev>
+In-Reply-To: <107526@nixpkgs.nixlore.dev>
+References: <107526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107526#issuecomment-751889158
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32ee74c0c9ad1f6d1563a15acd1dd942728d67d0.
+Been using the up-to-date version myself for a long time.
+
+https://github.com/bqv/nixrc/blob/live/overlays/ankisyncd.nix
+https://github.com/bqv/nixrc/blob/live/flake.nix#L82
