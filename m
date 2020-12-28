@@ -1,80 +1,56 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python3Packages.sunpy: 1.0.6 -> 2.0.6
-Date: Mon, 28 Dec 2020 00:30:00 +0000
-Message-ID: <107770.patch.0cdd25eba30d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python3Packages.reproject: unbreak
+Date: Mon, 28 Dec 2020 00:30:01 +0000
+Message-ID: <107770.patch.f5dc54e7b6d6@nixpkgs.nixlore.dev>
 In-Reply-To: <107770@nixpkgs.nixlore.dev>
 References: <107770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770/commits/0cdd25eba30d1ba3a7fe0ee67b3ea91935998b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770/commits/f5dc54e7b6d6df29aab5812e3b985b9d2aeadada
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sunpy/default.nix          | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../python-modules/reproject/default.nix      | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index 6830c7c13430..6a455ce49ebe 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -1,12 +1,12 @@
- { stdenv
- , lib
- , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- , pythonOlder
--
- , asdf
+diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
+index ccc76734461e..8448f55f9583 100644
+--- a/pkgs/development/python-modules/reproject/default.nix
++++ b/pkgs/development/python-modules/reproject/default.nix
+@@ -6,7 +6,7 @@
  , astropy
+ , astropy-healpix
  , astropy-helpers
+-, extension-helpers
 +, astropy-extension-helpers
- , beautifulsoup4
- , drms
- , glymur
-@@ -29,16 +29,18 @@
- 
- buildPythonPackage rec {
-   pname = "sunpy";
--  version = "1.0.6";
-+  version = "2.0.6";
-   disabled = pythonOlder "3.6";
- 
--  src = fetchFromGitHub {
--    owner = "sunpy";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0j2yfhfxgi95rig8cfp9lvszb7694gq90jvs0xrb472hwnzgh2sk";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "109flghca42yhsm2w5xicqhyx1mc8c3vlwvadbn65fz3lhysqj67";
+ , scipy
+ , pytest
+ , pytest-astropy
+@@ -23,15 +23,16 @@ buildPythonPackage rec {
+     sha256 = "1jsc3ad518vyys5987fr1achq8qvnz8rm80zp5an9qxlwr4zmh4m";
    };
  
-+  nativeBuildInputs = [
-+    astropy-extension-helpers
-+  ];
-+
-   propagatedBuildInputs = [
-     numpy
-     scipy
-@@ -66,16 +68,11 @@ buildPythonPackage rec {
-     pytest-mock
-   ];
- 
--  preBuild = ''
--    export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
--    export HOME=$(mktemp -d)
--  '';
+-  propagatedBuildInputs = [ numpy astropy astropy-healpix astropy-helpers scipy ];
 -
-   # darwin has write permission issues
-   doCheck = stdenv.isLinux;
-   # ignore documentation tests
-   checkPhase = ''
--    pytest sunpy -k 'not rst'
-+    PY_IGNORE_IMPORTMISMATCH=1 HOME=$(mktemp -d) pytest sunpy -k 'not rst'
-   '';
+-  nativeBuildInputs = [ astropy-helpers cython extension-helpers setuptools_scm ];
+-
+-  # Disable automatic update of the astropy-helper module
+-  postPatch = ''
+-    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
+-  '';
++  patches = [ (fetchpatch {
++      # Can be removed in next release after 0.7.1
++      # See https://github.com/astropy/reproject/issues/246
++      url = "https://github.com/astropy/reproject/pull/243.patch";
++      sha256 = "0dq3ii39hsrks0b9v306dlqf07dx0hqad8rwajmzw6rfda9m3c2a";
++    })
++  ];
  
-   meta = with lib; {
++  propagatedBuildInputs = [ numpy astropy aqstropy-healpix astropy-helpers scipy ];
++  nativeBuildInputs = [ astropy-helpers cyqthon astropy-extension-helpers setuptools_scm ];
+   checkInputs = [ pytest pytest-astropy ];
+ 
+   # Tests must be run in the build directory
