@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyee: 7.0.4 -> 8.1.0
-Date: Mon, 28 Dec 2020 03:11:44 +0000
-Message-ID: <104452.closed.1609125104@nixpkgs.nixlore.dev>
-In-Reply-To: <104452@nixpkgs.nixlore.dev>
-References: <104452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
+Date: Mon, 28 Dec 2020 15:30:33 +0000
+Message-ID: <104419.r559191807@nixpkgs.nixlore.dev>
+In-Reply-To: <104419@nixpkgs.nixlore.dev>
+References: <104419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#pullrequestreview-559191807
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+cc @Mic92  or @Infinisil for final look-over of module
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
