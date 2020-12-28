@@ -1,87 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] erlang: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:13 +0000
-Message-ID: <107783.patch.bee550014f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] gdal: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:14 +0000
+Message-ID: <107783.patch.3e6001f9ef13@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/bee550014f3498af81f368b3e82949090fcf9b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/3e6001f9ef134b6b8682a74bfdf51e42689a25e6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each erlang package is given autoconf269 seperately so that when a new
-version comes out that supports 2.70, it can use it and not be stuck
-on the old version just because older erlangs need it.
 ---
- pkgs/top-level/beam-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index 14399d7ac954..542c721e215e 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -1,4 +1,4 @@
--{ callPackage, wxGTK30, openssl_1_0_2 }:
-+{ callPackage, wxGTK30, openssl_1_0_2, autoconf269 }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be0d4b026d2b..738802e66785 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13040,6 +13040,7 @@ in
  
- rec {
-   lib = callPackage ../development/beam-modules/lib.nix {};
-@@ -20,6 +20,7 @@ rec {
-       wxGTK = wxGTK30;
-       # Can be enabled since the bug has been fixed in https://github.com/erlang/otp/pull/2508
-       parallelBuild = true;
-+      autoconf = autoconf269;
-     };
-     erlangR23_odbc = erlangR23.override { odbcSupport = true; };
-     erlangR23_javac = erlangR23.override { javacSupport = true; };
-@@ -33,6 +34,7 @@ rec {
-       wxGTK = wxGTK30;
-       # Can be enabled since the bug has been fixed in https://github.com/erlang/otp/pull/2508
-       parallelBuild = true;
-+      autoconf = autoconf269;
-     };
-     erlangR22_odbc = erlangR22.override { odbcSupport = true; };
-     erlangR22_javac = erlangR22.override { javacSupport = true; };
-@@ -44,6 +46,7 @@ rec {
-     # R21
-     erlangR21 = lib.callErlang ../development/interpreters/erlang/R21.nix {
-       wxGTK = wxGTK30;
-+      autoconf = autoconf269;
-     };
-     erlangR21_odbc = erlangR21.override { odbcSupport = true; };
-     erlangR21_javac = erlangR21.override { javacSupport = true; };
-@@ -55,6 +58,7 @@ rec {
-     # R20
-     erlangR20 = lib.callErlang ../development/interpreters/erlang/R20.nix {
-       wxGTK = wxGTK30;
-+      autoconf = autoconf269;
-     };
-     erlangR20_odbc = erlangR20.override { odbcSupport = true; };
-     erlangR20_javac = erlangR20.override { javacSupport = true; };
-@@ -67,6 +71,7 @@ rec {
-     erlangR19 = lib.callErlang ../development/interpreters/erlang/R19.nix {
-       wxGTK = wxGTK30;
-       openssl = openssl_1_0_2;
-+      autoconf = autoconf269;
-     };
-     erlangR19_odbc = erlangR19.override { odbcSupport = true; };
-     erlangR19_javac = erlangR19.override { javacSupport = true; };
-@@ -79,6 +84,7 @@ rec {
-     erlangR18 = lib.callErlang ../development/interpreters/erlang/R18.nix {
-       wxGTK = wxGTK30;
-       openssl = openssl_1_0_2;
-+      autoconf = autoconf269;
-     };
-     erlangR18_odbc = erlangR18.override { odbcSupport = true; };
-     erlangR18_javac = erlangR18.override { javacSupport = true; };
-@@ -89,6 +95,7 @@ rec {
+   gdal = callPackage ../development/libraries/gdal {
+     pythonPackages = python3Packages;
++    autoreconfHook = autoreconfHook269;
+   };
  
-     # Basho fork, using custom builder.
-     erlang_basho_R16B02 = lib.callErlang ../development/interpreters/erlang/R16B02-basho.nix {
-+      autoconf = autoconf269;
-     };
-     erlang_basho_R16B02_odbc = erlang_basho_R16B02.override {
-       odbcSupport = true;
+   gdal_1_11 = callPackage ../development/libraries/gdal/gdal-1_11.nix { };
