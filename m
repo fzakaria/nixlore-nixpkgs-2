@@ -1,16 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] displaylink: manually activate dlm.service
-Date: Mon, 28 Dec 2020 12:34:57 +0000
-Message-ID: <107795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] displaylink: manually activate dlm.service
+Date: Mon, 28 Dec 2020 12:34:58 +0000
+Message-ID: <107795.patch.0bf3a27a77c1@nixpkgs.nixlore.dev>
+In-Reply-To: <107795@nixpkgs.nixlore.dev>
+References: <107795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107795/commits/0bf3a27a77c19b051bab979d804e7714661725f5
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Backport of https://github.com/NixOS/nixpkgs/pull/107294#issuecomment-749005404
 
 The shell script coming with the vendor-provided udev rule simply
 starts dlm.service (and sets up some symlinks), and stops dlm.service if
@@ -30,23 +30,76 @@ card, and not stopping it at all. Considering dlm won't get stopped if
 one of multiple cards is unplugged, it seems to handle disconnects.
 
 (cherry picked from commit 43f74794de82cfc5b29b9ad42ac3416d460e5d5d)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107795
-base-commit: 5c4638931ea01e0edb62cbd400c218562a29a26b
+ .../linux/displaylink/99-displaylink.rules     |  1 +
+ pkgs/os-specific/linux/displaylink/default.nix | 14 ++------------
+ .../linux/displaylink/udev-installer.patch     | 18 ------------------
+ 3 files changed, 3 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/displaylink/99-displaylink.rules
+ delete mode 100644 pkgs/os-specific/linux/displaylink/udev-installer.patch
+
+diff --git a/pkgs/os-specific/linux/displaylink/99-displaylink.rules b/pkgs/os-specific/linux/displaylink/99-displaylink.rules
+new file mode 100644
+index 000000000000..ceeb658a415a
+--- /dev/null
++++ b/pkgs/os-specific/linux/displaylink/99-displaylink.rules
+@@ -0,0 +1 @@
++ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="17e9", ATTR{bInterfaceClass}=="ff", ATTR{bInterfaceProtocol}=="03", TAG+="systemd", ENV{SYSTEMD_WANTS}="dlm.service"
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index 3db9a7d3005c..b341c581bbf9 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv, lib, unzip, utillinux,
+   libusb1, evdi, systemd, makeWrapper, requireFile, substituteAll }:
+-
+ let
+   arch =
+     if stdenv.hostPlatform.system == "x86_64-linux" then "x64"
+@@ -39,20 +38,11 @@ in stdenv.mkDerivation rec {
+     ./displaylink-driver-${version}.run --target . --noexec --nodiskspace
+   '';
+ 
+-  patches = [ (substituteAll {
+-    src = ./udev-installer.patch;
+-    inherit systemd;
+-  })];
+-
+   installPhase = ''
+-    sed -i "s,/opt/displaylink/udev.sh,$out/lib/udev/displaylink.sh,g" udev-installer.sh
+-    ( source udev-installer.sh
+-      mkdir -p $out/lib/udev/rules.d
+-      main systemd "$out/lib/udev/rules.d/99-displaylink.rules" "$out/lib/udev/displaylink.sh"
+-    )
+-
+     install -Dt $out/lib/displaylink *.spkg
+     install -Dm755 ${bins}/DisplayLinkManager $out/bin/DisplayLinkManager
++    mkdir -p $out/lib/udev/rules.d
++    cp ${./99-displaylink.rules} $out/lib/udev/rules.d/99-displaylink.rules
+     patchelf \
+       --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) \
+       --set-rpath ${libPath} \
+diff --git a/pkgs/os-specific/linux/displaylink/udev-installer.patch b/pkgs/os-specific/linux/displaylink/udev-installer.patch
+deleted file mode 100644
+index 880c073fbcf6..000000000000
+--- a/pkgs/os-specific/linux/displaylink/udev-installer.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+---- a/udev-installer.sh	2018-12-09 12:05:53.772318942 +0100
+-+++ b/udev-installer.sh	2018-12-09 12:06:19.939947629 +0100
+-@@ -21,12 +21,12 @@
+-   cat <<'EOF'
+- start_service()
+- {
+--  systemctl start displaylink-driver
+-+  /run/current-system/systemd/bin/systemctl start --no-block dlm
+- }
+- 
+- stop_service()
+- {
+--  systemctl stop displaylink-driver
+-+  /run/current-system/systemd/bin/systemctl stop dlm
+- }
+- 
+- EOF
+-
