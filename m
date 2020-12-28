@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dconf: fix cross compilation
-Date: Mon, 28 Dec 2020 16:34:13 +0000
-Message-ID: <107808.rc549408685@nixpkgs.nixlore.dev>
-In-Reply-To: <107808.patch.195bb483dd1b@nixpkgs.nixlore.dev>
-References: <107808@nixpkgs.nixlore.dev> <107808.patch.195bb483dd1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pt2-clone: 1.26_fix -> 1.27
+Date: Mon, 28 Dec 2020 16:34:17 +0000
+Message-ID: <107816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107808#discussion_r549408685
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107816
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
-> @@ -30,27 +33,26 @@ stdenv.mkDerivation rec {
-> [...]
->      libxslt
->      libxml2
->      glib
-> -    gtk-doc
->      docbook-xsl-nons
->      docbook_xml_dtd_42
-> -  ];
-> +  ] ++ stdenv.lib.optional (!isCross) gtk-doc;
+###### Motivation for this change
 
-The docbook and lixml2/libxslt can be moved here as well.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107816
+base-commit: b90c5cb703da946f53097bc8c7fb1a5acd09c701
