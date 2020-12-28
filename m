@@ -1,24 +1,19 @@
-From: "q60" <q60@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] disfetch: init at 1.12
-Date: Mon, 28 Dec 2020 11:32:10 +0000
-Message-ID: <107788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wfuzz: 2.4.2 -> 3.1.0
+Date: Mon, 28 Dec 2020 11:51:55 +0000
+Message-ID: <107789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107788
-X-GitHub-Login: q60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107789
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-Disfetch is another *nix distro fetching program, but less complex. It is based on several principles
-+ less code, more efficiency, more readability
-+ simplicity
-+ logos must be only 8 rows
-+ using only coreutils, other built-ins, bash and nothing third-party
-+ showing only main and needed system information
+Update to latest upstream release 3.1.0
 
-https://github.com/llathasa-veleth/disfetch
+Changelog: https://github.com/xmendez/wfuzz/releases/tag/v3.1.0
 
 ###### Things done
 
@@ -26,14 +21,14 @@ https://github.com/llathasa-veleth/disfetch
 - Built on platform(s)
    - [x] NixOS
    - [ ] macOS
-   - [x] other Linux distributions
+   - [ ] other Linux distributions
 - [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 - [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
 - [x] Tested execution of all binary files (usually in `./result/bin/`)
 - [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
+- [ ] Ensured that relevant documentation is up to date
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107788
-base-commit: 3f8706620dc688c0ff0390c474aca79a25d09331
+GitHub: https://github.com/NixOS/nixpkgs/pull/107789
+base-commit: 9c9c6461ba79a6c233741760045f3b44be5924dd
