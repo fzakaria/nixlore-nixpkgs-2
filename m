@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.ghr: init at 0.13.0
-Date: Mon, 28 Dec 2020 02:51:52 +0000
-Message-ID: <107660.rc549197363@nixpkgs.nixlore.dev>
-In-Reply-To: <107660.rc549032655@nixpkgs.nixlore.dev>
-References: <107660@nixpkgs.nixlore.dev> <107660.rc549032655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xfce: update src to use new git repository
+Date: Mon, 28 Dec 2020 02:53:02 +0000
+Message-ID: <107742.merged.1609123982@nixpkgs.nixlore.dev>
+In-Reply-To: <107742@nixpkgs.nixlore.dev>
+References: <107742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107660#discussion_r549197363
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107742
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/ghr/default.nix b/pkgs/applications/version-management/git-and-tools/ghr/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/tcnksm/ghr";
-> +    description = "Upload multiple artifacts to GitHub Release in parallel";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.ivar ];
-> +    platforms = platforms.unix;
-
-Fixed, thanks :)
+Merged into master as a6eab7f4fa3c7840d47ef1c3bc6a1e312b3bf8d0.
