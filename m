@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] detect-secrets: 0.12.4 -> 0.14.3
-Date: Mon, 28 Dec 2020 18:40:32 +0000
-Message-ID: <107820.r559258822@nixpkgs.nixlore.dev>
-In-Reply-To: <107820@nixpkgs.nixlore.dev>
-References: <107820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statik: unstable-2019-07-31 -> 0.1.7
+Date: Mon, 28 Dec 2020 18:43:53 +0000
+Message-ID: <107821.c751825272@nixpkgs.nixlore.dev>
+In-Reply-To: <107821@nixpkgs.nixlore.dev>
+References: <107821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107820#pullrequestreview-559258822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107821#issuecomment-751825272
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 107821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- statik
