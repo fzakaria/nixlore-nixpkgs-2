@@ -1,19 +1,19 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 20201207T142850 -> 20201228T020543
-Date: Mon, 28 Dec 2020 16:04:55 +0000
-Message-ID: <107809.r559204845@nixpkgs.nixlore.dev>
-In-Reply-To: <107809@nixpkgs.nixlore.dev>
-References: <107809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrascan: init at 1.2.0
+Date: Mon, 28 Dec 2020 16:05:15 +0000
+Message-ID: <107752.c751765548@nixpkgs.nixlore.dev>
+In-Reply-To: <107752@nixpkgs.nixlore.dev>
+References: <107752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107809#pullrequestreview-559204845
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107752#issuecomment-751765548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nice!
+  1 package built:
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+- terrascan
