@@ -1,15 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraspberrypi: fix output
-Date: Mon, 28 Dec 2020 16:08:37 +0000
-Message-ID: <107807.merged.1609171717@nixpkgs.nixlore.dev>
-In-Reply-To: <107807@nixpkgs.nixlore.dev>
-References: <107807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] openssh: fix hpn sha256
+Date: Mon, 28 Dec 2020 16:08:44 +0000
+Message-ID: <107812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107807
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107812
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b8b53eec0d719f26db42874bfbfa4f33cb5bdb7.
+###### Motivation for this change
+
+20.09 backport of #103803
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @SCOTT-HAMILTON
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107812
+base-commit: b0b42fe0887737cbf6f8dfccf1a91274d923f800
