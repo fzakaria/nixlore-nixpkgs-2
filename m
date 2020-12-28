@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] freac: init 1.1.3
-Date: Mon, 28 Dec 2020 02:41:40 +0000
-Message-ID: <104690.closed.1609123300@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2020 02:42:24 +0000
+Message-ID: <104690.reopened.1609123344@nixpkgs.nixlore.dev>
 In-Reply-To: <104690@nixpkgs.nixlore.dev>
 References: <104690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
