@@ -1,31 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitAndTools.gitstatus: clarify license is gpl3Only
-Date: Mon, 28 Dec 2020 20:45:54 +0000
-Message-ID: <107835.patch.72c33c3b620a@nixpkgs.nixlore.dev>
-In-Reply-To: <107835@nixpkgs.nixlore.dev>
-References: <107835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-completion: fix build on darwin (#107768)
+Date: Mon, 28 Dec 2020 20:46:54 +0000
+Message-ID: <107813.rc549482193@nixpkgs.nixlore.dev>
+In-Reply-To: <107813.patch.7567eeacbab3@nixpkgs.nixlore.dev>
+References: <107813@nixpkgs.nixlore.dev> <107813.patch.7567eeacbab3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107835/commits/72c33c3b620a3e6b23e1ebc2c7492664f802dee2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107813#discussion_r549482193
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gitstatus/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
+> @@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -    rev = version;
+> -    sha256 = "0m3brd5jx7w07h8vxvvcmbyrlnadrx6hra3cvx6grzv6rin89liv";
+> +  # Using fetchurl because fetchGithub or fetchzip will have trouble on
+> +  # e.g. APFS filesystems (macOS) because of non UTF-8 characters in some of the
+> +  # test fixtures that are part of the repository.
+> +  # See discussion in https://github.com/NixOS/nixpkgs/issues/107768
+> +  src = fetchurl {
+> +    url = "https://github.com/scop/${pname}/releases/download/${version}/bash-completion-${version}.tar.xz";
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-index bb312215c687..a6ca3126d5ce 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "10x faster implementation of `git status` command";
-     homepage = "https://github.com/romkatv/gitstatus";
--    license = [ licenses.gpl3 ];
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ mmlb hexa ];
-   };
- }
+Minor nit-pick, otherwise ACK
+
+```suggestion
+    url = "https://github.com/scop/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
+```
