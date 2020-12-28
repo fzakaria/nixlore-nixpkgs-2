@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/spacecookie: convert into settings-style service module
-Date: Mon, 28 Dec 2020 13:16:57 +0000
-Message-ID: <107766.rc549344609@nixpkgs.nixlore.dev>
-In-Reply-To: <107766.rc549218754@nixpkgs.nixlore.dev>
-References: <107766@nixpkgs.nixlore.dev> <107766.rc549218754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifiStable: 5.14.23 -> 6.0.43
+Date: Mon, 28 Dec 2020 13:19:31 +0000
+Message-ID: <107797.c751709966@nixpkgs.nixlore.dev>
+In-Reply-To: <107797@nixpkgs.nixlore.dev>
+References: <107797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107766#discussion_r549344609
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107797#issuecomment-751709966
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -18,19 +23,58 @@ in {
-> [...]
->          default = "/srv/gopher";
-> -        description = "The root directory spacecookie serves via gopher.";
-> +        description = ''
-> +          The root directory spacecookie serves via gopher.
-> +        '';
-> +      };
-> +
-> +      package = mkOption {
-
-Sounds good 👍
+@Patryk27 @lukegb @petabyteboy since you participated in previous PRs regarding this package: is it ok for you if we remove `unifiBeta` in order to not maintain a package for a non-public beta version of an unfree piece of software?
