@@ -1,21 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
-Date: Mon, 28 Dec 2020 00:06:06 +0000
-Message-ID: <99581.c751532064@nixpkgs.nixlore.dev>
-In-Reply-To: <99581@nixpkgs.nixlore.dev>
-References: <99581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple: init at 1174
+Date: Mon, 28 Dec 2020 02:37:58 +0000
+Message-ID: <99656.c751553710@nixpkgs.nixlore.dev>
+In-Reply-To: <99656@nixpkgs.nixlore.dev>
+References: <99656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-751532064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-751553710
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello, can someone try building with this patch?
-> 
-> [termbox/termbox@4235e57](https://github.com/termbox/termbox/commit/4235e57bb447b7df053cc07354577f406476c646)
-> 
-> I don't have a mac to test with. If it looks ok I can tag as 1.1.4 or add a patch here.
+> @IvarWithoutBones since `yuzu` was merged do we still need this PR?
 
-I don't have the time to test this. Can you just mark it broken on darwin?
+This is the `early-access` branch, i believe it's still nice to have. This gets features quicker than mainline yuzu.
+
+The reason we're currently not building from source is that the sourcecode is not easily accessible, it's on this service called Anonfiles which sounds a little too sketchy and nonreproducible to fetch from. I'm currently in touch with pineapple's maintainers, hoping I can help them make the sourcecode available on Github.
+
+I've also just updated the package to the latest available version.
