@@ -1,33 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] libbfd: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:08:43 +0000
-Message-ID: <107783.patch.a777d82a50bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] hidapi: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:08:44 +0000
+Message-ID: <107783.patch.cb87a87ec966@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/a777d82a50bd02e848d13fabed85866a61df2256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/cb87a87ec96673e18d19de9028220eab39a3fae0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a0ddbdc316e..d30f4758020a 100644
+index d30f4758020a..bd9ebc8499ed 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12455,7 +12455,9 @@ in
- 
-   belle-sip = callPackage ../development/libraries/belle-sip { };
- 
--  libbfd = callPackage ../development/libraries/libbfd { };
-+  libbfd = callPackage ../development/libraries/libbfd {
+@@ -13441,6 +13441,7 @@ in
+   hidapi = callPackage ../development/libraries/hidapi {
+     # TODO: remove once `udev` is `systemdMinimal` everywhere.
+     udev = systemdMinimal;
 +    autoreconfHook = autoreconfHook269;
-+  };
+   };
  
-   libopcodes = callPackage ../development/libraries/libopcodes { };
- 
+   highfive = callPackage ../development/libraries/highfive { };
