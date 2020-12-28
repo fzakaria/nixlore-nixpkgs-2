@@ -1,15 +1,33 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlzip: 1.07 -> 1.10
-Date: Mon, 28 Dec 2020 18:11:50 +0000
-Message-ID: <107750.c751813760@nixpkgs.nixlore.dev>
-In-Reply-To: <107750@nixpkgs.nixlore.dev>
-References: <107750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] statik: unstable-2019-07-31 -> 0.1.7
+Date: Mon, 28 Dec 2020 18:19:28 +0000
+Message-ID: <107821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107750#issuecomment-751813760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107821
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should work now for `opa`
+###### Motivation for this change
+
+Related to #67666
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107821
+base-commit: 1a0c86ecd0f8f8f2103b431fc7d80ed84d38f51a
