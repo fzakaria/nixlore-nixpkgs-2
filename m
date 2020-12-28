@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode, vscodium: 1.51.1 -> 1.52.1 & add aarch64-linux, armv7l-linux builds
-Date: Mon, 28 Dec 2020 21:55:49 +0000
-Message-ID: <107052.merged.1609192549@nixpkgs.nixlore.dev>
-In-Reply-To: <107052@nixpkgs.nixlore.dev>
-References: <107052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: fix missing icon issue
+Date: Mon, 28 Dec 2020 23:29:37 +0000
+Message-ID: <107016.c751895273@nixpkgs.nixlore.dev>
+In-Reply-To: <107016@nixpkgs.nixlore.dev>
+References: <107016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107052
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107016#issuecomment-751895273
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14c2379fa7952c6cb18b57e697aa2bc023f4208d.
+While it would be reasonable for `thunderbird-bin` to do the same thing, it doesn’t currently have the missing icon issue, since it doesn’t use `makeDesktopItem`.
