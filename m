@@ -1,32 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.iagno: remove stale patch
-Date: Mon, 28 Dec 2020 20:27:04 +0000
-Message-ID: <107832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.iagno: remove stale patch
+Date: Mon, 28 Dec 2020 20:27:05 +0000
+Message-ID: <107832.patch.1ef956c080dd@nixpkgs.nixlore.dev>
+In-Reply-To: <107832@nixpkgs.nixlore.dev>
+References: <107832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107832/commits/1ef956c080dd5e5cd70634a7bfb2b923b8af5c73
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was failing to apply a patch when reviewing another PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107832
-base-commit: 1a0c86ecd0f8f8f2103b431fc7d80ed84d38f51a
+ pkgs/desktops/gnome-3/games/iagno/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/games/iagno/default.nix b/pkgs/desktops/gnome-3/games/iagno/default.nix
+index 08d402ead574..9443fc2bb8ca 100644
+--- a/pkgs/desktops/gnome-3/games/iagno/default.nix
++++ b/pkgs/desktops/gnome-3/games/iagno/default.nix
+@@ -26,15 +26,6 @@ stdenv.mkDerivation rec {
+     sha256 = "097dw1l92l73xah9l56ka5mi3dvx48ffpiv33ni5i5rqw0ng7fc4";
+   };
+ 
+-  patches = [
+-    # Fix build with Meson 0.55
+-    # https://gitlab.gnome.org/GNOME/iagno/-/issues/16
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/iagno/commit/0100bab269f2102f24a6e41202b931da1b6e8dc5.patch";
+-      sha256 = "ZW75s+bV45ivwA+SKUN7ejSvnXYEo/kYQjDVvFBA/sg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
