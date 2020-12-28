@@ -1,21 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.astropy: unbreak
-Date: Mon, 28 Dec 2020 06:15:53 +0000
-Message-ID: <107770.c751593057@nixpkgs.nixlore.dev>
-In-Reply-To: <107770@nixpkgs.nixlore.dev>
-References: <107770@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: won't trigger rebuild when args updated
+Date: Mon, 28 Dec 2020 06:38:57 +0000
+Message-ID: <107701.c751599449@nixpkgs.nixlore.dev>
+In-Reply-To: <107701@nixpkgs.nixlore.dev>
+References: <107701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770#issuecomment-751593057
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107701#issuecomment-751599449
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer: Comments addressed in force push.
-
-It appears that the package isn't advertising its version number correctly, which is causing at least one of the downstream packages to fail (astroquery). 
-```
-[nix-shell:~/nixcfg/debug]$ python -c 'from importlib import metadata; print(metadata.version("astropy"))'
-0.0.0
-```
+Thanks @sternenseemann , I got it.
