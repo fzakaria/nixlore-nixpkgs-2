@@ -1,34 +1,37 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Koreader: 2020.11 -> 2020.12
-Date: Mon, 28 Dec 2020 20:29:17 +0000
-Message-ID: <107833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] koreader: 2020.11 -> 2020.12
+Date: Mon, 28 Dec 2020 20:29:18 +0000
+Message-ID: <107833.patch.ca5843a98180@nixpkgs.nixlore.dev>
+In-Reply-To: <107833@nixpkgs.nixlore.dev>
+References: <107833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107833/commits/ca5843a98180c80b6b67f28b1d4b24fb04164879
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
-
-###### Things done
-- Version bumped 2020.11 -> 2020.12, tested reading a pdf
-- Added myself as maintainer because I can continue doing version bumps
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107833
-base-commit: 1a0c86ecd0f8f8f2103b431fc7d80ed84d38f51a
+ pkgs/applications/misc/koreader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
+index 4ffd3f6fbf65..9ad8c211c844 100644
+--- a/pkgs/applications/misc/koreader/default.nix
++++ b/pkgs/applications/misc/koreader/default.nix
+@@ -11,12 +11,12 @@
+ let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
+ in stdenv.mkDerivation rec {
+   pname = "koreader";
+-  version = "2020.11";
++  version = "2020.12";
+ 
+   src = fetchurl {
+     url =
+       "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
+-    sha256 = "15nw8kyjyhqlr742gkpzn1b9906rdm6cssnc6jbbph5pjdlzspc4";
++    sha256 = "0x97mm7h8kr1jps0hzdgl9irakma85ikrhzr18wc1plmffgv6kwm";
+   };
+ 
+   sourceRoot = ".";
