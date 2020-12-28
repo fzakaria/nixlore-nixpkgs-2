@@ -1,18 +1,22 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
-Date: Mon, 28 Dec 2020 16:12:51 +0000
-Message-ID: <107768.c751768449@nixpkgs.nixlore.dev>
-In-Reply-To: <107768@nixpkgs.nixlore.dev>
-References: <107768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc-arm-embedded: 9-2020-q2-update -> 10-2020-q4-major
+Date: Mon, 28 Dec 2020 16:13:17 +0000
+Message-ID: <107802.c751768594@nixpkgs.nixlore.dev>
+In-Reply-To: <107802@nixpkgs.nixlore.dev>
+References: <107802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751768449
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107802#issuecomment-751768594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so it seems that we can get around it by using fetchurl: https://github.com/NixOS/nixpkgs/pull/107813
-I tried to see if there's a way to use "cleanSourceWith" (https://github.com/NixOS/nixpkgs/blob/master/lib/sources.nix#L49) but I'm still not 100% sure that would get around the sha256 issue with fetchGithub
+Result of `nixpkgs-review pr 107802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let me know what you think :)
+  4 packages built:
+
+- blackmagic
+- gcc-arm-embedded (gcc-arm-embedded-10)
+- opentx
+- tinygo
