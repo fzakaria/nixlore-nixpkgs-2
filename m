@@ -1,19 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda: 0.E-2 -> 0.E-3
-Date: Mon, 28 Dec 2020 14:22:53 +0000
-Message-ID: <107753.c751728456@nixpkgs.nixlore.dev>
-In-Reply-To: <107753@nixpkgs.nixlore.dev>
-References: <107753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] linphone: 4.2.4 -> 4.2.5 and update all major SIP-related dependencies
+Date: Mon, 28 Dec 2020 14:38:38 +0000
+Message-ID: <107799.rc549370393@nixpkgs.nixlore.dev>
+In-Reply-To: <107799.patch.ccb88fd16240@nixpkgs.nixlore.dev>
+References: <107799@nixpkgs.nixlore.dev> <107799.patch.ccb88fd16240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107753#issuecomment-751728456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107799#discussion_r549370393
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/bzrtp/default.nix b/pkgs/development/libraries/bzrtp/default.nix
+> @@ -7,7 +7,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "bzrtp";
+> -  version = "4.4.0";
+> +  version = "4.4.9";
 
-  1 package built:
-
-- cataclysm-dda
+I think your forgot to change the hash here.
