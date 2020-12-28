@@ -1,31 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dangling symlinks are not currently detected
-Date: Mon, 28 Dec 2020 08:06:56 +0000
-Message-ID: <107782@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
+Date: Mon, 28 Dec 2020 08:08:40 +0000
+Message-ID: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107782
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Currently, we do not detect if you create a dangling symlink in a derivation.
+###### Motivation for this change
 
-An example where this is a problem and a fix is needed: #107781
+https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
 
-We should have a sanity check either in our `fixupPhase` or alternatively through the introduction of a new `internalCheckPhase` where we can detect stuff like this and error out.
+Includes https://github.com/NixOS/nixpkgs/pull/89793.
 
-The easiest is to simply run something like `find $out -xtype l` and error out on output.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p kinfocenter`
-2. notice the error when you try to run `kinfocenter`
-
-**Expected behavior**
-`nix-build` should have errored out with a `dangling symlink detected. aborting!` error.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107782
+GitHub: https://github.com/NixOS/nixpkgs/pull/107783
+base-commit: 115dc3122a7e971666064779ade3926bf44e3594
