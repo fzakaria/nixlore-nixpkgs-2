@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdr: 2.4.4 -> 2.4.6
-Date: Mon, 28 Dec 2020 23:03:51 +0000
-Message-ID: <107844.rc549512868@nixpkgs.nixlore.dev>
-In-Reply-To: <107844.patch.29b54e72b86d@nixpkgs.nixlore.dev>
-References: <107844@nixpkgs.nixlore.dev> <107844.patch.29b54e72b86d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20200225.2 -> 20200923.2
+Date: Mon, 28 Dec 2020 23:05:49 +0000
+Message-ID: <107846.c751890908@nixpkgs.nixlore.dev>
+In-Reply-To: <107846@nixpkgs.nixlore.dev>
+References: <107846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107844#discussion_r549512868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107846#issuecomment-751890908
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vdr/default.nix b/pkgs/applications/video/vdr/default.nix
-> @@ -5,12 +5,12 @@
-> [...]
-> -  version = "2.4.4";
-> +  version = "2.4.6";
->  
->    src = fetchgit {
->      url = "git://git.tvdr.de/vdr.git";
-> -    rev = "V20404";
-> -    sha256 = "1fzghnp5mpcwn3a3fyk3w8h15z4f2cnc75247kvxj1c9069mgnwa";
-> +    rev = "V20406";
-
-We could use some functions to build this.
+Last I checked, upgrading abseil-cpp breaks a number of packages; see #100827. We may need to provide multiple versions.
