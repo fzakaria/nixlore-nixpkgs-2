@@ -1,30 +1,21 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Mon, 28 Dec 2020 22:44:38 +0000
-Message-ID: <107831.rc549509194@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.rc549504490@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.rc549504490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 22:44:46 +0000
+Message-ID: <107798.c751886714@nixpkgs.nixlore.dev>
+In-Reply-To: <107798@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549509194
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#issuecomment-751886714
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + (
-> +    if !stdenv.isDarwin then ''
-> +      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/emulsion
-> +    '' else ''
-> +    ''
-> +  ) + ''
+@nh2 Thanks for your review! I think this PR is probably easier to review and get merged if I split it into a number of smaller ones:
 
-hmm, I get:
-``
-error: syntax error, unexpected IF, at /home/bart/source/nixpkgs/pkgs/applications/graphics/emulsion/default.nix:76:3
-``
+1. Use the systemd unit provided by upstream (well, the consul website) and move to dynamic user creation.
+1. Replace the `ip` usage with `go-sockaddr` templates.
+1. Deprecate `extraConfig(Files)?` in favor of `settings(Files)?`
+1. Remove the interface config altogether.
+1. Optionally remove the directory usage (I personally don't mind keeping that)
