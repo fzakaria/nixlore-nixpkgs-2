@@ -1,19 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-c: 0.6.18 -> 0.7.0
-Date: Mon, 28 Dec 2020 16:15:40 +0000
-Message-ID: <107751.c751769480@nixpkgs.nixlore.dev>
-In-Reply-To: <107751@nixpkgs.nixlore.dev>
-References: <107751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: init diet, irmin-chunk, mirage-block-combinators, mirage-block-ramdisk, mirage-block-unix, wodan
+Date: Mon, 28 Dec 2020 16:20:44 +0000
+Message-ID: <107667.rc549404526@nixpkgs.nixlore.dev>
+In-Reply-To: <107667.patch.9c7c12f9f77a@nixpkgs.nixlore.dev>
+References: <107667@nixpkgs.nixlore.dev> <107667.patch.9c7c12f9f77a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107751#issuecomment-751769480
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107667#discussion_r549404526
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the build output from @SuperSandro2000 (I took the liberty to hide the comment because the output was pretty long, hope no one minds) this seems to be another instance of nondeterminism in rav1e that causes some tests to fail (I've already seen a similar failure once before but the chances are luckily low - I'll try to have a look if upstream is already aware of this).
+> diff --git a/pkgs/development/ocaml-modules/wodan/default.nix b/pkgs/development/ocaml-modules/wodan/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    mirage-block
+> +  ];
+> +
+> +  meta = with lib; {
+> +    inherit (src.meta) homepage;
+> +    description = "A flash-friendly, safe and flexible filesystem library";
+> +    license = licenses.isc;
+> +    maintainers = [ lib.maintainers.ehmry ];
 
-I'll try to build rav1e and ffmpeg-full with this, if it works it should be good to go.
-
-@freezeboy any particular reason for this PR (I'm just a bit surprised)? Do you depend on cargo-c and would you be interested in maintaining it?
+`lib` is redundant here.
