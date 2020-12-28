@@ -1,41 +1,42 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] sonic: 2018-07-06 -> 2020-12-27
-Date: Mon, 28 Dec 2020 01:52:08 +0000
-Message-ID: <107773.patch.f88620ce7580@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] espeak-ng: enable on darwin
+Date: Mon, 28 Dec 2020 01:52:09 +0000
+Message-ID: <107773.patch.2cc63fa4ca9a@nixpkgs.nixlore.dev>
 In-Reply-To: <107773@nixpkgs.nixlore.dev>
 References: <107773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107773/commits/f88620ce7580c4ab0999a45af6621a856d3deb1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107773/commits/2cc63fa4ca9ad125439dd4dca615722be4d9e345
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sonic/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/espeak-ng/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sonic/default.nix b/pkgs/development/libraries/sonic/default.nix
-index f5b1e515e637..fc45e220a51c 100644
---- a/pkgs/development/libraries/sonic/default.nix
-+++ b/pkgs/development/libraries/sonic/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, fftw, installShellFiles }:
+diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
+index 32cec811d002..a284be438325 100644
+--- a/pkgs/applications/audio/espeak-ng/default.nix
++++ b/pkgs/applications/audio/espeak-ng/default.nix
+@@ -21,15 +21,16 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation {
--  pname = "sonic";
--  version = "2018-07-06";
-+  pname = "sonic-unstable";
-+  version = "2020-12-27";
+   preConfigure = "./autogen.sh";
  
-   src = fetchFromGitHub {
-     owner = "waywardgeek";
-     repo = "sonic";
--    rev = "71c51195de71627d7443d05378c680ba756545e8";
--    sha256 = "1z9qdk3pk507hdg39v2z1hanlw2wv7mhn8br4cb8qry9z9qwi87i";
-+    rev = "4a052d9774387a9d9b4af627f6a74e1694419960";
-+    sha256 = "0ah54nizb6iwcx277w104wsfnx05vrp4sh56d2pfxhf8xghg54m6";
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.isLinux ''
+     patchelf --set-rpath "$(patchelf --print-rpath $out/bin/espeak-ng)" $out/bin/speak-ng
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "Open source speech synthesizer that supports over 70 languages, based on eSpeak";
+-    homepage = src.meta.homepage;
++    homepage = "https://github.com/espeak-ng/espeak-ng";
++    changelog = "https://github.com/espeak-ng/espeak-ng/blob/${version}/CHANGELOG.md";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ aske ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
    };
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" "CC=cc" ];
+ }
