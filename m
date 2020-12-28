@@ -1,53 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redmine: wrap rdm-mailhandler.rb for inbound e-mail capabilities
-Date: Mon, 28 Dec 2020 15:10:16 +0000
-Message-ID: <107801.patch.11515d1a2f03@nixpkgs.nixlore.dev>
-In-Reply-To: <107801@nixpkgs.nixlore.dev>
-References: <107801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcc-arm-embedded: 9-2020-q2-update -> 10-2020-q4-major
+Date: Mon, 28 Dec 2020 15:10:55 +0000
+Message-ID: <107802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107801/commits/11515d1a2f0315de256e30c47bf6992b76a5589a
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107802
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1288f41c6ee3506654d2f88a204f2f7951b8f664)
----
- pkgs/applications/version-management/redmine/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
-index defbf9c2aec4..4279fdd5f995 100644
---- a/pkgs/applications/version-management/redmine/default.nix
-+++ b/pkgs/applications/version-management/redmine/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, bundlerEnv, ruby }:
-+{ stdenv, fetchurl, bundlerEnv, ruby, makeWrapper }:
- 
- let
-   version = "4.1.1";
-@@ -19,6 +19,7 @@ in
-       sha256 = "1nndy5hz8zvfglxf1f3bsb1pkrfwinfxzkdan1vjs3rkckkszyh5";
-     };
- 
-+    nativeBuildInputs = [ makeWrapper ];
-     buildInputs = [ rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler ];
- 
-     # taken from https://www.redmine.org/issues/33784
-@@ -31,12 +32,14 @@ in
-     '';
- 
-     installPhase = ''
--      mkdir -p $out/share
-+      mkdir -p $out/bin $out/share
-       cp -r . $out/share/redmine
-       for i in config files log plugins public/plugin_assets public/themes tmp; do
-         rm -rf $out/share/redmine/$i
-         ln -fs /run/redmine/$i $out/share/redmine/$i
-       done
-+
-+      makeWrapper ${rubyEnv.wrappedRuby}/bin/ruby $out/bin/rdm-mailhandler.rb --add-flags $out/share/redmine/extra/mail_handler/rdm-mailhandler.rb
-     '';
- 
-     meta = with stdenv.lib; {
+New major version of embedded GCC
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107802
+base-commit: 2b556ea6712cd4fa76a433093df0cb375a267e3d
