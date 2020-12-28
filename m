@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysychonaut: init at 0.6.0
-Date: Mon, 28 Dec 2020 02:57:33 +0000
-Message-ID: <101063.c751556808@nixpkgs.nixlore.dev>
-In-Reply-To: <101063@nixpkgs.nixlore.dev>
-References: <101063@nixpkgs.nixlore.dev>
+Subject: Re: ACME fails with JWS verification error
+Date: Mon, 28 Dec 2020 14:28:26 +0000
+Message-ID: <101445.c751730043@nixpkgs.nixlore.dev>
+In-Reply-To: <101445@nixpkgs.nixlore.dev>
+References: <101445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101063#issuecomment-751556808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-751730043
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.pysychonaut
-- python38Packages.pysychonaut
-- python39Packages.pysychonaut
+I did that https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-715496697 and it worked, but this may hit the ratelimit if you have too many certificates.
