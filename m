@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] qt512: 5.12.7 -> 5.12.9
-Date: Mon, 28 Dec 2020 17:49:31 +0000
-Message-ID: <107483.rc549430887@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2020 17:51:58 +0000
+Message-ID: <107483.rc549431625@nixpkgs.nixlore.dev>
 In-Reply-To: <107483.rc549311189@nixpkgs.nixlore.dev>
 References: <107483@nixpkgs.nixlore.dev> <107483.rc549311189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483#discussion_r549430887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483#discussion_r549431625
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -   `./maintainers/scripts/fetch-kde-qt.sh > pkgs/development/libraries/qt-5/$VERSION/srcs.nix`.
 > +   `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$VERSION/fetch.sh`.
 
-Indeed there was inconsistency as for `srcs.nix` or `fetch.sh` but `fetch.sh` is needed due to:
-
-https://github.com/doronbehar/nixpkgs/blob/106dc0f693d80dcf4ca68e49fb272f3cf5f83611/maintainers/scripts/fetch-kde-qt.sh#L7-L9
+Oh I misinterpreted the shell script. This works as well and looks better :).
