@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.srcery-vim: init at 2020-10-26
-Date: Mon, 28 Dec 2020 00:15:15 +0000
-Message-ID: <102016.merged.1609114515@nixpkgs.nixlore.dev>
-In-Reply-To: <102016@nixpkgs.nixlore.dev>
-References: <102016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyewitness: init at v20201021.1
+Date: Mon, 28 Dec 2020 02:51:17 +0000
+Message-ID: <101893.rc549197298@nixpkgs.nixlore.dev>
+In-Reply-To: <101893.patch.f95be690d278@nixpkgs.nixlore.dev>
+References: <101893@nixpkgs.nixlore.dev> <101893.patch.f95be690d278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101893#discussion_r549197298
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96a87abc30d8149e24f6edf343f2181275f3a7fc.
+> diff --git a/pkgs/tools/security/eyewitness/default.nix b/pkgs/tools/security/eyewitness/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +, xorg
+> +, python37
+> +, python37Packages
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "eyewitness";
+> +  version = "v20201021.1";
+
+```suggestion
+  version = "20201021.1";
+```
