@@ -1,156 +1,85 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.astropy-extension-helpers: init at 0.1
-Date: Mon, 28 Dec 2020 00:29:55 +0000
-Message-ID: <107770.patch.7ef5a93fe1a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.astropy: unbreak
+Date: Mon, 28 Dec 2020 00:29:56 +0000
+Message-ID: <107770.patch.8df2e7698436@nixpkgs.nixlore.dev>
 In-Reply-To: <107770@nixpkgs.nixlore.dev>
 References: <107770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770/commits/7ef5a93fe1a3e69307b316484641fee7caed0ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770/commits/8df2e7698436e684a41349545f5302a729b706b6
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../astropy-extension-helpers/default.nix     | 31 ++++++++++++++
- .../permissions.patch                         | 20 +++++++++
- .../extension-helpers/default.nix             | 41 -------------------
- pkgs/top-level/python-packages.nix            |  4 +-
- 4 files changed, 53 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/development/python-modules/astropy-extension-helpers/default.nix
- create mode 100644 pkgs/development/python-modules/astropy-extension-helpers/permissions.patch
- delete mode 100644 pkgs/development/python-modules/extension-helpers/default.nix
+ .../python-modules/astropy/default.nix        | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astropy-extension-helpers/default.nix b/pkgs/development/python-modules/astropy-extension-helpers/default.nix
-new file mode 100644
-index 000000000000..bd9dca338fcd
---- /dev/null
-+++ b/pkgs/development/python-modules/astropy-extension-helpers/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "extension-helpers";
-+  version = "0.1";
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index 2fe59e53d9c1..9ffcba63954b 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchPypi
++, setuptools_scm
+ , buildPythonPackage
+ , isPy3k
+ , cython
+@@ -8,11 +9,14 @@
+ , pytest
+ , pytest-astropy
+ , astropy-helpers
++, astropy-extension-helpers
++, pyerfa
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "astropy";
+   version = "4.2";
 +  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10iqjzmya2h4sk765dlm1pbqypwlqyh8rw59a5m9i63d3klnz2mc";
-+  };
-+
-+  patches = [ ./permissions.patch ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [
-+    "extension_helpers"
-+  ];
-+
+ 
+   disabled = !isPy3k; # according to setup.py
+ 
+@@ -21,15 +25,12 @@ buildPythonPackage rec {
+     sha256 = "2c194f8a429b8399de64a413a06881ea49f0525cabaa2d78fc132b9e970adc6a";
+   };
+ 
+-  nativeBuildInputs = [ astropy-helpers cython jinja2 ];
+-
+-  propagatedBuildInputs = [ numpy pytest ]; # yes it really has pytest in install_requires
+-
++  nativeBuildInputs = [ setuptools_scm astropy-helpers astropy-extension-helpers cython jinja2 ];
++  propagatedBuildInputs = [ numpy pyerfa ];
+   checkInputs = [ pytest pytest-astropy ];
+ 
+-  # Disable automatic update of the astropy-helper module
+-  postPatch = ''
+-    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
++  preBuild = ''
++    export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
+   '';
+ 
+   # Tests must be run from the build directory.  astropy/samp tests
+@@ -42,15 +43,14 @@ buildPythonPackage rec {
+   '';
+ 
+   # 368 failed, 10889 passed, 978 skipped, 69 xfailed in 196.24s
++  # doCheck = false;
+   doCheck = false;
+ 
+-  meta = {
 +  meta = with lib; {
-+    description = "Utilities for building and installing packages in the Astropy ecosystem";
-+    homepage = "https://github.com/astropy/extension-helpers";
+     description = "Astronomy/Astrophysics library for Python";
+     homepage = "https://www.astropy.org";
+-    license = lib.licenses.bsd3;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ kentjames ];
 +    license = licenses.bsd3;
-+    maintainers = [ maintainers.rmcgibbo ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/astropy-extension-helpers/permissions.patch b/pkgs/development/python-modules/astropy-extension-helpers/permissions.patch
-new file mode 100644
-index 000000000000..cef74b336034
---- /dev/null
-+++ b/pkgs/development/python-modules/astropy-extension-helpers/permissions.patch
-@@ -0,0 +1,20 @@
-+diff --git a/extension_helpers/_setup_helpers.py b/extension_helpers/_setup_helpers.py
-+index ec3e547..e2419f7 100644
-+--- a/extension_helpers/_setup_helpers.py
-++++ b/extension_helpers/_setup_helpers.py
-+@@ -79,8 +79,13 @@ def get_extensions(srcdir='.'):
-+     if len(ext_modules) > 0:
-+         main_package_dir = min(packages, key=len)
-+         src_path = os.path.join(os.path.dirname(__file__), 'src')
-+-        shutil.copy(os.path.join(src_path, 'compiler.c'),
-+-                    os.path.join(srcdir, main_package_dir, '_compiler.c'))
-++        a = os.path.join(src_path, 'compiler.c')
-++        b = os.path.join(srcdir, main_package_dir, '_compiler.c')
-++        try:
-++            os.unlink(b)
-++        except OSError:
-++            pass
-++        shutil.copy(a, b)
-+         ext = Extension(main_package_dir + '.compiler_version',
-+                         [os.path.join(main_package_dir, '_compiler.c')])
-+         ext_modules.append(ext)
-diff --git a/pkgs/development/python-modules/extension-helpers/default.nix b/pkgs/development/python-modules/extension-helpers/default.nix
-deleted file mode 100644
-index 0c23a69a89cd..000000000000
---- a/pkgs/development/python-modules/extension-helpers/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, isPy27
--, pytestCheckHook
--, setuptools_scm
--}:
++    platforms = platforms.all;
++    maintainers = [ maintainers.kentjames ];
+   };
+ }
 -
--buildPythonPackage rec {
--  pname = "extension-helpers";
--  version = "0.1";
--  disabled = isPy27;
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "10iqjzmya2h4sk765dlm1pbqypwlqyh8rw59a5m9i63d3klnz2mc";
--  };
--
--  nativeBuildInputs = [
--    setuptools_scm
--  ];
--
--  propagatedBuildInputs = [
--    pytestCheckHook
--  ];
--
--  # avoid importing local module
--  preCheck = ''
--    cd extension_helpers
--  '';
--
--  # assumes setup.py is in pwd
--  disabledTests = [ "compiler_module" ];
--
--  meta = with lib; {
--    description = "Helpers to assist with building packages with compiled C/Cython extensions";
--    homepage = "https://github.com/astropy/extension-helpers";
--    license = licenses.bsd3;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33d255216962..10bb3c528573 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -421,6 +421,8 @@ in {
- 
-   astropy-helpers = callPackage ../development/python-modules/astropy-helpers { };
- 
-+  astropy-extension-helpers = callPackage ../development/python-modules/astropy-extension-helpers { };
-+
-   astroquery = callPackage ../development/python-modules/astroquery { };
- 
-   asttokens = callPackage ../development/python-modules/asttokens { };
-@@ -1997,8 +1999,6 @@ in {
- 
-   exifread = callPackage ../development/python-modules/exifread { };
- 
--  extension-helpers = callPackage ../development/python-modules/extension-helpers { };
--
-   extras = callPackage ../development/python-modules/extras { };
- 
-   eyeD3 = callPackage ../development/python-modules/eyed3 { };
