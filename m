@@ -1,33 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] torque: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:34 +0000
-Message-ID: <107783.patch.523f844fd5bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] gnome3.gnome-panel: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:35 +0000
+Message-ID: <107783.patch.1b631198ae38@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/523f844fd5bb617e8283f02e681de8ec91ef9c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/1b631198ae38587fce7e2f62ce27efb67fd51a83
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
+ pkgs/desktops/gnome-3/default.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6c045c8d29f..c8ab6c9b5132 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17843,7 +17843,9 @@ in
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index 302ad2c21aa9..2bc825d81490 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -264,7 +264,9 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   tomcat_mysql_jdbc = callPackage ../servers/http/tomcat/jdbc/mysql { };
+   gnome-flashback = callPackage ./misc/gnome-flashback { };
  
--  torque = callPackage ../servers/computing/torque { };
-+  torque = callPackage ../servers/computing/torque {
-+    autoreconfHook = autoreconfHook269;
+-  gnome-panel = callPackage ./misc/gnome-panel { };
++  gnome-panel = callPackage ./misc/gnome-panel {
++    autoreconfHook = pkgs.autoreconfHook269;
 +  };
  
-   tt-rss = callPackage ../servers/tt-rss { };
-   tt-rss-plugin-ff-instagram = callPackage ../servers/tt-rss/plugin-ff-instagram { };
+   gnome-tweaks = callPackage ./misc/gnome-tweaks { };
+ 
