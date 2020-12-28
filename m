@@ -1,35 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitstatus: 1.4.3 -> 1.4.4
-Date: Mon, 28 Dec 2020 20:45:52 +0000
-Message-ID: <107835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitAndTools.gitstatus: 1.4.3 -> 1.4.4
+Date: Mon, 28 Dec 2020 20:45:53 +0000
+Message-ID: <107835.patch.28136138a69a@nixpkgs.nixlore.dev>
+In-Reply-To: <107835@nixpkgs.nixlore.dev>
+References: <107835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107835/commits/28136138a69a3a5ab04b42a9533843fa9d5e1b0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/romkatv/gitstatus/releases/tag/v1.4.4
-
-Honestly, I don't know what that change means.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107835
-base-commit: 5568dd4ccfeecfebe81b804e14bce25e9c3e28af
+ .../version-management/git-and-tools/gitstatus/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+index a99ff3c2e08c..bb312215c687 100644
+--- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gitstatus";
+-  version = "1.4.3";
++  version = "1.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "romkatv";
+     repo = "gitstatus";
+     rev = "v${version}";
+-    sha256 = "0skpi22plzb9r9cgqfnjzpaz856q9f4n0gd5i97nv8bfny8hl30z";
++    sha256 = "1w5kpca2v6iii912riywp1jscq7cpr5xv93mglr30pjnar1mk8gs";
+   };
+ 
+   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
