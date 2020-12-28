@@ -1,23 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] consul: rewrite nixos module
-Date: Mon, 28 Dec 2020 20:18:38 +0000
-Message-ID: <107798.rc549475110@nixpkgs.nixlore.dev>
-In-Reply-To: <107798.patch.f84c234a4f32@nixpkgs.nixlore.dev>
-References: <107798@nixpkgs.nixlore.dev> <107798.patch.f84c234a4f32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest: remove unreproducible test artifacts from output
+Date: Mon, 28 Dec 2020 20:18:55 +0000
+Message-ID: <107825.c751851763@nixpkgs.nixlore.dev>
+In-Reply-To: <107825@nixpkgs.nixlore.dev>
+References: <107825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#discussion_r549475110
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107825#issuecomment-751851763
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
-> @@ -40,15 +29,6 @@ in
->          '';
->        };
->  
-> -
-> -      webUi = mkOption {
+> How do these .pyc files differ from other .pyc files produced in other python packages? Why are these reproducible?
 
-I believe `nixos/tests/consul.nix` needs to be adjusted to still evaluate given this change.
+pytest generates its own bytecode. I tried once with our hook to remove theirs and generature it using Python's own, but that did not work.
+
+I'd prefer not to disable the tests, and remove the generates bytecode instead.
