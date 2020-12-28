@@ -1,21 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarkable2-toolchain: init at 2.5.2
-Date: Mon, 28 Dec 2020 00:14:59 +0000
-Message-ID: <103030.c751532975@nixpkgs.nixlore.dev>
-In-Reply-To: <103030@nixpkgs.nixlore.dev>
-References: <103030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Mon, 28 Dec 2020 01:44:09 +0000
+Message-ID: <102668.c751545381@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103030#issuecomment-751532975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-751545381
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  5 packages built:
 
-- remarkable2-toolchain
+- md4c
+- mdpo (python38Packages.mdpo)
+- python37Packages.mdpo
+- python37Packages.pymd4c
+- python38Packages.pymd4c
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+python37Packages.pymd4c.log
+142:Ran 0 tests in 0.000s
+
+python38Packages.pymd4c.log
+142:Ran 0 tests in 0.000s
+
+Please add ``doCheck = false;`` and add a pythonImportsCheck.
