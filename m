@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Mon, 28 Dec 2020 22:18:59 +0000
-Message-ID: <107831.rc549504125@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.shapely: broken on darwin?
+Date: Mon, 28 Dec 2020 22:19:40 +0000
+Message-ID: <107842.c751881689@nixpkgs.nixlore.dev>
+In-Reply-To: <107842@nixpkgs.nixlore.dev>
+References: <107842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549504125
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107842#issuecomment-751881689
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "19vb2q5w3063l7349p1b8q40n97a4hxdvc7h7qsx1iiwp75knbd0";
-> +
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +    makeWrapper
-> +    pkgconfig
-
-```suggestion
-    pkg-config
-```
+Ah, it's broken on hydra too, so it's not just me: https://hydra.nixos.org/build/133636119
