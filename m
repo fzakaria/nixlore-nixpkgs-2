@@ -1,15 +1,23 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_lqx: init at 5.9.15
-Date: Mon, 28 Dec 2020 17:35:15 +0000
-Message-ID: <107148.merged.1609176915@nixpkgs.nixlore.dev>
-In-Reply-To: <107148@nixpkgs.nixlore.dev>
-References: <107148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qt512: 5.12.7 -> 5.12.9
+Date: Mon, 28 Dec 2020 17:47:42 +0000
+Message-ID: <107483.rc549430374@nixpkgs.nixlore.dev>
+In-Reply-To: <107483.rc549311282@nixpkgs.nixlore.dev>
+References: <107483@nixpkgs.nixlore.dev> <107483.rc549311282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107148
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483#discussion_r549430374
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d95d451393d46712ebac906c13d1cdbd43de5a.
+> diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+> @@ -8,7 +8,7 @@ top-level attribute to `top-level/all-packages.nix`.
+>  
+>  1. Update the URL in `pkgs/development/libraries/qt-5/$VERSION/fetch.sh`.
+>  2. From the top of the Nixpkgs tree, run
+> -   `./maintainers/scripts/fetch-kde-qt.sh > pkgs/development/libraries/qt-5/$VERSION/srcs.nix`.
+> +   `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$VERSION/srcs.nix`.
+
+Thanks.
