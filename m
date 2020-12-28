@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-doc: 1.33.0 -> 1.33.1
-Date: Mon, 28 Dec 2020 02:08:37 +0000
-Message-ID: <107771.c751548851@nixpkgs.nixlore.dev>
-In-Reply-To: <107771@nixpkgs.nixlore.dev>
-References: <107771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentabletdriver: init at 0.4.2/add module
+Date: Mon, 28 Dec 2020 02:26:48 +0000
+Message-ID: <107638.c751551804@nixpkgs.nixlore.dev>
+In-Reply-To: <107638@nixpkgs.nixlore.dev>
+References: <107638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107771#issuecomment-751548851
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107638#issuecomment-751551804
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 107638` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opentabletdriver
