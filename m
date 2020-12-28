@@ -1,17 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pineapple: init at 1174
-Date: Mon, 28 Dec 2020 03:09:45 +0000
-Message-ID: <99656.r558982074@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2020 03:11:12 +0000
+Message-ID: <99656.c751558774@nixpkgs.nixlore.dev>
 In-Reply-To: <99656@nixpkgs.nixlore.dev>
 References: <99656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#pullrequestreview-558982074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-751558774
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 99656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- pineapple
