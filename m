@@ -1,26 +1,35 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol: dropdown patch for wayland support
-Date: Mon, 28 Dec 2020 20:35:52 +0000
-Message-ID: <107818.rc549479270@nixpkgs.nixlore.dev>
-In-Reply-To: <107818.rc549475099@nixpkgs.nixlore.dev>
-References: <107818@nixpkgs.nixlore.dev> <107818.rc549475099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 20:36:12 +0000
+Message-ID: <107798.c751856433@nixpkgs.nixlore.dev>
+In-Reply-To: <107798@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107818#discussion_r549479270
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#issuecomment-751856433
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pavucontrol/default.nix b/pkgs/applications/audio/pavucontrol/default.nix
-> @@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
->      sha256 = "1qhlkl3g8d7h72xjskii3g1l7la2cavwp69909pzmbi2jyn5pi4g";
->    };
->  
-> +  patches = [
-> +    # Can be removed with the next version bump
-> +    (fetchpatch {
-> +      name = "streamwidget-fix-drop-down-wayland.patch";
-> +      url = "https://gitlab.freedesktop.org/pulseaudio/pavucontrol/-/merge_requests/20.patch";
+The NixOS tests fail, which is misleading:
 
-Done.
+The Github action https://github.com/NixOS/nixpkgs/pull/107798/checks?check_run_id=1617881367 says
+
+> ## Success
+> 
+> Attempted: consul
+>
+> The following builds were skipped because they don't evaluate on x86_64-linux: consul.passthru.tests
+
+So it says success when in fact it wasn't successful.
+
+What can we do against that in general?
+
+From https://logs.nix.ci/?key=nixos/nixpkgs.107798&attempt_id=2ae55234-6480-4039-a2ae-1214c7ec5326 the actual failure output is:
+
+```
+Cannot nix-instantiate `consul.passthru.tests' because:
+...
+The option `services.consul.extraConfig' does not exist.
+```
