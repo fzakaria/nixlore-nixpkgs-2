@@ -1,19 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest: remove unreproducible test artifacts from output
-Date: Mon, 28 Dec 2020 20:18:55 +0000
-Message-ID: <107825.c751851763@nixpkgs.nixlore.dev>
-In-Reply-To: <107825@nixpkgs.nixlore.dev>
-References: <107825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containerd: misc fixes
+Date: Mon, 28 Dec 2020 20:20:19 +0000
+Message-ID: <107778.rc549475512@nixpkgs.nixlore.dev>
+In-Reply-To: <107778.patch.d7d6f5507c9b@nixpkgs.nixlore.dev>
+References: <107778@nixpkgs.nixlore.dev> <107778.patch.d7d6f5507c9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107825#issuecomment-751851763
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107778#discussion_r549475512
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do these .pyc files differ from other .pyc files produced in other python packages? Why are these reproducible?
+> diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+> @@ -22,29 +26,32 @@ buildGoPackage rec {
+> [...]
+> -    done
+> -
+> -    make man
+> +    install -Dm555 bin/* -t $out/bin
+>      installManPage man/*.[1-9]
+>    '';
+>  
+> +  # completion installed separately so it can be disabled in docker
 
-pytest generates its own bytecode. I tried once with our hook to remove theirs and generature it using Python's own, but that did not work.
-
-I'd prefer not to disable the tests, and remove the generates bytecode instead.
+```suggestion
+  # completion installed separately so it can be disabled in docker
+  # (which overrides this derivation)
+```
