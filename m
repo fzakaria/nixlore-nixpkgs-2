@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] orangefs: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:36 +0000
-Message-ID: <107783.patch.ab6ac9b40e56@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] vcprompt: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:37 +0000
+Message-ID: <107783.patch.1dec1f399a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/ab6ac9b40e56f7f7e624df56e91d8c2f9ddcba03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/1dec1f399a3b857100709227fa67248bd782cf0a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8ab6c9b5132..5c83bfcdb817 100644
+index 5c83bfcdb817..858e2ac73130 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6366,7 +6366,9 @@ in
+@@ -24588,7 +24588,9 @@ in
  
-   opn2bankeditor = callPackage ../tools/audio/opl3bankeditor/opn2bankeditor.nix { };
+   vbindiff = callPackage ../applications/editors/vbindiff { };
  
--  orangefs = callPackage ../tools/filesystems/orangefs { };
-+  orangefs = callPackage ../tools/filesystems/orangefs {
-+    autoreconfHook = autoreconfHook269;
+-  vcprompt = callPackage ../applications/version-management/vcprompt { };
++  vcprompt = callPackage ../applications/version-management/vcprompt {
++    autoconf = autoconf269;
 +  };
  
-   os-prober = callPackage ../tools/misc/os-prober {};
+   vcs = callPackage ../applications/video/vcs { };
  
