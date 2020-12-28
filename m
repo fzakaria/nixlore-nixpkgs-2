@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] disfetch: init at 1.12
-Date: Mon, 28 Dec 2020 15:16:07 +0000
-Message-ID: <107788.c751745918@nixpkgs.nixlore.dev>
-In-Reply-To: <107788@nixpkgs.nixlore.dev>
-References: <107788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 15:16:40 +0000
+Message-ID: <107798.c751746125@nixpkgs.nixlore.dev>
+In-Reply-To: <107798@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107788#issuecomment-751745918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#issuecomment-751746125
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I agree with you here. Is an upstream unit a blocker to get this PR merged? This service hasn't seen any maintenance in NixOS for a while, so I do think there's benefit to getting this in before an upstream unit is merged.
 
-  1 package built:
-
-- disfetch
+Most certainly not, but if you circle back around to that later you get full bonus points :sparkles: 
+You also might want to consider listing yourself as a maintainer in the NixOS module, if you have interest.
