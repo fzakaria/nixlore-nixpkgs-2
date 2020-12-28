@@ -1,13 +1,13 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ksmoothdock: qt514 -> qt515 (fix build)
-Date: Mon, 28 Dec 2020 15:12:16 +0000
-Message-ID: <106678.rc549381768@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2020 18:01:47 +0000
+Message-ID: <106678.rc549434540@nixpkgs.nixlore.dev>
 In-Reply-To: <106678.rc541195395@nixpkgs.nixlore.dev>
 References: <106678@nixpkgs.nixlore.dev> <106678.rc541195395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106678#discussion_r549381768
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106678#discussion_r549434540
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      })
 > +    ./qt515.patch
 
-Done https://github.com/dangvd/ksmoothdock/pull/123
+Great :) Now it would be great if you'd use `fetchpatch` and add a link in a comment to the PR. Also, use the following link:
+
+https://github.com/dangvd/ksmoothdock/commit/1f4c94e289f078bdaba7bb165c5cf2a9f743076e.patch
