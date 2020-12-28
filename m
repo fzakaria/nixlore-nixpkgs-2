@@ -1,28 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol: dropdown patch for wayland support
-Date: Mon, 28 Dec 2020 20:18:36 +0000
-Message-ID: <107818.rc549475099@nixpkgs.nixlore.dev>
-In-Reply-To: <107818.patch.e128aa70f318@nixpkgs.nixlore.dev>
-References: <107818@nixpkgs.nixlore.dev> <107818.patch.e128aa70f318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 20:18:38 +0000
+Message-ID: <107798.rc549475110@nixpkgs.nixlore.dev>
+In-Reply-To: <107798.patch.f84c234a4f32@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev> <107798.patch.f84c234a4f32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107818#discussion_r549475099
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#discussion_r549475110
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pavucontrol/default.nix b/pkgs/applications/audio/pavucontrol/default.nix
-> @@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
->      sha256 = "1qhlkl3g8d7h72xjskii3g1l7la2cavwp69909pzmbi2jyn5pi4g";
->    };
+> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+> @@ -40,15 +29,6 @@ in
+>          '';
+>        };
 >  
-> +  patches = [
-> +    # Can be removed with the next version bump
-> +    (fetchpatch {
-> +      name = "streamwidget-fix-drop-down-wayland.patch";
-> +      url = "https://gitlab.freedesktop.org/pulseaudio/pavucontrol/-/merge_requests/20.patch";
+> -
+> -      webUi = mkOption {
 
-Please always use some URLs containing the commit IDs, like `https://gitlab.freedesktop.org/pulseaudio/pavucontrol/-/merge_requests/20/diffs?commit_id=ae278b8643cf1089f66df18713c8154208d9a505.patch` in this case.
-
-The MR might be closed already, so it wouldn't change for this patch, but this will be a bad example of a patch url in nixpkgs.
+I believe `nixos/tests/consul.nix` needs to be adjusted to still evaluate given this change.
