@@ -1,33 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.csv: use Dune 2
-Date: Mon, 28 Dec 2020 17:30:22 +0000
-Message-ID: <107819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.csv: use Dune 2
+Date: Mon, 28 Dec 2020 17:30:23 +0000
+Message-ID: <107819.patch.12f2046a2767@nixpkgs.nixlore.dev>
+In-Reply-To: <107819@nixpkgs.nixlore.dev>
+References: <107819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107819/commits/12f2046a2767419cc8eae83c9f2692b4376ca0e6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build with OCaml 4.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107819
-base-commit: 4b210ca92afaba35a2f17bbd1db534f33ffa1d9f
+ pkgs/development/ocaml-modules/csv/default.nix | 2 ++
+ pkgs/development/ocaml-modules/csv/lwt.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/csv/default.nix b/pkgs/development/ocaml-modules/csv/default.nix
+index 2d017b9a916b..60496ad28dac 100644
+--- a/pkgs/development/ocaml-modules/csv/default.nix
++++ b/pkgs/development/ocaml-modules/csv/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage rec {
+   pname = "csv";
+ 	version = "2.4";
+ 
++	useDune2 = true;
++
+ 	src = fetchurl {
+ 		url = "https://github.com/Chris00/ocaml-${pname}/releases/download/${version}/csv-${version}.tbz";
+ 		sha256 = "13m9n8mdss6jfbiw7d5bybxn4n85vmg4zw7dc968qrgjfy0w9zhk";
+diff --git a/pkgs/development/ocaml-modules/csv/lwt.nix b/pkgs/development/ocaml-modules/csv/lwt.nix
+index 2fa9296d7e44..b0f771209aa6 100644
+--- a/pkgs/development/ocaml-modules/csv/lwt.nix
++++ b/pkgs/development/ocaml-modules/csv/lwt.nix
+@@ -6,7 +6,7 @@ else
+ 
+ buildDunePackage {
+   pname = "csv-lwt";
+-  inherit (csv) src version meta;
++  inherit (csv) src version useDune2 meta;
+ 
+   propagatedBuildInputs = [ csv ocaml_lwt ];
+ 
