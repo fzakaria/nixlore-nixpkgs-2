@@ -1,17 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonfield: init at 3.1.0
-Date: Mon, 28 Dec 2020 01:42:43 +0000
-Message-ID: <107536.r558972279@nixpkgs.nixlore.dev>
-In-Reply-To: <107536@nixpkgs.nixlore.dev>
-References: <107536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweet: 1.10.5 -> 2.0
+Date: Mon, 28 Dec 2020 03:09:37 +0000
+Message-ID: <107206.c751558549@nixpkgs.nixlore.dev>
+In-Reply-To: <107206@nixpkgs.nixlore.dev>
+References: <107206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107536#pullrequestreview-558972279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107206#issuecomment-751558549
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- sweet
