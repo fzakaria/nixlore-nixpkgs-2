@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fps" <fps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: mp3gain-1.6.2: 1 advisory [5.5]
-Date: Sun, 27 Dec 2020 21:54:11 +0000
-Message-ID: <90893.closed.1609106051@nixpkgs.nixlore.dev>
-In-Reply-To: <90893@nixpkgs.nixlore.dev>
-References: <90893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tap-plugins: init at 1.0.1
+Date: Mon, 28 Dec 2020 11:13:31 +0000
+Message-ID: <90580.c751677610@nixpkgs.nixlore.dev>
+In-Reply-To: <90580@nixpkgs.nixlore.dev>
+References: <90580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90893
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90580#issuecomment-751677610
+X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry for being dense. I'm only used to working solo on my own repos. I'll try and sort this out and also add your recommended changes again..
