@@ -1,29 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-completion: fix build on darwin (#107768)
-Date: Mon, 28 Dec 2020 17:28:32 +0000
-Message-ID: <107813.rc549424851@nixpkgs.nixlore.dev>
-In-Reply-To: <107813.patch.7567eeacbab3@nixpkgs.nixlore.dev>
-References: <107813@nixpkgs.nixlore.dev> <107813.patch.7567eeacbab3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sympy: 1.6.2 -> 1.7.1
+Date: Mon, 28 Dec 2020 17:28:52 +0000
+Message-ID: <107663.c751798331@nixpkgs.nixlore.dev>
+In-Reply-To: <107663@nixpkgs.nixlore.dev>
+References: <107663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107813#discussion_r549424851
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107663#issuecomment-751798331
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
-> @@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -    rev = version;
-> -    sha256 = "0m3brd5jx7w07h8vxvvcmbyrlnadrx6hra3cvx6grzv6rin89liv";
-> +  # Using fetchurl because fetchGithub or fetchzip will have trouble on
-> +  # e.g. APFS filesystems (macOS) because of non UTF-8 characters in some of the
-> +  # test fixtures that are part of the repository.
-> +  # See discussion in https://github.com/NixOS/nixpkgs/issues/107768
-> +  src = fetchurl {
-> +    url    = "https://github.com/scop/${pname}/releases/download/${version}/bash-completion-${version }.tar.xz";
-
-```suggestion
-    url = "https://github.com/scop/${pname}/releases/download/${version}/bash-completion-${version}.tar.xz";
-```
+Have you tested if `sage` still builds after this update?
