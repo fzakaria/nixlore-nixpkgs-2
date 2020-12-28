@@ -1,30 +1,19 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] containerd: misc fixes
-Date: Mon, 28 Dec 2020 20:20:19 +0000
-Message-ID: <107778.rc549475512@nixpkgs.nixlore.dev>
-In-Reply-To: <107778.patch.d7d6f5507c9b@nixpkgs.nixlore.dev>
-References: <107778@nixpkgs.nixlore.dev> <107778.patch.d7d6f5507c9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: disable module signing
+Date: Mon, 28 Dec 2020 20:24:36 +0000
+Message-ID: <107625.r559291227@nixpkgs.nixlore.dev>
+In-Reply-To: <107625@nixpkgs.nixlore.dev>
+References: <107625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107778#discussion_r549475512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107625#pullrequestreview-559291227
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-> @@ -22,29 +26,32 @@ buildGoPackage rec {
-> [...]
-> -    done
-> -
-> -    make man
-> +    install -Dm555 bin/* -t $out/bin
->      installManPage man/*.[1-9]
->    '';
->  
-> +  # completion installed separately so it can be disabled in docker
+Approved.
 
-```suggestion
-  # completion installed separately so it can be disabled in docker
-  # (which overrides this derivation)
-```
+I'd love to see some people tinkering with this feature for their own locked down systems (building their own kernels with their own keys), but it probably doesn't make much sense to default to a nonreproducible key in nixpkgs. :+1:
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
