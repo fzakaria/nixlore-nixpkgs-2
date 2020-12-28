@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: add passthru.tests
-Date: Mon, 28 Dec 2020 23:36:05 +0000
-Message-ID: <107607.closed.1609198565@nixpkgs.nixlore.dev>
+Date: Mon, 28 Dec 2020 23:36:13 +0000
+Message-ID: <107607.reopened.1609198573@nixpkgs.nixlore.dev>
 In-Reply-To: <107607@nixpkgs.nixlore.dev>
 References: <107607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
