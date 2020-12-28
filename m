@@ -1,29 +1,15 @@
-From: "arjuns500" <arjuns500@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Brightness not changing with nvidia proprietary drivers
-Date: Mon, 28 Dec 2020 09:59:28 +0000
-Message-ID: <107787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sddm: use attrs instead of plain text
+Date: Mon, 28 Dec 2020 10:02:37 +0000
+Message-ID: <107724.c751658168@nixpkgs.nixlore.dev>
+In-Reply-To: <107724@nixpkgs.nixlore.dev>
+References: <107724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107787
-X-GitHub-Login: arjuns500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107724#issuecomment-751658168
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Brightness does not work when using nvidia proprietary drivers.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Change the brightness using nvidia proprietary drivers
-
-**Expected behavior**
-The brightness decreases or increases
-
-**Additional context**
-Only happens with nvidia proprietary drivers
-
-NixOS Version: 20.09
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107787
+@GrahamcOfBorg build tests.sddm
