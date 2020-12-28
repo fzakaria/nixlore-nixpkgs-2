@@ -1,21 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcft: 2.3.1 -> 2.3.2
-Date: Mon, 28 Dec 2020 22:35:04 +0000
-Message-ID: <107153.c751884833@nixpkgs.nixlore.dev>
-In-Reply-To: <107153@nixpkgs.nixlore.dev>
-References: <107153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
+Date: Mon, 28 Dec 2020 22:44:48 +0000
+Message-ID: <107520.merged.1609195488@nixpkgs.nixlore.dev>
+In-Reply-To: <107520@nixpkgs.nixlore.dev>
+References: <107520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107153#issuecomment-751884833
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107153` [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- fcft
-- foot
-- fuzzel
+Merged into master as 32ee74c0c9ad1f6d1563a15acd1dd942728d67d0.
