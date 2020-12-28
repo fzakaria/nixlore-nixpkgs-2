@@ -1,15 +1,21 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME fails with JWS verification error
-Date: Mon, 28 Dec 2020 14:38:22 +0000
-Message-ID: <101445.c751733277@nixpkgs.nixlore.dev>
-In-Reply-To: <101445@nixpkgs.nixlore.dev>
-References: <101445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysychonaut: init at 0.6.0
+Date: Mon, 28 Dec 2020 23:00:22 +0000
+Message-ID: <101063.c751889730@nixpkgs.nixlore.dev>
+In-Reply-To: <101063@nixpkgs.nixlore.dev>
+References: <101063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-751733277
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101063#issuecomment-751889730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so it's well tracked, the solution merged to master was backported to 20.09 in #107769
+Result of `nixpkgs-review pr 101063` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.pysychonaut
+- python38Packages.pysychonaut
+- python39Packages.pysychonaut
