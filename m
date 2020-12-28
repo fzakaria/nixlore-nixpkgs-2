@@ -1,26 +1,19 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pure-maps: init at 2.6.0
-Date: Mon, 28 Dec 2020 23:41:52 +0000
-Message-ID: <107836.rc549519524@nixpkgs.nixlore.dev>
-In-Reply-To: <107836.rc549502703@nixpkgs.nixlore.dev>
-References: <107836@nixpkgs.nixlore.dev> <107836.rc549502703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdctags: init at unstable-2020-06-11
+Date: Mon, 28 Dec 2020 23:49:13 +0000
+Message-ID: <107738.c751898638@nixpkgs.nixlore.dev>
+In-Reply-To: <107738@nixpkgs.nixlore.dev>
+References: <107738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#discussion_r549519524
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107738#issuecomment-751898638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26537,6 +26537,16 @@ in
->  
->    latte-dock = libsForQt5.callPackage ../applications/misc/latte-dock { };
->  
-> +  nemo-qml-plugin-dbus = libsForQt5.callPackage ../development/libraries/nemo-qml-plugin-dbus { };
-> +
-> +  mapbox-gl-native = libsForQt5.callPackage ../development/libraries/mapbox-gl-native { };
-> +
-> +  mapbox-gl-qml = libsForQt5.callPackage ../development/libraries/mapbox-gl-qml { };
+Result of `nixpkgs-review pr 107738` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done!
+  1 package built:
+
+- mdctags
