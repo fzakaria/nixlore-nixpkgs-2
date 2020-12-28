@@ -1,37 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
-Date: Mon, 28 Dec 2020 00:02:07 +0000
-Message-ID: <107768.c751531617@nixpkgs.nixlore.dev>
-In-Reply-To: <107768@nixpkgs.nixlore.dev>
-References: <107768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terracognita: 0.5.1 -> 0.6.0
+Date: Mon, 28 Dec 2020 00:04:19 +0000
+Message-ID: <107691.merged.1609113859@nixpkgs.nixlore.dev>
+In-Reply-To: <107691@nixpkgs.nixlore.dev>
+References: <107691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751531617
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107691
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproduced here as well.
-
-There are two different issues.
-
-1) The zip contains weird directory names, which are probably not allowed on APFS:
-
-```
-test/fixtures/_filedir/a$b
-test/fixtures/_filedir/a&b
-test/fixtures/_filedir/a'b
-test/fixtures/_get_cword/ääää§
-...
-```
-
-2) It also contains filenames which collide when the case is ignored (so it asks for rename when unpacked onto a case-insensitive FS):
-
-```
-test/fixtures/.DVI.BZ2
-test/fixtures/.DVI.bz2
-test/fixtures/.DVI.GZ
-test/fixtures/.DVI.gz
-...
-```
+Merged into master as 69a194eafe04fbdab806ddb987880d8489604cbc.
