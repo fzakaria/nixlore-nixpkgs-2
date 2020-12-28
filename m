@@ -1,15 +1,17 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix Darwin cross compilation for 2.32
-Date: Mon, 28 Dec 2020 19:18:40 +0000
-Message-ID: <107744.c751834611@nixpkgs.nixlore.dev>
-In-Reply-To: <107744@nixpkgs.nixlore.dev>
-References: <107744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] disfetch: init at 1.12
+Date: Mon, 28 Dec 2020 19:20:55 +0000
+Message-ID: <107788.c751835217@nixpkgs.nixlore.dev>
+In-Reply-To: <107788@nixpkgs.nixlore.dev>
+References: <107788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107744#issuecomment-751834611
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107788#issuecomment-751835217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, dang, you got a kernel building? Please share!
+> Hi, should I close this pull request then make a new one with right steps?
+
+No, you should do the changes and force push them.
