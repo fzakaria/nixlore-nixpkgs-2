@@ -1,30 +1,42 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] gdal: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:14 +0000
-Message-ID: <107783.patch.3e6001f9ef13@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] linuxPackages.zfs: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:15 +0000
+Message-ID: <107783.patch.e27774e9df3a@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/3e6001f9ef134b6b8682a74bfdf51e42689a25e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/e27774e9df3ae87cf1654cc1d391288032fd39dd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I bring in autoreconfHook269 instead of overriding it in
+all-packages.nix, so that when an unstable version of ZFS comes out
+that supports autoconf 2.70, it can use the latest autoconf even if
+stable ZFS still needs the old version.
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be0d4b026d2b..738802e66785 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13040,6 +13040,7 @@ in
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index a2464aeb5865..8bdf9efd4459 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, fetchpatch
+-, autoreconfHook, util-linux, nukeReferences, coreutils
++, autoreconfHook269, util-linux, nukeReferences, coreutils
+ , perl, buildPackages
+ , configFile ? "all"
  
-   gdal = callPackage ../development/libraries/gdal {
-     pythonPackages = python3Packages;
-+    autoreconfHook = autoreconfHook269;
-   };
+@@ -89,7 +89,7 @@ let
+           "PATH=${makeBinPath [ coreutils gawk gnused gnugrep systemd ]}"
+       '';
  
-   gdal_1_11 = callPackage ../development/libraries/gdal/gdal-1_11.nix { };
+-      nativeBuildInputs = [ autoreconfHook nukeReferences ]
++      nativeBuildInputs = [ autoreconfHook269 nukeReferences ]
+         ++ optionals buildKernel (kernel.moduleBuildDependencies ++ [ perl ])
+         ++ optional buildUser pkgconfig;
+       buildInputs = optionals buildUser [ zlib libuuid attr libtirpc ]
