@@ -1,34 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
-Date: Mon, 28 Dec 2020 22:25:15 +0000
-Message-ID: <107783.c751882910@nixpkgs.nixlore.dev>
-In-Reply-To: <107783@nixpkgs.nixlore.dev>
-References: <107783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
+Date: Mon, 28 Dec 2020 22:34:05 +0000
+Message-ID: <107845.rc549507096@nixpkgs.nixlore.dev>
+In-Reply-To: <107845.rc549503569@nixpkgs.nixlore.dev>
+References: <107845@nixpkgs.nixlore.dev> <107845.rc549503569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-751882910
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#discussion_r549507096
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It checks twice a day what to build and builds only what is necessary.
-Nothing wrong here.
+> diff --git a/pkgs/development/python-modules/openbabel-bindings/default.nix b/pkgs/development/python-modules/openbabel-bindings/default.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +    src = "${openbabel}/lib/python${pythonMajorMinor}/site-packages";
+> +    # these env variables are used by the bindings to find libraries
+> +    # they need to be included explicitly in your nix-shell for
+> +    # some functionality to work (inparticular, pybel).
+> +    # see https://openbabel.org/docs/dev/Installation/install.html
+> +    BABEL_LIBDIR = "${openbabel}/openbabel/3.1.0";
+> +    LD_LIBRARY_PATH = openbabel;
+> +  }
 
-On Mon, 28 Dec 2020, 23:17 Fabián Heredia Montiel, <notifications@github.com>
-wrote:
-
-> Just as a heads up, it seems like the staging-next hydra job runs too
-> often and currently has 2 runs building the world:
-> https://hydra.nixos.org/jobset/nixpkgs/staging-next (
-> https://hydra.nixos.org/eval/1638082 and
-> https://hydra.nixos.org/eval/1637973 )
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-751881056>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAQHZ333YDIJPVJFVNGQWZTSXD7WJANCNFSM4VLWPFEQ>
-> .
->
+@SuperSandro2000: Could you elaborate on this?
