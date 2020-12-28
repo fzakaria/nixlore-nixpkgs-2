@@ -1,17 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Koreader: 2020.11 -> 2020.12
-Date: Mon, 28 Dec 2020 22:43:50 +0000
-Message-ID: <107833.r559325211@nixpkgs.nixlore.dev>
-In-Reply-To: <107833@nixpkgs.nixlore.dev>
-References: <107833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Mon, 28 Dec 2020 22:44:38 +0000
+Message-ID: <107831.rc549509194@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.rc549504490@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.rc549504490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107833#pullrequestreview-559325211
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549509194
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    runHook preInstall
+> +    install -D $releaseDir/emulsion $out/bin/emulsion
+> +  '' + (
+> +    if !stdenv.isDarwin then ''
+> +      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/emulsion
+> +    '' else ''
+> +    ''
+> +  ) + ''
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+hmm, I get:
+``
+error: syntax error, unexpected IF, at /home/bart/source/nixpkgs/pkgs/applications/graphics/emulsion/default.nix:76:3
+``
