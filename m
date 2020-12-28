@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-balance-workspace: init at 1.8.3
-Date: Mon, 28 Dec 2020 23:38:27 +0000
-Message-ID: <107740.rc549518978@nixpkgs.nixlore.dev>
-In-Reply-To: <107740.patch.ad75bac50a02@nixpkgs.nixlore.dev>
-References: <107740@nixpkgs.nixlore.dev> <107740.patch.ad75bac50a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php.extensions.pdlib: init at 1.0.2
+Date: Mon, 28 Dec 2020 23:40:06 +0000
+Message-ID: <107855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107740#discussion_r549518978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107855
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/balance-workspace.nix b/pkgs/applications/window-managers/i3/balance-workspace.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1gndzrwff8gfdqjjxv4zf2h2k0x7y97w1c3mrjpihz8xd0hbnk4d";
-> +  };
-> +
-> +  propagatedBuildInputs = [ i3ipc ];
-> +  doCheck = false; # no test
+###### Motivation for this change
+Resolves https://github.com/NixOS/nixpkgs/issues/91857.
 
-Can this package be imported? If so please add a ``pythonImportsCheck = [ "i3-balance-workspace" ];``.
+Counting on @turion for testing... I don't even know what this package is :man_shrugging:
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107855
+base-commit: b1e4174583c5dbdd12392c57608bd6dc56fdce69
