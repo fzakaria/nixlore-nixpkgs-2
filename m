@@ -1,17 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-collect-garbage -d fails when the disk is full (disk is out of free space)
-Date: Mon, 28 Dec 2020 00:45:55 +0000
-Message-ID: <107688.c751536895@nixpkgs.nixlore.dev>
-In-Reply-To: <107688@nixpkgs.nixlore.dev>
-References: <107688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pykka: 2.0.1 -> 2.0.3
+Date: Mon, 28 Dec 2020 00:48:18 +0000
+Message-ID: <107629.rc549182634@nixpkgs.nixlore.dev>
+In-Reply-To: <107629.rc549025128@nixpkgs.nixlore.dev>
+References: <107629@nixpkgs.nixlore.dev> <107629.rc549025128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107688#issuecomment-751536895
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629#discussion_r549182634
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, ignore the other comment I had here briefly.
+> diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
+> @@ -1,27 +1,20 @@
+> [...]
+> -  meta = with stdenv.lib; {
+> -    homepage = "http://www.pykka.org";
+> +  meta = with lib; {
+> +    homepage = "https://www.pykka.org/";
+>      description = "A Python implementation of the actor model";
+> +    changelog = "https://github.com/jodal/pykka/blob/v${version}/docs/changes.rst";
+>      license = licenses.asl20;
+> -    maintainers = [];
 
-In my case, with the device I hit this on yesterday, I have `/` and `/nix/store` on  `/dev/mmcblk2p2` and they are `ext4`.
+I added myself as maintainer :)
