@@ -1,37 +1,37 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "elseym" <elseym@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unifiStable: 5.14.23 -> 6.0.43
-Date: Mon, 28 Dec 2020 13:07:52 +0000
-Message-ID: <107797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unifiStable: 5.14.23 -> 6.0.43
+Date: Mon, 28 Dec 2020 13:07:53 +0000
+Message-ID: <107797.patch.cb02bce0c5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <107797@nixpkgs.nixlore.dev>
+References: <107797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107797/commits/cb02bce0c5dcea8e0d867df354673714cf20ac7d
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- update the unifi controller to the latest version. see [changelog](https://community.ui.com/releases/UniFi-Network-Controller-6-0-43/b28bb453-927a-4dd8-82f7-40af28505510).
-- remove `unifiBeta` because there is no publicly available beta version of this software
-
-###### Things done
-- package software version 6.x as `unifi6`
-- package software version 5.x as `unifi5`
-- alias `unifi6` as `unifi` and `unifiStable` for backward compatibility
-(see discussion for details)
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107797
-base-commit: 63e804bc85e243c5cc552d7a4ce48ef925e017d0
+ pkgs/servers/unifi/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 3072b44e4a30..bfac2a0d29bb 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -49,12 +49,7 @@ in {
+   };
+ 
+   unifiStable = generic {
+-    version = "5.14.23";
+-    sha256 = "1aar05yjm3z5a30x505w4kakbyz35i7mk7xyg0wm4ml6h94d84pv";
+-  };
+-
+-  unifiBeta = generic {
+-    version = "6.0.36";
+-    sha256 = "1sjf4jd8jkf6194ahwqjxd2ip0r70bdk15gci1qrdw88agab143j";
++    version = "6.0.43";
++    sha256 = "1d9pw4f20pr4jb1xb43p7ycafv13ld1h40r05qg82029ml1s7jky";
+   };
+ }
