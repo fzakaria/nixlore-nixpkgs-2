@@ -1,21 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uudeview: don't hardeningDisable format
-Date: Sun, 27 Dec 2020 23:21:32 +0000
-Message-ID: <99403.c751527766@nixpkgs.nixlore.dev>
-In-Reply-To: <99403@nixpkgs.nixlore.dev>
-References: <99403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stenc: 1.0.7 -> 1.0.8
+Date: Mon, 28 Dec 2020 01:29:57 +0000
+Message-ID: <99418.rc549186960@nixpkgs.nixlore.dev>
+In-Reply-To: <99418.patch.5dd1286cfa7e@nixpkgs.nixlore.dev>
+References: <99418@nixpkgs.nixlore.dev> <99418.patch.5dd1286cfa7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99403#issuecomment-751527766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99418#discussion_r549186960
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/backup/stenc/default.nix b/pkgs/tools/backup/stenc/default.nix
+> @@ -1,14 +1,31 @@
+> [...]
+> -    sha256 = "1778m1zcyzyf42k5m496yqh0gv6kqhb0sq5983dhky1fccjl905k";
+> +    sha256 = "0dsmvr1xpwkcd9yawv4c4vna67yag7jb8jcgn2amywz7nkpzmyxd";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoconf automake ];
+> +
+> +  preConfigure = ''
+> +    autoreconf --install
 
-  1 package built:
-
-- uudeview
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+Can we use autoreconfhook?
