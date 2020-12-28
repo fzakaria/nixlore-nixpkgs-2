@@ -1,20 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol: dropdown patch for wayland support
-Date: Mon, 28 Dec 2020 18:24:27 +0000
-Message-ID: <107818.c751817724@nixpkgs.nixlore.dev>
-In-Reply-To: <107818@nixpkgs.nixlore.dev>
-References: <107818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 18:30:18 +0000
+Message-ID: <107798.rc549445797@nixpkgs.nixlore.dev>
+In-Reply-To: <107798.rc549376927@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev> <107798.rc549376927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107818#issuecomment-751817724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#discussion_r549445797
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+> @@ -61,31 +41,27 @@ in
+> [...]
+> -          type = types.nullOr types.str;
+> -          default = null;
+> -          description = ''
+> -            The name of the interface to pull the advertise_addr from.
+> -          '';
+> -        };
+> +      settings = mkOption {
+> +        type = format.type;
 
-  2 packages built:
-
-- blueberry
-- pavucontrol
+The ofborg checks failed and showed that.
