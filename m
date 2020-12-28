@@ -1,34 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-tunein: 1.0.0 -> 1.0.2
-Date: Mon, 28 Dec 2020 19:31:36 +0000
-Message-ID: <107827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-tunein: 1.0.0 -> 1.0.2
+Date: Mon, 28 Dec 2020 19:31:37 +0000
+Message-ID: <107827.patch.1c74abe5556e@nixpkgs.nixlore.dev>
+In-Reply-To: <107827@nixpkgs.nixlore.dev>
+References: <107827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107827/commits/1c74abe5556ea90c6d3a4e44184d022076081923
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/kingosticks/mopidy-tunein/releases/tag/v1.0.1
-https://github.com/kingosticks/mopidy-tunein/releases/tag/v1.0.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107827
-base-commit: 90d95d451393d46712ebac906c13d1cdbd43de5a
+ pkgs/applications/audio/mopidy/tunein.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/tunein.nix b/pkgs/applications/audio/mopidy/tunein.nix
+index 9ab032320528..90deea7c02ba 100644
+--- a/pkgs/applications/audio/mopidy/tunein.nix
++++ b/pkgs/applications/audio/mopidy/tunein.nix
+@@ -2,21 +2,18 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "mopidy-tunein";
+-  version = "1.0.0";
++  version = "1.0.2";
+ 
+   src = python3Packages.fetchPypi {
+     inherit version;
+     pname = "Mopidy-TuneIn";
+-    sha256 = "0insasf4w8ajsqjh5zmax7pkzmrk1p245vh4y8ddicldj45p6qfj";
++    sha256 = "1mvfhka8wi835yk9869yn3b6mdkfwqkylp14vpjkbm42d0kj4lkc";
+   };
+ 
+   propagatedBuildInputs = [
+     mopidy
+   ];
+ 
+-  # tests fail with "ValueError: Namespace Gst not available" in mopidy itself
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "mopidy_tunein.tunein" ];
+ 
+   meta = with stdenv.lib; {
