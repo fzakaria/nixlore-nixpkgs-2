@@ -1,29 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
-Date: Mon, 28 Dec 2020 15:20:50 +0000
-Message-ID: <107784.rc549384907@nixpkgs.nixlore.dev>
-In-Reply-To: <107784.patch.6e3d7fbb7cec@nixpkgs.nixlore.dev>
-References: <107784@nixpkgs.nixlore.dev> <107784.patch.6e3d7fbb7cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-mono: 2.210 -> 2.221
+Date: Mon, 28 Dec 2020 15:21:34 +0000
+Message-ID: <107803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#discussion_r549384907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107803
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-> @@ -33,33 +49,48 @@ in stdenv.mkDerivation {
-> [...]
->      # Set JAVA_HOME automatically.
->      cat <<EOF >> $out/nix-support/setup-hook
->      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
->      EOF
-> +  '' + lib.optionalString stdenv.isLinux ''
-> +    # We cannot use -exec since wrapProgram is a function but not a command.
-> +    for bin in $( find "$out" -executable -type f )
-> +    do
 
-```suggestion
-    for bin in $( find "$out" -executable -type f ); do
-```
+###### Motivation for this change
+
+https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.221
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107803
+base-commit: 63e804bc85e243c5cc552d7a4ce48ef925e017d0
