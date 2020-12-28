@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] gnash: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:16 +0000
-Message-ID: <107783.patch.5ad04f827785@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] lxc: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:17 +0000
+Message-ID: <107783.patch.a5083f74b94b@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/5ad04f827785acea535b2f57305d00e6efe8cfdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/a5083f74b94be0a17d92bb3ad227261b28ffe314
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 738802e66785..27c07525be6d 100644
+index 27c07525be6d..427d33f7116f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4271,7 +4271,9 @@ in
+@@ -5602,7 +5602,9 @@ in
  
-   gmvault = callPackage ../tools/networking/gmvault { };
+   lv = callPackage ../tools/text/lv { };
  
--  gnash = callPackage ../misc/gnash { };
-+  gnash = callPackage ../misc/gnash {
+-  lxc = callPackage ../os-specific/linux/lxc { };
++  lxc = callPackage ../os-specific/linux/lxc {
 +    autoreconfHook = autoreconfHook269;
 +  };
- 
-   gnirehtet = callPackage ../tools/networking/gnirehtet { };
+   lxcfs = callPackage ../os-specific/linux/lxcfs { };
+   lxd = callPackage ../tools/admin/lxd { };
  
