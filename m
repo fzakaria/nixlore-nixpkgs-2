@@ -1,26 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smesh, pythonPackages.{pythonocc-core,cadquery}: Fix building on darwin
-Date: Mon, 28 Dec 2020 15:59:53 +0000
-Message-ID: <107806.rc549397997@nixpkgs.nixlore.dev>
-In-Reply-To: <107806.patch.c954a74711c5@nixpkgs.nixlore.dev>
-References: <107806@nixpkgs.nixlore.dev> <107806.patch.c954a74711c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dconf: fix cross compilation
+Date: Mon, 28 Dec 2020 16:00:06 +0000
+Message-ID: <107808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806#discussion_r549397997
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107808
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
-> @@ -12,11 +13,17 @@ stdenv.mkDerivation rec {
->      sha256 = "1jk4y7f75z9lyawffpfkr50qw5452xzi1imcdlw9pdvf4i0y86k3";
->    };
->  
-> -  nativeBuildInputs = [ cmake swig ninja ];
-> +  postPatch = ''
+Vala doesn't yet cross-compile, and gtk-doc uses some
+gobject-introspection bits (and gobject-introspection doesn't
+cross-compile either).
 
-should probably limit how many rebuilds this causes
-```suggestion
-  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-```
+###### Motivation for this change
+Cross-compiled NixOS
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107808
+base-commit: 093632af9e05eeba76e706827dfe212768681391
