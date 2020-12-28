@@ -1,42 +1,37 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] linux: omit build id (#106648)
-Date: Mon, 28 Dec 2020 08:10:17 +0000
-Message-ID: <107783.patch.de075d25c7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pam: 1.3.1 -> 1.5.1
+Date: Mon, 28 Dec 2020 08:10:18 +0000
+Message-ID: <107783.patch.d703c1ef2577@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/de075d25c7f72c830e5f05bbacebc8d52929e49d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/d703c1ef25775dbe94e9120fe988db24c2df48c3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't include an ​NT_GNU_BUILD_ID (that is randomly generated
-at build time).
-
-This improves the kernel reproducibility: when also disabling
-the MOUDLE_SIG and SECURITY_LOCKDOWN_LSM options the build
-is bit-by-bit reproducible.
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/pam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 3bdb8c4f2973..9edc0ced4120 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -113,6 +113,13 @@ let
-             sed -i "$mf" -e 's|/usr/bin/||g ; s|/bin/||g ; s|/sbin/||g'
-         done
-         sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
-+
-+        # Don't include a (random) NT_GNU_BUILD_ID, to make the build more deterministic.
-+        # This way kernels can be bit-by-bit reproducible depending on settings
-+        # (e.g. MODULE_SIG and SECURITY_LOCKDOWN_LSM need to be disabled).
-+        # See also https://kernelnewbies.org/BuildId
-+        sed -i Makefile -e 's|--build-id|--build-id=none|'
-+
-         sed -i scripts/ld-version.sh -e "s|/usr/bin/awk|${buildPackages.gawk}/bin/awk|"
-       '';
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index fb969d7574a0..e6fbc9aa0975 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -2,11 +2,11 @@
  
+ stdenv.mkDerivation rec {
+   pname = "linux-pam";
+-  version = "1.3.1";
++  version = "1.5.1";
+ 
+   src = fetchurl {
+-    url    = "https://github.com/linux-pam/linux-pam/releases/download/v1.3.1/Linux-PAM-${version}.tar.xz";
+-    sha256 = "1nyh9kdi3knhxcbv5v4snya0g3gff0m671lnvqcbygw3rm77mx7g";
++    url    = "https://github.com/linux-pam/linux-pam/releases/download/v${version}/Linux-PAM-${version}.tar.xz";
++    sha256 = "sha256-IB1AcwsRNbGzzeoJ8sKKxjTXMYHM0Bcs7d7jZJxXkvw=";
+   };
+ 
+   patches = stdenv.lib.optionals (stdenv.hostPlatform.libc == "musl") [
