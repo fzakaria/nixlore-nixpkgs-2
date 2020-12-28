@@ -1,34 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] freeciv: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:09 +0000
-Message-ID: <107783.patch.c71a8dd7a95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] celestia: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:10 +0000
+Message-ID: <107783.patch.64d6d29e9b69@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/c71a8dd7a95c3e987969f9ac908efcdf6f1f9f75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/64d6d29e9b69e1ea97efa7c61889490ec83fcaf6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 534384dda859..860a640dac22 100644
+index 860a640dac22..b43ff89ef96d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25715,7 +25715,10 @@ in
+@@ -27417,6 +27417,7 @@ in
+   boinc = callPackage ../applications/science/misc/boinc { };
  
-   freecell-solver = callPackage ../games/freecell-solver { };
- 
--  freeciv = callPackage ../games/freeciv { qt5 = qt514; };
-+  freeciv = callPackage ../games/freeciv {
+   celestia = callPackage ../applications/science/astronomy/celestia {
 +    autoreconfHook = autoreconfHook269;
-+    qt5 = qt514;
-+  };
- 
-   freeciv_gtk = freeciv.override {
-     gtkClient = true;
+     lua = lua5_1;
+     inherit (pkgs.gnome2) gtkglext;
+   };
