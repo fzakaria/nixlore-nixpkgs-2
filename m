@@ -1,17 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/yubikey-agent: add udev rules
-Date: Mon, 28 Dec 2020 20:16:42 +0000
-Message-ID: <107830.c751851093@nixpkgs.nixlore.dev>
-In-Reply-To: <107830@nixpkgs.nixlore.dev>
-References: <107830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 20:17:43 +0000
+Message-ID: <107798.rc549474896@nixpkgs.nixlore.dev>
+In-Reply-To: <107798.patch.f84c234a4f32@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev> <107798.patch.f84c234a4f32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107830#issuecomment-751851093
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#discussion_r549474896
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-indeed...
+> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+> @@ -40,15 +29,6 @@ in
+>          '';
+>        };
+>  
+> -
+> -      webUi = mkOption {
 
-guess my issue lies elswhere
+Instead of simply removing the `config.` options, I think it would be better to make use of them emit an explicit error message, that explains what to use instead (can be removed in the subsequent NixOS release).
