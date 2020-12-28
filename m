@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libcoap: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:08:50 +0000
-Message-ID: <107783.patch.d7f71a57eccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] kallisto: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:08:51 +0000
+Message-ID: <107783.patch.174e99d51cff@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/d7f71a57eccd2fe36ddded3185bd59819844d141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/174e99d51cff4e0888b0771941b9e9ccef8e6121
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90e693430c11..acf0dc218dad 100644
+index acf0dc218dad..2c27c7907a91 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5172,7 +5172,9 @@ in
+@@ -26663,7 +26663,9 @@ in
+     neuron-version = neuron.version;
+   };
  
-   libcloudproviders = callPackage ../development/libraries/libcloudproviders { };
- 
--  libcoap = callPackage ../applications/networking/libcoap {};
-+  libcoap = callPackage ../applications/networking/libcoap {
+-  kallisto = callPackage ../applications/science/biology/kallisto { };
++  kallisto = callPackage ../applications/science/biology/kallisto {
 +    autoconf = autoconf269;
 +  };
  
-   libcryptui = callPackage ../development/libraries/libcryptui { };
+   kssd = callPackage ../applications/science/biology/kssd { };
  
