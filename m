@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitstatus: 1.4.3 -> 1.4.4
-Date: Mon, 28 Dec 2020 23:03:31 +0000
-Message-ID: <107835.c751890435@nixpkgs.nixlore.dev>
-In-Reply-To: <107835@nixpkgs.nixlore.dev>
-References: <107835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul: use settings from consul.io unit
+Date: Mon, 28 Dec 2020 23:03:42 +0000
+Message-ID: <107853.rc549512837@nixpkgs.nixlore.dev>
+In-Reply-To: <107853.patch.3b910df04fcf@nixpkgs.nixlore.dev>
+References: <107853@nixpkgs.nixlore.dev> <107853.patch.3b910df04fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107835#issuecomment-751890435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107853#discussion_r549512837
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+> @@ -229,26 +226,24 @@ in
+> [...]
+> -              --alert-addr=${cfg.alerts.listenAddr} \
+> -              --consul-addr=${cfg.alerts.consulAddr} \
+> -              ${optionalString cfg.alerts.watchChecks "--watch-checks"} \
+> -              ${optionalString cfg.alerts.watchEvents "--watch-events"}
+> -          '';
+> -          User = if cfg.dropPrivileges then "consul" else null;
+> -          Restart = "on-failure";
+> +      (mkIf (cfg.alerts.enable) {
 
-  1 package built:
-
-- gitAndTools.gitstatus
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+It looks like this got autoformatted. I'll revert.
