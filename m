@@ -1,102 +1,102 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.cadquery: Fix build on darwin
-Date: Mon, 28 Dec 2020 15:49:59 +0000
-Message-ID: <107806.patch.8afab7d8ebcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.spyder-kernels: Convert to pytestCheckHook
+Date: Mon, 28 Dec 2020 15:50:00 +0000
+Message-ID: <107806.patch.c81e0f651473@nixpkgs.nixlore.dev>
 In-Reply-To: <107806@nixpkgs.nixlore.dev>
 References: <107806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806/commits/8afab7d8ebcbf88829af031904d44af3374535b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806/commits/c81e0f6514736648754c1b6cfb3dcac90c444301
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cadquery/default.nix       | 45 +++++++++----------
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 25 insertions(+), 24 deletions(-)
+ .../python-modules/spyder-kernels/0.x.nix     | 55 +++++++++----------
+ 1 file changed, 27 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cadquery/default.nix b/pkgs/development/python-modules/cadquery/default.nix
-index 886224d16918..e1566baff6b6 100644
---- a/pkgs/development/python-modules/cadquery/default.nix
-+++ b/pkgs/development/python-modules/cadquery/default.nix
-@@ -1,25 +1,25 @@
- { lib
+diff --git a/pkgs/development/python-modules/spyder-kernels/0.x.nix b/pkgs/development/python-modules/spyder-kernels/0.x.nix
+index 63ed0604fe52..a760033c915a 100644
+--- a/pkgs/development/python-modules/spyder-kernels/0.x.nix
++++ b/pkgs/development/python-modules/spyder-kernels/0.x.nix
+@@ -1,20 +1,19 @@
+-{
+-  lib
 -  , buildPythonPackage
--  , isPy3k
--  , pythonOlder
--  , pythonAtLeast
 -  , fetchFromGitHub
--  , pyparsing
--  , opencascade
--  , stdenv
--  , python
--  , cmake
--  , swig
--  , ninja
--  , smesh
--  , freetype
--  , libGL
--  , libGLU
--  , libX11
--  , six
+-  , cloudpickle
+-  , ipykernel
+-  , wurlitzer
+-  , jupyter_client
+-  , pyzmq
+-  , numpy
+-  , pandas
+-  , scipy
+-  , matplotlib
+-  , xarray
 -  , pytest
--  , makeFontsConf
--  , freefont_ttf
+-  , flaky
+-  , isPy3k
++{ lib
 +, buildPythonPackage
-+, isPy3k
-+, pythonOlder
-+, pythonAtLeast
 +, fetchFromGitHub
-+, pyparsing
-+, opencascade
-+, stdenv
-+, python
-+, cmake
-+, swig
-+, smesh
-+, freetype
-+, libGL
-+, libGLU
-+, libX11
-+, six
-+, pytest
-+, makeFontsConf
-+, freefont_ttf
-+, Cocoa
++, cloudpickle
++, ipykernel
++, wurlitzer
++, jupyter_client
++, pyzmq
++, numpy
++, pandas
++, scipy
++, matplotlib
++, xarray
++, pytestCheckHook
++, flaky
++, isPy3k
  }:
  
- let
-@@ -38,7 +38,6 @@ let
-     nativeBuildInputs = [
-       cmake
-       swig
--      ninja
-     ];
+ buildPythonPackage rec {
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "spyder-ide";
+     repo = "spyder-kernels";
+-    rev = "v0.5.2";
++    rev = "v${version}";
+     sha256 = "1yan589g0470y61bcyjy3wj13i94ndyffckqdyrg97vw2qhfrisb";
+   };
  
-     buildInputs = [
-@@ -49,7 +48,7 @@ let
-       libGL
-       libGLU
-       libX11
--    ];
-+    ] ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
+@@ -45,23 +44,23 @@ buildPythonPackage rec {
+     scipy
+     matplotlib
+     xarray
+-    pytest
++    pytestCheckHook
+     flaky
+   ];
  
-     propagatedBuildInputs = [
-       six
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 102efd7fe6fe..b450392d86d2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1041,7 +1041,9 @@ in {
++  preCheck = ''
++    export JUPYTER_RUNTIME_DIR=$(mktemp -d)
++  '';
++
+   # skipped tests:
+   # turtle requires graphics
+   # cython test fails, I don't think this can ever access cython?
+   # umr pathlist test assumes standard directories, not compatible with nix
+-  checkPhase = ''
+-    export JUPYTER_RUNTIME_DIR=$(mktemp -d)
+-    pytest -x -vv -k '\
+-      not test_turtle_launch \
+-      and not test_umr_skip_cython \
+-      and not test_umr_pathlist' \
+-      -W 'ignore::DeprecationWarning' \
+-      spyder_kernels
+-  '';
++  disabledTests = [
++    "test_turtle_launc"
++    "test_umr_skip_cython"
++    "test_umr_pathlist"
++  ];
  
-   cachy = callPackage ../development/python-modules/cachy { };
- 
--  cadquery = callPackage ../development/python-modules/cadquery { };
-+  cadquery = callPackage ../development/python-modules/cadquery {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
-+  };
- 
-   caffe = toPythonModule (pkgs.caffe.override {
-     pythonSupport = true;
+   meta = with lib; {
+     description = "Jupyter kernels for Spyder's console";
