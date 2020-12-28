@@ -1,19 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraspberrypi: fix output
+Subject: NOTICE: Invitations to join NixOS Organization are sending again.
 Date: Mon, 28 Dec 2020 16:29:28 +0000
-Message-ID: <107807.c751775310@nixpkgs.nixlore.dev>
-In-Reply-To: <107807@nixpkgs.nixlore.dev>
-References: <107807@nixpkgs.nixlore.dev>
+Message-ID: <107815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107807#issuecomment-751775310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107815
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Earlier this year, GitHub changed their API to make it so we could repeatedly send invitations to people, spamming them. Invitations were stopped because of this. @andresilva sent a PR fixing this issue, so we can send them again. Each person who is a maintainer will receive *one* more invitation, and then they won't receive any more. PR: https://github.com/NixOS/rfc39/pull/6 Thank you, @andresilva! My apologies to those who will see this last invitation as more spam.
 
-  1 package built:
-
-- libraspberrypi
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/107815
