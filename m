@@ -1,12 +1,12 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] libarchive: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:08:54 +0000
-Message-ID: <107783.patch.a25cfd537f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] elinks: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:08:55 +0000
+Message-ID: <107783.patch.0be679eabaf9@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/a25cfd537f2ea1b303fd73ca8014920dfd77cd10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/0be679eabaf9997c3070ea946f58b7de73e158bf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb6cc19c60d6..950b2bd7db1b 100644
+index 950b2bd7db1b..bc249e48c474 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13780,7 +13780,9 @@ in
-   libayatana-appindicator-gtk3 = libayatana-appindicator.override { gtkVersion = "3"; };
-   libayatana-appindicator = callPackage ../development/libraries/libayatana-appindicator { };
+@@ -21019,7 +21019,9 @@ in
  
--  libarchive = callPackage ../development/libraries/libarchive { };
-+  libarchive = callPackage ../development/libraries/libarchive {
+   elf-dissector = libsForQt5.callPackage ../applications/misc/elf-dissector { };
+ 
+-  elinks = callPackage ../applications/networking/browsers/elinks { };
++  elinks = callPackage ../applications/networking/browsers/elinks {
 +    autoreconfHook = autoreconfHook269;
 +  };
  
-   libasr = callPackage ../development/libraries/libasr { };
+   elvis = callPackage ../applications/editors/elvis { };
  
