@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stenc: 1.0.7 -> 1.0.8
-Date: Mon, 28 Dec 2020 01:29:57 +0000
-Message-ID: <99418.rc549186960@nixpkgs.nixlore.dev>
-In-Reply-To: <99418.patch.5dd1286cfa7e@nixpkgs.nixlore.dev>
-References: <99418@nixpkgs.nixlore.dev> <99418.patch.5dd1286cfa7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: 0.29.1 -> 0.31.3
+Date: Mon, 28 Dec 2020 01:47:44 +0000
+Message-ID: <99303.c751545831@nixpkgs.nixlore.dev>
+In-Reply-To: <99303@nixpkgs.nixlore.dev>
+References: <99303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99418#discussion_r549186960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99303#issuecomment-751545831
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/stenc/default.nix b/pkgs/tools/backup/stenc/default.nix
-> @@ -1,14 +1,31 @@
-> [...]
-> -    sha256 = "1778m1zcyzyf42k5m496yqh0gv6kqhb0sq5983dhky1fccjl905k";
-> +    sha256 = "0dsmvr1xpwkcd9yawv4c4vna67yag7jb8jcgn2amywz7nkpzmyxd";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoconf automake ];
-> +
-> +  preConfigure = ''
-> +    autoreconf --install
+Result of `nixpkgs-review pr 99303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can we use autoreconfhook?
+  1 package built:
+
+- btrbk
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
