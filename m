@@ -1,32 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomcat-native: 1.2.25 -> 1.2.26
-Date: Mon, 28 Dec 2020 15:21:40 +0000
-Message-ID: <107804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomcat-native: 1.2.25 -> 1.2.26
+Date: Mon, 28 Dec 2020 15:21:41 +0000
+Message-ID: <107804.patch.d72e29fe485f@nixpkgs.nixlore.dev>
+In-Reply-To: <107804@nixpkgs.nixlore.dev>
+References: <107804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107804/commits/d72e29fe485f2c948d25947aae8c0f6c12fda352
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://tomcat.apache.org/native-doc/miscellaneous/changelog.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107804
-base-commit: 63e804bc85e243c5cc552d7a4ce48ef925e017d0
+ pkgs/servers/http/tomcat/tomcat-native.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/tomcat-native.nix b/pkgs/servers/http/tomcat/tomcat-native.nix
+index fa2769f99dd3..55eb277522a1 100644
+--- a/pkgs/servers/http/tomcat/tomcat-native.nix
++++ b/pkgs/servers/http/tomcat/tomcat-native.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tomcat-native";
+-  version = "1.2.25";
++  version = "1.2.26";
+ 
+   src = fetchurl {
+     url = "mirror://apache/tomcat/tomcat-connectors/native/${version}/source/${pname}-${version}-src.tar.gz";
+-    sha512 = "e121c0a18c51b5f952833df44c3a0add1f9a6e1b61e300abbafa0bc7e8f32296e64c9f81e9ad7389c1bd24abc40739e4726a56158d08e33b7ef00e5fa8a1d33d";
++    sha512 = "319lrb0b5vvm2m46rdz2zbicisijvim6948ghz0mypck6f419yjr68j8rpmxpckscaj0ghmbq3p28jpxbjpig84ygy0m63cvgpxknfa";
+   };
+ 
+   sourceRoot = "${pname}-${version}-src/native";
