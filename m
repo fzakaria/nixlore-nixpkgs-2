@@ -1,30 +1,27 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chamber: 2.8.2 -> 2.9.0
-Date: Mon, 28 Dec 2020 12:05:07 +0000
-Message-ID: <107760.rc549324087@nixpkgs.nixlore.dev>
-In-Reply-To: <107760.patch.113c1ce19a7e@nixpkgs.nixlore.dev>
-References: <107760@nixpkgs.nixlore.dev> <107760.patch.113c1ce19a7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.17.1 -> 3.2.35.1
+Date: Mon, 28 Dec 2020 12:07:23 +0000
+Message-ID: <107749.rc549324715@nixpkgs.nixlore.dev>
+In-Reply-To: <107749.patch.917ec074ba32@nixpkgs.nixlore.dev>
+References: <107749@nixpkgs.nixlore.dev> <107749.patch.917ec074ba32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107760#discussion_r549324087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107749#discussion_r549324715
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/chamber/default.nix b/pkgs/tools/admin/chamber/default.nix
-> @@ -1,15 +1,23 @@
+> diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+> @@ -6,16 +6,17 @@
 > [...]
->      rev = "v${version}";
-> -    sha256 = "sha256-7L9RaE4LvHRR6MUimze5QpbnfasWJdY4arfS/Usy2q0=";
-> +    sha256 = "eOMY9P/fCYvnl6KGNb6wohykLA0Sj9Ti0L18gx5dqUk=";
+> -    sha256 = "156zpjyw8w4y23aa60mvg3d3mr0kzfq5jkl7ixgahq33zpc17ms8";
+> +    sha256 = "s2wnwcdrcJLG5NhugSkntBCYfPuv3T/9+PclbmK0BJ4=";
 >    };
 >  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/segmentio/chamber/pull/290.patch";
+> +  nativeBuildInputs = [ cmake ];
+>    buildInputs = [
+> -    boost cmake extra-cmake-modules kparts.dev kpmcore.out kservice.dev
+> +    boost extra-cmake-modules kparts.dev kpmcore.out kservice.dev
 
-please use the commit patch
-```suggestion
-      url = "https://github.com/segmentio/chamber/commit/3aeb416cdf4c232552b653262e37047fc13b1f02.patch";
-```
+would you mind also moving `extra-cmake-modules` to `nativeBuildInputs`?
