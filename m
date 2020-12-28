@@ -1,17 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFhsUserenv: don't downgrade root user
-Date: Mon, 28 Dec 2020 16:04:00 +0000
-Message-ID: <107733.r559204488@nixpkgs.nixlore.dev>
-In-Reply-To: <107733@nixpkgs.nixlore.dev>
-References: <107733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifiStable: 5.14.23 -> 6.0.43
+Date: Mon, 28 Dec 2020 16:04:21 +0000
+Message-ID: <107797.merged.1609171461@nixpkgs.nixlore.dev>
+In-Reply-To: <107797@nixpkgs.nixlore.dev>
+References: <107797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107733#pullrequestreview-559204488
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107797
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+Merged into master as bee49dfd0eb7fc2a616355f08455d212221593cb.
