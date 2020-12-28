@@ -1,24 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydron: unstable-2019-02-17 -> 3.0.4
-Date: Mon, 28 Dec 2020 16:21:58 +0000
-Message-ID: <107810.c751771885@nixpkgs.nixlore.dev>
-In-Reply-To: <107810@nixpkgs.nixlore.dev>
-References: <107810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qrcp: 0.6.4 -> 0.7.0
+Date: Mon, 28 Dec 2020 16:22:05 +0000
+Message-ID: <107814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107810#issuecomment-751771885
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107814
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but not on NixOS anymore so can't test.
 
-‐‐‐‐‐‐‐ Original Message ‐‐‐‐‐‐‐
-On Monday, December 28th, 2020 at 10:18 AM, ofborg[bot] <notifications@github.com> wrote:
+###### Motivation for this change
 
-> [@ofborg](https://github.com/ofborg)[bot] requested your review on: [#107810](https://github.com/NixOS/nixpkgs/pull/107810) hydron: unstable-2019-02-17 -> 3.0.4.
->
-> —
-> You are receiving this because your review was requested.
-> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/107810#event-4152455300), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/AHIGUHDVOEKAXUBGM2CQME3SXCVULANCNFSM4VMGA5LA).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107814
+base-commit: 0b8b53eec0d719f26db42874bfbfa4f33cb5bdb7
