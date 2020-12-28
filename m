@@ -1,37 +1,30 @@
 From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] koreader: 2020.11 -> 2020.12
-Date: Mon, 28 Dec 2020 20:29:18 +0000
-Message-ID: <107833.patch.ca5843a98180@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] koreader: add neonfuz as maintainer
+Date: Mon, 28 Dec 2020 20:29:19 +0000
+Message-ID: <107833.patch.11d2060ca291@nixpkgs.nixlore.dev>
 In-Reply-To: <107833@nixpkgs.nixlore.dev>
 References: <107833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107833/commits/ca5843a98180c80b6b67f28b1d4b24fb04164879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107833/commits/11d2060ca29102b94cf7a79f3eceb9a75f7d79db
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/koreader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/koreader/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-index 4ffd3f6fbf65..9ad8c211c844 100644
+index 9ad8c211c844..e870986a50aa 100644
 --- a/pkgs/applications/misc/koreader/default.nix
 +++ b/pkgs/applications/misc/koreader/default.nix
-@@ -11,12 +11,12 @@
- let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
- in stdenv.mkDerivation rec {
-   pname = "koreader";
--  version = "2020.11";
-+  version = "2020.12";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
--    sha256 = "15nw8kyjyhqlr742gkpzn1b9906rdm6cssnc6jbbph5pjdlzspc4";
-+    sha256 = "0x97mm7h8kr1jps0hzdgl9irakma85ikrhzr18wc1plmffgv6kwm";
+@@ -47,6 +47,6 @@ in stdenv.mkDerivation rec {
+       "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats, running on Cervantes, Kindle, Kobo, PocketBook and Android devices";
+     platforms = intersectLists platforms.x86_64 platforms.linux;
+     license = licenses.agpl3;
+-    maintainers = [ maintainers.contrun ];
++    maintainers = with maintainers; [ contrun neonfuz];
    };
- 
-   sourceRoot = ".";
+ }
