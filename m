@@ -1,30 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popt: 1.16 -> 1.18
-Date: Sun, 29 Nov 2020 05:34:05 +0000
-Message-ID: <92420.c735346770@nixpkgs.nixlore.dev>
-In-Reply-To: <92420@nixpkgs.nixlore.dev>
-References: <92420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpfshell: 0.8.1 -> unstable-2020-04-11
+Date: Mon, 28 Dec 2020 00:06:38 +0000
+Message-ID: <92531.c751532108@nixpkgs.nixlore.dev>
+In-Reply-To: <92531@nixpkgs.nixlore.dev>
+References: <92531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92420#issuecomment-735346770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92531#issuecomment-751532108
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rpm-software-management/popt/releases/tag/popt-1.18-release
+Result of `nixpkgs-review pr 92531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mpfshell
 ```
-POPT 1.18
-Download
-http://ftp.rpm.org/popt/releases/popt-1.x/popt-1.18.tar.gz
-SHA256SUM: 5159bc03a20b28ce363aa96765f37df99ea4d8850b1ece17d1e6ad5c24fdc5d1
-Changes from popt 1.16
-fix an ugly and ancient security issue with popt failing to drop privileges on alias exec from a SUID/SGID program
-perform rudimentary sanity checks when reading in popt config files
-collect accumulated misc fixes (memleaks etc) from distros
-convert translations to utf-8 encoding
-convert old postscript documentation to pdf
-dust off ten years worth of autotools sediment
-reorganize and clean up the source tree for clarity
-remove the obnoxious splint annotations from the sources
+Ran 0 tests in 0.000s
 ```
+Please add ``doCheck = false;`` and a pythonImportsCheck.
