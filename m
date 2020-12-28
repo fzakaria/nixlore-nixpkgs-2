@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "anhdle14" <anhdle14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kapp: init at 0.34.0
-Date: Mon, 28 Dec 2020 01:36:53 +0000
-Message-ID: <106768.merged.1609119413@nixpkgs.nixlore.dev>
-In-Reply-To: <106768@nixpkgs.nixlore.dev>
-References: <106768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] checkov: init at 1.0.674
+Date: Mon, 28 Dec 2020 02:03:39 +0000
+Message-ID: <107028.rc549190852@nixpkgs.nixlore.dev>
+In-Reply-To: <107028.rc548920537@nixpkgs.nixlore.dev>
+References: <107028@nixpkgs.nixlore.dev> <107028.rc548920537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106768
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107028#discussion_r549190852
+X-GitHub-Login: anhdle14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c2b85597dc14846225801e710f3777d98554008.
+> diff --git a/pkgs/development/python-modules/bc-python-hcl2/default.nix b/pkgs/development/python-modules/bc-python-hcl2/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib, buildPythonPackage, fetchPypi, nose }:
+> +
+> +let
+> +  lark-parser = buildPythonPackage rec {
+> +    pname = "lark-parser";
+
+bc-python-hcl2 doesn't work with lark-parser from Nix Store. Should I add a `python-modules/lark-parser/0.7.8.nix` ?
