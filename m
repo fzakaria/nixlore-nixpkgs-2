@@ -1,31 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add lotide, hitide and service definitions for both
-Date: Mon, 28 Dec 2020 21:30:01 +0000
-Message-ID: <107505.rc549492636@nixpkgs.nixlore.dev>
-In-Reply-To: <107505.rc548543065@nixpkgs.nixlore.dev>
-References: <107505@nixpkgs.nixlore.dev> <107505.rc548543065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.channels-redis: 2.4.0 -> 3.2.0
+Date: Mon, 28 Dec 2020 21:47:55 +0000
+Message-ID: <107392.c751874577@nixpkgs.nixlore.dev>
+In-Reply-To: <107392@nixpkgs.nixlore.dev>
+References: <107392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#discussion_r549492636
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107392#issuecomment-751874577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lotide.nix b/nixos/modules/services/web-apps/lotide.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +      '';
-> +
-> +      example = "/var/lotide/imgs";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.lotide = {
+> Please add doCheck = false; and a pythonImportsCheck.
 
-Both NixOS and `systemd` excel here. Both allow extensive overriding to handle situations like this, both from the perspective of the distro and the perspective of the sysadmin.
-
-Here is a reasonable starting point to learn about this: https://serverfault.com/questions/413397/how-to-set-environment-variable-in-systemd-service
-
-Let me know if you have any questions.
+Added
