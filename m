@@ -1,19 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add rebase-staging.yml
-Date: Mon, 28 Dec 2020 23:13:28 +0000
-Message-ID: <107520.c751892380@nixpkgs.nixlore.dev>
-In-Reply-To: <107520@nixpkgs.nixlore.dev>
-References: <107520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Add `/run/opengl-driver` to bubblewrap bind mounts
+Date: Mon, 28 Dec 2020 23:26:45 +0000
+Message-ID: <107486.c751894811@nixpkgs.nixlore.dev>
+In-Reply-To: <107486@nixpkgs.nixlore.dev>
+References: <107486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107520#issuecomment-751892380
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107486#issuecomment-751894811
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work but I've noticed what may be a problem.
+After 2.5h compilation process, I can confirm this fixes my issues on Intel graphics, at least.
 
-The actions that run in pull requests (editorconfig, wait-for-ofborg) seem to be skipped when the PR is pushed to by another action. IIRC this is done intentionally by github.
+The following works fine and results in no error output when visiting my previous test case sites of Facebook, Messenger, and Hangouts.
 
-Actions in staging-next PRs also seem to skipped when the pushes are from the merge-staging sync.
+```
+WEBKIT_DISABLE_COMPOSITING_MODE=0 epiphany
+```
