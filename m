@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] digitalbitbox: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:08:58 +0000
-Message-ID: <107783.patch.7a14f9914fac@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ttfautohint: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:08:59 +0000
+Message-ID: <107783.patch.4cf137a3d322@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/7a14f9914fac3c70c9bfdaad32ed0323d080a8e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/4cf137a3d322f076f9492cb5c3811386474099da
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 269f7b497f87..22dc98df473a 100644
+index 22dc98df473a..675cabc37cfb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -247,7 +247,9 @@ in
-   archiver = callPackage ../applications/misc/archiver { };
+@@ -7889,7 +7889,9 @@ in
  
-   # It segfaults if it uses qt5.15
--  digitalbitbox = libsForQt514.callPackage ../applications/misc/digitalbitbox { };
-+  digitalbitbox = libsForQt514.callPackage ../applications/misc/digitalbitbox {
+   ttf2pt1 = callPackage ../tools/misc/ttf2pt1 { };
+ 
+-  ttfautohint = libsForQt5.callPackage ../tools/misc/ttfautohint { };
++  ttfautohint = libsForQt5.callPackage ../tools/misc/ttfautohint {
 +    autoreconfHook = autoreconfHook269;
 +  };
+   ttfautohint-nox = ttfautohint.override { enableGUI = false; };
  
-   gretl = callPackage ../applications/science/math/gretl { };
- 
+   tty-clock = callPackage ../tools/misc/tty-clock { };
