@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] consul: rewrite nixos module
-Date: Mon, 28 Dec 2020 13:37:54 +0000
-Message-ID: <107798.c751715229@nixpkgs.nixlore.dev>
-In-Reply-To: <107798@nixpkgs.nixlore.dev>
-References: <107798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifiStable: 5.14.23 -> 6.0.43
+Date: Mon, 28 Dec 2020 13:38:48 +0000
+Message-ID: <107797.c751715460@nixpkgs.nixlore.dev>
+In-Reply-To: <107797@nixpkgs.nixlore.dev>
+References: <107797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#issuecomment-751715229
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107797#issuecomment-751715460
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The primary motivation was to match the systemd unit settings provided by Hashicorp [here](https://learn.hashicorp.com/tutorials/consul/deployment-guide#configure-systemd).
+> Some people I know will not be happy about the 5.14.x branch being dropped, but that's Ubnt's decision and not ours.
 
-Great. Maybe you can submit a PR to actually include that `systemd` unit in the upstream code repository. If upstream maintains and ships a `systemd` unit we can utilize this unit via `systemd.packages` and automatically stay (mostly) in sync with the upstream unit.
+If there are important changes in-between, maybe we could provide `unifi5` that's pinned to `5.14.23`? (same way there's a separate package for `python27` + `python3`)
