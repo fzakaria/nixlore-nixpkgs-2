@@ -1,12 +1,12 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] hivex: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:08:53 +0000
-Message-ID: <107783.patch.ba860aea018c@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] libarchive: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:08:54 +0000
+Message-ID: <107783.patch.a25cfd537f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/ba860aea018c73a5e3cfc18e0ca5fda083adcebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/a25cfd537f2ea1b303fd73ca8014920dfd77cd10
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 055c44d6c4f3..bb6cc19c60d6 100644
+index bb6cc19c60d6..950b2bd7db1b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13465,7 +13465,9 @@ in
+@@ -13780,7 +13780,9 @@ in
+   libayatana-appindicator-gtk3 = libayatana-appindicator.override { gtkVersion = "3"; };
+   libayatana-appindicator = callPackage ../development/libraries/libayatana-appindicator { };
  
-   hiredis-vip = callPackage ../development/libraries/hiredis-vip { };
- 
--  hivex = callPackage ../development/libraries/hivex { };
-+  hivex = callPackage ../development/libraries/hivex {
+-  libarchive = callPackage ../development/libraries/libarchive { };
++  libarchive = callPackage ../development/libraries/libarchive {
 +    autoreconfHook = autoreconfHook269;
 +  };
  
-   hound = callPackage ../development/tools/misc/hound { };
+   libasr = callPackage ../development/libraries/libasr { };
  
