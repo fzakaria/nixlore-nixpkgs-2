@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wfuzz: 2.4.2 -> 3.1.0
-Date: Mon, 28 Dec 2020 11:57:03 +0000
-Message-ID: <107789.c751688148@nixpkgs.nixlore.dev>
-In-Reply-To: <107789@nixpkgs.nixlore.dev>
-References: <107789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] espeak-ng: enable on darwin
+Date: Mon, 28 Dec 2020 11:58:44 +0000
+Message-ID: <107773.merged.1609156724@nixpkgs.nixlore.dev>
+In-Reply-To: <107773@nixpkgs.nixlore.dev>
+References: <107773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107789#issuecomment-751688148
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107773
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.wfuzz
-- wfuzz (python38Packages.wfuzz)
-- python39Packages.wfuzz
+Merged into master as 814464a23926691c947b1df58125dba14a53fa60.
