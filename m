@@ -1,45 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] hedgedoc: fix NODE_PATH
-Date: Mon, 28 Dec 2020 12:15:45 +0000
-Message-ID: <107790.patch.16b61e70d4af@nixpkgs.nixlore.dev>
-In-Reply-To: <107790@nixpkgs.nixlore.dev>
-References: <107790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyparsing: 2.4.6 -> 2.4.7
+Date: Mon, 28 Dec 2020 12:15:53 +0000
+Message-ID: <107791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107790/commits/16b61e70d4afe86c5b9f12fccbbcac7c3d7d46e0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107791
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/hedgedoc.nix                   | 2 +-
- pkgs/servers/web-apps/hedgedoc/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/hedgedoc.nix b/nixos/tests/hedgedoc.nix
-index 456884d0467f..333bad7e7bd6 100644
---- a/nixos/tests/hedgedoc.nix
-+++ b/nixos/tests/hedgedoc.nix
-@@ -11,7 +11,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-       services = {
-         hedgedoc = {
-           enable = true;
--          configuration.dbURL = "sqlite:///var/lib/hedgedoc/hedgedoc.db";
-+          configuration.dbURL = "sqlite:///var/lib/codimd/codimd.db";
-         };
-       };
-     };
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-index 9fdaafbd24ab..b0fa019a7073 100644
---- a/pkgs/servers/web-apps/hedgedoc/default.nix
-+++ b/pkgs/servers/web-apps/hedgedoc/default.nix
-@@ -54,7 +54,7 @@ mkYarnPackage rec {
-     EOF
-     chmod +x $out/bin/hedgedoc
-     wrapProgram $out/bin/hedgedoc \
--      --set NODE_PATH "$out/lib/node_modules"
-+      --set NODE_PATH "$out/node_modules"
- 
-     runHook postDist
-   '';
+Bump to the latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107791
+base-commit: 093632af9e05eeba76e706827dfe212768681391
