@@ -1,27 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-fzf: 2020-05-24 -> 2020-07-26
-Date: Mon, 28 Dec 2020 15:54:28 +0000
-Message-ID: <107772.rc549396126@nixpkgs.nixlore.dev>
-In-Reply-To: <107772.patch.0cf9d539be20@nixpkgs.nixlore.dev>
-References: <107772@nixpkgs.nixlore.dev> <107772.patch.0cf9d539be20@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libraspberrypi: fix output
+Date: Mon, 28 Dec 2020 15:56:00 +0000
+Message-ID: <107807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107772#discussion_r549396126
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107807
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/kakoune/plugins/kak-fzf.nix b/pkgs/applications/editors/kakoune/plugins/kak-fzf.nix
-> @@ -4,12 +4,13 @@ assert stdenv.lib.asserts.assertOneOf "fzf" fzf.pname [ "fzf" "skim" ];
-> [...]
-> +
->    src = fetchFromGitHub {
->      owner = "andreyorst";
->      repo = "fzf.kak";
-> -    rev = "b2aeb26473962ab0bf3b51ba5c81c50c1d8253d3";
-> -    sha256 = "0bg845i814xh4y688p2zx726rsg0pd6nb4a7qv2fckmk639f4wzc";
-> +    rev = "f23daa698ad95493fbd675ae153e3cac13ef34e9";
-> +    hash = "sha256-BfXHTJ371ThOizMI/4BAbdJoaltGSP586hz4HqX1KWA=";
+libraspberrypi provided an empty directory. The during
+https://github.com/NixOS/nixpkgs/pull/107637, this was refactored to use
+cmakeFlags.
 
-Did this hash change?
+cmakeFlags can't use `$out` directly. `$out` is a bash variable, so to
+use it there, `${placeholder "out"}` is needed, otherwise it'll
+pick `"$out"` literally.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107807
+base-commit: 3f8706620dc688c0ff0390c474aca79a25d09331
