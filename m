@@ -1,33 +1,48 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _1password: 1.7.0 -> 1.8.0
-Date: Mon, 28 Dec 2020 21:42:20 +0000
-Message-ID: <107843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _1password: 1.7.0 -> 1.8.0
+Date: Mon, 28 Dec 2020 21:42:21 +0000
+Message-ID: <107843.patch.ab33a5be6fb8@nixpkgs.nixlore.dev>
+In-Reply-To: <107843@nixpkgs.nixlore.dev>
+References: <107843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107843/commits/ab33a5be6fb85b51dde9cbc855cb0033217a039b
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I ran the program for x86_64-linux, and just updated the hashes for 32bit and darwin, so please try to run the binary before merging on those plaforms
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107843
-base-commit: 7d07645cba1e087e4543159245907fe8309dfc85
+ pkgs/applications/misc/1password/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+index 34b9b21f57d5..e6a55421a916 100644
+--- a/pkgs/applications/misc/1password/default.nix
++++ b/pkgs/applications/misc/1password/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "1.7.0";
++  version = "1.8.0";
+   src =
+     if stdenv.isLinux then fetchzip {
+       url = {
+@@ -10,13 +10,13 @@ stdenv.mkDerivation rec {
+         "x86_64-linux" = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
+       }.${stdenv.hostPlatform.system};
+       sha256 = {
+-        "i686-linux" = "0fvi9pfcm6pfy628q2lg62bkikrgsisynrk3kkjisb9ldcyjgabw";
+-        "x86_64-linux" = "1iskhls8g8w2zhk79gprz4vzrmm7r7fq87gwgd4xmj5md4nkzran";
++        "i686-linux" = "teoxscan+EZ76Q0sfKT6nt1w/LSsmDoiN2oh+NGO/4A=";
++        "x86_64-linux" = "nRK2GSwhQe5OgcAdR1fg0vUp3fzEkhwU/teIwsEEemw=";
+       }.${stdenv.hostPlatform.system};
+       stripRoot = false;
+     } else fetchurl {
+       url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.pkg";
+-      sha256 = "0x6s26zgjryzmcg9qxmv5s2vml06q96yqbapasjfxqc3l205lnnn";
++      sha256 = "0pycia75vdfh6gxfd2hr32cxrryfxydid804n0v76l2fpr9v9v3d";
+     };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ xar cpio ];
