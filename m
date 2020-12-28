@@ -1,27 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.astropy: unbreak
-Date: Mon, 28 Dec 2020 01:28:00 +0000
-Message-ID: <107770.rc549186719@nixpkgs.nixlore.dev>
-In-Reply-To: <107770.patch.182945f2851d@nixpkgs.nixlore.dev>
-References: <107770@nixpkgs.nixlore.dev> <107770.patch.182945f2851d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pykka: 2.0.1 -> 2.0.3
+Date: Mon, 28 Dec 2020 01:30:08 +0000
+Message-ID: <107629.c751543534@nixpkgs.nixlore.dev>
+In-Reply-To: <107629@nixpkgs.nixlore.dev>
+References: <107629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770#discussion_r549186719
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107629#issuecomment-751543534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyerfa/default.nix b/pkgs/development/python-modules/pyerfa/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "09i2qcsvxd3q04a5yaf6fwzg79paaslpksinan9d8smj7viql15i";
-> +  };
-> +
-> +  nativeBuildInputs = [ packaging ];
-> +  buildInputs = [ liberfa numpy ];
+Result of `nixpkgs-review pr 107629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-python packages should should be move to propagatedBuildInputs
+  14 packages built:
+
+- mopidy-iris
+- mopidy-local
+- mopidy-mopify
+- mopidy-mpd
+- mopidy-mpris
+- mopidy-musicbox-webclient
+- mopidy-somafm
+- mopidy-soundcloud
+- mopidy-spotify-tunigo
+- mopidy-tunein
+- mopidy-youtube
+- python37Packages.pykka
+- python38Packages.pykka
+- python39Packages.pykka
