@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: create symlink manually
-Date: Mon, 28 Dec 2020 15:26:54 +0000
-Message-ID: <107781.c751750327@nixpkgs.nixlore.dev>
-In-Reply-To: <107781@nixpkgs.nixlore.dev>
-References: <107781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kea: 1.5.0-P1 -> 1.8.2
+Date: Mon, 28 Dec 2020 15:27:58 +0000
+Message-ID: <107759.rc549387301@nixpkgs.nixlore.dev>
+In-Reply-To: <107759.patch.f07cef2e7fff@nixpkgs.nixlore.dev>
+References: <107759@nixpkgs.nixlore.dev> <107759.patch.f07cef2e7fff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107781#issuecomment-751750327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107759#discussion_r549387301
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
+> @@ -20,15 +20,20 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "--with-pgsql=${postgresql}/bin/pg_config"
+>      "--with-mysql=${lib.getDev libmysqlclient}/bin/mysql_config"
+> +    "--with-pgsql=${postgresql}/bin/pg_config"
+>    ];
+>  
+>    nativeBuildInputs = [ autoreconfHook pkgconfig ];
+>    buildInputs = [
+> -    openssl log4cplus boost python3 libmysqlclient
 
-  2 packages marked as broken and skipped:
-
-- libsForQt512.kinfocenter
-- libsForQt514.kinfocenter
-
-  1 package built:
-
-- plasma5.kinfocenter (libsForQt5.kinfocenter)
-
-`fdl12` is a deprecated license, check if project uses `fdl12Plus` or `fdl12Only` and change `meta.license` accordingly.
+openssl, gmp and bzip2 can be removed from inputs if no longer needed.
