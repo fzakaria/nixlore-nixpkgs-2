@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] linphone: 4.2.4 -> 4.2.5 and update all major SIP-related dependencies
-Date: Mon, 28 Dec 2020 14:38:38 +0000
-Message-ID: <107799.rc549370393@nixpkgs.nixlore.dev>
-In-Reply-To: <107799.patch.ccb88fd16240@nixpkgs.nixlore.dev>
-References: <107799@nixpkgs.nixlore.dev> <107799.patch.ccb88fd16240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] consul: rewrite nixos module
+Date: Mon, 28 Dec 2020 14:38:55 +0000
+Message-ID: <107798.c751733445@nixpkgs.nixlore.dev>
+In-Reply-To: <107798@nixpkgs.nixlore.dev>
+References: <107798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107799#discussion_r549370393
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107798#issuecomment-751733445
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bzrtp/default.nix b/pkgs/development/libraries/bzrtp/default.nix
-> @@ -7,7 +7,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "bzrtp";
-> -  version = "4.4.0";
-> +  version = "4.4.9";
+> we can utilize this unit via `systemd.packages` and automatically stay (mostly) in sync with the upstream unit.
 
-I think your forgot to change the hash here.
+Is it explains somewhere how that works, e.g. will it still be overridable in NixOS?
