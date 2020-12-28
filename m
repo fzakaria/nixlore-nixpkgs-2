@@ -1,33 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] mhwaveedit: use autoconf 2.69
-Date: Mon, 28 Dec 2020 08:09:04 +0000
-Message-ID: <107783.patch.8b299b13aa44@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] msmtp: use autoconf 2.69
+Date: Mon, 28 Dec 2020 08:09:05 +0000
+Message-ID: <107783.patch.029e852acb43@nixpkgs.nixlore.dev>
 In-Reply-To: <107783@nixpkgs.nixlore.dev>
 References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/8b299b13aa441b3558e941c088428dc357451b7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783/commits/029e852acb43ece6fb5b1687a090c7bafc46f2b1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e6bb0580fa8..3f75a96ff58d 100644
+index 3f75a96ff58d..889df4cc37c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22738,7 +22738,9 @@ in
+@@ -23157,6 +23157,7 @@ in
  
-   metersLv2 = callPackage ../applications/audio/meters_lv2 { };
- 
--  mhwaveedit = callPackage ../applications/audio/mhwaveedit {};
-+  mhwaveedit = callPackage ../applications/audio/mhwaveedit {
+   msmtp = callPackage ../applications/networking/msmtp {
+     inherit (darwin.apple_sdk.frameworks) Security;
 +    autoreconfHook = autoreconfHook269;
-+  };
+   };
  
-   michabo = libsForQt5.callPackage ../applications/misc/michabo { };
- 
+   imapfilter = callPackage ../applications/networking/mailreaders/imapfilter.nix {
