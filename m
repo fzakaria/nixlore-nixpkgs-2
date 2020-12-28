@@ -1,15 +1,17 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] transition from paperspace to gradient
-Date: Mon, 28 Dec 2020 09:25:24 +0000
-Message-ID: <103841.c751647152@nixpkgs.nixlore.dev>
-In-Reply-To: <103841@nixpkgs.nixlore.dev>
-References: <103841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onionshare: 2.2 -> 2.3.1
+Date: Mon, 28 Dec 2020 10:20:49 +0000
+Message-ID: <103844.c751663302@nixpkgs.nixlore.dev>
+In-Reply-To: <103844@nixpkgs.nixlore.dev>
+References: <103844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841#issuecomment-751647152
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103844#issuecomment-751663302
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the description and squashed previous fixups
+> @lourkeur ping
+
+2.3 is still not out. Thank you for your interest.
