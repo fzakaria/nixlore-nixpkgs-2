@@ -1,22 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pupnp: Open enableReuseAddr configure option
-Date: Sun, 27 Dec 2020 19:25:33 +0000
-Message-ID: <93099.rc549154686@nixpkgs.nixlore.dev>
-In-Reply-To: <93099.rc532137876@nixpkgs.nixlore.dev>
-References: <93099@nixpkgs.nixlore.dev> <93099.rc532137876@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal-gtk breaks font hinting
+Date: Mon, 28 Dec 2020 21:08:26 +0000
+Message-ID: <93199.c751864644@nixpkgs.nixlore.dev>
+In-Reply-To: <93199@nixpkgs.nixlore.dev>
+References: <93199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93099#discussion_r549154686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93199#issuecomment-751864644
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
-> @@ -14,6 +16,8 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ autoreconfHook pkg-config ];
->  
-> +  configureFlags = lib.optionals enableReuseAddr "--enable-reuseaddr";
+I do not know if my config has anything special, but with current nixos-unstable (21.03pre259928.2f47650c2f2 (Okapi)) I do experience the issue.
 
-@ardumont Is there a reason to not enable it by default?
+```nix
+{
+  xdg = {
+    icons.enable = true;
+    portal = {
+      enable = true;
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-wlr
+      ];
+      gtkUsePortal = true;
+    };
+  };
+}
+```
+
+Even stranger: `ps axu | grep portal` show no `-gtk` nor `-wlr` portal running, only plain `xdg-desktop-portal` processes.
+
+I am a bit lost here. Just reverted for now, but I am far from making https://github.com/calbrecht/nixpkgs-overlays work.
