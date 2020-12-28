@@ -1,40 +1,43 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pcaudiolib: fix homepage
-Date: Mon, 28 Dec 2020 01:52:05 +0000
-Message-ID: <107773.patch.c9e2ce3d837e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] sonic: install manpage
+Date: Mon, 28 Dec 2020 01:52:06 +0000
+Message-ID: <107773.patch.7ad26114959e@nixpkgs.nixlore.dev>
 In-Reply-To: <107773@nixpkgs.nixlore.dev>
 References: <107773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107773/commits/c9e2ce3d837ec9e66a41dd69cd35517e2ed6f919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107773/commits/7ad26114959eaa2992baf0e15e00ac6aec80868f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pcaudiolib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/sonic/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/pcaudiolib/default.nix b/pkgs/development/libraries/pcaudiolib/default.nix
-index b418f68ddc83..e9c5301aac56 100644
---- a/pkgs/development/libraries/pcaudiolib/default.nix
-+++ b/pkgs/development/libraries/pcaudiolib/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-   version = "1.1";
+diff --git a/pkgs/development/libraries/sonic/default.nix b/pkgs/development/libraries/sonic/default.nix
+index 41b88b7f310e..a868400c97b6 100644
+--- a/pkgs/development/libraries/sonic/default.nix
++++ b/pkgs/development/libraries/sonic/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fftw }:
++{ stdenv, fetchFromGitHub, fftw, installShellFiles }:
  
-   src = fetchFromGitHub {
--    owner = "rhdunn";
-+    owner = "espeak-ng";
-     repo = "pcaudiolib";
-     rev = version;
-     sha256 = "0c55hlqqh0m7bcb3nlgv1s4a22s5bgczr1cakjh3767rjb10khi0";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   pname = "sonic";
+@@ -15,8 +15,14 @@ stdenv.mkDerivation {
+     sed -i "s,^PREFIX=.*,PREFIX=$out," Makefile
+   '';
  
++  nativeBuildInputs = [ installShellFiles ];
++
+   buildInputs = [ fftw ];
+ 
++  postInstall = ''
++    installManPage sonic.1
++  '';
++
    meta = with stdenv.lib; {
-     description = "Provides a C API to different audio devices";
--    homepage = "https://github.com/rhdunn/pcaudiolib";
-+    homepage = "https://github.com/espeak-ng/pcaudiolib";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ aske ];
-     platforms = platforms.all;
+     description = "Simple library to speed up or slow down speech";
+     homepage = "https://github.com/waywardgeek/sonic";
