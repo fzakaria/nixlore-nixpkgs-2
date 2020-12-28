@@ -1,40 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydron: unstable-2019-02-17 -> 3.0.4
-Date: Mon, 28 Dec 2020 16:35:48 +0000
-Message-ID: <107810.c751777733@nixpkgs.nixlore.dev>
-In-Reply-To: <107810@nixpkgs.nixlore.dev>
-References: <107810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-completion: fix build on darwin (#107768)
+Date: Mon, 28 Dec 2020 16:37:23 +0000
+Message-ID: <107813.rc549409737@nixpkgs.nixlore.dev>
+In-Reply-To: <107813.patch.7567eeacbab3@nixpkgs.nixlore.dev>
+References: <107813@nixpkgs.nixlore.dev> <107813.patch.7567eeacbab3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107810#issuecomment-751777733
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107813#discussion_r549409737
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That reminds me, you may want to reference this PR.
-[#67666](https://github.com/NixOS/nixpkgs/pull/67666)
+> diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
+> @@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -    rev = version;
+> -    sha256 = "0m3brd5jx7w07h8vxvvcmbyrlnadrx6hra3cvx6grzv6rin89liv";
+> +  # Using fetchurl because fetchGithub or fetchzip will have trouble on
+> +  # e.g. APFS filesystems (macOS) because of non UTF-8 characters in some of the
+> +  # test fixtures that are part of the repository.
+> +  # See discussion in https://github.com/NixOS/nixpkgs/issues/107768
+> +  src = fetchurl {
+> +    url    = "https://github.com/scop/" + pname + "/releases/download/" + version + "/bash-completion-" + version + ".tar.xz";
 
-‐‐‐‐‐‐‐ Original Message ‐‐‐‐‐‐‐
-On Monday, December 28th, 2020 at 10:32 AM, Sandro <notifications@github.com> wrote:
-
-> @SuperSandro2000 commented on this pull request.
->
-> ---------------------------------------------------------------
->
-> In [pkgs/servers/hydron/default.nix](https://github.com/NixOS/nixpkgs/pull/107810#discussion_r549408193):
->
->> @@ -1,17 +1,18 @@
->  { stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, ffmpeg-full, graphicsmagick
->  , quicktemplate, go-bindata, easyjson }:
->
-> -buildGoPackage {
-> -  pname = "hydron-unstable";
-> -  version = "2019-02-17";
-> +buildGoPackage rec {
->
-> Can we use buildGoModule?
->
-> —
-> You are receiving this because your review was requested.
-> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/107810#pullrequestreview-559215139), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/AHIGUHFMJNCO2WDKEBHYEB3SXCXLDANCNFSM4VMGA5LA).
+```suggestion
+    url    = "https://github.com/scop/${pname}/releases/download/${version}/bash-completion-${version }.tar.xz";
+```
