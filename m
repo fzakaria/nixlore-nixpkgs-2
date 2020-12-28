@@ -1,42 +1,57 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.astroquery: unbreak
-Date: Mon, 28 Dec 2020 00:29:57 +0000
-Message-ID: <107770.patch.545350f147da@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.drms: unbreak
+Date: Mon, 28 Dec 2020 00:29:58 +0000
+Message-ID: <107770.patch.39df1e526dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <107770@nixpkgs.nixlore.dev>
 References: <107770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770/commits/545350f147daaa04485e22c0dfe1e725a1cc5cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107770/commits/39df1e526dc17f4a05a1619de0f5dcfefb9282a2
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astroquery/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/python-modules/drms/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
-index e82dca3e9553..f7764149a663 100644
---- a/pkgs/development/python-modules/astroquery/default.nix
-+++ b/pkgs/development/python-modules/astroquery/default.nix
-@@ -15,6 +15,7 @@
+diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
+index 561ec9a7a98e..613d2444d73c 100644
+--- a/pkgs/development/python-modules/drms/default.nix
++++ b/pkgs/development/python-modules/drms/default.nix
+@@ -4,13 +4,15 @@
+ , numpy
+ , pandas
+ , six
+-, pytest
+-, python
++, astropy
++, pytestCheckHook
++, pytest-doctestplus
+ }:
+ 
  buildPythonPackage rec {
-   pname = "astroquery";
-   version = "0.4.1";
+   pname = "drms";
+   version = "0.6.0";
 +  format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
-@@ -31,11 +32,6 @@ buildPythonPackage rec {
-   doCheck = false;
-   checkInputs = [ pytest pytest-astropy ];
+@@ -24,13 +26,11 @@ buildPythonPackage rec {
+   ];
  
--  # Disable automatic update of the astropy-helper module
--  postPatch = ''
--    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
+   checkInputs = [
+-    pytest
++    astropy
++    pytestCheckHook
++    pytest-doctestplus
+   ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} -m drms.tests
 -  '';
 -
-   # Tests must be run in the build directory. The tests create files
-   # in $HOME/.astropy so we need to set HOME to $TMPDIR.
-   checkPhase = ''
+   meta = with lib; {
+     description = "Access HMI, AIA and MDI data with Python";
+     homepage = "https://github.com/sunpy/drms";
