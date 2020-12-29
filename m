@@ -1,15 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
-Date: Tue, 29 Dec 2020 00:27:39 +0000
-Message-ID: <107768.c751904696@nixpkgs.nixlore.dev>
-In-Reply-To: <107768@nixpkgs.nixlore.dev>
-References: <107768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.ceph: test bluestore and ceph-volume
+Date: Tue, 29 Dec 2020 00:29:12 +0000
+Message-ID: <107822.c751904952@nixpkgs.nixlore.dev>
+In-Reply-To: <107822@nixpkgs.nixlore.dev>
+References: <107822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751904696
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107822#issuecomment-751904952
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't remember that's from 14 months ago. But most likely it was trying to do something like pull down files from the web, or write to something it wasn't supposed to.
+> Is non-bluestore still a thing? If so, could we keep one non-bluestore node in the cluster?
+Yes, it is still very much a thing, even tho the team behind ceph is very much pushing bluestore (which is understandable for many reasons, but of my own experience, they've maybe pushed it a bit too hard at times).
