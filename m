@@ -1,28 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Tue, 29 Dec 2020 12:21:51 +0000
-Message-ID: <107831.rc549684346@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules-closure.sh: rewrite to use modinfo
+Date: Tue, 29 Dec 2020 12:29:48 +0000
+Message-ID: <107871.c752058819@nixpkgs.nixlore.dev>
+In-Reply-To: <107871@nixpkgs.nixlore.dev>
+References: <107871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549684346
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107871#issuecomment-752058819
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    Foundation
-> +    OpenGL
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + lib.optionals (!stdenv.isDarwin) ''
+:+1: on the idea.
 
-As far as I remember, patchelf runs in Linux only. So, instead of testing if "it is not Darwin", would be better to test if
-"it is Linux". There are other systems besides Darwin and Linux that Nixpkgs (tries to) support.
+Regarding a different language: I'm not sure a bash-free build would sell well since you lose stdenv, but I'm all for writing a different-language script to do the actual logic and using it from the bash builder (like for configuring the kernel, where the logic happens in perl).
+
+> there are no cycles in the module dependency graph
+
+That should be a safe assumption: modules can't be loaded if their dependencies aren't loaded yet.
