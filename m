@@ -1,58 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] torchvision: update reason why tests fails
-Date: Tue, 29 Dec 2020 23:07:35 +0000
-Message-ID: <107925.patch.d198cbabe7c6@nixpkgs.nixlore.dev>
-In-Reply-To: <107925@nixpkgs.nixlore.dev>
-References: <107925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aenum: update homepage attribute
+Date: Tue, 29 Dec 2020 23:14:13 +0000
+Message-ID: <107926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107925/commits/d198cbabe7c6c78a1b161ee139e1debd6e5d6e92
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107926
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torchvision/default.nix         | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+###### Motivation for this change
+The project has moved to GitHub.
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index 12af086a07db..ea702a78fe1d 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -9,7 +9,7 @@
- , scipy
- , pillow
- , pytorch
--, pytestCheckHook
-+, pytest
- }:
- 
- buildPythonPackage rec {
-@@ -25,19 +25,21 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ libpng ninja which ];
- 
--  TORCHVISION_INCLUDE="${libjpeg_turbo.dev}/include/";
--  TORCHVISION_LIBRARY="${libjpeg_turbo}/lib/";
-+  TORCHVISION_INCLUDE = "${libjpeg_turbo.dev}/include/";
-+  TORCHVISION_LIBRARY = "${libjpeg_turbo}/lib/";
- 
-   buildInputs = [ libjpeg_turbo libpng ];
- 
-   propagatedBuildInputs = [ numpy pillow pytorch scipy ];
- 
--  # checks fail to import _C.so and various other failures
-+  # tries to download many datasets for tests
-   doCheck = false;
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkPhase = ''
-+    HOME=$TMPDIR py.test test --ignore=test/test_datasets_download.py
-+  '';
- 
--  pytestFlagsArray = [ "--ignore=test/test_datasets_download.py" ];
-+  checkInputs = [ pytest ];
- 
-   meta = with stdenv.lib; {
-     description = "PyTorch vision library";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107926
+base-commit: 920a721ebd4a10111f0cd81a46ec7b924c9c1eb2
