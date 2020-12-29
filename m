@@ -1,15 +1,26 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_3: 5.3.5 -> 5.3.6
-Date: Tue, 29 Dec 2020 23:29:30 +0000
-Message-ID: <107920.merged.1609284570@nixpkgs.nixlore.dev>
-In-Reply-To: <107920@nixpkgs.nixlore.dev>
-References: <107920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 3.0.1 -> 3.0.3
+Date: Tue, 29 Dec 2020 23:29:42 +0000
+Message-ID: <107904.rc549886474@nixpkgs.nixlore.dev>
+In-Reply-To: <107904.rc549858916@nixpkgs.nixlore.dev>
+References: <107904@nixpkgs.nixlore.dev> <107904.rc549858916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107920
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107904#discussion_r549886474
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7acac33153a9e2f81868a772aa84c2faf46fd9c.
+> diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+> @@ -24,7 +24,8 @@ mkDerivation rec {
+>        LaTeX editing with completion, structure viewer, preview,
+>        spell checking and support of any compilation chain.
+>      '';
+> -    homepage = "http://texstudio.sourceforge.net";
+> +    homepage = "https://texstudio.org";
+> +    changelog = "https://github.com/texstudio-org/texstudio/blob/${version}/utilities/manual/CHANGELOG.txt";
+>      license = licenses.gpl2Plus;
+>      platforms = [ "x86_64-linux" ];
+
+Does it actually run on darwin?
