@@ -1,39 +1,33 @@
-From: "Jonathan Jeppener-Haltenhoff" <jobojeha@jeppener.de>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] utf8cpp: 3.1.1 -> 3.1.2
-Date: Tue, 29 Dec 2020 11:43:08 +0000
-Message-ID: <107877.patch.215378b627d9@nixpkgs.nixlore.dev>
-In-Reply-To: <107877@nixpkgs.nixlore.dev>
-References: <107877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duckstation: init at unstable-2020-12-28
+Date: Tue, 29 Dec 2020 11:46:58 +0000
+Message-ID: <107878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107877/commits/215378b627d9867f188f8c12c3427374ad8adfef
-X-GitHub-Login: jobojeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107878
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/utf8cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/utf8cpp/default.nix b/pkgs/development/libraries/utf8cpp/default.nix
-index a2aac1241cd8..ef02ca2c3134 100644
---- a/pkgs/development/libraries/utf8cpp/default.nix
-+++ b/pkgs/development/libraries/utf8cpp/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "utf8cpp";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "nemtrif";
-     repo = "utfcpp";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "1s2pda75488z7c3w3a6qv31bj239248696yk5j2a1drbg2x1dpfh";
-+    sha256 = "sha256-l5sneFsuvPDIRni2x+aR9fmQ9bzXNnIiP9EzZ63sNtg=";
-   };
- 
-   cmakeFlags = [
+`duckstation` is a nice playstation one emulator with more features than pcsxr or epsxe available in nixpkgs.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions (with OpenGL fixs)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107878
+base-commit: 339fccbe0c4edc72862f3228b5087d9afd01d3ac
