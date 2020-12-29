@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3proxy: 0.8.13 -> 0.9.3
-Date: Tue, 29 Dec 2020 10:03:54 +0000
-Message-ID: <107841.c752020021@nixpkgs.nixlore.dev>
-In-Reply-To: <107841@nixpkgs.nixlore.dev>
-References: <107841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules-closure.sh: rewrite to use modinfo
+Date: Tue, 29 Dec 2020 10:06:52 +0000
+Message-ID: <107871.c752020915@nixpkgs.nixlore.dev>
+In-Reply-To: <107871@nixpkgs.nixlore.dev>
+References: <107871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107841#issuecomment-752020021
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107871#issuecomment-752020915
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact recent versions are using bsd like licenses
+@lheckemann do you think this is a sane approach generally? (not asking you to review the code just yet, bash can cause quite a headache)
