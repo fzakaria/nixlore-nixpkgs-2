@@ -1,17 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config produces network configuration that times out when interface is removed
+Subject: [PATCH 0/3] Fix duti on macOS Big Sur
 Date: Tue, 29 Dec 2020 23:05:25 +0000
-Message-ID: <107908.c752270688@nixpkgs.nixlore.dev>
-In-Reply-To: <107908@nixpkgs.nixlore.dev>
-References: <107908@nixpkgs.nixlore.dev>
+Message-ID: <107924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107908#issuecomment-752270688
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107924
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the systemd-networkd-based solution, I'd suggest adding `dhcpV4Config.RouteMetric = 1025;` for `wl*` so that ethernet is preferred if available.
+###### Motivation for this change
 
-Related: #10001 #75515
+We need to set --host to get this to work correctly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107924
+base-commit: 920a721ebd4a10111f0cd81a46ec7b924c9c1eb2
