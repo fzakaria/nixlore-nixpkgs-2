@@ -1,48 +1,33 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python39Packages.billiard: unbreak
-Date: Tue, 29 Dec 2020 20:51:11 +0000
-Message-ID: <107903.patch.1c094a76c041@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python3Packages.datasets: unbreak
+Date: Tue, 29 Dec 2020 20:51:12 +0000
+Message-ID: <107903.patch.08bccaa1f768@nixpkgs.nixlore.dev>
 In-Reply-To: <107903@nixpkgs.nixlore.dev>
 References: <107903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/1c094a76c041a6dfb1890476ab9aa0ca6412d727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/08bccaa1f768c57a3cf35fbd6c5660c4bf657954
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/billiard/default.nix            | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/datasets/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
-index 5bccf7924525..ff87ba2e6691 100644
---- a/pkgs/development/python-modules/billiard/default.nix
-+++ b/pkgs/development/python-modules/billiard/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest, case, psutil }:
-+{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytestCheckHook, case, psutil, fetchpatch }:
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index 4214304a9c93..fc349cdc277b 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -35,6 +35,10 @@ buildPythonPackage rec {
+     xxhash
+   ];
  
- buildPythonPackage rec {
-   pname = "billiard";
-@@ -9,11 +9,15 @@ buildPythonPackage rec {
-     inherit pname version;
-     sha256 = "0spssl3byzqsplra166d59jx8iqfxyzvcbx7vybkmwr5ck72a5yr";
-   };
-+  patches = [(fetchpatch {
-+    # Add Python 3.9 support to spawnv_passfds()
-+    # Should be included in next release after 3.6.3.0
-+    url = "https://github.com/celery/billiard/pull/310/commits/a508ebafadcfe2e25554b029593f3e66d01ede6c.patch";
-+    sha256 = "05zsr1bvjgi01qg7r274c0qvbn65iig3clyz14c08mpfyn38h84i";
-+    excludes = [ "tox.ini" ];
-+  })];
++  postPatch = ''
++    substituteInPlace setup.py --replace '"tqdm>=4.27,<4.50.0"' '"tqdm>=4.27"'
++  '';
++
+   # Tests require pervasive internet access.
+   doCheck = false;
  
--  checkInputs = [ pytest case psutil ];
--  checkPhase = ''
--    pytest
--  '';
-+  checkInputs = [ pytestCheckHook case psutil ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/celery/billiard";
