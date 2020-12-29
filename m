@@ -1,21 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
-Date: Tue, 29 Dec 2020 21:29:25 +0000
-Message-ID: <107599.c752248221@nixpkgs.nixlore.dev>
-In-Reply-To: <107599@nixpkgs.nixlore.dev>
-References: <107599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix nixUnstable cross compilation
+Date: Tue, 29 Dec 2020 21:32:41 +0000
+Message-ID: <107909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599#issuecomment-752248221
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107909
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107599` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+- Bump nixUnstable to latest
+- Fix cross compilation by disabling documentation generation.
 
-- ovftool
+###### Things done
 
-@numinit still not able to test it as it is marked as broken
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107909
+base-commit: ba4b4aea566ee8783f9196a6b6cefe64cb9ec491
