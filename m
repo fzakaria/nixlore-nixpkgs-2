@@ -1,15 +1,27 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest.rtl8821ce fails to compile
-Date: Tue, 29 Dec 2020 06:27:31 +0000
-Message-ID: <107829.c751964166@nixpkgs.nixlore.dev>
-In-Reply-To: <107829@nixpkgs.nixlore.dev>
-References: <107829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Tue, 29 Dec 2020 06:30:46 +0000
+Message-ID: <107831.rc549584509@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.rc549504490@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.rc549504490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107829#issuecomment-751964166
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549584509
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably needs a patch similar to https://github.com/NixOS/nixpkgs/issues/101040.
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    runHook preInstall
+> +    install -D $releaseDir/emulsion $out/bin/emulsion
+> +  '' + (
+> +    if !stdenv.isDarwin then ''
+> +      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/emulsion
+> +    '' else ''
+> +    ''
+> +  ) + ''
+
+Just throw out the if+then.
