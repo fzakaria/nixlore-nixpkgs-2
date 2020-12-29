@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysychonaut: init at 0.6.0
-Date: Mon, 28 Dec 2020 23:00:32 +0000
-Message-ID: <101063.merged.1609196432@nixpkgs.nixlore.dev>
-In-Reply-To: <101063@nixpkgs.nixlore.dev>
-References: <101063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 3proxy: 0.8.13 -> 0.9.3
+Date: Tue, 29 Dec 2020 14:21:59 +0000
+Message-ID: <101412.closed.1609251719@nixpkgs.nixlore.dev>
+In-Reply-To: <101412@nixpkgs.nixlore.dev>
+References: <101412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101063
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101412
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1d1410730f06b34df764ef41c4f567a24fdb87a.
+Closed without merging.
