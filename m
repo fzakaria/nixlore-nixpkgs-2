@@ -1,41 +1,63 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
-Date: Tue, 29 Dec 2020 00:35:23 +0000
-Message-ID: <107768.c751906052@nixpkgs.nixlore.dev>
-In-Reply-To: <107768@nixpkgs.nixlore.dev>
-References: <107768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20200225.2 -> 20200923.2
+Date: Tue, 29 Dec 2020 00:39:26 +0000
+Message-ID: <107846.c751906796@nixpkgs.nixlore.dev>
+In-Reply-To: <107846@nixpkgs.nixlore.dev>
+References: <107846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751906052
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107846#issuecomment-751906796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scop
+Result of `nixpkgs-review pr 107846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In short, NixOS builds packages in a sandbox to make packages more reproducible, usually build system sandbox issues aren't relevant to upstream, so they aren't reported, but if you are interested in that, I'm willing to provide more details. In short, sandbox blocks network access and makes sure only derivations that the derivation requires are visible.
+  5 packages marked as broken and skipped:
 
-Here is test output: https://gist.github.com/xfix/4239c96f6a4e81e4d97b3340e092ed57
+- google-cloud-cpp
+- linuxPackages_4_4.sysdig
+- linuxPackages_4_9.sysdig
+- linuxPackages_hardkernel_4_14.sysdig
+- linuxPackages_hardkernel_latest.sysdig
 
-In summary (failing tests):
+  13 packages failed to build:
 
-- `TestChsh` - attempts to access `/etc/shells` which doesn't exist in sandbox.
+- linuxPackages-libre.sysdig
+- or-tools
+- python37Packages.mask-rcnn
+- python37Packages.ortools
+- python37Packages.tensorflow_2 (python37Packages.tensorflow-build_2)
+- python38Packages.mask-rcnn
+- python38Packages.ortools
+- python38Packages.tensorflow_2 (python38Packages.tensorflow-build_2)
+- python39Packages.ortools
+- python39Packages.tensorflow_2 (python39Packages.tensorflow-build_2)
+- rippled
+- rippled-validator-keys-tool
+- tts
 
-- `TestEtherWake` - attempts to access MAC addresses, sandbox environment only has localhost available which doesn't have a MAC address.
+  21 packages built:
 
-- `TestIfDown`, `TestIfup` - it's using `_configured_interfaces` (https://github.com/scop/bash-completion/blob/fa21b5cecc0ef5885f9eb41abbefcee2b59b258c/bash_completion#L1013) and gets nothing because NixOS is not supported by this function. NixOS doesn't provide `ifup` or `ifdown` commands.
-
-- `TestIfStat` - I think that one is my fault, `iproute` should be added to `checkInputs` to make `ifstat` available.
-
-- `TestIperf`, `TestIperf3`, `TestNethogs`, `TestUnitIpAddresses` - I think that one is my fault, I probably should add `nettools` to `checkinputs` to make `ifconfig` available.
-
-- `TestLs` - No user in build sandbox has a valid home.
-
-- `TestScreen` - There are no termcap/terminfo files in build sandbox.
-
-- `TestService` - systemd is not accessible in build sandbox.
-
-- `TestTime` - I don't know why does this fail. This one is weird...
-
-- `TestUnitExpand`, `TestUnitExpandTildeByRef` - Some sort of weird confusion about home location, I don't know, may look into it later. Either way, it's probably an issue on our side.
+- abseil-cpp
+- bear
+- grpc
+- linuxPackages.sysdig (linuxPackages_5_4.sysdig)
+- linuxPackages_4_14.sysdig
+- linuxPackages_4_19.sysdig
+- linuxPackages_5_10.sysdig (linuxPackages_latest.sysdig)
+- linuxPackages_5_9.sysdig
+- linuxPackages_hardened.sysdig
+- linuxPackages_latest-libre.sysdig
+- linuxPackages_latest_hardened.sysdig
+- linuxPackages_latest_xen_dom0.sysdig
+- linuxPackages_latest_xen_dom0_hardened.sysdig
+- linuxPackages_lqx.sysdig
+- linuxPackages_testing_bcachefs.sysdig
+- linuxPackages_xen_dom0.sysdig
+- linuxPackages_xen_dom0_hardened.sysdig
+- linuxPackages_zen.sysdig
+- murmur
+- qv2ray
+- sysdig
