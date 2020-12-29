@@ -1,23 +1,17 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radeontop: 2018-06-03 -> 1.3
-Date: Tue, 29 Dec 2020 08:52:30 +0000
-Message-ID: <107868.rc549622130@nixpkgs.nixlore.dev>
-In-Reply-To: <107868.rc549616832@nixpkgs.nixlore.dev>
-References: <107868@nixpkgs.nixlore.dev> <107868.rc549616832@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 08:52:54 +0000
+Message-ID: <107868.r559434689@nixpkgs.nixlore.dev>
+In-Reply-To: <107868@nixpkgs.nixlore.dev>
+References: <107868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107868#discussion_r549622130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107868#pullrequestreview-559434689
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/radeontop/default.nix b/pkgs/os-specific/linux/radeontop/default.nix
-> @@ -3,11 +3,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "radeontop";
-> -  version = "2019-06-03";
-> +  version = "1.3";
+Approved.
 
-Thanks for the clarification.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
