@@ -1,96 +1,109 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ocamlPackages.arp: init at 2.3.1
-Date: Tue, 29 Dec 2020 22:52:04 +0000
-Message-ID: <107922.patch.fa3da94dd59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] ocamlPackages.tcpip: init at 6.0.0
+Date: Tue, 29 Dec 2020 22:52:05 +0000
+Message-ID: <107922.patch.33b6e32d771d@nixpkgs.nixlore.dev>
 In-Reply-To: <107922@nixpkgs.nixlore.dev>
 References: <107922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/fa3da94dd59efd49d1432a1790b145846761ad2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/33b6e32d771d933b4746529b3f0ba506be4f7c79
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/arp/default.nix | 57 +++++++++++++++++++
+ .../ocaml-modules/tcpip/default.nix           | 70 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/arp/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tcpip/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
+diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
 new file mode 100644
-index 000000000000..518f1c9f4245
+index 000000000000..80fa01066f1e
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/arp/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/ocaml-modules/tcpip/default.nix
+@@ -0,0 +1,70 @@
 +{ lib, buildDunePackage, fetchurl
-+, cstruct, ipaddr, macaddr, logs, lwt, duration
-+, mirage-time, mirage-protocols, mirage-profile
-+, alcotest, ethernet, fmt, mirage-vnetif, mirage-random
-+, mirage-random-test, mirage-clock-unix, mirage-time-unix
-+, bisect_ppx
++, bisect_ppx, ppx_cstruct
++, rresult, cstruct, cstruct-lwt, mirage-net, mirage-clock
++, mirage-random, mirage-stack, mirage-protocols, mirage-time
++, ipaddr, macaddr, macaddr-cstruct, mirage-profile, fmt
++, lwt, lwt-dllist, logs, duration, randomconv, ethernet
++, alcotest, mirage-flow, mirage-vnetif, pcap-format
++, mirage-clock-unix, arp, ipaddr-cstruct, mirage-random-test
++, lru
 +}:
 +
 +buildDunePackage rec {
-+  pname = "arp";
-+  version = "2.3.1";
-+
-+  minimumOCamlVersion = "4.06";
++  pname = "tcpip";
++  version = "6.0.0";
 +
 +  useDune2 = true;
 +
 +  src = fetchurl {
-+    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
-+    sha256 = "1nzm3fbkvz702g8f60fs49736lpffwchy64i1l1raxm9b4lmdk3p";
++    url = "https://github.com/mirage/mirage-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
++    sha256 = "0wbrs8jz1vw3zdrqmqcwawxh4yhc2gy30rw7gz4w116cblkvnb8s";
 +  };
 +
 +  nativeBuildInputs = [
 +    bisect_ppx
++    ppx_cstruct
 +  ];
 +
 +  propagatedBuildInputs = [
++    rresult
 +    cstruct
++    cstruct-lwt
++    mirage-net
++    mirage-clock
++    mirage-random
++    mirage-random-test
++    mirage-stack
++    mirage-protocols
++    mirage-time
 +    ipaddr
 +    macaddr
-+    logs
-+    mirage-time
-+    mirage-protocols
-+    lwt
-+    duration
++    macaddr-cstruct
 +    mirage-profile
++    fmt
++    lwt
++    lwt-dllist
++    logs
++    duration
++    randomconv
++    ethernet
++    lru
 +  ];
 +
 +  doCheck = true;
 +  checkInputs = [
 +    alcotest
-+    mirage-profile
-+    mirage-random
-+    mirage-random-test
++    mirage-flow
 +    mirage-vnetif
++    pcap-format
 +    mirage-clock-unix
-+    mirage-random
-+    mirage-time-unix
-+    ethernet
++    arp
++    ipaddr-cstruct
 +  ];
 +
 +  meta = with lib; {
-+    description = "Address Resolution Protocol purely in OCaml";
-+    license = licenses.isc;
-+    homepage = "https://github.com/mirage/arp";
++    description = "OCaml TCP/IP networking stack, used in MirageOS";
++    homepage = "https://github.com/mirage/mirage-tcpip";
 +    maintainers = [ maintainers.sternenseemann ];
++    license = licenses.isc;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index db0187f44f99..e82e425bc48b 100644
+index e82e425bc48b..49bddde6f550 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -34,6 +34,8 @@ let
+@@ -838,6 +838,8 @@ let
  
-     apron = callPackage ../development/ocaml-modules/apron { };
+     spacetime_lib = callPackage ../development/ocaml-modules/spacetime_lib { };
  
-+    arp = callPackage ../development/ocaml-modules/arp { };
++    tcpip = callPackage ../development/ocaml-modules/tcpip { };
 +
-     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
+     tsort = callPackage ../development/ocaml-modules/tsort { };
  
-     astring = callPackage ../development/ocaml-modules/astring { };
+     tuntap = callPackage ../development/ocaml-modules/tuntap { };
