@@ -1,10 +1,12 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groff: fix static build
-Date: Tue, 29 Dec 2020 23:55:08 +0000
-Message-ID: <107927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff: fix static build
+Date: Tue, 29 Dec 2020 23:55:09 +0000
+Message-ID: <107927.patch.3119c0bc6a16@nixpkgs.nixlore.dev>
+In-Reply-To: <107927@nixpkgs.nixlore.dev>
+References: <107927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107927/commits/3119c0bc6a16a8ad49588e1526289dac7a1293a5
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,22 +31,19 @@ results in declaration conflict with gnulib declaring
 while system "math.h" providing modern declaration as
 
   constexpr bool signbit(double)
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107927
-base-commit: 24ee3830d22400214d0a7eab77bd4da3e52dd238
+ pkgs/tools/text/groff/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+index 20052f6c4cef..73c8ed683423 100644
+--- a/pkgs/tools/text/groff/default.nix
++++ b/pkgs/tools/text/groff/default.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
+     "--with-gs=${ghostscript}/bin/gs"
+   ] ++ stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "ac_cv_path_PERL=${buildPackages.perl}/bin/perl"
++    "gl_cv_func_signbit=yes"
+   ];
+ 
+   makeFlags = stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
