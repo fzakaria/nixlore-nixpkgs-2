@@ -1,17 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libquotient: 0.6.2 -> 0.6.3
-Date: Tue, 29 Dec 2020 22:53:15 +0000
-Message-ID: <107919.c752268121@nixpkgs.nixlore.dev>
-In-Reply-To: <107919@nixpkgs.nixlore.dev>
-References: <107919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.advantage_air: init at 0.2.1
+Date: Tue, 29 Dec 2020 22:54:27 +0000
+Message-ID: <107894.rc549879545@nixpkgs.nixlore.dev>
+In-Reply-To: <107894@nixpkgs.nixlore.dev>
+References: <107894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107919#issuecomment-752268121
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107894#discussion_r549879545
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback and welcome onboard!
+> diff --git a/pkgs/development/python-modules/advantage_air/default.nix b/pkgs/development/python-modules/advantage_air/default.nix
+> @@ -0,0 +1,26 @@
+> +{ aiohttp, buildPythonPackage, fetchPypi, lib, pythonOlder }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "advantage_air";
+> +  version = "0.2.1";
 
-I suggest you open a PR with 2 commits - one adding yourself to the maintainer list and the other adding yourself to neochat (I suggest you add yourself to the head of the list as you were the one who got it up and running).
+The latest release is [0.2.2](https://github.com/Bre77/advantage_air/commit/f7963d16ea782e84595b55663971d0f303586dec).
