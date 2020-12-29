@@ -1,27 +1,31 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: init at unstable-2020-12-28
-Date: Tue, 29 Dec 2020 15:42:08 +0000
-Message-ID: <107878.rc549750980@nixpkgs.nixlore.dev>
-In-Reply-To: <107878.rc549729410@nixpkgs.nixlore.dev>
-References: <107878@nixpkgs.nixlore.dev> <107878.rc549729410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Tue, 29 Dec 2020 15:44:06 +0000
+Message-ID: <107831.rc549751726@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107878#discussion_r549750980
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549751726
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/duckstation/default.nix b/pkgs/misc/emulators/duckstation/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +  buildInputs = [ SDL2 qtbase gtk3 pkgconfig ];
+> +    Foundation
+> +    OpenGL
+> +  ];
 > +
-> +  # GTK3 support: https://github.com/stenzek/duckstation/pull/1344
-> +  patches = [
-> +    (fetchpatch {
-> +      url =
-> +        "https://patch-diff.githubusercontent.com/raw/stenzek/duckstation/pull/1344.diff";
-> +      sha256 = "0jsdqj2nk1cnnwqfkndpv07zzmmb9jsaq4np17nby2kina0w2byj";
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D $releaseDir/emulsion $out/bin/emulsion
+> +  '' + lib.optionals (stdenv.isLinux) ''
 
-Patch upstreamed. Obsolete
+```suggestion
+  '' + lib.optional (stdenv.isLinux) ''
+```
+
+Try this and tell if something happened.
