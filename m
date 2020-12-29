@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Tue, 29 Dec 2020 06:30:46 +0000
-Message-ID: <107831.rc549584509@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.rc549504490@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.rc549504490@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox: Unable to compile VirtualBox kernel modules with kernel 5.10
+Date: Tue, 29 Dec 2020 06:35:05 +0000
+Message-ID: <107648.c751965993@nixpkgs.nixlore.dev>
+In-Reply-To: <107648@nixpkgs.nixlore.dev>
+References: <107648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549584509
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107648#issuecomment-751965993
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + (
-> +    if !stdenv.isDarwin then ''
-> +      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/emulsion
-> +    '' else ''
-> +    ''
-> +  ) + ''
+> Yeah, upstream seems pretty bad in keeping up to date with kernel updates. Assuming the patches circulating in the issue tracker don't break the build in older kernels, `fetchpatch`'ing them in nixpkgs before there's a release is fine. Can you send a PR?
 
-Just throw out the if+then.
+I can try, will search how to first lol
