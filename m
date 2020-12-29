@@ -1,24 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules-closure.sh: rewrite to use modinfo
-Date: Tue, 29 Dec 2020 14:21:51 +0000
-Message-ID: <107871.c752093791@nixpkgs.nixlore.dev>
-In-Reply-To: <107871@nixpkgs.nixlore.dev>
-References: <107871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amfora: 1.6.0 -> 1.7.2
+Date: Tue, 29 Dec 2020 14:22:55 +0000
+Message-ID: <107884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107871#issuecomment-752093791
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107884
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding a different language: I'm not sure a bash-free build would sell well since you lose stdenv, but I'm all for writing a different-language script to do the actual logic and using it from the bash builder (like for configuring the kernel, where the logic happens in perl).
-> 
+###### Motivation for this change
 
-Actually an interpreted language is probably not a good idea here, since this code will run locally on almost every NixOS machine, so the interpreter would effectively slip into the runtime closure. I would be quite happy to write this external program in, say haskell, but I am not quite sure if people are willing to have `ghc` in the build time closure of (a minimal) NixOS (even if it doesn't need to run on every machine).
+###### Things done
 
-> > there are no cycles in the module dependency graph
-> 
-> That should be a safe assumption: modules can't be loaded if their dependencies aren't loaded yet.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Thats good to know! I noticed that it won't help as much as I initially thought though, because two modules still can depend on a common one, so the undirected graph may (and likely will) still have cycles. So we still need to either track seen modules, or accept that we visit nodes several times, which is bad performance wise.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107884
+base-commit: 97c0e5d8a887eddb5bc3d7c834c8aa2367d6b2d7
