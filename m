@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
-Date: Mon, 28 Dec 2020 00:33:10 +0000
-Message-ID: <94097.c751535248@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 01:16:12 +0000
+Message-ID: <94097.c751912880@nixpkgs.nixlore.dev>
 In-Reply-To: <94097@nixpkgs.nixlore.dev>
 References: <94097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-751535248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-751912880
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svend Please resolve the merge conflict.
+@SuperSandro2000 I've rebased my changes and fixed the conflict.
