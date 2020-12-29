@@ -1,34 +1,21 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-cli-2.6.0: out-of-date (2.17.0 is now available)
-Date: Tue, 29 Dec 2020 21:01:10 +0000
-Message-ID: <107905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add randomizedDelaySec, persistent options to nix-gc and auto-upgrade
+Date: Tue, 29 Dec 2020 21:05:48 +0000
+Message-ID: <107805.r559699686@nixpkgs.nixlore.dev>
+In-Reply-To: <107805@nixpkgs.nixlore.dev>
+References: <107805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107905
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107805#pullrequestreview-559699686
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Changes requested.
 
-`azure-cli: 2.17.0` is out.
+I like the idea. I made nix-gc persistent on the side for the same reason, but it's nicer to have a proper fix. I will test both modules on my infrastructure this week.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name:
-
-current version: 2.16.0
-desired version: 2.17.0
-
-###### Notify maintainers
-maintainers: @jonringer (Thank you Jon!)
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/107905
+Your commit doesn't follow CONTRIBUTING.md. Ideally, you should split it into two, namely
+- nixos/nix-gc: add persistent and randomizeDelaySec options
+- nixos/auto-upgrade: add persistent option
