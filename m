@@ -1,31 +1,65 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.agent-py: init at 0.0.23
-Date: Tue, 29 Dec 2020 18:50:31 +0000
-Message-ID: <107899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.agent-py: init at 0.0.23
+Date: Tue, 29 Dec 2020 18:50:32 +0000
+Message-ID: <107899.patch.0dfad7d5dffe@nixpkgs.nixlore.dev>
+In-Reply-To: <107899@nixpkgs.nixlore.dev>
+References: <107899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107899/commits/0dfad7d5dffe371aeb5e339e5e6011aaffbf3b27
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107899
-base-commit: 86102ebe5ee8428478dfa7795f2a95a035546d53
+ .../python-modules/agent-py/default.nix       | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/agent-py/default.nix
+
+diff --git a/pkgs/development/python-modules/agent-py/default.nix b/pkgs/development/python-modules/agent-py/default.nix
+new file mode 100644
+index 000000000000..2a9e358cf043
+--- /dev/null
++++ b/pkgs/development/python-modules/agent-py/default.nix
+@@ -0,0 +1,26 @@
++{ aiohttp, buildPythonPackage, fetchPypi, isPy3k, lib, python, requests }:
++
++buildPythonPackage rec {
++  pname = "agent-py";
++  version = "0.0.23";
++
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1hx88m8b8kfb2gm6hii5ldjv7hlvqf99cz0w2vj0d0grrxcbn5cz";
++  };
++
++  propagatedBuildInputs = [ requests aiohttp ];
++
++  checkPhase = ''
++    ${python.interpreter} tests/test_agent.py
++  '';
++
++  meta = with lib; {
++    description = "A python wrapper around the Agent REST API.";
++    homepage = "https://github.com/ispysoftware/agent-py";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 80f5f6cab1c3..81d8ed0b96e4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -187,6 +187,8 @@ in {
+ 
+   agate-sql = callPackage ../development/python-modules/agate-sql { };
+ 
++  agent-py = callPackage ../development/python-modules/agent-py { };
++
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
+ 
+   aioconsole = callPackage ../development/python-modules/aioconsole { };
