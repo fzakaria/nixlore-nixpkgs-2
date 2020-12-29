@@ -1,27 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Tue, 29 Dec 2020 14:31:29 +0000
-Message-ID: <107831.rc549725496@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.rc549684346@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.rc549684346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.jupyterlab: 2.2.9 -> 3.0.11
+Date: Tue, 29 Dec 2020 14:35:41 +0000
+Message-ID: <107869.rc549726896@nixpkgs.nixlore.dev>
+In-Reply-To: <107869.patch.05d45e9fbb41@nixpkgs.nixlore.dev>
+References: <107869@nixpkgs.nixlore.dev> <107869.patch.05d45e9fbb41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549725496
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869#discussion_r549726896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    Foundation
-> +    OpenGL
-> +  ];
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + lib.optionals (!stdenv.isDarwin) ''
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0fnfb77l98xkqfn0xwlji18rb2680rayh7myw79cxrbj6dr7bv9d";
+> +  };
+> +
+> +  # No tests implemented
+> +  doCheck = false;
 
-Done.
+Please add a pythonImportsCheck.
