@@ -1,19 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc10: use gcc 9 patch of mcfgthread.patch to fix MinGW build
-Date: Tue, 29 Dec 2020 23:42:21 +0000
-Message-ID: <107918.c752277561@nixpkgs.nixlore.dev>
-In-Reply-To: <107918@nixpkgs.nixlore.dev>
-References: <107918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 3.0.1 -> 3.0.3
+Date: Tue, 29 Dec 2020 23:45:17 +0000
+Message-ID: <107904.c752278122@nixpkgs.nixlore.dev>
+In-Reply-To: <107904@nixpkgs.nixlore.dev>
+References: <107904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107918#issuecomment-752277561
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107904#issuecomment-752278122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the "official" url for the patch from @lhmouse:
+Result of `nixpkgs-review pr 107904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://raw.githubusercontent.com/lhmouse/MINGW-packages-dev/062ab54a396b838c68756ac240901003be1177d1/mingw-w64-gcc-git/9000-gcc-10-branch-Added-mcf-thread-model-support-from-mcfgthread.patch
+  1 package built:
 
-It is in fact the same thing as 9000-gcc-9-branch-Added-mcf-thread-model-support-from-mcfgthread.patch though :-).
+- texstudio
