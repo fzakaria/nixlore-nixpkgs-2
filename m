@@ -1,37 +1,31 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python3Packages.flower: mark as broken by celery 5.0
-Date: Tue, 29 Dec 2020 20:51:22 +0000
-Message-ID: <107903.patch.7f213306f938@nixpkgs.nixlore.dev>
-In-Reply-To: <107903@nixpkgs.nixlore.dev>
-References: <107903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texstudio: 3.0.1 -> 3.0.3
+Date: Tue, 29 Dec 2020 20:52:40 +0000
+Message-ID: <107904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/7f213306f938e8a9bddd925f166a1a0ba278efe7
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107904
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flower/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
-index b31cbc7424d9..605d08d1258e 100644
---- a/pkgs/development/python-modules/flower/default.nix
-+++ b/pkgs/development/python-modules/flower/default.nix
-@@ -22,6 +22,7 @@ buildPythonPackage rec {
-     # rely on using example programs (flowers/examples/tasks.py) which
-     # are not part of the distribution
-     rm tests/load.py
-+    substituteInPlace  requirements/default.txt --replace "prometheus_client==0.8.0" "prometheus_client>=0.8.0"
-   '';
- 
-   propagatedBuildInputs = [
-@@ -39,5 +40,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/mher/flower";
-     license = licenses.bsdOriginal;
-     maintainers = [ maintainers.arnoldfarkas ];
-+    broken = (celery.version == "5.0.2"); # currently broken with celery>=5.0 by https://github.com/mher/flower/pull/1021
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107904
+base-commit: 24ee3830d22400214d0a7eab77bd4da3e52dd238
