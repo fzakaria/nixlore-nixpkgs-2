@@ -1,30 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
-Date: Mon, 28 Dec 2020 19:00:10 +0000
-Message-ID: <102668.c751829622@nixpkgs.nixlore.dev>
-In-Reply-To: <102668@nixpkgs.nixlore.dev>
-References: <102668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Tue, 29 Dec 2020 00:13:59 +0000
+Message-ID: <102922.rc549524798@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.rc531478735@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.rc531478735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-751829622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r549524798
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102668` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub
+> +, cmake, halide
+> +, libpng, libjpeg, libtiff, libraw
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hdr-plus-unstable";
+> +  version = "2020-10-29";
 
-  4 packages built:
+We actually do both and there's a growing number of packages doing it this way. Without an RFC or something to further clarify this, I now agree with the reading of the guidelines that places it in pname, especially since it is also stated that `version` **must** start with a number.
 
-- mdpo (python38Packages.mdpo)
-- python37Packages.mdpo
-- python37Packages.pymd4c
-- python38Packages.pymd4c
-
-python38Packages.pymd4c.log
-187:Ran 0 tests in 0.000s
-
-python37Packages.pymd4c.log
-187:Ran 0 tests in 0.000s
-
-Add ``doCheck = false;`` and pythonImportsCheck.
+That said, the commit title prolly shouldn't include the "-unstable" bit in the pkg-name, judging by how other package commits handle it. I'll fix the title & force push, without touching this though.
