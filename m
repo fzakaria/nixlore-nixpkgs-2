@@ -1,33 +1,77 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.jupyterlab: 2.2.9 -> 3.0.11
-Date: Tue, 29 Dec 2020 08:20:01 +0000
-Message-ID: <107869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.jupyter-packaging: init at 0.7.12
+Date: Tue, 29 Dec 2020 08:20:02 +0000
+Message-ID: <107869.patch.05d45e9fbb41@nixpkgs.nixlore.dev>
+In-Reply-To: <107869@nixpkgs.nixlore.dev>
+References: <107869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869/commits/05d45e9fbb41758e3488c32ef5d9730b26ee95a9
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest release.
-
-###### Things done
-Added new dependencies, update packages.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107869
-base-commit: 91fbe357bdaff7233e6c2aa167d1c149662b2f80
+ .../jupyter-packaging/default.nix             | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-packaging/default.nix
+
+diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+new file mode 100644
+index 000000000000..fdc28f08ef4b
+--- /dev/null
++++ b/pkgs/development/python-modules/jupyter-packaging/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, packaging
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "jupyter-packaging";
++  version = "0.7.12";
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-sUAyV3GIGn33t/LRSZe2GQY/51rnVrkCWFLkNGAAu7g=";
++  };
++
++  propagatedBuildInputs = [ packaging ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  # disable tests depending on network connection
++  disabledTests = [ "test_develop" "test_install" ];
++
++  pythonImportsCheck = [ "jupyter_packaging" ];
++
++  meta = with lib; {
++    description = "Jupyter Packaging Utilities";
++    homepage = "https://github.com/jupyter/jupyter-packaging";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.elohmeier ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c65295c0970..56f5e5d0a2ca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3562,6 +3562,8 @@ in {
+ 
+   jupyterlab_server = callPackage ../development/python-modules/jupyterlab_server { };
+ 
++  jupyter-packaging = callPackage ../development/python-modules/jupyter-packaging { };
++
+   jupyter-repo2docker = callPackage ../development/python-modules/jupyter-repo2docker {
+     pkgs-docker = pkgs.docker;
+   };
