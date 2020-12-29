@@ -1,23 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_4: add readline support
-Date: Tue, 29 Dec 2020 16:53:05 +0000
-Message-ID: <107885.c752156881@nixpkgs.nixlore.dev>
-In-Reply-To: <107885@nixpkgs.nixlore.dev>
-References: <107885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus: update relabel_action list
+Date: Tue, 29 Dec 2020 16:54:13 +0000
+Message-ID: <107890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107885#issuecomment-752156881
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107890
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107885` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+Prometheus has additional relabel actions that are not reflected in the NixOS module.
 
-- lua5_4
-- lua5_4_compat
-```
-clang -DLUA_USE_LINUX -O2 -fPIC -DLUA_USE_READLINE=1   -c -o luac.o luac.c                                                                                                                  clang -o luac -lreadline luac.o liblua.a -lm -lreadline                                                                                                                                     clang -shared -ldl -Wl,-soname,liblua.so.5.4 -o liblua.so.5.4.2 lapi.o lcode.o lctype.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o ltm.o lundump.o lvm.o lzio.o lauxlib.o lbaselib.o lcorolib.o ldblib.o liolib.o lmathlib.o loadlib.o loslib.o lstrlib.o ltablib.o lutf8lib.o linit.o -lm                           ld: unknown option: -soname                                                                                                                                                                 clang-7: error: linker command failed with exit code 1 (use -v to see invocation)                                                                                                           make[2]: *** [Makefile:65: liblua.so] Error 1                                                                                                                                               make[2]: Leaving directory '/private/tmp/nix-build-lua-5.4.2.drv-0/lua-5.4.2/src'                                                                                                           make[1]: *** [Makefile:134: macosx] Error 2                                                                                                                                                 make[1]: Leaving directory '/private/tmp/nix-build-lua-5.4.2.drv-0/lua-5.4.2/src'                                                                                                           make: *** [Makefile:55: macosx] Error 2
-```
+See [here](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_action) for details
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107890
+base-commit: dfd80244d204208b81b6ae29a018422c643dce11
