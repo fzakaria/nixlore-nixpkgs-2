@@ -1,19 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megapixels: init at 0.14.0
-Date: Sun, 27 Dec 2020 12:03:31 +0000
-Message-ID: <98479.c751459594@nixpkgs.nixlore.dev>
-In-Reply-To: <98479@nixpkgs.nixlore.dev>
-References: <98479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmvs: bump version to latest release and fix build
+Date: Tue, 29 Dec 2020 23:39:36 +0000
+Message-ID: <98134.rc549888216@nixpkgs.nixlore.dev>
+In-Reply-To: <98134.patch.83277153c151@nixpkgs.nixlore.dev>
+References: <98134@nixpkgs.nixlore.dev> <98134.patch.83277153c151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98479#issuecomment-751459594
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98134#discussion_r549888216
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/misc/openmvs/default.nix b/pkgs/applications/science/misc/openmvs/default.nix
+> @@ -57,8 +56,7 @@ stdenv.mkDerivation {
+>      homepage = "http://cdcseacave.github.io/openMVS/";
+>      license = licenses.agpl3;
+>      platforms = platforms.linux;
+> -    maintainers = with maintainers; [ mdaiter ];
+> +    maintainers = with maintainers; [ mdaiter timput ];
+>      # 20190414-174115: CMake cannot find CGAL which is passed as build input
 
-  1 package built:
+Is the comment still relevant if this is not broken anymore?
 
-- megapixels
+Also, I can verify that this builds (which I did), but I don't really know what this does, so I can't really test it.
+
+Seeing as you're adding yourself as maintainer, I'd trust you that this actually does what it's supposed to.
