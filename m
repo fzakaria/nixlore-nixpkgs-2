@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wad: init at 0.4.6
-Date: Tue, 29 Dec 2020 21:56:47 +0000
-Message-ID: <107876.rc549863202@nixpkgs.nixlore.dev>
-In-Reply-To: <107876.rc549741459@nixpkgs.nixlore.dev>
-References: <107876@nixpkgs.nixlore.dev> <107876.rc549741459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corerad: use pkgs.formats.toml to generate TOML configuration
+Date: Tue, 29 Dec 2020 21:56:53 +0000
+Message-ID: <107900.r559716172@nixpkgs.nixlore.dev>
+In-Reply-To: <107900@nixpkgs.nixlore.dev>
+References: <107900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107876#discussion_r549863202
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107900#pullrequestreview-559716172
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wad/default.nix b/pkgs/tools/security/wad/default.nix
-> @@ -0,0 +1,46 @@
-> +{ fetchPypi
-> +, mock
-> +, pytestCheckHook
-> +, python3
-> +, six
-> +, stdenv
-> +}:
-
-Changed
+Changes requested.
