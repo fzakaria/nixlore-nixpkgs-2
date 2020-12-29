@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: Fix shebangs
-Date: Tue, 29 Dec 2020 04:33:29 +0000
-Message-ID: <97465.c751942710@nixpkgs.nixlore.dev>
-In-Reply-To: <97465@nixpkgs.nixlore.dev>
-References: <97465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plujain-ramp: init at v1.1.3
+Date: Tue, 29 Dec 2020 04:35:29 +0000
+Message-ID: <97140.rc549564653@nixpkgs.nixlore.dev>
+In-Reply-To: <97140.patch.0e5bad71c805@nixpkgs.nixlore.dev>
+References: <97140@nixpkgs.nixlore.dev> <97140.patch.0e5bad71c805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97465#issuecomment-751942710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97140#discussion_r549564653
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kampka please fix the merge conflict.
+> diff --git a/pkgs/applications/audio/plujain-ramp/default.nix b/pkgs/applications/audio/plujain-ramp/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchFromGitHub, pkgs  }:
+
+```suggestion
+{ stdenv, fetchFromGitHub, lv2 }:
+```
