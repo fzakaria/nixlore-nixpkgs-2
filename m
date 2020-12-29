@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: provide a pre-made kernel signing key
-Date: Tue, 29 Dec 2020 13:40:43 +0000
-Message-ID: <107524.c752078302@nixpkgs.nixlore.dev>
-In-Reply-To: <107524@nixpkgs.nixlore.dev>
-References: <107524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Tree sitter fetch all grammars
+Date: Tue, 29 Dec 2020 14:40:51 +0000
+Message-ID: <107514.c752101429@nixpkgs.nixlore.dev>
+In-Reply-To: <107514@nixpkgs.nixlore.dev>
+References: <107514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107524#issuecomment-752078302
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107514#issuecomment-752101429
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+The configuration is scattered through several whiltelists/orgs, my approach would have been to put a single list with the different attributes  (organisation, ignore etc) but as long as it works, it's fine. Feel free to merge when ready.
