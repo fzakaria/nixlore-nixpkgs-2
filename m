@@ -1,15 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
-Date: Tue, 29 Dec 2020 03:52:55 +0000
-Message-ID: <105010.c751937214@nixpkgs.nixlore.dev>
-In-Reply-To: <105010@nixpkgs.nixlore.dev>
-References: <105010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
+Date: Tue, 29 Dec 2020 12:36:54 +0000
+Message-ID: <104674.c752060664@nixpkgs.nixlore.dev>
+In-Reply-To: <104674@nixpkgs.nixlore.dev>
+References: <104674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-751937214
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-752060664
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already out of date now, we should merge it ASAP and get a PR up for the next version.
+Result of `nixpkgs-review pr 104674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deno
