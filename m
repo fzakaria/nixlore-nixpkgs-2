@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upwork: 5.4.7.1 -> 5.4.9.6
-Date: Tue, 29 Dec 2020 00:52:24 +0000
-Message-ID: <104016.r559344499@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 13:51:28 +0000
+Message-ID: <104016.c752081478@nixpkgs.nixlore.dev>
 In-Reply-To: <104016@nixpkgs.nixlore.dev>
 References: <104016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104016#pullrequestreview-559344499
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104016#issuecomment-752081478
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-gui launches fine
-
-```
-https://github.com/NixOS/nixpkgs/pull/104016
-
-1 package built:
-upwork
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@jonringer sorry for the lack of context. I put you as approver as you approved this package previously. Thank you!
