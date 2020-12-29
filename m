@@ -1,47 +1,37 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.fastparquet: 0.4.1 -> 0.5
-Date: Tue, 29 Dec 2020 20:51:13 +0000
-Message-ID: <107903.patch.7ae5cac752ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python39Packages.fixtures: mark as broken
+Date: Tue, 29 Dec 2020 20:51:14 +0000
+Message-ID: <107903.patch.d9dd5d7310da@nixpkgs.nixlore.dev>
 In-Reply-To: <107903@nixpkgs.nixlore.dev>
 References: <107903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/7ae5cac752ee5ec685148fe27db4df305129408f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/d9dd5d7310daa6dde6317ecc56ae5755cc38b8d7
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastparquet/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/fixtures/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index 47c7d5063090..07922ee19efa 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -3,22 +3,19 @@ thrift, pytest, python-snappy, lz4, zstd }:
+diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
+index 3042acbbe848..9f1549e98f9f 100644
+--- a/pkgs/development/python-modules/fixtures/default.nix
++++ b/pkgs/development/python-modules/fixtures/default.nix
+@@ -5,6 +5,7 @@
+ , testtools
+ , mock
+ , python
++, isPy39
+ }:
  
  buildPythonPackage rec {
-   pname = "fastparquet";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    sha256 = "ViZRGEv227/RgCBYAQN8F3Z0m8WrNUT5KUdyFosjg9s=";
-+    sha256 = "17i091kky34m2xivk29fqsyxxxa7v4352n79w01n7ni93za6wana";
+@@ -26,5 +27,6 @@ buildPythonPackage rec {
+     description = "Reusable state for writing clean tests and more";
+     homepage = "https://pypi.python.org/pypi/fixtures";
+     license = lib.licenses.asl20;
++    broken = isPy39; # see https://github.com/testing-cabal/fixtures/issues/44
    };
- 
-   postPatch = ''
-     # FIXME: package zstandard
-     # removing the test dependency for now
-     substituteInPlace setup.py --replace "'zstandard'," ""
--
--    # workaround for https://github.com/dask/fastparquet/issues/517
--    rm fastparquet/test/test_partition_filters_specialstrings.py
-   '';
- 
-   nativeBuildInputs = [ pytestrunner ];
+ }
