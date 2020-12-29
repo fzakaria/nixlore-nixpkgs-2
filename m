@@ -1,41 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt514.qtwebkit: Fix patch applying
-Date: Tue, 29 Dec 2020 18:42:33 +0000
-Message-ID: <107898.patch.d05ff6e0f490@nixpkgs.nixlore.dev>
-In-Reply-To: <107898@nixpkgs.nixlore.dev>
-References: <107898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.agent-py: init at 0.0.23
+Date: Tue, 29 Dec 2020 18:50:31 +0000
+Message-ID: <107899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107898/commits/d05ff6e0f4900e6a2f041a1ba70cd99a2d3338ba
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107899
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../qt-5/5.14/qtwebkit-darwin-no-readline.patch   | 15 ---------------
- 1 file changed, 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/qt-5/5.14/qtwebkit-darwin-no-readline.patch b/pkgs/development/libraries/qt-5/5.14/qtwebkit-darwin-no-readline.patch
-index 26d189d86019..4871032f6f2c 100644
---- a/pkgs/development/libraries/qt-5/5.14/qtwebkit-darwin-no-readline.patch
-+++ b/pkgs/development/libraries/qt-5/5.14/qtwebkit-darwin-no-readline.patch
-@@ -28,18 +28,3 @@ diff --git a/Source/WTF/wtf/Platform.h b/Source/WTF/wtf/Platform.h
-  #define HAVE_SYS_TIMEB_H 1
-  
-  #if !PLATFORM(GTK) && !PLATFORM(QT)
--diff --git a/Source/WTF/wtf/PlatformMac.cmake b/Source/WTF/wtf/PlatformMac.cmake
----- a/Source/WTF/wtf/PlatformMac.cmake
--+++ b/Source/WTF/wtf/PlatformMac.cmake
--@@ -2,11 +2,9 @@ set(WTF_LIBRARY_TYPE SHARED)
-- 
-- find_library(COCOA_LIBRARY Cocoa)
-- find_library(COREFOUNDATION_LIBRARY CoreFoundation)
---find_library(READLINE_LIBRARY Readline)
-- list(APPEND WTF_LIBRARIES
--     ${COREFOUNDATION_LIBRARY}
--     ${COCOA_LIBRARY}
---    ${READLINE_LIBRARY}
--     libicucore.dylib
-- )
-- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107899
+base-commit: 86102ebe5ee8428478dfa7795f2a95a035546d53
