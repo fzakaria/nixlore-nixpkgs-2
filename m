@@ -1,31 +1,126 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] variety: 0.7.2-96-g3afe3ab -> 0.8.5
-Date: Tue, 29 Dec 2020 01:26:37 +0000
-Message-ID: <107856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] variety: 0.7.2-96-g3afe3ab -> 0.8.5
+Date: Tue, 29 Dec 2020 01:26:38 +0000
+Message-ID: <107856.patch.e19c62785fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <107856@nixpkgs.nixlore.dev>
+References: <107856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107856/commits/e19c62785fc000c71d07af7b76f5dfde3a47031d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107856
-base-commit: 0ca60d3ba039490c2020081b7d8bd6d42a29079f
+ pkgs/applications/misc/variety/default.nix | 71 ++++++++++++----------
+ 1 file changed, 40 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/applications/misc/variety/default.nix b/pkgs/applications/misc/variety/default.nix
+index 4241f9153293..2366d04b9ca1 100644
+--- a/pkgs/applications/misc/variety/default.nix
++++ b/pkgs/applications/misc/variety/default.nix
+@@ -1,31 +1,28 @@
+-{
+-  fehSupport ? false, feh
+-, imagemagickSupport ? true, imagemagick
+-, stdenv
+-, lib
++{ stdenv, lib, fetchFromGitHub
+ , python37Packages
+-, fetchFromGitHub
++, fehSupport ? false, feh
++, imagemagickSupport ? true, imagemagick
+ , intltool
+ , gtk3
+ , gexiv2
+ , libnotify
+-, wrapGAppsHook
+ , gobject-introspection
+ , hicolor-icon-theme
+ , librsvg
++, wrapGAppsHook
+ }:
+ 
+ with python37Packages;
+ 
+ buildPythonApplication rec {
+   pname = "variety";
+-  version = "0.7.2-96-g3afe3ab";
++  version = "0.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "varietywalls";
+     repo = "variety";
+-    rev = "3afe3abf725e5db2aec0db575a17c9907ab20de1";
+-    sha256 = "10vw0202dwrwi497nsbq077v4qd3qn5b8cmkfcsgbvvjwlz7ldm5";
++    rev = version;
++    sha256 = "sha256-6dLz4KXavXwnk5GizBH46d2EHMHPjRo0WnnUuVMtI1M=";
+   };
+ 
+   nativeBuildInputs = [ intltool wrapGAppsHook ];
+@@ -43,31 +40,43 @@ buildPythonApplication rec {
+       --replace /bin/bash ${stdenv.shell}
+   '';
+ 
+-  propagatedBuildInputs =
+-       [ gtk3
+-         gexiv2
+-         libnotify
+-         beautifulsoup4
+-         lxml
+-         pycairo
+-         pygobject3
+-         configobj
+-         pillow
+-         setuptools
+-         requests
+-         httplib2
+-         dbus-python
+-         gobject-introspection
+-         hicolor-icon-theme
+-         librsvg
+-       ]
+-    ++ lib.optional fehSupport feh
++  propagatedBuildInputs = [
++    beautifulsoup4
++    configobj
++    dbus-python
++    gexiv2
++    gobject-introspection
++    gtk3
++    hicolor-icon-theme
++    httplib2
++    libnotify
++    librsvg
++    lxml
++    pillow
++    pycairo
++    pygobject3
++    requests
++    setuptools
++  ] ++ lib.optional fehSupport feh
+     ++ lib.optional imagemagickSupport imagemagick;
+ 
+   meta = with lib; {
+-    description = "A wallpaper manager for Linux systems. It supports numerous desktops and wallpaper sources, including local files and online services: Flickr, Wallhaven, Unsplash, and more";
+     homepage = "https://github.com/varietywalls/variety";
++    description = "A wallpaper manager for Linux systems";
++    longDescription = ''
++      Variety is a wallpaper manager for Linux systems. It supports numerous
++      desktops and wallpaper sources, including local files and online services:
++      Flickr, Wallhaven, Unsplash, and more.
++
++      Where supported, Variety sits as a tray icon to allow easy pausing and
++      resuming. Otherwise, its desktop entry menu provides a similar set of
++      options.
++
++      Variety also includes a range of image effects, such as oil painting and
++      blur, as well as options to layer quotes and a clock onto the background.
++    '';
+     license = licenses.gpl3;
+-    maintainers = [ maintainers.zfnmxt ];
++    maintainers = with maintainers; [ AndersonTorres zfnmxt ];
++    platforms = with platforms; linux;
+   };
+ }
