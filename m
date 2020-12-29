@@ -1,21 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "hirenashah" <hirenashah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: Fix shebangs
-Date: Tue, 29 Dec 2020 17:33:14 +0000
-Message-ID: <97465.c752175279@nixpkgs.nixlore.dev>
-In-Reply-To: <97465@nixpkgs.nixlore.dev>
-References: <97465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plujain-ramp: init at v1.1.3
+Date: Tue, 29 Dec 2020 18:36:43 +0000
+Message-ID: <97140.c752198009@nixpkgs.nixlore.dev>
+In-Reply-To: <97140@nixpkgs.nixlore.dev>
+References: <97140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97465#issuecomment-752175279
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97140#issuecomment-752198009
+X-GitHub-Login: hirenashah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @SuperSandro2000 PR is fine and can be merged as is.
-> 
-> No, it is not. GitHub complains about a merge conflict.
-
-`git merge -X theirs`
-
-Either pick it or leave it, I don't intend to follow up on PRs any more if they break because nobody can be bothered to push a button in time.
+@SuperSandro2000 Thanks for the comments. All resolved.
