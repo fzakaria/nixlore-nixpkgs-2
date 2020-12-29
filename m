@@ -1,88 +1,58 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] torchvision: 0.2.1 -> 0.8.2
-Date: Tue, 29 Dec 2020 23:07:34 +0000
-Message-ID: <107925.patch.77c70abb8137@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] torchvision: update reason why tests fails
+Date: Tue, 29 Dec 2020 23:07:35 +0000
+Message-ID: <107925.patch.d198cbabe7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <107925@nixpkgs.nixlore.dev>
 References: <107925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107925/commits/77c70abb813783ff71af5c362e1c028f2f870d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107925/commits/d198cbabe7c6c78a1b161ee139e1debd6e5d6e92
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchvision/default.nix    | 52 +++++++++++++------
- 1 file changed, 35 insertions(+), 17 deletions(-)
+ .../python-modules/torchvision/default.nix         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index 4d3715790996..12af086a07db 100644
+index 12af086a07db..ea702a78fe1d 100644
 --- a/pkgs/development/python-modules/torchvision/default.nix
 +++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -1,30 +1,48 @@
--{ buildPythonPackage
--, fetchPypi
--, six
-+{ stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, ninja
-+, which
-+, libjpeg_turbo
-+, libpng
- , numpy
-+, scipy
+@@ -9,7 +9,7 @@
+ , scipy
  , pillow
  , pytorch
--, lib
-+, pytestCheckHook
+-, pytestCheckHook
++, pytest
  }:
  
  buildPythonPackage rec {
--  version = "0.2.1";
--  pname   = "torchvision";
-+  pname = "torchvision";
-+  version = "0.8.2";
+@@ -25,19 +25,21 @@ buildPythonPackage rec {
  
--  format = "wheel";
--
--  src = fetchPypi {
--    inherit pname version;
--    format = "wheel";
--    sha256 = "18gvdabkmzfjg47ns0lw38mf85ry28nq1mas5rzlwvb4l5zmw2ms";
-+  src = fetchFromGitHub {
-+    owner = "pytorch";
-+    repo = "vision";
-+    rev = "v${version}";
-+    sha256 = "0yhpbq7linrk2qp5jxsvlgkmwa5bn38s9kcswy4jzvmx1fjbkpq0";
-   };
+   nativeBuildInputs = [ libpng ninja which ];
  
--  propagatedBuildInputs = [ six numpy pillow pytorch ];
-+  nativeBuildInputs = [ libpng ninja which ];
-+
-+  TORCHVISION_INCLUDE="${libjpeg_turbo.dev}/include/";
-+  TORCHVISION_LIBRARY="${libjpeg_turbo}/lib/";
-+
-+  buildInputs = [ libjpeg_turbo libpng ];
-+
-+  propagatedBuildInputs = [ numpy pillow pytorch scipy ];
-+
-+  # checks fail to import _C.so and various other failures
-+  doCheck = false;
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "--ignore=test/test_datasets_download.py" ];
+-  TORCHVISION_INCLUDE="${libjpeg_turbo.dev}/include/";
+-  TORCHVISION_LIBRARY="${libjpeg_turbo}/lib/";
++  TORCHVISION_INCLUDE = "${libjpeg_turbo.dev}/include/";
++  TORCHVISION_LIBRARY = "${libjpeg_turbo}/lib/";
  
--  meta = {
-+  meta = with stdenv.lib; {
+   buildInputs = [ libjpeg_turbo libpng ];
+ 
+   propagatedBuildInputs = [ numpy pillow pytorch scipy ];
+ 
+-  # checks fail to import _C.so and various other failures
++  # tries to download many datasets for tests
+   doCheck = false;
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkPhase = ''
++    HOME=$TMPDIR py.test test --ignore=test/test_datasets_download.py
++  '';
+ 
+-  pytestFlagsArray = [ "--ignore=test/test_datasets_download.py" ];
++  checkInputs = [ pytest ];
+ 
+   meta = with stdenv.lib; {
      description = "PyTorch vision library";
--    homepage    = "https://pytorch.org/";
--    license     = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ ericsagnes ];
-+    homepage = "https://pytorch.org/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ericsagnes SuperSandro2000 ];
-   };
- }
