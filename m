@@ -1,23 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "hamburger1984" <hamburger1984@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.pdlib: init at 1.0.2
-Date: Tue, 29 Dec 2020 10:50:35 +0000
-Message-ID: <107855.c752033148@nixpkgs.nixlore.dev>
-In-Reply-To: <107855@nixpkgs.nixlore.dev>
-References: <107855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinfocenter: create symlink manually
+Date: Tue, 29 Dec 2020 10:55:20 +0000
+Message-ID: <107781.c752034323@nixpkgs.nixlore.dev>
+In-Reply-To: <107781@nixpkgs.nixlore.dev>
+References: <107781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107855#issuecomment-752033148
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107781#issuecomment-752034323
+X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
-
->  I don't even know what this package is :man_shrugging:
-
-This is needed to make this nextcloud app work:
-
-https://apps.nextcloud.com/apps/facerecognition
-
-I guess I'm going to try and find out how that is done.
+This fixes kinfocenter for me:
+* patch CMakeLists.txt for kinfocenter: https://github.com/hamburger1984/nixpkgs/commit/11a77e870ef6a67c4382f674e92b84a373355031
+* don't specify outputs for systemsettings (this moves the executable into the bin folder of systemsettings output): https://github.com/hamburger1984/nixpkgs/commit/fb65f8cf888aeb406f3195645c487784134166e7
