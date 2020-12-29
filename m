@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: 0.29.1 -> 0.31.3
-Date: Tue, 29 Dec 2020 00:00:12 +0000
-Message-ID: <99303.c751900239@nixpkgs.nixlore.dev>
-In-Reply-To: <99303@nixpkgs.nixlore.dev>
-References: <99303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: remote_{read,write} support
+Date: Tue, 29 Dec 2020 13:53:01 +0000
+Message-ID: <99180.c752081964@nixpkgs.nixlore.dev>
+In-Reply-To: <99180@nixpkgs.nixlore.dev>
+References: <99180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99303#issuecomment-751900239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99180#issuecomment-752081964
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99303` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- btrbk
+Updated based on work in #107398.
