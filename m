@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindforger: 1.48.2 -> 1.52.0
-Date: Tue, 29 Dec 2020 16:07:59 +0000
-Message-ID: <106741.rc549760244@nixpkgs.nixlore.dev>
-In-Reply-To: <106741.patch.31f845840c2b@nixpkgs.nixlore.dev>
-References: <106741@nixpkgs.nixlore.dev> <106741.patch.31f845840c2b@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 16:09:34 +0000
+Message-ID: <106741.r559599050@nixpkgs.nixlore.dev>
+In-Reply-To: <106741@nixpkgs.nixlore.dev>
+References: <106741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106741#discussion_r549760244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106741#pullrequestreview-559599050
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/mindforger/default.nix b/pkgs/applications/editors/mindforger/default.nix
-> @@ -1,35 +1,39 @@
-> [...]
-> -  nativeBuildInputs = [ qmake ] ;
-> -  buildInputs = [ qtbase qtwebkit ] ;
-> +  nativeBuildInputs = [ qmake wrapGAppsHook ] ;
-> +  buildInputs = [ qtbase qtwebkit cmark-gfm ] ;
->  
->    doCheck = true;
->  
->    enableParallelBuilding = true ;
-
-```suggestion
-```
-
-Automatically set by qmake.
+Changes requested.
