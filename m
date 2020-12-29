@@ -1,38 +1,15 @@
-From: "Dyazz" <Dyazz@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicacy: 2.3.0 -> 2.7.2
-Date: Tue, 29 Dec 2020 10:33:19 +0000
-Message-ID: <107767.c752028444@nixpkgs.nixlore.dev>
-In-Reply-To: <107767@nixpkgs.nixlore.dev>
-References: <107767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] ungoogled-chromium: 85.0.4183.102-1 -> 87.0.4280.88-1
+Date: Tue, 29 Dec 2020 10:34:00 +0000
+Message-ID: <107746.c752028627@nixpkgs.nixlore.dev>
+In-Reply-To: <107746@nixpkgs.nixlore.dev>
+References: <107746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107767#issuecomment-752028444
-X-GitHub-Login: Dyazz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107746#issuecomment-752028627
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->
->
-> kind of small, but
-> To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
->
-> ```
-> <pkg-name>: <subject-line>
-> ```
->
-> for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
->
-> in your case, the commit message should be:
->
-> ```
-> duplicacy: 2.3.0 -> 2.7.2
-> ```
->
-> missing `:`, and should be lower case
->
-> otherwise, LGTM
-
-My bad. I reformatted the commit message.
-
-Thanks for the reviews !
+Quite surprisingly both the build and VM test succeeded. Let's give this a try then :)
