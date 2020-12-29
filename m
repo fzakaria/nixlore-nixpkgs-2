@@ -1,15 +1,19 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftnet: 1.1.5 -> 1.3.0
-Date: Tue, 29 Dec 2020 11:17:07 +0000
-Message-ID: <107870.r559487641@nixpkgs.nixlore.dev>
-In-Reply-To: <107870@nixpkgs.nixlore.dev>
-References: <107870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shapely: fix build on darwin
+Date: Tue, 29 Dec 2020 11:22:27 +0000
+Message-ID: <107859.r559489381@nixpkgs.nixlore.dev>
+In-Reply-To: <107859@nixpkgs.nixlore.dev>
+References: <107859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107870#pullrequestreview-559487641
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107859#pullrequestreview-559489381
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+I confirm I was able to reproduce the bug in #107842 and that the commit in this PR fixes it
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
