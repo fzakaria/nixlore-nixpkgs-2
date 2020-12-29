@@ -1,33 +1,65 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] ocamlPackages.tcpip: init at 6.0.0 (plus init required dependencies)
-Date: Tue, 29 Dec 2020 22:51:58 +0000
-Message-ID: <107922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] ocamlPackages.lwt-dllist: init at 1.0.0
+Date: Tue, 29 Dec 2020 22:51:59 +0000
+Message-ID: <107922.patch.697e5e8346d8@nixpkgs.nixlore.dev>
+In-Reply-To: <107922@nixpkgs.nixlore.dev>
+References: <107922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/697e5e8346d8374ab12612ac8168a47d789a416b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#23955
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107922
-base-commit: 920a721ebd4a10111f0cd81a46ec7b924c9c1eb2
+ .../ocaml-modules/lwt-dllist/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lwt-dllist/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/lwt-dllist/default.nix b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
+new file mode 100644
+index 000000000000..59e13330e58f
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildDunePackage, fetchurl, lwt }:
++
++buildDunePackage rec {
++  pname = "lwt-dllist";
++  version = "1.0.0";
++
++  minimumOCamlVersion = "4.03";
++
++  src = fetchurl {
++    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
++    sha256 = "0g111f8fq9k1hwccpkhylkp83f73mlz4xnxxr3rf9xpi2f8fh7j9";
++  };
++
++  propagatedBuildInputs = [
++    lwt
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Mutable doubly-linked list with Lwt iterators";
++    homepage = "https://github.com/mirage/lwt-dllist";
++    license = licenses.mit;
++    maintainers = [ maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 80c5c0a5a8a3..0839a770a0dc 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -501,6 +501,8 @@ let
+ 
+     lwt_camlp4 = callPackage ../development/ocaml-modules/lwt/camlp4.nix { };
+ 
++    lwt-dllist = callPackage ../development/ocaml-modules/lwt-dllist { };
++
+     lwt_log = callPackage ../development/ocaml-modules/lwt_log { };
+ 
+     lwt_ppx = callPackage ../development/ocaml-modules/lwt/ppx.nix { };
