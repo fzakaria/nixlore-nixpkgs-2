@@ -1,29 +1,31 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microplane: init at 0.0.25
-Date: Tue, 29 Dec 2020 04:07:29 +0000
-Message-ID: <107861.rc549560750@nixpkgs.nixlore.dev>
-In-Reply-To: <107861.rc549558033@nixpkgs.nixlore.dev>
-References: <107861@nixpkgs.nixlore.dev> <107861.rc549558033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] properties-cpp: move cmake, pkg-config to nativeBuildInputs, clean up
+Date: Tue, 29 Dec 2020 04:20:21 +0000
+Message-ID: <107863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107861#discussion_r549560750
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/microplane/default.nix b/pkgs/tools/misc/microplane/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  # git checkout v<version>
-> +  # dep2nix
-> +
-> +  goDeps = ./deps.nix;
-> +
-> +  buildFlagsArray = ''
-> +    -ldflags=
-> +    -X main.version=v${version}
+###### Motivation for this change
 
-Super fast :zap: thanks!
+###### Things done
 
-Just made the change.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107863
+base-commit: ef952a155955c48f5f9163a48b3b01af73b87fc8
