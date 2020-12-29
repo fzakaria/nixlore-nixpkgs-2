@@ -1,15 +1,26 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] KDE Applications: 20.12.0, KDE Frameworks: 5.77, dependencies, patches
-Date: Tue, 29 Dec 2020 10:06:56 +0000
-Message-ID: <107666.c752020935@nixpkgs.nixlore.dev>
-In-Reply-To: <107666@nixpkgs.nixlore.dev>
-References: <107666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Tue, 29 Dec 2020 10:09:49 +0000
+Message-ID: <107831.rc549646810@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.rc549503965@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.rc549503965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666#issuecomment-752020935
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549646810
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regd kinfocenter: https://github.com/NixOS/nixpkgs/pull/107781
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,90 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +
+> +, installShellFiles
+> +, makeWrapper
+> +, pkgconfig
+
+All done, thanks for the review!
