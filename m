@@ -1,21 +1,31 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: Unable to compile VirtualBox kernel modules with kernel 5.10
-Date: Tue, 29 Dec 2020 18:22:05 +0000
-Message-ID: <107648.c752193199@nixpkgs.nixlore.dev>
-In-Reply-To: <107648@nixpkgs.nixlore.dev>
-References: <107648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-provider-vercel: init at 2.1.0
+Date: Tue, 29 Dec 2020 18:22:26 +0000
+Message-ID: <107896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107648#issuecomment-752193199
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107896
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People, for me, running the latest version of Zen, the first patch was all I needed, graphics ok, shared folder ok. I tested a Windows 10 previously created and two Debian 10 (via vagrant) one already provisioned and another new.
+###### Motivation for this change
 
-Can anyone else test before sending a PR?
+###### Things done
 
-In the meantime I will look for the possibility of using an IF for kernel versions >= 5.10 and applying the patch only to them.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-![virtualbox-510](https://user-images.githubusercontent.com/53131727/103305290-80150180-49e9-11eb-9195-49d29ce85b74.png)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107896
+base-commit: 86102ebe5ee8428478dfa7795f2a95a035546d53
