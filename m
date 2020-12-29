@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
-Date: Tue, 29 Dec 2020 00:49:34 +0000
-Message-ID: <107768.c751908469@nixpkgs.nixlore.dev>
-In-Reply-To: <107768@nixpkgs.nixlore.dev>
-References: <107768@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.shapely: broken on darwin?
+Date: Tue, 29 Dec 2020 00:52:43 +0000
+Message-ID: <107842.c751908998@nixpkgs.nixlore.dev>
+In-Reply-To: <107842@nixpkgs.nixlore.dev>
+References: <107842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751908469
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107842#issuecomment-751908998
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```
-> > 1. The zip contains weird directory names, which are probably not allowed on APFS:
-> > ```
-> 
-> 
-> They are allowed, but it will cause the sha to be different.
-
-Nevermind, I was probably thinking of HFS+. Disregard anything I say regarding macOS
+I think it's possible that the regression is related to how [our shapely patches](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/shapely/library-paths.patch) interact with https://github.com/NixOS/nixpkgs/pull/98541.
