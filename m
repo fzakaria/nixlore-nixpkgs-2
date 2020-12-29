@@ -1,27 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] transition from paperspace to gradient
-Date: Tue, 29 Dec 2020 16:32:56 +0000
-Message-ID: <103841.c752148409@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 16:44:07 +0000
+Message-ID: <103841.c752153101@nixpkgs.nixlore.dev>
 In-Reply-To: <103841@nixpkgs.nixlore.dev>
 References: <103841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841#issuecomment-752148409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841#issuecomment-752153101
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 103841` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages failed to build:
+  4 packages marked as broken and skipped:
 
-- google-music-scripts
 - python37Packages.dftfit
+- python38Packages.dftfit
+- python39Packages.google-music
+- sublime-music
+
+  11 packages failed to build:
+
+- apache-airflow (python37Packages.apache-airflow)
+- google-music-scripts
 - python37Packages.google-music
 - python37Packages.google-music-proto
 - python37Packages.hug
-- python38Packages.dftfit
 - python38Packages.google-music
 - python38Packages.google-music-proto
 - python38Packages.hug
@@ -29,12 +35,8 @@ Result of `nixpkgs-review pr 103841` run on x86_64-linux [1](https://github.com/
 - python39Packages.google-music-proto
 - python39Packages.hug
 
-  46 packages built:
+  41 packages built:
 
-- apache-airflow (python37Packages.apache-airflow)
-- esphome
-- flashfocus
-- platformio
 - python37Packages.apispec
 - python37Packages.dataclasses-json
 - python37Packages.flask-appbuilder
@@ -76,4 +78,3 @@ Result of `nixpkgs-review pr 103841` run on x86_64-linux [1](https://github.com/
 - python39Packages.marshmallow-sqlalchemy
 - python39Packages.marshmallow2
 - python39Packages.spinners
-- sublime-music
