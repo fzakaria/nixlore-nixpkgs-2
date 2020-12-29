@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: 1.26_fix -> 1.27
-Date: Tue, 29 Dec 2020 00:08:04 +0000
-Message-ID: <107816.merged.1609200484@nixpkgs.nixlore.dev>
-In-Reply-To: <107816@nixpkgs.nixlore.dev>
-References: <107816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrcp: 0.6.4 -> 0.7.0
+Date: Tue, 29 Dec 2020 00:10:06 +0000
+Message-ID: <107814.c751901807@nixpkgs.nixlore.dev>
+In-Reply-To: <107814@nixpkgs.nixlore.dev>
+References: <107814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107814#issuecomment-751901807
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efe9ac0e8e1af0e01fe5f78b4d7a59554abef855.
+Result of `nixpkgs-review pr 107814` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qrcp
