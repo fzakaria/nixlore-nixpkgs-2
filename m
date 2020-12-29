@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_haskellPackages.Agda:_Fix_build_for_ghc_8.10.2_?= =?utf-8?q?=E2=86=92_8.10.3_upgrade?=
-Date: Tue, 29 Dec 2020 01:56:21 +0000
-Message-ID: <107695.c751918691@nixpkgs.nixlore.dev>
-In-Reply-To: <107695@nixpkgs.nixlore.dev>
-References: <107695@nixpkgs.nixlore.dev>
+Subject: Re: yed: cannot build derivation "cannot find zipfile directory"
+Date: Tue, 29 Dec 2020 02:02:41 +0000
+Message-ID: <107756.c751919645@nixpkgs.nixlore.dev>
+In-Reply-To: <107756@nixpkgs.nixlore.dev>
+References: <107756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107695#issuecomment-751918691
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107756#issuecomment-751919645
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iblech You may already be aware, but this should get into `master` when https://github.com/NixOS/nixpkgs/pull/107593 is merged, and then that should make its way to the unstable channel a day or two after that.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/yed-package-installtion-difficulties-in-nixos/10723/1
