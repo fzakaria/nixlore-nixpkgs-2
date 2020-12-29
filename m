@@ -1,23 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis: build with TLS support
-Date: Tue, 29 Dec 2020 13:16:22 +0000
-Message-ID: <107860.rc549700821@nixpkgs.nixlore.dev>
-In-Reply-To: <107860.patch.17f33c9be14a@nixpkgs.nixlore.dev>
-References: <107860@nixpkgs.nixlore.dev> <107860.patch.17f33c9be14a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-balance-workspace: init at 1.8.3
+Date: Tue, 29 Dec 2020 13:19:17 +0000
+Message-ID: <107740.c752071916@nixpkgs.nixlore.dev>
+In-Reply-To: <107740@nixpkgs.nixlore.dev>
+References: <107740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107860#discussion_r549700821
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107740#issuecomment-752071916
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-> @@ -18,14 +20,17 @@ stdenv.mkDerivation rec {
->      ''}
->    '';
->  
-> -  buildInputs = [ lua pkgconfig ] ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) systemd;
-> +  buildInputs = [ lua pkgconfig ]
+@stigtsp wrote:
+> This PR also includes `pkgs/misc/fish-plugins/fish-abbreviation-tips.nix` is it intentional?
 
-Oh looks like `pkg-config`  in the wrong spot here. It belongs in `nativeBuildInputs`. Do you mind fixing that up while you're in here?
+It's not; woops!
+Removed and amended; please review again.
