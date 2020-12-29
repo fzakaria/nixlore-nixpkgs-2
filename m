@@ -1,21 +1,21 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.ceph: test bluestore and ceph-volume
-Date: Tue, 29 Dec 2020 01:11:16 +0000
-Message-ID: <107822.r559347036@nixpkgs.nixlore.dev>
-In-Reply-To: <107822@nixpkgs.nixlore.dev>
-References: <107822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.pdlib: init at 1.0.2
+Date: Tue, 29 Dec 2020 01:13:36 +0000
+Message-ID: <107855.c751912492@nixpkgs.nixlore.dev>
+In-Reply-To: <107855@nixpkgs.nixlore.dev>
+References: <107855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107822#pullrequestreview-559347036
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107855#issuecomment-751912492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  3 packages built:
 
-A thing we should probably think about is, if we want to add a ceph-volume test, which is basically just the single node test, but using ceph-volume in different ways. It all depends on how comprehensive we want to cover the ceph-volume tool honestly. Also a thing to be noted is that when using filestore, ceph-volume (at least before) required a journal partition to be defined.
-
-Reviewed-by: lejonet <lejonet@users.noreply.github.com>
+- php73Extensions.pdlib
+- phpExtensions.pdlib (php74Extensions.pdlib)
+- php80Extensions.pdlib
