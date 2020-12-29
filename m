@@ -1,17 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use attribute sets for configuration data where we have formatters available
-Date: Tue, 29 Dec 2020 14:41:26 +0000
-Message-ID: <107849.c752101640@nixpkgs.nixlore.dev>
-In-Reply-To: <107849@nixpkgs.nixlore.dev>
-References: <107849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: init at unstable-2020-12-28
+Date: Tue, 29 Dec 2020 14:42:34 +0000
+Message-ID: <107878.rc549729410@nixpkgs.nixlore.dev>
+In-Reply-To: <107878.patch.9a7a6d99fa91@nixpkgs.nixlore.dev>
+References: <107878@nixpkgs.nixlore.dev> <107878.patch.9a7a6d99fa91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107849#issuecomment-752101640
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107878#discussion_r549729410
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in favor of this at least for modules where it makes sense, i. e. a one to one mapping is feasible. The corresponding RFC hasn't been merged yet however although some modules are migrating/have already migrated: <https://github.com/NixOS/rfcs/pull/42>
+> diff --git a/pkgs/misc/emulators/duckstation/default.nix b/pkgs/misc/emulators/duckstation/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  buildInputs = [ SDL2 qtbase gtk3 pkgconfig ];
+> +
+> +  # GTK3 support: https://github.com/stenzek/duckstation/pull/1344
+> +  patches = [
+> +    (fetchpatch {
+> +      url =
+> +        "https://patch-diff.githubusercontent.com/raw/stenzek/duckstation/pull/1344.diff";
+> +      sha256 = "0jsdqj2nk1cnnwqfkndpv07zzmmb9jsaq4np17nby2kina0w2byj";
 
-Maybe merging the RFC and making an effort to migrate modules (as long as it [makes sense](https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md#backwards-compatibility-with-existing-modules)) is a good undertaking for 2021 :)
+This URL is stable
+
+```suggestion
+      url = "https://github.com/stenzek/duckstation/commit/f30addc70dc104e5dfcafd25e3e9ab6fd792a341.patch";
+      sha256 = "TODO";
+```
