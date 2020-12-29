@@ -1,19 +1,39 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shapely: fix build on darwin
-Date: Tue, 29 Dec 2020 11:22:27 +0000
-Message-ID: <107859.r559489381@nixpkgs.nixlore.dev>
-In-Reply-To: <107859@nixpkgs.nixlore.dev>
-References: <107859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wad: init at 0.4.6
+Date: Tue, 29 Dec 2020 11:24:32 +0000
+Message-ID: <107876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107859#pullrequestreview-559489381
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+WAD lets you analyze given URL(s) and detect technologies used by web
+application behind that URL, from the OS and web server level, to the
+programming platform and frameworks, as well as server- and client-side
+applications, tools and libraries.
 
-I confirm I was able to reproduce the bug in #107842 and that the commit in this PR fixes it
+https://github.com/CERN-CERT/WAD
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107876
+base-commit: d9020a98eb5c06fff005bc3b63cf934f285c2272
