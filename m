@@ -1,27 +1,15 @@
-From: "fishi0x01" <fishi0x01@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsh: init at 0.7.2
-Date: Tue, 29 Dec 2020 08:28:15 +0000
-Message-ID: <99565.rc549615014@nixpkgs.nixlore.dev>
-In-Reply-To: <99565.rc532104773@nixpkgs.nixlore.dev>
-References: <99565@nixpkgs.nixlore.dev> <99565.rc532104773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
+Date: Tue, 29 Dec 2020 12:13:17 +0000
+Message-ID: <99559.c752054609@nixpkgs.nixlore.dev>
+In-Reply-To: <99559@nixpkgs.nixlore.dev>
+References: <99559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99565#discussion_r549615014
-X-GitHub-Login: fishi0x01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#issuecomment-752054609
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vsh/default.nix b/pkgs/tools/misc/vsh/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  # vendor dir is already part of repository
-> +  vendorSha256 = null;
-> +
-> +  # make sure version gets set at compile time
-> +  buildPhase = ''
-> +    go install -ldflags "-X main.vshVersion=v${version}"
-> +  '';
-
-Got it. Fixed :+1:
+@ofborg eval
