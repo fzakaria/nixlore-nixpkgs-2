@@ -1,19 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_7.37_=E2=86=92_8.0?=
-Date: Tue, 29 Dec 2020 00:46:50 +0000
-Message-ID: <107854.c751908054@nixpkgs.nixlore.dev>
-In-Reply-To: <107854@nixpkgs.nixlore.dev>
-References: <107854@nixpkgs.nixlore.dev>
+Subject: Re: bash-completion: can't be unpacked/built on macOS because of filenames
+Date: Tue, 29 Dec 2020 00:49:34 +0000
+Message-ID: <107768.c751908469@nixpkgs.nixlore.dev>
+In-Reply-To: <107768@nixpkgs.nixlore.dev>
+References: <107768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107854#issuecomment-751908054
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-751908469
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > ```
+> > 1. The zip contains weird directory names, which are probably not allowed on APFS:
+> > ```
+> 
+> 
+> They are allowed, but it will cause the sha to be different.
 
-  1 package built:
-
-- gpxsee
+Nevermind, I was probably thinking of HFS+. Disregard anything I say regarding macOS
