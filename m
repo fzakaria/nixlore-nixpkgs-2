@@ -1,33 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ufonormalizer: 0.5.2 -> 0.5.3
-Date: Tue, 29 Dec 2020 12:02:06 +0000
-Message-ID: <107879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules-closure.sh: rewrite to use modinfo
+Date: Tue, 29 Dec 2020 12:02:07 +0000
+Message-ID: <107871.c752051599@nixpkgs.nixlore.dev>
+In-Reply-To: <107871@nixpkgs.nixlore.dev>
+References: <107871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107879
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107871#issuecomment-752051599
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Fixes version reporting](https://github.com/unified-font-object/ufoNormalizer/compare/0.5.2...0.5.3), no functional changes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/107879
-base-commit: ef7116f203e663b20b3e908c60dd691f68f8f089
+Side remark: I would have *much* preferred to write this is a proper language (vs bash). It would be quite nice to settle on a language for nontrivial builders in `nixpkgs`..
