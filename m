@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impl: unstable-2020-11-19 -> 1.0.0
-Date: Tue, 29 Dec 2020 18:51:48 +0000
-Message-ID: <107873.merged.1609267908@nixpkgs.nixlore.dev>
-In-Reply-To: <107873@nixpkgs.nixlore.dev>
-References: <107873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-smokeping-prober: init at 0.3.1 from git
+Date: Tue, 29 Dec 2020 18:54:31 +0000
+Message-ID: <107891.rc549812232@nixpkgs.nixlore.dev>
+In-Reply-To: <107891.patch.2c329d795442@nixpkgs.nixlore.dev>
+References: <107891@nixpkgs.nixlore.dev> <107891.patch.2c329d795442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107873
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107891#discussion_r549812232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15614fbe39bb91ac2437f3afec02993ed0a4c867.
+> diff --git a/pkgs/servers/monitoring/prometheus/smokeping-prober.nix b/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      Version = baseVersion;
+> +      Revision = commit;
+> +      Branch = commit;
+> +      BuildUser = "nix";
+> +    };
+> +    varFlags = lib.concatStringsSep " " (lib.mapAttrsToList (name: value: "-X github.com/prometheus/common/version.${name}=${value}") setVars);
+> +  in [
+> +    "-ldflags=${varFlags}"
+
+Please add -s -w to ldflags.
