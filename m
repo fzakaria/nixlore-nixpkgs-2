@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineapple: init at 1174
-Date: Mon, 28 Dec 2020 03:11:12 +0000
-Message-ID: <99656.c751558774@nixpkgs.nixlore.dev>
-In-Reply-To: <99656@nixpkgs.nixlore.dev>
-References: <99656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsh: init at 0.7.2
+Date: Tue, 29 Dec 2020 08:28:15 +0000
+Message-ID: <99565.rc549615014@nixpkgs.nixlore.dev>
+In-Reply-To: <99565.rc532104773@nixpkgs.nixlore.dev>
+References: <99565@nixpkgs.nixlore.dev> <99565.rc532104773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-751558774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99565#discussion_r549615014
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/vsh/default.nix b/pkgs/tools/misc/vsh/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  # vendor dir is already part of repository
+> +  vendorSha256 = null;
+> +
+> +  # make sure version gets set at compile time
+> +  buildPhase = ''
+> +    go install -ldflags "-X main.vshVersion=v${version}"
+> +  '';
 
-  1 package built:
-
-- pineapple
+Got it. Fixed :+1:
