@@ -1,37 +1,47 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python39Packages.fixtures: mark as broken
-Date: Tue, 29 Dec 2020 20:51:14 +0000
-Message-ID: <107903.patch.d9dd5d7310da@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python39Packages.imageio-ffmpeg: fix for python3.9
+Date: Tue, 29 Dec 2020 20:51:15 +0000
+Message-ID: <107903.patch.76a7064097dd@nixpkgs.nixlore.dev>
 In-Reply-To: <107903@nixpkgs.nixlore.dev>
 References: <107903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/d9dd5d7310daa6dde6317ecc56ae5755cc38b8d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/76a7064097dd9a3a339dcc1504d6d1f9fb37e8ad
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fixtures/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/imageio-ffmpeg/default.nix            | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
-index 3042acbbe848..9f1549e98f9f 100644
---- a/pkgs/development/python-modules/fixtures/default.nix
-+++ b/pkgs/development/python-modules/fixtures/default.nix
-@@ -5,6 +5,7 @@
- , testtools
- , mock
- , python
-+, isPy39
+diff --git a/pkgs/development/python-modules/imageio-ffmpeg/default.nix b/pkgs/development/python-modules/imageio-ffmpeg/default.nix
+index d9991ee7845f..db59ba70bb26 100644
+--- a/pkgs/development/python-modules/imageio-ffmpeg/default.nix
++++ b/pkgs/development/python-modules/imageio-ffmpeg/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , isPy3k
  }:
  
- buildPythonPackage rec {
-@@ -26,5 +27,6 @@ buildPythonPackage rec {
-     description = "Reusable state for writing clean tests and more";
-     homepage = "https://pypi.python.org/pypi/fixtures";
-     license = lib.licenses.asl20;
-+    broken = isPy39; # see https://github.com/testing-cabal/fixtures/issues/44
+@@ -9,9 +10,15 @@ buildPythonPackage rec {
+   version = "0.4.2";
+ 
+   src = fetchPypi {
+-    sha256 = "13b05b17a941a9f4a90b16910b1ffac159448cff051a153da8ba4b4343ffa195";
+     inherit pname version;
++    sha256 = "13b05b17a941a9f4a90b16910b1ffac159448cff051a153da8ba4b4343ffa195";
    };
- }
++  patches = [ (fetchpatch {
++    # Fixes compatibility with python3.9
++    # Should be included in the next release after 0.4.2
++    url = "https://github.com/imageio/imageio-ffmpeg/pull/43/commits/b90c39fe3d29418d67d953588ed9fdf4d848f811.patch";
++    sha256 = "0d9kf4w6ldwag3s2dr9zjin6wrj66fnl4fn8379ci4q4qfsqgx3f";
++  })];
+ 
+   disabled = !isPy3k;
+ 
