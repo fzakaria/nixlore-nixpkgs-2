@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add remote_write config
-Date: Tue, 29 Dec 2020 15:10:45 +0000
-Message-ID: <107398.closed.1609254645@nixpkgs.nixlore.dev>
-In-Reply-To: <107398@nixpkgs.nixlore.dev>
-References: <107398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmwareLinuxNonfree: 2020-11-18 -> 2020-12-18
+Date: Tue, 29 Dec 2020 17:02:02 +0000
+Message-ID: <107165.c752161158@nixpkgs.nixlore.dev>
+In-Reply-To: <107165@nixpkgs.nixlore.dev>
+References: <107165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107398
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107165#issuecomment-752161158
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NeQuissimus, would you please consider merging this?
