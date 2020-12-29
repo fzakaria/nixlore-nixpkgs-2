@@ -1,33 +1,40 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hub: Add test, git reference
-Date: Tue, 29 Dec 2020 16:15:08 +0000
-Message-ID: <107887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hub: Replace git references
+Date: Tue, 29 Dec 2020 16:15:09 +0000
+Message-ID: <107887.patch.fbe4e5e5d5e0@nixpkgs.nixlore.dev>
+In-Reply-To: <107887@nixpkgs.nixlore.dev>
+References: <107887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107887/commits/fbe4e5e5d5e06b7c9f054a6c3765f88328fa9568
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added test, found an issue with git not being available.
-This is due to `hub` assuming git exists in the environment.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Hub fetches git from the environment by default.
+This can lead to hub installations without git available, which makes little sense.
+The change replaces the references with fully-qualified calls to git
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107887
-base-commit: 75513fb361477a5289a78e1a5c64a0ea13a7b535
+ .../version-management/git-and-tools/hub/default.nix          | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index be8136427971..1fc729783d02 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, groff, installShellFiles, util-linux }:
++{ stdenv, buildGoPackage, fetchFromGitHub, git, groff, installShellFiles, util-linux }:
+ 
+ buildGoPackage rec {
+   pname = "hub";
+@@ -20,6 +20,8 @@ buildGoPackage rec {
+ 
+   postPatch = ''
+     patchShebangs .
++    substituteInPlace git/git.go --replace "cmd.New(\"git\")" "cmd.New(\"${git}/bin/git\")"
++    substituteInPlace commands/args.go --replace "Executable:  \"git\"" "Executable:  \"${git}/bin/git\""
+   '';
+ 
+   postInstall = ''
