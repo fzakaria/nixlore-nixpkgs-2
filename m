@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicacy: 2.3.0 -> 2.7.2
-Date: Tue, 29 Dec 2020 00:23:11 +0000
-Message-ID: <107767.r559340559@nixpkgs.nixlore.dev>
-In-Reply-To: <107767@nixpkgs.nixlore.dev>
-References: <107767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul: use settings from consul.io unit
+Date: Tue, 29 Dec 2020 00:24:50 +0000
+Message-ID: <107853.c751904240@nixpkgs.nixlore.dev>
+In-Reply-To: <107853@nixpkgs.nixlore.dev>
+References: <107853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107767#pullrequestreview-559340559
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107853#issuecomment-751904240
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kind of small, but
-To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
-```
-<pkg-name>: <subject-line>
-```
-for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
-
-in your case, the commit message should be:
-```
-duplicacy: 2.3.0 -> 2.7.2
-```
-missing `:`, and should be lower case
-
-otherwise, LGTM
+Interesting, tests are failing but I can't get them to pass on master either.
