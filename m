@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libquotient: 0.6.2 -> 0.6.3
-Date: Tue, 29 Dec 2020 22:33:31 +0000
-Message-ID: <107919.c752264380@nixpkgs.nixlore.dev>
-In-Reply-To: <107919@nixpkgs.nixlore.dev>
-References: <107919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xkb-switch-i3: init at 1.8.1
+Date: Tue, 29 Dec 2020 22:37:57 +0000
+Message-ID: <107579.merged.1609281477@nixpkgs.nixlore.dev>
+In-Reply-To: <107579@nixpkgs.nixlore.dev>
+References: <107579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107919#issuecomment-752264380
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107579
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build neochat quaternion
+Merged into master as cf080616dcb415eb0f52c94bf1adc4723dac73c7.
