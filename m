@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package statping
-Date: Mon, 28 Dec 2020 17:48:24 +0000
-Message-ID: <95253.closed.1609177704@nixpkgs.nixlore.dev>
-In-Reply-To: <95253@nixpkgs.nixlore.dev>
-References: <95253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Enable --with-termlib
+Date: Tue, 29 Dec 2020 01:59:16 +0000
+Message-ID: <95141.c751919073@nixpkgs.nixlore.dev>
+In-Reply-To: <95141@nixpkgs.nixlore.dev>
+References: <95141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95253
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95141#issuecomment-751919073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval
