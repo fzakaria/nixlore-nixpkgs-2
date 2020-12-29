@@ -1,31 +1,50 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amfora: 1.6.0 -> 1.7.2
-Date: Tue, 29 Dec 2020 14:22:55 +0000
-Message-ID: <107884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amfora: 1.6.0 -> 1.7.2
+Date: Tue, 29 Dec 2020 14:22:56 +0000
+Message-ID: <107884.patch.7ff002dc9f73@nixpkgs.nixlore.dev>
+In-Reply-To: <107884@nixpkgs.nixlore.dev>
+References: <107884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107884/commits/7ff002dc9f73c62d5fa0d05b9bbe4a349609d9f5
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107884
-base-commit: 97c0e5d8a887eddb5bc3d7c834c8aa2367d6b2d7
+ pkgs/applications/networking/browsers/amfora/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/amfora/default.nix b/pkgs/applications/networking/browsers/amfora/default.nix
+index 925cc1a4f912..e309f9a35626 100644
+--- a/pkgs/applications/networking/browsers/amfora/default.nix
++++ b/pkgs/applications/networking/browsers/amfora/default.nix
+@@ -2,24 +2,22 @@
+ 
+ buildGoModule rec {
+   pname = "amfora";
+-  version = "1.6.0";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "makeworld-the-better-one";
+     repo = "amfora";
+     rev = "v${version}";
+-    sha256 = "1f5r12hmdgj26p4ss5pcpfcvqlcn19fr9xvvvk2izckcr48p4fy7";
++    sha256 = "KAOIx401G/kB/TclhidOnUja1P+mLo/mUwAqGJfVfyg=";
+   };
+ 
+-  vendorSha256 = "0mkk7xxfxxp1w9890mkmag11mzxhy2zmh8v1macpyp1zmzgs21f8";
++  vendorSha256 = "rOEM7iEkm42g8yJxY7qdTCSbkPMDHqlAsK7/ud8IDLY=";
+ 
+   postInstall = ''
+     sed -i "s:amfora:$out/bin/amfora:" amfora.desktop
+     install -Dm644 amfora.desktop -t $out/share/applications
+   '';
+ 
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "A fancy terminal browser for the Gemini protocol";
+     homepage = "https://github.com/makeworld-the-better-one/amfora";
