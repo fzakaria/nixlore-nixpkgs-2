@@ -1,80 +1,96 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] ocamlPackages.pcap-format: init at 0.5.2
-Date: Tue, 29 Dec 2020 22:52:03 +0000
-Message-ID: <107922.patch.9e3040ef413f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ocamlPackages.arp: init at 2.3.1
+Date: Tue, 29 Dec 2020 22:52:04 +0000
+Message-ID: <107922.patch.fa3da94dd59e@nixpkgs.nixlore.dev>
 In-Reply-To: <107922@nixpkgs.nixlore.dev>
 References: <107922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/9e3040ef413fae384d610c79ff58a85cf1596770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/fa3da94dd59efd49d1432a1790b145846761ad2c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/pcap-format/default.nix     | 41 +++++++++++++++++++
+ .../development/ocaml-modules/arp/default.nix | 57 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/pcap-format/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/arp/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/pcap-format/default.nix b/pkgs/development/ocaml-modules/pcap-format/default.nix
+diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
 new file mode 100644
-index 000000000000..f8bb6f4f6b2d
+index 000000000000..518f1c9f4245
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/pcap-format/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/ocaml-modules/arp/default.nix
+@@ -0,0 +1,57 @@
 +{ lib, buildDunePackage, fetchurl
-+, ppx_cstruct, ppx_tools
-+, cstruct, ounit, mmap
++, cstruct, ipaddr, macaddr, logs, lwt, duration
++, mirage-time, mirage-protocols, mirage-profile
++, alcotest, ethernet, fmt, mirage-vnetif, mirage-random
++, mirage-random-test, mirage-clock-unix, mirage-time-unix
++, bisect_ppx
 +}:
 +
 +buildDunePackage rec {
-+  pname = "pcap-format";
-+  version = "0.5.2";
++  pname = "arp";
++  version = "2.3.1";
 +
-+  minimumOCamlVersion = "4.03";
++  minimumOCamlVersion = "4.06";
 +
-+  # due to cstruct
 +  useDune2 = true;
 +
 +  src = fetchurl {
-+    url = "https://github.com/mirage/ocaml-pcap/releases/download/${version}/${pname}-${version}.tbz";
-+    sha256 = "14c5rpgglyz41jic0fg0xa22d2w1syb86kva22y9fi7aqj9vm31f";
++    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
++    sha256 = "1nzm3fbkvz702g8f60fs49736lpffwchy64i1l1raxm9b4lmdk3p";
 +  };
 +
 +  nativeBuildInputs = [
-+    ppx_tools
-+    ppx_cstruct
++    bisect_ppx
 +  ];
 +
 +  propagatedBuildInputs = [
 +    cstruct
++    ipaddr
++    macaddr
++    logs
++    mirage-time
++    mirage-protocols
++    lwt
++    duration
++    mirage-profile
 +  ];
 +
 +  doCheck = true;
 +  checkInputs = [
-+    ounit
-+    mmap
++    alcotest
++    mirage-profile
++    mirage-random
++    mirage-random-test
++    mirage-vnetif
++    mirage-clock-unix
++    mirage-random
++    mirage-time-unix
++    ethernet
 +  ];
 +
 +  meta = with lib; {
-+    description = "Decode and encode PCAP (packet capture) files";
-+    homepage = "https://mirage.github.io/ocaml-pcap";
++    description = "Address Resolution Protocol purely in OCaml";
 +    license = licenses.isc;
++    homepage = "https://github.com/mirage/arp";
 +    maintainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 52afcd002b3e..db0187f44f99 100644
+index db0187f44f99..e82e425bc48b 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -796,6 +796,8 @@ let
+@@ -34,6 +34,8 @@ let
  
-     parse-argv = callPackage ../development/ocaml-modules/parse-argv { };
+     apron = callPackage ../development/ocaml-modules/apron { };
  
-+    pcap-format = callPackage ../development/ocaml-modules/pcap-format { };
++    arp = callPackage ../development/ocaml-modules/arp { };
 +
-     pgsolver = callPackage ../development/ocaml-modules/pgsolver { };
+     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
  
-     phylogenetics = callPackage ../development/ocaml-modules/phylogenetics { };
+     astring = callPackage ../development/ocaml-modules/astring { };
