@@ -1,28 +1,33 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-completion: fix build on darwin (#107768)
-Date: Tue, 29 Dec 2020 17:34:02 +0000
-Message-ID: <107813.c752175600@nixpkgs.nixlore.dev>
-In-Reply-To: <107813@nixpkgs.nixlore.dev>
-References: <107813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdot: fix tests
+Date: Tue, 29 Dec 2020 17:34:38 +0000
+Message-ID: <107872.c752175866@nixpkgs.nixlore.dev>
+In-Reply-To: <107872@nixpkgs.nixlore.dev>
+References: <107872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107813#issuecomment-752175600
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107872#issuecomment-752175866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the files which caused issues were part of the testing framework.. do we still have tests?
+Result of `nixpkgs-review pr 107872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-They are there, probably mangled on OSX. I don't think the current derivation executes any of the tests.
-The derivation mentions:
+  3 packages built:
 
+- python37Packages.xdot
+- xdot (python38Packages.xdot)
+- python39Packages.xdot
+
+Please add ``doCheck = false;`` and a pythonImportsCheck.
 ```
-  # tests are super flaky unfortunately, and regularily break.
-  # let's disable them for now.
-  doCheck = false;
-  ```
+python37Packages.xdot.log
+181:Ran 0 tests in 0.000s
 
-> why does this cause so many rebuilds...
+xdot.log
+181:Ran 0 tests in 0.000s
 
-Because all these packages depend on bash-completions, presumably because they ship their own. That's why it's targeted at staging rather than master
+python39Packages.xdot.log
+181:Ran 0 tests in 0.000s
+```
