@@ -1,20 +1,31 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: init at unstable-2020-12-28
-Date: Tue, 29 Dec 2020 13:33:09 +0000
-Message-ID: <107878.c752076108@nixpkgs.nixlore.dev>
-In-Reply-To: <107878@nixpkgs.nixlore.dev>
-References: <107878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amazon-ecs-cli: 1.20.0 -> 1.21.0
+Date: Tue, 29 Dec 2020 13:35:02 +0000
+Message-ID: <107883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107878#issuecomment-752076108
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107883
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You might consider opening an issue upstream to replace `gtk2` because it isn't supported anymore.
+###### Motivation for this change
 
-It seems the UI is written in Qt, they use GTK2 only for the native file-selector dialog. 🤷
+###### Things done
 
-We might be able to patch that out and use Qt file-selector dialog instead, but I am unsure this will be accepted by upstream.
-However, I don't think this should be a blocker of letting this PR in ATM.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107883
+base-commit: 317215b8860da01fa74f30edad715e3d0a5ed56f
