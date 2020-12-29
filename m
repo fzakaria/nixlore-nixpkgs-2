@@ -1,29 +1,35 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microplane: init at 0.0.25
-Date: Tue, 29 Dec 2020 05:35:37 +0000
-Message-ID: <107861.rc549574462@nixpkgs.nixlore.dev>
-In-Reply-To: <107861.rc549565953@nixpkgs.nixlore.dev>
-References: <107861@nixpkgs.nixlore.dev> <107861.rc549565953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usbguard: fix ambiguous GPL license indicator
+Date: Tue, 29 Dec 2020 06:02:06 +0000
+Message-ID: <107865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107861#discussion_r549574462
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107865
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/microplane/default.nix b/pkgs/tools/misc/microplane/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  goDeps = ./deps.nix;
-> +
-> +  buildFlagsArray = ''
-> +    -ldflags="-s -w -X main.version=v${version}"
-> +  '';
-> +
-> +  postInstall = ''
-> +    mv $out/bin/microplane $out/bin/mp
+###### Motivation for this change
 
-Sounds good to me :+1: 
+Precisely specify which GPL versions are applicable.
 
-I was trying to stay close to upstream, and all of their documentation and blog articles I've seen refer to the binary as `mp`, so that's something to take in to account, but I think giving it its full name `microplane` won't be confusing. It will also prevent any unnecessary name conflicts too.
+See also https://github.com/NixOS/nixpkgs/pull/107417
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107865
+base-commit: 23adfcf87dc8d7863335ab181f1b44409205f0a2
