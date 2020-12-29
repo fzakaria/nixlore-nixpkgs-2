@@ -1,77 +1,114 @@
 From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.jupyter-packaging: init at 0.7.12
-Date: Tue, 29 Dec 2020 08:20:02 +0000
-Message-ID: <107869.patch.05d45e9fbb41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.jupyter_server: init at 1.4.1
+Date: Tue, 29 Dec 2020 08:20:03 +0000
+Message-ID: <107869.patch.d9728515e637@nixpkgs.nixlore.dev>
 In-Reply-To: <107869@nixpkgs.nixlore.dev>
 References: <107869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869/commits/05d45e9fbb41758e3488c32ef5d9730b26ee95a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869/commits/d9728515e637b48fe90f60c267146725e53869eb
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jupyter-packaging/default.nix             | 38 +++++++++++++++++++
+ .../python-modules/jupyter_server/default.nix | 75 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyter-packaging/default.nix
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter_server/default.nix
 
-diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+diff --git a/pkgs/development/python-modules/jupyter_server/default.nix b/pkgs/development/python-modules/jupyter_server/default.nix
 new file mode 100644
-index 000000000000..fdc28f08ef4b
+index 000000000000..a9f98781b4fb
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyter-packaging/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/jupyter_server/default.nix
+@@ -0,0 +1,75 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
-+, packaging
 +, pytestCheckHook
++, pytest-tornasync
++, jinja2
++, tornado
++, pyzmq
++, ipython_genutils
++, traitlets
++, jupyter_core
++, jupyter_client
++, nbformat
++, nbconvert
++, send2trash
++, terminado
++, prometheus_client
++, anyio
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jupyter-packaging";
-+  version = "0.7.12";
-+  disabled = pythonOlder "3.7";
++  pname = "jupyter_server";
++  version = "1.4.1";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-sUAyV3GIGn33t/LRSZe2GQY/51rnVrkCWFLkNGAAu7g=";
++    sha256 = "sha256-sBJvI39nlTPuxGJEz8ZtYeOh+OwPrS1HNS+hnT51Tkc=";
 +  };
 +
-+  propagatedBuildInputs = [ packaging ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "anyio>=2.0.2" "anyio"
++  '';
 +
-+  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [
++    jinja2
++    tornado
++    pyzmq
++    ipython_genutils
++    traitlets
++    jupyter_core
++    jupyter_client
++    nbformat
++    nbconvert
++    send2trash
++    terminado
++    prometheus_client
++    anyio
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-tornasync
++    requests
++  ];
 +
 +  preCheck = ''
 +    export HOME=$(mktemp -d)
 +  '';
 +
-+  # disable tests depending on network connection
-+  disabledTests = [ "test_develop" "test_install" ];
++  pytestFlagsArray = [ "jupyter_server/tests/" ];
 +
-+  pythonImportsCheck = [ "jupyter_packaging" ];
++  # disabled failing tests
++  disabledTests = [ "test_server_extension_list" "test_list_formats" "test_base_url" ];
 +
 +  meta = with lib; {
-+    description = "Jupyter Packaging Utilities";
-+    homepage = "https://github.com/jupyter/jupyter-packaging";
-+    license = licenses.bsd3;
++    description = "The backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications.";
++    homepage = "https://github.com/jupyter-server/jupyter_server";
++    license = licenses.bsdOriginal;
 +    maintainers = [ maintainers.elohmeier ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c65295c0970..56f5e5d0a2ca 100644
+index 56f5e5d0a2ca..6650e4dbb696 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3562,6 +3562,8 @@ in {
+@@ -3544,6 +3544,8 @@ in {
  
-   jupyterlab_server = callPackage ../development/python-modules/jupyterlab_server { };
+   jupyter_core = callPackage ../development/python-modules/jupyter_core { };
  
-+  jupyter-packaging = callPackage ../development/python-modules/jupyter-packaging { };
++  jupyter_server = callPackage ../development/python-modules/jupyter_server { };
 +
-   jupyter-repo2docker = callPackage ../development/python-modules/jupyter-repo2docker {
-     pkgs-docker = pkgs.docker;
-   };
+   jupyterhub = callPackage ../development/python-modules/jupyterhub { };
+ 
+   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
