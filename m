@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.paperspace: mark as broken
-Date: Tue, 29 Dec 2020 14:25:13 +0000
-Message-ID: <107866.closed.1609251913@nixpkgs.nixlore.dev>
-In-Reply-To: <107866@nixpkgs.nixlore.dev>
-References: <107866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Tue, 29 Dec 2020 14:30:56 +0000
+Message-ID: <107831.rc549725309@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.rc549683001@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.rc549683001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549725309
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,88 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +
+
+Gone.
