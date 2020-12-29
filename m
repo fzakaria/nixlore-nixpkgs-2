@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matterbridge: 1.18.0 -> 1.18.2
-Date: Tue, 29 Dec 2020 03:28:06 +0000
-Message-ID: <97199.closed.1609212486@nixpkgs.nixlore.dev>
-In-Reply-To: <97199@nixpkgs.nixlore.dev>
-References: <97199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterircd: 0.19.4 -> 0.20.0
+Date: Tue, 29 Dec 2020 03:28:33 +0000
+Message-ID: <97200.c751933518@nixpkgs.nixlore.dev>
+In-Reply-To: <97200@nixpkgs.nixlore.dev>
+References: <97200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97200#issuecomment-751933518
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
