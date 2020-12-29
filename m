@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki-bin: 2.1.36 -> 2.1.38
-Date: Tue, 29 Dec 2020 16:49:09 +0000
-Message-ID: <107867.c752155234@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 16:49:15 +0000
+Message-ID: <107867.c752155281@nixpkgs.nixlore.dev>
 In-Reply-To: <107867@nixpkgs.nixlore.dev>
 References: <107867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107867#issuecomment-752155234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107867#issuecomment-752155281
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 107867` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
