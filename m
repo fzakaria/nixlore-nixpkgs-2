@@ -1,35 +1,31 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc10: use gcc 9 patch of mcfgthread.patch to fix MinGW build
-Date: Tue, 29 Dec 2020 22:24:32 +0000
-Message-ID: <107918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc10: use gcc 9 patch of mcfgthread.patch to fix MinGW build
+Date: Tue, 29 Dec 2020 22:24:33 +0000
+Message-ID: <107918.patch.2abc80bbc0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <107918@nixpkgs.nixlore.dev>
+References: <107918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107918/commits/2abc80bbc0a1a8a6c8dddff1966ad529b94b6cac
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #107886.
-
-@Ericson2314 The patch files are no longer available from https://github.com/lhmouse/MINGW-packages. The GCC 9 patch applies fine for GCC 10, but should we keep trying to maintain this in the future?
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@Ericson2314 @Synthetica9
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107918
-base-commit: ba4b4aea566ee8783f9196a6b6cefe64cb9ec491
+ pkgs/development/compilers/gcc/10/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index 4f05cd3144cd..63b9375cd726 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -62,7 +62,7 @@ let majorVersion = "10";
+       ++ optional langFortran ../gfortran-driving.patch
+       ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
+       ++ optional (!crossStageStatic && targetPlatform.isMinGW) (fetchpatch {
+-        url = "https://raw.githubusercontent.com/lhmouse/MINGW-packages/${import ../common/mfcgthreads-patches-repo.nix}/mingw-w64-gcc-git/9000-gcc-${majorVersion}-branch-Added-mcf-thread-model-support-from-mcfgthread.patch";
++        url = "https://raw.githubusercontent.com/lhmouse/MINGW-packages/${import ../common/mfcgthreads-patches-repo.nix}/mingw-w64-gcc-git/9000-gcc-9-branch-Added-mcf-thread-model-support-from-mcfgthread.patch";
+         sha256 = "1in5kvcknlpi9z1vvjw6jfmwy8k12zvbqlqfnq84qpm99r0rh00a";
+       });
+ 
