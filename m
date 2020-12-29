@@ -1,24 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.wordcloud: 1.6.0 -> 1.8.1
-Date: Tue, 29 Dec 2020 21:41:41 +0000
-Message-ID: <107906.rc549859498@nixpkgs.nixlore.dev>
-In-Reply-To: <107906.patch.5d84589c3d74@nixpkgs.nixlore.dev>
-References: <107906@nixpkgs.nixlore.dev> <107906.patch.5d84589c3d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aiodnsbrute: init at 0.3.2
+Date: Tue, 29 Dec 2020 21:48:35 +0000
+Message-ID: <107912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107906#discussion_r549859498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107912
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wordcloud/default.nix b/pkgs/development/python-modules/wordcloud/default.nix
-> @@ -3,30 +3,38 @@
->  , mock
->  , numpy
->  , pillow
-> +, cython
->  , pytest
+###### Motivation for this change
+A Python 3.5+ tool that uses asyncio to brute force domain names asynchronously.
 
-```suggestion
-```
+https://github.com/blark/aiodnsbrute
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107912
+base-commit: ba4b4aea566ee8783f9196a6b6cefe64cb9ec491
