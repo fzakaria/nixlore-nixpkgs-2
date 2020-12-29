@@ -1,33 +1,42 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ufonormalizer: 0.5.2 -> 0.5.3
-Date: Tue, 29 Dec 2020 15:32:31 +0000
-Message-ID: <107879.r559583817@nixpkgs.nixlore.dev>
-In-Reply-To: <107879@nixpkgs.nixlore.dev>
-References: <107879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: unbreak
+Date: Tue, 29 Dec 2020 15:33:00 +0000
+Message-ID: <107864.c752124002@nixpkgs.nixlore.dev>
+In-Reply-To: <107864@nixpkgs.nixlore.dev>
+References: <107864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107879#pullrequestreview-559583817
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107864#issuecomment-752124002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  24 packages built:
 
-Result of nixpkgs-review pr 107879 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-
-- noto-fonts-emoji
-- python37Packages.afdko
-- python37Packages.nototools
-- python37Packages.ufonormalizer
-- python38Packages.afdko
-- python38Packages.nototools
-- python38Packages.ufonormalizer
-- python39Packages.afdko
-- python39Packages.nototools
-- python39Packages.ufonormalizer
-- twitter-color-emoji
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python37Packages.dcmstack
+- python37Packages.dicom2nifti
+- python37Packages.dipy
+- python37Packages.heudiconv
+- python37Packages.nibabel
+- python37Packages.nilearn
+- python37Packages.nipy
+- python37Packages.nipype
+- python37Packages.nitime
+- python37Packages.pybids
+- python37Packages.pydicom
+- python38Packages.dicom2nifti
+- python38Packages.dipy
+- python38Packages.nibabel
+- python38Packages.nilearn
+- python38Packages.nipy
+- python38Packages.nipype
+- python38Packages.pybids
+- python38Packages.pydicom
+- python39Packages.dicom2nifti
+- python39Packages.dipy
+- python39Packages.nibabel
+- python39Packages.nipy
+- python39Packages.pydicom
