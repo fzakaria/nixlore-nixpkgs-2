@@ -1,41 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.qutip: init at 4.5.2
-Date: Mon, 28 Dec 2020 21:02:11 +0000
-Message-ID: <103412.c751863135@nixpkgs.nixlore.dev>
-In-Reply-To: <103412@nixpkgs.nixlore.dev>
-References: <103412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] copilot-cli: init at 0.6.0
+Date: Tue, 29 Dec 2020 03:38:15 +0000
+Message-ID: <103255.rc549556480@nixpkgs.nixlore.dev>
+In-Reply-To: <103255.rc525623169@nixpkgs.nixlore.dev>
+References: <103255@nixpkgs.nixlore.dev> <103255.rc525623169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103412#issuecomment-751863135
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103255#discussion_r549556480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to allow tests:
-```
-diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
-index 14a13683272..b8a104d8cc7 100644
---- a/pkgs/development/python-modules/qutip/default.nix
-+++ b/pkgs/development/python-modules/qutip/default.nix
-@@ -43,17 +43,14 @@ buildPythonPackage rec {
+> diff --git a/pkgs/tools/admin/copilot-cli/default.nix b/pkgs/tools/admin/copilot-cli/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    sha256 = "1r84sim4fy58sdkpi47a8k7zx9ybxi84bdsa0kdb60ir4dig2ga6";
+> +  };
+> +
+> +  vendorSha256 = "1px4z747bnv1igxq6y4hvnfnn9y3r6hnb0q2sfk21mg8w0aj249c";
+> +
+> +  buildPhase = ''
+> +    make VERSION=${src.rev} compile-local
+> +  '';
 
-   enableParallelBuilding = true;
-
--  buildPhase = ''
--  ${python.interpreter} setup.py --with-openmp bdist_wheel
--  '';
--
--  doCheck = false;
-+  setupPyBuildFlags = "--with-openmp";
-
-   checkInputs = [ hypothesis ];
-
-   checkPhase = ''
-     runHook preCheck
-     pushd dist
-+    HOME=$TMPDIR
-     ${python.interpreter} -c 'import qutip.testing as qt; qt.run()'
-     popd
-     runHook postCheck
+Please use preBuild to keep 
+```suggestion
+buildFlagsArray = [ "-ldflags=-s -w -X github.com/aws/copilot-cli/internal/pkg/version.Version=${version} -X github.com/aws/copilot-cli/internal/pkg/cli.binaryS3BucketPath=https://ecs-cli-v2-release.s3.amazonaws.com" ];
 ```
