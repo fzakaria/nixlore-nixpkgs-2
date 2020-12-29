@@ -1,26 +1,29 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Mon, 28 Dec 2020 16:13:15 +0000
-Message-ID: <89793.c751768575@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] relpipe: init at 0.17.1
+Date: Tue, 29 Dec 2020 03:00:44 +0000
+Message-ID: <89787.rc549550710@nixpkgs.nixlore.dev>
+In-Reply-To: <89787.patch.bbb1f4ac2f34@nixpkgs.nixlore.dev>
+References: <89787@nixpkgs.nixlore.dev> <89787.patch.bbb1f4ac2f34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-751768575
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89787#discussion_r549550710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for working on this!
+> diff --git a/pkgs/tools/text/relpipe/default.nix b/pkgs/tools/text/relpipe/default.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +      src = fetchhg {
+> +        url = "https://hg.globalcode.info/relpipe/relpipe-${pname}.cpp";
+> +        rev = "v${version}";
+> +        sha256 = hash;
+> +      };
+> +
+> +      buildInputs = deps;
+> +      nativeBuildInputs = [ cmake pkgconfig installShellFiles ];
 
-I noticed two small issues building my system with 4008fd38417:
-- `python-prctl` fails on `test_mpx` even with #106875 cherry-picked:
-  It looks like mpx support should have been removed in GCC 9.1, so it's strange we're now only seeing this issue with GCC 10: https://www.phoronix.com/scan.php?page=news_item&px=MPX-Removed-From-GCC9
-- `ccls` fails to build since `llvmPackages_8.llvm` fails to build:
-  [ccls-failure.log](https://github.com/NixOS/nixpkgs/files/5747981/ccls-failure.log)
-
-
-I noticed that stripping was re-enabled on wine, so I will also confirm if binutils 2.34 fixes the original issue.
-
-**EDIT:** strip with binutils 2.34 now keeps the original DOS stub instead of resetting it, so `Wine builtin DLL` & `Wine placeholder DLL` markers are no longer corrupted!
+```suggestion
+      nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+```
