@@ -1,32 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 3.0.1 -> 3.0.3
-Date: Tue, 29 Dec 2020 23:32:02 +0000
-Message-ID: <107904.rc549886854@nixpkgs.nixlore.dev>
-In-Reply-To: <107904.rc549858916@nixpkgs.nixlore.dev>
-References: <107904@nixpkgs.nixlore.dev> <107904.rc549858916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc10: use gcc 9 patch of mcfgthread.patch to fix MinGW build
+Date: Tue, 29 Dec 2020 23:34:20 +0000
+Message-ID: <107918.rc549887256@nixpkgs.nixlore.dev>
+In-Reply-To: <107918.patch.2abc80bbc0a1@nixpkgs.nixlore.dev>
+References: <107918@nixpkgs.nixlore.dev> <107918.patch.2abc80bbc0a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107904#discussion_r549886854
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107918#discussion_r549887256
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-> @@ -24,7 +24,8 @@ mkDerivation rec {
->        LaTeX editing with completion, structure viewer, preview,
->        spell checking and support of any compilation chain.
->      '';
-> -    homepage = "http://texstudio.sourceforge.net";
-> +    homepage = "https://texstudio.org";
-> +    changelog = "https://github.com/texstudio-org/texstudio/blob/${version}/utilities/manual/CHANGELOG.txt";
->      license = licenses.gpl2Plus;
->      platforms = [ "x86_64-linux" ];
+> diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+> @@ -62,7 +62,7 @@ let majorVersion = "10";
+>        ++ optional langFortran ../gfortran-driving.patch
+>        ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
+>        ++ optional (!crossStageStatic && targetPlatform.isMinGW) (fetchpatch {
+> -        url = "https://raw.githubusercontent.com/lhmouse/MINGW-packages/${import ../common/mfcgthreads-patches-repo.nix}/mingw-w64-gcc-git/9000-gcc-${majorVersion}-branch-Added-mcf-thread-model-support-from-mcfgthread.patch";
+> +        url = "https://raw.githubusercontent.com/lhmouse/MINGW-packages/${import ../common/mfcgthreads-patches-repo.nix}/mingw-w64-gcc-git/9000-gcc-9-branch-Added-mcf-thread-model-support-from-mcfgthread.patch";
 
-Hm, the derivation got built, but did not contain any binaries in `$out`
-
-Maybe let's just use `platforms.linux` then:
-
-```suggestion
-    platforms = platforms.linux;
-```
+Since there's a sha256 below, we should not import mfcgthreads-patches-repo.nix at all IMO - the outputHash always takes precedence over url in Nix.
