@@ -1,43 +1,37 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python3Packages.datashader: unbreak build with pyct==0.48
-Date: Tue, 29 Dec 2020 20:51:21 +0000
-Message-ID: <107903.patch.5c90064e138f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] python3Packages.flower: mark as broken by celery 5.0
+Date: Tue, 29 Dec 2020 20:51:22 +0000
+Message-ID: <107903.patch.7f213306f938@nixpkgs.nixlore.dev>
 In-Reply-To: <107903@nixpkgs.nixlore.dev>
 References: <107903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/5c90064e138f5ecbae2aa228a06749ab219cc815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903/commits/7f213306f938e8a9bddd925f166a1a0ba278efe7
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datashader/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/flower/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index 233aac688abd..c49e2e30b809 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , dask
- , distributed
- , bokeh
-@@ -36,6 +37,12 @@ buildPythonPackage rec {
-     inherit pname version;
-     sha256 = "b1f80415f72f92ccb660aaea7b2881ddd35d07254f7c44101709d42e819d6be6";
-   };
-+  patches = [ (fetchpatch {
-+    # Unpins pyct==0.46 (Sep. 11, 2020).
-+    # Will be incorporated into the next datashader release after 0.11.1
-+    url = "https://github.com/holoviz/datashader/pull/960/commits/d7a462fa399106c34fd0d44505a8a73789dbf874.patch";
-+    sha256 = "1wqsk9dpxnkxr49fa7y5q6ahin80cvys05lnirs2w2p1dja35y4x";
-+  })];
+diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
+index b31cbc7424d9..605d08d1258e 100644
+--- a/pkgs/development/python-modules/flower/default.nix
++++ b/pkgs/development/python-modules/flower/default.nix
+@@ -22,6 +22,7 @@ buildPythonPackage rec {
+     # rely on using example programs (flowers/examples/tasks.py) which
+     # are not part of the distribution
+     rm tests/load.py
++    substituteInPlace  requirements/default.txt --replace "prometheus_client==0.8.0" "prometheus_client>=0.8.0"
+   '';
  
    propagatedBuildInputs = [
-     dask
+@@ -39,5 +40,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/mher/flower";
+     license = licenses.bsdOriginal;
+     maintainers = [ maintainers.arnoldfarkas ];
++    broken = (celery.version == "5.0.2"); # currently broken with celery>=5.0 by https://github.com/mher/flower/pull/1021
+   };
+ }
