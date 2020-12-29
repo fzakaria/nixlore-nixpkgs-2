@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiodnsbrute: init at 0.3.2
-Date: Tue, 29 Dec 2020 21:51:19 +0000
-Message-ID: <107912.c752253389@nixpkgs.nixlore.dev>
-In-Reply-To: <107912@nixpkgs.nixlore.dev>
-References: <107912@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: about:crashes don't work
+Date: Tue, 29 Dec 2020 21:52:44 +0000
+Message-ID: <107889.c752253706@nixpkgs.nixlore.dev>
+In-Reply-To: <107889@nixpkgs.nixlore.dev>
+References: <107889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107912#issuecomment-752253389
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107889#issuecomment-752253706
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Probably because it could be considered tracking. But i think it's optional to actually send the crash reports and they don't contain personal data and are very useful to fix crashes.
 
-  1 package built:
-
-- aiodnsbrute
+We would need clear guidelines which kind of tracking is OK.
