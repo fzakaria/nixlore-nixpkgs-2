@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zchunk: 1.1.6-> 1.1.8 & Add darwin support
-Date: Tue, 29 Dec 2020 19:31:40 +0000
-Message-ID: <107443.merged.1609270300@nixpkgs.nixlore.dev>
-In-Reply-To: <107443@nixpkgs.nixlore.dev>
-References: <107443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: unstable-2020-12-2 -> unstable-2020-12-28
+Date: Tue, 29 Dec 2020 19:54:16 +0000
+Message-ID: <107552.c752221570@nixpkgs.nixlore.dev>
+In-Reply-To: <107552@nixpkgs.nixlore.dev>
+References: <107552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107443
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107552#issuecomment-752221570
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09b571cfe79cb6af393a022a7659ce2bcc6e02bc.
+Result of `nixpkgs-review pr 107552` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tmuxPlugins.dracula
