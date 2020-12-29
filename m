@@ -1,81 +1,69 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ocamlPackages.ethernet: init at 2.2.0
-Date: Tue, 29 Dec 2020 22:52:00 +0000
-Message-ID: <107922.patch.9a56ba878108@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ocamlPackages.mirage-random-test: init at 0.1.0
+Date: Tue, 29 Dec 2020 22:52:01 +0000
+Message-ID: <107922.patch.2446dfa5fc57@nixpkgs.nixlore.dev>
 In-Reply-To: <107922@nixpkgs.nixlore.dev>
 References: <107922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/9a56ba878108b06c63fb41adbd14ecf2b93561fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/2446dfa5fc573db9fc6f66f801e2c0ce19fa5173
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ethernet/default.nix        | 42 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ethernet/default.nix
+ .../mirage-random-test/default.nix            | 30 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-random-test/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ethernet/default.nix b/pkgs/development/ocaml-modules/ethernet/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-random-test/default.nix b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
 new file mode 100644
-index 000000000000..bc4f4a475447
+index 000000000000..81d75db77251
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ethernet/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
+@@ -0,0 +1,30 @@
 +{ lib, buildDunePackage, fetchurl
-+, rresult, cstruct, ppx_cstruct, mirage-net, mirage-protocols
-+, mirage-profile, macaddr, fmt, lwt, logs
++, cstruct, mirage-random
 +}:
 +
 +buildDunePackage rec {
-+  pname = "ethernet";
-+  version = "2.2.0";
++  pname = "mirage-random-test";
++  version = "0.1.0";
 +
 +  minimumOCamlVersion = "4.06";
 +
-+  # necessary due to cstruct
++  # due to cstruct
 +  useDune2 = true;
 +
 +  src = fetchurl {
 +    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
-+    sha256 = "0qzisqibx2gd8rh330n642mk5wz229199rnlrs7x8cr5pnymif7z";
++    sha256 = "1jmjyb9a4v7l0xxgdwpr9zshzr8xk3hybra6y2dp51anbwk8kv46";
 +  };
 +
-+  nativeBuildInputs = [
-+    ppx_cstruct
-+  ];
-+
 +  propagatedBuildInputs = [
-+    rresult
 +    cstruct
-+    mirage-net
-+    mirage-protocols
-+    macaddr
-+    mirage-profile
-+    fmt
-+    lwt
-+    logs
++    mirage-random
 +  ];
 +
 +  meta = with lib; {
-+    description = "OCaml Ethernet (IEEE 802.3) layer, used in MirageOS";
-+    homepage = "https://github.com/mirage/ethernet";
++    description = "Stub random device implementation for testing";
++    homepage = "https://github.com/mirage/mirage-random";
 +    license = licenses.isc;
 +    maintainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0839a770a0dc..b34f5f9c2a61 100644
+index b34f5f9c2a61..001749123e2c 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -270,6 +270,8 @@ let
+@@ -595,6 +595,8 @@ let
  
-     estring = callPackage ../development/ocaml-modules/estring { };
+     mirage-random = callPackage ../development/ocaml-modules/mirage-random { };
  
-+    ethernet = callPackage ../development/ocaml-modules/ethernet { };
++    mirage-random-test = callPackage ../development/ocaml-modules/mirage-random-test { };
 +
-     ezjsonm = callPackage ../development/ocaml-modules/ezjsonm { };
+     mirage-runtime = callPackage ../development/ocaml-modules/mirage/runtime.nix { };
  
-     ezxmlm = callPackage ../development/ocaml-modules/ezxmlm { };
+     mirage-stack = callPackage ../development/ocaml-modules/mirage-stack { };
