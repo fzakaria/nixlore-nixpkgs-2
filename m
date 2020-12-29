@@ -1,17 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ufonormalizer: 0.5.2 -> 0.5.3
-Date: Tue, 29 Dec 2020 12:52:21 +0000
-Message-ID: <107879.r559519059@nixpkgs.nixlore.dev>
-In-Reply-To: <107879@nixpkgs.nixlore.dev>
-References: <107879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: init at unstable-2020-12-28
+Date: Tue, 29 Dec 2020 12:56:31 +0000
+Message-ID: <107878.c752065764@nixpkgs.nixlore.dev>
+In-Reply-To: <107878@nixpkgs.nixlore.dev>
+References: <107878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107879#pullrequestreview-559519059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107878#issuecomment-752065764
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Please also squash all the commits into one once your are done and rewrite the final commit message to read `duckstation: init at unstable-2020-12-28`
