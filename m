@@ -1,46 +1,38 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] neochat: fix version
-Date: Tue, 29 Dec 2020 22:32:25 +0000
-Message-ID: <107919.patch.92f962748238@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] quaternion: 0.0.9.4e -> 0.0.9.5-beta2
+Date: Tue, 29 Dec 2020 22:32:26 +0000
+Message-ID: <107919.patch.90f011356873@nixpkgs.nixlore.dev>
 In-Reply-To: <107919@nixpkgs.nixlore.dev>
 References: <107919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107919/commits/92f962748238f75fbff2ee2ff21cefe64f875089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107919/commits/90f0113568730ce670e3b0d3bd4c158d3bd41e46
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/neochat/default.nix        | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/quaternion/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/neochat/default.nix b/pkgs/applications/networking/instant-messengers/neochat/default.nix
-index f720f56e6ae1..9dcf0c46f77c 100644
---- a/pkgs/applications/networking/instant-messengers/neochat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/neochat/default.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+index c031615a90bf..f918cbdc2b89 100644
+--- a/pkgs/applications/networking/instant-messengers/quaternion/default.nix
++++ b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+@@ -5,13 +5,13 @@
  
  mkDerivation rec {
-   pname = "neochat";
--  version = "v1.0";
-+  version = "1.0";
+   pname = "quaternion";
+-  version = "0.0.9.4e";
++  version = "0.0.9.5-beta2";
  
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "network";
-     repo = pname;
--    rev = version;
-+    rev = "v${version}";
-     sha256 = "1r9n83kvc5v215lzmzh6hyc5q9i3w6znbf508qk0mdwdzxz4zry9";
+   src = fetchFromGitHub {
+     owner = "QMatrixClient";
+     repo = "Quaternion";
+     rev = version;
+-    sha256 = "0hqhg7l6wpkdbzrdjvrbqymmahziri07ba0hvbii7dd2p0h248fv";
++    sha256 = "sha256-K4SMB5kL0YO2OIeNUu4hWqU4E4n4vZDRRsJVYmCZqvM=";
    };
  
-@@ -61,6 +61,7 @@ mkDerivation rec {
-     description = "A client for matrix, the decentralized communication protocol.";
-     homepage = "https://apps.kde.org/en/neochat";
-     license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ peterhoeg ];
-     platforms = with platforms; linux;
-   };
- }
+   buildInputs = [
