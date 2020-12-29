@@ -1,15 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Bad file descriptor" and "Too many open files"
-Date: Tue, 29 Dec 2020 17:50:03 +0000
-Message-ID: <101459.c752181388@nixpkgs.nixlore.dev>
-In-Reply-To: <101459@nixpkgs.nixlore.dev>
-References: <101459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: use opencv4
+Date: Tue, 29 Dec 2020 22:41:09 +0000
+Message-ID: <101227.merged.1609281669@nixpkgs.nixlore.dev>
+In-Reply-To: <101227@nixpkgs.nixlore.dev>
+References: <101227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101459#issuecomment-752181388
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101227
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also on flakes, also ran into this on texlive.
+Merged into master as 1017eb06b19a1a3daa93b508d42b5305a5c81710.
