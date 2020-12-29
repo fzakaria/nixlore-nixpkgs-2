@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
-Date: Tue, 29 Dec 2020 20:54:42 +0000
-Message-ID: <106074.c752238024@nixpkgs.nixlore.dev>
-In-Reply-To: <106074@nixpkgs.nixlore.dev>
-References: <106074@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling Nix is incomplete
+Date: Tue, 29 Dec 2020 21:32:49 +0000
+Message-ID: <106415.c752249070@nixpkgs.nixlore.dev>
+In-Reply-To: <106415@nixpkgs.nixlore.dev>
+References: <106415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-752238024
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106415#issuecomment-752249070
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a version 1.8.4 available, but we could merge this first and update it in another PR.
+I don't get that error, but do get a different one. Can you try https://github.com/NixOS/nixpkgs/pull/107909 ?
+
+or:
+
+```
+$ nix build github:matthewbauer/nixpkgs\?ref=nix-cross2#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.nixUnstable
+```
