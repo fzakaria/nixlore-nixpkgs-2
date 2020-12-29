@@ -1,33 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdot: fix tests
-Date: Tue, 29 Dec 2020 17:34:38 +0000
-Message-ID: <107872.c752175866@nixpkgs.nixlore.dev>
-In-Reply-To: <107872@nixpkgs.nixlore.dev>
-References: <107872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
+Date: Tue, 29 Dec 2020 17:35:09 +0000
+Message-ID: <107834.c752176035@nixpkgs.nixlore.dev>
+In-Reply-To: <107834@nixpkgs.nixlore.dev>
+References: <107834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107872#issuecomment-752175866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#issuecomment-752176035
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'm using fish enabled through home-manager's programs.fish.enable and adding the packages to home.packages is enough for them to be detected.
 
-  3 packages built:
-
-- python37Packages.xdot
-- xdot (python38Packages.xdot)
-- python39Packages.xdot
-
-Please add ``doCheck = false;`` and a pythonImportsCheck.
+Uhm, I don't use home-manager, so I tried:
 ```
-python37Packages.xdot.log
-181:Ran 0 tests in 0.000s
-
-xdot.log
-181:Ran 0 tests in 0.000s
-
-python39Packages.xdot.log
-181:Ran 0 tests in 0.000s
+nix-shell -I nixpkgs=/path/to/nixpkgs --pure -p fish fishPlugins.fish-foreign-env -- run fish
+```
+but `fenv` is not available. Similarly, when I try a NixOS VM with:
+```
+nix-build -E '(import ./nixos { 
+  configuration = { pkgs,... }: { 
+    users.users.root.password = "root";
+    programs.fish.enable = true;
+    environment.systemPackages = with pkgs; [ fishPlugins.pure fishPlugins.fish-foreign-env ];
+  }; }).vm'
 ```
