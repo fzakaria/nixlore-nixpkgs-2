@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "toschmidt" <toschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] autoconf: 2.69 -> 2.70
-Date: Mon, 28 Dec 2020 19:52:34 +0000
-Message-ID: <106663.c751844367@nixpkgs.nixlore.dev>
-In-Reply-To: <106663@nixpkgs.nixlore.dev>
-References: <106663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: Disable trackerSupport for it's gtk3
+Date: Tue, 29 Dec 2020 10:01:56 +0000
+Message-ID: <106740.r559460354@nixpkgs.nixlore.dev>
+In-Reply-To: <106740@nixpkgs.nixlore.dev>
+References: <106740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106663#issuecomment-751844367
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106740#pullrequestreview-559460354
+X-GitHub-Login: toschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 could this be triggered via 4b2ab665fbeb28b9837e920841ca81c570dfbdd4, by any chance?
+Approved.
+
+Reviewed-by: toschmidt <toschmidt@users.noreply.github.com>
