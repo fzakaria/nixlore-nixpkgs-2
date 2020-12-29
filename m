@@ -1,24 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_7.37_=E2=86=92_8.0?=
-Date: Tue, 29 Dec 2020 00:39:56 +0000
-Message-ID: <107854.c751906906@nixpkgs.nixlore.dev>
-In-Reply-To: <107854@nixpkgs.nixlore.dev>
-References: <107854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.pdlib: init at 1.0.2
+Date: Tue, 29 Dec 2020 00:40:19 +0000
+Message-ID: <107855.rc549529045@nixpkgs.nixlore.dev>
+In-Reply-To: <107855.patch.b5707ce9c0a2@nixpkgs.nixlore.dev>
+References: <107855@nixpkgs.nixlore.dev> <107855.patch.b5707ce9c0a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107854#issuecomment-751906906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107855#discussion_r549529045
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107854` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/php-packages/pdlib/default.nix b/pkgs/development/php-packages/pdlib/default.nix
+> @@ -0,0 +1,24 @@
+> +{ buildPecl, lib, pkgs }:
+> +let
+> +  pname = "pdlib";
+> +  version = "1.0.2";
+> +in
+> +buildPecl {
+> +  inherit pname version;
 
-  1 package failed to build:
+```suggestion
 
-- gpxsee
-```
-  patching file src/GUI/app.cpp
-  configuring
-  /nix/store/16j84qknh7x396qj1g81n63801s3wjis-stdenv-darwin/setup: line 89: 22415 Segmentation fault: 11  lrelease gpxsee.pro
+buildPecl {
+  pname = "pdlib";
+  version = "1.0.2";
 ```
