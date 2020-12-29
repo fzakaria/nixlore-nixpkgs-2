@@ -1,31 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Tue, 29 Dec 2020 15:44:06 +0000
-Message-ID: <107831.rc549751726@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.patch.b4a9a5ad71e7@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 15:44:16 +0000
+Message-ID: <107831.r559588853@nixpkgs.nixlore.dev>
+In-Reply-To: <107831@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r549751726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#pullrequestreview-559588853
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    Foundation
-> +    OpenGL
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + lib.optionals (stdenv.isLinux) ''
-
-```suggestion
-  '' + lib.optional (stdenv.isLinux) ''
-```
-
-Try this and tell if something happened.
+Changes requested.
