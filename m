@@ -1,23 +1,15 @@
 From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/corerad: use pkgs.formats.toml to generate TOML configuration
-Date: Tue, 29 Dec 2020 22:47:16 +0000
-Message-ID: <107900.rc549878090@nixpkgs.nixlore.dev>
-In-Reply-To: <107900.rc549863163@nixpkgs.nixlore.dev>
-References: <107900@nixpkgs.nixlore.dev> <107900.rc549863163@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 22:47:20 +0000
+Message-ID: <107900.c752267026@nixpkgs.nixlore.dev>
+In-Reply-To: <107900@nixpkgs.nixlore.dev>
+References: <107900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107900#discussion_r549878090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107900#issuecomment-752267026
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
-> @@ -19,7 +13,7 @@ in {
->      enable = mkEnableOption "CoreRAD IPv6 NDP RA daemon";
->  
->      settings = mkOption {
-> -      type = types.uniq types.attrs;
-> +      type = types.uniq settingsFormat.type;
-
-Fixed.
+@GrahamcOfBorg test corerad
