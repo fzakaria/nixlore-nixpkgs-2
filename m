@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microplane: init at 0.0.25
-Date: Tue, 29 Dec 2020 04:49:15 +0000
-Message-ID: <107861.c751945267@nixpkgs.nixlore.dev>
-In-Reply-To: <107861@nixpkgs.nixlore.dev>
-References: <107861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: add passthru.tests
+Date: Tue, 29 Dec 2020 04:52:37 +0000
+Message-ID: <107607.closed.1609217557@nixpkgs.nixlore.dev>
+In-Reply-To: <107607@nixpkgs.nixlore.dev>
+References: <107607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107861#issuecomment-751945267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107607
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- microplane
+Closed without merging.
