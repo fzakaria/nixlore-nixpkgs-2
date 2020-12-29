@@ -1,36 +1,38 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] ocamlPackages.mirage-random-test: init at 0.1.0
-Date: Tue, 29 Dec 2020 22:52:01 +0000
-Message-ID: <107922.patch.2446dfa5fc57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] ocamlPackages.mirage-vnetif: init at 0.5.0
+Date: Tue, 29 Dec 2020 22:52:02 +0000
+Message-ID: <107922.patch.ba66c5b87dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <107922@nixpkgs.nixlore.dev>
 References: <107922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/2446dfa5fc573db9fc6f66f801e2c0ce19fa5173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107922/commits/ba66c5b87dd4bae9f717f5d23f66fc325d323e8f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mirage-random-test/default.nix            | 30 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-random-test/default.nix
+ .../ocaml-modules/mirage-vnetif/default.nix   | 40 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-vnetif/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/mirage-random-test/default.nix b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-vnetif/default.nix b/pkgs/development/ocaml-modules/mirage-vnetif/default.nix
 new file mode 100644
-index 000000000000..81d75db77251
+index 000000000000..cafb50309ce6
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/ocaml-modules/mirage-vnetif/default.nix
+@@ -0,0 +1,40 @@
 +{ lib, buildDunePackage, fetchurl
-+, cstruct, mirage-random
++, lwt, mirage-time, mirage-clock, mirage-net
++, cstruct, ipaddr, macaddr, mirage-profile
++, duration, logs
 +}:
 +
 +buildDunePackage rec {
-+  pname = "mirage-random-test";
-+  version = "0.1.0";
++  pname = "mirage-vnetif";
++  version = "0.5.0";
 +
 +  minimumOCamlVersion = "4.06";
 +
@@ -39,31 +41,39 @@ index 000000000000..81d75db77251
 +
 +  src = fetchurl {
 +    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
-+    sha256 = "1jmjyb9a4v7l0xxgdwpr9zshzr8xk3hybra6y2dp51anbwk8kv46";
++    sha256 = "0cpqwf51v2cpz41dfqxabf3bsabwyl6a0h0v2ncrn33q58i60m5q";
 +  };
 +
 +  propagatedBuildInputs = [
++    lwt
++    mirage-net
++    mirage-time
++    mirage-clock
 +    cstruct
-+    mirage-random
++    ipaddr
++    macaddr
++    mirage-profile
++    duration
++    logs
 +  ];
 +
 +  meta = with lib; {
-+    description = "Stub random device implementation for testing";
-+    homepage = "https://github.com/mirage/mirage-random";
++    description = "Virtual network interface and software switch for Mirage";
++    homepage = "https://github.com/mirage/${pname}";
 +    license = licenses.isc;
-+    maintainers = [ maintainers.sternenseemann ];
++    mantainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b34f5f9c2a61..001749123e2c 100644
+index 001749123e2c..52afcd002b3e 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -595,6 +595,8 @@ let
+@@ -611,6 +611,8 @@ let
  
-     mirage-random = callPackage ../development/ocaml-modules/mirage-random { };
+     mirage-unix = callPackage ../development/ocaml-modules/mirage-unix { };
  
-+    mirage-random-test = callPackage ../development/ocaml-modules/mirage-random-test { };
++    mirage-vnetif = callPackage ../development/ocaml-modules/mirage-vnetif { };
 +
-     mirage-runtime = callPackage ../development/ocaml-modules/mirage/runtime.nix { };
+     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
  
-     mirage-stack = callPackage ../development/ocaml-modules/mirage-stack { };
+     mlgmpidl =  callPackage ../development/ocaml-modules/mlgmpidl { };
