@@ -1,27 +1,15 @@
 From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
-Date: Tue, 29 Dec 2020 18:23:01 +0000
-Message-ID: <107845.rc549803138@nixpkgs.nixlore.dev>
-In-Reply-To: <107845.rc549503794@nixpkgs.nixlore.dev>
-References: <107845@nixpkgs.nixlore.dev> <107845.rc549503794@nixpkgs.nixlore.dev>
+Date: Tue, 29 Dec 2020 18:32:06 +0000
+Message-ID: <107845.c752196531@nixpkgs.nixlore.dev>
+In-Reply-To: <107845@nixpkgs.nixlore.dev>
+References: <107845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#discussion_r549803138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#issuecomment-752196531
 X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openbabel/builder_python_bindings_enabled.sh b/pkgs/development/libraries/openbabel/builder_python_bindings_enabled.sh
-> @@ -0,0 +1,30 @@
-> [...]
-> +cd ob-build
-> +cmake -DRUN_SWIG=ON -DPYTHON_BINDINGS=ON -DCMAKE_INSTALL_PREFIX=$out -DLIB_INSTALL_DIR=$out  ..
-> +make -j$NIX_BUILD_CORES install
-> +patchelf --add-needed $out/libopenbabel.so.7 $out/lib/python$pythonMajorMinor/site-packages/openbabel/_openbabel.so
-> +
-> +cd $out/bin
-> +for file in `ls`; do
-> +    patchelf --add-needed $out/libopenbabel.so.7 $file
-
-done!
+OK, all the changes suggested by @SuperSandro2000 have been made. Thanks for the feedback :D
