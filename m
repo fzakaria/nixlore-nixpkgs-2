@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onedrive: 2.3.13 ->! 2.4.2
 Date: Tue, 29 Dec 2020 03:14:07 +0000
-Message-ID: <89198.c751931215@nixpkgs.nixlore.dev>
+Message-ID: <89198.closed.1609211647@nixpkgs.nixlore.dev>
 In-Reply-To: <89198@nixpkgs.nixlore.dev>
 References: <89198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89198#issuecomment-751931215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89198
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version on master is already never.
+Closed without merging.
