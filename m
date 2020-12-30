@@ -1,37 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-namebar-plugin: fix build
-Date: Wed, 30 Dec 2020 19:50:14 +0000
-Message-ID: <107985.patch.248926406287@nixpkgs.nixlore.dev>
-In-Reply-To: <107985@nixpkgs.nixlore.dev>
-References: <107985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools.debClosureGenerator: Fix non-determinism in dependency graph
+Date: Wed, 30 Dec 2020 19:52:22 +0000
+Message-ID: <107958.c752738462@nixpkgs.nixlore.dev>
+In-Reply-To: <107958@nixpkgs.nixlore.dev>
+References: <107958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107985/commits/2489264062874cecd608abf7cb41b383d280ceb6
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107958#issuecomment-752738462
+X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > ```shell
+> > nix-instantiate -E '(import <nixpkgs> {}).vmTools.diskImageFuns.ubuntu1804x86_64 {}'
+> > nix-store --delete /nix/store/*ubuntu-18.04-bionic-amd64.nix
+> > ```
+>
+> I've run those commands 3 times and the output is deterministic for me. Am I missing something?
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
-index fcd40462f6d6..5575bf585fce 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
-@@ -1,4 +1,4 @@
--{ stdenv, pkgconfig, fetchFromGitHub, python2, vala_0_46
-+{ stdenv, pkgconfig, fetchFromGitHub, python3, vala_0_46
- , gtk3, libwnck3, libxfce4util, xfce4-panel, wafHook, xfce }:
- 
- stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0l70f6mzkscsj4wr43wp5c0l2qnf85vj24cv02bjrh3bzz6wkak8";
-   };
- 
--  nativeBuildInputs = [ pkgconfig vala_0_46 wafHook ];
-+  nativeBuildInputs = [ pkgconfig vala_0_46 wafHook python3 ];
-   buildInputs = [ gtk3 libwnck3 libxfce4util xfce4-panel ];
- 
-   postPatch = ''
+@SuperSandro2000: Well, yes; you're missing my nice demo :)
+
+More seriously: I have tried in multiple (Linux-based) environments, and have never seen the same `/nix/store/*-ubuntu-18.04-bionic-amd64.drv` three times in a row.  That being said, it's a possibility: I sometimes see repeats, too, and the number of combinations doesn't seem to be very high.
+
+I just ran it 10 times; here is what I am seeing (NixOS, sandboxed):
+```
+/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
+/nix/store/njfg4qapz840szplbbr4wkxh0wnzl28f-ubuntu-18.04-bionic-amd64.drv
+/nix/store/njfg4qapz840szplbbr4wkxh0wnzl28f-ubuntu-18.04-bionic-amd64.drv
+/nix/store/0v06kxjl0a2za5k7258fp24gkmfqgfpg-ubuntu-18.04-bionic-amd64.drv
+/nix/store/0v06kxjl0a2za5k7258fp24gkmfqgfpg-ubuntu-18.04-bionic-amd64.drv
+/nix/store/njfg4qapz840szplbbr4wkxh0wnzl28f-ubuntu-18.04-bionic-amd64.drv
+/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
+/nix/store/0v06kxjl0a2za5k7258fp24gkmfqgfpg-ubuntu-18.04-bionic-amd64.drv
+/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
+/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
+```
+I also see the same kind of thing on a RHEL7 box (single-user installation).
