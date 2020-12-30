@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt512: 5.12.7 -> 5.12.9
-Date: Wed, 30 Dec 2020 20:12:12 +0000
-Message-ID: <107483.c752744151@nixpkgs.nixlore.dev>
-In-Reply-To: <107483@nixpkgs.nixlore.dev>
-References: <107483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtapi: 1000.10.8 -> 1100.0.11
+Date: Wed, 30 Dec 2020 20:37:10 +0000
+Message-ID: <107262.merged.1609360630@nixpkgs.nixlore.dev>
+In-Reply-To: <107262@nixpkgs.nixlore.dev>
+References: <107262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483#issuecomment-752744151
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107262
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into staging as 90a8f69facec64605c2b7f597cdec4c281942324.
