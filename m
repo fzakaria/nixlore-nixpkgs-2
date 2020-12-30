@@ -1,22 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
-Date: Wed, 30 Dec 2020 18:33:22 +0000
-Message-ID: <106074.rc550287981@nixpkgs.nixlore.dev>
-In-Reply-To: <106074.rc550287054@nixpkgs.nixlore.dev>
-References: <106074@nixpkgs.nixlore.dev> <106074.rc550287054@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 18:33:23 +0000
+Message-ID: <106074.c752717540@nixpkgs.nixlore.dev>
+In-Reply-To: <106074@nixpkgs.nixlore.dev>
+References: <106074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#discussion_r550287981
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-752717540
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-> @@ -1,13 +1,16 @@
-> -{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas}:
-> +{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas
-> +, texlive, pandoc, pandoc-citeproc, corefonts
-> +, fonts ? [ corefonts ]
+Result of `nixpkgs-review pr 106074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah it is (read the rest of discussion above: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-739573401).
+  1 package built:
+
+- zettlr
