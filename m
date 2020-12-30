@@ -1,15 +1,19 @@
-From: "wishfort36" <wishfort36@users.noreply.github.com>
+From: "zjiekai" <zjiekai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbe: init at 1.0.0
-Date: Wed, 30 Dec 2020 10:03:57 +0000
-Message-ID: <107892.c752399530@nixpkgs.nixlore.dev>
-In-Reply-To: <107892@nixpkgs.nixlore.dev>
-References: <107892@nixpkgs.nixlore.dev>
+Subject: Re: anki-bin: CJK characters are displayed as rectangles
+Date: Wed, 30 Dec 2020 10:05:31 +0000
+Message-ID: <107874.c752400131@nixpkgs.nixlore.dev>
+In-Reply-To: <107874@nixpkgs.nixlore.dev>
+References: <107874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107892#issuecomment-752399530
-X-GitHub-Login: wishfort36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107874#issuecomment-752400131
+X-GitHub-Login: zjiekai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `"PREFIX=$(out)"` is the [preferred](https://nixos.org/manual/nixpkgs/stable/#build-phase) way of making makefiles install to the nix store, so I've changed it to that, from having it set both `PREFIX` and `DESTDIR`.
+I installed `nix`.
+
+In the shell `nix-shell --pure -p vim` , if I open a file with CJK charactors with `vim`, I'm seeing tofus?
+
+Could be related?
