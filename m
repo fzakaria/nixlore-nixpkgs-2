@@ -1,49 +1,88 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] grafanaPlugins.grafana-worldmap-panel: init at 0.3.2
-Date: Wed, 30 Dec 2020 18:02:54 +0000
-Message-ID: <107980.patch.fafe7b24bfb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/grafana: add support for declarative plugin installation
+Date: Wed, 30 Dec 2020 18:02:55 +0000
+Message-ID: <107980.patch.d0a9e1ec8324@nixpkgs.nixlore.dev>
 In-Reply-To: <107980@nixpkgs.nixlore.dev>
 References: <107980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107980/commits/fafe7b24bfb32678084442906366e5304860d911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107980/commits/d0a9e1ec8324bf4943b6aa680d8c0ac47b0b164e
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/grafana-worldmap-panel/default.nix      | 13 +++++++++++++
- pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/grafana-worldmap-panel/default.nix
+ nixos/modules/services/monitoring/grafana.nix |  9 ++++++++-
+ nixos/tests/grafana.nix                       | 14 +++++++++++++-
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-worldmap-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-worldmap-panel/default.nix
-new file mode 100644
-index 000000000000..2f1671750fa5
---- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-worldmap-panel/default.nix
-@@ -0,0 +1,13 @@
-+{ grafanaPlugin, lib }:
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index b0c81a46d4d8..c8515c4b8988 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -5,10 +5,11 @@ with lib;
+ let
+   cfg = config.services.grafana;
+   opt = options.services.grafana;
++  declarativePlugins = pkgs.linkFarm "grafana-plugins" (builtins.map (pkg: { name = pkg.pname; path = pkg; }) cfg.declarativePlugins);
+ 
+   envOptions = {
+     PATHS_DATA = cfg.dataDir;
+-    PATHS_PLUGINS = "${cfg.dataDir}/plugins";
++    PATHS_PLUGINS = if builtins.isNull cfg.declarativePlugins then "${cfg.dataDir}/plugins" else declarativePlugins;
+     PATHS_LOGS = "${cfg.dataDir}/log";
+ 
+     SERVER_PROTOCOL = cfg.protocol;
+@@ -260,6 +261,12 @@ in {
+       defaultText = "pkgs.grafana";
+       type = types.package;
+     };
++    declarativePlugins = mkOption {
++      type = with types; nullOr (listOf path);
++      default = null;
++      description = "If non-null, then a list of packages containing Grafana plugins to install. If set, plugins cannot be manually installed.";
++      example = literalExample "with pkgs.grafanaPlugins; [ grafana-piechart-panel ]";
++    };
+ 
+     dataDir = mkOption {
+       description = "Data directory.";
+diff --git a/nixos/tests/grafana.nix b/nixos/tests/grafana.nix
+index 4b453ece7f1e..4ba091b893f4 100644
+--- a/nixos/tests/grafana.nix
++++ b/nixos/tests/grafana.nix
+@@ -17,6 +17,10 @@ let
+   };
+ 
+   extraNodeConfs = {
++    declarativePlugins = {
++      services.grafana.declarativePlugins = [ pkgs.grafanaPlugins.grafana-clock-panel ];
++    };
 +
-+grafanaPlugin rec {
-+  pname = "grafana-worldmap-panel";
-+  version = "0.3.2";
-+  zipHash = "sha256-MGAJzS9X91x6wt305jH1chLoW3zd7pIYDwRnPg9qrgE=";
-+  meta = with lib; {
-+    description = "World Map panel for Grafana";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ lukegb ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index f979e7ee8bd1..b2991ba4e74e 100644
---- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -7,4 +7,5 @@
-   grafana-clock-panel = callPackage ./grafana-clock-panel { };
-   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
-   grafana-polystat-panel = callPackage ./grafana-polystat-panel { };
-+  grafana-worldmap-panel = callPackage ./grafana-worldmap-panel { };
- }
+     postgresql = {
+       services.grafana.database = {
+         host = "127.0.0.1:5432";
+@@ -52,7 +56,7 @@ let
+     nameValuePair dbName (mkMerge [
+     baseGrafanaConf
+     (extraNodeConfs.${dbName} or {})
+-  ])) [ "sqlite" "postgresql" "mysql" ]);
++  ])) [ "sqlite" "declarativePlugins" "postgresql" "mysql" ]);
+ 
+ in {
+   name = "grafana";
+@@ -66,6 +70,14 @@ in {
+   testScript = ''
+     start_all()
+ 
++    with subtest("Declarative plugins installed"):
++        declarativePlugins.wait_for_unit("grafana.service")
++        declarativePlugins.wait_for_open_port(3000)
++        declarativePlugins.succeed(
++            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/plugins | grep -q grafana-clock-panel"
++        )
++        declarativePlugins.shutdown()
++
+     with subtest("Successful API query as admin user with sqlite db"):
+         sqlite.wait_for_unit("grafana.service")
+         sqlite.wait_for_open_port(3000)
