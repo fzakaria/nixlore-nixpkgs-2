@@ -1,27 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chiaki: 1.3.0 -> 2.0.1 & touchpad support
-Date: Wed, 30 Dec 2020 20:20:09 +0000
-Message-ID: <107983.rc550316445@nixpkgs.nixlore.dev>
-In-Reply-To: <107983.rc550312599@nixpkgs.nixlore.dev>
-References: <107983@nixpkgs.nixlore.dev> <107983.rc550312599@nixpkgs.nixlore.dev>
+Subject: Re: Cling is packaged in a way that makes it slightly inconvenient to work with an external clang
+Date: Wed, 30 Dec 2020 20:25:26 +0000
+Message-ID: <107970.c752747546@nixpkgs.nixlore.dev>
+In-Reply-To: <107970@nixpkgs.nixlore.dev>
+References: <107970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107983#discussion_r550316445
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107970#issuecomment-752747546
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
-> @@ -1,23 +1,27 @@
-> [...]
->  
->    nativeBuildInputs = [
->      cmake pkgconfig protobuf python3Packages.python python3Packages.protobuf
->    ];
-> -  buildInputs = [ ffmpeg libopus qtbase qtmultimedia qtsvg protobuf SDL2 ];
-> +  buildInputs = [ ffmpeg libopus qtbase qtmultimedia qtsvg protobuf SDL2 ]
-> +                ++ optionals stdenv.hostPlatform.isLinux [ libevdev udev]
-> +                ++ optional (stdenv.isDarwin) qtmacextras;
-
-done.
+Unless my toes are tripping over each other again, `/nix/store/5maaxj22nspy8nm4c19sxjmwy8pyijgq-cling-unwrapped-0.7/include` contains both a clang and a cling directory, both of which need to be searched for headers. This is what I would like to be split. I'm not sure whats in the other clang include dir, but that's a third thing. I think I'm asking for splitting/minimizing https://github.com/codedownio/nixpkgs/blob/8c36b50a23bd4cd806e573c248361b3340d89781/pkgs/development/interpreters/cling/default.nix#L77 .
