@@ -1,24 +1,17 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Wed, 30 Dec 2020 15:14:32 +0000
-Message-ID: <107957.rc550228167@nixpkgs.nixlore.dev>
-In-Reply-To: <107957.rc550178562@nixpkgs.nixlore.dev>
-References: <107957@nixpkgs.nixlore.dev> <107957.rc550178562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
+Date: Wed, 30 Dec 2020 15:14:37 +0000
+Message-ID: <107974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550228167
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107974
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -63,13 +63,16 @@ in {
->        };
->  
->        dates = mkOption {
-> -        default = "04:40";
->          type = types.str;
-> +        default = "daily";
+Backport of #90142, which had no complaints for 9 days so far.
 
-Ok, I'll revert to original specific date/times. One last question, if set to 4:40, that is very early morning, does it mean that for laptop it always tries to run it as soon as it finishes booting? Would like to know how it behaves with daily. I'd like to avoid every such timer expiring right after boots finishes... Would be better to spread it out more... But eh, probably just trying to find good spot where there are none, right?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107974
+base-commit: 0a954ac5abe9a6f1ce1b14818da00c9790859d30
