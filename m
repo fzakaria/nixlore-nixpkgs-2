@@ -1,16 +1,16 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nixos/ssmtp: fix configuration generator to accomodate ssmtp
-Date: Wed, 30 Dec 2020 09:36:34 +0000
-Message-ID: <107949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ssmtp: fix configuration generator to accomodate ssmtp
+Date: Wed, 30 Dec 2020 09:36:35 +0000
+Message-ID: <107949.patch.ece8d0f184c9@nixpkgs.nixlore.dev>
+In-Reply-To: <107949@nixpkgs.nixlore.dev>
+References: <107949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107949/commits/ece8d0f184c99738e8a1cea6f5aad23228d66e84
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This replaces `concatStringsSep "\n"` with the proper generator to make sure
 that the generated configuration file ends with a trailing `\n`, which is
@@ -19,25 +19,34 @@ key into account.
 
 GitHub: closes #105704
 (cherry picked from commit a2c4419636802218e2cac198ba1bb55a37b2feff)
-
-This is a backport of https://github.com/NixOS/nixpkgs/pull/105706.
-CC @AndersonTorres (https://github.com/NixOS/nixpkgs/pull/105706#issuecomment-752320737)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Tested replacing the module locally
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107949
-base-commit: eedd79f0a5ed821bf95321b349384c04edf9dfb1
+ nixos/modules/programs/ssmtp.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+index 15d2750c193f..a126428ca768 100644
+--- a/nixos/modules/programs/ssmtp.nix
++++ b/nixos/modules/programs/ssmtp.nix
+@@ -155,15 +155,16 @@ in
+       (mkIf (cfg.authPassFile != null) { AuthPassFile = cfg.authPassFile; })
+     ];
+ 
+-    environment.etc."ssmtp/ssmtp.conf".source =
+-      let
+-        toStr = value:
++    # careful here: ssmtp REQUIRES all config lines to end with a newline char!
++    environment.etc."ssmtp/ssmtp.conf".text = with generators; toKeyValue {
++      mkKeyValue = mkKeyValueDefault {
++        mkValueString = value:
+           if value == true then "YES"
+           else if value == false then "NO"
+-          else builtins.toString value
++          else mkValueStringDefault {} value
+         ;
+-      in
+-        pkgs.writeText "ssmtp.conf" (concatStringsSep "\n" (mapAttrsToList (key: value: "${key}=${toStr value}") cfg.settings));
++      } "=";
++    } cfg.settings;
+ 
+     environment.systemPackages = [pkgs.ssmtp];
+ 
