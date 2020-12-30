@@ -1,28 +1,32 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3 library build is not deterministic
-Date: Wed, 30 Dec 2020 09:42:02 +0000
-Message-ID: <107951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adb-shell: 0.2.3 -> 0.3.0
+Date: Wed, 30 Dec 2020 09:43:32 +0000
+Message-ID: <107952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107951
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Update to latest upstream release.
 
-When building python3 twice, the result is not always bit-by-bit the same. This makes it harder to audit whether binaries/images have been built correctly. For more information on why this is useful see https://reproducible-builds.org .
+###### Things done
 
-**To Reproduce**
-
-`nix-build '<nixpkgs>' -A python3 --check`
-
-**Additional context**
-
-Notably, the ordering of some symbols (`​_Py_Mangle`, `​PyEval_GetGlobals`, several `_PyErr` ones) is not stable.
-
-Setting `enableParallelBuilding` to false doesn't help.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/107951
+GitHub: https://github.com/NixOS/nixpkgs/pull/107952
+base-commit: f6188ca545660da0aa722e7a50c1a3952da0a5ef
