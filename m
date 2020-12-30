@@ -1,19 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Wed, 30 Dec 2020 19:06:26 +0000
-Message-ID: <107959.r560168130@nixpkgs.nixlore.dev>
-In-Reply-To: <107959@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-tado: init at 0.9.0
+Date: Wed, 30 Dec 2020 19:07:41 +0000
+Message-ID: <107956.c752726853@nixpkgs.nixlore.dev>
+In-Reply-To: <107956@nixpkgs.nixlore.dev>
+References: <107956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#pullrequestreview-560168130
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107956#issuecomment-752726853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 107956` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM.
+  3 packages built:
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+- python37Packages.python-tado
+- python38Packages.python-tado
+- python39Packages.python-tado
