@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-cloud-sdk: 319.0.0 -> 321.0.0
-Date: Wed, 30 Dec 2020 15:01:50 +0000
-Message-ID: <107966.r560082801@nixpkgs.nixlore.dev>
-In-Reply-To: <107966@nixpkgs.nixlore.dev>
-References: <107966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
+Date: Wed, 30 Dec 2020 15:02:19 +0000
+Message-ID: <107965.rc550224327@nixpkgs.nixlore.dev>
+In-Reply-To: <107965.patch.8883f85d4bc3@nixpkgs.nixlore.dev>
+References: <107965@nixpkgs.nixlore.dev> <107965.patch.8883f85d4bc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107966#pullrequestreview-560082801
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#discussion_r550224327
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+> @@ -260,14 +277,18 @@ in with passthru; stdenv.mkDerivation ({
+> [...]
+> +      '' + optionalString stripBytecode ''
+> +        # Determinism: deterministic bytecode
+> +        # First we delete all old bytecode.
+> +        find $out -name "*.pyc" -delete
+> +        '' + optionalString rebuildBytecode ''
+> +        # Then, we build for the two optimization levels.
+> +        # We do not build unoptimized bytecode, because its not entirely deterministic yet.
+> +        # Python 3.7 implements PEP 552, introducing support for deterministic bytecode.
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Irrelevant here, python 2.
