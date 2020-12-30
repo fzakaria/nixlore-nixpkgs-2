@@ -1,15 +1,15 @@
 From: "lhmouse" <lhmouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC 10 doesn't build for any MinGW configuration
-Date: Wed, 30 Dec 2020 13:58:58 +0000
-Message-ID: <107886.c752631483@nixpkgs.nixlore.dev>
-In-Reply-To: <107886@nixpkgs.nixlore.dev>
-References: <107886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc10: use gcc 9 patch of mcfgthread.patch to fix MinGW build
+Date: Wed, 30 Dec 2020 14:03:05 +0000
+Message-ID: <107918.c752632653@nixpkgs.nixlore.dev>
+In-Reply-To: <107918@nixpkgs.nixlore.dev>
+References: <107918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107886#issuecomment-752631483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107918#issuecomment-752632653
 X-GitHub-Login: lhmouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been moved to <https://github.com/lhmouse/MINGW-packages-dev> due to upstream migration. Neither of these repos is stable; their master branches are constantly rebased on upstream and force-pushed.
+I am afraid the links with commit SHA-1 values will expire sooner or later, as the master branch is constantly rebased on upstream and force-pushed. You may fork the repo and maintain a permanent link yourself, or maintain a local copy of it. The patch itself is less likely to result in conflicts nowadays (it used to cause some back in GCC 7 or 8 days).
