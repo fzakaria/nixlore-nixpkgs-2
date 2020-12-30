@@ -1,27 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
+Subject: [PATCH 0/1] jellyfin: add openFirewall option
 Date: Wed, 30 Dec 2020 15:05:11 +0000
-Message-ID: <107965.rc550225216@nixpkgs.nixlore.dev>
-In-Reply-To: <107965.patch.8883f85d4bc3@nixpkgs.nixlore.dev>
-References: <107965@nixpkgs.nixlore.dev> <107965.patch.8883f85d4bc3@nixpkgs.nixlore.dev>
+Message-ID: <107969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#discussion_r550225216
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107969
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -291,18 +299,19 @@ in with passthru; stdenv.mkDerivation {
-> [...]
-> +    find $out -type d -name __pycache__ -print0 | xargs -0 -I {} rm -rf "{}"
-> +    '' + optionalString rebuildBytecode ''
-> +    # Then, we build for the two optimization levels.
-> +    # We do not build unoptimized bytecode, because its not entirely deterministic yet.
->      # Python 3.7 implements PEP 552, introducing support for deterministic bytecode.
-> -    # This is automatically used when `SOURCE_DATE_EPOCH` is set.
-> -    find $out -name "*.py" | ${pythonForBuildInterpreter}     -m compileall -q -f -x "lib2to3" -i -
-> +    # compileall by used this checked-hash method by default when `SOURCE_DATE_EPOCH` is set.
+###### Motivation for this change
 
-something went wrong with this sentence
+Plex has this, and it seems like a reasonable way of documenting these ports.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107969
+base-commit: 7b8785b65d3d7bcf51b41a899ee118b316e622a9
