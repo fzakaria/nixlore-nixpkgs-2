@@ -1,22 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mexisme" <mexisme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
-Date: Wed, 30 Dec 2020 19:50:30 +0000
-Message-ID: <106074.rc550308918@nixpkgs.nixlore.dev>
-In-Reply-To: <106074.rc550287054@nixpkgs.nixlore.dev>
-References: <106074@nixpkgs.nixlore.dev> <106074.rc550287054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre 4.23.0 -> 5.10.1
+Date: Wed, 30 Dec 2020 19:50:31 +0000
+Message-ID: <106550.c752738040@nixpkgs.nixlore.dev>
+In-Reply-To: <106550@nixpkgs.nixlore.dev>
+References: <106550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#discussion_r550308918
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106550#issuecomment-752738040
+X-GitHub-Login: mexisme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-> @@ -1,13 +1,16 @@
-> -{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas}:
-> +{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas
-> +, texlive, pandoc, pandoc-citeproc, corefonts
-> +, fonts ? [ corefonts ]
+> > However, I've managed to side-track myself with trying to get Calibre 5 working in Nix (whoops).
+> 
+> @mexisme Just saw your comment in the linux-surface PR. Coincidentally I just searched for Calibre updates in nixpkgs a couple days ago. The people here might have work you can use, in case you didn't see this? :)
 
-@SuperSandro2000 I'm not happy with it either, but it seems like the appimage runs in some kind of chroot or sandbox and doesn't finde any system fonts. I'd be happy to adjust this PR if somebody tells me how that could be achieved for `appImageTools` (I really only wanted to bump this package, never used appImageTools before).
+Thanks,@hpfr.
+I think I've mostly worked out that a bunch of PyQt packages need updating.
