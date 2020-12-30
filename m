@@ -1,39 +1,33 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools.debClosureGenerator: Fix non-determinism in dependency graph
-Date: Wed, 30 Dec 2020 19:52:22 +0000
-Message-ID: <107958.c752738462@nixpkgs.nixlore.dev>
-In-Reply-To: <107958@nixpkgs.nixlore.dev>
-References: <107958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] printrun: unstable-2015-03-10 -> 1.6.0
+Date: Wed, 30 Dec 2020 19:54:40 +0000
+Message-ID: <107986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107958#issuecomment-752738462
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107986
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```shell
-> > nix-instantiate -E '(import <nixpkgs> {}).vmTools.diskImageFuns.ubuntu1804x86_64 {}'
-> > nix-store --delete /nix/store/*ubuntu-18.04-bionic-amd64.nix
-> > ```
->
-> I've run those commands 3 times and the output is deterministic for me. Am I missing something?
+###### Motivation for this change
 
-@SuperSandro2000: Well, yes; you're missing my nice demo :)
+From unstable git to latest release.
 
-More seriously: I have tried in multiple (Linux-based) environments, and have never seen the same `/nix/store/*-ubuntu-18.04-bionic-amd64.drv` three times in a row.  That being said, it's a possibility: I sometimes see repeats, too, and the number of combinations doesn't seem to be very high.
+###### Things done
 
-I just ran it 10 times; here is what I am seeing (NixOS, sandboxed):
-```
-/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
-/nix/store/njfg4qapz840szplbbr4wkxh0wnzl28f-ubuntu-18.04-bionic-amd64.drv
-/nix/store/njfg4qapz840szplbbr4wkxh0wnzl28f-ubuntu-18.04-bionic-amd64.drv
-/nix/store/0v06kxjl0a2za5k7258fp24gkmfqgfpg-ubuntu-18.04-bionic-amd64.drv
-/nix/store/0v06kxjl0a2za5k7258fp24gkmfqgfpg-ubuntu-18.04-bionic-amd64.drv
-/nix/store/njfg4qapz840szplbbr4wkxh0wnzl28f-ubuntu-18.04-bionic-amd64.drv
-/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
-/nix/store/0v06kxjl0a2za5k7258fp24gkmfqgfpg-ubuntu-18.04-bionic-amd64.drv
-/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
-/nix/store/2mxm76g659d0pb4w1vdypg90592nd4my-ubuntu-18.04-bionic-amd64.drv
-```
-I also see the same kind of thing on a RHEL7 box (single-user installation).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107986
+base-commit: 952b3f96517c20bcaf3515eaf0a3a13eb487616f
