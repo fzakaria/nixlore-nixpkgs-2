@@ -1,27 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage: fix build by adding missing deps
-Date: Wed, 30 Dec 2020 14:55:41 +0000
-Message-ID: <107914.rc550222019@nixpkgs.nixlore.dev>
-In-Reply-To: <107914.patch.bca81534f054@nixpkgs.nixlore.dev>
-References: <107914@nixpkgs.nixlore.dev> <107914.patch.bca81534f054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
+Date: Wed, 30 Dec 2020 14:58:40 +0000
+Message-ID: <107957.rc550223070@nixpkgs.nixlore.dev>
+In-Reply-To: <107957.rc550178562@nixpkgs.nixlore.dev>
+References: <107957@nixpkgs.nixlore.dev> <107957.rc550178562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107914#discussion_r550222019
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550223070
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mirage/default.nix b/pkgs/development/ocaml-modules/mirage/default.nix
-> @@ -1,25 +1,34 @@
-> [...]
-> +    stdlib-shims
-> +  ];
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -63,13 +63,16 @@ in {
+>        };
 >  
-> -  installPhase = ''
-> -    runHook preInstall
-> -    dune install --prefix=$out --libdir=$dev/lib/ocaml/${ocaml.version}/site-lib/ ${pname}
-> -    runHook postInstall
-> -  '';
+>        dates = mkOption {
+> -        default = "04:40";
+>          type = types.str;
+> +        default = "daily";
 
-Why has this been removed? IMHO, it should be restored.
+Well, I read systemd manual, but I am not sure if persistent applies to a specific date/time. It looked it applies only to intervals, but I might be wrong. Do you know it better?
