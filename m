@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] par: fix static build
-Date: Wed, 30 Dec 2020 12:43:40 +0000
-Message-ID: <107961.rc550182202@nixpkgs.nixlore.dev>
-In-Reply-To: <107961.patch.11033cbb6b88@nixpkgs.nixlore.dev>
-References: <107961@nixpkgs.nixlore.dev> <107961.patch.11033cbb6b88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.PyChromecast: 7.5.1 -> 7.7.1
+Date: Wed, 30 Dec 2020 12:44:09 +0000
+Message-ID: <107964.c752540967@nixpkgs.nixlore.dev>
+In-Reply-To: <107964@nixpkgs.nixlore.dev>
+References: <107964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107961#discussion_r550182202
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107964#issuecomment-752540967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
-> @@ -18,7 +22,7 @@ stdenv.mkDerivation {
->      })
->    ];
->  
-> -  buildPhase = ''make -f protoMakefile'';
-> +  buildPhase = ''make -f protoMakefile CC="${cc} -c" LINK1=${cc}'';
+Result of `nixpkgs-review pr 107964` [1](https://github.com/Mic92/nixpkgs-review)
 
-targetPrefix should be empty for non-cross builds.
+  15 packages built:
 
-```suggestion
-  buildPhase = ''make -f protoMakefile CC="${stdenv.cc.targetPrefix}cc -c" LINK1=${stdenv.cc.targetPrefix}cc'';
-```
+- catt
+- gnomecast
+- mkchromecast
+- python37Packages.PyChromecast
+- python37Packages.paste
+- python37Packages.poster3
+- python37Packages.sqlobject
+- python38Packages.PyChromecast
+- python38Packages.paste
+- python38Packages.poster3
+- python38Packages.sqlobject
+- python39Packages.PyChromecast
+- python39Packages.paste
+- python39Packages.poster3
+- python39Packages.sqlobject
