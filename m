@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lua 5.3 needs to be bumped to 5.3.6, package Lua 5.4.0
-Date: Tue, 29 Dec 2020 23:57:45 +0000
-Message-ID: <99261.closed.1609286265@nixpkgs.nixlore.dev>
-In-Reply-To: <99261@nixpkgs.nixlore.dev>
-References: <99261@nixpkgs.nixlore.dev>
+Subject: Re: Baloo on plasma5 indexes /nix and exclude list is not preserved
+Date: Wed, 30 Dec 2020 09:20:46 +0000
+Message-ID: <99120.c752387289@nixpkgs.nixlore.dev>
+In-Reply-To: <99120@nixpkgs.nixlore.dev>
+References: <99120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99261
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99120#issuecomment-752387289
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@x61s To me this seems like a bug in `baloo`, it shouldn't follow symlinks outside included trees. Perhaps you could report an issue at https://phabricator.kde.org/project/view/261/?
