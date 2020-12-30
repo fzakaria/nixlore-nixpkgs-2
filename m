@@ -1,37 +1,21 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] msbuild: use roslyn from package
-Date: Wed, 30 Dec 2020 16:18:50 +0000
-Message-ID: <107977.patch.76d615532baa@nixpkgs.nixlore.dev>
-In-Reply-To: <107977@nixpkgs.nixlore.dev>
-References: <107977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.r2pipe: Fix build
+Date: Wed, 30 Dec 2020 16:22:07 +0000
+Message-ID: <107973.c752679434@nixpkgs.nixlore.dev>
+In-Reply-To: <107973@nixpkgs.nixlore.dev>
+References: <107973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977/commits/76d615532baa725d91387cfabb3bd423b6e09bec
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107973#issuecomment-752679434
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/msbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 107973` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/build-managers/msbuild/default.nix b/pkgs/development/tools/build-managers/msbuild/default.nix
-index da4d34f771a0..fe6a0d4dcaca 100644
---- a/pkgs/development/tools/build-managers/msbuild/default.nix
-+++ b/pkgs/development/tools/build-managers/msbuild/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, makeWrapper, glibcLocales, mono, dotnetPackages, unzip, dotnet-sdk, writeText }:
-+{ lib, stdenv, fetchurl, fetchpatch, makeWrapper, glibcLocales, mono, dotnetPackages, unzip, dotnet-sdk, writeText, roslyn }:
- 
- let
- 
-@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     stage1/mono-msbuild/msbuild mono/build/install.proj /p:MonoInstallPrefix="$out" /p:Configuration=Release-MONO
- 
--    ln -s ${mono}/lib/mono/msbuild/Current/bin/Roslyn $out/lib/mono/msbuild/Current/bin/Roslyn
-+    ln -s ${roslyn}/lib/dotnet/microsoft.net.compilers.toolset/*/tasks/net472 $out/lib/mono/msbuild/Current/bin/Roslyn
- 
-     makeWrapper ${mono}/bin/mono $out/bin/msbuild \
-       --set-default MONO_GC_PARAMS "nursery-size=64m" \
+  3 packages built:
+
+- python37Packages.r2pipe
+- python38Packages.r2pipe
+- python39Packages.r2pipe
