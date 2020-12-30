@@ -1,35 +1,33 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: add iammrinal0
-Date: Wed, 30 Dec 2020 14:32:19 +0000
-Message-ID: <107966.patch.35a7f79e2745@nixpkgs.nixlore.dev>
-In-Reply-To: <107966@nixpkgs.nixlore.dev>
-References: <107966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tbb: fix installPhase bug skipping hooks
+Date: Wed, 30 Dec 2020 14:48:27 +0000
+Message-ID: <107967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107966/commits/35a7f79e27457ff2cc94f4e3f996715f49a782d9
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107967
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+If you have a pre/post install hook in an overlay, it currently does not run.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4b2dc4914769..90c047d3fab7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3693,6 +3693,12 @@
-     githubId = 2789926;
-     name = "Imran Hossain";
-   };
-+  iammrinal0 = {
-+    email = "nixpkgs@mrinalpurohit.in";
-+    github = "iammrinal0";
-+    githubId = 890062;
-+    name = "Mrinal";
-+  };
-   iand675 = {
-     email = "ian@iankduncan.com";
-     github = "iand675";
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107967
+base-commit: 58f3c19b78594e1839abf702fa73ddf9d7a96437
