@@ -1,26 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gospider,pythonPackages.vcver,pythonPackages.pysvn,netease-music-tui: Small fixes
-Date: Wed, 30 Dec 2020 21:09:58 +0000
-Message-ID: <107990.c752759413@nixpkgs.nixlore.dev>
-In-Reply-To: <107990@nixpkgs.nixlore.dev>
-References: <107990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-file-transfer: 4.1 -> 4.2
+Date: Wed, 30 Dec 2020 21:16:08 +0000
+Message-ID: <107950.c752760928@nixpkgs.nixlore.dev>
+In-Reply-To: <107950@nixpkgs.nixlore.dev>
+References: <107950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107990#issuecomment-752759413
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107950#issuecomment-752760928
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```pytb
-Check whether the following modules can be imported: pysvn
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "<string>", line 1, in <lambda>
-  File "/nix/store/401hv5vy6jm6wyppmlaalakdlsrzchc6-python3-3.7.9/lib/python3.7/importlib/__init__.py", line 127, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-  File "<frozen importlib._bootstrap>", line 1006, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 983, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 965, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'pysvn'
-```
+looks like LGPL-2.1+ to me (see the header of [cli/Command.cpp](https://github.com/whoozle/android-file-transfer-linux/blob/aae01686b511543f2d05aa6c1d921b8f1e849922/cli/Command.cpp) for example)
