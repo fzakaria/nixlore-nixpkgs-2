@@ -1,27 +1,38 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] par: fix static build
-Date: Wed, 30 Dec 2020 11:48:31 +0000
-Message-ID: <107961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] par: fix static build
+Date: Wed, 30 Dec 2020 11:48:32 +0000
+Message-ID: <107961.patch.a5f92046ce8c@nixpkgs.nixlore.dev>
+In-Reply-To: <107961@nixpkgs.nixlore.dev>
+References: <107961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107961/commits/a5f92046ce8c563fe2f015464ef88255c20b42c7
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This change causes rebuild of both glibc and musl dynamic variants, but
+no cascade rebuilds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107961
-base-commit: 59d3f03eee2712d0d27b3f15bc04b7fb7d940b67
+ pkgs/tools/text/par/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
+index 54b5e6566e87..d988b2bbbf55 100644
+--- a/pkgs/tools/text/par/default.nix
++++ b/pkgs/tools/text/par/default.nix
+@@ -18,7 +18,12 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  buildPhase = ''make -f protoMakefile'';
++  makefile = "protoMakefile";
++  preBuild = ''
++    makeFlagsArray=+( CC="${stdenv.cc.targetPrefix}cc -c" \
++                      LINK1=${stdenv.cc.targetPrefix}cc   \
++                    )
++  '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
