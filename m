@@ -1,15 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] printrun: unstable-2015-03-10 -> 1.6.0
-Date: Wed, 30 Dec 2020 22:18:29 +0000
-Message-ID: <107986.c752775320@nixpkgs.nixlore.dev>
-In-Reply-To: <107986@nixpkgs.nixlore.dev>
-References: <107986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyftdi: 0.51.2 -> 0.52.0
+Date: Wed, 30 Dec 2020 22:20:18 +0000
+Message-ID: <107982.rc550343128@nixpkgs.nixlore.dev>
+In-Reply-To: <107982.patch.4c2edb86f266@nixpkgs.nixlore.dev>
+References: <107982@nixpkgs.nixlore.dev> <107982.patch.4c2edb86f266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107986#issuecomment-752775320
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107982#discussion_r550343128
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak I think Python 3 version is the current master branch (unreleased, future 2.x version), while this bump is related to 1.x branch that still uses Python 2.
+> diff --git a/pkgs/development/python-modules/pyftdi/default.nix b/pkgs/development/python-modules/pyftdi/default.nix
+> @@ -1,24 +1,39 @@
+> [...]
+> +    longDescription = ''
+> +      PyFtdi aims at providing a user-space driver for popular FTDI devices.
+> +      This includes UART, GPIO and multi-serial protocols (SPI, I2C, JTAG)
+> +      bridges.
+> +    '';
+>      homepage = "https://github.com/eblot/pyftdi";
+>      license = lib.licenses.bsd3;
+> +    maintainers = with maintainers; [ fab ];
+
+```suggestion
+    maintainers = with lib.maintainers; [ fab ];
+```
+
+```
+at: (37:24) in file: /home/jon/.cache/nixpkgs-review/pr-107982/nixpkgs/pkgs/development/python-modules/pyftdi/default.nix
+
+    36|     license = lib.licenses.bsd3;
+    37|     maintainers = with maintainers; [ fab ];
+      |                        ^
+    38|   };
+
+undefined variable 'maintainers'
+```
