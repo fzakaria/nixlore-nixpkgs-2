@@ -1,18 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
-Date: Wed, 30 Dec 2020 17:01:34 +0000
-Message-ID: <107834.c752690895@nixpkgs.nixlore.dev>
-In-Reply-To: <107834@nixpkgs.nixlore.dev>
-References: <107834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineStaging: fix mingwSupport
+Date: Wed, 30 Dec 2020 17:02:08 +0000
+Message-ID: <107916.c752691088@nixpkgs.nixlore.dev>
+In-Reply-To: <107916@nixpkgs.nixlore.dev>
+References: <107916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#issuecomment-752690895
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107916#issuecomment-752691088
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is however a breaking change. Should I remove the package alias?
-
-Uhm, it's likely it was never used outside of the NixOS module.
-I'd say to add a note in the release notes but keep the alias.
+@mweinelt I just launched it from Lutris with this configuration:
+```
+game:
+  exe: /home/kira/Games/wow/drive_c/Program Files (x86)/World of Warcraft/_retail_/Wow.exe
+  prefix: /home/kira/Games/wow
+system: {}
+wine:
+  custom_wine_path: /nix/store/wa8sp6dqnh63yr50d2dc3qnfcsqw9xx4-wine-wow-5.22-staging/bin/wine
+```
+I'm also using amdgpu on wayland (specifically with sway & an RX 590)
