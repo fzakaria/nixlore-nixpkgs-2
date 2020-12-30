@@ -1,24 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.zstandard: 0.14.1 -> 0.15.0
-Date: Wed, 30 Dec 2020 17:06:21 +0000
-Message-ID: <107946.r560130037@nixpkgs.nixlore.dev>
-In-Reply-To: <107946@nixpkgs.nixlore.dev>
-References: <107946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineStaging: fix mingwSupport
+Date: Wed, 30 Dec 2020 17:06:44 +0000
+Message-ID: <107916.c752692472@nixpkgs.nixlore.dev>
+In-Reply-To: <107916@nixpkgs.nixlore.dev>
+References: <107916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107946#pullrequestreview-560130037
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107916#issuecomment-752692472
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The package builds fine, but trying to run `./results/mitmproxy/bin/mitmproxy` (one of the packages that depends on `zstandard`) returns the following error:
-
+Hmm weird, I just tried launching with:
 ```
-ModuleNotFoundError: No module named 'zstandard.backend_c'
+WINEPREFIX=/home/kira/Games/wow /nix/store/wa8sp6dqnh63yr50d2dc3qnfcsqw9xx4-wine-wow-5.22-staging/bin/wine '/home/kira/Games/wow/drive_c/Program Files (x86)/World of Warcraft/_retail_/Wow.exe'
 ```
-Well, but running `./results/python39Packages.mitmproxy/bin/mitmproxy` works fine (python37Packages does not), so approving.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+and I'm getting the same issue. I wonder what Lutris is adding that's causing it to load properly :thinking: .
