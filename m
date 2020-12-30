@@ -1,22 +1,32 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] akonadi: add missing kaccounts deps
-Date: Wed, 30 Dec 2020 20:09:00 +0000
-Message-ID: <107948.rc550313662@nixpkgs.nixlore.dev>
-In-Reply-To: <107948.patch.0bc5689058dd@nixpkgs.nixlore.dev>
-References: <107948@nixpkgs.nixlore.dev> <107948.patch.0bc5689058dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] openblas: 0.3.12 -> 0.3.13
+Date: Wed, 30 Dec 2020 20:10:27 +0000
+Message-ID: <107987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107948#discussion_r550313662
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107987
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-> @@ -88,6 +88,7 @@ let
->        gwenview = callPackage ./gwenview.nix {};
->        incidenceeditor = callPackage ./incidenceeditor.nix {};
->        k3b = callPackage ./k3b.nix {};
-> +      kaccounts-integration = callPackage ./kaccounts-integration.nix {};
+###### Motivation for this change
+mostly bug fixes https://github.com/xianyi/OpenBLAS/releases/tag/v0.3.13
 
-This must also be added to the big `inherit` block in `mkLibsForQt5`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107987
+base-commit: a342282c91500ba5852898da8081f5aa75fc4916
