@@ -1,25 +1,17 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Wed, 30 Dec 2020 16:35:03 +0000
-Message-ID: <107959.rc550254158@nixpkgs.nixlore.dev>
-In-Reply-To: <107959.rc550251971@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev> <107959.rc550251971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2020.12.1 -> 2020.12.2
+Date: Wed, 30 Dec 2020 16:37:22 +0000
+Message-ID: <107975.r560119912@nixpkgs.nixlore.dev>
+In-Reply-To: <107975@nixpkgs.nixlore.dev>
+References: <107975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#discussion_r550254158
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107975#pullrequestreview-560119912
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
-> @@ -21,13 +21,45 @@ in
->        };
->  
->        dates = mkOption {
-> -        default = "03:15";
->          type = types.str;
-> +        default = "weekly";
-> +        example = "03:15";
+Approved.
 
-I was thinking about this. Is it wise / OK / expected to run garbage collector every day?
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
