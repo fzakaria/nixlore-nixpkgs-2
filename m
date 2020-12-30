@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
-Date: Wed, 30 Dec 2020 22:33:26 +0000
-Message-ID: <107440.r560216999@nixpkgs.nixlore.dev>
-In-Reply-To: <107440@nixpkgs.nixlore.dev>
-References: <107440@nixpkgs.nixlore.dev>
+Subject: Re: Darktable not recognizing Sony A7 III camera
+Date: Wed, 30 Dec 2020 23:51:02 +0000
+Message-ID: <107304.c752793451@nixpkgs.nixlore.dev>
+In-Reply-To: <107304@nixpkgs.nixlore.dev>
+References: <107304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#pullrequestreview-560216999
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107304#issuecomment-752793451
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! This is already looking awesome. Here is some minor things (mostly questions).
+dup of https://github.com/NixOS/nixpkgs/issues/99009.
