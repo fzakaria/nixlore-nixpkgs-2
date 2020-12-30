@@ -1,17 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2020.12.1 -> 2020.12.2
-Date: Wed, 30 Dec 2020 16:15:36 +0000
-Message-ID: <107975.c752677111@nixpkgs.nixlore.dev>
-In-Reply-To: <107975@nixpkgs.nixlore.dev>
-References: <107975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] msbuild / omnisharp-roslyn updates
+Date: Wed, 30 Dec 2020 16:18:41 +0000
+Message-ID: <107977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107975#issuecomment-752677111
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `denonavr` doesn't build with Python 3.9 but builds with older Pythons. Looks like an upstream issue, should we report it and disable the build of `denonavr` on Python 3.9 thinking ?
+###### Motivation for this change
 
-Thanks, reported in https://github.com/scarface-4711/denonavr/issues/179.
+My goal here was to fix omnisharp-roslyn (#98435).  Along the way I fixed a few msbuild things:
+
+- fixed missing libhostfxr
+- added a script to generate nuget dependencies
+- removed MSBuild.rsp
+- fixed MSBuildExtensionsPath when loading the dll
+
+I also upgraded it from 16.3 to 16.8.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107977
+base-commit: 87ca7432103d153b4a14e958d4260c9bf8d701a1
