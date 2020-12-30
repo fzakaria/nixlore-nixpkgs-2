@@ -1,24 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Wed, 30 Dec 2020 13:16:55 +0000
-Message-ID: <107957.rc550191798@nixpkgs.nixlore.dev>
-In-Reply-To: <107957.rc550178562@nixpkgs.nixlore.dev>
-References: <107957@nixpkgs.nixlore.dev> <107957.rc550178562@nixpkgs.nixlore.dev>
+Subject: Re: python3 library build is not deterministic
+Date: Wed, 30 Dec 2020 13:25:06 +0000
+Message-ID: <107951.c752595341@nixpkgs.nixlore.dev>
+In-Reply-To: <107951@nixpkgs.nixlore.dev>
+References: <107951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550191798
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107951#issuecomment-752595341
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -63,13 +63,16 @@ in {
->        };
->  
->        dates = mkOption {
-> -        default = "04:40";
->          type = types.str;
-> +        default = "daily";
-
-I thought just setting `persistent = true` fixed this issue. Does it not?
+I've got it reproducible again. Opening a PR soon. Some people are not going to like it though...
