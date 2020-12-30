@@ -1,27 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
-Date: Wed, 30 Dec 2020 22:24:39 +0000
-Message-ID: <104419.rc550343926@nixpkgs.nixlore.dev>
-In-Reply-To: <104419.rc550202885@nixpkgs.nixlore.dev>
-References: <104419@nixpkgs.nixlore.dev> <104419.rc550202885@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 23:07:08 +0000
+Message-ID: <104419.r560225804@nixpkgs.nixlore.dev>
+In-Reply-To: <104419@nixpkgs.nixlore.dev>
+References: <104419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r550343926
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#pullrequestreview-560225804
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +      environment.SERVER_ADDRESS = cfg.server;
-> +      environment.PRIVATE_KEY = cfg.privateKey;
-> +      environment.TENANT_ID = cfg.tenantId;
-> +
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        ExecStart = "${cfg.package}/bin/agent";
+Approved.
 
-I added this explicitly there.
+That's great, thanks :)
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
