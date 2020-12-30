@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiodnsbrute: init at 0.3.2
-Date: Wed, 30 Dec 2020 02:45:15 +0000
-Message-ID: <107912.c752307689@nixpkgs.nixlore.dev>
-In-Reply-To: <107912@nixpkgs.nixlore.dev>
-References: <107912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Unbreak assorted python3 packages
+Date: Wed, 30 Dec 2020 02:47:06 +0000
+Message-ID: <107903.rc549917300@nixpkgs.nixlore.dev>
+In-Reply-To: <107903.patch.1a75fd39405d@nixpkgs.nixlore.dev>
+References: <107903@nixpkgs.nixlore.dev> <107903.patch.1a75fd39405d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107912#issuecomment-752307689
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903#discussion_r549917300
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/clifford/default.nix b/pkgs/development/python-modules/clifford/default.nix
+> @@ -21,6 +22,10 @@ buildPythonPackage rec {
+>      inherit pname version;
+>      sha256 = "ade11b20d0631dfc9c2f18ce0149f1e61e4baf114108b27cfd68e5c1619ecc0c";
+>    };
+> +  patches = [ (fetchpatch {
+> +    url = "https://github.com/pygae/clifford/pull/388.patch";
+> +    sha256 = "0pkpwnk0kfdxsbzsxqlqh8kgif17l5has0mg31g3kyp8lncj89b1";
+> +  }) ];
 
-  1 package built:
-
-- aiodnsbrute
+do you mind adding a comment and a suggestion in which it can be removed.
+```suggestion
+  patches = [
+    # fix xyz, can be removed  next bump
+    (fetchpatch {
+      url = "https://github.com/pygae/clifford/pull/388.patch";
+     sha256 = "0pkpwnk0kfdxsbzsxqlqh8kgif17l5has0mg31g3kyp8lncj89b1";
+    })
+  ];
+```
