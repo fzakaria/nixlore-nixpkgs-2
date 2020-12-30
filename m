@@ -1,25 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sslyze: 3.0.0 -> 3.1.0
-Date: Tue, 29 Dec 2020 09:39:11 +0000
-Message-ID: <105905.c752013128@nixpkgs.nixlore.dev>
-In-Reply-To: <105905@nixpkgs.nixlore.dev>
-References: <105905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/msmtp: add msmtp module
+Date: Wed, 30 Dec 2020 04:08:21 +0000
+Message-ID: <105831.c752320847@nixpkgs.nixlore.dev>
+In-Reply-To: <105831@nixpkgs.nixlore.dev>
+References: <105831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105905#issuecomment-752013128
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105831#issuecomment-752320847
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 105905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 3 packages failed to build:
-> 10 packages built:
->
-> sslyze:
->
-> ```
-> ERROR: Could not find a version that satisfies the requirement cryptography<3.3,>=2.6 (from sslyze)
-> ERROR: No matching distribution found for cryptography<3.3,>=2.6
-> ```
-Thanks, fixed!
+Can it be ported to Stable?
