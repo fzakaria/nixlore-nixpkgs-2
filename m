@@ -1,13 +1,13 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Wed, 30 Dec 2020 15:35:44 +0000
-Message-ID: <107957.rc550234821@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 15:38:42 +0000
+Message-ID: <107957.rc550235840@nixpkgs.nixlore.dev>
 In-Reply-To: <107957.rc550178816@nixpkgs.nixlore.dev>
 References: <107957@nixpkgs.nixlore.dev> <107957.rc550178816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550234821
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550235840
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          system was powered down.
 > +        '';
 
-Do you know what documentation (where) exactly? If I can, I would update it.
+I don't know exactly, I think maybe it is only filled after the release is tagged :thinking: ?
