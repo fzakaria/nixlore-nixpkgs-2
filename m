@@ -1,17 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "flyfloh" <flyfloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: Remove go1.14 pinning.
-Date: Wed, 30 Dec 2020 12:14:29 +0000
-Message-ID: <107941.r560024288@nixpkgs.nixlore.dev>
-In-Reply-To: <107941@nixpkgs.nixlore.dev>
-References: <107941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Colmap: 3.5 -> 3.6 and fix colmapWithCuda build
+Date: Wed, 30 Dec 2020 12:18:24 +0000
+Message-ID: <107962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107941#pullrequestreview-560024288
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107962
+X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+#99098 
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107962
+base-commit: 3d2ffa3dbf8782158283a674c6fa03ffff78b019
