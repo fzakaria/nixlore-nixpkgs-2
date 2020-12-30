@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentabletdriver: init at 0.4.2/add module
-Date: Wed, 30 Dec 2020 02:31:56 +0000
-Message-ID: <107638.c752305411@nixpkgs.nixlore.dev>
-In-Reply-To: <107638@nixpkgs.nixlore.dev>
-References: <107638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 20201207T142850 -> 20201228T020543
+Date: Wed, 30 Dec 2020 02:31:57 +0000
+Message-ID: <107809.c752305417@nixpkgs.nixlore.dev>
+In-Reply-To: <107809@nixpkgs.nixlore.dev>
+References: <107809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107638#issuecomment-752305411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107809#issuecomment-752305417
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
