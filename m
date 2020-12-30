@@ -1,31 +1,74 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.syslog-message: init at 1.1.0
-Date: Wed, 30 Dec 2020 00:24:38 +0000
-Message-ID: <107929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.syslog-message: init at 1.1.0
+Date: Wed, 30 Dec 2020 00:24:39 +0000
+Message-ID: <107929.patch.6ebacefd0d18@nixpkgs.nixlore.dev>
+In-Reply-To: <107929@nixpkgs.nixlore.dev>
+References: <107929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107929/commits/6ebacefd0d187cb2dbe8ceaeb33f4488c5dcd354
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107929
-base-commit: 97d0953f9d791211a13f552ff94833771d2f4c07
+ .../ocaml-modules/syslog-message/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/syslog-message/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/syslog-message/default.nix b/pkgs/development/ocaml-modules/syslog-message/default.nix
+new file mode 100644
+index 000000000000..ba967d87446b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/syslog-message/default.nix
+@@ -0,0 +1,35 @@
++{ lib, buildDunePackage, fetchurl
++, astring, ptime, rresult, qcheck
++}:
++
++buildDunePackage rec {
++  pname = "syslog-message";
++  version = "1.1.0";
++
++  minimumOCamlVersion = "4.03";
++
++  useDune2 = true;
++
++  src = fetchurl {
++    url = "https://github.com/verbosemode/${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    sha256 = "0vy4dkl2q2fa6rzyfsvjyc9r1b9ymfqd6j35z2kp5vdc4r87053g";
++  };
++
++  propagatedBuildInputs = [
++    astring
++    ptime
++    rresult
++  ];
++
++  doCheck = true;
++  checkInputs = [
++    qcheck
++  ];
++
++  meta = with lib; {
++    description = "Syslog message parser";
++    homepage = "https://github.com/verbosemode/syslog-message";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 80c5c0a5a8a3..54714d16e86e 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -708,6 +708,8 @@ let
+ 
+     syslog = callPackage ../development/ocaml-modules/syslog { };
+ 
++    syslog-message = callPackage ../development/ocaml-modules/syslog-message { };
++
+     ocaml_text = callPackage ../development/ocaml-modules/ocaml-text { };
+ 
+     ocaml-version = callPackage ../development/ocaml-modules/ocaml-version { };
