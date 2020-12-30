@@ -1,51 +1,43 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] akonadi: add missing kaccounts deps
-Date: Wed, 30 Dec 2020 09:25:52 +0000
-Message-ID: <107948.patch.4a700a5cf1b3@nixpkgs.nixlore.dev>
-In-Reply-To: <107948@nixpkgs.nixlore.dev>
-References: <107948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixos/ssmtp: fix configuration generator to accomodate ssmtp
+Date: Wed, 30 Dec 2020 09:36:34 +0000
+Message-ID: <107949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107948/commits/4a700a5cf1b338ac13d840d5ecdd7b46fcc67be7
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107949
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To enable the KAccounts Integration for Akonadi, the following deps had
-to be added:
-- signond
-- accounts-qt
-- kaccounts-integration
----
- pkgs/applications/kde/akonadi/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/kde/akonadi/default.nix b/pkgs/applications/kde/akonadi/default.nix
-index 6ffe1e2de8aa..55e9e233bf62 100644
---- a/pkgs/applications/kde/akonadi/default.nix
-+++ b/pkgs/applications/kde/akonadi/default.nix
-@@ -1,8 +1,9 @@
- {
-   mkDerivation, lib, kdepimTeam,
--  extra-cmake-modules, shared-mime-info, qtbase,
--  boost, kcompletion, kconfigwidgets, kcrash, kdbusaddons, kdesignerplugin,
--  ki18n, kiconthemes, kio, kitemmodels, kwindowsystem, mysql, qttools,
-+  extra-cmake-modules, shared-mime-info, qtbase, accounts-qt,
-+  boost, kaccounts-integration, kcompletion, kconfigwidgets, kcrash, kdbusaddons,
-+  kdesignerplugin, ki18n, kiconthemes, kio, kitemmodels, kwindowsystem, mysql, qttools,
-+  signond,
- }:
- 
- mkDerivation {
-@@ -19,8 +20,8 @@ mkDerivation {
-   ];
-   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
-   buildInputs = [
--    kcompletion kconfigwidgets kcrash kdbusaddons kdesignerplugin ki18n
--    kiconthemes kio kwindowsystem qttools
-+    kaccounts-integration kcompletion kconfigwidgets kcrash kdbusaddons kdesignerplugin
-+    ki18n kiconthemes kio kwindowsystem accounts-qt qttools signond
-   ];
-   propagatedBuildInputs = [ boost kitemmodels ];
-   outputs = [ "out" "dev" ];
+This replaces `concatStringsSep "\n"` with the proper generator to make sure
+that the generated configuration file ends with a trailing `\n`, which is
+required by ssmtp's picky configuration parser to take the last configuration
+key into account.
+
+GitHub: closes #105704
+(cherry picked from commit a2c4419636802218e2cac198ba1bb55a37b2feff)
+
+This is a backport of https://github.com/NixOS/nixpkgs/pull/105706.
+CC @AndersonTorres (https://github.com/NixOS/nixpkgs/pull/105706#issuecomment-752320737)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Tested replacing the module locally
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107949
+base-commit: eedd79f0a5ed821bf95321b349384c04edf9dfb1
