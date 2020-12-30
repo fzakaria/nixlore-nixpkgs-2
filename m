@@ -1,21 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki-bin: CJK characters are displayed as rectangles
-Date: Wed, 30 Dec 2020 11:30:34 +0000
-Message-ID: <107874.c752438514@nixpkgs.nixlore.dev>
-In-Reply-To: <107874@nixpkgs.nixlore.dev>
-References: <107874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Wed, 30 Dec 2020 11:37:10 +0000
+Message-ID: <107831.rc550164204@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.rc549751726@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.rc549751726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107874#issuecomment-752438514
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r550164204
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I am able to reproduce that on macOS. Only with --pure.
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    Foundation
+> +    OpenGL
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D $releaseDir/emulsion $out/bin/emulsion
+> +  '' + lib.optionals (stdenv.isLinux) ''
 
-Anki is a GUI app though, comes with its own libraries and I think it can display the characters but the font just doesn't seem to define those characters' looks.
-
-Fonts in terminal apps are handled by the emulator and would be the same no matter how you run the TUI program.
-
-I'd recommend opening a new issue either way.
+I'm not following you.
+``optionals`` is working for me an ``optional`` gives me the above error.
+ofborg seems to get that error *with* the s.  I'm confused.
