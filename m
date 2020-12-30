@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 5.9.8 -> 5.10.4
-Date: Wed, 30 Dec 2020 20:28:57 +0000
-Message-ID: <106916.c752748541@nixpkgs.nixlore.dev>
-In-Reply-To: <106916@nixpkgs.nixlore.dev>
-References: <106916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: Big Sur-compatible stdenv bootstrap
+Date: Wed, 30 Dec 2020 20:36:50 +0000
+Message-ID: <107013.c752750606@nixpkgs.nixlore.dev>
+In-Reply-To: <107013@nixpkgs.nixlore.dev>
+References: <107013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106916#issuecomment-752748541
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107013#issuecomment-752750606
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, since you update the Linux package would you please consider merging this?
+Looks good to me. Tested that everything works along with https://github.com/NixOS/nixpkgs/pull/107262. Merging now.
