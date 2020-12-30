@@ -1,123 +1,59 @@
-From: "Milan Svoboda" <milan.svoboda@centrum.cz>
+From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/auto-upgrade: add persistent option
-Date: Wed, 30 Dec 2020 11:06:25 +0000
-Message-ID: <107957.patch.a5fb565bf50b@nixpkgs.nixlore.dev>
-In-Reply-To: <107957@nixpkgs.nixlore.dev>
-References: <107957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmTools.debClosureGenerator: Fix non-determinism in dependency graph
+Date: Wed, 30 Dec 2020 11:07:40 +0000
+Message-ID: <107958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957/commits/a5fb565bf50b4efb8409f58a5c7ba47418be64ad
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107958
+X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2205.section.xml |  8 ++++
- .../manual/release-notes/rl-2205.section.md   |  4 ++
- nixos/modules/tasks/auto-upgrade.nix          | 39 +++++++++++++++----
- 3 files changed, 44 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 96dbfd59c83b..85c97ead8c3f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -1506,6 +1506,14 @@
-           </listitem>
-         </itemizedlist>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The auto-upgrade service now accepts persistent (default:
-+          true) parameter. By default auto-upgrade will now run
-+          immediately if it would have been triggered at least once
-+          during the time when the timer was inactive.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           If you are using Wayland you can choose to use the Ozone
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index a1b0212fafc3..9d240c995918 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -520,6 +520,10 @@ In addition to numerous new and upgraded packages, this release has the followin
-   - Support for older versions of hadoop have been added to the module
-   - Overriding and extending site XML files has been made easier
- 
-+- The auto-upgrade service now accepts persistent (default: true) parameter.
-+  By default auto-upgrade will now run immediately if it would have been triggered at least
-+  once during the time when the timer was inactive.
-+
- - If you are using Wayland you can choose to use the Ozone Wayland support
-   in Chrome and several Electron apps by setting the environment variable
-   `NIXOS_OZONE_WL=1` (for example via
-diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-index a5755d08d7de..d00dc761d6e3 100644
---- a/nixos/modules/tasks/auto-upgrade.nix
-+++ b/nixos/modules/tasks/auto-upgrade.nix
-@@ -63,13 +63,16 @@ in {
-       };
- 
-       dates = mkOption {
--        default = "04:40";
-         type = types.str;
-+        default = "04:40";
-+        example = "daily";
-         description = ''
--          Specification (in the format described by
-+          How often or when upgrade occurs. For most desktop and server systems
-+          a sufficient upgrade frequency is once a day.
-+
-+          The format is described in
-           <citerefentry><refentrytitle>systemd.time</refentrytitle>
--          <manvolnum>7</manvolnum></citerefentry>) of the time at
--          which the update will occur.
-+          <manvolnum>7</manvolnum></citerefentry>.
-         '';
-       };
- 
-@@ -123,6 +126,22 @@ in {
-         });
-       };
- 
-+      persistent = mkOption {
-+        default = true;
-+        type = types.bool;
-+        example = false;
-+        description = ''
-+          Takes a boolean argument. If true, the time when the service
-+          unit was last triggered is stored on disk. When the timer is
-+          activated, the service unit is triggered immediately if it
-+          would have been triggered at least once during the time when
-+          the timer was inactive. Such triggering is nonetheless
-+          subject to the delay imposed by RandomizedDelaySec=. This is
-+          useful to catch up on missed runs of the service when the
-+          system was powered down.
-+        '';
-+      };
-+
-     };
- 
-   };
-@@ -217,11 +236,17 @@ in {
-       '';
- 
-       startAt = cfg.dates;
--    };
- 
--    systemd.timers.nixos-upgrade.timerConfig.RandomizedDelaySec =
--      cfg.randomizedDelaySec;
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+    };
- 
-+    systemd.timers.nixos-upgrade = {
-+      timerConfig = {
-+        RandomizedDelaySec = cfg.randomizedDelaySec;
-+        Persistent = cfg.persistent;
-+      };
-+    };
-   };
- 
- }
+By default, Perl versions since 5.8.1 use randomization to make hashes resistant to complexity attacks.
+
+That randomization makes building VM images such as `ubuntu1804x86_64` non-deterministic because the (imported) derivations built by `deb/deb-closure.pl` are not stable.
+
+This can easily be observed by repeating the following sequence of commands and noting the path of the image's `.drv` file:
+```sh
+nix-instantiate -E '(import <nixpkgs> {}).vmTools.diskImageFuns.ubuntu1804x86_64 {}'
+nix-store --delete /nix/store/*ubuntu-18.04-bionic-amd64.nix
+```
+One source of non-determinism is the handling of `Provides`/`Replaces`, which depends on the order of iteration over `%packages`.  Here is a diff showing the corresponding change in output:
+```diff
+ >>> awk
+-virtual awk: using original-awk
+-    original-awk: libc6 (>= 2.14)
++virtual awk: using mawk
++    mawk: libc6 (>= 2.14)
+ [...]
+-    mawk: libc6 (>= 2.14)
+->>> libc6
+```
+This patch sorts packages by name for `Provides`/`Replaces` processing, which seems to result in stable output.
+
+(If the above turns out not to be sufficient, one could also set the `PERL_HASH_SEED` and `PERL_PERTURB_KEYS` environment variables, documented in `perlrun`, to disable Perl's built-in randomization.  Complexity attacks are not an issue as we control and trust all inputs.)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - `nixos/tests/os-prober.nix`
+  - `nixos/tests/virtualbox.nix`
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+  - (None?)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+  - (None?)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107958
+base-commit: d5deb8c9a9b5a8bfad58511d67cfed44d880d88e
