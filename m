@@ -1,32 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.paho-mqtt: 1.5.0 -> 1.5.1
-Date: Wed, 30 Dec 2020 19:36:42 +0000
-Message-ID: <107984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.paho-mqtt: 1.5.0 -> 1.5.1
+Date: Wed, 30 Dec 2020 19:36:43 +0000
+Message-ID: <107984.patch.a705611b2946@nixpkgs.nixlore.dev>
+In-Reply-To: <107984@nixpkgs.nixlore.dev>
+References: <107984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107984/commits/a705611b294607de137c0e141a6fdfafd0a33863
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107984
-base-commit: ee5a73f5ac156861e633be54abc0c47d821a226f
+ pkgs/development/python-modules/paho-mqtt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paho-mqtt/default.nix b/pkgs/development/python-modules/paho-mqtt/default.nix
+index 977ba3cdeb8b..92f8f5d90f10 100644
+--- a/pkgs/development/python-modules/paho-mqtt/default.nix
++++ b/pkgs/development/python-modules/paho-mqtt/default.nix
+@@ -3,14 +3,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "paho-mqtt";
+-  version = "1.5.0";
++  version = "1.5.1";
+ 
+   # No tests in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "eclipse";
+     repo = "paho.mqtt.python";
+     rev = "v${version}";
+-    sha256 = "1fq5z53g2k18iiqnz5qq87vzjpppfza072nx0dwllmhimm2dskh5";
++    sha256 = "1y537i6zxkjkmi80w5rvd18npz1jm5246i2x8p3q7ycx94i8ixs0";
+   };
+ 
+   postPatch = ''
