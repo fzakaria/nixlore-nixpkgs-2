@@ -1,19 +1,21 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Wed, 30 Dec 2020 11:26:30 +0000
-Message-ID: <107957.r560010040@nixpkgs.nixlore.dev>
-In-Reply-To: <107957@nixpkgs.nixlore.dev>
-References: <107957@nixpkgs.nixlore.dev>
+Subject: Re: anki-bin: CJK characters are displayed as rectangles
+Date: Wed, 30 Dec 2020 11:30:34 +0000
+Message-ID: <107874.c752438514@nixpkgs.nixlore.dev>
+In-Reply-To: <107874@nixpkgs.nixlore.dev>
+References: <107874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#pullrequestreview-560010040
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107874#issuecomment-752438514
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Interesting, I am able to reproduce that on macOS. Only with --pure.
 
-code LGTM. Tested in the field, all my hosts updated.
+Anki is a GUI app though, comes with its own libraries and I think it can display the characters but the font just doesn't seem to define those characters' looks.
 
-Commit message and CONTRIBUTING.md, not to excessively nitpick, but this should be "nixos/auto-upgrade: add persistent option", otherwise it doesn't say what we're adding the option to. See most other commits on services for reference
+Fonts in terminal apps are handled by the emulator and would be the same no matter how you run the TUI program.
+
+I'd recommend opening a new issue either way.
