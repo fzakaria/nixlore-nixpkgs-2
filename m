@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage: fix build by adding missing deps
-Date: Wed, 30 Dec 2020 04:14:39 +0000
-Message-ID: <107914.merged.1609301679@nixpkgs.nixlore.dev>
-In-Reply-To: <107914@nixpkgs.nixlore.dev>
-References: <107914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 20201207T142850 -> 20201228T020543
+Date: Wed, 30 Dec 2020 04:15:31 +0000
+Message-ID: <107809.merged.1609301731@nixpkgs.nixlore.dev>
+In-Reply-To: <107809@nixpkgs.nixlore.dev>
+References: <107809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107914
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107809
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc523b938f0f2494aac08e00081729cede12aa74.
+Merged into master as 2518b486ef85001f961387a9a7be12a65cc68a12.
