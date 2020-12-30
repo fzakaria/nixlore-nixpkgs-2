@@ -1,27 +1,19 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Wed, 30 Dec 2020 12:48:27 +0000
-Message-ID: <107959.rc550183754@nixpkgs.nixlore.dev>
-In-Reply-To: <107959.rc550182708@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev> <107959.rc550182708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdns: Update to 2020-11-22 to remove go1.14 dep.
+Date: Wed, 30 Dec 2020 13:06:03 +0000
+Message-ID: <107939.r560040402@nixpkgs.nixlore.dev>
+In-Reply-To: <107939@nixpkgs.nixlore.dev>
+References: <107939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#discussion_r550183754
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107939#pullrequestreview-560040402
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
-> @@ -50,11 +82,18 @@ in
-> [...]
->  
-> -    systemd.services.nix-gc =
-> -      { description = "Nix Garbage Collector";
-> -        script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
-> -        startAt = optional cfg.automatic cfg.dates;
-> +    systemd.services.nix-gc = {
-> +      description = "Nix Garbage Collector";
-> +      script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
+Approved.
 
-I didn't touch this part. But if you want it in this merge request I can commit your suggestion.
+Thank you, looks go to go: builds and `nixosTests.ncdns` passed.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
