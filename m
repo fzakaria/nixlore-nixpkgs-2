@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
-Date: Wed, 30 Dec 2020 14:59:50 +0000
-Message-ID: <107965.c752651510@nixpkgs.nixlore.dev>
-In-Reply-To: <107965@nixpkgs.nixlore.dev>
-References: <107965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: 319.0.0 -> 321.0.0
+Date: Wed, 30 Dec 2020 15:01:50 +0000
+Message-ID: <107966.r560082801@nixpkgs.nixlore.dev>
+In-Reply-To: <107966@nixpkgs.nixlore.dev>
+References: <107966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-752651510
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107966#pullrequestreview-560082801
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Non-optimized bytecode is now removed, which I think means `__debug__ = false`.
+Approved.
 
-I don't know which .pyc is actually picked up when bytecode is available for multiple optimization levels.
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
