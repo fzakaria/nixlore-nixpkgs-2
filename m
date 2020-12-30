@@ -1,17 +1,32 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "jakeisnt" <jakeisnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cling is packaged in a way that makes it slightly inconvenient to work with an external clang
-Date: Wed, 30 Dec 2020 21:20:14 +0000
-Message-ID: <107970.c752761982@nixpkgs.nixlore.dev>
-In-Reply-To: <107970@nixpkgs.nixlore.dev>
-References: <107970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mopidy-scrobbler: init at 2.0.1
+Date: Wed, 30 Dec 2020 21:20:49 +0000
+Message-ID: <107993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107970#issuecomment-752761982
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993
+X-GitHub-Login: jakeisnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the contents of `<cling-unwrapped>/include` and `<cling-unwrapped>/lib/clang/5.0.2/include` are different. The former looks like it has more internal/AST-related stuff and the latter more for users of the clang compiler. FWIW I didn't package the includes this way deliberately, that's just the way Cling does it.
+###### Motivation for this change
+[Mopidy-Scrobbler](https://github.com/mopidy/mopidy-scrobbler) is a Mopidy extensions maintained by the Mopidy organization. Many other Mopidy extensions maintained by them are already packaged.
 
-You mentioned in the `cling` issue you filed that you want to poke around with the ASTs of some other Clang version...I'm not sure how well that's going to work given that `cling` is compiled against a specific `clang` and has AST details baked in. Maybe you could build against a different `clang`. Although I have a vague memory that Cling needs to be built against Clang/LLVM 5 (not positive though).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107993
+base-commit: 9f33d6589afc83fc32098fa788cbf082258243af
