@@ -1,61 +1,23 @@
-From: "aszlig" <aszlig@nix.build>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.r2pipe: Fix build
-Date: Wed, 30 Dec 2020 15:11:30 +0000
-Message-ID: <107973.patch.dfbedd66c68d@nixpkgs.nixlore.dev>
-In-Reply-To: <107973@nixpkgs.nixlore.dev>
-References: <107973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
+Date: Wed, 30 Dec 2020 15:13:51 +0000
+Message-ID: <107783.c752656329@nixpkgs.nixlore.dev>
+In-Reply-To: <107783@nixpkgs.nixlore.dev>
+References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107973/commits/dfbedd66c68db1415332c085ce61fa3154d63cc1
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-752656329
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regression introduced by 6556711c87f42e064ba01deb4c1e0aa917be8d66.
+> I don't think our darwin really needs a new mesa, as we want the drivers (and libGL*) from the OS anyway. So perhaps we can split darwin to use an older version or something... I think it's mainly headers that we want.
 
-The string start and end quoting styles have changed in the upstream
-source code between version 1.4.2 and version 1.5.3, so the checkPhase
-now results in the following error:
+Right, that, or reverting the patch that is causing trouble on darwin.
 
-  ======================================================================
-  ERROR: native (unittest.loader._FailedTest)
-  ----------------------------------------------------------------------
-  ImportError: Failed to import test module: native
-  Traceback (most recent call last):
-    File ".../unittest/loader.py", line 154, in loadTestsFromName
-      module = __import__(module_name)
-    File "/build/r2pipe-1.5.3/r2pipe/native.py", line 113, in <module>
-      class RCore(Structure):  # 1
-    File "/build/r2pipe-1.5.3/r2pipe/native.py", line 125, in RCore
-      cmd_str, r_core_cmd_str = register(
-    File "/build/r2pipe-1.5.3/r2pipe/native.py", line 108, in register
-      method = WrappedRMethod(cname, args, ret)
-    File "/build/r2pipe-1.5.3/r2pipe/native.py", line 53, in __init__
-      r2 = r2lib()
-    File "/build/r2pipe-1.5.3/r2pipe/native.py", line 27, in r2lib
-      raise ImportError("No native r_core library")
-  ImportError: No native r_core library
+There is however now a Mesa PR disabling this code path for darwin https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/8269/diffs?commit_id=f4403f70fe5bf2ec41af5546122f0d78caffa984. @r-burns seeing you're involved in testing this PR, could you open a PR that fetches this patch and test it?
 
-Signed-off-by: aszlig <aszlig@nix.build>
 ---
- pkgs/development/python-modules/r2pipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/r2pipe/default.nix b/pkgs/development/python-modules/r2pipe/default.nix
-index 341d3f9660c5..7c1bb88bcaae 100644
---- a/pkgs/development/python-modules/r2pipe/default.nix
-+++ b/pkgs/development/python-modules/r2pipe/default.nix
-@@ -18,10 +18,10 @@ buildPythonPackage rec {
-   ''
-     # Fix find_library, can be removed after
-     # https://github.com/NixOS/nixpkgs/issues/7307 is resolved.
--    substituteInPlace r2pipe/native.py --replace "find_library('r_core')" "'${libr_core}'"
-+    substituteInPlace r2pipe/native.py --replace 'find_library("r_core")' "'${libr_core}'"
- 
-     # Fix the default r2 executable
--    substituteInPlace r2pipe/open_sync.py --replace "r2e = 'radare2'" "r2e = '${radare2}/bin/radare2'"
-+    substituteInPlace r2pipe/open_sync.py --replace 'r2e = "radare2"' "r2e = '${radare2}/bin/radare2'"
-     substituteInPlace r2pipe/open_base.py --replace 'which("radare2")' "'${radare2}/bin/radare2'"
-   '';
- 
+Then there is aarch64. I think that if there is no solution for aarch64 by the weekend we need to revert the gcc/binutils change. On the other hand, the best way to get attention to an issue is to break master :)
