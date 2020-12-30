@@ -1,32 +1,38 @@
-From: "jakeisnt" <jakeisnt@users.noreply.github.com>
+From: "jakeisnt" <jakechv@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mopidy-scrobbler: init at 2.0.1
-Date: Wed, 30 Dec 2020 21:20:49 +0000
-Message-ID: <107993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add jakeisnt
+Date: Wed, 30 Dec 2020 21:20:50 +0000
+Message-ID: <107993.patch.baf64804e72e@nixpkgs.nixlore.dev>
+In-Reply-To: <107993@nixpkgs.nixlore.dev>
+References: <107993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993/commits/baf64804e72e373004a21136f63e0bac39fd235d
 X-GitHub-Login: jakeisnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Mopidy-Scrobbler](https://github.com/mopidy/mopidy-scrobbler) is a Mopidy extensions maintained by the Mopidy organization. Many other Mopidy extensions maintained by them are already packaged.
+Sort jakeisnt in maintainer list
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+maintainers: add jakeisnt
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107993
-base-commit: 9f33d6589afc83fc32098fa788cbf082258243af
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5ce46ff64365..dd6afb408531 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3923,6 +3923,12 @@
+     githubId = 2179419;
+     name = "Arseniy Seroka";
+   };
++  jakeisnt = {
++    name = "Jacob Chvatal";
++    email = "jake@isnt.online";
++    github = "jakeisnt";
++    githubId = 29869612;
++  };
+   jakelogemann = {
+     email = "jake.logemann@gmail.com";
+     github = "jakelogemann";
