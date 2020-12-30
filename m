@@ -1,35 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Pontus Stenetorp" <pontus@stenetorp.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fdm: 1.9.0.20170124 -> 2.0
-Date: Wed, 30 Dec 2020 07:05:06 +0000
-Message-ID: <107945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add ninjin
+Date: Wed, 30 Dec 2020 07:05:07 +0000
+Message-ID: <107945.patch.6c509c3eb173@nixpkgs.nixlore.dev>
+In-Reply-To: <107945@nixpkgs.nixlore.dev>
+References: <107945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107945/commits/6c509c3eb173edabb69ff963dd144b1bf3c66c16
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[fdm](https://github.com/nicm/fdm) 2.0 was released last year and our version was from 2017.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Added myself as maintainer as I am an active NixOS user and heavy fdm user (I receive notifications for changes in the upstream repository).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107945
-base-commit: 8ba15f6383c74e981d8038fa19cc77ed0c53ba22
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4b2dc4914769..5ce46ff64365 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6441,6 +6441,16 @@
+     githubId = 1219785;
+     name = "Félix Baylac-Jacqué";
+   };
++  ninjin = {
++    email = "pontus@stenetorp.se";
++    github = "ninjin";
++    githubId = 354934;
++    name = "Pontus Stenetorp";
++    keys = [{
++      longkeyid = "rsa4096/0xD430287500E6483C";
++      fingerprint = "0966 2F9F 3FDA C22B C22E  4CE1 D430 2875 00E6 483C";
++    }];
++  };
+   nioncode = {
+     email = "nioncode+github@gmail.com";
+     github = "nioncode";
