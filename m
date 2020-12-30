@@ -1,43 +1,34 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage: reintroduce dev output
-Date: Wed, 30 Dec 2020 15:10:29 +0000
-Message-ID: <107971.patch.03d886c58e2b@nixpkgs.nixlore.dev>
-In-Reply-To: <107971@nixpkgs.nixlore.dev>
-References: <107971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librepo: enable zchunk support on darwin
+Date: Wed, 30 Dec 2020 15:10:56 +0000
+Message-ID: <107972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107971/commits/03d886c58e2b06ce57d6fa7be98ccad893e08922
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107972
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changed dune install directive to install libraries to the dev
-output was removed by mistake.
----
- pkgs/development/ocaml-modules/mirage/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/mirage/default.nix b/pkgs/development/ocaml-modules/mirage/default.nix
-index 5160734e4f89..6b8bcb1fbe94 100644
---- a/pkgs/development/ocaml-modules/mirage/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, alcotest
-+{ lib, buildDunePackage, ocaml, alcotest
- , functoria, mirage-runtime, bos
- , ipaddr, astring, logs, stdlib-shims
- }:
-@@ -28,6 +28,12 @@ buildDunePackage rec {
-     alcotest
-   ];
- 
-+  installPhase = ''
-+    runHook preInstall
-+    dune install --prefix=$out --libdir=$dev/lib/ocaml/${ocaml.version}/site-lib/ ${pname}
-+    runHook postInstall
-+  '';
-+
-   meta = mirage-runtime.meta // {
-     description = "The MirageOS library operating system";
-   };
+Thanks to @nima2007 's work in https://github.com/NixOS/nixpkgs/pull/107443, we can now enable zchunk support on Darwin as well.
+For Linux, this PR is a noop.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107972
+base-commit: e92cc61453b44d00143c972336ec4fd15c2c2aaf
