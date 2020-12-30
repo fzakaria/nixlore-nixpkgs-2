@@ -1,19 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdns: Update to 2020-11-22 to remove go1.14 dep.
-Date: Wed, 30 Dec 2020 13:06:03 +0000
-Message-ID: <107939.r560040402@nixpkgs.nixlore.dev>
-In-Reply-To: <107939@nixpkgs.nixlore.dev>
-References: <107939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentabletdriver: init at 0.4.2/add module
+Date: Wed, 30 Dec 2020 13:07:26 +0000
+Message-ID: <107638.rc550189043@nixpkgs.nixlore.dev>
+In-Reply-To: <107638.patch.791ef2e848cd@nixpkgs.nixlore.dev>
+References: <107638@nixpkgs.nixlore.dev> <107638.patch.791ef2e848cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107939#pullrequestreview-560040402
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107638#discussion_r550189043
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  options = {
+> +    hardware.opentabletdriver = {
+> +      enable = mkOption {
+> +        default = false;
+> +        type = types.bool;
+> +        description = ''
+> +          Enable OpenTabletDriver udev rules and blacklist kernel modules known
+> +          to conflict with OpenTabletDriver.
 
-Thank you, looks go to go: builds and `nixosTests.ncdns` passed.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+This also starts the service. Maybe just say "enable"? Although the blacklist warning does seem interesting.
