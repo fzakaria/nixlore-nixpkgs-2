@@ -1,35 +1,33 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stdenv/native: get bash from /usr/local/bin/bash on darwin
-Date: Wed, 30 Dec 2020 21:38:10 +0000
-Message-ID: <107995.patch.23ed4f76900d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] perl: check that stdenv.cc.cc is non-null
+Date: Wed, 30 Dec 2020 21:38:11 +0000
+Message-ID: <107995.patch.c4fd9be57101@nixpkgs.nixlore.dev>
 In-Reply-To: <107995@nixpkgs.nixlore.dev>
 References: <107995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107995/commits/23ed4f76900dac3aa35d418a63ac03c993d8b54a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107995/commits/c4fd9be571014c3a354e28f2cebfe584fcbf4206
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bash in /bin/bash is too old (3.2.57) to run setup.sh correctly.
-Native tools users need at least Bash 4 to use Nixpkgs.
+In native stdenv, stdenv.cc may be set, but stdenv.cc.cc is not. So we
+need to verify this to avoid an evaluation error.
 ---
- pkgs/stdenv/native/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/perl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
-index b79b81253ad5..e7d9d8c2fdc9 100644
---- a/pkgs/stdenv/native/default.nix
-+++ b/pkgs/stdenv/native/default.nix
-@@ -8,7 +8,9 @@ let
-   inherit (localSystem) system;
- 
-   shell =
--    if system == "i686-freebsd" || system == "x86_64-freebsd" then "/usr/local/bin/bash"
-+    if system == "i686-freebsd" || system == "x86_64-freebsd" ||
-+       # bash 3.x is too old on darwin systems, so we need an externally installed one (at least bash 4)
-+       system == "x86_64-darwin" || system == "aarch64-darwin" then "/usr/local/bin/bash"
-     else "/bin/bash";
- 
-   path =
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 6b7d1d4d99cc..24e8dded95c2 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -137,7 +137,7 @@ let
+         substituteInPlace "$out"/lib/perl5/*/*/Config_heavy.pl \
+           --replace "${libcInc}" /no-such-path \
+           --replace "${
+-              if stdenv.hasCC then stdenv.cc.cc else "/no-such-path"
++              if (stdenv.hasCC && (stdenv.cc.cc or null) != null) then stdenv.cc.cc else "/no-such-path"
+             }" /no-such-path \
+           --replace "${stdenv.cc}" /no-such-path \
+           --replace "$man" /no-such-path
