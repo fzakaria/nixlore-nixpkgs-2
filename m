@@ -1,33 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.mirage-console: 3.0.2 -> 4.0.0 and add -unix package
-Date: Wed, 30 Dec 2020 00:13:26 +0000
-Message-ID: <107928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.mirage-console: 3.0.2 -> 4.0.0
+Date: Wed, 30 Dec 2020 00:13:27 +0000
+Message-ID: <107928.patch.b15ba2369fbf@nixpkgs.nixlore.dev>
+In-Reply-To: <107928@nixpkgs.nixlore.dev>
+References: <107928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107928/commits/b15ba2369fbfbafd3dc18dbe6b91411061145315
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#23955
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107928
-base-commit: 9b3ad00d8b39351700b97ad9427d42c783783e87
+ pkgs/development/ocaml-modules/mirage-console/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mirage-console/default.nix b/pkgs/development/ocaml-modules/mirage-console/default.nix
+index ccde5c5f2ae2..986084c3f54c 100644
+--- a/pkgs/development/ocaml-modules/mirage-console/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-console/default.nix
+@@ -4,13 +4,15 @@
+ 
+ buildDunePackage rec {
+   pname = "mirage-console";
+-  version = "3.0.2";
++  version = "4.0.0";
++
++  minimumOCamlVersion = "4.08";
+ 
+   useDune2 = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/mirage-console/releases/download/v${version}/mirage-console-v${version}.tbz";
+-    sha256 = "1fygk7pvlmwx6vd0h4cv9935xxhi64k2dgym41wf6qfkxgpp31lm";
++    sha256 = "11nwfd4kmmdzkrkhbakdi3cxhk8vi98l17960rgcf85c602gw6vp";
+   };
+ 
+   propagatedBuildInputs = [ lwt mirage-device mirage-flow ];
