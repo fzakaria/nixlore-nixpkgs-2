@@ -1,39 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buku: 4.4 -> 4.5
-Date: Wed, 30 Dec 2020 02:51:53 +0000
-Message-ID: <107935.patch.e5be5fbb71b3@nixpkgs.nixlore.dev>
-In-Reply-To: <107935@nixpkgs.nixlore.dev>
-References: <107935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: Fix build on darwin
+Date: Wed, 30 Dec 2020 02:53:26 +0000
+Message-ID: <107934.rc549918066@nixpkgs.nixlore.dev>
+In-Reply-To: <107934.patch.a69b5bf7ec4a@nixpkgs.nixlore.dev>
+References: <107934@nixpkgs.nixlore.dev> <107934.patch.a69b5bf7ec4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107935/commits/e5be5fbb71b3612cbd20be55a366237696022df5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107934#discussion_r549918066
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/buku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/gitoxide/default.nix b/pkgs/applications/version-management/gitoxide/default.nix
+> @@ -14,14 +14,14 @@ rustPlatform.buildRustPackage rec {
+>    cargoSha256 = "mitUyf/z7EgjKzFy8ZER8Ceoe9tk6r0ctSYdDG87rIU=";
+>  
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ openssl ];
+> +  buildInputs = [ openssl ]
+> +    ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
 
-diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-index 9b8f531e800e..459b2159a93f 100644
---- a/pkgs/applications/misc/buku/default.nix
-+++ b/pkgs/applications/misc/buku/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, python3, fetchFromGitHub }:
- 
- with python3.pkgs; buildPythonApplication rec {
--  version = "4.4";
-+  version = "4.5";
-   pname = "buku";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "buku";
-     rev = "v${version}";
--    sha256 = "10r5f1n0vcxxmqqqsgmlvibwg1xffijrr2id6r140rgiyhprz556";
-+    sha256 = "1lcq5fk8d5j2kfhn9m5l2hk46v7nj4vfa22m1psz35c9zpw4px8q";
-   };
- 
-   checkInputs = [
+Just use `lib.optionals` instead of `stdenv.lib.optionals` and you don't need to replace `lib` with `stdenv` on lines 1 and 23
