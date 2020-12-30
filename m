@@ -1,43 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tectonic: 0.3.3 -> 0.4.0
-Date: Wed, 30 Dec 2020 01:37:37 +0000
-Message-ID: <107930.patch.f6721542fe76@nixpkgs.nixlore.dev>
-In-Reply-To: <107930@nixpkgs.nixlore.dev>
-References: <107930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] broot: 1.0.8 -> 1.1.10
+Date: Wed, 30 Dec 2020 01:40:04 +0000
+Message-ID: <107931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107930/commits/f6721542fe76067542c75ed9635ae14c98a3a1ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107931
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.4.0
----
- pkgs/tools/typesetting/tectonic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
-index fc4a971f2304..d37a4a69570b 100644
---- a/pkgs/tools/typesetting/tectonic/default.nix
-+++ b/pkgs/tools/typesetting/tectonic/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tectonic";
--  version = "0.3.3";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "tectonic-typesetting";
-     repo = "tectonic";
-     rev = "tectonic@${version}";
--    sha256 = "1ncczcchyphprkrb8spya400gi212a6akx18fm3j4xdhmg9caj3f";
-+    sha256 = "1p93428ln3sfsflc7spjpfcgy81c4z5y0xhwv5mkgzf55g8nrin1";
-   };
- 
--  cargoSha256 = "11xvq0l9xrppcplkshd5wxv90s97x4iavhzbdk9px992zl0m6ar6";
-+  cargoSha256 = "0jzngl1iwrq20cx3l0mwdrrddvyw977rwb75nz1k4hkxjnicc1ga";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107931
+base-commit: 3c08a64b7dc4bf94a4e83dd0eac3253138ccfaea
