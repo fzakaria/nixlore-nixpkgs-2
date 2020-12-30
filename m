@@ -1,29 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Wed, 30 Dec 2020 11:37:10 +0000
-Message-ID: <107831.rc550164204@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.rc549751726@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.rc549751726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
+Date: Wed, 30 Dec 2020 11:40:49 +0000
+Message-ID: <107957.c752453436@nixpkgs.nixlore.dev>
+In-Reply-To: <107957@nixpkgs.nixlore.dev>
+References: <107957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r550164204
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#issuecomment-752453436
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    Foundation
-> +    OpenGL
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + lib.optionals (stdenv.isLinux) ''
-
-I'm not following you.
-``optionals`` is working for me an ``optional`` gives me the above error.
-ofborg seems to get that error *with* the s.  I'm confused.
+Oh, sure. Updated. Thanks!
