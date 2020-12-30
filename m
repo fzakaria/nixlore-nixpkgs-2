@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools.debClosureGenerator: Fix non-determinism in dependency graph
-Date: Wed, 30 Dec 2020 17:28:21 +0000
-Message-ID: <107958.c752698679@nixpkgs.nixlore.dev>
-In-Reply-To: <107958@nixpkgs.nixlore.dev>
-References: <107958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: Handle codeload.github.com tarballs
+Date: Wed, 30 Dec 2020 17:33:57 +0000
+Message-ID: <107979.rc550271488@nixpkgs.nixlore.dev>
+In-Reply-To: <107979.patch.32c9918ba67a@nixpkgs.nixlore.dev>
+References: <107979@nixpkgs.nixlore.dev> <107979.patch.32c9918ba67a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107958#issuecomment-752698679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107979#discussion_r550271488
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```shell
-> nix-instantiate -E '(import <nixpkgs> {}).vmTools.diskImageFuns.ubuntu1804x86_64 {}'
-> nix-store --delete /nix/store/*ubuntu-18.04-bionic-amd64.nix
-> ```
-I've run those commands 3 times and the output is deterministic for me. Am I missing something?
+> diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/urlToName.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/urlToName.js
+> @@ -7,9 +7,16 @@ const path = require('path')
+> [...]
+> -  if (url.startsWith('git+')) {
+> +
+> +  // Yarn generates `codeload.github.com` tarball URLs, where the final
+> +  // path component (file name) is the git hash. See #111.
+> +  // See also https://github.com/yarnpkg/yarn/blob/989a7406/src/resolvers/exotics/github-resolver.js#L24-L26
+> +  let isCodeloadGitTarballUrl =
+> +    url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')
+> +  if (url.startsWith('git+') || isCodeloadGitTarballUrl) {
+
+Note this differs from https://github.com/nix-community/yarn2nix/pull/130/files by a lacking newline, we probably want to have it look exactly the same to be able to port patches easily until that code duplicaiton is resolved.
