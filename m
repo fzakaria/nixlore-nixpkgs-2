@@ -1,15 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineStaging: fix mingwSupport
-Date: Wed, 30 Dec 2020 19:17:35 +0000
-Message-ID: <107916.c752729518@nixpkgs.nixlore.dev>
-In-Reply-To: <107916@nixpkgs.nixlore.dev>
-References: <107916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: Remove go1.14 pinning.
+Date: Wed, 30 Dec 2020 19:17:55 +0000
+Message-ID: <107941.c752729605@nixpkgs.nixlore.dev>
+In-Reply-To: <107941@nixpkgs.nixlore.dev>
+References: <107941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107916#issuecomment-752729518
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107941#issuecomment-752729605
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just FYU  dxvk don't work on old GPU . Also I plan to switch to mingw as default at some point after 6.0 release.
+Result of `nixpkgs-review pr 107941` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ipfs-cluster
