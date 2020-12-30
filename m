@@ -1,24 +1,34 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Wed, 30 Dec 2020 14:58:40 +0000
-Message-ID: <107957.rc550223070@nixpkgs.nixlore.dev>
-In-Reply-To: <107957.rc550178562@nixpkgs.nixlore.dev>
-References: <107957@nixpkgs.nixlore.dev> <107957.rc550178562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.psutil: 5.7.3 -> 5.8.0
+Date: Wed, 30 Dec 2020 14:59:23 +0000
+Message-ID: <107968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550223070
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -63,13 +63,16 @@ in {
->        };
->  
->        dates = mkOption {
-> -        default = "04:40";
->          type = types.str;
-> +        default = "daily";
+###### Motivation for this change
+Update to latest upstream release 5.8.0
 
-Well, I read systemd manual, but I am not sure if persistent applies to a specific date/time. It looked it applies only to intervals, but I might be wrong. Do you know it better?
+Changelog: https://github.com/giampaolo/psutil/blob/master/HISTORY.rst#580
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107968
+base-commit: 8eb607335b4652086352077269308e715fff7568
