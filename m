@@ -1,33 +1,42 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "Florian Pester" <florian.pester@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Colmap: 3.5 -> 3.6 and fix colmapWithCuda build
-Date: Wed, 30 Dec 2020 12:18:24 +0000
-Message-ID: <107962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] colmapWithCuda: fix build
+Date: Wed, 30 Dec 2020 12:18:25 +0000
+Message-ID: <107962.patch.75eef96f08c7@nixpkgs.nixlore.dev>
+In-Reply-To: <107962@nixpkgs.nixlore.dev>
+References: <107962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107962/commits/75eef96f08c7f5ef5f1cf1c9900359e06c556000
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#99098 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107962
-base-commit: 3d2ffa3dbf8782158283a674c6fa03ffff78b019
+ pkgs/applications/science/misc/colmap/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+index 83dff3e08f15..02592f808d8e 100644
+--- a/pkgs/applications/science/misc/colmap/default.nix
++++ b/pkgs/applications/science/misc/colmap/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchpatch, fetchFromGitHub, cmake, boost17x, ceres-solver, eigen,
++{ mkDerivation, lib, fetchFromGitHub, cmake, boost17x, ceres-solver, eigen,
+   freeimage, glog, libGLU, glew, qtbase,
+   cudaSupport ? false, cudatoolkit ? null }:
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9fdc2ef441b..f1d077f2a610 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8949,7 +8949,7 @@ in
+   colm = callPackage ../development/compilers/colm { };
+ 
+   colmap = libsForQt514.callPackage ../applications/science/misc/colmap { };
+-  colmapWithCuda = colmap.override { cudaSupport = true; };
++  colmapWithCuda = colmap.override { cudaSupport = true; cudatoolkit = cudatoolkit_11; };
+ 
+   chickenPackages_4 = callPackage ../development/compilers/chicken/4 { };
+   chickenPackages_5 = callPackage ../development/compilers/chicken/5 { };
