@@ -1,31 +1,28 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Wed, 30 Dec 2020 14:04:13 +0000
-Message-ID: <107959.rc550205598@nixpkgs.nixlore.dev>
-In-Reply-To: <107959.rc550182708@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev> <107959.rc550182708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] raspberrypi: update firmware, linux, tools to latest (~2020-12-01)
+Date: Wed, 30 Dec 2020 14:13:09 +0000
+Message-ID: <107637.c752635965@nixpkgs.nixlore.dev>
+In-Reply-To: <107637@nixpkgs.nixlore.dev>
+References: <107637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#discussion_r550205598
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107637#issuecomment-752635965
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
-> @@ -50,11 +82,18 @@ in
-> [...]
->  
-> -    systemd.services.nix-gc =
-> -      { description = "Nix Garbage Collector";
-> -        script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
-> -        startAt = optional cfg.automatic cfg.dates;
-> +    systemd.services.nix-gc = {
-> +      description = "Nix Garbage Collector";
-> +      script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
+My i2s sound card does not work with the 5.4 rpi4 or rpi3 kernel. The device tree overlays fail to build:
 
-Respectfully disagree with the suggestion. This has been done in 2013 and decided against in 65277727e89ef7cd8657eca1c0fda4c2892d3fea.
+```
+Error at 'compatible': FDT_ERR_NOTFOUND
+builder for '/nix/store/bk30gbx07bv0303ji08dzhblwrsc8jd8-device-tree-overlays.drv' failed with exit code 1
+```
 
-Additional arguments:
-- *don't fix it if it ain't broken*
-- unity of subject-matter: this PR is about the timer, not about tweaking the `ExecStart` value. This should be PRd and argued separately.
+This can be reproduced with the following config lines:
+
+```
+  boot.kernelPackages = pkgs.linuxPackages_rpi4;
+  hardware.deviceTree.enable = true;
+  hardware.deviceTree.overlays = [ "${pkgs.linux_rpi4}/dtbs/overlays/hifiberry-amp.dtbo" ];
+```
