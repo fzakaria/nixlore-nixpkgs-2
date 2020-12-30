@@ -1,33 +1,36 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] perl: check that stdenv.cc.cc is non-null
-Date: Wed, 30 Dec 2020 21:38:11 +0000
-Message-ID: <107995.patch.c4fd9be57101@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] stdenv/native: give /usr/local precedence over /usr and /
+Date: Wed, 30 Dec 2020 21:38:12 +0000
+Message-ID: <107995.patch.8cd3a7dcca62@nixpkgs.nixlore.dev>
 In-Reply-To: <107995@nixpkgs.nixlore.dev>
 References: <107995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107995/commits/c4fd9be571014c3a354e28f2cebfe584fcbf4206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107995/commits/8cd3a7dcca62f8304ce8b7193ca962150f65ca6f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In native stdenv, stdenv.cc may be set, but stdenv.cc.cc is not. So we
-need to verify this to avoid an evaluation error.
+/usr/local is usually going to be newer & more compatible with the
+system than /usr & /. For instance, macOS / Darwin comes with
+/bin/chmod which doesn’t understand ‘--’ flags. So, give /usr/local
+precedence so that the user can install the GNU versions of these
+utils themselves.
 ---
- pkgs/development/interpreters/perl/default.nix | 2 +-
+ pkgs/stdenv/native/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 6b7d1d4d99cc..24e8dded95c2 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -137,7 +137,7 @@ let
-         substituteInPlace "$out"/lib/perl5/*/*/Config_heavy.pl \
-           --replace "${libcInc}" /no-such-path \
-           --replace "${
--              if stdenv.hasCC then stdenv.cc.cc else "/no-such-path"
-+              if (stdenv.hasCC && (stdenv.cc.cc or null) != null) then stdenv.cc.cc else "/no-such-path"
-             }" /no-such-path \
-           --replace "${stdenv.cc}" /no-such-path \
-           --replace "$man" /no-such-path
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index e7d9d8c2fdc9..b7c2d274357f 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -17,7 +17,7 @@ let
+     (if system == "i686-solaris" then [ "/usr/gnu" ] else []) ++
+     (if system == "i686-netbsd" then [ "/usr/pkg" ] else []) ++
+     (if system == "x86_64-solaris" then [ "/opt/local/gnu" ] else []) ++
+-    ["/" "/usr" "/usr/local"];
++    [ "/usr/local"  "/usr" "/" ];
+ 
+   prehookBase = ''
+     # Disable purity tests; it's allowed (even needed) to link to
