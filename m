@@ -1,34 +1,63 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
-Date: Wed, 30 Dec 2020 04:36:33 +0000
-Message-ID: <107938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/borgbackup: Put excludes file path in job wrapper script
+Date: Wed, 30 Dec 2020 04:36:34 +0000
+Message-ID: <107938.patch.f2d7a78c2b21@nixpkgs.nixlore.dev>
+In-Reply-To: <107938@nixpkgs.nixlore.dev>
+References: <107938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938/commits/f2d7a78c2b21e73c4f4ae1c8d0665d478da9285c
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wrote my own `borg` wrapper scripts before realising that they are provided by the NixOS module.
-
-This adds documentation of the wrapper scripts.
-
-It also adds the path to the excludes file as a variable, because that is useful to know when testing filters.
-
-###### Things done
-
-- Built on platform(s)
-   - [x] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This makes it simpler to get the path of the generated excludes
+file. Just cat the wrapper script.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107938
-base-commit: c6fc79a2ac611b58ff93574cf787260ed2101d06
+ nixos/modules/services/backup/borgbackup.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index b2147c1bbfc9..1cf3fd6b83c4 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -47,7 +47,7 @@ let
+       ${optionalString (cfg.dumpCommand != null) ''${escapeShellArg cfg.dumpCommand} | \''}
+       borg create $extraArgs \
+         --compression ${cfg.compression} \
+-        --exclude-from ${mkExcludeFile cfg} \
++        --exclude-from "$excludeFile" \
+         $extraCreateArgs \
+         "::$archiveName$archiveSuffix" \
+         ${if cfg.paths == null then "-" else escapeShellArgs cfg.paths}
+@@ -95,13 +95,17 @@ let
+           ++ optional (isLocalPath cfg.repo) cfg.repo;
+         PrivateTmp = cfg.privateTmp;
+       };
+-      environment = {
+-        BORG_REPO = cfg.repo;
++      environment = mkBorgEnvironment cfg // {
+         inherit (cfg) extraArgs extraInitArgs extraCreateArgs extraPruneArgs;
+-      } // (mkPassEnv cfg) // cfg.environment;
++      };
+       inherit (cfg) startAt;
+     };
+ 
++  mkBorgEnvironment = cfg: {
++      BORG_REPO = cfg.repo;
++      excludeFile = mkExcludeFile cfg;
++    } // mkPassEnv cfg // cfg.environment;
++
+   # utility function around makeWrapper
+   mkWrapperDrv = {
+       original, name, set ? {}
+@@ -116,7 +120,7 @@ let
+   mkBorgWrapper = name: cfg: mkWrapperDrv {
+     original = "${pkgs.borgbackup}/bin/borg";
+     name = "borg-job-${name}";
+-    set = { BORG_REPO = cfg.repo; } // (mkPassEnv cfg) // cfg.environment;
++    set = mkBorgEnvironment cfg;
+   };
+ 
+   # Paths listed in ReadWritePaths must exist before service is started
