@@ -1,32 +1,55 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chiaki: 1.3.0 -> 2.0.1 & touchpad support
-Date: Wed, 30 Dec 2020 18:13:38 +0000
-Message-ID: <107983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chiaki: 1.3.0 -> 2.0.1
+Date: Wed, 30 Dec 2020 18:13:39 +0000
+Message-ID: <107983.patch.536a40c3d7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <107983@nixpkgs.nixlore.dev>
+References: <107983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107983/commits/536a40c3d7bfc645bb4e9ff55b35f1d73b05ca64
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump & DualShock4 touchpad support under Linux.
+Also switch the upstream repository from github to git.sr.ht, since the
+project has been moved to sourcehut.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Rouven Czerwinski <rouven@czerwinskis.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/107983
-base-commit: d4a76b1f5fb48896a3348c394196e7552e3eb9ef
+ pkgs/games/chiaki/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+index 27dde97ead7b..d703833d452e 100644
+--- a/pkgs/games/chiaki/default.nix
++++ b/pkgs/games/chiaki/default.nix
+@@ -1,21 +1,20 @@
+-{ lib, mkDerivation, fetchFromGitHub
+-, cmake, ffmpeg, libopus, qtbase, qtmultimedia, qtsvg, pkgconfig, protobuf
++{ lib, mkDerivation, fetchgit
++, cmake, ffmpeg, libopus, qtbase, qtmultimedia, qtsvg, pkg-config, protobuf
+ , python3Packages, SDL2 }:
+ 
+ mkDerivation rec {
+   pname = "chiaki";
+-  version = "1.3.0";
++  version = "2.0.1";
+ 
+-  src = fetchFromGitHub {
++  src = fetchgit {
++    url = "https://git.sr.ht/~thestr4ng3r/chiaki";
+     rev = "v${version}";
+-    owner = "thestr4ng3r";
+-    repo = "chiaki";
+     fetchSubmodules = true;
+-    sha256 = "07w7srxxr8zjp91p5n1sqf4j8lljfrm78lz1m15s2nzlm579015h";
++    sha256 = "0l532i9j6wmzbxqx7fg69kgfd1zy1r1wlw6f756vpxpgswivi892";
+   };
+ 
+   nativeBuildInputs = [
+-    cmake pkgconfig protobuf python3Packages.python python3Packages.protobuf
++    cmake pkg-config protobuf python3Packages.python python3Packages.protobuf
+   ];
+   buildInputs = [ ffmpeg libopus qtbase qtmultimedia qtsvg protobuf SDL2 ];
+ 
