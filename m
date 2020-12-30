@@ -1,27 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.syslog-message: init at 1.1.0
-Date: Wed, 30 Dec 2020 15:04:57 +0000
-Message-ID: <107929.rc550225128@nixpkgs.nixlore.dev>
-In-Reply-To: <107929.rc550224554@nixpkgs.nixlore.dev>
-References: <107929@nixpkgs.nixlore.dev> <107929.rc550224554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
+Date: Wed, 30 Dec 2020 15:05:05 +0000
+Message-ID: <107957.rc550225192@nixpkgs.nixlore.dev>
+In-Reply-To: <107957.rc550178562@nixpkgs.nixlore.dev>
+References: <107957@nixpkgs.nixlore.dev> <107957.rc550178562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107929#discussion_r550225128
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#discussion_r550225192
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/syslog-message/default.nix b/pkgs/development/ocaml-modules/syslog-message/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, astring, ptime, rresult, qcheck
-> +}:
-> +
-> +buildDunePackage rec {
-> +  pname = "syslog-message";
-> +  version = "1.1.0";
-> +
-> +  minimumOCamlVersion = "4.03";
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -63,13 +63,16 @@ in {
+>        };
+>  
+>        dates = mkOption {
+> -        default = "04:40";
+>          type = types.str;
+> +        default = "daily";
 
-copied from opam file, can remove.
+Can confirm it does apply to specific date/times based on a month of using it in my config.
