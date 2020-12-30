@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyclipper: 1.2.0 -> 1.2.1
-Date: Wed, 30 Dec 2020 19:08:17 +0000
-Message-ID: <107955.merged.1609355297@nixpkgs.nixlore.dev>
-In-Reply-To: <107955@nixpkgs.nixlore.dev>
-References: <107955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-tado: init at 0.9.0
+Date: Wed, 30 Dec 2020 19:14:57 +0000
+Message-ID: <107956.rc550299572@nixpkgs.nixlore.dev>
+In-Reply-To: <107956.rc550266381@nixpkgs.nixlore.dev>
+References: <107956@nixpkgs.nixlore.dev> <107956.rc550266381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107956#discussion_r550299572
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd2f922ec0228aeb1d90a8df573179bc8713b3d7.
+> diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  version = "0.9.0";
+> +
+> +  disabled = pythonOlder "3.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "wmalgadey";
+> +    repo = "PyTado";
+> +    rev = "516aa399a9ca158d3f4981605432062df502d1bd";
+
+Thanks!
