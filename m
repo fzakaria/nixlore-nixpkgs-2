@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Wed, 30 Dec 2020 12:45:22 +0000
-Message-ID: <107959.rc550182708@nixpkgs.nixlore.dev>
-In-Reply-To: <107959.patch.2df04c5b53d5@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev> <107959.patch.2df04c5b53d5@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 12:48:27 +0000
+Message-ID: <107959.rc550183754@nixpkgs.nixlore.dev>
+In-Reply-To: <107959.rc550182708@nixpkgs.nixlore.dev>
+References: <107959@nixpkgs.nixlore.dev> <107959.rc550182708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#discussion_r550182708
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#discussion_r550183754
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Nix Garbage Collector";
 > +      script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
 
-I don't think we need a wrapper script here:
-
-```suggestion
-      serviceConfig.ExecStart = "${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
-```
+I didn't touch this part. But if you want it in this merge request I can commit your suggestion.
