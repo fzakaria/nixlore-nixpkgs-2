@@ -1,40 +1,36 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meteor: 1.10.2 -> 1.12
-Date: Wed, 30 Dec 2020 12:28:12 +0000
-Message-ID: <107963.patch.456ab13f90c1@nixpkgs.nixlore.dev>
-In-Reply-To: <107963@nixpkgs.nixlore.dev>
-References: <107963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.PyChromecast: 7.5.1 -> 7.7.1
+Date: Wed, 30 Dec 2020 12:29:14 +0000
+Message-ID: <107964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107963/commits/456ab13f90c14abaea84b201e9fdbd1ef14dfc8f
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107964
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/meteor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 7.7.1.
 
-diff --git a/pkgs/servers/meteor/default.nix b/pkgs/servers/meteor/default.nix
-index ddf7a972c2eb..96363583b62e 100644
---- a/pkgs/servers/meteor/default.nix
-+++ b/pkgs/servers/meteor/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, zlib, patchelf, runtimeShell }:
- 
- let
--  version = "1.10.2";
-+  version = "1.12";
- in
- 
- stdenv.mkDerivation {
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-   pname = "meteor";
-   src = fetchurl {
-     url = "https://static-meteor.netdna-ssl.com/packages-bootstrap/${version}/meteor-bootstrap-os.linux.x86_64.tar.gz";
--    sha256 = "17s1n92nznasaaprvxg289a1fcizq2nj51xqw7akgw5f77q19vmw";
-+    sha256 = "0l3zc76djzypvc0dm5ikv5ybb6574qd6kdbbkarzc2dxx64wkyvb";
-   };
- 
-   #dontStrip = true;
+- Requires also an update for `paste` to 3.5.0.
+- `pythonImportsCheck` was added
+- Atrributes were updated
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107964
+base-commit: 0f12442fb3cd23753b6c8b2dfd2b6ec8277a2a00
