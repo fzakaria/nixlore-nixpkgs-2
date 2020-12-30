@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyftdi: 0.51.2 -> 0.52.0
-Date: Wed, 30 Dec 2020 18:18:32 +0000
-Message-ID: <107982.c752713245@nixpkgs.nixlore.dev>
-In-Reply-To: <107982@nixpkgs.nixlore.dev>
-References: <107982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: Remove go1.14 pinning.
+Date: Wed, 30 Dec 2020 18:25:01 +0000
+Message-ID: <107941.c752715278@nixpkgs.nixlore.dev>
+In-Reply-To: <107941@nixpkgs.nixlore.dev>
+References: <107941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107982#issuecomment-752713245
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107941#issuecomment-752715278
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107982` [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 107941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  1 package built:
 
-- python37Packages.alarmdecoder
-- python37Packages.pyftdi
-- python38Packages.alarmdecoder
-- python38Packages.pyftdi
-- python39Packages.alarmdecoder
-- python39Packages.pyftdi
+- ipfs-cluster
