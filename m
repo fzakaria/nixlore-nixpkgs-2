@@ -1,16 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
-Date: Wed, 30 Dec 2020 10:55:01 +0000
-Message-ID: <107783.c752415481@nixpkgs.nixlore.dev>
-In-Reply-To: <107783@nixpkgs.nixlore.dev>
-References: <107783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.python-tado: init at 0.9.0
+Date: Wed, 30 Dec 2020 10:57:23 +0000
+Message-ID: <107956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-752415481
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107956
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mesa indeed requires macos sdk 10.13+ https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/7143#note_740775
-Related issue https://github.com/NixOS/nixpkgs/issues/101229
+###### Motivation for this change
+
+Support `tado` integration in Home Assistant
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107956
+base-commit: fd2f922ec0228aeb1d90a8df573179bc8713b3d7
