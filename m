@@ -1,15 +1,36 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Unbreak assorted python3 packages
-Date: Wed, 30 Dec 2020 02:58:47 +0000
-Message-ID: <107903.c752309980@nixpkgs.nixlore.dev>
-In-Reply-To: <107903@nixpkgs.nixlore.dev>
-References: <107903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] smesh, pythonPackages.{pythonocc-core,cadquery}: Fix building on darwin
+Date: Wed, 30 Dec 2020 03:14:22 +0000
+Message-ID: <107806.r559767030@nixpkgs.nixlore.dev>
+In-Reply-To: <107806@nixpkgs.nixlore.dev>
+References: <107806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107903#issuecomment-752309980
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107806#pullrequestreview-559767030
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1db5bd7 (the spyder-kernels_0_5 fix) was done in #107806 a few hours ago.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 107806 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  14 packages built:
+
+- cq-editor
+- inkcut
+- inkscape-extensions.inkcut
+- python37Packages.cadquery
+- python37Packages.enamlx
+- python37Packages.pythonocc-core
+- python37Packages.spyder-kernels_0_5
+- python37Packages.spyder_3
+- python38Packages.enamlx
+- python38Packages.pythonocc-core
+- python38Packages.spyder-kernels_0_5
+- python38Packages.spyder_3
+- python39Packages.enamlx
+- python39Packages.pythonocc-core
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
