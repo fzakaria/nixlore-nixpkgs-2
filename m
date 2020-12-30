@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credhub-cli: fix build under go1.15
-Date: Wed, 30 Dec 2020 18:57:53 +0000
-Message-ID: <107940.r560165526@nixpkgs.nixlore.dev>
-In-Reply-To: <107940@nixpkgs.nixlore.dev>
-References: <107940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyftdi: 0.51.2 -> 0.52.0
+Date: Wed, 30 Dec 2020 18:57:58 +0000
+Message-ID: <107982.c752724230@nixpkgs.nixlore.dev>
+In-Reply-To: <107982@nixpkgs.nixlore.dev>
+References: <107982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107940#pullrequestreview-560165526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107982#issuecomment-752724230
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 107982` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python37Packages.alarmdecoder
+- python37Packages.pyftdi
+- python38Packages.alarmdecoder
+- python38Packages.pyftdi
+- python39Packages.alarmdecoder
+- python39Packages.pyftdi
