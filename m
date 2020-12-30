@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woof: 2012-05-31 -> 2020-12-17
-Date: Wed, 30 Dec 2020 02:40:02 +0000
-Message-ID: <107111.r559762838@nixpkgs.nixlore.dev>
-In-Reply-To: <107111@nixpkgs.nixlore.dev>
-References: <107111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
+Date: Wed, 30 Dec 2020 03:48:12 +0000
+Message-ID: <107538.c752317864@nixpkgs.nixlore.dev>
+In-Reply-To: <107538@nixpkgs.nixlore.dev>
+References: <107538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107111#pullrequestreview-559762838
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#issuecomment-752317864
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Looks fine to me - I vote to merge :) (Pedantically I might make a go 2 folder for this, but honestly the go folder despite being a bit messy has never gotten in my way, so I don't worry about it too much).
