@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiodnsbrute: init at 0.3.2
-Date: Wed, 30 Dec 2020 04:10:04 +0000
-Message-ID: <107912.c752321061@nixpkgs.nixlore.dev>
-In-Reply-To: <107912@nixpkgs.nixlore.dev>
-References: <107912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] Revert "xwallpaper: remove libseccomp dependency"
+Date: Wed, 30 Dec 2020 04:10:22 +0000
+Message-ID: <107775.merged.1609301422@nixpkgs.nixlore.dev>
+In-Reply-To: <107775@nixpkgs.nixlore.dev>
+References: <107775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107912#issuecomment-752321061
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107775
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107912` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- aiodnsbrute
+Merged into release-20.09 as eedd79f0a5ed821bf95321b349384c04edf9dfb1.
