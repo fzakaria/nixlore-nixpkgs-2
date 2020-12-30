@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] appdaemon: adjust requirements
-Date: Wed, 30 Dec 2020 19:36:44 +0000
-Message-ID: <107984.patch.226b3da90ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <107984@nixpkgs.nixlore.dev>
-References: <107984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-namebar-plugin: fix build
+Date: Wed, 30 Dec 2020 19:50:13 +0000
+Message-ID: <107985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107984/commits/226b3da90ef2ca03ee34c02d05dbbcced93e3857
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107985
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/appdaemon.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed it was failing to build
+```
+  configure flags: --prefix=/nix/store/2hxlg20rqh6ksjj4k6amrk0bhg4mq0dz-xfce4-namebar-plugin-1.0.0 configure
+  /nix/store/3af4czhg5b9vaawzdwfirlphgg9spxf7-hook/nix-support/setup-hook: line 22: python: command not found
+```
+###### Things done
 
-diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
-index ef92ff9550ff..4614e1d64cad 100644
---- a/pkgs/servers/home-assistant/appdaemon.nix
-+++ b/pkgs/servers/home-assistant/appdaemon.nix
-@@ -59,11 +59,15 @@ in python.pkgs.buildPythonApplication rec {
-       --replace "deepdiff==4.3.1" "deepdiff" \
-       --replace "voluptuous==0.11.7" "voluptuous" \
-       --replace "astral==1.10.1" "astral" \
--      --replace "python-socketio==4.4.0" "python-socketio"
-+      --replace "python-socketio==4.4.0" "python-socketio" \
-+      --replace "feedparser==5.2.1" "feedparser>=5.2.1" \
-+      --replace "aiohttp_jinja2==1.2.0" "aiohttp_jinja2>=1.2.0" \
-+      --replace "pygments==2.6.1" "pygments>=2.6.1" \
-+      --replace "paho-mqtt==1.5.0" "paho-mqtt>=1.5.0"
-   '';
- 
-   meta = with lib; {
--    description = "Sandboxed python execution environment for writing automation apps for Home Assistant";
-+    description = "Sandboxed Python execution environment for writing automation apps for Home Assistant";
-     homepage = "https://github.com/home-assistant/appdaemon";
-     license = licenses.mit;
-     maintainers = with maintainers; [ peterhoeg dotlambda ];
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/107985
+base-commit: e75c8744cbcc437c40efadfe542b3c35206cdd7f
