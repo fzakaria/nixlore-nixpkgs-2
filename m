@@ -1,19 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pe-parse: init at 1.2.0
-Date: Wed, 30 Dec 2020 02:19:36 +0000
-Message-ID: <107506.c752303618@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 02:21:04 +0000
+Message-ID: <107506.r559760438@nixpkgs.nixlore.dev>
 In-Reply-To: <107506@nixpkgs.nixlore.dev>
 References: <107506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107506#issuecomment-752303618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107506#pullrequestreview-559760438
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107506` [1](https://github.com/Mic92/nixpkgs-review)
+Tested with a random Windows binary, seems to work.
 
-  1 package built:
-
-- pe-parse
+However I think leaving this in `pkgs/development/libraries/` kinda strange. Wouldn't it make more sense to put this in `pkgs/development/tools/`? :thinking:
