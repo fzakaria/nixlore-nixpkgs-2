@@ -1,40 +1,56 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.mirage-console: 3.0.2 -> 4.0.0
-Date: Wed, 30 Dec 2020 00:13:27 +0000
-Message-ID: <107928.patch.b15ba2369fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.mirage-console-unix: init at 4.0.0
+Date: Wed, 30 Dec 2020 00:13:28 +0000
+Message-ID: <107928.patch.eac6fcc16c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <107928@nixpkgs.nixlore.dev>
 References: <107928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107928/commits/b15ba2369fbfbafd3dc18dbe6b91411061145315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107928/commits/eac6fcc16c9a5b9e9a5591cc04f1989bbec9f6f4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-console/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../ocaml-modules/mirage-console/unix.nix       | 17 +++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix               |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-console/unix.nix
 
-diff --git a/pkgs/development/ocaml-modules/mirage-console/default.nix b/pkgs/development/ocaml-modules/mirage-console/default.nix
-index ccde5c5f2ae2..986084c3f54c 100644
---- a/pkgs/development/ocaml-modules/mirage-console/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-console/default.nix
-@@ -4,13 +4,15 @@
- 
- buildDunePackage rec {
-   pname = "mirage-console";
--  version = "3.0.2";
-+  version = "4.0.0";
+diff --git a/pkgs/development/ocaml-modules/mirage-console/unix.nix b/pkgs/development/ocaml-modules/mirage-console/unix.nix
+new file mode 100644
+index 000000000000..dea613511a29
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/mirage-console/unix.nix
+@@ -0,0 +1,17 @@
++{ buildDunePackage, mirage-console, lwt, cstruct, cstruct-lwt }:
 +
-+  minimumOCamlVersion = "4.08";
++buildDunePackage {
++  pname = "mirage-console-unix";
++
++  inherit (mirage-console) version src useDune2 minimumOCamlVersion;
++
++  propagatedBuildInputs = [
++    mirage-console
++    cstruct
++    cstruct-lwt
++  ];
++
++  meta = mirage-console.meta // {
++    description = "Implementation of Mirage consoles for Unix";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 80c5c0a5a8a3..6eb51dbcccf8 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -561,6 +561,8 @@ let
  
-   useDune2 = true;
+     mirage-console = callPackage ../development/ocaml-modules/mirage-console { };
  
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-console/releases/download/v${version}/mirage-console-v${version}.tbz";
--    sha256 = "1fygk7pvlmwx6vd0h4cv9935xxhi64k2dgym41wf6qfkxgpp31lm";
-+    sha256 = "11nwfd4kmmdzkrkhbakdi3cxhk8vi98l17960rgcf85c602gw6vp";
-   };
++    mirage-console-unix = callPackage ../development/ocaml-modules/mirage-console/unix.nix { };
++
+     mirage-crypto = callPackage ../development/ocaml-modules/mirage-crypto { };
  
-   propagatedBuildInputs = [ lwt mirage-device mirage-flow ];
+     mirage-crypto-pk = callPackage ../development/ocaml-modules/mirage-crypto/pk.nix { };
