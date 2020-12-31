@@ -1,68 +1,55 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pysyncobj: init at 0.3.7
-Date: Thu, 31 Dec 2020 04:38:12 +0000
-Message-ID: <108019.patch.fc165165eb6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] patroni: 1.6.5 -> 2.0.1
+Date: Thu, 31 Dec 2020 04:38:13 +0000
+Message-ID: <108019.patch.4c3ccd7cf978@nixpkgs.nixlore.dev>
 In-Reply-To: <108019@nixpkgs.nixlore.dev>
 References: <108019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108019/commits/fc165165eb6e16e70dbdf97fb1aa8bcae3a1b0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108019/commits/4c3ccd7cf9782b49e6712055c41137e84ae58cf1
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysyncobj/default.nix      | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysyncobj/default.nix
+ pkgs/servers/sql/patroni/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysyncobj/default.nix b/pkgs/development/python-modules/pysyncobj/default.nix
-new file mode 100644
-index 000000000000..c06f8ad069bd
---- /dev/null
-+++ b/pkgs/development/python-modules/pysyncobj/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cryptography
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pysyncobj";
-+  version = "0.3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "bakwc";
-+    repo = "PySyncObj";
-+    rev = version;
-+    sha256 = "0i7gjapaggkfvys4rgd4krpmh6mxwpzv30ngiwb6ddgp8jx0nzxk";
-+  };
-+
-+  propagatedBuildInputs = [ cryptography ];
-+  checkInputs = [ pytestCheckHook ];
-+  pytestFlagsArray = [ "test_syncobj.py" ];
-+
-+  meta = with lib; {
-+    description = "A library for replicating your python class between multiple servers, based on raft protocol";
-+    homepage = "https://github.com/bakwc/PySyncObj";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rmcgibbo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f1c6192bba9..fceb59b8bf7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4679,6 +4679,8 @@ in {
+diff --git a/pkgs/servers/sql/patroni/default.nix b/pkgs/servers/sql/patroni/default.nix
+index bd06aa2ff7db..6edbf844f4ba 100644
+--- a/pkgs/servers/sql/patroni/default.nix
++++ b/pkgs/servers/sql/patroni/default.nix
+@@ -2,22 +2,15 @@
  
-   pysbd = callPackage ../development/python-modules/pysbd { };
+ pythonPackages.buildPythonApplication rec {
+   pname = "patroni";
+-  version = "1.6.5";
++  version = "2.0.1";
  
-+  pysyncobj = callPackage ../development/python-modules/pysyncobj { };
-+
-   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
+   src = fetchFromGitHub {
+     owner = "zalando";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0iw0ra9fya4bf1vkjq3w5kij4x46yinb90v015pi9c6qfpancfdj";
++    sha256 = "1xxqwdsr91ldfvvwbw0b9b02lhvgn0662k2mq5ib8cn4kas6am12";
+   };
  
-   python-openems = callPackage ../development/python-modules/python-openems { };
+-  # cdiff renamed to ydiff; remove when patroni source reflects this.
+-  postPatch = ''
+-    for i in requirements.txt patroni/ctl.py tests/test_ctl.py; do
+-      substituteInPlace $i --replace cdiff ydiff
+-    done
+-  '';
+-
+   propagatedBuildInputs = with pythonPackages; [
+     boto
+     click
+@@ -28,6 +21,7 @@ pythonPackages.buildPythonApplication rec {
+     prettytable
+     psutil
+     psycopg2
++    pysyncobj
+     python-dateutil
+     python-etcd
+     pyyaml
