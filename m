@@ -1,21 +1,30 @@
-From: "jakeisnt" <jakeisnt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-scrobbler: init at 2.0.1
-Date: Thu, 31 Dec 2020 19:54:08 +0000
-Message-ID: <107993.c753057726@nixpkgs.nixlore.dev>
-In-Reply-To: <107993@nixpkgs.nixlore.dev>
-References: <107993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slixmpp: 1.5.2 -> 1.6.0
+Date: Thu, 31 Dec 2020 19:59:24 +0000
+Message-ID: <108034.c753064991@nixpkgs.nixlore.dev>
+In-Reply-To: <108034@nixpkgs.nixlore.dev>
+References: <108034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993#issuecomment-753057726
-X-GitHub-Login: jakeisnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108034#issuecomment-753064991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind to sort the packages in a commit before adding the new package? This makes this easier to review and keep the changes on individual and logical commits.
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Sure.
+Result of `nixpkgs-review pr 108034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What would you like the commit message to be? 
+10 packages built:
 
-Would you prefer the commit to sort the packages to be before or after the commit to add mopidy-scrobbler?
+- poezio (python38Packages.poezio)
+- prometheus-xmpp-alerts
+- python37Packages.aioharmony
+- python37Packages.poezio
+- python37Packages.slixmpp
+- python38Packages.aioharmony
+- python38Packages.slixmpp
+- python39Packages.aioharmony
+- python39Packages.poezio
+- python39Packages.slixmpp
