@@ -1,33 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave: add update script
-Date: Thu, 31 Dec 2020 15:08:04 +0000
-Message-ID: <108029.c752983979@nixpkgs.nixlore.dev>
-In-Reply-To: <108029@nixpkgs.nixlore.dev>
-References: <108029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkrlv2: beta_2 -> beta_3
+Date: Thu, 31 Dec 2020 15:08:07 +0000
+Message-ID: <108043.r560433998@nixpkgs.nixlore.dev>
+In-Reply-To: <108043@nixpkgs.nixlore.dev>
+References: <108043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108029#issuecomment-752983979
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108043#pullrequestreview-560433998
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fleshed out my suggestion:
-> 
-> ```nix
->   doInstallCheck = true;
->   installCheckPhase = ''
->     # call directly because upstream wrapper suppresses errors
->     $out/opt/brave.com/brave/brave --version
->   '';
-> ```
-> 
-> If you intentionally mess up the rpath:
-> 
-> ```
-> /nix/store/z378c0l156zyvj91fq3d79rr30xsb91n-brave-1.18.77/opt/brave.com/brave/brave: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory
-> ```
-> 
-> Otherwise, it passes
+Approved.
 
-Sounds good! Could you open a PR for this?
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
