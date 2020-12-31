@@ -1,33 +1,56 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_qtpbfimageplugin:_2.2_=E2=86=92_2.3?=
-Date: Thu, 31 Dec 2020 19:53:07 +0000
-Message-ID: <108075@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_qtpbfimageplugin:_2.2_=E2=86=92_2.3?=
+Date: Thu, 31 Dec 2020 19:53:08 +0000
+Message-ID: <108075.patch.9950f40529f2@nixpkgs.nixlore.dev>
+In-Reply-To: <108075@nixpkgs.nixlore.dev>
+References: <108075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108075/commits/9950f40529f265c1930409ed2e2a5b2a184ed2a8
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Changelog](https://build.opensuse.org/package/view_file/home:tumic:QtPBFImagePlugin/QtPBFImagePlugin/libqt5-qtpbfimageformat.changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108075
-base-commit: 270e99600d656f47b49c1542b14c544a454c0132
+ pkgs/development/libraries/qtpbfimageplugin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/qtpbfimageplugin/default.nix b/pkgs/development/libraries/qtpbfimageplugin/default.nix
+index 48c0158531a5..ecff7f7f8215 100644
+--- a/pkgs/development/libraries/qtpbfimageplugin/default.nix
++++ b/pkgs/development/libraries/qtpbfimageplugin/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qtpbfimageplugin";
+-  version = "2.2";
++  version = "2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "QtPBFImagePlugin";
+     rev = version;
+-    sha256 = "1w2d33g13vkjasabmcgvhsmfqv3jmwbxhqxm1jnyc7d4nlk4jwmb";
++    sha256 = "063agzcrcihasqqk2yqxqxg9xknjs99y6vx3n1v7md7dqnfv4iva";
+   };
+ 
+   nativeBuildInputs = [ qmake ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     # Fix plugin dir
+     substituteInPlace pbfplugin.pro \
+       --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
+-
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     # Fix darwin build
+     substituteInPlace pbfplugin.pro \
+       --replace '$$PROTOBUF/lib/libprotobuf-lite.a' '${protobuf}/lib/libprotobuf-lite.dylib'
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+       vector tiles without (almost) any application modifications.
+     '';
+     homepage = "https://github.com/tumic0/QtPBFImagePlugin";
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Only;
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.unix;
+   };
