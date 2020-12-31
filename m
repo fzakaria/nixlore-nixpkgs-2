@@ -1,15 +1,28 @@
-From: "wangkev" <wangkev@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Apache Airflow Service
-Date: Thu, 31 Dec 2020 01:43:29 +0000
-Message-ID: <107162.c752813081@nixpkgs.nixlore.dev>
-In-Reply-To: <107162@nixpkgs.nixlore.dev>
-References: <107162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
+Date: Thu, 31 Dec 2020 03:15:27 +0000
+Message-ID: <107440.rc550385076@nixpkgs.nixlore.dev>
+In-Reply-To: <107440.rc550342736@nixpkgs.nixlore.dev>
+References: <107440@nixpkgs.nixlore.dev> <107440.rc550342736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107162#issuecomment-752813081
-X-GitHub-Login: wangkev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#discussion_r550385076
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not done anything yet. Would love to work on this, although I am still not familiar enough to tackle by myself. If you would be willing to help/teach me, I would really appreciate it!
+> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  MIX_ENV = mixEnv;
+> +  MIX_REBAR = "${rebar}/bin/rebar";
+> +  MIX_REBAR3 = "${rebar3}/bin/rebar3";
+> +  MIX_DEBUG = if debug then 1 else 0;
+> +
+> +  configurePhase = ''
+> +    mkdir -p $out/deps
+> +    mkdir -p $out/.hex
+
+Since the .hex contains all the tarballs, I was thinking it could be re-used for caching. I have to admit I'm not sure how to do that.
+The idea being that if we that gets deleted, then on a new build, we need to re-download all the dependencies again.
