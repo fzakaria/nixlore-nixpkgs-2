@@ -1,17 +1,21 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/platforms: treat missing cpu version as generic pcBase
-Date: Thu, 31 Dec 2020 08:16:44 +0000
-Message-ID: <107999.c752884744@nixpkgs.nixlore.dev>
-In-Reply-To: <107999@nixpkgs.nixlore.dev>
-References: <107999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: 0.43.0 -> 0.46.1
+Date: Thu, 31 Dec 2020 08:21:28 +0000
+Message-ID: <108016.c752885739@nixpkgs.nixlore.dev>
+In-Reply-To: <108016@nixpkgs.nixlore.dev>
+References: <108016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107999#issuecomment-752884744
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108016#issuecomment-752885739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then again, I'm not sure if we have generally usable kernels for armv<8 anyway (as opposed to specific kernels for specific devices), so that may be a moot point.
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Note also #107214
+Result of `nixpkgs-review pr 108016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- hover
