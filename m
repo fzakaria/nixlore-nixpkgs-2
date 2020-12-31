@@ -1,16 +1,17 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: =?utf-8?q?Lio=E6=9D=8E=E6=AD=90?= <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netperf: fix Darwin build
-Date: Thu, 31 Dec 2020 01:15:13 +0000
-Message-ID: <108007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netperf: fix Darwin build
+Date: Thu, 31 Dec 2020 01:15:14 +0000
+Message-ID: <108007.patch.91d52e62d54c@nixpkgs.nixlore.dev>
+In-Reply-To: <108007@nixpkgs.nixlore.dev>
+References: <108007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108007/commits/91d52e62d54cfe365e7b8f0df0e00a8446783f43
 X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This fixes the following build error on Darwin:
 ```
 In file included from ./src/libsmbios_c/common/libsmbios_c_source.h:37:
@@ -20,21 +21,31 @@ In file included from ./src/libsmbios_c/common/libsmbios_c_source.h:37:
 1 error generated.
 make[1]: *** [Makefile:1728: src/libsmbios_c/common/out_libsmbios_c_la-common.lo] Error 1
 ```
-###### Things done
-Per the netperf doc, `libsmbios` is only used on Linux so added a conditional.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Per the netperf doc, `libsmbios` is only used on Linux.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108007
-base-commit: 9206c0d115c2e13767e7b770b903eda9856f78ee
+ pkgs/applications/networking/netperf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
+index c2e51ee743b5..47693cc97f1c 100644
+--- a/pkgs/applications/networking/netperf/default.nix
++++ b/pkgs/applications/networking/netperf/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+     sha256 = "1wbbgdvhadd3qs3afv6i777argdpcyxkwz4yv6aqp223n8ki6dm8";
+   };
+ 
+-  buildInputs = stdenv.lib.optional (stdenv.hostPlatform.isx86) libsmbios;
++  buildInputs = stdenv.lib.optional (with stdenv.hostPlatform; isx86 && isLinux) libsmbios;
+   nativeBuildInputs = [ autoreconfHook ];
+   autoreconfPhase = ''
+     autoreconf -i -I src/missing/m4
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+     homepage = "http://www.netperf.org/netperf/";
+     license = "Hewlett-Packard BSD-like license";
+ 
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+     maintainers = [ stdenv.lib.maintainers.mmlb ];
+   };
+ }
