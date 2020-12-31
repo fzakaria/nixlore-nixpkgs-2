@@ -1,27 +1,15 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Colmap: 3.5 -> 3.6 and fix colmapWithCuda build
-Date: Thu, 31 Dec 2020 08:58:24 +0000
-Message-ID: <107962.rc550433395@nixpkgs.nixlore.dev>
-In-Reply-To: <107962.rc550296779@nixpkgs.nixlore.dev>
-References: <107962@nixpkgs.nixlore.dev> <107962.rc550296779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
+Date: Thu, 31 Dec 2020 09:00:12 +0000
+Message-ID: <107783.c752895368@nixpkgs.nixlore.dev>
+In-Reply-To: <107783@nixpkgs.nixlore.dev>
+References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107962#discussion_r550433395
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-752895368
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-> @@ -7,22 +7,15 @@ assert !cudaSupport || cudatoolkit != null;
-> [...]
->       repo = "colmap";
->       rev = version;
-> -     sha256 = "1vnb62p0y2bnga173wmjs0lnyqdjikv0fkcxjzxm8187khk2lly8";
-> +     sha256 = "1kfivdmhpmdxjjf30rr57y2iy7xmdpg4h8aw3qgacv8ckfpgda3n";
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
-
-Done.
+cross hidapi is fixed and darwin mesa as well. aarch64 is left then
