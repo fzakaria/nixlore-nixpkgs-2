@@ -1,23 +1,23 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credhub-cli: fix build under go1.15
-Date: Thu, 31 Dec 2020 21:05:05 +0000
-Message-ID: <107940.rc550690940@nixpkgs.nixlore.dev>
-In-Reply-To: <107940.rc550295051@nixpkgs.nixlore.dev>
-References: <107940@nixpkgs.nixlore.dev> <107940.rc550295051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
+Date: Thu, 31 Dec 2020 21:14:36 +0000
+Message-ID: <107834.rc550692036@nixpkgs.nixlore.dev>
+In-Reply-To: <107834.rc550689072@nixpkgs.nixlore.dev>
+References: <107834@nixpkgs.nixlore.dev> <107834.rc550689072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107940#discussion_r550690940
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550692036
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/credhub-cli/default.nix b/pkgs/tools/admin/credhub-cli/default.nix
-> @@ -11,6 +11,10 @@ buildGoModule rec {
->      sha256 = "1j0i0b79ph2i52cj0qln8wvp6gwhl73akkn026h27vvmlw9sndc2";
->    };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8744,7 +8744,7 @@ in
 >  
-> +  patches = [
-> +    ./test.diff
+>    fish = callPackage ../shells/fish { };
+>  
+> -  fish-foreign-env = callPackage ../shells/fish/fish-foreign-env { };
+> +  fishPlugins = recurseIntoAttrs (callPackage ../misc/fish-plugins { });
 
-I'm not sure that's safe since the PR hasn't (and may never) get merged into cloudfoundry-incubator - but *shrug*, done.
+Indeed. I moved the directory as suggested and amended.
