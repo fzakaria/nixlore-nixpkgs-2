@@ -1,35 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Apply suggestions from code review
-Date: Thu, 31 Dec 2020 13:23:06 +0000
-Message-ID: <108046.patch.11db7a7f6db7@nixpkgs.nixlore.dev>
-In-Reply-To: <108046@nixpkgs.nixlore.dev>
-References: <108046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
+Date: Thu, 31 Dec 2020 13:23:15 +0000
+Message-ID: <108032.rc550482341@nixpkgs.nixlore.dev>
+In-Reply-To: <108032.rc550475475@nixpkgs.nixlore.dev>
+References: <108032@nixpkgs.nixlore.dev> <108032.rc550475475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046/commits/11db7a7f6db7bab76018aad8ab8f356a4abccfd1
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550482341
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
+> [...]
+> +      done
+> +    '';
+> +  in # patch all the dlopen calls to contain absolute paths to the libraries
+> +  lib.concatMapStringsSep "\n" patchDlOpen dlopenLibs)
+> +  # finally ensure that there are no left-over dlopen calls that we didn't handle
+> +  + ''
+> +    if grep -qr 'dlopen("[^/]' src; then
+> +      echo "Found unhandled dlopen calls: "
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 9ca2ba7f2667..44a0e017a2ab 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -62,10 +62,10 @@ stdenv.mkDerivation rec {
-   #    is in Nixpkgs patchelf.
-   # 2. Fixup broken libtool for openssl and cyrus_sasl (if it is not disabled)
-   preFixup = ''
--    rm -r "$out/var"
-+    rm -r $out/var
-     rm -r libraries/*/.libs
-     rm -r contrib/slapd-modules/passwd/*/.libs
--    for f in "$out/lib/libldap.la" "$out/lib/libldap_r.la"; do
-+    for f in $out/lib/libldap.la $out/lib/libldap_r.la; do
-       substituteInPlace "$f" --replace '-lssl' '-L${openssl.out}/lib -lssl'
-   '' + lib.optionalString withCyrusSasl ''
-       substituteInPlace "$f" --replace '-lsasl2' '-L${cyrus_sasl.out}/lib -lsasl2'
+The intention is to always fail unless we handle this explicitly. For option feature we should *explicitly* disable it and not just leave it dangling in the source code.
+
+The libfido2 case is interesting. No idea why it doesn't fail right now :thinking:.
