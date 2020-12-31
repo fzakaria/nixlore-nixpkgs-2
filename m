@@ -1,36 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_qtpbfimageplugin:_2.2_=E2=86=92_2.3?=
-Date: Thu, 31 Dec 2020 20:23:42 +0000
-Message-ID: <108075.c753098205@nixpkgs.nixlore.dev>
-In-Reply-To: <108075@nixpkgs.nixlore.dev>
-References: <108075@nixpkgs.nixlore.dev>
+Subject: python3Packages.cfn-lint broken by New Year
+Date: Thu, 31 Dec 2020 20:28:18 +0000
+Message-ID: <108076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108075#issuecomment-753098205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108076
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108075` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+It looks like the existing python3{7,8,9}Packages.cfn-lint started to crash on hydra last night (https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.cfn-lint.x86_64-linux), which is blocking all of the downstream dependencies, so it might be a good idea to get this upgrade in.
 
-  1 package failed to build:
+Based on this bug report upstream, it may have something to do with the tests explicitly checking the date and the western new year today.
 
-- libsForQt5.qtpbfimageplugin (libsForQt512.qtpbfimageplugin)
+https://github.com/aws-cloudformation/cfn-python-lint/issues/1705
 
-  2 packages built:
+Quite a few python packages have indirect dependencies on this package since it's an indirect dependency of python3Packages.pandas.
 
-- libsForQt514.qtpbfimageplugin
-- libsForQt515.qtpbfimageplugin
+**Metadata**
 ```
-builder for '/nix/store/in0yygvy7m8djarsdal3527lq43irgdn-qtbase-5.12.9.drv' failed with exit code 1; last 10 log lines:
-applying patch /nix/store/d8nj29wc99kwsj5qkhdihr956wkfd3jy-0001-qtbase-mkspecs-mac.patch
-patching file mkspecs/common/mac.conf
-patching file mkspecs/features/mac/default_post.prf
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file mkspecs/features/mac/default_post.prf.rej
-patching file mkspecs/features/mac/default_pre.prf                                                                                                                                          patching file mkspecs/features/mac/sdk.mk
-patching file mkspecs/features/mac/sdk.prf
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.14, NixOS, 20.09.2290.647cc06986c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2290.647cc06986c"`
+ - channels(mcgibbon): `"home-manager-20.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108076
