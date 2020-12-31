@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Thu, 31 Dec 2020 23:56:55 +0000
-Message-ID: <108063.rc550708312@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] fix string escaping
+Date: Thu, 31 Dec 2020 23:56:57 +0000
+Message-ID: <108086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r550708312
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/anchors.nix b/doc/anchors.nix
-> @@ -0,0 +1,32 @@
-> +{
+Sequences like `"\."` and `"\@"` are wacky within single quoted strings, there must be either `"."` or `"\\."`
 
-Could this file be auto-generated? And conflicts checked?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108086
+base-commit: 1811a07daa942722392566c5855aa7b6c1b610b9
