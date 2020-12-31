@@ -1,27 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Thu, 31 Dec 2020 17:03:55 +0000
-Message-ID: <108032.rc550562209@nixpkgs.nixlore.dev>
-In-Reply-To: <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev> <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slixmpp: 1.5.2 -> 1.6.0
+Date: Thu, 31 Dec 2020 17:04:02 +0000
+Message-ID: <108034.c753006793@nixpkgs.nixlore.dev>
+In-Reply-To: <108034@nixpkgs.nixlore.dev>
+References: <108034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550562209
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108034#issuecomment-753006793
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
-> [...]
-> +      { name = "libpcre2-8.so.0"; pkg = pcre2; }
-> +    ];
-> +
-> +    patchDlOpen = dl: if dl.pkg == null then ''
-> +      # remove the dependency on the library by replacing it with an invalid path
-> +      for file in $(grep -lr 'dlopen("${dl.name}"' src); do
-> +        echo "patching dlopen(\"${dl.name}\", …) in $file"
-> +        substituteInPlace "$file" --replace 'dlopen("${dl.name}"' 'dlopen("/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-not-implemented/invalid.so"'
+Result of `nixpkgs-review pr 108034` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-having the original name still in it does make it easier to debug in case it fails and you need to know exactly what lib to add.
+  4 packages marked as broken and skipped:
+
+- poezio
+- python37Packages.poezio
+- python38Packages.poezio
+- python39Packages.poezio
+
+  7 packages built:
+
+- prometheus-xmpp-alerts
+- python37Packages.aioharmony
+- python37Packages.slixmpp
+- python38Packages.aioharmony
+- python38Packages.slixmpp
+- python39Packages.aioharmony
+- python39Packages.slixmpp
