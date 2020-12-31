@@ -1,21 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: test rpath in installCheck
-Date: Thu, 31 Dec 2020 17:32:49 +0000
-Message-ID: <108057.c753012044@nixpkgs.nixlore.dev>
-In-Reply-To: <108057@nixpkgs.nixlore.dev>
-References: <108057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Thu, 31 Dec 2020 17:33:31 +0000
+Message-ID: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108057#issuecomment-753012044
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+This is a prototype Markdown manual renderer that has as few dependencies as possible. We might wish to have something like this because it would limit the build closure required for building the manuals, which is most important for NixOS.
 
-Result of `nixpkgs-review pr 108057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The only dependencies are:
+* [mmdoc](https://github.com/ryantm/mmdoc) - My C wrapper around cmark-gfm for making documentation
+* [cmark-gfm](https://github.com/github/cmark-gfm) - a C implementation of the CommonMark spec with additional GitHub-flavored Markdown extensions
+* xxd
+* fastJson
+* libzip
 
-1 package built:
+It uses assets from
+* fuse.js
+* highlight.js
 
-- brave
+Another benefit of this minimal approach is the manual can be rendered very quickly. cmark claims it can render War and Peace in 100 ms. 
+
+## [Try the Live demo!](http://ryantm.github.io/nixpkgs/)
+
+## Try it yourself
+
+* Checkout this branch
+* nix run .#nixpkgs-manual-mmdoc-watch
+* visit `http://localhost:8000/` in your web browser
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108063
+base-commit: 24025052f8dbb2544f40d9747aa95f01e8ab57ec
