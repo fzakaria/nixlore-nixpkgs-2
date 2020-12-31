@@ -1,31 +1,36 @@
-From: "lukebfox" <lukebfox@users.noreply.github.com>
+From: "Luke Bentley-Fox" <git@lukebentleyfox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] gnupg: 2.2.25 -> 2.2.26
-Date: Thu, 31 Dec 2020 12:25:39 +0000
-Message-ID: <108037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: 2.2.25 -> 2.2.26
+Date: Thu, 31 Dec 2020 12:25:40 +0000
+Message-ID: <108037.patch.4a8ada15a880@nixpkgs.nixlore.dev>
+In-Reply-To: <108037@nixpkgs.nixlore.dev>
+References: <108037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108037/commits/4a8ada15a880d1b3f65fb2c3b097cec4260a7be4
 X-GitHub-Login: lukebfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108037
-base-commit: 3050545e41b71b0be996b634b27d3a519f3b8b13
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index d6c96798b5e6..c2861574c2b8 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+ 
+-  version = "2.2.25";
++  version = "2.2.26";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "02n3klqbyzxyil13sg4wa0pcwr7vs7zjaslis926yjxg8yr0fly5";
++    sha256 = "0vgzrwafi4s4q5ixn4inwm0ir6acz405kghnvxsj3lpsr7k6jxai";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
