@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "6AA4FD" <6AA4FD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyftdi: 0.51.2 -> 0.52.0
-Date: Thu, 31 Dec 2020 11:23:48 +0000
-Message-ID: <107982.r560329039@nixpkgs.nixlore.dev>
-In-Reply-To: <107982@nixpkgs.nixlore.dev>
-References: <107982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new-session-manager: init at 1.4.0
+Date: Thu, 31 Dec 2020 11:30:44 +0000
+Message-ID: <107997.c752931674@nixpkgs.nixlore.dev>
+In-Reply-To: <107997@nixpkgs.nixlore.dev>
+References: <107997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107982#pullrequestreview-560329039
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107997#issuecomment-752931674
+X-GitHub-Login: 6AA4FD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+@SuperSandro2000 done!
