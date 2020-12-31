@@ -1,119 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vimPlugins: update
-Date: Thu, 31 Dec 2020 14:20:13 +0000
-Message-ID: <108036.c752970755@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 14:20:19 +0000
+Message-ID: <108036.merged.1609424419@nixpkgs.nixlore.dev>
 In-Reply-To: <108036@nixpkgs.nixlore.dev>
 References: <108036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108036#issuecomment-752970755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108036
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-99 packages built:
-
-- spacevim
-- vimPlugins.Coqtail
-- vimPlugins.Spacegray-vim
-- vimPlugins.ale
-- vimPlugins.async-vim
-- vimPlugins.asyncomplete-vim
-- vimPlugins.awesome-vim-colorschemes
-- vimPlugins.barbar-nvim
-- vimPlugins.brainfuck-vim
-- vimPlugins.calendar-vim
-- vimPlugins.ci_dark
-- vimPlugins.coc-clap
-- vimPlugins.coc-explorer
-- vimPlugins.coc-fzf
-- vimPlugins.coc-nvim
-- vimPlugins.completion-nvim
-- vimPlugins.conjure
-- vimPlugins.defx-git
-- vimPlugins.defx-nvim
-- vimPlugins.denite-nvim
-- vimPlugins.deol-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-jedi
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-lsp
-- vimPlugins.deoplete-nvim
-- vimPlugins.deoplete-vim-lsp
-- vimPlugins.dracula-vim
-- vimPlugins.fzf-vim
-- vimPlugins.ghcid
-- vimPlugins.git-messenger-vim
-- vimPlugins.iceberg-vim
-- vimPlugins.jedi-vim
-- vimPlugins.lh-brackets
-- vimPlugins.lightline-bufferline
-- vimPlugins.mattn-calendar-vim
-- vimPlugins.mkdx
-- vimPlugins.ncm2
-- vimPlugins.ncm2-jedi
-- vimPlugins.neco-ghc
-- vimPlugins.neomake
-- vimPlugins.neosnippet-snippets
-- vimPlugins.neoyank-vim
-- vimPlugins.nerdtree
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-lsputils
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.nvim-web-devicons
-- vimPlugins.playground
-- vimPlugins.plenary-nvim
-- vimPlugins.popfix
-- vimPlugins.quick-scope
-- vimPlugins.srcery-vim
-- vimPlugins.tagbar
-- vimPlugins.telescope-nvim
-- vimPlugins.unite-vim
-- vimPlugins.vim-airline
-- vimPlugins.vim-airline-themes
-- vimPlugins.vim-bazel
-- vimPlugins.vim-codefmt
-- vimPlugins.vim-coffee-script
-- vimPlugins.vim-dirvish-git
-- vimPlugins.vim-easymotion
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-go
-- vimPlugins.vim-graphql
-- vimPlugins.vim-hexokinase
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-javacomplete2
-- vimPlugins.vim-kitty-navigator
-- vimPlugins.vim-lsc
-- vimPlugins.vim-lsp
-- vimPlugins.vim-lsp-cxx-highlight
-- vimPlugins.vim-maktaba
-- vimPlugins.vim-mundo
-- vimPlugins.vim-numbertoggle
-- vimPlugins.vim-polyglot
-- vimPlugins.vim-rhubarb
-- vimPlugins.vim-slime
-- vimPlugins.vim-smoothie
-- vimPlugins.vim-snippets
-- vimPlugins.vim-sourcetrail
-- vimPlugins.vim-visual-multi
-- vimPlugins.vim-vsnip
-- vimPlugins.vim-vsnip-integ
-- vimPlugins.vim-wakatime
-- vimPlugins.vim-which-key
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vista-vim
-- vimPlugins.zig-vim
+Merged into master as 506f112d8edb4ac5174871330c823f8955a73dc9.
