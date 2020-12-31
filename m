@@ -1,17 +1,40 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/moinmoin: fix module by switching to eventlet worker
-Date: Thu, 31 Dec 2020 16:48:37 +0000
-Message-ID: <108045.r560516531@nixpkgs.nixlore.dev>
-In-Reply-To: <108045@nixpkgs.nixlore.dev>
-References: <108045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.djangorestframework: 3.11.2 -> 3.12.2
+Date: Thu, 31 Dec 2020 16:52:25 +0000
+Message-ID: <108030.c753004556@nixpkgs.nixlore.dev>
+In-Reply-To: <108030@nixpkgs.nixlore.dev>
+References: <108030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108045#pullrequestreview-560516531
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108030#issuecomment-753004556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 108030` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- mailman-web
+- python37Packages.mailman-web
+- python38Packages.mailman-web
+- python39Packages.mailman-web
+
+  15 packages built:
+
+- python37Packages.django-rest-auth
+- python37Packages.djangorestframework
+- python37Packages.djangorestframework-jwt
+- python37Packages.djangorestframework-simplejwt
+- python37Packages.drf-yasg
+- python38Packages.django-rest-auth
+- python38Packages.djangorestframework
+- python38Packages.djangorestframework-jwt
+- python38Packages.djangorestframework-simplejwt
+- python38Packages.drf-yasg
+- python39Packages.django-rest-auth
+- python39Packages.djangorestframework
+- python39Packages.djangorestframework-jwt
+- python39Packages.djangorestframework-simplejwt
+- python39Packages.drf-yasg
