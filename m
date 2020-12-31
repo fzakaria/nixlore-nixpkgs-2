@@ -1,27 +1,15 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microplane: init at 0.0.25
-Date: Thu, 31 Dec 2020 19:40:11 +0000
-Message-ID: <107861.rc550679785@nixpkgs.nixlore.dev>
-In-Reply-To: <107861.rc549565953@nixpkgs.nixlore.dev>
-References: <107861@nixpkgs.nixlore.dev> <107861.rc549565953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herbe: init at 1.0.0
+Date: Thu, 31 Dec 2020 19:44:02 +0000
+Message-ID: <107892.merged.1609443842@nixpkgs.nixlore.dev>
+In-Reply-To: <107892@nixpkgs.nixlore.dev>
+References: <107892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107861#discussion_r550679785
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107892
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/microplane/default.nix b/pkgs/tools/misc/microplane/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  goDeps = ./deps.nix;
-> +
-> +  buildFlagsArray = ''
-> +    -ldflags="-s -w -X main.version=v${version}"
-> +  '';
-> +
-> +  postInstall = ''
-> +    mv $out/bin/microplane $out/bin/mp
-
-Ok just symlinked `microplane` to `mp`.
+Merged into master as d50923ab2d308a1ddb21594ba6ae064cab65d8ae.
