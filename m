@@ -1,37 +1,22 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] s3fs: fix dependencies
-Date: Thu, 31 Dec 2020 17:12:34 +0000
-Message-ID: <108059.patch.7d82e6bee899@nixpkgs.nixlore.dev>
-In-Reply-To: <108059@nixpkgs.nixlore.dev>
-References: <108059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: allow stripping gcc libraries
+Date: Thu, 31 Dec 2020 17:13:16 +0000
+Message-ID: <108060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108059/commits/7d82e6bee899e7cdb25397eade11ce83e44183c2
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108060
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When cross compiling to the same kernel / arch combination, it is safe
+to use strip of libraries. This happens when cross-compiling musl
+programs. dontStrip is now set in each gcc compiler instead of in
+gcc/builder.sh.
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 9c900610e031..739b32ec70d1 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, docutils, boto3, fsspec }:
-+{ stdenv, buildPythonPackage, fetchPypi, docutils, aiobotocore, fsspec }:
- 
- buildPythonPackage rec {
-   pname = "s3fs";
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-   };
- 
-   buildInputs = [ docutils ];
--  propagatedBuildInputs = [ boto3 fsspec ];
-+  propagatedBuildInputs = [ aiobotocore fsspec ];
- 
-   # Depends on `moto` which has a long dependency chain with exact
-   # version requirements that can't be made to work with current
+Fixes #75476
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108060
+base-commit: 27c8ef972cbfc022b01c9f8bc6ac53c39e630eb6
