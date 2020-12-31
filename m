@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hidapi: drop cross conditional on gnum4
-Date: Thu, 31 Dec 2020 13:41:37 +0000
-Message-ID: <108044.r560352774@nixpkgs.nixlore.dev>
-In-Reply-To: <108044@nixpkgs.nixlore.dev>
-References: <108044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trackballs: 1.3.1 -> 1.3.2
+Date: Thu, 31 Dec 2020 13:41:51 +0000
+Message-ID: <108042.merged.1609422111@nixpkgs.nixlore.dev>
+In-Reply-To: <108042@nixpkgs.nixlore.dev>
+References: <108042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108044#pullrequestreview-560352774
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108042
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-~We need to fix propagation of m4 and probably remove gnum4 here as dependency. https://github.com/NixOS/nixpkgs/pull/108047~
+Merged into master as 2020866403e45c73bd35585a00164ebff0b0badf.
