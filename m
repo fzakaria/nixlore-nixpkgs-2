@@ -1,27 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Thu, 31 Dec 2020 13:45:30 +0000
-Message-ID: <108032.rc550486412@nixpkgs.nixlore.dev>
-In-Reply-To: <108032.rc550475475@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev> <108032.rc550475475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: add openFirewall option
+Date: Thu, 31 Dec 2020 13:45:36 +0000
+Message-ID: <107969.rc550486426@nixpkgs.nixlore.dev>
+In-Reply-To: <107969.rc550477958@nixpkgs.nixlore.dev>
+References: <107969@nixpkgs.nixlore.dev> <107969.rc550477958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550486412
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107969#discussion_r550486426
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -29,6 +29,14 @@ in
 > [...]
-> +      done
-> +    '';
-> +  in # patch all the dlopen calls to contain absolute paths to the libraries
-> +  lib.concatMapStringsSep "\n" patchDlOpen dlopenLibs)
-> +  # finally ensure that there are no left-over dlopen calls that we didn't handle
-> +  + ''
-> +    if grep -qr 'dlopen("[^/]' src; then
-> +      echo "Found unhandled dlopen calls: "
+>          description = "Group under which jellyfin runs.";
+>        };
+> +
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Open ports in the firewall for the media server.
 
-Hah, v247 doesn't have libfido2 via dlopen yet :D
+I didn't realise you could set them there.  Updated.  Thanks
