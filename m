@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wad: init at 0.4.6
-Date: Thu, 31 Dec 2020 16:52:57 +0000
-Message-ID: <107876.rc550553510@nixpkgs.nixlore.dev>
-In-Reply-To: <107876.rc549870685@nixpkgs.nixlore.dev>
-References: <107876@nixpkgs.nixlore.dev> <107876.rc549870685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slixmpp: 1.5.2 -> 1.6.0
+Date: Thu, 31 Dec 2020 16:55:25 +0000
+Message-ID: <108034.r560517706@nixpkgs.nixlore.dev>
+In-Reply-To: <108034@nixpkgs.nixlore.dev>
+References: <108034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107876#discussion_r550553510
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108034#pullrequestreview-560517706
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wad/default.nix b/pkgs/tools/security/wad/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname;
-> +    inherit version;
-> +    sha256 = "02jq77h6g9v7n4qqq7qri6wmhggy257983dwgmpjsf4qsagkgwy8";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +     six
+Approved.
 
-I guess that I've over-written `nixpkgs-fmt`'s run. Thanks.
+LGTM.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
