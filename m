@@ -1,29 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hackagePackages: dontCheck cryptohash-sha512, dontCheck hnix-store-remote
-Date: Thu, 31 Dec 2020 02:03:19 +0000
-Message-ID: <108010.rc550376212@nixpkgs.nixlore.dev>
-In-Reply-To: <108010.rc550374963@nixpkgs.nixlore.dev>
-References: <108010@nixpkgs.nixlore.dev> <108010.rc550374963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] any-nix-shell: 1.1.0 - 1.2.0
+Date: Thu, 31 Dec 2020 02:03:27 +0000
+Message-ID: <108012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108010#discussion_r550376212
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108012
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -816,7 +819,7 @@ self: super: {
->    # See https://github.com/haskell-hvr/cryptohash-sha512/pull/3
->    # , https://github.com/haskell-hvr/cryptohash-sha512/issues/4
->    # and https://github.com/haskell-hvr/cryptohash-sha512/pull/5
-> -  cryptohash-sha512 = doJailbreak super.cryptohash-sha512;
-> +  cryptohash-sha512 = dontCheck (doJailbreak super.cryptohash-sha512);
+###### Motivation for this change
 
-Oh, I see the explanation is in the commit.
+Update any-nix-shell to 1.2.0
 
-Could you add this explanation in a comment above this line?  Also, ideally link to an issue upstream where the nix maintainers can track the status of this.  (Although it seems like cryptohash-sha512 has been somewhat abandoned?)
+###### Things done
 
-> base16-bytestring had new epoch (1.0) 3 month ago which fixed the old return type to normal `Either String ByteString`. `cryptohash-sha512` is stale for ~10-11 months and testsuite does not support the new `base16-bytesting` releases.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Ah, I guess this new version of base16-bytestring hasn't made its way to the Stackage nightlies yet, which is why cryptohash-sha512 doesn't yet need `dontCheck`: https://github.com/commercialhaskell/stackage/issues/5649
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108012
+base-commit: 4e825a870768ce3d712ae9b3fb35b49fd1e53457
