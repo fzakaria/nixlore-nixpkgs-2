@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
-Date: Thu, 31 Dec 2020 03:28:45 +0000
-Message-ID: <107440.rc550386727@nixpkgs.nixlore.dev>
-In-Reply-To: <107440.rc550342736@nixpkgs.nixlore.dev>
-References: <107440@nixpkgs.nixlore.dev> <107440.rc550342736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-hardened: Switch to 5.10
+Date: Thu, 31 Dec 2020 04:17:04 +0000
+Message-ID: <107183.c752837792@nixpkgs.nixlore.dev>
+In-Reply-To: <107183@nixpkgs.nixlore.dev>
+References: <107183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#discussion_r550386727
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107183#issuecomment-752837792
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  MIX_ENV = mixEnv;
-> +  MIX_REBAR = "${rebar}/bin/rebar";
-> +  MIX_REBAR3 = "${rebar3}/bin/rebar3";
-> +  MIX_DEBUG = if debug then 1 else 0;
-> +
-> +  configurePhase = ''
-> +    mkdir -p $out/deps
-> +    mkdir -p $out/.hex
-
-So far I haven't found a way to re-use that directory. Unless we find how to re-use that, the default should be to not export it.
+@ofborg test latestKernel.hardened
