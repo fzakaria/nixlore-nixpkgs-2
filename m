@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 7.3.0 -> 7.3.1
-Date: Thu, 31 Dec 2020 00:51:17 +0000
-Message-ID: <107332.c752804463@nixpkgs.nixlore.dev>
-In-Reply-To: <107332@nixpkgs.nixlore.dev>
-References: <107332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: 1.5.1 -> 1.6.2
+Date: Thu, 31 Dec 2020 00:51:30 +0000
+Message-ID: <107265.merged.1609375890@nixpkgs.nixlore.dev>
+In-Reply-To: <107265@nixpkgs.nixlore.dev>
+References: <107265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107332#issuecomment-752804463
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107265
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/315
+Merged into master as 3658b4009fbf7b9e1c8774bb36cbcc565a3ef568.
