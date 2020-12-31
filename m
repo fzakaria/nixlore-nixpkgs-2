@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.table: 1.9.25 -> 1.10.0
-Date: Thu, 31 Dec 2020 04:31:48 +0000
-Message-ID: <92189.closed.1609389108@nixpkgs.nixlore.dev>
-In-Reply-To: <92189@nixpkgs.nixlore.dev>
-References: <92189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Adding LDCad Package
+Date: Thu, 31 Dec 2020 23:26:56 +0000
+Message-ID: <92293.c753224761@nixpkgs.nixlore.dev>
+In-Reply-To: <92293@nixpkgs.nixlore.dev>
+References: <92293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92189
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92293#issuecomment-753224761
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
