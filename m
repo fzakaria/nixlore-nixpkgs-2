@@ -1,21 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update firmware partition with generic-extlinux-compatible
-Date: Thu, 31 Dec 2020 14:14:07 +0000
-Message-ID: <108048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] gnupg: 2.2.25 -> 2.2.26
+Date: Thu, 31 Dec 2020 14:15:25 +0000
+Message-ID: <108037.c752969443@nixpkgs.nixlore.dev>
+In-Reply-To: <108037@nixpkgs.nixlore.dev>
+References: <108037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108048
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108037#issuecomment-752969443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using the aarch64 sdimage to install NixOS to a raspberry pi 3, and using u-boot with generic-extlinux-compitable bootloader module, there is no way to update the files in the firmware partition.
-
-One possibility is using populateFirmwareCommands and run it at system activation with the firmware partition mounted.
-It might also be possible to dd a fresh filesystem to the whole partition, as long as the firmwareSize matches.
-
-CC @samueldr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108048
+Please target staging with this mass rebuild.
