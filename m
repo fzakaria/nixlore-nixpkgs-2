@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] any-nix-shell: 1.1.0 -> 1.2.0
-Date: Thu, 31 Dec 2020 04:32:52 +0000
-Message-ID: <108011.c752839841@nixpkgs.nixlore.dev>
-In-Reply-To: <108011@nixpkgs.nixlore.dev>
-References: <108011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: 1.33.0 -> 1.33.1
+Date: Thu, 31 Dec 2020 04:34:00 +0000
+Message-ID: <107771.merged.1609389240@nixpkgs.nixlore.dev>
+In-Reply-To: <107771@nixpkgs.nixlore.dev>
+References: <107771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108011#issuecomment-752839841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107771
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- any-nix-shell
+Merged into staging as a94734027635e3a58ae45beb66fb35a8abde3909.
