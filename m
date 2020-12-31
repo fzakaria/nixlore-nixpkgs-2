@@ -1,27 +1,28 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
-Date: Thu, 31 Dec 2020 14:07:45 +0000
-Message-ID: <107977.rc550490355@nixpkgs.nixlore.dev>
-In-Reply-To: <107977.rc550422001@nixpkgs.nixlore.dev>
-References: <107977@nixpkgs.nixlore.dev> <107977.rc550422001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-confinement: use /var/empty as chroot mountpoint
+Date: Thu, 31 Dec 2020 14:09:32 +0000
+Message-ID: <108028.c752967901@nixpkgs.nixlore.dev>
+In-Reply-To: <108028@nixpkgs.nixlore.dev>
+References: <108028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#discussion_r550490355
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108028#issuecomment-752967901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/msbuild/default.nix b/pkgs/development/tools/build-managers/msbuild/default.nix
-> @@ -33,13 +33,19 @@ stdenv.mkDerivation rec {
-> [...]
-> 
->    # https://github.com/NixOS/nixpkgs/issues/38991
->    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
->    LOCALE_ARCHIVE = stdenv.lib.optionalString stdenv.isLinux
->        "${glibcLocales}/lib/locale/locale-archive";
-> 
-> +  postPatch = ''
-> +    sed -i -e "/<\/projectImportSearchPaths>/a <property name=\"MSBuildExtensionsPath\" value=\"$out/lib/mono/xbuild\"/>" \
-
-Well it's inserting above the matched line, rather than replacing it.  It could be done with a substitution, but I'm not sure if it would be clearer.
+```
+--- /nix/store/nfyjixayfsfrr79gx7drijlvkfbvx7db-nixos-test-driver-systemd-confinement/test-script       2020-12-31 11:21:39.900680 +0000
++++ /nix/store/nfyjixayfsfrr79gx7drijlvkfbvx7db-nixos-test-driver-systemd-confinement/test-script       2020-12-31 11:21:40.426911 +0000
+@@ -13,11 +13,12 @@
+         "chroot-exec ls -l /etc",
+         "chroot-exec ls -l /run",
+         "chroot-exec chown 65534 /bin",
+     )
+     machine.succeed(
+-        'test "$(chroot-exec id -u)" = 0', "chroot-exec chown 0 /bin",
++        'test "$(chroot-exec id -u)" = 0',
++        "chroot-exec chown 0 /bin",
+     )
+```
