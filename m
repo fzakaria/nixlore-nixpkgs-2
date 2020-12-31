@@ -1,53 +1,32 @@
-From: "Daniel Woffinden" <daw@hey.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/kbfs: remove PrivateTmp from user services
-Date: Mon, 14 Dec 2026 00:04:58 +0000
-Message-ID: <602129.patch.c38631277235@nixpkgs.nixlore.dev>
-In-Reply-To: <602129@nixpkgs.nixlore.dev>
-References: <602129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ovito: 3.3.1 -> 3.3.5
+Date: Thu, 31 Dec 2020 16:39:56 +0000
+Message-ID: <108056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602129/commits/c386312772359f026551c47a358b2f8ad4c06b5f
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PrivateTmp=true was added when the kbfs module was added in 2017
-(https://github.com/NixOS/nixpkgs/pull/25610#discussion_r117043940,
-https://github.com/NixOS/nixpkgs/commit/abe0da425bb887df59c6b29aacf1a664b7cd646c),
-however for _user_ services it was actually ignored until systemd 254 in
-2023: https://lwn.net/Articles/939511.
-Upstream kbfs units never set it:
-https://github.com/keybase/client/blob/master/packaging/linux/systemd/kbfs.service
+###### Motivation for this change
+Replaced #108038
 
-On recent systemd, PrivateTmp=true actually creates an unprivileged
-namespace, forcing NoNewPrivileges and preventing setuid from elevating
-to root as well as isolating mounts from the user session.
+###### Things done
 
-Remove it so that fusermount3 works.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Assisted-by: Antigravity (Gemini 4 Carbon)
 ---
- nixos/modules/services/network-filesystems/kbfs.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/nixos/modules/services/network-filesystems/kbfs.nix b/nixos/modules/services/network-filesystems/kbfs.nix
-index cdab34f779dc..0d520a4dc599 100644
---- a/nixos/modules/services/network-filesystems/kbfs.nix
-+++ b/nixos/modules/services/network-filesystems/kbfs.nix
-@@ -85,7 +85,6 @@ in
-             ExecStart = "${pkgs.kbfs}/bin/kbfsfuse ${toString cfg.extraFlags} \"${cfg.mountPoint}\"";
-             ExecStop = "${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\"";
-             Restart = "on-failure";
--            PrivateTmp = true;
-           };
-           wantedBy = [ "default.target" ];
-         };
-@@ -121,7 +120,6 @@ in
-             # Note: The /keybase mount point is not currently configurable upstream.
-             ExecStart = "${wrapperDir}/keybase-redirector /keybase";
-             Restart = "on-failure";
--            PrivateTmp = true;
-           };
- 
-           wantedBy = [ "default.target" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/108056
+base-commit: c23468489ceb07e1158bf9f6a0fa42e75f87ddd9
