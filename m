@@ -1,27 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Thu, 31 Dec 2020 18:08:47 +0000
-Message-ID: <108032.rc550611886@nixpkgs.nixlore.dev>
-In-Reply-To: <108032.rc550562209@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev> <108032.rc550562209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
+Date: Thu, 31 Dec 2020 18:09:38 +0000
+Message-ID: <107834.rc550612519@nixpkgs.nixlore.dev>
+In-Reply-To: <107834@nixpkgs.nixlore.dev>
+References: <107834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550611886
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550612519
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/misc/fish-plugins/build-fish-plugin.nix b/pkgs/misc/fish-plugins/build-fish-plugin.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +      { name = "libpcre2-8.so.0"; pkg = pcre2; }
-> +    ];
+> +  rtpPath = "share/fish";
 > +
-> +    patchDlOpen = dl: if dl.pkg == null then ''
-> +      # remove the dependency on the library by replacing it with an invalid path
-> +      for file in $(grep -lr 'dlopen("${dl.name}"' src); do
-> +        echo "patching dlopen(\"${dl.name}\", …) in $file"
-> +        substituteInPlace "$file" --replace 'dlopen("${dl.name}"' 'dlopen("/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-not-implemented/invalid.so"'
+> +  mapToFuncPath = v:
+> +    if lib.isString v
+> +    then v
+> +    else "${v}/${rtpPath}/vendor_functions.d";
+> +
+> +  fishWithFunctionPath = plugins: let
 
-Added
+What about using this function to define a `fish.withPlugins`? It would be useful for quickly testing plugins and running them inside a nix-shell.
