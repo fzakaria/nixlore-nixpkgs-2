@@ -1,17 +1,36 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "kvtb" <76634406+kvtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] fix string escaping
-Date: Thu, 31 Dec 2020 23:56:57 +0000
-Message-ID: <108086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] kresd.nix: fix string escaping
+Date: Thu, 31 Dec 2020 23:56:58 +0000
+Message-ID: <108086.patch.0c8f5c0f15ed@nixpkgs.nixlore.dev>
+In-Reply-To: <108086@nixpkgs.nixlore.dev>
+References: <108086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086/commits/0c8f5c0f15edf5cbe188d63d0a32e43785f527f7
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sequences like `"\."` and `"\@"` are wacky within single quoted strings, there must be either `"."` or `"\\."`
-
+\+ has no effect in single quoted strings
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108086
-base-commit: 1811a07daa942722392566c5855aa7b6c1b610b9
+ nixos/modules/services/networking/kresd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index 074830fc3521..342db95b5ffd 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -8,9 +8,9 @@ let
+   # Convert systemd-style address specification to kresd config line(s).
+   # On Nix level we don't attempt to precisely validate the address specifications.
+   mkListen = kind: addr: let
+-    al_v4 = builtins.match "([0-9.]\+):([0-9]\+)" addr;
+-    al_v6 = builtins.match "\\[(.\+)]:([0-9]\+)" addr;
+-    al_portOnly = builtins.match "()([0-9]\+)" addr;
++    al_v4 = builtins.match "([0-9.]+):([0-9]+)" addr;
++    al_v6 = builtins.match "\\[(.+)]:([0-9]+)" addr;
++    al_portOnly = builtins.match "()([0-9]+)" addr;
+     al = findFirst (a: a != null)
+       (throw "services.kresd.*: incorrect address specification '${addr}'")
+       [ al_v4 al_v6 al_portOnly ];
