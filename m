@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ufraw: libexiv2.so: undefined reference
-Date: Thu, 31 Dec 2020 00:02:29 +0000
-Message-ID: <97946.c752795606@nixpkgs.nixlore.dev>
-In-Reply-To: <97946@nixpkgs.nixlore.dev>
-References: <97946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
+Date: Thu, 31 Dec 2020 14:01:52 +0000
+Message-ID: <97883.c752965813@nixpkgs.nixlore.dev>
+In-Reply-To: <97883@nixpkgs.nixlore.dev>
+References: <97883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97946#issuecomment-752795606
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-752965813
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem to be in `gimp-with-plugins` anymore, and was marked as broken. @austinbutler, care to send a PR removing it?
+Rebased (which made the linux-rpi update obsolete), updated armstubs to 2020-10-08
