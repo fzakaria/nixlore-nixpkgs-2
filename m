@@ -1,49 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.4.5 -> 0.5.0
-Date: Thu, 31 Dec 2020 01:53:58 +0000
-Message-ID: <108006.c752814831@nixpkgs.nixlore.dev>
-In-Reply-To: <108006@nixpkgs.nixlore.dev>
-References: <108006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] any-nix-shell: 1.1.0 -> 1.2.0
+Date: Thu, 31 Dec 2020 02:01:26 +0000
+Message-ID: <108011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108006#issuecomment-752814831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108011
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108006` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+###### Things done
 
-- bat-extras.batdiff
-- gitAndTools.delta
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-delta:
-```
-failures:
-
----- main_tests::test_diff_empty_vs_non_empty_file stdout ----
-thread 'main_tests::test_diff_empty_vs_non_empty_file' panicked at 'assertion failed: `(left == right)`
-  left: `2`,
- right: `1`', src/main.rs:533:13
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- main_tests::test_diff_same_non_empty_file stdout ----
-thread 'main_tests::test_diff_same_non_empty_file' panicked at 'assertion failed: `(left == right)`
-  left: `2`,
- right: `0`', src/main.rs:539:13
-
----- main_tests::test_diff_two_non_empty_files stdout ----
-thread 'main_tests::test_diff_two_non_empty_files' panicked at 'assertion failed: `(left == right)`
-  left: `2`,
- right: `1`', src/main.rs:533:13
-
-
-failures:
-    main_tests::test_diff_empty_vs_non_empty_file
-    main_tests::test_diff_same_non_empty_file
-    main_tests::test_diff_two_non_empty_files
-
-test result: FAILED. 208 passed; 3 failed; 6 ignored; 0 measured; 0 filtered out
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108011
+base-commit: 4e825a870768ce3d712ae9b3fb35b49fd1e53457
