@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.12.29 -> 2020.12.31
-Date: Thu, 31 Dec 2020 00:35:50 +0000
-Message-ID: <107998.c752801918@nixpkgs.nixlore.dev>
-In-Reply-To: <107998@nixpkgs.nixlore.dev>
-References: <107998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.9.22 -> 0.10.1
+Date: Thu, 31 Dec 2020 00:37:04 +0000
+Message-ID: <107723.r560237807@nixpkgs.nixlore.dev>
+In-Reply-To: <107723@nixpkgs.nixlore.dev>
+References: <107723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107998#issuecomment-752801918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107723#pullrequestreview-560237807
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/313
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
