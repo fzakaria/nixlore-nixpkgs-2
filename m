@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.smart_open: 4.0.1 -> 4.1.0
-Date: Thu, 31 Dec 2020 14:01:00 +0000
-Message-ID: <108024.r560356208@nixpkgs.nixlore.dev>
-In-Reply-To: <108024@nixpkgs.nixlore.dev>
-References: <108024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
+Date: Thu, 31 Dec 2020 14:03:12 +0000
+Message-ID: <107977.rc550489486@nixpkgs.nixlore.dev>
+In-Reply-To: <107977.rc550421677@nixpkgs.nixlore.dev>
+References: <107977@nixpkgs.nixlore.dev> <107977.rc550421677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108024#pullrequestreview-560356208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#discussion_r550489486
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/msbuild/create-deps.sh b/pkgs/development/tools/build-managers/msbuild/create-deps.sh
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sha256 = "$sha256";
+> +  })
+> +EOL
+> +    done
+> +
+> +cat << EOL
+> +]
+> +EOL
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I thought about this, but the way it is is at least consistent with the header/entry output.  Also it's meant to have the trailing \n
