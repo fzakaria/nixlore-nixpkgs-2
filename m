@@ -1,36 +1,21 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.0.3 -> 2.0.4
-Date: Thu, 31 Dec 2020 10:34:55 +0000
-Message-ID: <108031.patch.0f839ed5508a@nixpkgs.nixlore.dev>
-In-Reply-To: <108031@nixpkgs.nixlore.dev>
-References: <108031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-confinement: use /var/empty as chroot mountpoint
+Date: Thu, 31 Dec 2020 10:52:09 +0000
+Message-ID: <108028.c752923080@nixpkgs.nixlore.dev>
+In-Reply-To: <108028@nixpkgs.nixlore.dev>
+References: <108028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108031/commits/0f839ed5508ad96906153a76d9462408df02af4f
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108028#issuecomment-752923080
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > In particular it introduces character devices that are not supported by nix-store as valid files in the nix store.
+> 
+> Since those are within the `tmpfs` as you point out, can you give a specific example where this is a problem?
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index 0596cd350dfb..f7b1b990acb8 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "1vf1ab3mnx7p4s4n4pssajj211s3zr4730bwgsjx9gxcnyppqclw";
-+    sha256 = "1m4ig69qw4g3lhm4351snmy5i0ch65fqc9vqqdybr6jy21w7w225";
-   };
- 
-   patches = optional smimeSupport (fetchpatch {
+It becomes a problem if the service tries to use nix commands. i.e. I use systemd confinement to run my ci runner in a chroot: https://github.com/Mic92/dotfiles/blob/279819a5d20d281555ab679bae471faa4875eec6/nixos/eve/modules/drone.nix#L73
+
+It is general unsound to mount stuff into store paths because it can also confuse nix-store when checking the integrity of derivations or even worse garbage collection. Also it is a bit faster when building since it saves one derivation and we create this directory with systemd.
