@@ -1,65 +1,127 @@
 From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sip_5: init at 5.5.0
-Date: Thu, 31 Dec 2020 12:48:00 +0000
-Message-ID: <108041.patch.fb7b08de3220@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pyqt5: use sip_5 for Python 3
+Date: Thu, 31 Dec 2020 12:48:01 +0000
+Message-ID: <108041.patch.6347fdf07101@nixpkgs.nixlore.dev>
 In-Reply-To: <108041@nixpkgs.nixlore.dev>
 References: <108041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041/commits/fb7b08de3220cd383165fcf5a7ccf9b93b54e9ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041/commits/6347fdf07101e636c4d79bb26f23b064b9d778d3
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sip/5.x.nix | 26 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix          |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/sip/5.x.nix
+ pkgs/development/python-modules/pyqt/5.x.nix | 73 +++++++++++---------
+ 1 file changed, 42 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sip/5.x.nix b/pkgs/development/python-modules/sip/5.x.nix
-new file mode 100644
-index 000000000000..cebffd5765bd
---- /dev/null
-+++ b/pkgs/development/python-modules/sip/5.x.nix
-@@ -0,0 +1,26 @@
-+{ lib, fetchPypi, buildPythonPackage, packaging, toml }:
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 0c32985cfaae..8dab57949e29 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -15,18 +15,35 @@ let
+ 
+   inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python enum34;
+ 
+-  sip = (pythonPackages.sip.override { sip-module = "PyQt5.sip"; }).overridePythonAttrs(oldAttrs: {
+-    # If we install sip in another folder, then we need to create a __init__.py as well
+-    # if we want to be able to import it with Python 2.
+-    # Python 3 could rely on it being an implicit namespace package, however,
+-    # PyQt5 we made an explicit namespace package so sip should be as well.
+-    postInstall = ''
+-      cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
+-      from pkgutil import extend_path
+-      __path__ = extend_path(__path__, __name__)
+-      EOF
+-    '';
+-  });
++  sip = if isPy3k then
++    pythonPackages.sip_5
++  else
++    (pythonPackages.sip.override { sip-module = "PyQt5.sip"; }).overridePythonAttrs(oldAttrs: {
++      # If we install sip in another folder, then we need to create a __init__.py as well
++      # if we want to be able to import it with Python 2.
++      # Python 3 could rely on it being an implicit namespace package, however,
++      # PyQt5 we made an explicit namespace package so sip should be as well.
++      postInstall = ''
++        cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
++        from pkgutil import extend_path
++        __path__ = extend_path(__path__, __name__)
++        EOF
++      '';
++    });
 +
-+buildPythonPackage rec {
-+  pname = "sip";
-+  version = "5.5.0";
++  pyqt5_sip = buildPythonPackage rec {
++    pname = "PyQt5_sip";
++    version = "12.8.1";
 +
-+  src = fetchPypi {
-+    pname = "sip";
-+    inherit version;
-+    sha256 = "1idaivamp1jvbbai9yzv471c62xbqxhaawccvskaizihkd0lq0jx";
++    src = pythonPackages.fetchPypi {
++      inherit pname version;
++      sha256 = "30e944db9abee9cc757aea16906d4198129558533eb7fadbe48c5da2bd18e0bd";
++    };
++
++    # There is no test code and the check phase fails with:
++    # > error: could not create 'PyQt5/sip.cpython-38-x86_64-linux-gnu.so': No such file or directory
++    doCheck = false;
 +  };
-+
-+  propagatedBuildInputs = [ packaging toml ];
-+
-+  # There aren't tests
+ 
+ in buildPythonPackage rec {
+   pname = "PyQt5";
+@@ -69,8 +86,7 @@ in buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     dbus-python
+-    sip
+-  ] ++ lib.optional (!isPy3k) enum34;
++  ] ++ (if isPy3k then [ pyqt5_sip ] else [ sip enum34 ]);
+ 
+   patches = [
+     # Fix some wrong assumptions by ./configure.py
+@@ -103,7 +119,7 @@ in buildPythonPackage rec {
+     runHook postConfigure
+   '';
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString (!isPy3k) ''
+     ln -s ${sip}/${python.sitePackages}/PyQt5/sip.* $out/${python.sitePackages}/PyQt5/
+     for i in $out/bin/*; do
+       wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
+@@ -116,26 +132,21 @@ in buildPythonPackage rec {
+     EOF
+   '';
+ 
+-  installCheckPhase = let
+-    modules = [
+-      "PyQt5"
+-      "PyQt5.QtCore"
+-      "PyQt5.QtQml"
+-      "PyQt5.QtWidgets"
+-      "PyQt5.QtGui"
+-    ]
++  # Checked using pythonImportsCheck
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "sipbuild" ];
-+
-+  meta = with lib; {
-+    description = "Creates C++ bindings for Python modules";
-+    homepage    = "http://www.riverbankcomputing.co.uk/";
-+    license     = licenses.gpl3Only;
-+    maintainers = with maintainers; [ eduardosm ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ae237047c96..a719d761a6ec 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6939,6 +6939,8 @@ in {
++  pythonImportsCheck = [
++    "PyQt5"
++    "PyQt5.QtCore"
++    "PyQt5.QtQml"
++    "PyQt5.QtWidgets"
++    "PyQt5.QtGui"
++  ]
+     ++ lib.optional withWebSockets "PyQt5.QtWebSockets"
+     ++ lib.optional withWebKit "PyQt5.QtWebKit"
+     ++ lib.optional withMultimedia "PyQt5.QtMultimedia"
+     ++ lib.optional withConnectivity "PyQt5.QtConnectivity"
+-    ;
+-    imports = lib.concatMapStrings (module: "import ${module};") modules;
+-  in ''
+-    echo "Checking whether modules can be imported..."
+-    ${python.interpreter} -c "${imports}"
+-  '';
+-
+-  doCheck = true;
++  ;
  
-   sip = callPackage ../development/python-modules/sip { };
+   enableParallelBuilding = true;
  
-+  sip_5 = callPackage ../development/python-modules/sip/5.x.nix { };
-+
-   sipsimple = callPackage ../development/python-modules/sipsimple { };
- 
-   six = callPackage ../development/python-modules/six { };
