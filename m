@@ -1,17 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-confinement: use /var/empty as chroot mountpoint
-Date: Thu, 31 Dec 2020 14:54:20 +0000
-Message-ID: <108028.c752980515@nixpkgs.nixlore.dev>
-In-Reply-To: <108028@nixpkgs.nixlore.dev>
-References: <108028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] treewide: cmake buildInputs to nativeBuildInputs, minor cleanups
+Date: Thu, 31 Dec 2020 14:58:24 +0000
+Message-ID: <108022.rc550499680@nixpkgs.nixlore.dev>
+In-Reply-To: <108022.patch.b04fc593e7b5@nixpkgs.nixlore.dev>
+References: <108022@nixpkgs.nixlore.dev> <108022.patch.b04fc593e7b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108028#issuecomment-752980515
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108022#discussion_r550499680
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92: Just ran a working version of the test with this change and it floods the logs with `Failed to create directory at /var/empty/usr: Operation not permitted`. While it didn't create that directory even when running as root, the fact that `systemd` even *tries* to create it is something why we should be paranoid also add an additional check in the test to make sure `/var/empty` stays that way.
+> diff --git a/pkgs/development/libraries/audio/libgme/default.nix b/pkgs/development/libraries/audio/libgme/default.nix
+> @@ -20,7 +20,7 @@ in stdenv.mkDerivation {
+>      sha256 = "100ahb4n4pvgcry9xzlf2fr4j57n5h9x7pvyhhxys4dcy8axqqsy";
+>    };
+>  
+> -  buildInputs = [ cmake ];
+> +  nativeBuildInputs = [ cmake ];
+>  
+>    nativeBuildInputs = [ removeReferencesTo ];
 
-Now the only ugliness is the (non-fatal) failure message, which for some reason does not occur when mounting the `tmpfs` inside a store path.
+```suggestion
+  nativeBuildInputs = [ cmake removeReferencesTo ];
+```
