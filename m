@@ -1,27 +1,34 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave: add update script
-Date: Thu, 31 Dec 2020 11:56:25 +0000
-Message-ID: <108029.c752937708@nixpkgs.nixlore.dev>
-In-Reply-To: <108029@nixpkgs.nixlore.dev>
-References: <108029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.slixmpp: 1.5.2 -> 1.6.0
+Date: Thu, 31 Dec 2020 12:04:44 +0000
+Message-ID: <108034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108029#issuecomment-752937708
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108034
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fleshed out my suggestion:
-```nix
-  doInstallCheck = true;
-  installCheckPhase = ''
-    # call directly because upstream wrapper suppresses errors
-    $out/opt/brave.com/brave/brave --version
-  '';
-```
-If you intentionally mess up the rpath:
-```
-/nix/store/z378c0l156zyvj91fq3d79rr30xsb91n-brave-1.18.77/opt/brave.com/brave/brave: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory
-```
-Otherwise, it passes
+###### Motivation for this change
+Update to latest upstream release 1.6.0.
+
+Sorry, no changelog is available ([Commit log](https://lab.louiz.org/poezio/slixmpp/commits/master)).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108034
+base-commit: 675d754dc200914dbcb79b613967480d5c7d6c7b
