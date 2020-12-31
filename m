@@ -1,19 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] llvmPackages_8.llvm: fix build with gcc 10
-Date: Thu, 31 Dec 2020 05:27:20 +0000
-Message-ID: <108017.r560265914@nixpkgs.nixlore.dev>
-In-Reply-To: <108017@nixpkgs.nixlore.dev>
-References: <108017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netperf: fix Darwin build
+Date: Thu, 31 Dec 2020 05:28:32 +0000
+Message-ID: <108007.c752849556@nixpkgs.nixlore.dev>
+In-Reply-To: <108007@nixpkgs.nixlore.dev>
+References: <108007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108017#pullrequestreview-560265914
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108007#issuecomment-752849556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 108007` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Just finished verifying and everything seems good. Thanks again @r-burns!
+  1 package built:
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+- netperf
