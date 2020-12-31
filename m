@@ -1,32 +1,68 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
-Date: Thu, 31 Dec 2020 04:38:11 +0000
-Message-ID: <108019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pysyncobj: init at 0.3.7
+Date: Thu, 31 Dec 2020 04:38:12 +0000
+Message-ID: <108019.patch.fc165165eb6e@nixpkgs.nixlore.dev>
+In-Reply-To: <108019@nixpkgs.nixlore.dev>
+References: <108019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108019/commits/fc165165eb6e16e70dbdf97fb1aa8bcae3a1b0e0
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix https://github.com/NixOS/nixpkgs/issues/107425 (patroni tests timing out) by upgrading package.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108019
-base-commit: c5893c9b572b037db474c1c6531767b8786f8a36
+ .../python-modules/pysyncobj/default.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysyncobj/default.nix
+
+diff --git a/pkgs/development/python-modules/pysyncobj/default.nix b/pkgs/development/python-modules/pysyncobj/default.nix
+new file mode 100644
+index 000000000000..c06f8ad069bd
+--- /dev/null
++++ b/pkgs/development/python-modules/pysyncobj/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, cryptography
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pysyncobj";
++  version = "0.3.7";
++
++  src = fetchFromGitHub {
++    owner = "bakwc";
++    repo = "PySyncObj";
++    rev = version;
++    sha256 = "0i7gjapaggkfvys4rgd4krpmh6mxwpzv30ngiwb6ddgp8jx0nzxk";
++  };
++
++  propagatedBuildInputs = [ cryptography ];
++  checkInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "test_syncobj.py" ];
++
++  meta = with lib; {
++    description = "A library for replicating your python class between multiple servers, based on raft protocol";
++    homepage = "https://github.com/bakwc/PySyncObj";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rmcgibbo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9f1c6192bba9..fceb59b8bf7c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4679,6 +4679,8 @@ in {
+ 
+   pysbd = callPackage ../development/python-modules/pysbd { };
+ 
++  pysyncobj = callPackage ../development/python-modules/pysyncobj { };
++
+   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
+ 
+   python-openems = callPackage ../development/python-modules/python-openems { };
