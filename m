@@ -1,96 +1,49 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] m4: its a native dependency
-Date: Thu, 31 Dec 2020 13:45:10 +0000
-Message-ID: <108047.patch.39ef8ef78327@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "hidapi: fix cross build"
+Date: Thu, 31 Dec 2020 13:45:11 +0000
+Message-ID: <108047.patch.1da6931f9fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <108047@nixpkgs.nixlore.dev>
 References: <108047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108047/commits/39ef8ef783279d645673cbe629a1aba69b29c5b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108047/commits/1da6931f9fcc94ab59a3a6ffe3cc8dcf45628c80
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-m4 was propagated as non-native dependency, which meant builds requiring
-it worked fine in the native case, but not when cross-compiling.
----
- pkgs/development/tools/misc/libtool/libtool2.nix | 4 ++--
- pkgs/development/tools/parsing/bison/default.nix | 4 ++--
- pkgs/development/tools/parsing/flex/2.5.35.nix   | 2 +-
- pkgs/development/tools/parsing/flex/2.6.1.nix    | 4 ++--
- pkgs/development/tools/parsing/flex/default.nix  | 2 +-
- 5 files changed, 8 insertions(+), 8 deletions(-)
+No longer needed if m4 is properly propagated.
 
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index fbe49dc68b2a..68f382f834db 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+This reverts commit f6514239ee9b0739a6e884ba28e9302c0102f8c0.
+---
+ pkgs/development/libraries/hidapi/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/hidapi/default.nix b/pkgs/development/libraries/hidapi/default.nix
+index 80f7aa150c43..c42a35282233 100644
+--- a/pkgs/development/libraries/hidapi/default.nix
++++ b/pkgs/development/libraries/hidapi/default.nix
+@@ -1,7 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, udev, libusb1
+-, darwin
+-, gnum4
+-}:
++, darwin }:
  
-   outputs = [ "out" "lib" ];
- 
--  nativeBuildInputs = [ perl help2man m4 ];
--  propagatedBuildInputs = [ m4 ];
-+  nativeBuildInputs = [ perl help2man ];
-+  propagatedNativeBuildInputs = [ m4 ];
- 
-   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
-   # "fixed" path in generated files!
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index aa8d8df2c1d1..8b79534aea3a 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1qkp2rfi5njyp5c5avajab00aj74pkmkgzkvshv4p2ydkhswgazv";
+ stdenv.mkDerivation rec {
+   pname = "hidapi";
+@@ -14,13 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1nr4z4b10vpbh3ss525r7spz4i43zim2ba5qzfl15dgdxshxxivb";
    };
  
--  nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
--  propagatedBuildInputs = [ m4 ];
-+  nativeBuildInputs = [ perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
-+  propagatedNativeBuildInputs = [ m4 ];
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkgconfig
+-  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    # Could be added always, but added conditionally here to avoid large rebuild
+-    gnum4
+-  ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
  
-   doCheck = false; # fails
-   doInstallCheck = false; # fails
-diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
-index 504e5b090497..e2d1543d8688 100644
---- a/pkgs/development/tools/parsing/flex/2.5.35.nix
-+++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ flex bison texinfo help2man autoreconfHook ];
- 
--  propagatedBuildInputs = [ m4 ];
-+  propagatedNativeBuildInputs = [ m4 ];
- 
-   preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
-diff --git a/pkgs/development/tools/parsing/flex/2.6.1.nix b/pkgs/development/tools/parsing/flex/2.6.1.nix
-index 2562b3c26134..4412a71b2589 100644
---- a/pkgs/development/tools/parsing/flex/2.6.1.nix
-+++ b/pkgs/development/tools/parsing/flex/2.6.1.nix
-@@ -14,9 +14,9 @@ stdenv.mkDerivation {
-     substituteInPlace Makefile.in --replace "tests" " ";
-   '';
- 
--  buildInputs = [ bison ];
-+  nativeBuildInputs = [ bison ];
- 
--  propagatedBuildInputs = [ m4 ];
-+  propagatedNativeBuildInputs = [ m4 ];
- 
-   preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
-diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
-index 51373f4a4fd7..246be95efde0 100644
---- a/pkgs/development/tools/parsing/flex/default.nix
-+++ b/pkgs/development/tools/parsing/flex/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ autoreconfHook help2man ];
-   buildInputs = [ bison ];
--  propagatedBuildInputs = [ m4 ];
-+  propagatedNativeBuildInputs = [ m4 ];
- 
-   preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
+   buildInputs = [ ]
+     ++ stdenv.lib.optionals stdenv.isLinux [ libusb1 udev ];
