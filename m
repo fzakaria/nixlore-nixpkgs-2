@@ -1,29 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
-Date: Thu, 31 Dec 2020 20:27:32 +0000
-Message-ID: <107834.rc550686179@nixpkgs.nixlore.dev>
-In-Reply-To: <107834.rc550612519@nixpkgs.nixlore.dev>
-References: <107834@nixpkgs.nixlore.dev> <107834.rc550612519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] treewide: cmake buildInputs to nativeBuildInputs, minor cleanups
+Date: Thu, 31 Dec 2020 20:28:22 +0000
+Message-ID: <108022.c753104740@nixpkgs.nixlore.dev>
+In-Reply-To: <108022@nixpkgs.nixlore.dev>
+References: <108022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550686179
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108022#issuecomment-753104740
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/fish-plugins/build-fish-plugin.nix b/pkgs/misc/fish-plugins/build-fish-plugin.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  rtpPath = "share/fish";
-> +
-> +  mapToFuncPath = v:
-> +    if lib.isString v
-> +    then v
-> +    else "${v}/${rtpPath}/vendor_functions.d";
-> +
-> +  fishWithFunctionPath = plugins: let
+> Hah, didn't know it was going to be done automatically, I just did it and force-pushed.
 
-> This is a bit involved though and I'd prefer to keep that for a separate pull request.
-
-Yeah, I agree.
+It was recently implemented, and I forgot about it when I made my first comment
