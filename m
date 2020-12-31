@@ -1,17 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkrlv2: beta_2 -> beta_3
-Date: Thu, 31 Dec 2020 14:43:25 +0000
-Message-ID: <108043.c752977529@nixpkgs.nixlore.dev>
-In-Reply-To: <108043@nixpkgs.nixlore.dev>
-References: <108043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] treewide: cmake buildInputs to nativeBuildInputs, minor cleanups
+Date: Thu, 31 Dec 2020 14:43:44 +0000
+Message-ID: <108022.rc550496846@nixpkgs.nixlore.dev>
+In-Reply-To: <108022.patch.b04fc593e7b5@nixpkgs.nixlore.dev>
+References: <108022@nixpkgs.nixlore.dev> <108022.patch.b04fc593e7b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108043#issuecomment-752977529
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108022#discussion_r550496846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please add the following to `meta`?
+> diff --git a/pkgs/games/xskat/default.nix b/pkgs/games/xskat/default.nix
+> @@ -1,37 +1,29 @@
+> [...]
+> -in
+> -
+> -stdenv.mkDerivation {
+> -  inherit (s) name version;
+> -  inherit buildInputs;
+>    src = fetchurl {
+> -    inherit (s) url sha256;
+> +    url = "http://www.xskat.de/xskat-4.0.tar.gz";
 
-Done
+```suggestion
+    url = "http://www.xskat.de/xskat-${version }.tar.gz";
+```
