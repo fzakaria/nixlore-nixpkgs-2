@@ -1,23 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "cfsmp3" <cfsmp3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: license update agpl3 -> agpl3Only
-Date: Thu, 31 Dec 2020 00:41:16 +0000
-Message-ID: <107994.rc550365824@nixpkgs.nixlore.dev>
-In-Reply-To: <107994.rc550337515@nixpkgs.nixlore.dev>
-References: <107994@nixpkgs.nixlore.dev> <107994.rc550337515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvmaf: 1.5.3 -> 2.1.0
+Date: Thu, 31 Dec 2020 00:41:28 +0000
+Message-ID: <108002.r560238287@nixpkgs.nixlore.dev>
+In-Reply-To: <108002@nixpkgs.nixlore.dev>
+References: <108002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107994#discussion_r550365824
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108002#pullrequestreview-560238287
+X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-> @@ -46,7 +46,7 @@ in stdenv.mkDerivation rec {
->      description =
->        "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats, running on Cervantes, Kindle, Kobo, PocketBook and Android devices";
->      platforms = intersectLists platforms.x86_64 platforms.linux;
-> -    license = licenses.agpl3;
-> +    license = licenses.agpl3Only;
+Approved.
 
-I checked the GitHub repository and does not allow later versions so the `agpl3Only` seems to be the correct one to use.
+Reviewed-by: cfsmp3 <cfsmp3@users.noreply.github.com>
