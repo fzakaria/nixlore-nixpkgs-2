@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falcon: 2013-09-19 -> unstable-2018-10-23
-Date: Thu, 31 Dec 2020 13:40:28 +0000
-Message-ID: <108040.r560352584@nixpkgs.nixlore.dev>
-In-Reply-To: <108040@nixpkgs.nixlore.dev>
-References: <108040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapi: drop cross conditional on gnum4
+Date: Thu, 31 Dec 2020 13:40:59 +0000
+Message-ID: <108044.c752961291@nixpkgs.nixlore.dev>
+In-Reply-To: <108044@nixpkgs.nixlore.dev>
+References: <108044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108040#pullrequestreview-560352584
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108044#issuecomment-752961291
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  it seems there are only 4 derivations requiring both autoreconfHook and gnum4, so that might be probably an overkill.
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+note the m4 alias is more commonly used.
