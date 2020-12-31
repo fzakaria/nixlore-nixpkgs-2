@@ -1,15 +1,19 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Thu, 31 Dec 2020 02:41:36 +0000
-Message-ID: <100402.c752822504@nixpkgs.nixlore.dev>
-In-Reply-To: <100402@nixpkgs.nixlore.dev>
-References: <100402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3packages.sip: 4.19.24 -> 5.5.0.dev2010041444
+Date: Thu, 31 Dec 2020 08:22:53 +0000
+Message-ID: <100129.c752886085@nixpkgs.nixlore.dev>
+In-Reply-To: <100129@nixpkgs.nixlore.dev>
+References: <100129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#issuecomment-752822504
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100129#issuecomment-752886085
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean release notes entry, right?
+SIp 5 indeed seems much simpler to install. pyqt5 however also needs to be upgraded.
+
+> You can check this branch, where sip5 is added as new package, while sip stays at version 4, and calibre5 builds successfully.
+
+We cannot have multiple versions of sip in `python-packages.nix`, because it may cause conflicts. It is however fine if the sip 5 package for now is private to calibre.
