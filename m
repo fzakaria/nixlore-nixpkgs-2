@@ -1,17 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix closure bloat on `nix`
-Date: Thu, 31 Dec 2020 19:08:56 +0000
-Message-ID: <108069.c753029142@nixpkgs.nixlore.dev>
-In-Reply-To: <108069@nixpkgs.nixlore.dev>
-References: <108069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] json-schema-for-humans: init at 0.27.0
+Date: Thu, 31 Dec 2020 19:17:53 +0000
+Message-ID: <108071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108069#issuecomment-753029142
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108071
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note `nixUnstable` currently doesn't cross-compile either. There seem to be some issues with the recent markdown additions.
+###### Motivation for this change
 
-However, I see this orthogonal to that PR.
+Quickly generate HTML documentation from a JSON schema
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108071
+base-commit: 026fbcaa2118968928b8b9d3e58390c4e9336cb6
