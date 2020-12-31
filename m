@@ -1,22 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] treewide: cmake buildInputs to nativeBuildInputs, minor cleanups
-Date: Thu, 31 Dec 2020 18:08:30 +0000
-Message-ID: <108022.rc550611665@nixpkgs.nixlore.dev>
-In-Reply-To: <108022.rc550556641@nixpkgs.nixlore.dev>
-References: <108022@nixpkgs.nixlore.dev> <108022.rc550556641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
+Date: Thu, 31 Dec 2020 18:08:47 +0000
+Message-ID: <108032.rc550611886@nixpkgs.nixlore.dev>
+In-Reply-To: <108032.rc550562209@nixpkgs.nixlore.dev>
+References: <108032@nixpkgs.nixlore.dev> <108032.rc550562209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108022#discussion_r550611665
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550611886
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -19,7 +19,7 @@
->  
->  { lib, fetchurl, writeScript, ruby, kerberos, libxml2, libxslt, python, stdenv, which
->  , libiconv, postgresql, v8, clang, sqlite, zlib, imagemagick
-> -, pkgconfig , ncurses, xapian, gpgme, util-linux, tzdata, icu, libffi
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
+> [...]
+> +      { name = "libpcre2-8.so.0"; pkg = pcre2; }
+> +    ];
+> +
+> +    patchDlOpen = dl: if dl.pkg == null then ''
+> +      # remove the dependency on the library by replacing it with an invalid path
+> +      for file in $(grep -lr 'dlopen("${dl.name}"' src); do
+> +        echo "patching dlopen(\"${dl.name}\", …) in $file"
+> +        substituteInPlace "$file" --replace 'dlopen("${dl.name}"' 'dlopen("/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-not-implemented/invalid.so"'
 
-Right, I'll stop performing `pkgconfig` -> `pkg-config` changes for the remainder of this PR and do it in a different one.
+Added
