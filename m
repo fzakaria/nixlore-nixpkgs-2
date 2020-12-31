@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt512: 5.12.7 -> 5.12.9
-Date: Thu, 31 Dec 2020 16:21:32 +0000
-Message-ID: <107483.c752998482@nixpkgs.nixlore.dev>
-In-Reply-To: <107483@nixpkgs.nixlore.dev>
-References: <107483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
+Date: Thu, 31 Dec 2020 17:07:54 +0000
+Message-ID: <107538.c753007500@nixpkgs.nixlore.dev>
+In-Reply-To: <107538@nixpkgs.nixlore.dev>
+References: <107538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107483#issuecomment-752998482
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#issuecomment-753007500
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this caused Hydra failures: https://hydra.nixos.org/build/134031567/nixlog/1/tail (cf. #74911)
+@GrahamcOfBorg build go_2-dev
