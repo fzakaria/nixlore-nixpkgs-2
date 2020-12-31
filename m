@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.9.22 -> 0.10.1
-Date: Thu, 31 Dec 2020 00:40:12 +0000
-Message-ID: <107723.merged.1609375212@nixpkgs.nixlore.dev>
-In-Reply-To: <107723@nixpkgs.nixlore.dev>
-References: <107723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: 0.10.0 -> 1.0.3
+Date: Thu, 31 Dec 2020 00:41:11 +0000
+Message-ID: <108004.c752802815@nixpkgs.nixlore.dev>
+In-Reply-To: <108004@nixpkgs.nixlore.dev>
+References: <108004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107723
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108004#issuecomment-752802815
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6b9db7067fd85b3fb9fe853b936baa71731e84b.
+cc: @jtojnar @worldofpeace since you reviewed/merged last time. Thanks :heart: ! (er, a bit pre-emptive, I could've waited until my `nixpkgs-review` finished...)
