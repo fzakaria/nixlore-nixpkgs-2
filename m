@@ -1,40 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.djangorestframework: 3.11.2 -> 3.12.2
-Date: Thu, 31 Dec 2020 16:52:25 +0000
-Message-ID: <108030.c753004556@nixpkgs.nixlore.dev>
-In-Reply-To: <108030@nixpkgs.nixlore.dev>
-References: <108030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wad: init at 0.4.6
+Date: Thu, 31 Dec 2020 16:52:57 +0000
+Message-ID: <107876.rc550553510@nixpkgs.nixlore.dev>
+In-Reply-To: <107876.rc549870685@nixpkgs.nixlore.dev>
+References: <107876@nixpkgs.nixlore.dev> <107876.rc549870685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108030#issuecomment-753004556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107876#discussion_r550553510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108030` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/wad/default.nix b/pkgs/tools/security/wad/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname;
+> +    inherit version;
+> +    sha256 = "02jq77h6g9v7n4qqq7qri6wmhggy257983dwgmpjsf4qsagkgwy8";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +     six
 
-  4 packages marked as broken and skipped:
-
-- mailman-web
-- python37Packages.mailman-web
-- python38Packages.mailman-web
-- python39Packages.mailman-web
-
-  15 packages built:
-
-- python37Packages.django-rest-auth
-- python37Packages.djangorestframework
-- python37Packages.djangorestframework-jwt
-- python37Packages.djangorestframework-simplejwt
-- python37Packages.drf-yasg
-- python38Packages.django-rest-auth
-- python38Packages.djangorestframework
-- python38Packages.djangorestframework-jwt
-- python38Packages.djangorestframework-simplejwt
-- python38Packages.drf-yasg
-- python39Packages.django-rest-auth
-- python39Packages.djangorestframework
-- python39Packages.djangorestframework-jwt
-- python39Packages.djangorestframework-simplejwt
-- python39Packages.drf-yasg
+I guess that I've over-written `nixpkgs-fmt`'s run. Thanks.
