@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] self: 4.5.0 -> 2017.1
-Date: Thu, 31 Dec 2020 17:03:09 +0000
-Message-ID: <108039.rc550561583@nixpkgs.nixlore.dev>
-In-Reply-To: <108039.patch.07c276703a95@nixpkgs.nixlore.dev>
-References: <108039@nixpkgs.nixlore.dev> <108039.patch.07c276703a95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
+Date: Thu, 31 Dec 2020 17:03:55 +0000
+Message-ID: <108032.rc550562209@nixpkgs.nixlore.dev>
+In-Reply-To: <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
+References: <108032@nixpkgs.nixlore.dev> <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108039#discussion_r550561583
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550562209
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/self/default.nix b/pkgs/development/interpreters/self/default.nix
-> @@ -1,6 +1,6 @@
-> -{ fetchgit, stdenv, xorg, makeWrapper, ncurses, cmake }:
-> +{ stdenv, fetchFromGitHub, xorg, makeWrapper, ncurses, cmake }:
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
+> [...]
+> +      { name = "libpcre2-8.so.0"; pkg = pcre2; }
+> +    ];
+> +
+> +    patchDlOpen = dl: if dl.pkg == null then ''
+> +      # remove the dependency on the library by replacing it with an invalid path
+> +      for file in $(grep -lr 'dlopen("${dl.name}"' src); do
+> +        echo "patching dlopen(\"${dl.name}\", …) in $file"
+> +        substituteInPlace "$file" --replace 'dlopen("${dl.name}"' 'dlopen("/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-not-implemented/invalid.so"'
 
-```suggestion
-{ stdenv, fetchFromGitHub, libX11, libXext, makeWrapper, ncurses, cmake }:
-```
+having the original name still in it does make it easier to debug in case it fails and you need to know exactly what lib to add.
