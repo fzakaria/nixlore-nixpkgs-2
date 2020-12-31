@@ -1,32 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ovito: 3.3.1 -> 3.3.5
-Date: Thu, 31 Dec 2020 16:39:56 +0000
-Message-ID: <108056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ovito: 3.3.1 -> 3.3.5
+Date: Thu, 31 Dec 2020 16:39:57 +0000
+Message-ID: <108056.patch.159bb124ec48@nixpkgs.nixlore.dev>
+In-Reply-To: <108056@nixpkgs.nixlore.dev>
+References: <108056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108056/commits/159bb124ec485a3c2186d26ca0d5fb693540b669
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Replaced #108038
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108056
-base-commit: c23468489ceb07e1158bf9f6a0fa42e75f87ddd9
+ pkgs/development/python-modules/ovito/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ovito/default.nix b/pkgs/development/python-modules/ovito/default.nix
+index 5e5847dce033..d813d2ac47f3 100644
+--- a/pkgs/development/python-modules/ovito/default.nix
++++ b/pkgs/development/python-modules/ovito/default.nix
+@@ -15,26 +15,25 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.3.1";
++  version = "3.3.5";
+   pname = "ovito";
+ 
+   src = fetchFromGitLab {
+     owner = "stuko";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0rm1qxa0fanaaqg0idr6rf2s2xlbyn1dzjzwh3rddy9mgl60lj2h";
++    sha256 = "2tptLK0RU0afSFFE7uzL8bZ5j+nyRyh97ujJAHFh0wQ=";
+   };
+ 
+-  buildInputs = [ cmake ffmpeg netcdf qscintilla zlib boost zlib git fftw hdf5 libssh qt5.qtbase qt5.qtsvg ];
++  nativeBuildInputs = [ cmake git ];
++  buildInputs = [ ffmpeg netcdf qscintilla zlib boost zlib fftw hdf5 libssh qt5.qtbase qt5.qtsvg ];
+ 
+   propagatedBuildInputs = with python.pkgs; [ sphinx numpy sip pyqt5 matplotlib ase ];
+ 
+-  enableParallelBuilding = true;
+-
+   meta = with stdenv.lib; {
+     description = "Scientific visualization and analysis software for atomistic simulation data";
+     homepage = "https://www.ovito.org";
+-    license = licenses.gpl3;
++    license = with licenses; [ gpl3Only mit ];
+     maintainers = with maintainers; [ costrouc ];
+     # ensures not built on hydra
+     # https://github.com/NixOS/nixpkgs/pull/46846#issuecomment-436388048
