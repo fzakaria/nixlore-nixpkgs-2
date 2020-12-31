@@ -1,30 +1,42 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "wishfort36" <wishfort36@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Thu, 31 Dec 2020 16:05:33 +0000
-Message-ID: <108032.rc550516615@nixpkgs.nixlore.dev>
-In-Reply-To: <108032.rc550501341@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev> <108032.rc550501341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herbe: init at 1.0.0
+Date: Thu, 31 Dec 2020 16:06:13 +0000
+Message-ID: <107892.c752995524@nixpkgs.nixlore.dev>
+In-Reply-To: <107892@nixpkgs.nixlore.dev>
+References: <107892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550516615
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107892#issuecomment-752995524
+X-GitHub-Login: wishfort36
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
->        --replace \
->        "find_program('objcopy'" \
->        "find_program('${stdenv.cc.bintools.targetPrefix}objcopy'"
-> +  '' + (let
-> +
-> +    # To get a list of dynamically loaded libraries issue something like
-> +    # `grep -ri 'dlopen("lib' $src` and update the below list.
-> +    dlopenLibs = [
+I've been under the impression that this:
 
-The dynamic linker defaults to searching the RPATH, LD_LIBRARY_PATH, … when the path does not contain (or starts with?) a `/`.
+    { stdenv, lib, fetchFromGitHub, libX11, libXft, freetype, patches ? [ ],
+      extraLibs ? [ ] }:
+    
+    stdenv.mkDerivation rec {
+      # (...)
+    
+      buildInputs = [ libX11 libXft freetype ] ++ extraLibs;
+    
+      # (...)
+    
+    }
 
-I would like to stick with making all those that we didn't define invalid store paths that never exist. This avoids weird situations where it sometimes works because LD_LIBRARY_PATH was set to something else (for whatever reason).
+would be sufficient, but if I do that and modify my `~/.config/nixpkgs/nix` to this:
 
-The problem with $buildInputs is that some of them do not have a lib folder but only declare their libs via some file in `nix-support`. Then you'll have to distinguish between runtime and build time dependencies (think cross compilation) and walk the tree recursively. You are basically replicating stdenv's code for `findInputs`. This was my first approach but would end up being a lot more bash code than I actually would like to have in this derivation.
+    {
+      packageOverrides = pkgs: rec {
+        herbe = pkgs.herbe.overrideAttrs (attrs: {
+          patches = attrs.patches ++ [ /home/wishfort36/21.diff ];
+          extraLibs = with pkgs; [ xorg.libXrandr ];
+    #      buildInputs = attrs.buildInputs ++ [ pkgs.xorg.libXrandr ];
+        });
+      };
+    }
+
+
+then compilation fails, complaining that it can't "find" the xrandr header file, as if `libXrandr` isn't present. It compiles fine if i comment out the `extraLibs` line and uncomment the `buildInputs` line. Might you know why? I'm at a loss.
