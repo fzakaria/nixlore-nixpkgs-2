@@ -1,24 +1,17 @@
 From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
-Date: Thu, 31 Dec 2020 09:17:47 +0000
-Message-ID: <107525.rc550437264@nixpkgs.nixlore.dev>
-In-Reply-To: <107525.patch.2070808c4bfc@nixpkgs.nixlore.dev>
-References: <107525@nixpkgs.nixlore.dev> <107525.patch.2070808c4bfc@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 09:17:55 +0000
+Message-ID: <107525.r560302890@nixpkgs.nixlore.dev>
+In-Reply-To: <107525@nixpkgs.nixlore.dev>
+References: <107525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107525#discussion_r550437264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107525#pullrequestreview-560302890
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -249,8 +249,7 @@ let
->          find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
->  
->          # Keep root and arch-specific Makefiles
-> -        chmod u-w Makefile
-> -        chmod u-w arch/$arch/Makefile*
-> +        chmod u-w Makefile arch/"$arch"/Makefile*
+Changes requested.
 
-Why did you change `$arch` to `"$arch"`?
+Please provide a commit message that explains the issue and the fix. I had to read the corresponding issue to understand why this change is needed, this should be clear from the commit message.
