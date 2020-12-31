@@ -1,17 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbeaver: 7.3.0 -> 7.3.1
-Date: Thu, 31 Dec 2020 00:50:59 +0000
-Message-ID: <107332.r560239291@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 00:51:17 +0000
+Message-ID: <107332.c752804463@nixpkgs.nixlore.dev>
 In-Reply-To: <107332@nixpkgs.nixlore.dev>
 References: <107332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107332#pullrequestreview-560239291
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107332#issuecomment-752804463
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/315
