@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.9.22 -> 0.10.1
-Date: Thu, 31 Dec 2020 00:38:08 +0000
-Message-ID: <107723.c752802342@nixpkgs.nixlore.dev>
-In-Reply-To: <107723@nixpkgs.nixlore.dev>
-References: <107723@nixpkgs.nixlore.dev>
+Subject: xkbcommon/libxkbcommon are behind (current 0.10.0, released 1.0.3)
+Date: Thu, 31 Dec 2020 00:38:24 +0000
+Message-ID: <108003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107723#issuecomment-752802342
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108003
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+###### Checklist
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/314
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `libxkbcommon`
+current version: `0.10.0`
+desired version: `1.0.3`
+
+(filling out this template is _tedious_. especially since there's no syntax highlighting to see through the dense comments)
+
+###### Notify maintainers
+
+maintainers: cc: @ttuegel 
+
+cc: @jtojnar @worldofpeace who reviewed/merged the libxkbcommon last time. draft PR is incoming.
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108003
