@@ -1,31 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
-Date: Thu, 31 Dec 2020 19:38:23 +0000
-Message-ID: <107834.rc550679493@nixpkgs.nixlore.dev>
-In-Reply-To: <107834.rc550612519@nixpkgs.nixlore.dev>
-References: <107834@nixpkgs.nixlore.dev> <107834.rc550612519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microplane: init at 0.0.25
+Date: Thu, 31 Dec 2020 19:40:11 +0000
+Message-ID: <107861.rc550679785@nixpkgs.nixlore.dev>
+In-Reply-To: <107861.rc549565953@nixpkgs.nixlore.dev>
+References: <107861@nixpkgs.nixlore.dev> <107861.rc549565953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550679493
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107861#discussion_r550679785
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/fish-plugins/build-fish-plugin.nix b/pkgs/misc/fish-plugins/build-fish-plugin.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/tools/misc/microplane/default.nix b/pkgs/tools/misc/microplane/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  rtpPath = "share/fish";
+> +  goDeps = ./deps.nix;
 > +
-> +  mapToFuncPath = v:
-> +    if lib.isString v
-> +    then v
-> +    else "${v}/${rtpPath}/vendor_functions.d";
+> +  buildFlagsArray = ''
+> +    -ldflags="-s -w -X main.version=v${version}"
+> +  '';
 > +
-> +  fishWithFunctionPath = plugins: let
+> +  postInstall = ''
+> +    mv $out/bin/microplane $out/bin/mp
 
-Good idea, this would be useful.
-
-I think it can be done by creating some `wrapFish` package which would accept lists of plugins, custom functions, completion scripts, initialisation scripts and environment variables as customisation parameters.
-
-This is a bit involved though and I'd prefer to keep that for a separate pull request.
+Ok just symlinked `microplane` to `mp`.
