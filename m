@@ -1,15 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netperf: fix Darwin build
-Date: Thu, 31 Dec 2020 08:03:40 +0000
-Message-ID: <108007.merged.1609401820@nixpkgs.nixlore.dev>
-In-Reply-To: <108007@nixpkgs.nixlore.dev>
-References: <108007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: removing symfollow
+Date: Thu, 31 Dec 2020 08:04:22 +0000
+Message-ID: <107634.c752882094@nixpkgs.nixlore.dev>
+In-Reply-To: <107634@nixpkgs.nixlore.dev>
+References: <107634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108007
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107634#issuecomment-752882094
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 098f636ffc07c1b78f8827b465b2b5a0ab96568f.
+Result of `nixpkgs-review pr 107634` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- util-linux
