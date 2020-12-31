@@ -1,62 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_qtpbfimageplugin:_2.2_=E2=86=92_2.3?=
-Date: Thu, 31 Dec 2020 20:12:42 +0000
-Message-ID: <108075.c753083068@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 20:23:42 +0000
+Message-ID: <108075.c753098205@nixpkgs.nixlore.dev>
 In-Reply-To: <108075@nixpkgs.nixlore.dev>
 References: <108075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108075#issuecomment-753083068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108075#issuecomment-753098205
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 108075` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 108075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  1 package failed to build:
 
-3 packages built:
+- libsForQt5.qtpbfimageplugin (libsForQt512.qtpbfimageplugin)
 
-- libsForQt5.qtpbfimageplugin (libsForQt515.qtpbfimageplugin)
-- libsForQt512.qtpbfimageplugin
+  2 packages built:
+
 - libsForQt514.qtpbfimageplugin
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-libsForQt512.qtpbfimageplugin.log:
-
-`lgpl3` is a deprecated license, check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/qtpbfimageplugin/default.nix:35:5:
+- libsForQt515.qtpbfimageplugin
 ```
-   |
-35 |     license = licenses.lgpl3;
-   |     ^
+builder for '/nix/store/in0yygvy7m8djarsdal3527lq43irgdn-qtbase-5.12.9.drv' failed with exit code 1; last 10 log lines:
+applying patch /nix/store/d8nj29wc99kwsj5qkhdihr956wkfd3jy-0001-qtbase-mkspecs-mac.patch
+patching file mkspecs/common/mac.conf
+patching file mkspecs/features/mac/default_post.prf
+Reversed (or previously applied) patch detected!  Assume -R? [n]
+Apply anyway? [n]
+Skipping patch.
+1 out of 1 hunk ignored -- saving rejects to file mkspecs/features/mac/default_post.prf.rej
+patching file mkspecs/features/mac/default_pre.prf                                                                                                                                          patching file mkspecs/features/mac/sdk.mk
+patching file mkspecs/features/mac/sdk.prf
 ```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-
-libsForQt514.qtpbfimageplugin.log:
-
-`lgpl3` is a deprecated license, check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/qtpbfimageplugin/default.nix:35:5:
-```
-   |
-35 |     license = licenses.lgpl3;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-
-libsForQt5.qtpbfimageplugin.log:
-
-`lgpl3` is a deprecated license, check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/qtpbfimageplugin/default.nix:35:5:
-```
-   |
-35 |     license = licenses.lgpl3;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
