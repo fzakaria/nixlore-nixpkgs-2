@@ -1,19 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Clean up how linux and gcc config is specified
-Date: Thu, 31 Dec 2020 20:22:15 +0000
-Message-ID: <107214.c753096153@nixpkgs.nixlore.dev>
-In-Reply-To: <107214@nixpkgs.nixlore.dev>
-References: <107214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Start to break up static overlay
+Date: Thu, 31 Dec 2020 20:33:13 +0000
+Message-ID: <107238.rc550686819@nixpkgs.nixlore.dev>
+In-Reply-To: <107238.rc546455066@nixpkgs.nixlore.dev>
+References: <107238@nixpkgs.nixlore.dev> <107238.rc546455066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107214#issuecomment-753096153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107238#discussion_r550686819
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK this now builds, thanks for catching all my sloppiness @lheckemann.
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -2,7 +2,7 @@
+>  , fetchFromGitHub, fetchurl, zlib, autoreconfHook, gettext
+>  # Enabling all targets increases output size to a multiple.
+>  , withAllTargets ? false, libbfd, libopcodes
+> -, enableShared ? true
+> +, enableShared ? !stdenv.hostPlatform.isStatic
 
-@matthewbauer I do agree with lots of that, actually. In particular, compiling a kernel is actually cross compilation, so while I do think kernel config could belong in some `hostPlatform` (because I don't mind doing all configuration per platform) it doesn't belong in the userland `hostPlatform`.
-
-That said, I'm not really sure where the headers config ends and kernel config begins? Also do you know where to get the info for a complete-ish `linuxArch`?
+This one is really about the libs ld itself uses, not target platform stuff --- `hostPlatform` from my sed is actually correct --- so I think it's OK?
