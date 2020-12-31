@@ -1,35 +1,74 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] s3fs: fix dependencies
-Date: Thu, 31 Dec 2020 17:12:31 +0000
-Message-ID: <108059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aioitertools: init at 0.7.1
+Date: Thu, 31 Dec 2020 17:12:32 +0000
+Message-ID: <108059.patch.10c7ebc71893@nixpkgs.nixlore.dev>
+In-Reply-To: <108059@nixpkgs.nixlore.dev>
+References: <108059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108059/commits/10c7ebc718935a3d24c30b0661361ca598440d3e
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-python3Modules.s3fs is currently broken due to an upstream dependency change (e.g. https://hydra.nixos.org/job/nixpkgs/trunk/python37Packages.s3fs.x86_64-darwin).
-
-This PR inits the missing dependencies at their most recent releases and fixes the s3fs build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108059
-base-commit: 270e99600d656f47b49c1542b14c544a454c0132
+ .../python-modules/aioitertools/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioitertools/default.nix
+
+diff --git a/pkgs/development/python-modules/aioitertools/default.nix b/pkgs/development/python-modules/aioitertools/default.nix
+new file mode 100644
+index 000000000000..1c5ce1e2faeb
+--- /dev/null
++++ b/pkgs/development/python-modules/aioitertools/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, typing-extensions
++, coverage
++, python
++, toml
++}:
++
++buildPythonPackage rec {
++  pname = "aioitertools";
++  version = "0.7.1";
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "18ql6k2j1839jf2rmmmm29v6fb7mr59l75z8nlf0sadmydy6r9al";
++  };
++
++  propagatedBuildInputs = [ typing-extensions ];
++  checkInputs = [ coverage toml ];
++
++  checkPhase = ''
++    ${python.interpreter} -m coverage run -m aioitertools.tests
++  '';
++
++  meta = with lib; {
++    description = "Implementation of itertools, builtins, and more for AsyncIO and mixed-type iterables.";
++    license = licenses.mit;
++    homepage = "https://pypi.org/project/aioitertools/";
++    maintainers = with maintainers; [ teh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb5d8e784e9c..9ade3641195d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -221,6 +221,8 @@ in {
+ 
+   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
+ 
++  aioitertools = callPackage ../development/python-modules/aioitertools { };
++
+   aiohue = callPackage ../development/python-modules/aiohue { };
+ 
+   aioimaplib = callPackage ../development/python-modules/aioimaplib { };
