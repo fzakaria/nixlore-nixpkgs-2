@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsdd: fix send messages using correct socket
-Date: Thu, 31 Dec 2020 21:32:00 +0000
-Message-ID: <108068.merged.1609450320@nixpkgs.nixlore.dev>
-In-Reply-To: <108068@nixpkgs.nixlore.dev>
-References: <108068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Thu, 31 Dec 2020 21:42:44 +0000
+Message-ID: <108063.rc550695152@nixpkgs.nixlore.dev>
+In-Reply-To: <108063.rc550681618@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev> <108063.rc550681618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108068
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r550695152
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06489ad5f94d0ac815a10ac8b83b763c464807f2.
+> diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
+> @@ -0,0 +1,31 @@
+> +# Languages and frameworks {#chap-language-support}
+> +
+> +The standard build environment makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accomodated by overriding the appropriate phases of `stdenv`. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
+> +
+> +* [Agda](agda.html)
+
+Okay, I'll tackle this issue next.
