@@ -1,35 +1,56 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hackagePackages: dontCheck cryptohash-sha512, dontCheck hnix-store-remote
-Date: Thu, 31 Dec 2020 01:20:38 +0000
-Message-ID: <108010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.cryptohash-sha512: dontCheck
+Date: Thu, 31 Dec 2020 01:20:39 +0000
+Message-ID: <108010.patch.0f888c712101@nixpkgs.nixlore.dev>
+In-Reply-To: <108010@nixpkgs.nixlore.dev>
+References: <108010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108010/commits/0f888c712101596ce618a60f3a4d7d35076bf8f1
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Status: waiting on the https://github.com/commercialhaskell/stackage/issues/5766 & https://github.com/haskell-nix/hnix-store/issues/104*
+base16-bytestring had new epoch (1.0) 3 month ago:
 
-###### Motivation for this change
+https://hackage.haskell.org/package/base16-bytestring-1.0.1.0/changelog
 
-Bringing up to date configuration of a couple of packages.
+Which fixed the old return type to normal `Either String ByteString`.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`cryptohash-sha512` is stale for ~10-11 months and testsuite does not suport the
+new `base16-bytesting` releases.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108010
-base-commit: 9aad7ef67a8aa2bec9a1b1b7c29ba87b006c44e5
+ .../haskell-modules/configuration-common.nix  | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 05740979b8ac..6d2b3264b6f8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -805,11 +805,20 @@ self: super: {
+   # Needs QuickCheck <2.10, HUnit <1.6 and base <4.10
+   pointfree = doJailbreak super.pointfree;
+ 
+-  # Depends on base <4.12
+-  # See https://github.com/haskell-hvr/cryptohash-sha512/pull/3
+-  # , https://github.com/haskell-hvr/cryptohash-sha512/issues/4
+-  # and https://github.com/haskell-hvr/cryptohash-sha512/pull/5
+-  cryptohash-sha512 = doJailbreak super.cryptohash-sha512;
++  # The project is stale
++  #
++  # Archiving request: https://github.com/haskell-hvr/cryptohash-sha512/issues/6
++  #
++  # doJailbreak since base <4.12 && bytestring <0.11
++  # Request to support:
++  # https://github.com/haskell-hvr/cryptohash-sha512/issues/4
++  # PRs to support base <4.12:
++  # https://github.com/haskell-hvr/cryptohash-sha512/pull/3
++  # https://github.com/haskell-hvr/cryptohash-sha512/pull/5
++  #
++  # dontCheck since test suite does not support new `base16-bytestring` >= 1 format
++  # https://github.com/haskell-hvr/cryptohash-sha512/pull/5#issuecomment-752796913
++  cryptohash-sha512 = dontCheck (doJailbreak super.cryptohash-sha512);
+ 
+   # Depends on tasty < 1.x, which we don't have.
+   cryptohash-sha256 = doJailbreak super.cryptohash-sha256;
