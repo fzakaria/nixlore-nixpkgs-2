@@ -1,25 +1,49 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hackagePackages: dontCheck cryptohash-sha512, dontCheck hnix-store-remote
-Date: Thu, 31 Dec 2020 01:53:25 +0000
-Message-ID: <108010.rc550374963@nixpkgs.nixlore.dev>
-In-Reply-To: <108010.patch.cfce2908bcf3@nixpkgs.nixlore.dev>
-References: <108010@nixpkgs.nixlore.dev> <108010.patch.cfce2908bcf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.4.5 -> 0.5.0
+Date: Thu, 31 Dec 2020 01:53:58 +0000
+Message-ID: <108006.c752814831@nixpkgs.nixlore.dev>
+In-Reply-To: <108006@nixpkgs.nixlore.dev>
+References: <108006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108010#discussion_r550374963
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108006#issuecomment-752814831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -816,7 +819,7 @@ self: super: {
->    # See https://github.com/haskell-hvr/cryptohash-sha512/pull/3
->    # , https://github.com/haskell-hvr/cryptohash-sha512/issues/4
->    # and https://github.com/haskell-hvr/cryptohash-sha512/pull/5
-> -  cryptohash-sha512 = doJailbreak super.cryptohash-sha512;
-> +  cryptohash-sha512 = dontCheck (doJailbreak super.cryptohash-sha512);
+Result of `nixpkgs-review pr 108006` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Why did you add `dontCheck` here?  `cryptohash-sha512` appears to currently be building even with the tests enabled.
+  2 packages failed to build:
 
-Other than this, this PR looks good.
+- bat-extras.batdiff
+- gitAndTools.delta
+
+delta:
+```
+failures:
+
+---- main_tests::test_diff_empty_vs_non_empty_file stdout ----
+thread 'main_tests::test_diff_empty_vs_non_empty_file' panicked at 'assertion failed: `(left == right)`
+  left: `2`,
+ right: `1`', src/main.rs:533:13
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- main_tests::test_diff_same_non_empty_file stdout ----
+thread 'main_tests::test_diff_same_non_empty_file' panicked at 'assertion failed: `(left == right)`
+  left: `2`,
+ right: `0`', src/main.rs:539:13
+
+---- main_tests::test_diff_two_non_empty_files stdout ----
+thread 'main_tests::test_diff_two_non_empty_files' panicked at 'assertion failed: `(left == right)`
+  left: `2`,
+ right: `1`', src/main.rs:533:13
+
+
+failures:
+    main_tests::test_diff_empty_vs_non_empty_file
+    main_tests::test_diff_same_non_empty_file
+    main_tests::test_diff_two_non_empty_files
+
+test result: FAILED. 208 passed; 3 failed; 6 ignored; 0 measured; 0 filtered out
+```
