@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Thu, 31 Dec 2020 14:25:11 +0000
-Message-ID: <108041.rc550493540@nixpkgs.nixlore.dev>
-In-Reply-To: <108041@nixpkgs.nixlore.dev>
-References: <108041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkrlv2: beta_2 -> beta_3
+Date: Thu, 31 Dec 2020 14:26:05 +0000
+Message-ID: <108043.rc550493703@nixpkgs.nixlore.dev>
+In-Reply-To: <108043.patch.db846ba1b5b5@nixpkgs.nixlore.dev>
+References: <108043@nixpkgs.nixlore.dev> <108043.patch.db846ba1b5b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#discussion_r550493540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108043#discussion_r550493703
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sip5/default.nix b/pkgs/development/python-modules/sip5/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/applications/audio/rkrlv2/default.nix b/pkgs/applications/audio/rkrlv2/default.nix
+> @@ -1,26 +1,25 @@
 > [...]
-> +    sha256 = "1idaivamp1jvbbai9yzv471c62xbqxhaawccvskaizihkd0lq0jx";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Creates C++ bindings for Python modules";
-> +    homepage    = "http://www.riverbankcomputing.co.uk/";
-> +    license     = licenses.gpl3Only;
-> +    platforms   = platforms.all;
+> -  meta = {
+> +  meta = with stdenv.lib; {
+>      description = "Rakarrak effects ported to LV2";
+>      homepage = "https://github.com/ssj71/rkrlv2";
+> -    license = stdenv.lib.licenses.gpl3;
+> -    maintainers = [ stdenv.lib.maintainers.joelmo ];
+> -    platforms = stdenv.lib.platforms.linux;
+> +    license = licenses.gpl2;
 
-```suggestion
-```
-
-Set by buildPythonPackage.
+Only or Plus?
