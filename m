@@ -1,64 +1,53 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flamegraph: 0.3.0 -> 0.4.0 and clean up
-Date: Thu, 31 Dec 2020 17:41:50 +0000
-Message-ID: <108064.patch.9555996b1d27@nixpkgs.nixlore.dev>
-In-Reply-To: <108064@nixpkgs.nixlore.dev>
-References: <108064@nixpkgs.nixlore.dev>
+Subject: Missing container name validation can result in unstartable containers
+Date: Thu, 31 Dec 2020 17:43:36 +0000
+Message-ID: <108065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108064/commits/9555996b1d272dcc8217cf96903da99a4313e16a
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108065
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/cargo-flamegraph/default.nix           | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+**Describe the bug**
+Container names get translated to machine names, even though it's possible to declare a container under a name which is not a valid machine name.
 
-diff --git a/pkgs/development/tools/cargo-flamegraph/default.nix b/pkgs/development/tools/cargo-flamegraph/default.nix
-index feaa3c312f48..3bdbb086d1dd 100644
---- a/pkgs/development/tools/cargo-flamegraph/default.nix
-+++ b/pkgs/development/tools/cargo-flamegraph/default.nix
-@@ -1,19 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, makeWrapper, perf
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, makeWrapper, perf, nix-update-script
- , Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-flamegraph";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${version}";
--    sha256 = "0d6k2qr76p93na39j4zbcpc9kaswd806wrqhcwisqxdrcxrjbwhk";
-+    sha256 = "sha256-IpmvFUWNaFQ1ls7u625vvj1TnRYXR+X1mAGdBcwRFLk=";
-   };
- 
--  cargoSha256 = "1qz4a1b58j3bv3akqvc3bcgvqq4bi8cbm3gzws6a52dz7ycrgq46";
-+  cargoSha256 = "sha256-2YHkEQZqjKEvg4h9kIVhqmgq+SMF1c3r8UbSQivZh7w=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
-   buildInputs = lib.optionals stdenv.isDarwin [
-@@ -22,11 +22,15 @@ rustPlatform.buildRustPackage rec {
- 
-   postFixup = lib.optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/cargo-flamegraph \
--      --suffix PATH ':' ${perf}/bin
-+      --set-default PERF ${perf}/bin/perf
-     wrapProgram $out/bin/flamegraph \
--      --suffix PATH ':' ${perf}/bin
-+      --set-default PERF ${perf}/bin/perf
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
-+
-   meta = with lib; {
-     description = "Easy flamegraphs for Rust projects and everything else, without Perl or pipes <3";
-     homepage = "https://github.com/ferrous-systems/flamegraph";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Declare a container as follows:
+```
+containers.postgresql_12 = {
+    config =
+      { config, pkgs, ... }:
+      { services.postgresql.enable = true;
+        services.postgresql.package = pkgs.postgresql_12;
+        system.stateVersion = "17.03";
+      };
+  };
+```
+2. Try to start it using `systemctl start container@postgresql_12.service`.
+3 .Container fails to start. Error message in `journalctl` is `postgresql_12[1103]: Invalid machine name: postgresql_12.`.
+
+**Expected behavior**
+Validation gets applied. Above container declaration fails to build.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.85, NixOS, 20.09.2405.e065200fc90 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(chief): `"nixos-unstable-20.09pre228622.029a5de0839"`
+ - channels(root): `"nixos-20.09.2405.e065200fc90"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+attribute: containers
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108065
