@@ -1,22 +1,15 @@
-From: "mexisme" <mexisme@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre 4.23.0 -> 5.10.1
-Date: Wed, 30 Dec 2020 22:13:29 +0000
-Message-ID: <106550.c752774282@nixpkgs.nixlore.dev>
-In-Reply-To: <106550@nixpkgs.nixlore.dev>
-References: <106550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.32-10 -> 2.32-24
+Date: Thu, 31 Dec 2020 01:04:17 +0000
+Message-ID: <106324.merged.1609376657@nixpkgs.nixlore.dev>
+In-Reply-To: <106324@nixpkgs.nixlore.dev>
+References: <106324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106550#issuecomment-752774282
-X-GitHub-Login: mexisme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106324
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR now builds thanks to @ento's commits.
-
-Brilliant, and thanks for your efforts!
-And good timing for me — I can skip some work!
-
-> The next step is to decide what to do with sip. This PR keeps sip version 4 and adds sip5 as a new package, but there is also a [PR](https://github.com/NixOS/nixpkgs/pull/100129) that just replaces sip 4 with sip 5.
-
-That's good to see;  sip4 doesn't seem to be supported upstream, any more.
+Merged into staging as 899354d2c86cd44494f4ca469d9367d1a75b16e9.
