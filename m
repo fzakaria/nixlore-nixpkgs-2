@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hidapi: fix cross build
-Date: Thu, 31 Dec 2020 08:56:54 +0000
-Message-ID: <108025.closed.1609405014@nixpkgs.nixlore.dev>
-In-Reply-To: <108025@nixpkgs.nixlore.dev>
-References: <108025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: add openFirewall option
+Date: Thu, 31 Dec 2020 08:56:56 +0000
+Message-ID: <107969.r560298172@nixpkgs.nixlore.dev>
+In-Reply-To: <107969@nixpkgs.nixlore.dev>
+References: <107969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108025
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107969#pullrequestreview-560298172
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
