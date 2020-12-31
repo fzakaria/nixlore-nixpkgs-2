@@ -1,86 +1,133 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] shellhub-agent: initial expression at 0.4.2
-Date: Thu, 31 Dec 2020 00:28:26 +0000
-Message-ID: <108001.patch.487b5b46c023@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/shellhub-agent: initial service expression
+Date: Thu, 31 Dec 2020 00:28:27 +0000
+Message-ID: <108001.patch.b697faae4962@nixpkgs.nixlore.dev>
 In-Reply-To: <108001@nixpkgs.nixlore.dev>
 References: <108001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108001/commits/487b5b46c023c52be19fc2586e84948798633312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108001/commits/b697faae49625850560f7e75aae1e48ffb4eba3c
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ShellHub is a modern SSH server for remotely accessing Linux devices via
-command line (using any SSH client) or web-based user interface,
-designed as an alternative to _sshd_.
-
-Think ShellHub as centralized SSH for the the edge and cloud computing.
-
-More information about the project in:
-
- - https://shellhub.io
- - https://github.com/shellhub-io/shellhub
+This provides the service to configure the ShellHub Agent.
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit f5d54c88ed26b4f6bf1cbf690cd27e464a18c83e)
+(cherry picked from commit 06edbabe06c47e529bc105bd7fa48fa21bc31738)
 ---
- .../networking/shellhub-agent/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/networking/shellhub-agent/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/networking/shellhub-agent.nix    | 91 +++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 nixos/modules/services/networking/shellhub-agent.nix
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 766d4e1e2087..f84b1f538e8d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -730,6 +730,7 @@
+   ./services/networking/skydns.nix
+   ./services/networking/shadowsocks.nix
+   ./services/networking/shairport-sync.nix
++  ./services/networking/shellhub-agent.nix
+   ./services/networking/shorewall.nix
+   ./services/networking/shorewall6.nix
+   ./services/networking/shout.nix
+diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
 new file mode 100644
-index 000000000000..b8ee60e57138
+index 000000000000..4ce4b8250bc3
 --- /dev/null
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
++++ b/nixos/modules/services/networking/shellhub-agent.nix
+@@ -0,0 +1,91 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoModule rec {
-+  pname = "shellhub-agent";
-+  version = "0.4.2";
++with lib;
++let
++  cfg = config.services.shellhub-agent;
++in {
 +
-+  src = fetchFromGitHub {
-+    owner = "shellhub-io";
-+    repo = "shellhub";
-+    rev = "v${version}";
-+    sha256 = "0cd41ing1pcf1bdaaq00w5h7lih5j2kcaa0m41g3ikm3vd1w5qna";
++  ###### interface
++
++  options = {
++
++    services.shellhub-agent = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to enable the ShellHub Agent daemon, which allows
++          secure remote logins.
++        '';
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.shellhub-agent;
++        defaultText = "pkgs.shellhub-agent";
++        description = ''
++          Which ShellHub Agent package to use.
++        '';
++      };
++
++      tenantId = mkOption {
++        type = types.str;
++        example = "ba0a880c-2ada-11eb-a35e-17266ef329d6";
++        description = ''
++          The tenant ID to use when connecting to the ShellHub
++          Gateway.
++        '';
++      };
++
++      server = mkOption {
++        type = types.str;
++        default = "https://cloud.shellhub.io";
++        description = ''
++          Server address of ShellHub Gateway to connect.
++        '';
++      };
++
++      privateKey = mkOption {
++        type = types.path;
++        default = "/var/lib/shellhub-agent/private.key";
++        description = ''
++          Location where to store the ShellHub Agent private
++          key.
++        '';
++      };
++    };
 +  };
 +
-+  modRoot = "./agent";
++  ###### implementation
 +
-+  vendorSha256 = "19gsfhh6idqysdxhpq45sq35gw19adz9lp83krjlhzj1vqm59qma";
++  config = mkIf cfg.enable {
 +
-+  buildFlagsArray = [ "-ldflags=-s -w -X main.AgentVersion=v${version}" ];
++    systemd.services.shellhub-agent = {
++      description = "ShellHub Agent";
 +
-+  meta = with stdenv.lib; {
-+    description =
-+      "Enables easy access any Linux device behind firewall and NAT";
-+    longDescription = ''
-+      ShellHub is a modern SSH server for remotely accessing Linux devices via
-+      command line (using any SSH client) or web-based user interface, designed
-+      as an alternative to _sshd_. Think ShellHub as centralized SSH for the the
-+      edge and cloud computing.
-+    '';
-+    homepage = "https://shellhub.io/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ otavio ];
-+    platforms = platforms.linux;
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "local-fs.target" ];
++      wants = [ "network-online.target" ];
++      after = [
++        "local-fs.target"
++        "network.target"
++        "network-online.target"
++        "time-sync.target"
++      ];
++
++      environment.SERVER_ADDRESS = cfg.server;
++      environment.PRIVATE_KEY = cfg.privateKey;
++      environment.TENANT_ID = cfg.tenantId;
++
++      serviceConfig = {
++        # The service starts sessions for different users.
++        User = "root";
++        Restart = "on-failure";
++        ExecStart = "${cfg.package}/bin/agent";
++      };
++    };
++
++    environment.systemPackages = [ cfg.package ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eaf65a56a59f..f2df7ab733ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2346,6 +2346,8 @@ in
- 
-   shell-hist = callPackage ../tools/misc/shell-hist { };
- 
-+  shellhub-agent = callPackage ../applications/networking/shellhub-agent { };
-+
-   simg2img = callPackage ../tools/filesystems/simg2img { };
- 
-   simplenes = callPackage ../misc/emulators/simplenes { };
