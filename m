@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
-Date: Thu, 31 Dec 2020 13:54:20 +0000
-Message-ID: <107977.c752963867@nixpkgs.nixlore.dev>
-In-Reply-To: <107977@nixpkgs.nixlore.dev>
-References: <107977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapi: drop cross conditional on gnum4
+Date: Thu, 31 Dec 2020 13:55:06 +0000
+Message-ID: <108044.c752964105@nixpkgs.nixlore.dev>
+In-Reply-To: <108044@nixpkgs.nixlore.dev>
+References: <108044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#issuecomment-752963867
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108044#issuecomment-752964105
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> Its on PATH, not HOST_PATH. That means its incorrectly propagated by something. Probably bison or libtool2. They should use propagatedNativeBuildInputs instead or not propagate at all.
 
-Result of `nixpkgs-review pr 107977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- fsharp41
-- msbuild
-- omnisharp-roslyn
+I am wrong here. PATH is good. HOST_PATH is where it should not be.
