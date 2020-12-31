@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes immediately after startup
-Date: Tue, 29 Dec 2020 13:32:03 +0000
-Message-ID: <91349.c752075794@nixpkgs.nixlore.dev>
-In-Reply-To: <91349@nixpkgs.nixlore.dev>
-References: <91349@nixpkgs.nixlore.dev>
+Subject: Re: netdata: cloud streaming support
+Date: Thu, 31 Dec 2020 10:36:05 +0000
+Message-ID: <91549.c752919291@nixpkgs.nixlore.dev>
+In-Reply-To: <91549@nixpkgs.nixlore.dev>
+References: <91549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91349#issuecomment-752075794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91549#issuecomment-752919291
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
