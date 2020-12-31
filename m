@@ -1,24 +1,43 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Thu, 31 Dec 2020 13:04:30 +0000
-Message-ID: <106846.rc550479309@nixpkgs.nixlore.dev>
-In-Reply-To: <106846.rc544038001@nixpkgs.nixlore.dev>
-References: <106846@nixpkgs.nixlore.dev> <106846.rc544038001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r8125: 9.003.05 -> 9.004.01
+Date: Thu, 31 Dec 2020 14:34:34 +0000
+Message-ID: <106936.c752975091@nixpkgs.nixlore.dev>
+In-Reply-To: <106936@nixpkgs.nixlore.dev>
+References: <106936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r550479309
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106936#issuecomment-752975091
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -188,7 +188,8 @@ let
->        postInstall = (optionalString installsFirmware ''
->          mkdir -p $out/lib/firmware
->        '') + (if (platform ? kernelDTB && platform.kernelDTB) then ''
-> -        make $makeFlags "''${makeFlagsArray[@]}" dtbs dtbs_install INSTALL_DTBS_PATH=$out/dtbs
-> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs INSTALL_DTBS_PATH=$out/dtbs
-> +        make -j$NIX_BUILD_CORES $makeFlags "''${makeFlagsArray[@]}" dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+Result of `nixpkgs-review pr 106936` [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm reluctant to comment this here, because there's a huge amount of software that has this issue and documenting it only for linux would be weird. What do you think of the alternative approach I've pushed here?
+  2 packages marked as broken and skipped:
+
+- linuxPackages_hardkernel_4_14.r8125
+- linuxPackages_hardkernel_latest.r8125
+
+  1 package failed to build:
+
+- linuxPackages-libre.r8125
+
+  16 packages built:
+
+- linuxPackages.r8125 (linuxPackages_5_4.r8125)
+- linuxPackages_4_14.r8125
+- linuxPackages_4_19.r8125
+- linuxPackages_4_4.r8125
+- linuxPackages_4_9.r8125
+- linuxPackages_5_10.r8125 (linuxPackages_latest.r8125)
+- linuxPackages_5_9.r8125
+- linuxPackages_hardened.r8125
+- linuxPackages_latest-libre.r8125
+- linuxPackages_latest_hardened.r8125
+- linuxPackages_latest_xen_dom0.r8125
+- linuxPackages_latest_xen_dom0_hardened.r8125
+- linuxPackages_testing_bcachefs.r8125
+- linuxPackages_xen_dom0.r8125
+- linuxPackages_xen_dom0_hardened.r8125
+- linuxPackages_zen.r8125
