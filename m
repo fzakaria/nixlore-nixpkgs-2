@@ -1,27 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] msbuild / omnisharp-roslyn updates
-Date: Thu, 31 Dec 2020 13:54:13 +0000
-Message-ID: <107977.rc550487864@nixpkgs.nixlore.dev>
-In-Reply-To: <107977.rc550421565@nixpkgs.nixlore.dev>
-References: <107977@nixpkgs.nixlore.dev> <107977.rc550421565@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 13:54:20 +0000
+Message-ID: <107977.c752963867@nixpkgs.nixlore.dev>
+In-Reply-To: <107977@nixpkgs.nixlore.dev>
+References: <107977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#discussion_r550487864
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107977#issuecomment-752963867
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/msbuild/create-deps.sh b/pkgs/development/tools/build-managers/msbuild/create-deps.sh
-> @@ -0,0 +1,34 @@
-> [...]
-> +{ fetchurl }: [
-> +EOL
-> +
-> +tmpdir="$(mktemp -d -p "$(pwd)")" # must be under source root
-> +trap 'rm -rf $tmpdir' EXIT
-> +
-> +(
-> +    ulimit -n 8192 # https://github.com/NuGet/Home/issues/8571
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Yeah, I just checked and it doesn't change the parent shell.
+Result of `nixpkgs-review pr 107977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- fsharp41
+- msbuild
+- omnisharp-roslyn
