@@ -1,22 +1,21 @@
-From: "jakeisnt" <jakeisnt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-scrobbler: init at 2.0.1
-Date: Thu, 31 Dec 2020 04:08:56 +0000
-Message-ID: <107993.rc550391480@nixpkgs.nixlore.dev>
-In-Reply-To: <107993.rc550385222@nixpkgs.nixlore.dev>
-References: <107993@nixpkgs.nixlore.dev> <107993.rc550385222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] any-nix-shell: 1.1.0 -> 1.2.0
+Date: Thu, 31 Dec 2020 04:32:52 +0000
+Message-ID: <108011.c752839841@nixpkgs.nixlore.dev>
+In-Reply-To: <108011@nixpkgs.nixlore.dev>
+References: <108011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993#discussion_r550391480
-X-GitHub-Login: jakeisnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108011#issuecomment-752839841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10258,4 +10258,10 @@
->      github = "zupo";
->      githubId = 311580;
->    };
-> +  jakeisnt = {
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Done : ) sorry about that!
+Result of `nixpkgs-review pr 108011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- any-nix-shell
