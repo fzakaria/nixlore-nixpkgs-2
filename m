@@ -1,33 +1,44 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hidapi: fix cross build
-Date: Thu, 31 Dec 2020 08:31:53 +0000
-Message-ID: <108025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hidapi: fix cross build
+Date: Thu, 31 Dec 2020 08:31:54 +0000
+Message-ID: <108025.patch.289fddc64c9b@nixpkgs.nixlore.dev>
+In-Reply-To: <108025@nixpkgs.nixlore.dev>
+References: <108025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108025/commits/289fddc64c9b630adfe69db45b88d9557d9ae363
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Running ofborg to assess the amount of rebuilds. Might need to make this a cross-only patch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108025
-base-commit: 7115040e19fa4cd20028f8b4a37ba44a993029af
+ pkgs/development/libraries/hidapi/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/hidapi/default.nix b/pkgs/development/libraries/hidapi/default.nix
+index c42a35282233..77395a565def 100644
+--- a/pkgs/development/libraries/hidapi/default.nix
++++ b/pkgs/development/libraries/hidapi/default.nix
+@@ -1,5 +1,7 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, udev, libusb1
+-, darwin }:
++, darwin
++, gnum4
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "hidapi";
+@@ -12,7 +14,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1nr4z4b10vpbh3ss525r7spz4i43zim2ba5qzfl15dgdxshxxivb";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkgconfig
++    gnum4
++  ];
+ 
+   buildInputs = [ ]
+     ++ stdenv.lib.optionals stdenv.isLinux [ libusb1 udev ];
