@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luxcorerender: Fix build
-Date: Thu, 31 Dec 2020 16:45:38 +0000
-Message-ID: <108051.c753003388@nixpkgs.nixlore.dev>
-In-Reply-To: <108051@nixpkgs.nixlore.dev>
-References: <108051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wad: init at 0.4.6
+Date: Thu, 31 Dec 2020 16:46:02 +0000
+Message-ID: <107876.rc550547882@nixpkgs.nixlore.dev>
+In-Reply-To: <107876.rc549870736@nixpkgs.nixlore.dev>
+References: <107876@nixpkgs.nixlore.dev> <107876.rc549870736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108051#issuecomment-753003388
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107876#discussion_r550547882
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/tools/security/wad/default.nix b/pkgs/tools/security/wad/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    mock
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "wad"
+> +  ];
 
-Result of `nixpkgs-review pr 108051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- luxcorerender
+Changed
