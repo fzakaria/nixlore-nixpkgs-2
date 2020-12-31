@@ -1,59 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: fix installPhase bug skipping hooks
-Date: Thu, 31 Dec 2020 08:31:37 +0000
-Message-ID: <107967.c752888134@nixpkgs.nixlore.dev>
-In-Reply-To: <107967@nixpkgs.nixlore.dev>
-References: <107967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hidapi: fix cross build
+Date: Thu, 31 Dec 2020 08:31:53 +0000
+Message-ID: <108025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107967#issuecomment-752888134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108025
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107967` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+Running ofborg to assess the amount of rebuilds. Might need to make this a cross-only patch.
 
-- cq-editor
-- pdal
-- sysdig
+###### Things done
 
-  18 packages failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- blender
-- bowtie2
-- embree
-- inkcut
-- opencascade
-- openimagedenoise
-- python37Packages.cadquery
-- python37Packages.enamlx
-- python37Packages.pythonocc-core
-- python37Packages.tiledb
-- python38Packages.enamlx
-- python38Packages.pythonocc-core
-- python38Packages.tiledb
-- python39Packages.enamlx
-- python39Packages.pythonocc-core
-- smesh
-- tbb
-- tiledb
-
-tbb
-```
-builder for '/nix/store/9hdjax71b6vkhg5p4zhdgf31fhzwghgn-tbb-2019_U9.drv' failed with exit code 2; last 10 log lines:
-tbb::internal::micro_queue::assign(tbb::internal::micro_queue const&, tbb::internal::concurrent_queue_base_v3&,
-tbb::internal::concurrent_queue_base_v3::copy_specifics) in concurrent_queue.o
-tbb::internal::concurrent_queue_base_v3::~concurrent_queue_base_v3() in concurrent_queue.o
-tbb::internal::concurrent_queue_base_v3::internal_insert_item(void const*,
-tbb::internal::concurrent_queue_base_v3::copy_specifics) in concurrent_queue.o
-tbb::internal::concurrent_queue_base_v3::internal_pop(void*) in concurrent_queue.o
-...
-ld: symbol(s) not found for architecture i386
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-make[1]: *** [../../build/Makefile.tbb:103: libtbb_debug.dylib] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-tbb-2019_U9.drv-0/source/build/macos_ia32_clang_cc7.1.0_os_debug'
-make: *** [Makefile:28: tbb] Error 2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108025
+base-commit: 7115040e19fa4cd20028f8b4a37ba44a993029af
