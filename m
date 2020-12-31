@@ -1,37 +1,38 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openocd: unstable-2020-11-11 -> 0.11.0-rc1
-Date: Thu, 31 Dec 2020 02:51:36 +0000
-Message-ID: <108014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openocd: unstable-2020-11-11 -> 0.11.0-rc1
+Date: Thu, 31 Dec 2020 02:51:37 +0000
+Message-ID: <108014.patch.f7c194204d33@nixpkgs.nixlore.dev>
+In-Reply-To: <108014@nixpkgs.nixlore.dev>
+References: <108014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108014/commits/f7c194204d3381bf35f06d70a1f04aad04a661c4
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-0.11.0-rc1 was released, seems like a better thing to have around than a random master branch commit
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-```
-2 packages updated:
-openocd (2020-11-11 → 0.11.0-rc1) tinygo
-```
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  `179419728 -> 179448152`
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108014
-base-commit: 70a061bd6c5ff08c0f540e5f06cd1e91b717ce25
+ pkgs/development/tools/misc/openocd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/openocd/default.nix b/pkgs/development/tools/misc/openocd/default.nix
+index 5c8e95f7fd4b..bf50a380d1fc 100644
+--- a/pkgs/development/tools/misc/openocd/default.nix
++++ b/pkgs/development/tools/misc/openocd/default.nix
+@@ -10,12 +10,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openocd";
+-  version = "unstable-2020-11-11";
++  version = "0.11.0-rc1";
+ 
+   src = fetchgit {
+     url = "https://git.code.sf.net/p/openocd/code";
+-    rev = "06c7a53f1fff20bcc4be9e63f83ae98664777f34";
+-    sha256 = "0g0w7g94r88ylfpwswnhh8czlf5iqvd991ssn4gfcfd725lpdb01";
++    rev = "v${version}";
++    sha256 = "15g8qalyxhdp0imfrg8mxwnp0nimd836fc5laaavajw49gcm65m4";
+     fetchSubmodules = true;
+   };
+ 
