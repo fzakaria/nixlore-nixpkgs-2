@@ -1,22 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] s3fs: fix dependencies
-Date: Thu, 31 Dec 2020 18:41:27 +0000
-Message-ID: <108059.c753024481@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 18:41:32 +0000
+Message-ID: <108059.c753024497@nixpkgs.nixlore.dev>
 In-Reply-To: <108059@nixpkgs.nixlore.dev>
 References: <108059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108059#issuecomment-753024481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108059#issuecomment-753024497
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 108059` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 108059` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-9 packages built:
+  9 packages built:
 
 - python37Packages.aiobotocore
 - python37Packages.aioitertools
