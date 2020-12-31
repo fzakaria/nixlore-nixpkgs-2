@@ -1,40 +1,30 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.djangorestframework: 3.11.2 -> 3.12.2
-Date: Thu, 31 Dec 2020 10:32:01 +0000
-Message-ID: <108030.c752918357@nixpkgs.nixlore.dev>
-In-Reply-To: <108030@nixpkgs.nixlore.dev>
-References: <108030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 2.0.3 -> 2.0.4
+Date: Thu, 31 Dec 2020 10:34:54 +0000
+Message-ID: <108031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108030#issuecomment-752918357
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108031
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  22 packages built:
+###### Things done
 
-- mailman-web (python38Packages.mailman-web)
-- paperless
-- python37Packages.django-rest-auth
-- python37Packages.djangorestframework
-- python37Packages.djangorestframework-jwt
-- python37Packages.djangorestframework-simplejwt
-- python37Packages.drf-yasg
-- python37Packages.hyperkitty
-- python37Packages.mailman-web
-- python38Packages.django-rest-auth
-- python38Packages.djangorestframework
-- python38Packages.djangorestframework-jwt
-- python38Packages.djangorestframework-simplejwt
-- python38Packages.drf-yasg
-- python38Packages.hyperkitty
-- python39Packages.django-rest-auth
-- python39Packages.djangorestframework
-- python39Packages.djangorestframework-jwt
-- python39Packages.djangorestframework-simplejwt
-- python39Packages.drf-yasg
-- python39Packages.hyperkitty
-- python39Packages.mailman-web
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108031
+base-commit: e816a6034902b452e1f0bf1621205aa6d732a93a
