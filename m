@@ -1,17 +1,23 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] KDE Applications: 20.12.0, KDE Frameworks: 5.77, dependencies, patches
-Date: Thu, 31 Dec 2020 20:50:53 +0000
-Message-ID: <107666.c753135567@nixpkgs.nixlore.dev>
-In-Reply-To: <107666@nixpkgs.nixlore.dev>
-References: <107666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
+Date: Thu, 31 Dec 2020 20:51:35 +0000
+Message-ID: <107834.rc550689072@nixpkgs.nixlore.dev>
+In-Reply-To: <107834.patch.d94921db12d9@nixpkgs.nixlore.dev>
+References: <107834@nixpkgs.nixlore.dev> <107834.patch.d94921db12d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666#issuecomment-753135567
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550689072
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the hashes calculated by the previous script don't match the ones provided on the websites (is that just a different encoding of the same hash?)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8744,7 +8744,7 @@ in
+>  
+>    fish = callPackage ../shells/fish { };
+>  
+> -  fish-foreign-env = callPackage ../shells/fish/fish-foreign-env { };
+> +  fishPlugins = recurseIntoAttrs (callPackage ../misc/fish-plugins { });
 
-Yes, this is just an encoding issue. The upstream websites undoubtedly list the SHA256 hashes in the conventional hexadecimal (base-16) notation, but all the Nix tools use base-32 (compact, but idiosyncratic).
+I think this should go into a new `shells/fish/plugins` directory rather than `misc/fish-plugins`.
