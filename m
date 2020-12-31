@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] pkgs/uwsgi: fix compiling and linking the php plugin in uwsgi
-Date: Thu, 31 Dec 2020 08:36:11 +0000
-Message-ID: <107792.r560293989@nixpkgs.nixlore.dev>
-In-Reply-To: <107792@nixpkgs.nixlore.dev>
-References: <107792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-containers: fix containers attribute in docs
+Date: Thu, 31 Dec 2020 08:39:25 +0000
+Message-ID: <107610.merged.1609403965@nixpkgs.nixlore.dev>
+In-Reply-To: <107610@nixpkgs.nixlore.dev>
+References: <107610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107792#pullrequestreview-560293989
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107610
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 7a6a0577f60f32e52742326ab01afd6b0de23b82.
