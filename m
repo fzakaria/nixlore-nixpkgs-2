@@ -1,33 +1,35 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Thu, 31 Dec 2020 12:47:58 +0000
-Message-ID: <108041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add eduardosm
+Date: Thu, 31 Dec 2020 12:47:59 +0000
+Message-ID: <108041.patch.88b72c33d73a@nixpkgs.nixlore.dev>
+In-Reply-To: <108041@nixpkgs.nixlore.dev>
+References: <108041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041/commits/88b72c33d73a5fdc176cec6b50b3034fc3e7a4f2
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds sip5 and changes pyqt5 to use sip5 instead of sip4. This is needed to build calibre 5.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108041
-base-commit: 65aca46e9e300b7f8d4451926449283b82330b41
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b48648dfd4e5..c9ef0460332f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2565,6 +2565,12 @@
+     githubId = 119483;
+     name = "Matthew Brown";
+   };
++  eduardosm = {
++    email = "esm@eduardosm.net";
++    github = "eduardosm";
++    githubId = 761151;
++    name = "Eduardo Sánchez Muñoz";
++  };
+   eduarrrd = {
+     email = "e.bachmakov@gmail.com";
+     github = "eduarrrd";
