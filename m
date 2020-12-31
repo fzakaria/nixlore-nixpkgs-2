@@ -1,36 +1,41 @@
 From: "kvtb" <76634406+kvtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] kresd.nix: fix string escaping
-Date: Thu, 31 Dec 2020 23:56:58 +0000
-Message-ID: <108086.patch.0c8f5c0f15ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] docuwiki.nix: fix string escaping
+Date: Thu, 31 Dec 2020 23:56:59 +0000
+Message-ID: <108086.patch.2c7f09a78f74@nixpkgs.nixlore.dev>
 In-Reply-To: <108086@nixpkgs.nixlore.dev>
 References: <108086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086/commits/0c8f5c0f15edf5cbe188d63d0a32e43785f527f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108086/commits/2c7f09a78f74f1a89fb47b675680b17526b9c7ff
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-\+ has no effect in single quoted strings
+\. has no effect in single quoted strings
 ---
- nixos/modules/services/networking/kresd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/dokuwiki.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index 074830fc3521..342db95b5ffd 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -8,9 +8,9 @@ let
-   # Convert systemd-style address specification to kresd config line(s).
-   # On Nix level we don't attempt to precisely validate the address specifications.
-   mkListen = kind: addr: let
--    al_v4 = builtins.match "([0-9.]\+):([0-9]\+)" addr;
--    al_v6 = builtins.match "\\[(.\+)]:([0-9]\+)" addr;
--    al_portOnly = builtins.match "()([0-9]\+)" addr;
-+    al_v4 = builtins.match "([0-9.]+):([0-9]+)" addr;
-+    al_v6 = builtins.match "\\[(.+)]:([0-9]+)" addr;
-+    al_portOnly = builtins.match "()([0-9]+)" addr;
-     al = findFirst (a: a != null)
-       (throw "services.kresd.*: incorrect address specification '${addr}'")
-       [ al_v4 al_v6 al_portOnly ];
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index d9ebb3a98808..1d7f7b496aef 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -329,7 +329,7 @@ in
+           extraConfig = "internal;";
+         };
+ 
+-        locations."~ ^/lib.*\.(js|css|gif|png|ico|jpg|jpeg)$" = {
++        locations."~ ^/lib.*\\.(js|css|gif|png|ico|jpg|jpeg)$" = {
+           extraConfig = "expires 365d;";
+         };
+ 
+@@ -349,7 +349,7 @@ in
+           '';
+         };
+ 
+-        locations."~ \.php$" = {
++        locations."~ \\.php$" = {
+           extraConfig = ''
+               try_files $uri $uri/ /doku.php;
+               include ${pkgs.nginx}/conf/fastcgi_params;
