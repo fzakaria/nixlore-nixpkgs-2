@@ -1,15 +1,15 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tap-plugins: init at 1.0.1
-Date: Mon, 28 Dec 2020 20:53:42 +0000
-Message-ID: <90580.c751860960@nixpkgs.nixlore.dev>
-In-Reply-To: <90580@nixpkgs.nixlore.dev>
-References: <90580@nixpkgs.nixlore.dev>
+Subject: Re: Characters from Zapf Dingbats in PDF are not rendered (poppler/fontconfig)
+Date: Thu, 31 Dec 2020 17:59:33 +0000
+Message-ID: <90705.c753016943@nixpkgs.nixlore.dev>
+In-Reply-To: <90705@nixpkgs.nixlore.dev>
+References: <90705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90580#issuecomment-751860960
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90705#issuecomment-753016943
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, the project was moved to github in the meantime and had a new release. I packaged the new release from github and tried to address your other comments.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
