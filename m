@@ -1,42 +1,26 @@
-From: "wishfort36" <wishfort36@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbe: init at 1.0.0
-Date: Thu, 31 Dec 2020 16:06:13 +0000
-Message-ID: <107892.c752995524@nixpkgs.nixlore.dev>
-In-Reply-To: <107892@nixpkgs.nixlore.dev>
-References: <107892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
+Date: Thu, 31 Dec 2020 16:11:27 +0000
+Message-ID: <108055.rc550521080@nixpkgs.nixlore.dev>
+In-Reply-To: <108055.r560510225@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev> <108055.r560510225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107892#issuecomment-752995524
-X-GitHub-Login: wishfort36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r550521080
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been under the impression that this:
+> diff --git a/pkgs/tools/networking/pihole-ftl/cmake.patch b/pkgs/tools/networking/pihole-ftl/cmake.patch
+> @@ -0,0 +1,31 @@
+> +diff -uprN FTL-5.3.4/src/CMakeLists.txt FTL-5.3.4.cust/src/CMakeLists.txt
+> +--- FTL-5.3.4/src/CMakeLists.txt	2020-12-25 19:23:09.000000000 +0100
+> ++++ FTL-5.3.4.cust/src/CMakeLists.txt	2020-12-26 20:59:22.281453553 +0100
+> +@@ -188,10 +188,10 @@ set(THREADS_PREFER_PTHREAD_FLAG TRUE)
+> + find_package(Threads REQUIRED)
+> + 
+> + # for DNSSEC we need the nettle (+ hogweed) crypto and the gmp math libraries
+> +-find_library(LIBHOGWEED libhogweed${CMAKE_STATIC_LIBRARY_SUFFIX})
 
-    { stdenv, lib, fetchFromGitHub, libX11, libXft, freetype, patches ? [ ],
-      extraLibs ? [ ] }:
-    
-    stdenv.mkDerivation rec {
-      # (...)
-    
-      buildInputs = [ libX11 libXft freetype ] ++ extraLibs;
-    
-      # (...)
-    
-    }
-
-would be sufficient, but if I do that and modify my `~/.config/nixpkgs/nix` to this:
-
-    {
-      packageOverrides = pkgs: rec {
-        herbe = pkgs.herbe.overrideAttrs (attrs: {
-          patches = attrs.patches ++ [ /home/wishfort36/21.diff ];
-          extraLibs = with pkgs; [ xorg.libXrandr ];
-    #      buildInputs = attrs.buildInputs ++ [ pkgs.xorg.libXrandr ];
-        });
-      };
-    }
-
-
-then compilation fails, complaining that it can't "find" the xrandr header file, as if `libXrandr` isn't present. It compiles fine if i comment out the `extraLibs` line and uncomment the `buildInputs` line. Might you know why? I'm at a loss.
+Can we use subsituteInPlace to replace all occurrences?
