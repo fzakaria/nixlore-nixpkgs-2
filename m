@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] qtlocation: fix build with Qt < 5.15
-Date: Thu, 31 Dec 2020 15:02:25 +0000
-Message-ID: <108050.c752982719@nixpkgs.nixlore.dev>
-In-Reply-To: <108050@nixpkgs.nixlore.dev>
-References: <108050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] treewide: cmake buildInputs to nativeBuildInputs, minor cleanups
+Date: Thu, 31 Dec 2020 15:07:29 +0000
+Message-ID: <108022.r560406751@nixpkgs.nixlore.dev>
+In-Reply-To: <108022@nixpkgs.nixlore.dev>
+References: <108022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108050#issuecomment-752982719
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108022#pullrequestreview-560406751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see also https://github.com/NixOS/nixpkgs/pull/107991
+Changes requested.
