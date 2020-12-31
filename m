@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] 3-minute delay at boot waiting for wpa_supplicant to restart; may also result in failure to configure the wireless interface
-Date: Thu, 31 Dec 2020 09:02:11 +0000
-Message-ID: <107341.closed.1609405331@nixpkgs.nixlore.dev>
-In-Reply-To: <107341@nixpkgs.nixlore.dev>
-References: <107341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Thu, 31 Dec 2020 09:17:47 +0000
+Message-ID: <107525.rc550437264@nixpkgs.nixlore.dev>
+In-Reply-To: <107525.patch.2070808c4bfc@nixpkgs.nixlore.dev>
+References: <107525@nixpkgs.nixlore.dev> <107525.patch.2070808c4bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107341
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107525#discussion_r550437264
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -249,8 +249,7 @@ let
+>          find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
+>  
+>          # Keep root and arch-specific Makefiles
+> -        chmod u-w Makefile
+> -        chmod u-w arch/$arch/Makefile*
+> +        chmod u-w Makefile arch/"$arch"/Makefile*
+
+Why did you change `$arch` to `"$arch"`?
