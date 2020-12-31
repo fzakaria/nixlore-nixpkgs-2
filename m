@@ -1,22 +1,21 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] akonadi: add missing kaccounts deps
-Date: Thu, 31 Dec 2020 00:35:28 +0000
-Message-ID: <107948.rc550365085@nixpkgs.nixlore.dev>
-In-Reply-To: <107948.rc550313662@nixpkgs.nixlore.dev>
-References: <107948@nixpkgs.nixlore.dev> <107948.rc550313662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.9.22 -> 0.10.1
+Date: Thu, 31 Dec 2020 00:35:32 +0000
+Message-ID: <107723.c752801867@nixpkgs.nixlore.dev>
+In-Reply-To: <107723@nixpkgs.nixlore.dev>
+References: <107723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107948#discussion_r550365085
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107723#issuecomment-752801867
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-> @@ -88,6 +88,7 @@ let
->        gwenview = callPackage ./gwenview.nix {};
->        incidenceeditor = callPackage ./incidenceeditor.nix {};
->        k3b = callPackage ./k3b.nix {};
-> +      kaccounts-integration = callPackage ./kaccounts-integration.nix {};
+Result of `nixpkgs-review pr 107723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Addressed in 0bc5689058dde8e219ce81356e7f890245529858
+  1 package built:
+
+- obsidian
+
+Working for me and changes LGTM
