@@ -1,20 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 0.10.0 -> 1.0.3
-Date: Thu, 31 Dec 2020 01:12:39 +0000
-Message-ID: <108004.c752808218@nixpkgs.nixlore.dev>
-In-Reply-To: <108004@nixpkgs.nixlore.dev>
-References: <108004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.delta: 0.4.5 -> 0.5.0
+Date: Thu, 31 Dec 2020 01:14:32 +0000
+Message-ID: <108006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108004#issuecomment-752808218
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108006
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the [NEWS](https://github.com/xkbcommon/libxkbcommon/blob/xkbcommon-1.0.3/NEWS), the following items caught my attention:
+https://github.com/dandavison/delta/releases/tag/0.5.0
 
-- “Add libxkbregistry as configure-time optional library.” Is this included in the package? Can it be built separately?
-- “Add /etc/xkb as extra lookup path for system data files.” Does this load from `/etc` or `${libxkbcommon}/etc`? In the latter case, a patch like https://github.com/NixOS/nixpkgs/blob/9206c0d115c2e13767e7b770b903eda9856f78ee/pkgs/os-specific/linux/firmware/fwupd/add-option-for-installation-sysconfdir.patch might be necessary to have it working properly.
-- “Add an `xkbcli` command-line utility.” Does the utility work without changes or is some wrapping required?
-- “The tests no longer rely on bash, only Python” Is it possible that this fixes the tests?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108006
+base-commit: 285b260f60c3fa9486fc1ebacd92ba0bc555fe4a
