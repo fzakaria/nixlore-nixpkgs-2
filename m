@@ -1,17 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: add openFirewall option
-Date: Thu, 31 Dec 2020 12:58:00 +0000
-Message-ID: <107969.r560344959@nixpkgs.nixlore.dev>
-In-Reply-To: <107969@nixpkgs.nixlore.dev>
-References: <107969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkrlv2: beta_2 -> beta_3
+Date: Thu, 31 Dec 2020 12:59:44 +0000
+Message-ID: <108043.c752953175@nixpkgs.nixlore.dev>
+In-Reply-To: <108043@nixpkgs.nixlore.dev>
+References: <108043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107969#pullrequestreview-560344959
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108043#issuecomment-752953175
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+Result of `nixpkgs-review pr 108043` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-At first I was a little mixed on this PR, since the port is not configurable through Nix, but then this PR made me aware of other ports used by Jellyfin (I was happily using it with just 8096 open), so now I think this PR is useful even if just for discovery purposes. So I think documenting that will prevent some misconceptions.
+  1 package built:
+
+- rkrlv2
