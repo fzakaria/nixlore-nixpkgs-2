@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-saver: 0.3.7 -> 0.3.8
-Date: Fri, 01 Jan 2021 18:24:14 +0000
-Message-ID: <108113.c753360817@nixpkgs.nixlore.dev>
-In-Reply-To: <108113@nixpkgs.nixlore.dev>
-References: <108113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badchars: init at 0.4.0
+Date: Fri, 01 Jan 2021 18:24:42 +0000
+Message-ID: <108110.rc550792941@nixpkgs.nixlore.dev>
+In-Reply-To: <108110.patch.2b587e67fdac@nixpkgs.nixlore.dev>
+References: <108110@nixpkgs.nixlore.dev> <108110.patch.2b587e67fdac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108113#issuecomment-753360817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108110#discussion_r550792941
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/tools/security/badchars/default.nix b/pkgs/tools/security/badchars/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +buildPythonApplication rec {
+> +  pname = "badchars";
+> +  version = "0.4.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname;
+> +    inherit version;
+
+```suggestion
+    inherit pname version;
+```
