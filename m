@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctodo: enable build on unix
-Date: Fri, 01 Jan 2021 20:12:47 +0000
-Message-ID: <108097.merged.1609531967@nixpkgs.nixlore.dev>
-In-Reply-To: <108097@nixpkgs.nixlore.dev>
-References: <108097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxHash: fix static build
+Date: Fri, 01 Jan 2021 20:13:21 +0000
+Message-ID: <108117.c753376253@nixpkgs.nixlore.dev>
+In-Reply-To: <108117@nixpkgs.nixlore.dev>
+References: <108117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108117#issuecomment-753376253
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2983215d20f9c03639675a34a47b55ec9636123.
+Please target staging with the over 1000 rebuilds.
