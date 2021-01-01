@@ -1,23 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhomematic: 0.1.70 -> 0.1.71
-Date: Fri, 01 Jan 2021 21:56:56 +0000
-Message-ID: <108161.c753390160@nixpkgs.nixlore.dev>
-In-Reply-To: <108161@nixpkgs.nixlore.dev>
-References: <108161@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_geogebra:_5-0-609-0_=E2=86=92_5-0-620-0,_geogebra6:?= =?utf-8?q?_6-0-609-0_=E2=86=92_6-0-620-0?=
+Date: Fri, 01 Jan 2021 21:59:55 +0000
+Message-ID: <108172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108161#issuecomment-753390160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108172
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+* update
+* add web.archive.org urls (old version is not available after new version is released)
 
-Result of `nixpkgs-review pr 108161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-3 packages built:
-
-- python37Packages.pyhomematic
-- python38Packages.pyhomematic
-- python39Packages.pyhomematic
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108172
+base-commit: fe0ee326e0537c1cc3368fc05884f4918da5c8cd
