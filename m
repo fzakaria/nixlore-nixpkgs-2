@@ -1,31 +1,60 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ctodo: enable build on unix
-Date: Fri, 01 Jan 2021 04:51:11 +0000
-Message-ID: <108097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ctodo: enable build on unix
+Date: Fri, 01 Jan 2021 04:51:12 +0000
+Message-ID: <108097.patch.cc9e751b2208@nixpkgs.nixlore.dev>
+In-Reply-To: <108097@nixpkgs.nixlore.dev>
+References: <108097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108097/commits/cc9e751b22083151ce8f575d509cc36c3018b0f6
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108097
-base-commit: d841f374c6c53f18514e8d9ea5ed8ec6018bff45
+ pkgs/applications/misc/ctodo/default.nix | 25 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/ctodo/default.nix b/pkgs/applications/misc/ctodo/default.nix
+index 602fe4308160..0c6a42fccdc5 100644
+--- a/pkgs/applications/misc/ctodo/default.nix
++++ b/pkgs/applications/misc/ctodo/default.nix
+@@ -1,25 +1,24 @@
+-{ stdenv, cmake, fetchurl, ncurses, readline }:
++{ stdenv, fetchFromGitHub, cmake, ncurses, readline }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ctodo";
+   version = "1.3";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/Acolarh/ctodo/archive/v${version}.tar.gz";
+-    sha256 = "1k3raigcgpwa0h8zkv5x9rycnn2iqkb9qim4q9ydqy9wbv3m32jb";
++  src = fetchFromGitHub {
++    owner = "Acolarh";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0mqy5b35cbdwfpbs91ilsgz3wc4cky38xfz9pnr4q88q1vybigna";
+   };
+ 
+-  buildInputs = [ stdenv cmake ncurses readline ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ ncurses readline ];
+ 
+-  configurePhase = ''
+-    cmake -DCMAKE_INSTALL_PREFIX=$out .
+-  '';
+-
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = "http://ctodo.apakoh.dk/";
+     description = "A simple ncurses-based task list manager";
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = [ stdenv.lib.maintainers.matthiasbeyer ];
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.mit;
++    maintainers = [ maintainers.matthiasbeyer ];
++    platforms = platforms.unix;
+   };
+ }
