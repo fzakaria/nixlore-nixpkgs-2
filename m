@@ -1,23 +1,28 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/setup.sh: fix consumeEntire in bash5
-Date: Fri, 01 Jan 2021 06:29:20 +0000
-Message-ID: <108101.rc550737548@nixpkgs.nixlore.dev>
-In-Reply-To: <108101.patch.5df323e12c53@nixpkgs.nixlore.dev>
-References: <108101@nixpkgs.nixlore.dev> <108101.patch.5df323e12c53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup.sh: Add version check to setup script
+Date: Fri, 01 Jan 2021 06:34:36 +0000
+Message-ID: <108102.rc550737850@nixpkgs.nixlore.dev>
+In-Reply-To: <108102.patch.8fa084dc0f0d@nixpkgs.nixlore.dev>
+References: <108102@nixpkgs.nixlore.dev> <108102.patch.8fa084dc0f0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108101#discussion_r550737548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108102#discussion_r550737850
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -711,7 +711,7 @@ substituteStream() {
+> @@ -1,6 +1,12 @@
+>  set -eu
+>  set -o pipefail
 >  
->  consumeEntire() {
->      # read returns non-0 on EOF, so we want read to fail
-> -    if IFS='' read -r -N 0 $1; then
-> +    if IFS='' read -r -N 2147483647 $1; then
+> +if [ -n "${BASH_VERSINFO-}" ] && [ "${BASH_VERSINFO-}" -lt 4 ]; then
+> +    echo "Detected older Bash than is supported by Nixpkgs."
+> +    echo "You must install a newer version of Bash to continue."
 
-comment on this magic number perhaps?
+how much newer? How about 
+```
+Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})
+Please install Bash 4 or greater to continue.
+```
