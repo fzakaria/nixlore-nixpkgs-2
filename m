@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
-Date: Fri, 01 Jan 2021 01:18:33 +0000
-Message-ID: <106074.rc550715532@nixpkgs.nixlore.dev>
-In-Reply-To: <106074.rc550287054@nixpkgs.nixlore.dev>
-References: <106074@nixpkgs.nixlore.dev> <106074.rc550287054@nixpkgs.nixlore.dev>
+Subject: Re: Add documentation for emulators feature in cross infra
+Date: Fri, 01 Jan 2021 06:34:32 +0000
+Message-ID: <106375.c753270791@nixpkgs.nixlore.dev>
+In-Reply-To: <106375@nixpkgs.nixlore.dev>
+References: <106375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#discussion_r550715532
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106375#issuecomment-753270791
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-> @@ -1,13 +1,16 @@
-> -{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas}:
-> +{ appimageTools, lib, fetchurl, gtk3, gsettings-desktop-schemas
-> +, texlive, pandoc, pandoc-citeproc, corefonts
-> +, fonts ? [ corefonts ]
-
-I don't any better solution right now either.
+@matthewbauer what kinds of things would this allow in Nixpkgs? There's several instances where packages use their own build artifacts as part of the build process, which wouldn't work when cross-compiling, so could we patch them to use the emulator to complete cross-compilation?
