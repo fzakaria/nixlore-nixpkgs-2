@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.wordcloud: 1.6.0 -> 1.8.1
-Date: Fri, 01 Jan 2021 07:21:12 +0000
-Message-ID: <107906.merged.1609485672@nixpkgs.nixlore.dev>
-In-Reply-To: <107906@nixpkgs.nixlore.dev>
-References: <107906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
+Date: Fri, 01 Jan 2021 07:33:44 +0000
+Message-ID: <108032.rc550741933@nixpkgs.nixlore.dev>
+In-Reply-To: <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
+References: <108032@nixpkgs.nixlore.dev> <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550741933
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60c6607dc87f9f1c34dc028b7d7c8bf7006067f7.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +      # journalctl --grep require libpcre so lets provide it
+> +      { name = "libpcre2-8.so.0"; pkg = pcre2; }
+> +    ];
+> +
+> +    patchDlOpen = dl: if dl.pkg == null then ''
+> +      # remove the dependency on the library by replacing it with an invalid path
+> +      for file in $(grep -lr 'dlopen("${dl.name}"' src); do
+
+An alternative to grep/sed would have been coccinelle which is also used by systemd/linux for semantic patches. but grep is probably good enough - systemd developers are very nitpicky when it comes to coding style.
