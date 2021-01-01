@@ -1,26 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Fri, 01 Jan 2021 17:03:45 +0000
-Message-ID: <108032.rc550786321@nixpkgs.nixlore.dev>
-In-Reply-To: <108032.rc550501341@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev> <108032.rc550501341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
+Date: Fri, 01 Jan 2021 17:04:38 +0000
+Message-ID: <107974.c753344694@nixpkgs.nixlore.dev>
+In-Reply-To: <107974@nixpkgs.nixlore.dev>
+References: <107974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550786321
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107974#issuecomment-753344694
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
->        --replace \
->        "find_program('objcopy'" \
->        "find_program('${stdenv.cc.bintools.targetPrefix}objcopy'"
-> +  '' + (let
-> +
-> +    # To get a list of dynamically loaded libraries issue something like
-> +    # `grep -ri 'dlopen("lib' $src` and update the below list.
-> +    dlopenLibs = [
-
-IMHO if someone wants to work on a newer systemd version, that requires more than a few patch statements, that you can easily fit into prePatch, they should just fork nixpkgs for now. There is no point in incentivizing running (even more) downstream variants of systemd on NixOS beyond the current amount of customization. It also isn't like systemd is useless if you disable these new modificaitons. You might just run into weird runtime errors but those are then on you and not on us.
+had to add a missing patch on master, I'll hold off for a bit to see if all is well
