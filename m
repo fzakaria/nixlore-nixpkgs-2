@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.jingoo: 1.4.1 -> 1.4.2
-Date: Fri, 01 Jan 2021 20:14:53 +0000
-Message-ID: <108140.r560603206@nixpkgs.nixlore.dev>
-In-Reply-To: <108140@nixpkgs.nixlore.dev>
-References: <108140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pulseaudio: fix build on darwin
+Date: Fri, 01 Jan 2021 20:15:56 +0000
+Message-ID: <108159.rc550802715@nixpkgs.nixlore.dev>
+In-Reply-To: <108159.patch.fe56f0e896e7@nixpkgs.nixlore.dev>
+References: <108159@nixpkgs.nixlore.dev> <108159.patch.fe56f0e896e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108140#pullrequestreview-560603206
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108159#discussion_r550802715
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17523,9 +17523,11 @@ in
+> [...]
+>    };
+>  
+> -  pulseaudio = callPackage ../servers/pulseaudio {
+> +  pulseaudio = callPackage ../servers/pulseaudio ({
+>      inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+> -  };
+> +  } // stdenv.lib.optionalAttrs stdenv.isDarwin {
+> +    autoreconfHook = buildPackages.autoreconfHook269;
 
-Please set `useDune2`.
+Why is this conditional on darwin only?
