@@ -1,43 +1,37 @@
-From: "Gurjeet Singh" <gurjeet@singh.im>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Incorporated review comments from Pull Request #108109
-Date: Fri, 01 Jan 2021 10:00:21 +0000
-Message-ID: <108109.patch.44de28c95d07@nixpkgs.nixlore.dev>
-In-Reply-To: <108109@nixpkgs.nixlore.dev>
-References: <108109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] badchars: init at 0.4.0
+Date: Fri, 01 Jan 2021 10:02:03 +0000
+Message-ID: <108110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108109/commits/44de28c95d079073295e341456921a730deb096a
-X-GitHub-Login: gurjeet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108110
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+A HEX bad char generator to instruct encoders such as shikata-ga-nai to
+transform those to other chars.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f969c7933058..598ca68e3554 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24695,7 +24695,7 @@ in
-     gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
-   });
- 
--  vim_darwin = (vim_configurable.override {
-+  vim-darwin = (vim_configurable.override {
-     config = {
-       vim = {
-         gui = "none";
-@@ -24703,9 +24703,9 @@ in
-       };
-     };
-   }).overrideAttrs (oldAttrs: rec {
--    pname = "vim_darwin";
-+    pname = "vim-darwin";
-     meta = {
--      platforms = [ "x86_64-darwin" ];
-+      platforms = stdenv.lib.platforms.darwin;
-     };
-   });
- 
+https://github.com/cytopia/badchars
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108110
+base-commit: 907e95015cd97f8de127a348ce74454ac5823065
