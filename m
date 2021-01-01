@@ -1,23 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove maintainership of `ma27` from a few packages
-Date: Fri, 01 Jan 2021 18:42:13 +0000
-Message-ID: <108126.rc550794529@nixpkgs.nixlore.dev>
-In-Reply-To: <108126.rc550793722@nixpkgs.nixlore.dev>
-References: <108126@nixpkgs.nixlore.dev> <108126.rc550793722@nixpkgs.nixlore.dev>
+Subject: TabFS: Mount your Browser Tabs as a Filesystem
+Date: Fri, 01 Jan 2021 18:43:17 +0000
+Message-ID: <108154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108126#discussion_r550794529
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108154
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/htmltreediff/default.nix b/pkgs/development/python-modules/htmltreediff/default.nix
-> @@ -21,6 +21,6 @@ buildPythonPackage rec {
->      description = " Structure-aware diff for html and xml documents";
->      homepage = "https://github.com/christian-oudard/htmltreediff";
->      license = licenses.bsdOriginal;
-> -    maintainers = with maintainers; [ ma27 ];
-> +    maintainers = with maintainers; [ ];
+**Project description**
 
-for a python package, that is especially bad
+TabFS: Mount your Browser Tabs as a Filesystem
+
+> TabFS is a browser extension that mounts your browser tabs as a filesystem on your computer.
+>
+> Out of the box, it supports Chrome and (to a lesser extent1) Firefox, on macOS and Linux.
+>
+> Each of your open tabs is mapped to a folder.
+
+**Metadata**
+
+* homepage URL: https://omar.website/tabfs/
+* source URL: https://github.com/osnr/TabFS
+* license: unknown
+* platforms: macOS/Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108154
