@@ -1,21 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
-Date: Fri, 01 Jan 2021 03:39:10 +0000
-Message-ID: <108092.c753248736@nixpkgs.nixlore.dev>
-In-Reply-To: <108092@nixpkgs.nixlore.dev>
-References: <108092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.15.1 -> 1.16.0
+Date: Fri, 01 Jan 2021 03:56:29 +0000
+Message-ID: <108085.rc550727194@nixpkgs.nixlore.dev>
+In-Reply-To: <108085.rc550719824@nixpkgs.nixlore.dev>
+References: <108085@nixpkgs.nixlore.dev> <108085.rc550719824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#issuecomment-753248736
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108085#discussion_r550727194
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+> @@ -13,15 +13,15 @@ buildGoModule rec {
+>    pname = "minikube";
+>    version = "1.15.1";
 
-Result of `nixpkgs-review pr 108092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- freeplane
+ahh shoot, you're right; looks like I didnt push up that change
