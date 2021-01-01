@@ -1,38 +1,96 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.toggl-cli: 2.2.1 -> 2.4.1
-Date: Fri, 01 Jan 2021 16:42:03 +0000
-Message-ID: <108139.patch.a676be95268e@nixpkgs.nixlore.dev>
-In-Reply-To: <108139@nixpkgs.nixlore.dev>
-References: <108139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.ppx_deriving: 4.5 -> 5.1 and related changes
+Date: Fri, 01 Jan 2021 16:45:19 +0000
+Message-ID: <108137.c753342528@nixpkgs.nixlore.dev>
+In-Reply-To: <108137@nixpkgs.nixlore.dev>
+References: <108137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108139/commits/a676be95268e49bb4145524a1e9ca3787f2ba412
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108137#issuecomment-753342528
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/toggl-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Don't know why `nixpkgs-review` thinks `arp`, `mirage-nat`, `mirage-vnetif` and `tcpip` are broken.
 
-diff --git a/pkgs/development/python-modules/toggl-cli/default.nix b/pkgs/development/python-modules/toggl-cli/default.nix
-index 89c612abfef8..c004c4a5d9f3 100644
---- a/pkgs/development/python-modules/toggl-cli/default.nix
-+++ b/pkgs/development/python-modules/toggl-cli/default.nix
-@@ -19,13 +19,13 @@
- 
- buildPythonPackage rec {
-   pname = "toggl-cli";
--  version = "2.2.1";
-+  version = "2.4.1";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     pname = "togglCli";
-     inherit version;
--    sha256 = "1izsxag98lvivkwf7724g2ak6icjak9jdqphaq1a79kwdnqprx1m";
-+    sha256 = "19lry8adcznzmzbvghyid3yl4j05db6931bw38af5vrkkyzyf62i";
-   };
- 
-   postPatch = ''
+Result of `nixpkgs-review pr 108137` [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- ocamlPackages.arp
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-vnetif
+- ocamlPackages.tcpip
+
+  69 packages built:
+
+- beluga
+- coqPackages.coq-elpi
+- coqPackages.hierarchy-builder
+- dune-release
+- flow
+- fstar
+- jackline
+- libbap
+- liquidsoap
+- ocamlPackages.bisect_ppx
+- ocamlPackages.bitstring
+- ocamlPackages.cohttp-lwt-unix
+- ocamlPackages.conduit-lwt-unix
+- ocamlPackages.curly
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.eliom
+- ocamlPackages.elpi
+- ocamlPackages.ethernet
+- ocamlPackages.fiat-p256
+- ocamlPackages.git
+- ocamlPackages.git-http
+- ocamlPackages.git-unix
+- ocamlPackages.graphql-cohttp
+- ocamlPackages.graphql_ppx
+- ocamlPackages.hacl_x25519
+- ocamlPackages.iri
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-unix
+- ocamlPackages.jingoo
+- ocamlPackages.jwto
+- ocamlPackages.lwt_ppx
+- ocamlPackages.mirage-logs
+- ocamlPackages.mirage-profile
+- ocamlPackages.nocrypto
+- ocamlPackages.ocaml-monadic
+- ocamlPackages.ocsigen-start
+- ocamlPackages.ocsigen-toolkit
+- ocamlPackages.ocsigen_server
+- ocamlPackages.opium
+- ocamlPackages.pcap-format
+- ocamlPackages.pgocaml
+- ocamlPackages.pgocaml_ppx
+- ocamlPackages.phylogenetics
+- ocamlPackages.piqi
+- ocamlPackages.piqi-ocaml
+- ocamlPackages.ppx_blob
+- ocamlPackages.ppx_cstruct
+- ocamlPackages.ppx_deriving
+- ocamlPackages.ppx_deriving-4-5
+- ocamlPackages.ppx_deriving_rpc
+- ocamlPackages.ppx_deriving_yojson
+- ocamlPackages.ppx_import
+- ocamlPackages.ppx_tools_versioned
+- ocamlPackages.prof_spacetime
+- ocamlPackages.reason
+- ocamlPackages.rpclib-lwt
+- ocamlPackages.sedlex
+- ocamlPackages.sedlex_2
+- ocamlPackages.tls
+- ocamlPackages.visitors
+- ocamlPackages.xtmpl
+- python37Packages.bap
+- python38Packages.bap
+- python39Packages.bap
+- satysfi
+- stog
