@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utsushi: unstable-2020-11-10 -> unstable-2021-01-01
-Date: Fri, 01 Jan 2021 20:20:30 +0000
-Message-ID: <108136.merged.1609532430@nixpkgs.nixlore.dev>
-In-Reply-To: <108136@nixpkgs.nixlore.dev>
-References: <108136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pulseaudio: fix build on darwin
+Date: Fri, 01 Jan 2021 20:20:36 +0000
+Message-ID: <108159.rc550803159@nixpkgs.nixlore.dev>
+In-Reply-To: <108159.rc550802715@nixpkgs.nixlore.dev>
+References: <108159@nixpkgs.nixlore.dev> <108159.rc550802715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108159#discussion_r550803159
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c5f09d916ecc0846e138303688dc1bd1693511f.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17523,9 +17523,11 @@ in
+> [...]
+>    };
+>  
+> -  pulseaudio = callPackage ../servers/pulseaudio {
+> +  pulseaudio = callPackage ../servers/pulseaudio ({
+>      inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+> -  };
+> +  } // stdenv.lib.optionalAttrs stdenv.isDarwin {
+> +    autoreconfHook = buildPackages.autoreconfHook269;
+
+It seems to be building fine on linux, so this avoids extra rebuild in staging-next
