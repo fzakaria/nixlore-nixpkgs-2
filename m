@@ -1,15 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/setup.sh: fix consumeEntire in bash5
-Date: Fri, 01 Jan 2021 06:37:53 +0000
-Message-ID: <108101.c753271162@nixpkgs.nixlore.dev>
-In-Reply-To: <108101@nixpkgs.nixlore.dev>
-References: <108101@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: easily build flatpaks and/or appimages
+Date: Fri, 01 Jan 2021 06:44:07 +0000
+Message-ID: <108103.c753271850@nixpkgs.nixlore.dev>
+In-Reply-To: <108103@nixpkgs.nixlore.dev>
+References: <108103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108101#issuecomment-753271162
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108103#issuecomment-753271850
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder (but have not extensively tested) if you can do something like `read -d $'\x04'` ([source](https://stackoverflow.com/questions/463913/how-would-you-represent-eof-in-bash#comment36832440_707948))? Not that you wouldn't still need to comment on a magical value... :)
+I don’t think this is realistic. Binaries built with Nix are full of hard-coded references to `/nix/store` paths for the dynamic loader, libraries, and any other data the package needs. Unlike Docker containers, which have their own filesystem, a Flatpak or AppImage can’t (and/or shouldn’t) just put stuff in `/nix/store`.
+
+Depending on the application, you may be able to link everything statically, and then you don’t need further help from Nix to package it in whatever format you want. Otherwise, you’ll probably need to set up a more traditional build using the upstream Flatpak or AppImage toolchain.
