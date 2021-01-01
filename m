@@ -1,15 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mopidy-scrobbler: init at 2.0.1
-Date: Fri, 01 Jan 2021 01:24:02 +0000
-Message-ID: <107993.merged.1609464242@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 01:24:45 +0000
+Message-ID: <107993.c753237606@nixpkgs.nixlore.dev>
 In-Reply-To: <107993@nixpkgs.nixlore.dev>
 References: <107993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993#issuecomment-753237606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79adc84f5e983748ea684b206c2340c9c9ca8b76.
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 107993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- mopidy-scrobbler
