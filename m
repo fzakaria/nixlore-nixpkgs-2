@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Fri, 01 Jan 2021 21:49:23 +0000
-Message-ID: <95797.rc550810847@nixpkgs.nixlore.dev>
-In-Reply-To: <95797.patch.983f28360067@nixpkgs.nixlore.dev>
-References: <95797@nixpkgs.nixlore.dev> <95797.patch.983f28360067@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 22:05:58 +0000
+Message-ID: <95797.rc550812184@nixpkgs.nixlore.dev>
+In-Reply-To: <95797.rc550810847@nixpkgs.nixlore.dev>
+References: <95797@nixpkgs.nixlore.dev> <95797.rc550810847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r550810847
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r550812184
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.bsd3;
 > +    platforms = platforms.all;
 
-Seems like this is Linux only? So I would use `platforms.linux`.
+It did build on darwin actually (when ofborg was still up)
