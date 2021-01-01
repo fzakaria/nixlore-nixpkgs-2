@@ -1,17 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove trailing whitespace
-Date: Fri, 01 Jan 2021 13:50:51 +0000
-Message-ID: <108118.c753319085@nixpkgs.nixlore.dev>
-In-Reply-To: <108118@nixpkgs.nixlore.dev>
-References: <108118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt512: fix darwin patches
+Date: Fri, 01 Jan 2021 13:52:16 +0000
+Message-ID: <108115.c753319243@nixpkgs.nixlore.dev>
+In-Reply-To: <108115@nixpkgs.nixlore.dev>
+References: <108115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108118#issuecomment-753319085
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108115#issuecomment-753319243
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```ShellSession
-$ nix-shell -p editorconfig-checker --run 'editorconfig-checker -disable-indent-size -disable-indent-size -disable-insert-final-newline -disable-indentation' | decolorize | grep -v '^[[:blank:]]' | cut -d':' -f1 | xargs sed -i '' -E "s/[[:space:]]*$//"
-```
+I'm still waiting on `nixpkgs-review` to verify that all the dependent packages build.
