@@ -1,33 +1,46 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma5: synchronize Qt version with all-packages.nix
-Date: Fri, 01 Jan 2021 14:28:06 +0000
-Message-ID: <108128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma5: synchronize Qt version with all-packages.nix
+Date: Fri, 01 Jan 2021 14:28:07 +0000
+Message-ID: <108128.patch.e65962eafd99@nixpkgs.nixlore.dev>
+In-Reply-To: <108128@nixpkgs.nixlore.dev>
+References: <108128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108128/commits/e65962eafd99dfb1d2aadc52e7b78b91810e8b87
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Synchronize the Qt version used by Nixpkgs and NixOS for Plasma 5. This will reduce the closure size and probably fixes some latent bugs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108128
-base-commit: 5bcc26338d42c8bc53cf9ed4bc2ae7c28ab66f69
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 3 +--
+ pkgs/top-level/all-packages.nix                         | 2 ++
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index a9b0b8dc23fb..5f1c099c283d 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -8,8 +8,7 @@ let
+   cfg = xcfg.desktopManager.plasma5;
+ 
+   inherit (pkgs) kdeApplications kdeFrameworks plasma5;
+-  libsForQt5 = pkgs.libsForQt514;
+-  qt5 = pkgs.qt514;
++  inherit (pkgs) qt5 libsForQt5;
+   inherit (pkgs) writeText;
+ 
+   pulseaudio = config.hardware.pulseaudio;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0aa4b5656d3d..129deab3df40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26689,6 +26689,8 @@ in
+     let
+       mkPlasma5 = import ../desktops/plasma-5;
+       attrs = {
++        # ATTN: The Qt version used in the NixOS Plasma module must be updated
++        # whenever this changes!
+         inherit libsForQt5;
+         inherit lib fetchurl;
+         gconf = gnome2.GConf;
