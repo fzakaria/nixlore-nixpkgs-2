@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prometheus-json-exporter: unstable-2017-10-06 -> 0.2.0
-Date: Fri, 01 Jan 2021 19:56:10 +0000
-Message-ID: <107587.c753374554@nixpkgs.nixlore.dev>
-In-Reply-To: <107587@nixpkgs.nixlore.dev>
-References: <107587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dconf: fix cross compilation
+Date: Fri, 01 Jan 2021 20:09:35 +0000
+Message-ID: <107808.merged.1609531775@nixpkgs.nixlore.dev>
+In-Reply-To: <107808@nixpkgs.nixlore.dev>
+References: <107808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107587#issuecomment-753374554
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107808
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sure, thank you for the ping :)
+Merged into staging as 3050545e41b71b0be996b634b27d3a519f3b8b13.
