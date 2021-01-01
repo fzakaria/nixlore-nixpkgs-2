@@ -1,45 +1,183 @@
-From: "r-k-b" <r-k-b@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdot: fix tests
-Date: Fri, 01 Jan 2021 00:35:38 +0000
-Message-ID: <107872.c753232587@nixpkgs.nixlore.dev>
-In-Reply-To: <107872@nixpkgs.nixlore.dev>
-References: <107872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
+Date: Fri, 01 Jan 2021 00:39:19 +0000
+Message-ID: <108041.c753232984@nixpkgs.nixlore.dev>
+In-Reply-To: <108041@nixpkgs.nixlore.dev>
+References: <108041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107872#issuecomment-753232587
-X-GitHub-Login: r-k-b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#issuecomment-753232984
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've [removed](https://github.com/NixOS/nixpkgs/compare/8a3bf1a5e02250eca5e2b4329f50bdaa62af6cb7..2d091edabce03058078812a9cfb171b94614d122) the `pythonImportsCheck` line as it fails to initialise gtk when that's present. I'm not sure why, as it seems to use the custom `checkPhase`. Is something else trying to run the tests outside `xvfb-run`?
-Should we somehow wrap `python-imports-check-hook.sh` with `xvfb-run`?
-```
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: xdot
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "<string>", line 1, in <lambda>
-  File "/nix/store/m7080pw0ryjk0jhljp55rq1hd2qy8gki-python3-3.8.6/lib/python3.8/importlib/__init__.py", line 127, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-  File "<frozen importlib._bootstrap>", line 1014, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 991, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 975, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 671, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 783, in exec_module
-  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
-  File "/nix/store/62jwz83lpwbm2sqph37fc65ji7r89xn0-python3.8-xdot-1.2/lib/python3.8/site-packages/xdot/__init__.py", line 26, in <module>
-    from . import ui
-  File "/nix/store/62jwz83lpwbm2sqph37fc65ji7r89xn0-python3.8-xdot-1.2/lib/python3.8/site-packages/xdot/ui/__init__.py", line 3, in <module>
-    from .window import DotWidget, DotWindow
-  File "/nix/store/62jwz83lpwbm2sqph37fc65ji7r89xn0-python3.8-xdot-1.2/lib/python3.8/site-packages/xdot/ui/window.py", line 40, in <module>
-    from . import actions
-  File "/nix/store/62jwz83lpwbm2sqph37fc65ji7r89xn0-python3.8-xdot-1.2/lib/python3.8/site-packages/xdot/ui/actions.py", line 66, in <module>
-    class NullAction(DragAction):
-  File "/nix/store/62jwz83lpwbm2sqph37fc65ji7r89xn0-python3.8-xdot-1.2/lib/python3.8/site-packages/xdot/ui/actions.py", line 70, in NullAction
-    _tooltip_window = Gtk.Window(Gtk.WindowType.POPUP)
-  File "/nix/store/8xpk06wi1f0c5907bjmw521snbiaingg-python3.8-pygobject-3.38.0/lib/python3.8/site-packages/gi/overrides/Gtk.py", line 515, in __init__
-    raise RuntimeError(
-RuntimeError: Gtk couldn't be initialized. Use Gtk.init_check() if you want to handle this case.
-```
-If it's not necessary to have `pythonImportsCheck`, this PR is ready for review.
+Result of `nixpkgs-review pr 108041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages marked as broken and skipped:
+
+- ihaskell
+- openshot-qt
+- python37Packages.skein
+- python38Packages.skein
+- python39Packages.skein
+
+  17 packages failed to build:
+
+- cq-editor
+- cura
+- gitAndTools.git-annex-metadata-gui
+- gns3-gui
+- koboredux
+- nagstamon
+- python37Packages.mayavi
+- python37Packages.spyder
+- python37Packages.spyder_3
+- python37Packages.stytra
+- python37Packages.vega
+- python38Packages.mayavi
+- spyder (python38Packages.spyder)
+- python38Packages.spyder_3
+- python38Packages.stytra
+- python38Packages.vega
+- retext
+
+  137 packages built:
+
+- aj-snapshot
+- anki
+- ankisyncd
+- asymptote
+- audiality2
+- backintime (backintime-qt)
+- cadence
+- calibre (calibre-py3)
+- carla
+- convertall
+- curaLulzbot
+- dupeguru
+- electron-cash
+- electrum
+- electrum-ltc
+- faust2jack
+- faust2jaqt
+- ffado (libffado)
+- flent
+- frescobaldi
+- friture
+- giada
+- git-cola (gitAndTools.git-cola)
+- gmic-qt-krita
+- gnuradio
+- gnuradio-unwrapped
+- hplip
+- hplipWithPlugin
+- inkcut
+- inkscape-extensions.inkcut
+- jack1
+- jack2 (jack2Full)
+- jackmix_jack1
+- kcc
+- kmymoney
+- koboredux-free
+- krita
+- krop
+- labelImg
+- leo-editor
+- littlegptracker
+- lsp-plugins
+- ltc-tools
+- luppp
+- maestral-gui
+- manuskript
+- mkchromecast
+- mnemosyne
+- mooSpace
+- multibootusb
+- nanovna-saver
+- onionshare
+- onionshare-gui
+- persepolis
+- picard
+- plover.dev
+- puddletag
+- pulseeffects
+- python37Packages.ansible-kernel
+- python37Packages.binwalk-full
+- python37Packages.enamlx
+- python37Packages.jupyter
+- python37Packages.lightparam
+- python37Packages.poppler-qt5
+- python37Packages.pyqt5
+- python37Packages.pyqt5_with_qtmultimedia
+- python37Packages.pyqt5_with_qtwebkit
+- python37Packages.pyqtgraph
+- python37Packages.pyqtwebengine
+- python37Packages.qimage2ndarray
+- python37Packages.qreactor
+- python37Packages.qscintilla-qt5
+- python37Packages.qtconsole
+- python37Packages.quamash
+- python37Packages.sip5
+- python37Packages.uranium
+- python37Packages.weboob
+- python38Packages.ansible-kernel
+- python38Packages.binwalk-full
+- python38Packages.enamlx
+- python38Packages.jupyter
+- python38Packages.lightparam
+- python38Packages.poppler-qt5
+- python38Packages.pyqt5
+- python38Packages.pyqt5_with_qtmultimedia
+- python38Packages.pyqt5_with_qtwebkit
+- python38Packages.pyqtgraph
+- python38Packages.pyqtwebengine
+- python38Packages.qimage2ndarray
+- python38Packages.qreactor
+- python38Packages.qscintilla-qt5
+- python38Packages.qtconsole
+- python38Packages.quamash
+- python38Packages.sip5
+- python38Packages.uranium
+- python38Packages.weboob
+- python39Packages.binwalk-full
+- python39Packages.enamlx
+- python39Packages.jupyter
+- python39Packages.lightparam
+- python39Packages.poppler-qt5
+- python39Packages.pyqt5
+- python39Packages.pyqt5_with_qtmultimedia
+- python39Packages.pyqt5_with_qtwebkit
+- python39Packages.pyqtgraph
+- python39Packages.pyqtwebengine
+- python39Packages.qimage2ndarray
+- python39Packages.qreactor
+- python39Packages.qscintilla-qt5
+- python39Packages.qtconsole
+- python39Packages.quamash
+- python39Packages.sip5
+- python39Packages.uranium
+- python39Packages.weboob
+- qarte
+- qgis
+- qgis-unwrapped
+- qnotero
+- qpaeq
+- qutebrowser
+- rapid-photo-downloader
+- scudcloud
+- shotcut
+- sonic-pi
+- soundtracker
+- sumorobot-manager
+- tambura
+- tetraproc
+- tortoisehg
+- tribler
+- tuxguitar
+- urh
+- virtscreen
+- vorta
+- webbrowser
+- webcamoid
+- webmacs
