@@ -1,35 +1,57 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.ppx_deriving: 4.5 -> 5.1 and related changes
-Date: Fri, 01 Jan 2021 16:10:30 +0000
-Message-ID: <108137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.ppx_deriving_yojson: 3.5.3 -> 3.6.1
+Date: Fri, 01 Jan 2021 16:10:31 +0000
+Message-ID: <108137.patch.1b0448136b40@nixpkgs.nixlore.dev>
+In-Reply-To: <108137@nixpkgs.nixlore.dev>
+References: <108137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108137/commits/1b0448136b40136c6c664be96e3b140c615c5750
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Resolve #106907.
-
-Update to ppx_deriving 5.1 which supports the dune 2 ppx rewriter stuff properly. Thus we need to use dune 2 for a lot of packages using ppx_deriving. We do *not* update to 5.2, since that requires ppxlib 0.20.0 which is not supported by a large amount of packages that depend on ppx_deriving. This minimizes the problem of multiple interface versions in `$OCAMLPATH` greatly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108137
-base-commit: 8c2215be682e734aedb87ba36a6be06c3179b868
+ .../ppx_deriving_yojson/default.nix             | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+index 9af2c6edb320..a268b84ca7a0 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+@@ -1,25 +1,26 @@
+-{ lib, buildDunePackage, fetchFromGitHub, ppxfind, ounit
+-, ppx_deriving, yojson
++{ lib, buildDunePackage, fetchFromGitHub
++, ounit, ppxlib, ppx_deriving, yojson, result
+ }:
+ 
+ buildDunePackage rec {
+   pname = "ppx_deriving_yojson";
+-  version = "3.5.3";
++  version = "3.6.1";
+ 
+-  minimumOCamlVersion = "4.04";
++  minimumOCamlVersion = "4.05";
++
++  useDune2 = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ocaml-ppx";
+     repo = "ppx_deriving_yojson";
+     rev = "v${version}";
+-    sha256 = "030638gp39mr4hkilrjhd98q4s8gjqxifm6fy6bwqrg74hmrl2y5";
++    sha256 = "1icz5h6p3pfj7my5gi7wxpflrb8c902dqa17f9w424njilnpyrbk";
+   };
+ 
+-  buildInputs = [ ppxfind ounit ];
+-
+-  propagatedBuildInputs = [ ppx_deriving yojson ];
++  propagatedBuildInputs = [ result ppx_deriving yojson ppxlib ];
+ 
+   doCheck = true;
++  checkInputs = [ ounit ];
+ 
+   meta = {
+     description = "A Yojson codec generator for OCaml >= 4.04";
