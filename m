@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] autoconf: 2.69 -> 2.70
-Date: Fri, 01 Jan 2021 09:51:45 +0000
-Message-ID: <106663.c753294839@nixpkgs.nixlore.dev>
-In-Reply-To: <106663@nixpkgs.nixlore.dev>
-References: <106663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Migrate qt515
+Date: Fri, 01 Jan 2021 22:32:43 +0000
+Message-ID: <106742.rc550814536@nixpkgs.nixlore.dev>
+In-Reply-To: <106742.rc550743902@nixpkgs.nixlore.dev>
+References: <106742@nixpkgs.nixlore.dev> <106742.rc550743902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106663#issuecomment-753294839
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742#discussion_r550814536
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In bf46afde6b22942ea605983f66ee23038986ba07 and 136c0d01d25b030c0d103e989de2d5340904dc51 I changed all the overrides to use buildPackages to fix cross-compilation.
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -44,11 +44,11 @@ in stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> -  meta = {
+> -    maintainers = [ stdenv.lib.maintainers.marcweber ];
+> -    platforms = stdenv.lib.platforms.linux;
+> +  meta = with stdenv.lib; {
+
+Oh yes, strange, I dont't remember what happened I remove this commit
