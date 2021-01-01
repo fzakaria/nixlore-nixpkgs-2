@@ -1,20 +1,36 @@
-From: "brano543" <brano543@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Openssl mingw fix
-Date: Fri, 01 Jan 2021 22:27:23 +0000
-Message-ID: <108170.c753395835@nixpkgs.nixlore.dev>
-In-Reply-To: <108170@nixpkgs.nixlore.dev>
-References: <108170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-opendata-transport: init at 0.2.1
+Date: Fri, 01 Jan 2021 22:31:49 +0000
+Message-ID: <108175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-753395835
-X-GitHub-Login: brano543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108175
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hello community,
-> > I see that my fix is breaking this line [https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L395](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix?rgh-link-date=2021-01-01T21%3A49%3A30Z#L395). I am not that advanced in Nix. Could you please help on correcting that part?
-> 
-> You removed openssl from inputs and the function there still calls it with openssl. I think you need to remove openssl there but I am not sure if your PR is correct otherwise.
+###### Motivation for this change
+Python client for interacting with transport.opendata.ch
 
-Thank you for the explanation. I will need to correct the commit so that it can take both coreutils and perl as input parameters while still using buildPackages for mingw build.
+https://github.com/home-assistant-ecosystem/python-opendata-transport
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108175
+base-commit: 7cd1e0bdd13884865bed01dc15b0220a6d8baa2a
