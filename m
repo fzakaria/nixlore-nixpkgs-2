@@ -1,33 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.csexp: use Dune 2
-Date: Fri, 01 Jan 2021 15:09:25 +0000
-Message-ID: <108133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.csexp: use Dune 2
+Date: Fri, 01 Jan 2021 15:09:26 +0000
+Message-ID: <108133.patch.d0d05882d5d1@nixpkgs.nixlore.dev>
+In-Reply-To: <108133@nixpkgs.nixlore.dev>
+References: <108133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108133/commits/d0d05882d5d1b33a7f25eeb997db8980d5daffdd
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Prepare for OCaml 4.12.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108133
-base-commit: 0587d518db1b4c88eab4c09c902317a4dd9b2a7f
+ pkgs/development/ocaml-modules/csexp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+index 0ca094382228..26c064d6ff51 100644
+--- a/pkgs/development/ocaml-modules/csexp/default.nix
++++ b/pkgs/development/ocaml-modules/csexp/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage rec {
+   pname = "csexp";
+   version = "1.3.2";
+ 
++  useDune2 = true;
++
+   minimumOCamlVersion = "4.02.3";
+ 
+   src = fetchurl {
