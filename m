@@ -1,66 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
-Date: Fri, 01 Jan 2021 22:40:39 +0000
-Message-ID: <108164.c753399182@nixpkgs.nixlore.dev>
-In-Reply-To: <108164@nixpkgs.nixlore.dev>
-References: <108164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba4: Properly use Python 3 and fix PYTHONPATH
+Date: Fri, 01 Jan 2021 22:48:42 +0000
+Message-ID: <108177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#issuecomment-753399182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108177
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Some tools (especially AD tools) don't work without dnspython and tdb.
+This change adds them to $PYTHONPATH.
 
-Result of `nixpkgs-review pr 108164` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Also this PR fixes the ugly Python 3 override.
 
-  1 package failed to build and are new build failure:
+To test this, it's not enough to just build the package, but you should
+rather try a tool (like samba_dnsupdate) which is built on Python. If it
+does not return an ImportError, this change worked.
 
-- solanum
-```
-----------------------------------------------------------------------
-make[3]: Leaving directory '/build/source/extensions'
-make[2]: Leaving directory '/build/source/extensions'
-Making install in help
-make[2]: Entering directory '/build/source/help'
-building index files
-/nix/store/4l7wsi6h6283194r6fqy1731qxlagq62-bash-4.4-p23/bin/bash: line 4: column: command not found
-/nix/store/4l7wsi6h6283194r6fqy1731qxlagq62-bash-4.4-p23/bin/bash: line 4: column: command not found
-tr: write error: Broken pipe
-ircd: setting up help directory structure
-make[2]: Leaving directory '/build/source/help'
-Making install in doc
-make[2]: Entering directory '/build/source/doc'
-mkdir -p /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/etc
-ircd: installing example config files (ircd.conf.example reference.conf)
-ircd: installing motd file (ircd.motd)
-make[2]: Leaving directory '/build/source/doc'
-make[2]: Entering directory '/build/source'
-make[3]: Entering directory '/build/source'
-make  install-exec-hook
-make[4]: Entering directory '/build/source'
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/*.la
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/solanum/modules/*.la
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/solanum/modules/autoload/*.la
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/solanum/modules/extensions/*.la
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/*.dll.a
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/solanum/modules/*.dll.a
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/solanum/modules/autoload/*.dll.a
-rm -f /nix/store/ypmpcc53xxld1izhkxfichj6bcc2ppmw-solanum-unstable-2020-12-14/lib/solanum/modules/extensions/*.dll.a
-make[4]: Leaving directory '/build/source'
-make  install-data-hook
-make[4]: Entering directory '/build/source'
-test -d /var/lib/solanum/log/solanum || mkdir -p /var/lib/solanum/log/solanum
-mkdir: cannot create directory '/var': Permission denied
-make[4]: *** [Makefile:921: install-data-hook] Error 1
-make[4]: Leaving directory '/build/source'
-make[3]: *** [Makefile:834: install-data-am] Error 2
-make[3]: Leaving directory '/build/source'
-make[2]: *** [Makefile:785: install-am] Error 2
-make[2]: Leaving directory '/build/source'
-make[1]: *** [Makefile:475: install-recursive] Error 1
-make[1]: Leaving directory '/build/source'
-make: *** [Makefile:778: install] Error 2
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108177
+base-commit: 7cd1e0bdd13884865bed01dc15b0220a6d8baa2a
