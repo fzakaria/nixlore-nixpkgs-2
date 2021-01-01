@@ -1,15 +1,25 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn2nix: Handle codeload.github.com tarballs
-Date: Fri, 01 Jan 2021 11:37:02 +0000
-Message-ID: <107979.c753305849@nixpkgs.nixlore.dev>
-In-Reply-To: <107979@nixpkgs.nixlore.dev>
-References: <107979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] printrun: unstable-2015-03-10 -> 1.6.0
+Date: Fri, 01 Jan 2021 12:19:06 +0000
+Message-ID: <107986.r560584886@nixpkgs.nixlore.dev>
+In-Reply-To: <107986@nixpkgs.nixlore.dev>
+References: <107986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107979#issuecomment-753305849
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107986#pullrequestreview-560584886
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the reason it's inside nixpkgs is, because for the mkYarnPackage/mkYarnPlatform etc. functions. If we would want to use them in nixpkgs they need to be part of the repo. So I would vote to change the nix-community repo to read only and merge the remaining additions inside nixpkgs.
+Changes requested.
+
+You have not changed the commit message, only the title of this pull request on GitHub
+
+What you want to run is
+
+`git commit -a --amend` + edit the commit message
+
+and then
+
+`git push --force`
