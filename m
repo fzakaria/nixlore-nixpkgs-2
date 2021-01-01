@@ -1,32 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
-Date: Fri, 01 Jan 2021 21:48:26 +0000
-Message-ID: <108164.rc550810725@nixpkgs.nixlore.dev>
-In-Reply-To: <108164.rc550809697@nixpkgs.nixlore.dev>
-References: <108164@nixpkgs.nixlore.dev> <108164.rc550809697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dnachisel: init at 3.2.5
+Date: Fri, 01 Jan 2021 21:49:25 +0000
+Message-ID: <108153.c753389306@nixpkgs.nixlore.dev>
+In-Reply-To: <108153@nixpkgs.nixlore.dev>
+References: <108153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#discussion_r550810725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108153#issuecomment-753389306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    owner = "solanum-ircd";
-> +    repo = pname;
-> +    rev = "551e5a146eab4948ce4a57d87a7f671f2d7cc02d";
-> +    sha256 = "14cd2cb04w6nwck7q49jw5zvifkzhkmblwhjfskc2nxcdb5x3l96";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace include/defaults.h --replace 'PKGLOCALSTATEDIR "' '"/var/lib/solanum'
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-As soon as I set `--localstatedir=/var/lib/solanum` it want's to `mkdir` that.
+Result of `nixpkgs-review pr 108153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-test -d /var/lib/solanum/log/solanum || mkdir -p /var/lib/solanum/log/solanum
-mkdir: cannot create directory '/var': Permission denied
-```
+9 packages built:
+
+- python37Packages.dnachisel
+- python37Packages.flametree
+- python37Packages.python-codon-tables
+- python38Packages.dnachisel
+- python38Packages.flametree
+- python38Packages.python-codon-tables
+- python39Packages.dnachisel
+- python39Packages.flametree
+- python39Packages.python-codon-tables
