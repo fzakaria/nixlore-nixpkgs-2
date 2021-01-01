@@ -1,37 +1,34 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/shiori: fix SystemCallFilter after libseccomp update
-Date: Fri, 01 Jan 2021 20:04:15 +0000
-Message-ID: <108160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/shiori: fix SystemCallFilter after libseccomp update
+Date: Fri, 01 Jan 2021 20:04:16 +0000
+Message-ID: <108160.patch.aab78f0e8a73@nixpkgs.nixlore.dev>
+In-Reply-To: <108160@nixpkgs.nixlore.dev>
+References: <108160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108160/commits/aab78f0e8a730e5ca7393e6720975bd4f1b0d904
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #108146.
-
-@aswan89 can you confirm that it works for you?
-
-###### Motivation for this change
-
-The shiori module is currently broken on master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixes #108146
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108160
-base-commit: 42cab08a5034d00fa11d755ac752c45185d76df5
+ nixos/modules/services/web-apps/shiori.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/shiori.nix b/nixos/modules/services/web-apps/shiori.nix
+index 9083ddfa2206..8f96dd9b5dd7 100644
+--- a/nixos/modules/services/web-apps/shiori.nix
++++ b/nixos/modules/services/web-apps/shiori.nix
+@@ -87,8 +87,8 @@ in {
+         SystemCallFilter = [
+           "@system-service"
+ 
+-          "~@chown" "~@cpu-emulation" "~@debug" "~@ipc" "~@keyring" "~@memlock"
+-          "~@module" "~@obsolete" "~@privileged" "~@process" "~@raw-io"
++          "~@chown" "~@cpu-emulation" "~@debug" "~@keyring" "~@memlock"
++          "~@module" "~@obsolete" "~@privileged" "~@raw-io"
+           "~@resources" "~@setuid"
+         ];
+       };
