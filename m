@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freenukum: init at 0.3.5
-Date: Fri, 01 Jan 2021 01:22:23 +0000
-Message-ID: <106674.rc550715768@nixpkgs.nixlore.dev>
-In-Reply-To: <106674.patch.ac47ac9cb72b@nixpkgs.nixlore.dev>
-References: <106674@nixpkgs.nixlore.dev> <106674.patch.ac47ac9cb72b@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 01:22:25 +0000
+Message-ID: <106674.r560564533@nixpkgs.nixlore.dev>
+In-Reply-To: <106674@nixpkgs.nixlore.dev>
+References: <106674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106674#discussion_r550715768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106674#pullrequestreview-560564533
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/freenukum/default.nix b/pkgs/games/freenukum/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +      $out/share/fonts/truetype/dejavu/DejaVuSans.ttf
-> +    mkdir -p $out/share/doc/freenukum
-> +    install -Dm644 README.md CHANGELOG.md COPYING $out/share/doc/freenukum/
-> +    installManPage doc/freenukum.6
-> +    install -Dm644 "${desktopItem}/share/applications/"* -t $out/share/applications/
-> +  '';
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = with stdenv.lib; {
-```
+Changes requested.
