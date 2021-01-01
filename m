@@ -1,30 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Migrate qt515
-Date: Fri, 01 Jan 2021 07:59:32 +0000
-Message-ID: <106742.rc550743801@nixpkgs.nixlore.dev>
-In-Reply-To: <106742.patch.16ec307c2177@nixpkgs.nixlore.dev>
-References: <106742@nixpkgs.nixlore.dev> <106742.patch.16ec307c2177@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 08:01:39 +0000
+Message-ID: <106742.rc550743902@nixpkgs.nixlore.dev>
+In-Reply-To: <106742.r560576008@nixpkgs.nixlore.dev>
+References: <106742@nixpkgs.nixlore.dev> <106742.r560576008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742#discussion_r550743801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742#discussion_r550743902
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-> @@ -1,22 +1,24 @@
-> -{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, vala, python2, curl, libevent, glib, libsearpc, sqlite, intltool, fuse, ccnet, libuuid }:
-> +{ stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -44,11 +44,11 @@ in stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> -  meta = {
+> -    maintainers = [ stdenv.lib.maintainers.marcweber ];
+> -    platforms = stdenv.lib.platforms.linux;
+> +  meta = with stdenv.lib; {
 
-If this is already edited, how about:
+How does this changes for scribus have anything to do with qt515? Seems they are already using qt515:
 
-1. Use `pkg-config` (not the deprecated alias `pkgconfig`)
-2. Split them each line to:
+https://github.com/NixOS/nixpkgs/blob/f0faa10d8a29c16dfbbecd76f2d974915cd9728c/pkgs/top-level/all-packages.nix#L24033-L24037
 
-```
-{ stdenv
-, fetchFromGitHub
-, which
-...
-}:
+Probably a merge conflict resolution issue.
