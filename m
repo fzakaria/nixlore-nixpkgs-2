@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
-Date: Fri, 01 Jan 2021 21:32:59 +0000
-Message-ID: <108164.rc550809369@nixpkgs.nixlore.dev>
-In-Reply-To: <108164.patch.6a2c5d1945f4@nixpkgs.nixlore.dev>
-References: <108164@nixpkgs.nixlore.dev> <108164.patch.6a2c5d1945f4@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 21:34:48 +0000
+Message-ID: <108164.rc550809528@nixpkgs.nixlore.dev>
+In-Reply-To: <108164.rc550809369@nixpkgs.nixlore.dev>
+References: <108164@nixpkgs.nixlore.dev> <108164.rc550809369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#discussion_r550809369
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#discussion_r550809528
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 
-I think this `rec` here is superfluous?
+Started referencing `pname` in `src` and we will probably reference `version` once things stabilize as well.
