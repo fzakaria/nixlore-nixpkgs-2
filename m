@@ -1,27 +1,23 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
-Date: Fri, 01 Jan 2021 21:55:46 +0000
-Message-ID: <108164.rc550811309@nixpkgs.nixlore.dev>
-In-Reply-To: <108164.patch.6a2c5d1945f4@nixpkgs.nixlore.dev>
-References: <108164@nixpkgs.nixlore.dev> <108164.patch.6a2c5d1945f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhomematic: 0.1.70 -> 0.1.71
+Date: Fri, 01 Jan 2021 21:56:56 +0000
+Message-ID: <108161.c753390160@nixpkgs.nixlore.dev>
+In-Reply-To: <108161@nixpkgs.nixlore.dev>
+References: <108161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#discussion_r550811309
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108161#issuecomment-753390160
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  buildInputs = [
-> +    openssl
-> +    sqlite
-> +  ];
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    make check
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-`doCheck` should be sufficient as the default checkPhase already tries both `make test` and `make check`.
+Result of `nixpkgs-review pr 108161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pyhomematic
+- python38Packages.pyhomematic
+- python39Packages.pyhomematic
