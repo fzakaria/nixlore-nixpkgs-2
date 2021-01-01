@@ -1,20 +1,17 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
-Date: Fri, 01 Jan 2021 18:24:56 +0000
-Message-ID: <107845.rc550792948@nixpkgs.nixlore.dev>
-In-Reply-To: <107845.rc550729526@nixpkgs.nixlore.dev>
-References: <107845@nixpkgs.nixlore.dev> <107845.rc550729526@nixpkgs.nixlore.dev>
+Subject: Re: We should make all .desktop files executable
+Date: Fri, 01 Jan 2021 18:37:38 +0000
+Message-ID: <107826.c753362370@nixpkgs.nixlore.dev>
+In-Reply-To: <107826@nixpkgs.nixlore.dev>
+References: <107826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#discussion_r550792948
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107826#issuecomment-753362370
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openbabel/default.nix b/pkgs/development/libraries/openbabel/default.nix
-> @@ -1,34 +1,63 @@
-> -{stdenv, fetchurl, fetchpatch, cmake, zlib, libxml2, eigen, python, cairo, pcre, pkgconfig }:
-> +{stdenv, fetchurl, fetchpatch, cmake, zlib, libxml2, eigen, python, cairo, pcre, pkg-config, swig, rapidjson }:
+For the sake of completeness, [this StackeExchange post](https://unix.stackexchange.com/a/373246/48774) also makes a few good points regarding this topic, where I believe the most significant one is:
 
-ah good catch. The old version had a patch hosted on github which doesn't seem relevant anymore
+If a `*.desktop` file would be executable, it would have to be either a supported binary format like ELF or supply a shebang like `#!/usr/bin/env xdg-open`…
