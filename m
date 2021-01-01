@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove Qt 5.14
-Date: Fri, 01 Jan 2021 18:43:46 +0000
-Message-ID: <108129.c753364394@nixpkgs.nixlore.dev>
-In-Reply-To: <108129@nixpkgs.nixlore.dev>
-References: <108129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldapdomaindump: init at 0.9.3
+Date: Fri, 01 Jan 2021 18:49:22 +0000
+Message-ID: <108135.rc550795203@nixpkgs.nixlore.dev>
+In-Reply-To: <108135.patch.a23645d29b29@nixpkgs.nixlore.dev>
+References: <108135@nixpkgs.nixlore.dev> <108135.patch.a23645d29b29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108129#issuecomment-753364394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108135#discussion_r550795203
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can't be removed yet because it would break a lot of programs on darwin cause we can't use 5.15 there because we need to update the apple sdk.
+> diff --git a/pkgs/tools/security/ldapdomaindump/default.nix b/pkgs/tools/security/ldapdomaindump/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +buildPythonApplication rec {
+> +  pname = "ldapdomaindump";
+> +  version = "0.9.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname;
+> +    inherit version;
+
+```suggestion
+    inherit pname version;
+```
