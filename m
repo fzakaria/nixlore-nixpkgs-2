@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cakelisp: init at 0.1.0
-Date: Fri, 01 Jan 2021 04:50:35 +0000
-Message-ID: <107439.c753254521@nixpkgs.nixlore.dev>
-In-Reply-To: <107439@nixpkgs.nixlore.dev>
-References: <107439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrcodegen: init at 1.6.0
+Date: Fri, 01 Jan 2021 11:32:41 +0000
+Message-ID: <107199.merged.1609500761@nixpkgs.nixlore.dev>
+In-Reply-To: <107199@nixpkgs.nixlore.dev>
+References: <107199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439#issuecomment-753254521
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107199
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sbond75 please update the version to v0.1.0 (and refresh the sha256) https://github.com/makuto/cakelisp/releases
+Merged into master as 88439304c6311c145beca2f0fe740fcf546392e2.
