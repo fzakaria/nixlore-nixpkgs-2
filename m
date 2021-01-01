@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-git: 20180602 -> 20200303
-Date: Fri, 01 Jan 2021 20:21:07 +0000
-Message-ID: <108150.c753377222@nixpkgs.nixlore.dev>
-In-Reply-To: <108150@nixpkgs.nixlore.dev>
-References: <108150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: updates from nix-community/yarn2nix
+Date: Fri, 01 Jan 2021 20:24:43 +0000
+Message-ID: <108138.c753377801@nixpkgs.nixlore.dev>
+In-Reply-To: <108138@nixpkgs.nixlore.dev>
+References: <108138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108150#issuecomment-753377222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108138#issuecomment-753377801
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108150` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dwm-git
+The second commit is not prefetched with yarn2nix.
