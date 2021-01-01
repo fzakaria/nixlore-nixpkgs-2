@@ -1,26 +1,32 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentabletdriver: misc improvements to package/module
-Date: Fri, 01 Jan 2021 21:20:46 +0000
-Message-ID: <108131.rc550808290@nixpkgs.nixlore.dev>
-In-Reply-To: <108131.patch.0a1493646698@nixpkgs.nixlore.dev>
-References: <108131@nixpkgs.nixlore.dev> <108131.patch.0a1493646698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Openssl mingw fix
+Date: Fri, 01 Jan 2021 21:28:23 +0000
+Message-ID: <108170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108131#discussion_r550808290
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170
+X-GitHub-Login: brano543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/opentabletdriver/default.nix b/pkgs/tools/X11/opentabletdriver/default.nix
-> @@ -119,24 +116,23 @@ stdenv.mkDerivation rec {
->          --set DOTNET_ROOT "${dotnet-netcore}" \
->          --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDeps}"
->  
-> -    mkdir -p $out/share/{applications,pixmaps}
-> -
-> -    cp -r $src/OpenTabletDriver.UX/Assets/* $out/share/pixmaps
-> +    mkdir -p $out/lib/OpenTabletDriver
-> +    cp -rv ./OpenTabletDriver/Configurations $out/lib/OpenTabletDriver
+###### Motivation for this change
+Corrected cross-compilation to Windows for OpenSSL 1.1.
 
-`install` doesn't support recursive directory copy.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108170
+base-commit: 61fd1e15953be7059f1bf7a4a15ebfd684bf2cf0
