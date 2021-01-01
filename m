@@ -1,17 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Fri, 01 Jan 2021 21:48:34 +0000
-Message-ID: <95797.r560607329@nixpkgs.nixlore.dev>
-In-Reply-To: <95797@nixpkgs.nixlore.dev>
-References: <95797@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 21:49:23 +0000
+Message-ID: <95797.rc550810847@nixpkgs.nixlore.dev>
+In-Reply-To: <95797.patch.983f28360067@nixpkgs.nixlore.dev>
+References: <95797@nixpkgs.nixlore.dev> <95797.patch.983f28360067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#pullrequestreview-560607329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r550810847
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +      games. AHX was designed to create a very SID-like sound on the Amiga.
+> +
+> +      HivelyTracker can import and export modules and instruments in the AHX
+> +      format, but it also improves on AHX in several ways and therefore has
+> +      its own instrument and module formats.
+> +    '';
+> +    license = licenses.bsd3;
+> +    platforms = platforms.all;
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Seems like this is Linux only? So I would use `platforms.linux`.
