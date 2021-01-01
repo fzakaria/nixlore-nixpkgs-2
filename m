@@ -1,36 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opensensemap-api: init at 0.1.5
-Date: Fri, 01 Jan 2021 21:42:08 +0000
-Message-ID: <108171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opensensemap-api: init at 0.1.5
+Date: Fri, 01 Jan 2021 21:42:09 +0000
+Message-ID: <108171.patch.8f48d8850620@nixpkgs.nixlore.dev>
+In-Reply-To: <108171@nixpkgs.nixlore.dev>
+References: <108171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108171/commits/8f48d8850620f0505e336f0ea7eb813039ffee18
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for interacting with the openSenseMap API.
-
-https://github.com/home-assistant-ecosystem/python-opensensemap-api
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108171
-base-commit: f0e774407c3ce6ac41d79a5a564a9265b6efc600
+ .../opensensemap-api/default.nix              | 37 +++++++++++++++++++
+ .../home-assistant/component-packages.nix     |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/opensensemap-api/default.nix
+
+diff --git a/pkgs/development/python-modules/opensensemap-api/default.nix b/pkgs/development/python-modules/opensensemap-api/default.nix
+new file mode 100644
+index 000000000000..d9f4cb6b1add
+--- /dev/null
++++ b/pkgs/development/python-modules/opensensemap-api/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++, async-timeout
++}:
++
++buildPythonPackage rec {
++  pname = "opensensemap-api";
++  version = "0.1.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1f3iqwl8ynvrkdd961v2hjsbldwbr217pv5pay2m5f0m974bhblx";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++  ];
++
++  # no tests are present
++  doCheck = false;
++
++  pythonImportsCheck = [ "opensensemap_api" ];
++
++  meta = with lib; {
++    description = "OpenSenseMap API Python client";
++    longDescription = ''
++      Python Client for interacting with the openSenseMap API. All
++      available information from the sensor can be retrieved.
++    '';
++    homepage = "https://github.com/home-assistant-ecosystem/python-opensensemap-api";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 93595c5729f1..8f35ffe5c160 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -586,7 +586,7 @@
+     "opengarage" = ps: with ps; [ ]; # missing inputs: open-garage
+     "openhardwaremonitor" = ps: with ps; [ ];
+     "openhome" = ps: with ps; [ ]; # missing inputs: openhomedevice
+-    "opensensemap" = ps: with ps; [ ]; # missing inputs: opensensemap-api
++    "opensensemap" = ps: with ps; [ opensensemap-api ];
+     "opensky" = ps: with ps; [ ];
+     "opentherm_gw" = ps: with ps; [ ]; # missing inputs: pyotgw
+     "openuv" = ps: with ps; [ ]; # missing inputs: pyopenuv
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57458230bb11..fd9f96836563 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4359,6 +4359,8 @@ in {
+ 
+   openrouteservice = callPackage ../development/python-modules/openrouteservice/default.nix { };
+ 
++  opensensemap-api = callPackage ../development/python-modules/opensensemap-api { };
++
+   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
+ 
+   opentracing = callPackage ../development/python-modules/opentracing { };
