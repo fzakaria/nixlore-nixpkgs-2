@@ -1,27 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: fix remote_{read,write} options
-Date: Fri, 01 Jan 2021 13:59:01 +0000
-Message-ID: <108067.rc550771171@nixpkgs.nixlore.dev>
-In-Reply-To: <108067.patch.06414886f19c@nixpkgs.nixlore.dev>
-References: <108067@nixpkgs.nixlore.dev> <108067.patch.06414886f19c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: add update.sh script
+Date: Fri, 01 Jan 2021 14:02:55 +0000
+Message-ID: <108080.c753320888@nixpkgs.nixlore.dev>
+In-Reply-To: <108080@nixpkgs.nixlore.dev>
+References: <108080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108067#discussion_r550771171
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108080#issuecomment-753320888
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-> @@ -212,6 +207,32 @@ let
-> [...]
-> +        min_backoff = mkDefOpt types.str "30ms" ''
-> +          Initial retry delay. Gets doubled for every retry.
-> +        '';
-> +        max_backoff = mkDefOpt types.str "100ms" ''
-> +          Maximum retry delay.
-> +        '';
-> +      };
->        metadata_config = {
-
-Same question regarding the default value of `metadata_config` as for `queue_config` above.
+Fix the commit text, since now you're not adding a `update.sh` script.
