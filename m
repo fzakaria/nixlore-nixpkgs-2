@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ft2-clone: 1.41_fix -> 1.42, fix darwin
-Date: Fri, 01 Jan 2021 22:09:47 +0000
-Message-ID: <108167.c753392420@nixpkgs.nixlore.dev>
-In-Reply-To: <108167@nixpkgs.nixlore.dev>
-References: <108167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] thunderbird: Add gpg/gpgme dependencies to fix smartcard usage
+Date: Fri, 01 Jan 2021 22:13:06 +0000
+Message-ID: <108157.r560608261@nixpkgs.nixlore.dev>
+In-Reply-To: <108157@nixpkgs.nixlore.dev>
+References: <108157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108167#issuecomment-753392420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108157#pullrequestreview-560608261
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 108167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- ft2-clone
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
