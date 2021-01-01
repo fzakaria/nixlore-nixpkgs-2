@@ -1,60 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cadvisor: 0.36.0 -> 0.37.0
-Date: Fri, 01 Jan 2021 17:50:42 +0000
-Message-ID: <108148.patch.a0c61e1fe97e@nixpkgs.nixlore.dev>
-In-Reply-To: <108148@nixpkgs.nixlore.dev>
-References: <108148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.volkszaehler: init at 0.2.0
+Date: Fri, 01 Jan 2021 17:53:14 +0000
+Message-ID: <108149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108148/commits/a0c61e1fe97ebee0e7102514e7536f6d8b0f5e0f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108149
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/cadvisor/default.nix | 21 ++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Python Wrapper for interacting with the Volkszahler API
 
-diff --git a/pkgs/servers/monitoring/cadvisor/default.nix b/pkgs/servers/monitoring/cadvisor/default.nix
-index 426dd2ad2a23..3a9789ccf169 100644
---- a/pkgs/servers/monitoring/cadvisor/default.nix
-+++ b/pkgs/servers/monitoring/cadvisor/default.nix
-@@ -1,22 +1,31 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "cadvisor";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "cadvisor";
-     rev = "v${version}";
--    sha256 = "12hk2l82i7hawzbvj6imcfwn6v8pcfv0dbjfn259yi4b0jrlx6l8";
-+    sha256 = "15njzwvsl7jc2hgxlpsksmn7md3bqpavzaskfdlmzxnxp3biw3cj";
-   };
- 
--  goPackagePath = "github.com/google/cadvisor";
-+  modRoot = "./cmd";
- 
--  subPackages = [ "." ];
-+  vendorSha256 = "1vbydwj3xrz2gimwfasiqiwzsdiplaq7imildzr4wspkk64dprf4";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X github.com/google/cadvisor/version.Version=${version}" ];
- 
-+  postInstall = ''
-+    mv $out/bin/{cmd,cadvisor}
-+    rm $out/bin/example
-+  '';
-+
-+  preCheck = ''
-+    rm internal/container/mesos/handler_test.go
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Analyzes resource usage and performance characteristics of running docker containers";
-     homepage = "https://github.com/google/cadvisor";
+https://github.com/home-assistant-ecosystem/python-volkszaehler
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108149
+base-commit: 5c631ae0a725b0fffb01633e9812b75c863d8b1f
