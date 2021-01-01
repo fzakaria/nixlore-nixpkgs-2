@@ -1,15 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Fri, 01 Jan 2021 18:08:28 +0000
-Message-ID: <108063.r560598358@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swego: init at 0.7
+Date: Fri, 01 Jan 2021 18:15:27 +0000
+Message-ID: <108106.c753359827@nixpkgs.nixlore.dev>
+In-Reply-To: <108106@nixpkgs.nixlore.dev>
+References: <108106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#pullrequestreview-560598358
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108106#issuecomment-753359827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Some of the edits here should be removed and it should be rebased on top of #108147~~
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- swego
