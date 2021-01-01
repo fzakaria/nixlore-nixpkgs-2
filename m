@@ -1,15 +1,15 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
-Date: Fri, 01 Jan 2021 19:44:39 +0000
-Message-ID: <107845.c753373185@nixpkgs.nixlore.dev>
-In-Reply-To: <107845@nixpkgs.nixlore.dev>
-References: <107845@nixpkgs.nixlore.dev>
+Subject: Re: prometheus-json-exporter: unstable-2017-10-06 -> 0.2.0
+Date: Fri, 01 Jan 2021 19:47:40 +0000
+Message-ID: <107587.c753373494@nixpkgs.nixlore.dev>
+In-Reply-To: <107587@nixpkgs.nixlore.dev>
+References: <107587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#issuecomment-753373185
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107587#issuecomment-753373494
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All second round of changes have been made! I'll rebase once there are no further suggestions
+@WilliButz could you please update this package?
