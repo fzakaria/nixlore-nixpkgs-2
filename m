@@ -1,57 +1,34 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] unbound: optionally support DNS-over-HTTPS
-Date: Fri, 01 Jan 2021 18:00:22 +0000
-Message-ID: <108151.patch.e66cdee908cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] unbound-full: init
+Date: Fri, 01 Jan 2021 18:00:23 +0000
+Message-ID: <108151.patch.2e503a404479@nixpkgs.nixlore.dev>
 In-Reply-To: <108151@nixpkgs.nixlore.dev>
 References: <108151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108151/commits/e66cdee908cdbedc48ea9042ee759b47a0451267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108151/commits/2e503a404479cb73f49dda1a8a6e1018d14085b3
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unbound can be used as a DNS-over-HTTPS (DoH) server.
-
-This is a blog post introducing the feature:
-
-https://www.nlnetlabs.nl/news/2020/Oct/08/unbound-1.12.0-released/
 ---
- pkgs/tools/networking/unbound/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 24b17af3d3e9..232e049e456a 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -18,6 +18,9 @@
-   #
- , withSystemd ? false
- , systemd ? null
-+  # optionally support DNS-over-HTTPS as a server
-+, withDoH ? false
-+, libnghttp2
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86cefd9f946f..b868cb95ad56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8915,6 +8915,11 @@ in
+     withSystemd = true;
+   };
  
- stdenv.mkDerivation rec {
-@@ -31,7 +34,9 @@ stdenv.mkDerivation rec {
++  unbound-full = unbound.override {
++    withSystemd = true;
++    withDoH = true;
++  };
++
+   unicorn = callPackage ../development/libraries/unicorn { };
  
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
- 
--  buildInputs = [ openssl nettle expat libevent ] ++ lib.optionals withSystemd [ pkg-config systemd ];
-+  buildInputs = [ openssl nettle expat libevent ]
-+    ++ lib.optionals withSystemd [ pkg-config systemd ]
-+    ++ lib.optionals withDoH [ libnghttp2 ];
- 
-   configureFlags = [
-     "--with-ssl=${openssl.dev}"
-@@ -47,6 +52,8 @@ stdenv.mkDerivation rec {
-     "--disable-flto"
-   ] ++ lib.optionals withSystemd [
-     "--enable-systemd"
-+  ] ++ lib.optionals withDoH [
-+    "--with-libnghttp2=${libnghttp2.dev}"
-   ];
- 
-   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+   units = callPackage ../tools/misc/units {
