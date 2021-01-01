@@ -1,13 +1,13 @@
-From: "aadibajpai" <aadibajpai@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: remove trailing whitespace
-Date: Fri, 01 Jan 2021 12:59:50 +0000
-Message-ID: <108118.rc550766543@nixpkgs.nixlore.dev>
-In-Reply-To: <108118@nixpkgs.nixlore.dev>
-References: <108118@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 13:00:55 +0000
+Message-ID: <108118.rc550766574@nixpkgs.nixlore.dev>
+In-Reply-To: <108118.rc550766543@nixpkgs.nixlore.dev>
+References: <108118@nixpkgs.nixlore.dev> <108118.rc550766543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108118#discussion_r550766543
-X-GitHub-Login: aadibajpai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108118#discussion_r550766574
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      client_ipv4_table = """
 > -    192.168.1.2 dev vrf1 proto static metric 100
 
-these are intentional, see line 162
+Thanks! Resolved.
