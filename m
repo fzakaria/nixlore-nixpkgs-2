@@ -1,96 +1,35 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.ppx_deriving: 4.5 -> 5.1 and related changes
-Date: Fri, 01 Jan 2021 16:45:19 +0000
-Message-ID: <108137.c753342528@nixpkgs.nixlore.dev>
-In-Reply-To: <108137@nixpkgs.nixlore.dev>
-References: <108137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.jingoo: 1.4.1 -> 1.4.2
+Date: Fri, 01 Jan 2021 16:55:01 +0000
+Message-ID: <108140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108137#issuecomment-753342528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108140
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know why `nixpkgs-review` thinks `arp`, `mirage-nat`, `mirage-vnetif` and `tcpip` are broken.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 108137` [1](https://github.com/Mic92/nixpkgs-review)
+<https://github.com/tategakibunko/jingoo/releases/tag/v1.4.2>
 
-  4 packages marked as broken and skipped:
+###### Things done
 
-- ocamlPackages.arp
-- ocamlPackages.mirage-nat
-- ocamlPackages.mirage-vnetif
-- ocamlPackages.tcpip
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  69 packages built:
+cc @ericbmerritt
 
-- beluga
-- coqPackages.coq-elpi
-- coqPackages.hierarchy-builder
-- dune-release
-- flow
-- fstar
-- jackline
-- libbap
-- liquidsoap
-- ocamlPackages.bisect_ppx
-- ocamlPackages.bitstring
-- ocamlPackages.cohttp-lwt-unix
-- ocamlPackages.conduit-lwt-unix
-- ocamlPackages.curly
-- ocamlPackages.dns-certify
-- ocamlPackages.dns-cli
-- ocamlPackages.eliom
-- ocamlPackages.elpi
-- ocamlPackages.ethernet
-- ocamlPackages.fiat-p256
-- ocamlPackages.git
-- ocamlPackages.git-http
-- ocamlPackages.git-unix
-- ocamlPackages.graphql-cohttp
-- ocamlPackages.graphql_ppx
-- ocamlPackages.hacl_x25519
-- ocamlPackages.iri
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-http
-- ocamlPackages.irmin-unix
-- ocamlPackages.jingoo
-- ocamlPackages.jwto
-- ocamlPackages.lwt_ppx
-- ocamlPackages.mirage-logs
-- ocamlPackages.mirage-profile
-- ocamlPackages.nocrypto
-- ocamlPackages.ocaml-monadic
-- ocamlPackages.ocsigen-start
-- ocamlPackages.ocsigen-toolkit
-- ocamlPackages.ocsigen_server
-- ocamlPackages.opium
-- ocamlPackages.pcap-format
-- ocamlPackages.pgocaml
-- ocamlPackages.pgocaml_ppx
-- ocamlPackages.phylogenetics
-- ocamlPackages.piqi
-- ocamlPackages.piqi-ocaml
-- ocamlPackages.ppx_blob
-- ocamlPackages.ppx_cstruct
-- ocamlPackages.ppx_deriving
-- ocamlPackages.ppx_deriving-4-5
-- ocamlPackages.ppx_deriving_rpc
-- ocamlPackages.ppx_deriving_yojson
-- ocamlPackages.ppx_import
-- ocamlPackages.ppx_tools_versioned
-- ocamlPackages.prof_spacetime
-- ocamlPackages.reason
-- ocamlPackages.rpclib-lwt
-- ocamlPackages.sedlex
-- ocamlPackages.sedlex_2
-- ocamlPackages.tls
-- ocamlPackages.visitors
-- ocamlPackages.xtmpl
-- python37Packages.bap
-- python38Packages.bap
-- python39Packages.bap
-- satysfi
-- stog
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108140
+base-commit: 89259458bfb6dc28807ee9d5811bbe6520aa1e53
