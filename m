@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: add vim_darwin package for macOS
-Date: Fri, 01 Jan 2021 18:22:06 +0000
-Message-ID: <108109.c753360589@nixpkgs.nixlore.dev>
-In-Reply-To: <108109@nixpkgs.nixlore.dev>
-References: <108109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 20.3.1 -> 20.3.2
+Date: Fri, 01 Jan 2021 18:22:08 +0000
+Message-ID: <108152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108109#issuecomment-753360589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108152
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108109` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This also applies the macOS patch unconditionally to avoid breakages in
+the future.
 
-  1 package built:
+###### Motivation for this change
 
-- vim_darwin
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108152
+base-commit: f1df516121d38a64282dcf6db3aab9f7fc0dbb56
