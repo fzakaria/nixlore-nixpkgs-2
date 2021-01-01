@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Fri, 01 Jan 2021 00:25:01 +0000
-Message-ID: <108063.rc550710822@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 00:29:52 +0000
+Message-ID: <108063.rc550711324@nixpkgs.nixlore.dev>
 In-Reply-To: <108063.rc550708312@nixpkgs.nixlore.dev>
 References: <108063@nixpkgs.nixlore.dev> <108063.rc550708312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r550710822
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r550711324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,32 @@
 > +{
 
-I think so!
+Also do not forget about the [bracketed spans](https://pandoc.org/MANUAL.html#extension-bracketed_spans) (used in GNOME docs). Unfortunately, those are not expressible in regex very nicely.
