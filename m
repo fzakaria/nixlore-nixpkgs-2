@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycapnp fixes
-Date: Fri, 01 Jan 2021 00:40:53 +0000
-Message-ID: <108088.r560562913@nixpkgs.nixlore.dev>
-In-Reply-To: <108088@nixpkgs.nixlore.dev>
-References: <108088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Fri, 01 Jan 2021 00:41:50 +0000
+Message-ID: <108063.rc550712251@nixpkgs.nixlore.dev>
+In-Reply-To: <108063.rc550710226@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev> <108063.rc550710226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108088#pullrequestreview-560562913
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r550712251
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/minimal-manual.nix b/doc/minimal-manual.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    rewriteHeader
+> +    rewriteAdmonition
+> +  ];
+> +
+> +  sedRewritesPost = joinRewrites rewriteAnchors;
+> +
+> +  sedCmdPre = "${gnused}/bin/sed -r '${sedRewritesPre}'";
+> +  cmarkCmd = "${cmark-gfm}/bin/cmark-gfm --unsafe";
+
+If we do not use `--unsafe`, all the raw HTML gets output as:
+```
+<!-- raw HTML omitted -->
+```
+Currently, I'm using raw HTML for the admonition and the header ids.
