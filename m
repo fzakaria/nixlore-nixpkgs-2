@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Fri, 01 Jan 2021 22:07:10 +0000
-Message-ID: <95797.rc550812323@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 22:56:37 +0000
+Message-ID: <95797.rc550816879@nixpkgs.nixlore.dev>
 In-Reply-To: <95797.rc550810847@nixpkgs.nixlore.dev>
 References: <95797@nixpkgs.nixlore.dev> <95797.rc550810847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r550812323
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r550816879
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.bsd3;
 > +    platforms = platforms.all;
 
-I'll leave a todo in #81815 to check whether this is still true when hydra will build the package if that's ok
+Are you sure? Asking this because of this: https://github.com/NixOS/nixpkgs/pull/95797/files#diff-0cfddbf69581aafdc210af5518f6fcc7f15b0926db12a2b2ffe56cd2a9d49f2aR38
