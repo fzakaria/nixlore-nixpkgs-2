@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
-Date: Fri, 01 Jan 2021 04:45:53 +0000
-Message-ID: <108093.rc550730518@nixpkgs.nixlore.dev>
-In-Reply-To: <108093.patch.a57ba9ea13c2@nixpkgs.nixlore.dev>
-References: <108093@nixpkgs.nixlore.dev> <108093.patch.a57ba9ea13c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-bird-exporter: init at 1.3.5-git
+Date: Fri, 01 Jan 2021 04:47:34 +0000
+Message-ID: <108096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#discussion_r550730518
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108096
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    ninja
-> +    makeWrapper
-> +  ];
-> +
-> +  patches = [
-> +    ./sumneko_home_expansion.patch
+###### Motivation for this change
 
-Did you fetch the from a PR or commit? Would you mind upstreaming it if not?
+Add a Prometheus exporter for grabbing some metrics out of the BIRD routing daemon.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108096
+base-commit: 99600888934d1804840e06a680699dedc05eea10
