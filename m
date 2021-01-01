@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grafana-image-renderer: init at 2020-12-01
-Date: Fri, 01 Jan 2021 17:03:41 +0000
-Message-ID: <108142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana-image-renderer: init at 2020-12-01
+Date: Fri, 01 Jan 2021 17:03:42 +0000
+Message-ID: <108142.patch.a9d068247511@nixpkgs.nixlore.dev>
+In-Reply-To: <108142@nixpkgs.nixlore.dev>
+References: <108142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108142/commits/a9d068247511b58974a2b9910548fe1f4de341d3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This package[1] is a replacement for the old phantomjs-integration[2]
 which is practically EOL. It is basically used to render PNGs of panels
@@ -30,21 +30,24 @@ code with `tsc` from `v2.0` didn't work and I couldn't figure out why.
 [3] https://github.com/puppeteer/puppeteer
 [4] currently, puppeteer v2.0.0 is used which recommends revision 706915
     (v79.0.3945.130).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108142
-base-commit: 0fd1192132ab00be44be02599831e977079768ec
+ .../grafana-image-renderer/default.nix        |   67 +
+ .../grafana-image-renderer/package.json       |   69 +
+ .../grafana-image-renderer/yarn.lock          | 3017 ++++++++++++++
+ .../grafana-image-renderer/yarn.nix           | 3549 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |    2 +
+ 5 files changed, 6704 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana-image-renderer/default.nix
+ create mode 100644 pkgs/servers/monitoring/grafana-image-renderer/package.json
+ create mode 100644 pkgs/servers/monitoring/grafana-image-renderer/yarn.lock
+ create mode 100644 pkgs/servers/monitoring/grafana-image-renderer/yarn.nix
+
+[nixlore: this patch is 267322 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/package.json b/pkgs/servers/monitoring/grafana-image-renderer/package.json
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/yarn.lock b/pkgs/servers/monitoring/grafana-image-renderer/yarn.lock
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/yarn.nix b/pkgs/servers/monitoring/grafana-image-renderer/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a9d068247511b58974a2b9910548fe1f4de341d3.patch
