@@ -1,64 +1,77 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.commandparse: init at 1.1.1
-Date: Fri, 01 Jan 2021 12:37:34 +0000
-Message-ID: <108120.patch.13e6f7df36d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ldeep: init at 1.0.9
+Date: Fri, 01 Jan 2021 12:37:35 +0000
+Message-ID: <108120.patch.154bd250674e@nixpkgs.nixlore.dev>
 In-Reply-To: <108120@nixpkgs.nixlore.dev>
 References: <108120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108120/commits/13e6f7df36d3c8a3c040817700de0fcb4064018e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108120/commits/154bd250674e05c049cc75971c6d38b7f0c6647a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/commandparse/default.nix   | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/commandparse/default.nix
+ pkgs/tools/security/ldeep/default.nix | 38 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/security/ldeep/default.nix
 
-diff --git a/pkgs/development/python-modules/commandparse/default.nix b/pkgs/development/python-modules/commandparse/default.nix
+diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
 new file mode 100644
-index 000000000000..68da870f4e2d
+index 000000000000..855ffc6fdba1
 --- /dev/null
-+++ b/pkgs/development/python-modules/commandparse/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/tools/security/ldeep/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
-+, buildPythonPackage
++, buildPythonApplication
 +, fetchPypi
++, commandparse
++, dnspython
++, ldap3
++, termcolor
++, tqdm
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "commandparse";
-+  version = "1.1.1";
++buildPythonApplication rec {
++  pname = "ldeep";
++  version = "1.0.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "06mcxc0vs5qdcywalgyx5zm18z4xcsrg5g0wsqqv5qawkrvmvl53";
++    sha256 = "0n38idkn9hy31m5xkrc36dmw364d137c7phssvj76gr2gqsrqjy3";
 +  };
 +
-+  # tests only distributed upstream source, not PyPi
++  propagatedBuildInputs = [
++    commandparse
++    dnspython
++    ldap3
++    termcolor
++    tqdm
++  ];
++
++  # no tests are present
 +  doCheck = false;
-+  pythonImportsCheck = [ "commandparse" ];
++  pythonImportsCheck = [ "ldeep" ];
 +
 +  meta = with lib; {
-+    description = "Python module to parse command based CLI application";
-+    homepage = "https://github.com/flgy/commandparse";
++    description = "In-depth LDAP enumeration utility";
++    homepage = "https://github.com/franc-pentest/ldeep";
 +    license = with licenses; [ mit ];
-+    maintainers = [ maintainers.fab ];
++    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57458230bb11..0e3da58949b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1313,6 +1313,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1a41f130c78..e50b7c07d9c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5450,6 +5450,8 @@ in
  
-   colour = callPackage ../development/python-modules/colour { };
+   ldapvi = callPackage ../tools/misc/ldapvi { };
  
-+  commandparse = callPackage ../development/python-modules/commandparse { };
++  ldeep = python3Packages.callPackage ../tools/security/ldeep { };
 +
-   CommonMark = callPackage ../development/python-modules/commonmark { };
+   ldns = callPackage ../development/libraries/ldns { };
  
-   compiledb = callPackage ../development/python-modules/compiledb { };
+   leafpad = callPackage ../applications/editors/leafpad { };
