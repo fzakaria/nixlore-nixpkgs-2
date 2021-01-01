@@ -1,117 +1,23 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_geogebra:_5-0-609-0_=E2=86=92_5-0-620-0,_geogebra6:?= =?utf-8?q?_6-0-609-0_=E2=86=92_6-0-620-0?=
-Date: Fri, 01 Jan 2021 21:59:56 +0000
-Message-ID: <108172.patch.c0575fe0ef78@nixpkgs.nixlore.dev>
-In-Reply-To: <108172@nixpkgs.nixlore.dev>
-References: <108172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netdata: init at 0.2.0
+Date: Fri, 01 Jan 2021 22:03:03 +0000
+Message-ID: <108156.c753391560@nixpkgs.nixlore.dev>
+In-Reply-To: <108156@nixpkgs.nixlore.dev>
+References: <108156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108172/commits/c0575fe0ef7892dd58b70f84f449f631feff8cf1
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108156#issuecomment-753391560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/geogebra/default.nix         | 15 +++++++++------
- .../science/math/geogebra/geogebra6.nix       | 19 +++++++++++--------
- 2 files changed, 20 insertions(+), 14 deletions(-)
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index a0548ffb232b..335ed78ae272 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, jre, makeDesktopItem, makeWrapper, unzip, language ? "en_US" }:
- let
-   pname = "geogebra";
--  version = "5-0-609-0";
-+  version = "5-0-620-0";
- 
-   srcIcon = fetchurl {
-     url = "http://static.geogebra.org/images/geogebra-logo.svg";
-@@ -27,7 +27,7 @@ let
-       calculus in one easy-to-use package.
-     '';
-     homepage = "https://www.geogebra.org/";
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ sikmir ];
-     license = with licenses; [ gpl3 cc-by-nc-sa-30 geogebra ];
-     platforms = with platforms; linux ++ darwin;
-     hydraPlatforms = [];
-@@ -41,9 +41,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
--        "http://web.archive.org/web/20201022200454/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-+        "http://web.archive.org/web/20210101213140/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-       ];
--      sha256 = "0xbhg8hm3dqm3qkraj48pqwslrnjyxpq9mcgylr2m8i1gmqw7xwf";
-+      sha256 = "0v4r76b91cj0pns78gh3d432g2jlq2pz37lslg3fnnpvlfh25s9j";
-     };
- 
-     nativeBuildInputs = [ makeWrapper ];
-@@ -70,8 +70,11 @@ let
-     preferLocalBuild = true;
- 
-     src = fetchurl {
--      url = "https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip";
--      sha256 = "16fgqwxz31cfmia0pyzpk05aqzrqr11sjbw37q9zb3xfh3p1r4gz";
-+      urls = [
-+        "https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
-+        "https://web.archive.org/web/20210101213641/https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
-+      ];
-+      sha256 = "02sbxrns9zvhcfrr68ygv766and6f6b2a3dfarljxszwsviv6ljf";
-     };
- 
-     dontUnpack = true;
-diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
-index 7bd582648937..db5c961b4393 100644
---- a/pkgs/applications/science/math/geogebra/geogebra6.nix
-+++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
-@@ -1,14 +1,14 @@
- { stdenv, unzip, fetchurl, electron_6, makeWrapper, geogebra }:
- let
-   pname = "geogebra";
--  version = "6-0-609-0";
-+  version = "6-0-620-0";
- 
-   srcIcon = geogebra.srcIcon;
-   desktopItem = geogebra.desktopItem;
- 
-   meta = with stdenv.lib; geogebra.meta // {
-     license = licenses.geogebra;
--    maintainers = with maintainers; [ voidless ];
-+    maintainers = with maintainers; [ voidless sikmir ];
-     platforms = with platforms; linux ++ darwin;
-   };
- 
-@@ -17,10 +17,10 @@ let
- 
-     src = fetchurl {
-       urls = [
--          "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--          "https://web.archive.org/web/20201022200156/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--        ];
--      sha256 = "0rzcbq587x8827g9v03awa9hz27vyfjc0cz45ymbchqp31lsx49b";
-+        "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-+        "https://web.archive.org/web/20210101214511/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-+      ];
-+      sha256 = "0xxzmphbfvmhnxnc1pkjgdhccjndyzmlvvaa8xfdrvswwwk7zh43";
-     };
- 
-     dontConfigure = true;
-@@ -51,8 +51,11 @@ let
-     inherit pname version meta;
- 
-     src = fetchurl {
--      url = "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip";
--      sha256 = "0275869zgwbl1qjj593q6629hnxbwk9c15rkm29a3lh10pinb099";
-+      urls = [
-+        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-+        "https://web.archive.org/web/20210101214236/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-+      ];
-+      sha256 = "13g05d45j6dn9zwxpxnln83j7w1cvcd7l8jnir30pxlmdi7h8r78";
-     };
- 
-     dontUnpack = true;
+Result of `nixpkgs-review pr 108156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.netdata
+- python38Packages.netdata
+- python39Packages.netdata
