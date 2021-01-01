@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxHash: fix static build
-Date: Fri, 01 Jan 2021 20:13:21 +0000
-Message-ID: <108117.c753376253@nixpkgs.nixlore.dev>
-In-Reply-To: <108117@nixpkgs.nixlore.dev>
-References: <108117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.jingoo: 1.4.1 -> 1.4.2
+Date: Fri, 01 Jan 2021 20:14:53 +0000
+Message-ID: <108140.r560603206@nixpkgs.nixlore.dev>
+In-Reply-To: <108140@nixpkgs.nixlore.dev>
+References: <108140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108117#issuecomment-753376253
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108140#pullrequestreview-560603206
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please target staging with the over 1000 rebuilds.
+Changes requested.
+
+Please set `useDune2`.
