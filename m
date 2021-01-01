@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pillow: Add libxcb support, convert to generic; pythonPackages.pillow-simd: Init at 7.0.0.post3
-Date: Fri, 01 Jan 2021 05:02:10 +0000
-Message-ID: <108098.rc550731583@nixpkgs.nixlore.dev>
-In-Reply-To: <108098.rc550731458@nixpkgs.nixlore.dev>
-References: <108098@nixpkgs.nixlore.dev> <108098.rc550731458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Fri, 01 Jan 2021 05:04:29 +0000
+Message-ID: <108063.rc550731727@nixpkgs.nixlore.dev>
+In-Reply-To: <108063@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108098#discussion_r550731583
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r550731727
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pillow-simd/default.nix b/pkgs/development/python-modules/pillow-simd/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/doc/minimal-manual.nix b/doc/minimal-manual.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +  pname = "Pillow-SIMD";
-> +  version = "7.0.0.post3";
+> +with pkgs;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "uploadcare";
-> +    repo = "pillow-simd";
-> +    # there are no upstream tags. Grab the commit when the version in src/PIL/_version.py is bumped
-> +    rev = "485d2fe0779a6b0fbda7d149e2ee2a3e6bf168f3";
+> +let
+> +
+> +  rootPath = "http://localhost:8000/result";
+> +
+> +  rewriteHeader = ''s|# ([^{]*)\s\{(#([^}]*))}$|# [\1](\2)|g'';
+> +  rewriteAdmonitionStart = ''s|::: warning|<h3 class="title">Warning</h3>\n|g'';
 
-You are right. I was confused by the upstream tags.
+I think we use note admonition as well at least, here is a full list:
+
+https://github.com/jgm/pandoc/pull/6922/files#diff-d3c4d5818e408935dae861295b6e9b73434ea63069e7b08d2c06ece876f271a7R198
