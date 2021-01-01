@@ -1,10 +1,12 @@
-From: "gurjeet" <gurjeet@users.noreply.github.com>
+From: "Gurjeet Singh" <gurjeet@singh.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim: add vim_darwin package for macOS
-Date: Fri, 01 Jan 2021 10:00:19 +0000
-Message-ID: <108109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Vim: Added vim_darwin package for macOS
+Date: Fri, 01 Jan 2021 10:00:20 +0000
+Message-ID: <108109.patch.8efe526efb18@nixpkgs.nixlore.dev>
+In-Reply-To: <108109@nixpkgs.nixlore.dev>
+References: <108109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108109/commits/8efe526efb1810d6c92afd9eadf499f31368c3e2
 X-GitHub-Login: gurjeet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +19,32 @@ it to provide a fuller build of Vim on macOS.
 If one were to use the vim_configurable package as is, the user does not
 get the nice OS integration features like copy-pasting from system
 clipboard.
-
-###### Motivation for this change
-Get a fully-featured (python etc.) Vim on macOS, along with the ability to
-copy/paste from/to macOS clipboard.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108109
-base-commit: 4df737c880a41c2da7ae11c48bbc4f12bdca74b6
+ pkgs/top-level/all-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1a41f130c78..f969c7933058 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24695,6 +24695,20 @@ in
+     gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
+   });
+ 
++  vim_darwin = (vim_configurable.override {
++    config = {
++      vim = {
++        gui = "none";
++        darwin = true;
++      };
++    };
++  }).overrideAttrs (oldAttrs: rec {
++    pname = "vim_darwin";
++    meta = {
++      platforms = [ "x86_64-darwin" ];
++    };
++  });
++
+   vimacs = callPackage ../applications/editors/vim/vimacs.nix { };
+ 
+   vimv = callPackage ../tools/misc/vimv/default.nix { };
