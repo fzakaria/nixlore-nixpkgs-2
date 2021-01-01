@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: explicit Markdown anchors for top-level headings; remove metadata
-Date: Fri, 01 Jan 2021 17:47:29 +0000
-Message-ID: <108147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: explicit Markdown anchors for top-level headings; remove metadata
+Date: Fri, 01 Jan 2021 17:47:30 +0000
+Message-ID: <108147.patch.b8344f9e5cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <108147@nixpkgs.nixlore.dev>
+References: <108147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108147/commits/b8344f9e5cd2dcd21e31d1c077393bdc7b19e860
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,21 +20,275 @@ rely on Docbook's id generating algorithms.
 I got rid of the metadata segments of the Markdown files, because they
 are outdated, inaccurate, and could make people less willing to change
 them without speaking with the author.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108147
-base-commit: 0fd1192132ab00be44be02599831e977079768ec
+ doc/builders/packages/cataclysm-dda.section.md | 2 +-
+ doc/builders/trivial-builders.chapter.md       | 2 +-
+ doc/languages-frameworks/agda.section.md       | 7 +------
+ doc/languages-frameworks/android.section.md    | 7 +------
+ doc/languages-frameworks/crystal.section.md    | 2 +-
+ doc/languages-frameworks/emscripten.section.md | 2 +-
+ doc/languages-frameworks/haskell.section.md    | 8 +-------
+ doc/languages-frameworks/idris.section.md      | 2 +-
+ doc/languages-frameworks/ios.section.md        | 7 +------
+ doc/languages-frameworks/lua.section.md        | 8 +-------
+ doc/languages-frameworks/maven.section.md      | 8 +-------
+ doc/languages-frameworks/node.section.md       | 4 ++--
+ doc/languages-frameworks/python.section.md     | 2 +-
+ doc/languages-frameworks/r.section.md          | 3 +--
+ doc/languages-frameworks/rust.section.md       | 8 +-------
+ doc/languages-frameworks/texlive.section.md    | 1 -
+ doc/languages-frameworks/titanium.section.md   | 7 +------
+ doc/languages-frameworks/vim.section.md        | 7 +------
+ doc/preface.chapter.md                         | 8 +-------
+ 19 files changed, 19 insertions(+), 76 deletions(-)
+
+diff --git a/doc/builders/packages/cataclysm-dda.section.md b/doc/builders/packages/cataclysm-dda.section.md
+index ae2ee56a010e..1173fe32adae 100644
+--- a/doc/builders/packages/cataclysm-dda.section.md
++++ b/doc/builders/packages/cataclysm-dda.section.md
+@@ -1,4 +1,4 @@
+-# Cataclysm: Dark Days Ahead
++# Cataclysm: Dark Days Ahead {#cataclysm-dark-days-ahead}
+ 
+ ## How to install Cataclysm DDA
+ 
+diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+index c39803fbe339..32944567c053 100644
+--- a/doc/builders/trivial-builders.chapter.md
++++ b/doc/builders/trivial-builders.chapter.md
+@@ -37,7 +37,7 @@ This works just like `runCommand`. The only difference is that it also provides
+ 
+ Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network roundrip and can speed up a build.
+ 
+-::: {.note}
++::: note
+ This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr-allowSubstitutes), so only use `runCommandLocal` if you are certain the user will always have a builder for the `system` of the derivation. This should be true for most trivial use cases (e.g. just copying some files to a different location or adding symlinks), because there the `system` is usually the same as `builtins.currentSystem`.
+ :::
+ 
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+index 5ba4e285f424..66b4a2083021 100644
+--- a/doc/languages-frameworks/agda.section.md
++++ b/doc/languages-frameworks/agda.section.md
+@@ -1,9 +1,4 @@
+----
+-title: Agda
+-author: Alex Rice (alexarice)
+-date: 2020-01-06
+----
+-# Agda
++# Agda {#agda}
+ 
+ ## How to use Agda
+ 
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+index f4f6c086a805..cfbacf1bccdc 100644
+--- a/doc/languages-frameworks/android.section.md
++++ b/doc/languages-frameworks/android.section.md
+@@ -1,9 +1,4 @@
+----
+-title: Android
+-author: Sander van der Burg
+-date: 2018-11-18
+----
+-# Android
++# Android {#android}
+ 
+ The Android build environment provides three major features and a number of
+ supporting features.
+diff --git a/doc/languages-frameworks/crystal.section.md b/doc/languages-frameworks/crystal.section.md
+index af0853dbf75b..74790132974a 100644
+--- a/doc/languages-frameworks/crystal.section.md
++++ b/doc/languages-frameworks/crystal.section.md
+@@ -1,4 +1,4 @@
+-# Crystal
++# Crystal {#crystal}
+ 
+ ## Building a Crystal package
+ 
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+index 3663f962d5f2..8a47a7b320aa 100644
+--- a/doc/languages-frameworks/emscripten.section.md
++++ b/doc/languages-frameworks/emscripten.section.md
+@@ -1,4 +1,4 @@
+-# Emscripten
++# Emscripten {#emscripten}
+ 
+ [Emscripten](https://github.com/kripken/emscripten): An LLVM-to-JavaScript Compiler
+ 
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 67318a5b7467..1fda505a2255 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -1,10 +1,4 @@
+----
+-title: User's Guide for Haskell in Nixpkgs
+-author: Peter Simons
+-date: 2015-06-01
+----
+-
+-# Haskell
++# Haskell {#haskell}
+ 
+ The documentation for the Haskell infrastructure is published at
+ <https://haskell4nix.readthedocs.io/>. The source code for that
+diff --git a/doc/languages-frameworks/idris.section.md b/doc/languages-frameworks/idris.section.md
+index f071b9ce1785..2d06c4a19de5 100644
+--- a/doc/languages-frameworks/idris.section.md
++++ b/doc/languages-frameworks/idris.section.md
+@@ -1,4 +1,4 @@
+-# Idris
++# Idris {#idris}
+ 
+ ## Installing Idris
+ 
+diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
+index 768e0690b962..a162e8d19fd3 100644
+--- a/doc/languages-frameworks/ios.section.md
++++ b/doc/languages-frameworks/ios.section.md
+@@ -1,9 +1,4 @@
+----
+-title: iOS
+-author: Sander van der Burg
+-date: 2019-11-10
+----
+-# iOS
++# iOS {#ios}
+ 
+ This component is basically a wrapper/workaround that makes it possible to
+ expose an Xcode installation as a Nix package by means of symlinking to the
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+index a0e9917b8ec5..248e5971818b 100644
+--- a/doc/languages-frameworks/lua.section.md
++++ b/doc/languages-frameworks/lua.section.md
+@@ -1,10 +1,4 @@
+----
+-title: Lua
+-author: Matthieu Coudron
+-date: 2019-02-05
+----
+-
+-# User's Guide to Lua Infrastructure
++# User's Guide to Lua Infrastructure {#users-guide-to-lua-infrastructure}
+ 
+ ## Using Lua
+ 
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+index fe183e7ba3cc..5f3979d69fdd 100644
+--- a/doc/languages-frameworks/maven.section.md
++++ b/doc/languages-frameworks/maven.section.md
+@@ -1,10 +1,4 @@
+----
+-title: Maven
+-author: Farid Zakaria
+-date: 2020-10-15
+----
+-
+-# Maven
++# Maven {#maven}
+ 
+ Maven is a well-known build tool for the Java ecosystem however it has some challenges when integrating into the Nix build system.
+ 
+diff --git a/doc/languages-frameworks/node.section.md b/doc/languages-frameworks/node.section.md
+index 2120adfc0b49..847db22941fd 100644
+--- a/doc/languages-frameworks/node.section.md
++++ b/doc/languages-frameworks/node.section.md
+@@ -1,5 +1,5 @@
+-Node.js
+-=======
++# Node.js {#node.js}
++
+ The `pkgs/development/node-packages` folder contains a generated collection of
+ [NPM packages](https://npmjs.com/) that can be installed with the Nix package
+ manager.
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 8a2fe2711c7a..2dea2cb1bcc9 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1,4 +1,4 @@
+-# Python
++# Python {#python}
+ 
+ ## User Guide
+ 
+diff --git a/doc/languages-frameworks/r.section.md b/doc/languages-frameworks/r.section.md
+index d4e1617779ce..d7154adc55bc 100644
+--- a/doc/languages-frameworks/r.section.md
++++ b/doc/languages-frameworks/r.section.md
+@@ -1,5 +1,4 @@
+-R
+-=
++# R {#r}
+ 
+ ## Installation
+ 
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 0230993d3f08..a5b13217fe70 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -1,10 +1,4 @@
+----
+-title: Rust
+-author: Matthias Beyer
+-date: 2017-03-05
+----
+-
+-# Rust
++# Rust {#rust}
+ 
+ To install the rust compiler and cargo put
+ 
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index 9584c56bb52f..c3028731f4e9 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -1,4 +1,3 @@
+-
+ # TeX Live {#sec-language-texlive}
+ 
+ Since release 15.09 there is a new TeX Live packaging that lives entirely under attribute `texlive`.
+diff --git a/doc/languages-frameworks/titanium.section.md b/doc/languages-frameworks/titanium.section.md
+index 7a97664ec598..57360f034b9f 100644
+--- a/doc/languages-frameworks/titanium.section.md
++++ b/doc/languages-frameworks/titanium.section.md
+@@ -1,9 +1,4 @@
+----
+-title: Titanium
+-author: Sander van der Burg
+-date: 2018-11-18
+----
+-# Titanium
++# Titanium {#titanium}
+ 
+ The Nixpkgs repository contains facilities to deploy a variety of versions of
+ the [Titanium SDK](https://www.appcelerator.com) versions, a cross-platform
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index 84ad567e8c21..155dacc237b3 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -1,9 +1,4 @@
+----
+-title: User's Guide for Vim in Nixpkgs
+-author: Marc Weber
+-date: 2016-06-25
+----
+-# Vim
++# Vim {#vim}
+ 
+ Both Neovim and Vim can be configured to include your favorite plugins
+ and additional libraries.
+diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+index 549e42de7aa0..64c921c711bf 100644
+--- a/doc/preface.chapter.md
++++ b/doc/preface.chapter.md
+@@ -1,10 +1,4 @@
+----
+-title: Preface
+-author: Frederik Rietdijk
+-date: 2015-11-25
+----
+-
+-# Preface
++# Preface {#preface}
+ 
+ The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the
+ [Nix package manager](https://nixos.org/nix/), released under a
