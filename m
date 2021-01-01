@@ -1,17 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.wordcloud: 1.6.0 -> 1.8.1
-Date: Fri, 01 Jan 2021 02:43:44 +0000
-Message-ID: <107906.r560566719@nixpkgs.nixlore.dev>
-In-Reply-To: <107906@nixpkgs.nixlore.dev>
-References: <107906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: init at 7.2
+Date: Fri, 01 Jan 2021 02:57:25 +0000
+Message-ID: <107831.rc550722947@nixpkgs.nixlore.dev>
+In-Reply-To: <107831.rc549751726@nixpkgs.nixlore.dev>
+References: <107831@nixpkgs.nixlore.dev> <107831.rc549751726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107906#pullrequestreview-560566719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r550722947
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    Foundation
+> +    OpenGL
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D $releaseDir/emulsion $out/bin/emulsion
+> +  '' + lib.optionals (stdenv.isLinux) ''
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+  '' + lib.optionalString stdenv.isLinux ''
+```
