@@ -1,35 +1,91 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam-ssh-agent: fix EDCSA crash
-Date: Fri, 01 Jan 2021 14:46:31 +0000
-Message-ID: <108132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam-ssh-agent: fix EDCSA crash
+Date: Fri, 01 Jan 2021 14:46:32 +0000
+Message-ID: <108132.patch.76675a1f732d@nixpkgs.nixlore.dev>
+In-Reply-To: <108132@nixpkgs.nixlore.dev>
+References: <108132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108132/commits/76675a1f732d21cdd430dd63770eadaa0ac82498
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Actually fixes #83870.
-
-###### Things done
-
-Added patch from Canonical
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108132
-base-commit: 5bcc26338d42c8bc53cf9ed4bc2ae7c28ab66f69
+ .../linux/pam_ssh_agent_auth/default.nix      |  1 +
+ .../pam_ssh_agent_auth/edcsa-crash-fix.patch  | 53 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/pam_ssh_agent_auth/edcsa-crash-fix.patch
+
+diff --git a/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix b/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix
+index b8cdda5a69a5..167363e60a85 100644
+--- a/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix
++++ b/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+     # Allow multiple colon-separated authorized keys files to be
+     # specified in the file= option.
+     ./multiple-key-files.patch
++    ./edcsa-crash-fix.patch
+   ];
+ 
+   configureFlags = [
+diff --git a/pkgs/os-specific/linux/pam_ssh_agent_auth/edcsa-crash-fix.patch b/pkgs/os-specific/linux/pam_ssh_agent_auth/edcsa-crash-fix.patch
+new file mode 100644
+index 000000000000..45ee87458161
+--- /dev/null
++++ b/pkgs/os-specific/linux/pam_ssh_agent_auth/edcsa-crash-fix.patch
+@@ -0,0 +1,53 @@
++commit 1b0d9bcc5f5cd78b0bb1357d6a11da5d616ad26f
++Author: Wout Mertens <Wout.Mertens@gmail.com>
++Date:   Thu Jun 11 18:08:13 2020 +0200
++
++    fix segfault when using ECDSA keys.
++    
++    Author: Marc Deslauriers <marc.deslauriers@canonical.com>
++    Bug-Ubuntu: https://bugs.launchpad.net/bugs/1869512
++
++diff --git a/ssh-ecdsa.c b/ssh-ecdsa.c
++index 5b13b30..5bf29cc 100644
++--- a/ssh-ecdsa.c
+++++ b/ssh-ecdsa.c
++@@ -46,7 +46,7 @@ ssh_ecdsa_sign(const Key *key, u_char **sigp, u_int *lenp,
++     u_int len, dlen;
++     Buffer b, bb;
++ #if OPENSSL_VERSION_NUMBER >= 0x10100005L
++-	BIGNUM *r, *s;
+++	BIGNUM *r = NULL, *s = NULL;
++ #endif
++ 
++     if (key == NULL || key->type != KEY_ECDSA || key->ecdsa == NULL) {
++@@ -137,20 +137,27 @@ ssh_ecdsa_verify(const Key *key, const u_char *signature, u_int signaturelen,
++ 
++     /* parse signature */
++     if ((sig = ECDSA_SIG_new()) == NULL)
++-        pamsshagentauth_fatal("ssh_ecdsa_verify: DSA_SIG_new failed");
+++        pamsshagentauth_fatal("ssh_ecdsa_verify: ECDSA_SIG_new failed");
++ 
++     pamsshagentauth_buffer_init(&b);
++     pamsshagentauth_buffer_append(&b, sigblob, len);
++ #if OPENSSL_VERSION_NUMBER < 0x10100005L
++     if ((pamsshagentauth_buffer_get_bignum2_ret(&b, sig->r) == -1) ||
++         (pamsshagentauth_buffer_get_bignum2_ret(&b, sig->s) == -1))
+++        pamsshagentauth_fatal("ssh_ecdsa_verify:"
+++            "pamsshagentauth_buffer_get_bignum2_ret failed");
++ #else
++-    DSA_SIG_get0(sig, &r, &s);
+++    if ((r = BN_new()) == NULL)
+++        pamsshagentauth_fatal("ssh_ecdsa_verify: BN_new failed");
+++    if ((s = BN_new()) == NULL)
+++        pamsshagentauth_fatal("ssh_ecdsa_verify: BN_new failed");
++     if ((pamsshagentauth_buffer_get_bignum2_ret(&b, r) == -1) ||
++         (pamsshagentauth_buffer_get_bignum2_ret(&b, s) == -1))
++-#endif
++         pamsshagentauth_fatal("ssh_ecdsa_verify:"
++             "pamsshagentauth_buffer_get_bignum2_ret failed");
+++    if (ECDSA_SIG_set0(sig, r, s) != 1)
+++        pamsshagentauth_fatal("ssh_ecdsa_verify: ECDSA_SIG_set0 failed");
+++#endif
++ 
++     /* clean up */
++     memset(sigblob, 0, len);
