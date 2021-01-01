@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Colmap: 3.5 -> 3.6 and fix colmapWithCuda build
-Date: Fri, 01 Jan 2021 00:11:57 +0000
-Message-ID: <107962.c753229431@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 00:13:37 +0000
+Message-ID: <107962.r560561757@nixpkgs.nixlore.dev>
 In-Reply-To: <107962@nixpkgs.nixlore.dev>
 References: <107962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107962#issuecomment-753229431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107962#pullrequestreview-560561757
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 107962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- colmap
-- colmapWithCuda
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
