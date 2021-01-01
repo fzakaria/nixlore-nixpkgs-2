@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] python3: Fix clang / llvm build with optimizations
-Date: Fri, 01 Jan 2021 13:56:46 +0000
-Message-ID: <103715.rc550770985@nixpkgs.nixlore.dev>
-In-Reply-To: <103715.patch.19689a7faddd@nixpkgs.nixlore.dev>
-References: <103715@nixpkgs.nixlore.dev> <103715.patch.19689a7faddd@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jan 2021 16:53:31 +0000
+Message-ID: <103715.rc550785447@nixpkgs.nixlore.dev>
+In-Reply-To: <103715.rc550770985@nixpkgs.nixlore.dev>
+References: <103715@nixpkgs.nixlore.dev> <103715.rc550770985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103715#discussion_r550770985
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103715#discussion_r550785447
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      pythonForBuild
 > +  ] ++ optionals (stdenv.cc.isClang && enableOptimizations) [
 
-you could use `stdenv.cc.cc.llvm`
+Good advice, thanks.
