@@ -1,26 +1,23 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature Request: easily build flatpaks and/or appimages
-Date: Fri, 01 Jan 2021 06:28:21 +0000
-Message-ID: <108103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv/setup.sh: fix consumeEntire in bash5
+Date: Fri, 01 Jan 2021 06:29:20 +0000
+Message-ID: <108101.rc550737548@nixpkgs.nixlore.dev>
+In-Reply-To: <108101.patch.5df323e12c53@nixpkgs.nixlore.dev>
+References: <108101@nixpkgs.nixlore.dev> <108101.patch.5df323e12c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108103
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108101#discussion_r550737548
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Feature description
-We can use dockerTools.buildImage to easily take an existing package and turn it into a docker app. Can we make something similar for Flatpak or AppImage?
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -711,7 +711,7 @@ substituteStream() {
+>  
+>  consumeEntire() {
+>      # read returns non-0 on EOF, so we want read to fail
+> -    if IFS='' read -r -N 0 $1; then
+> +    if IFS='' read -r -N 2147483647 $1; then
 
-The use-case is: I'm making an app, and building it with nix. Now, once I'm done I want to make it available on other linux distros (without having to install nix). Wouldn't it be nice to just wrap it in flatpakTools.buildFlatpak call and have something portable?
-
-## Questions
-
-I'm happy to do some work on this, but I'm not very familiar with the systems involved, so I figured i would also post something here to ask: 
-- Am I understanding how these systems work and what they're for correctly? 
-- Would this be outside the scope of what nixpkgs does? 
-- How much work would this end up being? dockerTools.buildImage seems quite complicated.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108103
+comment on this magic number perhaps?
