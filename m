@@ -1,15 +1,22 @@
-From: "6AA4FD" <6AA4FD@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new-session-manager: init at 1.4.0
-Date: Fri, 01 Jan 2021 03:23:46 +0000
-Message-ID: <107997.c753247316@nixpkgs.nixlore.dev>
-In-Reply-To: <107997@nixpkgs.nixlore.dev>
-References: <107997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
+Date: Fri, 01 Jan 2021 04:30:00 +0000
+Message-ID: <107845.rc550729526@nixpkgs.nixlore.dev>
+In-Reply-To: <107845.patch.a8bb8fcab274@nixpkgs.nixlore.dev>
+References: <107845@nixpkgs.nixlore.dev> <107845.patch.a8bb8fcab274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107997#issuecomment-753247316
-X-GitHub-Login: 6AA4FD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#discussion_r550729526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 done!
+> diff --git a/pkgs/development/libraries/openbabel/default.nix b/pkgs/development/libraries/openbabel/default.nix
+> @@ -1,34 +1,63 @@
+> -{stdenv, fetchurl, fetchpatch, cmake, zlib, libxml2, eigen, python, cairo, pcre, pkgconfig }:
+> +{stdenv, fetchurl, fetchpatch, cmake, zlib, libxml2, eigen, python, cairo, pcre, pkg-config, swig, rapidjson }:
+
+```suggestion
+{stdenv, fetchurl, cmake, zlib, libxml2, eigen, python, cairo, pcre, pkg-config, swig, rapidjson }:
+```
