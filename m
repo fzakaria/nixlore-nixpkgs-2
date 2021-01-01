@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add documentation for emulators feature in cross infra
-Date: Fri, 01 Jan 2021 06:34:32 +0000
-Message-ID: <106375.c753270791@nixpkgs.nixlore.dev>
-In-Reply-To: <106375@nixpkgs.nixlore.dev>
-References: <106375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desync: 0.4.0 -> 0.9.0
+Date: Fri, 01 Jan 2021 07:51:11 +0000
+Message-ID: <106403.r560575755@nixpkgs.nixlore.dev>
+In-Reply-To: <106403@nixpkgs.nixlore.dev>
+References: <106403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106375#issuecomment-753270791
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106403#pullrequestreview-560575755
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer what kinds of things would this allow in Nixpkgs? There's several instances where packages use their own build artifacts as part of the build process, which wouldn't work when cross-compiling, so could we patch them to use the emulator to complete cross-compilation?
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
