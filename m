@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpegthumbnailer: enable generation of thumbnailer file
-Date: Fri, 01 Jan 2021 02:43:32 +0000
-Message-ID: <107632.c753244123@nixpkgs.nixlore.dev>
-In-Reply-To: <107632@nixpkgs.nixlore.dev>
-References: <107632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.wordcloud: 1.6.0 -> 1.8.1
+Date: Fri, 01 Jan 2021 02:43:44 +0000
+Message-ID: <107906.r560566719@nixpkgs.nixlore.dev>
+In-Reply-To: <107906@nixpkgs.nixlore.dev>
+References: <107906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107632#issuecomment-753244123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107906#pullrequestreview-560566719
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please squash the commits.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
