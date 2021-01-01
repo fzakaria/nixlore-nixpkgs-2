@@ -1,66 +1,80 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.python-codon-tables: init at 0.1.10
-Date: Fri, 01 Jan 2021 18:38:16 +0000
-Message-ID: <108153.patch.aa30970bc95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.dnachisel: init at 3.2.5
+Date: Fri, 01 Jan 2021 18:38:17 +0000
+Message-ID: <108153.patch.c6db0dab1153@nixpkgs.nixlore.dev>
 In-Reply-To: <108153@nixpkgs.nixlore.dev>
 References: <108153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108153/commits/aa30970bc95c4f270cff1769af582919b7a80687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108153/commits/c6db0dab11537f21ce55cb507760eb67d83e9c9d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-codon-tables/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-codon-tables/default.nix
+ .../python-modules/dnachisel/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dnachisel/default.nix
 
-diff --git a/pkgs/development/python-modules/python-codon-tables/default.nix b/pkgs/development/python-modules/python-codon-tables/default.nix
+diff --git a/pkgs/development/python-modules/dnachisel/default.nix b/pkgs/development/python-modules/dnachisel/default.nix
 new file mode 100644
-index 000000000000..4c1ec6a3a20e
+index 000000000000..465f1bb5b4d7
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-codon-tables/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/dnachisel/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+}:
++, biopython
++, docopt
++, flametree
++, numpy
++, proglog
++, python-codon-tables
++ }:
 +
 +buildPythonPackage rec {
-+  pname = "python-codon-tables";
-+  version = "0.1.10";
++  pname = "dnachisel";
++  version = "3.2.5";
 +
 +  src = fetchPypi {
-+    pname = "python_codon_tables";
-+    inherit version;
-+    sha256 = "265beac928cbb77c6745bc728471adc7ffef933b794be303d272ecb9ad37d3d4";
++    inherit pname version;
++    sha256 = "35301c5eda0baca5902403504e0b5a22eb65da92c2bbd23199d95c4a6bf0ef37";
 +  };
++
++  propagatedBuildInputs = [
++    biopython
++    docopt
++    flametree
++    numpy
++    proglog
++    python-codon-tables
++  ];
 +
 +  # no tests in tarball
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "python_codon_tables" ];
++  pythonImportsCheck = [ "dnachisel" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Edinburgh-Genome-Foundry/codon-usage-tables";
-+    description = "Codon Usage Tables for Python, from kazusa.or.jp";
++    homepage = "https://github.com/Edinburgh-Genome-Foundry/DnaChisel";
++    description = "Optimize DNA sequences under constraints";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ prusnak ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ca83318c8a8..af921af1cd99 100644
+index af921af1cd99..05abf503128c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4687,6 +4687,8 @@ in {
+@@ -1793,6 +1793,8 @@ in {
  
-   pysbd = callPackage ../development/python-modules/pysbd { };
+   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
  
-+  python-codon-tables = callPackage ../development/python-modules/python-codon-tables { };
++  dnachisel = callPackage ../development/python-modules/dnachisel { };
 +
-   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
+   dnslib = callPackage ../development/python-modules/dnslib { };
  
-   python-openems = callPackage ../development/python-modules/python-openems { };
+   dnspython = if isPy3k then
