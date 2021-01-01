@@ -1,26 +1,15 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vassal: 3.3.2 -> 3.14.12
-Date: Fri, 01 Jan 2021 21:45:24 +0000
-Message-ID: <107897.rc550810437@nixpkgs.nixlore.dev>
-In-Reply-To: <107897.rc550704841@nixpkgs.nixlore.dev>
-References: <107897@nixpkgs.nixlore.dev> <107897.rc550704841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] printrun: unstable-2015-03-10 -> 1.6.0
+Date: Fri, 01 Jan 2021 22:24:19 +0000
+Message-ID: <107986.merged.1609539859@nixpkgs.nixlore.dev>
+In-Reply-To: <107986@nixpkgs.nixlore.dev>
+References: <107986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107897#discussion_r550810437
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107986
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/vassal/default.nix b/pkgs/games/vassal/default.nix
-> @@ -1,19 +1,21 @@
-> -{ stdenv, fetchurl, jre, makeWrapper }:
-> +{ stdenv, fetchzip, jre, makeWrapper }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "VASSAL-3.3.2";
-> +  pname = "VASSAL";
-> +  version = "3.4.12";
-> +  name = "${pname}-${version}";
-
-Doesn't the derivation need a `name` argument?
+Merged into master as e2829e213634348a085c32e1e40c619b5476a8cd.
