@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulsion: init at 7.2
-Date: Fri, 01 Jan 2021 02:57:25 +0000
-Message-ID: <107831.rc550722947@nixpkgs.nixlore.dev>
-In-Reply-To: <107831.rc549751726@nixpkgs.nixlore.dev>
-References: <107831@nixpkgs.nixlore.dev> <107831.rc549751726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpegthumbnailer: enable generation of thumbnailer file
+Date: Fri, 01 Jan 2021 03:15:39 +0000
+Message-ID: <107632.c753246521@nixpkgs.nixlore.dev>
+In-Reply-To: <107632@nixpkgs.nixlore.dev>
+References: <107632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107831#discussion_r550722947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107632#issuecomment-753246521
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/emulsion/default.nix b/pkgs/applications/graphics/emulsion/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    Foundation
-> +    OpenGL
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $releaseDir/emulsion $out/bin/emulsion
-> +  '' + lib.optionals (stdenv.isLinux) ''
-
-```suggestion
-  '' + lib.optionalString stdenv.isLinux ''
-```
+Done
