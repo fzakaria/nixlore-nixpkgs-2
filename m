@@ -1,17 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] thunderbird: Add gpg/gpgme dependencies to fix smartcard usage
-Date: Fri, 01 Jan 2021 22:13:06 +0000
-Message-ID: <108157.r560608261@nixpkgs.nixlore.dev>
-In-Reply-To: <108157@nixpkgs.nixlore.dev>
-References: <108157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfx86exts: init at 0.4.3
+Date: Fri, 01 Jan 2021 22:15:39 +0000
+Message-ID: <108165.c753393202@nixpkgs.nixlore.dev>
+In-Reply-To: <108165@nixpkgs.nixlore.dev>
+References: <108165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108157#pullrequestreview-560608261
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108165#issuecomment-753393202
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Result of `nixpkgs-review pr 108165` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- elfx86exts
