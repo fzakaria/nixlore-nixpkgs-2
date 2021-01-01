@@ -1,17 +1,25 @@
-From: "jakeisnt" <jakeisnt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-scrobbler: init at 2.0.1
-Date: Fri, 01 Jan 2021 00:57:04 +0000
-Message-ID: <107993.c753234697@nixpkgs.nixlore.dev>
-In-Reply-To: <107993@nixpkgs.nixlore.dev>
-References: <107993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.advantage_air: init at 0.2.1
+Date: Fri, 01 Jan 2021 01:03:13 +0000
+Message-ID: <107894.rc550714191@nixpkgs.nixlore.dev>
+In-Reply-To: <107894.patch.43351b93e99e@nixpkgs.nixlore.dev>
+References: <107894@nixpkgs.nixlore.dev> <107894.patch.43351b93e99e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107993#issuecomment-753234697
-X-GitHub-Login: jakeisnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107894#discussion_r550714191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please change `Reorder mopidy package declarations` to `mopidy: sort package declarations`
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -11,7 +11,7 @@
+>      "actiontec" = ps: with ps; [ ];
+>      "adguard" = ps: with ps; [ adguardhome ];
+>      "ads" = ps: with ps; [ pyads ];
+> -    "advantage_air" = ps: with ps; [ ]; # missing inputs: advantage_air
+> +    "advantage_air" = ps: with ps; [ advantage_air ];
 
-This has been done.
+```suggestion
+    "advantage_air" = ps: with ps; [ advantage-air ];
+```
