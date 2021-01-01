@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-air-control-exporter: add passthru.tests
-Date: Fri, 01 Jan 2021 18:39:46 +0000
-Message-ID: <108123.r560599601@nixpkgs.nixlore.dev>
-In-Reply-To: <108123@nixpkgs.nixlore.dev>
-References: <108123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove trailing whitespace
+Date: Fri, 01 Jan 2021 18:40:49 +0000
+Message-ID: <108118.r560599646@nixpkgs.nixlore.dev>
+In-Reply-To: <108118@nixpkgs.nixlore.dev>
+References: <108118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108123#pullrequestreview-560599601
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108118#pullrequestreview-560599646
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+LGTM
+
+failures are broken on target branch
+```
+2 packages failed to build:
+apitrace minergate-cli
+
+7 packages built:
+deadd-notification-center firehol fusee-interfacee-tk keepass ly nanoblogger wavrsocvt
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
