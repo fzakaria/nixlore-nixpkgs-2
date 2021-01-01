@@ -1,25 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-smokeping-prober: init at 0.3.1 from git
-Date: Fri, 01 Jan 2021 04:32:26 +0000
-Message-ID: <107891.c753252943@nixpkgs.nixlore.dev>
-In-Reply-To: <107891@nixpkgs.nixlore.dev>
-References: <107891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
+Date: Fri, 01 Jan 2021 04:33:45 +0000
+Message-ID: <107845.rc550729737@nixpkgs.nixlore.dev>
+In-Reply-To: <107845.patch.a8bb8fcab274@nixpkgs.nixlore.dev>
+References: <107845@nixpkgs.nixlore.dev> <107845.patch.a8bb8fcab274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107891#issuecomment-753252943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#discussion_r550729737
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/openbabel/default.nix b/pkgs/development/libraries/openbabel/default.nix
+> @@ -1,34 +1,63 @@
+> [...]
+> +
+> +
+> +  buildPhase =
+> +    ''
+> +    mkdir $out
+> +    mkdir ob-build
+> +    cd ob-build
+> +    cmake -DRUN_SWIG=ON -DPYTHON_BINDINGS=ON -DCMAKE_INSTALL_PREFIX=$out -DLIB_INSTALL_DIR=$out  ../
 
-Result of `nixpkgs-review pr 107891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please do not overwrite buildPhase here. You can se the cmake flags via cmakeFlags:
 
-1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-1 package built:
-
-- prometheus-smokeping-prober
+```suggestion
+    cmakeFlags = [  "-DRUN_SWIG=ON" "-DPYTHON_BINDINGS=ON" ];
+```
