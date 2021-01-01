@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba4: Properly use Python 3 and fix PYTHONPATH
-Date: Fri, 01 Jan 2021 22:48:42 +0000
-Message-ID: <108177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba4: Properly use Python 3 and fix PYTHONPATH
+Date: Fri, 01 Jan 2021 22:48:43 +0000
+Message-ID: <108177.patch.f83f2b6390c5@nixpkgs.nixlore.dev>
+In-Reply-To: <108177@nixpkgs.nixlore.dev>
+References: <108177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108177/commits/f83f2b6390c5a1a24169266594bc659cb59cdc89
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,61 @@ Also this PR fixes the ugly Python 3 override.
 To test this, it's not enough to just build the package, but you should
 rather try a tool (like samba_dnsupdate) which is built on Python. If it
 does not return an ImportError, this change worked.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108177
-base-commit: 7cd1e0bdd13884865bed01dc15b0220a6d8baa2a
+ pkgs/servers/samba/4.x.nix      | 10 ++++++++--
+ pkgs/top-level/all-packages.nix |  1 -
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 164604242d86..c9f1e3d5be48 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , fetchurl
+-, python
++, python3
+ , pkgconfig
+ , bison
+ , flex
+@@ -79,7 +79,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    python
++    python3
++    python3.pkgs.wrapPython
+     readline
+     popt
+     dbus
+@@ -103,6 +104,8 @@ stdenv.mkDerivation rec {
+     ++ optional enableAcl acl
+     ++ optional enablePam pam;
+ 
++  pythonPath = [ python3.pkgs.dnspython tdb ];
++
+   postPatch = ''
+     # Removes absolute paths in scripts
+     sed -i 's,/sbin/,,g' ctdb/config/functions
+@@ -147,6 +150,9 @@ stdenv.mkDerivation rec {
+     patchelf --shrink-rpath "\$BIN";
+     EOF
+     find $out -type f -name \*.so -exec $SHELL -c "$SCRIPT" \;
++
++    # Fix PYTHONPATH for some tools
++    wrapPythonPrograms
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f306a3246ce..80332b9dfe58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17813,7 +17813,6 @@ in
+ 
+   samba4 = callPackage ../servers/samba/4.x.nix {
+     rpcgen = netbsd.rpcgen;
+-    python = python3;
+   };
+ 
+   samba = samba4;
