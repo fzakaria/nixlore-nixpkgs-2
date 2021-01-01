@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hamburger1984" <hamburger1984@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaldi: init at 2020-12-26
-Date: Fri, 01 Jan 2021 13:42:56 +0000
-Message-ID: <108027.merged.1609508576@nixpkgs.nixlore.dev>
-In-Reply-To: <108027@nixpkgs.nixlore.dev>
-References: <108027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] KDE Applications: 20.12.0, KDE Frameworks: 5.77, dependencies, patches
+Date: Fri, 01 Jan 2021 13:43:20 +0000
+Message-ID: <107666.c753318324@nixpkgs.nixlore.dev>
+In-Reply-To: <107666@nixpkgs.nixlore.dev>
+References: <107666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107666#issuecomment-753318324
+X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bcc26338d42c8bc53cf9ed4bc2ae7c28ab66f69.
+> > the hashes calculated by the previous script don't match the ones provided on the websites (is that just a different encoding of the same hash?)
+> 
+> Yes, this is just an encoding issue. The upstream websites undoubtedly list the SHA256 hashes in the conventional hexadecimal (base-16) notation, but all the Nix tools use base-32 (compact, but idiosyncratic).
+
+Okay. Then my script really would just improve the speed of generating srcs.nix. This does not justify the complexity, as this is not done that often, I guess.
+
+@ttuegel any objections towards rebasing this branch on latest staging?
+Also: is this form of PR fine or should I split this into more fine grained PRs?
