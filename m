@@ -1,28 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swego: init at 0.7
-Date: Fri, 01 Jan 2021 18:15:46 +0000
-Message-ID: <108106.c753359868@nixpkgs.nixlore.dev>
-In-Reply-To: <108106@nixpkgs.nixlore.dev>
-References: <108106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim: add vim_darwin package for macOS
+Date: Fri, 01 Jan 2021 18:16:48 +0000
+Message-ID: <108109.rc550792310@nixpkgs.nixlore.dev>
+In-Reply-To: <108109.patch.44de28c95d07@nixpkgs.nixlore.dev>
+References: <108109@nixpkgs.nixlore.dev> <108109.patch.44de28c95d07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108106#issuecomment-753359868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108109#discussion_r550792310
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108106` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24695,6 +24695,20 @@ in
+>      gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
+>    });
+>  
+> +  vim_darwin = (vim_configurable.override {
 
-  1 package failed to build:
-
-- swego
-```
-building
-# SimpleHTTPServer-golang/src/controllers
-src/controllers/parsingArgs.go:130:4: undefined: PrintEmbeddedFiles
-src/controllers/parsingArgs.go:138:4: undefined: PrintEmbeddedFiles
-src/controllers/parsingArgs.go:144:4: undefined: PrintEmbeddedFiles
-src/controllers/parsingArgs.go:153:2: undefined: PrintEmbeddedFiles
-src/controllers/parsingArgs.go:162:2: undefined: PrintEmbeddedFiles
+```suggestion
+  vim-darwin = (vim_configurable.override {
 ```
