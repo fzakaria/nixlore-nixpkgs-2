@@ -1,27 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-image-renderer: init at 2020-12-01
-Date: Fri, 01 Jan 2021 20:39:00 +0000
-Message-ID: <108142.rc550804650@nixpkgs.nixlore.dev>
-In-Reply-To: <108142.rc550803720@nixpkgs.nixlore.dev>
-References: <108142@nixpkgs.nixlore.dev> <108142.rc550803720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pulseaudio: fix build on darwin
+Date: Fri, 01 Jan 2021 20:44:27 +0000
+Message-ID: <108159.rc550804961@nixpkgs.nixlore.dev>
+In-Reply-To: <108159.rc550802715@nixpkgs.nixlore.dev>
+References: <108159@nixpkgs.nixlore.dev> <108159.rc550802715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108142#discussion_r550804650
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108159#discussion_r550804961
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17523,9 +17523,11 @@ in
 > [...]
-> +    install_path="$out/libexec/grafana-image-renderer"
-> +    mkdir -p $install_path
-> +    cp -R ../../node_modules $install_path
-> +    cp -R ./!(node_modules) $install_path
-> +    popd
-> +
-> +    mkdir -p $out/bin
-> +    cat >$out/bin/grafana-image-renderer <<EOF
+>    };
+>  
+> -  pulseaudio = callPackage ../servers/pulseaudio {
+> +  pulseaudio = callPackage ../servers/pulseaudio ({
+>      inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+> -  };
+> +  } // stdenv.lib.optionalAttrs stdenv.isDarwin {
+> +    autoreconfHook = buildPackages.autoreconfHook269;
 
-`makeWrapper` lacks the possibility to do `node filename`. Also, `app.js` isn't even executable and doesn't have a shebang.
+Hmm, yeah I do usually try to keep linux and darwin versions aligned, but in this case wouldn't we want to use the default autoconf when it works fine? What do you think?
+
+Error log: https://hydra.nixos.org/build/133894785/nixlog/1
