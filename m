@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
-Date: Fri, 01 Jan 2021 02:54:53 +0000
-Message-ID: <108092.rc550722582@nixpkgs.nixlore.dev>
-In-Reply-To: <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
-References: <108092@nixpkgs.nixlore.dev> <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pycapnp fixes
+Date: Fri, 01 Jan 2021 02:56:50 +0000
+Message-ID: <108088.rc550722799@nixpkgs.nixlore.dev>
+In-Reply-To: <108088.rc550712199@nixpkgs.nixlore.dev>
+References: <108088@nixpkgs.nixlore.dev> <108088.rc550712199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#discussion_r550722582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108088#discussion_r550722799
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/freeplane/default.nix b/pkgs/applications/misc/freeplane/default.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin $out/share
-> +    cp -a ./BIN/. $out/share/${pname}
-> +
-> +    cat > $out/bin/${pname} <<EOF
-> +    #!${runtimeShell}
-> +    export JAVA_HOME=${jdk11} PATH=${jdk11}/bin:$PATH FREEPLANE_BASE_DIR=$out/share/${pname}
+> diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
+> @@ -19,11 +19,9 @@ buildPythonPackage rec {
+>  
+>    checkInputs = [ nose ];
+>  
+> -  nativeBuildInputs = [ pkgconfig ];
+> +  propagatedNativeBuildInputs = [ pkgconfig ];
+>  
+> -  checkPhase = ''
+> -    nosetests
 
-I would prefer if we used makeWrapper for this.
+I just removed the test overrides – there's an upstream issue to include the test script in the pypi dist so next version bump should see tests working hopefully. Building from source is an option, but it uses "prose" which I have no experience with.
