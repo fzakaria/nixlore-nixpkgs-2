@@ -1,19 +1,17 @@
-From: "BrechtSerckx" <BrechtSerckx@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: etlegacy
-Date: Fri, 01 Jan 2021 20:40:20 +0000
-Message-ID: <101187.c753379757@nixpkgs.nixlore.dev>
-In-Reply-To: <101187@nixpkgs.nixlore.dev>
-References: <101187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogebra: 5-0-593-0 -> 5-0-609-0, geogebra6: 6-0-600-0 -> 6-0-609-0
+Date: Fri, 01 Jan 2021 21:49:08 +0000
+Message-ID: <101421.c753389219@nixpkgs.nixlore.dev>
+In-Reply-To: <101421@nixpkgs.nixlore.dev>
+References: <101421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101187#issuecomment-753379757
-X-GitHub-Login: BrechtSerckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101421#issuecomment-753389219
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a derivation to work: [gist](https://gist.github.com/BrechtSerckx/e1db24b0780a0ee3e374fc13dec3634e)
-This is for the 32-bit build, client only. Run `nix-build` and use the `etl` binary. 
+> did you test darwin @sikmir ? I had some strange bug, where the window wouldnt get any input, because it wont gain focus.
 
-Planning to properly package it and contribute to nixpkgs, but since it's my first package it'll require some more time.
-Also planning to get the server and omnibot working.
+Yes, it works for me on my macOS High Sierra.
