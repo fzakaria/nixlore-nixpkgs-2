@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: switch to cmake to fix missing plug-ins
-Date: Fri, 01 Jan 2021 00:55:24 +0000
-Message-ID: <107465.merged.1609462524@nixpkgs.nixlore.dev>
-In-Reply-To: <107465@nixpkgs.nixlore.dev>
-References: <107465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cakelisp: init at 0.1.0
+Date: Fri, 01 Jan 2021 04:50:35 +0000
+Message-ID: <107439.c753254521@nixpkgs.nixlore.dev>
+In-Reply-To: <107439@nixpkgs.nixlore.dev>
+References: <107439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439#issuecomment-753254521
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f33d6589afc83fc32098fa788cbf082258243af.
+@sbond75 please update the version to v0.1.0 (and refresh the sha256) https://github.com/makuto/cakelisp/releases
