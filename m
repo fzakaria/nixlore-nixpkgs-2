@@ -1,33 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.nix-derivation: jailbreak for QuickCheck
-Date: Sat, 02 Jan 2021 02:54:30 +0000
-Message-ID: <108189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.nix-derivation: jailbreak for QuickCheck
+Date: Sat, 02 Jan 2021 02:54:31 +0000
+Message-ID: <108189.patch.3b18d77302f3@nixpkgs.nixlore.dev>
+In-Reply-To: <108189@nixpkgs.nixlore.dev>
+References: <108189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108189/commits/3b18d77302f36ff1e48e7bcfea6083aaa3bbd5c5
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is for https://github.com/NixOS/nixpkgs/pull/107593.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108189
-base-commit: d9f4abfbb1e7cea70a185819885f4b04fe8eecf2
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 65f4c4db58ce..04ac84ad8dd9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1538,4 +1538,8 @@ self: super: {
+   # https://github.com/haskell/attoparsec/pull/168
+   attoparsec = doJailbreak super.attoparsec;
+ 
++  # Break out of overspecified constraint on QuickCheck.
++  # https://github.com/Gabriel439/Haskell-Nix-Derivation-Library/pull/10
++  nix-derivation = doJailbreak super.nix-derivation;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
