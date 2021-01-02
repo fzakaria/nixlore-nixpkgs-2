@@ -1,16 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.ppx_deriving: 4.5 -> 5.1 and related changes
-Date: Sat, 02 Jan 2021 09:13:15 +0000
-Message-ID: <108137.c753450689@nixpkgs.nixlore.dev>
-In-Reply-To: <108137@nixpkgs.nixlore.dev>
-References: <108137@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_geogebra:_5-0-609-0_=E2=86=92_5-0-620-0,_geogeb?= =?utf-8?q?ra6:_6-0-609-0_=E2=86=92_6-0-620-0?=
+Date: Sat, 02 Jan 2021 09:20:11 +0000
+Message-ID: <108172.c753451253@nixpkgs.nixlore.dev>
+In-Reply-To: <108172@nixpkgs.nixlore.dev>
+References: <108172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108137#issuecomment-753450689
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108172#issuecomment-753451253
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update of `sedlex_2` has been merged as 1c52824feda3e452470915c5b164b9223d8ccc46.
-The change in `ocaml-monadic` has been merged as fc20aedc9e10d03c52f68ec65e1fa46d3c8b334d.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or torch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- geogebra
+- geogebra6
