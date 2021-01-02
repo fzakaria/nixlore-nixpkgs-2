@@ -1,39 +1,27 @@
-From: "Matthias Herrmann" <matthias.mh.herrmann@googlemail.com>
+From: "PlushBeaver" <PlushBeaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcloud: 1.8.8 -> 1.8.9
-Date: Sat, 02 Jan 2021 11:08:09 +0000
-Message-ID: <108214.patch.5356935626f1@nixpkgs.nixlore.dev>
-In-Reply-To: <108214@nixpkgs.nixlore.dev>
-References: <108214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
+Date: Sat, 02 Jan 2021 11:11:15 +0000
+Message-ID: <108186.rc550871001@nixpkgs.nixlore.dev>
+In-Reply-To: <108186.rc550836017@nixpkgs.nixlore.dev>
+References: <108186@nixpkgs.nixlore.dev> <108186.rc550836017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108214/commits/5356935626f1c6d1ff8b63907331502cf00f92f5
-X-GitHub-Login: 2chilled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#discussion_r550871001
+X-GitHub-Login: PlushBeaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pcloud/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/catboost/nix-support.patch b/pkgs/development/python-modules/catboost/nix-support.patch
+> @@ -0,0 +1,124 @@
+> [...]
+> ++        makefile = 'python{}.{}CLANG7-LINUX-X86_64.makefile'.format(python_version()[0], 'CUDA.' if self.with_cuda else '')
+> +         make_cmd = [
+> +             'make', '-f', '../../make/' + makefile,
+> +-            'CC=clang-5.0',
+> +-            'CXX=clang++-5.0',
+> ++            'CC=clang',
+> ++            'CXX=clang++',
+> ++            'PYTHON=python2',
 
-diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
-index 7db633737d99..1b094fc442a6 100644
---- a/pkgs/applications/networking/pcloud/default.nix
-+++ b/pkgs/applications/networking/pcloud/default.nix
-@@ -26,13 +26,13 @@
- 
- let
-   pname = "pcloud";
--  version = "1.8.8";
-+  version = "1.8.9";
-   name = "${pname}-${version}";
- 
-   # Archive link's code thanks to: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pcloud-drive
-   src = fetchzip {
--    url = "https://api.pcloud.com/getpubzip?code=XZpnMpXZPWyhRfdvXUhyY6XpdfmQmJiLRmmV&filename=${name}.zip";
--    hash = "sha256-z9OeFkH6EVthg5Dz2mN3jlBTMhiMt/6bUIYFeMO6EXk=";
-+    url = "https://api.pcloud.com/getpubzip?code=XZjfKzXZ6h3uGRFId48VRNHHkuqajhRvMlPV&filename=${name}.zip";
-+    hash = "sha256:1bwdwfwgy3wwzlggi8qhf5q2bq2kqiqi3mgvsr9w0mxyaxxv13r8";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Python 2 is required for build scripts, they fail with Python 3. CatBoost itself can build for 2 & 3, but pyrsistent-0.17.3 not supported for interpreter python2.7 (pandas dependency).
