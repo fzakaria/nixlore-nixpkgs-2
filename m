@@ -1,38 +1,37 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "jumper149" <jumper149@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trash-cli: 0.20.11.23 -> 0.20.12.26
-Date: Sat, 02 Jan 2021 22:12:17 +0000
-Message-ID: <108265.patch.17136f61d523@nixpkgs.nixlore.dev>
-In-Reply-To: <108265@nixpkgs.nixlore.dev>
-References: <108265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2: 0.2.1 -> 0.2.2
+Date: Sat, 02 Jan 2021 22:13:44 +0000
+Message-ID: <108266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108265/commits/17136f61d52322ae77c5a7dcaff7f27d41c09d30
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108266
+X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trash-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+There is a new idris2 release.
 
-diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
-index fce992acd31d..767e3ea94626 100644
---- a/pkgs/tools/misc/trash-cli/default.nix
-+++ b/pkgs/tools/misc/trash-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "trash-cli";
--  version = "0.20.11.23";
-+  version = "0.20.12.26";
- 
-   src = fetchFromGitHub {
-     owner = "andreafrancia";
-     repo = "trash-cli";
-     rev = version;
--    sha256 = "1fjkmpnbpzxniypql68cpwc2rrnih8b34p8pzabrf55f49wcmcph";
-+    sha256 = "15iivl9xln1bw1zr2x5zvqyb6aj7mc8hfqi6dniq6xkp5m046ib7";
-   };
- 
-   propagatedBuildInputs = [ python3Packages.psutil ];
+
+###### Things done
+Just updated the source for the derivation.
+There don't seem to be any changes breaking compilation.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) (didn't test extensively, but REPL seems to work fine at least)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date (there is none)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @wchresta
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108266
+base-commit: 84b57757ad488263b39e2fae80cbd48cf8d00130
