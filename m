@@ -1,36 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.blockchain: init at 1.4.4
-Date: Sat, 02 Jan 2021 10:35:43 +0000
-Message-ID: <108211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.blockchain: init at 1.4.4
+Date: Sat, 02 Jan 2021 10:35:44 +0000
+Message-ID: <108211.patch.83234f7375b3@nixpkgs.nixlore.dev>
+In-Reply-To: <108211@nixpkgs.nixlore.dev>
+References: <108211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108211/commits/83234f7375b3771ffd4605fe870488c6db550fcd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client Blockchain Bitcoin Developer API
-
-https://github.com/blockchain/api-v1-client-python
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108211
-base-commit: 93c73833262157382cfa1d30010dce2d3b1eb426
+ .../python-modules/blockchain/default.nix     | 35 +++++++++++++++++++
+ .../home-assistant/component-packages.nix     |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 38 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/blockchain/default.nix
+
+diff --git a/pkgs/development/python-modules/blockchain/default.nix b/pkgs/development/python-modules/blockchain/default.nix
+new file mode 100644
+index 000000000000..e6d523c3c7b8
+--- /dev/null
++++ b/pkgs/development/python-modules/blockchain/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, future
++}:
++
++buildPythonPackage rec {
++  pname = "blockchain";
++  version = "1.4.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1qpbmz6dk5gx1996dswpipwhj6sp5j0dlfap012l46zqnvmkxanv";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace "enum-compat" ""
++  '';
++
++  propagatedBuildInputs = [
++    future
++  ];
++
++  # tests are interacting with the API and not mocking the calls
++  doCheck = false;
++
++  pythonImportsCheck = [ "blockchain" ];
++
++  meta = with lib; {
++    description = "Python client Blockchain Bitcoin Developer API";
++    homepage = "https://github.com/blockchain/api-v1-client-python";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index d26b1dedd88e..18b1bae1fd43 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -76,7 +76,7 @@
+     "beewi_smartclim" = ps: with ps; [ ]; # missing inputs: beewi_smartclim
+     "bh1750" = ps: with ps; [ smbus-cffi ]; # missing inputs: i2csense
+     "binary_sensor" = ps: with ps; [ ];
+-    "bitcoin" = ps: with ps; [ ]; # missing inputs: blockchain
++    "bitcoin" = ps: with ps; [ blockchain ];
+     "bizkaibus" = ps: with ps; [ ]; # missing inputs: bizkaibus
+     "blackbird" = ps: with ps; [ ]; # missing inputs: pyblackbird
+     "blebox" = ps: with ps; [ ]; # missing inputs: blebox_uniapi
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a53b50146fec..ff96b5b3ddf5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -916,6 +916,8 @@ in {
+ 
+   blivet = callPackage ../development/python-modules/blivet { };
+ 
++  blockchain = callPackage ../development/python-modules/blockchain { };
++
+   blockdiag = callPackage ../development/python-modules/blockdiag { };
+ 
+   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # Added 2020-11-29
