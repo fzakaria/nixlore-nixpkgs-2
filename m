@@ -1,56 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Kazimazi" <Kazimazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.camlp5:_7.13_=E2=86=92_7.14?=
-Date: Sat, 02 Jan 2021 09:59:58 +0000
-Message-ID: <108207.patch.e1f53c43aadb@nixpkgs.nixlore.dev>
-In-Reply-To: <108207@nixpkgs.nixlore.dev>
-References: <108207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron: fix tray icon in wayland
+Date: Sat, 02 Jan 2021 10:01:43 +0000
+Message-ID: <108208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108207/commits/e1f53c43aadb24652bf99f3522758052193e7cd9
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108208
+X-GitHub-Login: Kazimazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/camlp5/default.nix            | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+###### Motivation for this change
+- Element-desktop icon wasn't showing in the tray bar on wayland.
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index 5fb76a526016..6d68a320a910 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -1,20 +1,26 @@
--{ stdenv, fetchzip, ocaml }:
-+{ stdenv, fetchzip, ocaml, perl }:
-+
-+if stdenv.lib.versionOlder ocaml.version "4.02"
-+then throw "camlp5 is not available for OCaml ${ocaml.version}"
-+else
- 
- stdenv.mkDerivation {
- 
--  name = "camlp5-7.13";
-+  name = "camlp5-7.14";
- 
-   src = fetchzip {
--    url = "https://github.com/camlp5/camlp5/archive/rel713.tar.gz";
--    sha256 = "1d9spy3f5ahixm8nxxk086kpslzva669a5scn49am0s7vx4i71kp";
-+    url = "https://github.com/camlp5/camlp5/archive/rel714.tar.gz";
-+    sha256 = "1dd68bisbpqn5lq2pslm582hxglcxnbkgfkwhdz67z4w9d5nvr7w";
-   };
- 
--  buildInputs = [ ocaml ];
-+  buildInputs = [ ocaml perl ];
- 
-   prefixKey = "-prefix ";
- 
--  preConfigure = "configureFlagsArray=(--strict" +
--                  " --libdir $out/lib/ocaml/${ocaml.version}/site-lib)";
-+  preConfigure = ''
-+    configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
-+    patchShebangs ./config/find_stuffversion.pl
-+  '';
- 
-   buildFlags = [ "world.opt" ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108208
+base-commit: 71e24364c9773d2d4058ad3b488d618603b80023
