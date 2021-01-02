@@ -1,32 +1,34 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.gnuplot: autoreconf is not needed any longer.
-Date: Sat, 02 Jan 2021 05:22:30 +0000
-Message-ID: <108194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.gnuplot: autoreconf is not needed any longer.
+Date: Sat, 02 Jan 2021 05:22:31 +0000
+Message-ID: <108194.patch.4e677ba476af@nixpkgs.nixlore.dev>
+In-Reply-To: <108194@nixpkgs.nixlore.dev>
+References: <108194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108194/commits/4e677ba476af15728fe614cf438cc52c08fe08e1
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #108104
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108194
-base-commit: da613094f76df071b255d456eb6a124edeba2ce9
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index 5a02c97b6d01..e7bd38f67b0d 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -143,11 +143,6 @@ let
+ 
+         flycheck-rtags = fix-rtags super.flycheck-rtags;
+ 
+-        gnuplot = super.gnuplot.overrideAttrs (old: {
+-          nativeBuildInputs =
+-            (old.nativeBuildInputs or [ ]) ++ [ pkgs.autoreconfHook ];
+-        });
+-
+         pdf-tools = super.pdf-tools.overrideAttrs (old: {
+           nativeBuildInputs = [ external.pkgconfig ];
+           buildInputs = with external; old.buildInputs ++ [ autoconf automake libpng zlib poppler ];
