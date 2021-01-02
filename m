@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: reach back to upstream on .pc file breakage from systemd/systemd#17009
-Date: Sat, 02 Jan 2021 03:05:45 +0000
-Message-ID: <106351.c753422834@nixpkgs.nixlore.dev>
-In-Reply-To: <106351@nixpkgs.nixlore.dev>
-References: <106351@nixpkgs.nixlore.dev>
+Subject: Re: wireplumber
+Date: Sat, 02 Jan 2021 07:25:37 +0000
+Message-ID: <106128.c753442687@nixpkgs.nixlore.dev>
+In-Reply-To: <106128@nixpkgs.nixlore.dev>
+References: <106128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106351#issuecomment-753422834
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106128#issuecomment-753442687
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see... the usecase of "let's not pull in Systemd just for a pkg-configs file" didn't cross my mind. And it makes sense as you might want to avoid rebuild in those cases. Didn't think of that.
+I packed this anyway and have it building, I'll send it at some point, until then it's here: https://github.com/colemickens/nixcfg/blob/689413b38a596f9ac88984f4d797ef6cc8a29285/pkgs/wireplumber/default.nix
 
-Thanks for the clarification. It's clear to me now.
+In the meantime, and related to @eadwu's hint, now that JACK-y things seem to be working better, I can indeed do some visual input/output routing in `qjackctl`.
