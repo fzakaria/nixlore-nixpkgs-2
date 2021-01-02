@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luajit_2_0: 2.0.5-2020-09-27 -> 2.0.5-2020-12-28, luajit_2_1: 2.1.0-2020-09-30 -> 2.1.0-2020-12-28
-Date: Sat, 02 Jan 2021 08:40:58 +0000
-Message-ID: <108198.r560626674@nixpkgs.nixlore.dev>
-In-Reply-To: <108198@nixpkgs.nixlore.dev>
-References: <108198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.trytond: 5.8.1 -> 5.8.2
+Date: Sat, 02 Jan 2021 08:42:19 +0000
+Message-ID: <108192.merged.1609576939@nixpkgs.nixlore.dev>
+In-Reply-To: <108192@nixpkgs.nixlore.dev>
+References: <108192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108198#pullrequestreview-560626674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108192
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 3d87e7d19bdc37bea35c005ccc11832f693ee808.
