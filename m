@@ -1,15 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hub: Add test, git reference
-Date: Sat, 02 Jan 2021 23:30:58 +0000
-Message-ID: <107887.c753543429@nixpkgs.nixlore.dev>
-In-Reply-To: <107887@nixpkgs.nixlore.dev>
-References: <107887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
+Date: Sat, 02 Jan 2021 23:53:43 +0000
+Message-ID: <108032.rc550934464@nixpkgs.nixlore.dev>
+In-Reply-To: <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
+References: <108032@nixpkgs.nixlore.dev> <108032.patch.494ed4d6ee6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107887#issuecomment-753543429
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550934464
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus Is there a reason you're not using `installCheckPhase` ([example](https://github.com/NixOS/nixpkgs/commit/51031a8d73007115dd5ba9b71449483704699685)) for tests like this? Booting two VMs for a basic test seems kind of heavy and it doesn't cover darwin either.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -160,6 +160,88 @@ stdenv.mkDerivation {
+>        --replace \
+>        "find_program('objcopy'" \
+>        "find_program('${stdenv.cc.bintools.targetPrefix}objcopy'"
+> +  '' + (let
+> +
+> +    # The folllowing dlopen patches ensures that all the features that are
+
+```suggestion
+    # The folllowing dlopen patches ensure that all the features that are
+```
