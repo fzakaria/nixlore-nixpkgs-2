@@ -1,134 +1,62 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] jed: init at 0.99-19
-Date: Sat, 02 Jan 2021 20:53:39 +0000
-Message-ID: <108261.patch.03b1d53aceb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] dialog: 1.3-20190211 -> 1.3-20201126
+Date: Sat, 02 Jan 2021 20:53:40 +0000
+Message-ID: <108261.patch.5ccb5d4ca38a@nixpkgs.nixlore.dev>
 In-Reply-To: <108261@nixpkgs.nixlore.dev>
 References: <108261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261/commits/03b1d53aceb64eb178c9012bd87538c29d2f5077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261/commits/5ccb5d4ca38a5897a5e11e0cfae2bbff5be6911b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jed/default.nix | 95 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/applications/editors/jed/default.nix
+ pkgs/development/tools/misc/dialog/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/editors/jed/default.nix b/pkgs/applications/editors/jed/default.nix
-new file mode 100644
-index 000000000000..e3be0139abf4
---- /dev/null
-+++ b/pkgs/applications/editors/jed/default.nix
-@@ -0,0 +1,95 @@
-+{ stdenv, fetchzip
-+, pkg-config
-+, gpm
-+, libXext
-+, libXft
-+, libXt
-+, ncurses5
-+, slang
-+} :
-+
-+stdenv.mkDerivation rec {
-+  pname = "jed";
-+  version = "0.99-19";
-+
-+  src = fetchzip {
-+    url = "https://www.jedsoft.org/releases/${pname}/${pname}-${version}.tar.bz2";
-+    sha256 = "sha256-vzeX0P+2+IuKtrX+2lQDeJj7VMDS6XurD2pb2jhxy2Q=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    gpm
-+    libXext
-+    libXft
-+    libXt
-+    ncurses5
-+    slang
-+  ];
-+
-+  configureFlags = [
-+    "CC=cc"
-+    "--with-slang=${slang}"
-+    "JED_ROOT=${placeholder "out"}/share/jed"
-+  ];
-+
-+  makeFlags = [
-+    "jed" "xjed" "rgrep"
-+  ];
-+
-+  postPatch = ''
-+    for i in autoconf/Makefile autoconf/Makefile.in \
-+             doc/tm/Makefile src/Makefile.in; do
-+      sed -e 's|/bin/cp|cp|' -i $i
-+    done
-+    for i in autoconf/aclocal.m4 configure; do
-+      sed -e 's|ncurses5|ncurses|' -i $i
-+    done
-+  '';
-+
-+  postInstall = ''
-+    install -D src/objs/rgrep $out/bin
-+  '';
-+
+diff --git a/pkgs/development/tools/misc/dialog/default.nix b/pkgs/development/tools/misc/dialog/default.nix
+index ead105779788..c56620e3105e 100644
+--- a/pkgs/development/tools/misc/dialog/default.nix
++++ b/pkgs/development/tools/misc/dialog/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, ncurses
++{ stdenv, fetchurl
++, ncurses
+ , withLibrary ? false, libtool
+ , unicodeSupport ? true
+ , enableShared ? !stdenv.isDarwin
+@@ -9,14 +10,14 @@ assert unicodeSupport -> ncurses.unicode && ncurses != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "dialog";
+-  version = "1.3-20190211";
++  version = "1.3-20201126";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/dialog/${pname}-${version}.tgz"
+       "https://invisible-mirror.net/archives/dialog/${pname}-${version}.tgz"
+     ];
+-    sha256 = "1lx0bvradzx1zl7znlrsnyljcs596r7wamkhyq37ikbxsy4y5h29";
++    sha256 = "sha256-ySM6bI6jOlniN45RRq4r0TtRl0TP22R690IK2sWtOGY=";
+   };
+ 
+   buildInputs = [ ncurses ];
+@@ -30,11 +31,11 @@ stdenv.mkDerivation rec {
+ 
+   installTargets = [ "install${stdenv.lib.optionalString withLibrary "-full"}" ];
+ 
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "A programmable text editor written around S-Lang";
-+    longDescription = ''
-+      JED is a freely available text editor for Unix, VMS, MSDOS, OS/2, BeOS,
-+      QNX, and win9X/NT platforms. Although it is a powerful editor designed for
-+      use by programmers, its drop-down menu facility make it one of the
-+      friendliest text editors around. Hence it is ideal for composing simple
-+      email messages as well as editing complex programs in a variety of
-+      computer languages.
-+
-+      JED makes extensive use of the S-Lang library, which endows it with the
-+      powerful S-Lang scripting language. Some of its features are:
-+
-+      - Color syntax highlighting on color terminals, e.g., Linux console or a
-+        remote color terminal via dialup (as well as Xjed)
-+      - Folding support
-+      - Drop-down menus on _ALL_ terminals/platforms
-+      - Emulation of Emacs, EDT, Wordstar, Borland, and Brief editors
-+      - Extensible in the C-like S-Lang language making the editor completely
-+        customizable.
-+      - Capable of reading GNU info files from within JED's info browser
-+      - A variety of programming modes (with syntax highlighting) are available
-+        including C, C++, FORTRAN, TeX, HTML, SH, python, IDL, DCL, NROFF...
-+      - Edit TeX files with AUC-TeX style editing (BiBTeX support too)
-+      - Asynchronous subprocess support allowing one to compile from within the
-+        editor
-+      - Built-in support for the GPM mouse driver on Linux console
-+      - Abbreviation mode and Dynamic abbreviation mode
-+      - 8 bit clean with mute/dead key support
-+      - Supported on most Unix, VMS, OS/2, MSDOS (386+), win9X/NT, QNX, and BeOS
-+        systems
-+      - Rectangular cut/paste; regular expressions; incremental searches; search
-+        replace across multiple files; multiple windows; multiple buffers; shell
-+        modes; directory editor (dired); mail; rmail; ispell; and much, much
-+        more
-+    '';
-+    homepage = "https://www.jedsoft.org/jed/index.html";
-+    license = licenses.gpl2Plus;
-+    platforms = slang.meta.platforms;
-+  };
-+}
-+# TODO: build tex documentation
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c9a1f4cce95..c0f40358818b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22477,6 +22477,8 @@ in
- 
-   jdupes = callPackage ../tools/misc/jdupes { };
- 
-+  jed = callPackage ../applications/editors/jed { };
-+
-   jedit = callPackage ../applications/editors/jedit { };
- 
-   jgmenu = callPackage ../applications/misc/jgmenu { };
+     homepage = "https://invisible-island.net/dialog/dialog.html";
+     description = "Display dialog boxes from shell";
+-    license = stdenv.lib.licenses.lgpl21Plus;
+-    maintainers = [ stdenv.lib.maintainers.spacefrogg ];
+-    platforms = stdenv.lib.platforms.all;
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ AndersonTorres spacefrogg ];
++    platforms = ncurses.meta.platforms;
+   };
+ }
