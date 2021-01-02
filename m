@@ -1,31 +1,33 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clojure: add thiagokokada as maintainer
-Date: Sat, 02 Jan 2021 02:20:03 +0000
-Message-ID: <108187.patch.5f2feb6e3d18@nixpkgs.nixlore.dev>
-In-Reply-To: <108187@nixpkgs.nixlore.dev>
-References: <108187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.attoparsec: jailbreak because of new version of Quickcheck
+Date: Sat, 02 Jan 2021 02:23:17 +0000
+Message-ID: <108188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108187/commits/5f2feb6e3d1856782e487ba4495c786af97d2bcc
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108188
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index c2eeba7b8cbd..06e18c96ac38 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-       offers a software transactional memory system and reactive Agent
-       system that ensure clean, correct, multithreaded designs.
-     '';
--    maintainers = with maintainers; [ jlesquembre ];
-+    maintainers = with maintainers; [ jlesquembre thiagokokada ];
-     platforms = platforms.unix;
-   };
- }
+This is for https://github.com/NixOS/nixpkgs/pull/107593.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108188
+base-commit: e61aa1530714d2832bfbc556df17ac0551b9fa63
