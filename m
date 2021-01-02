@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] stdenv: trim random seed to avoid reference cycles
-Date: Sat, 02 Jan 2021 10:01:35 +0000
-Message-ID: <106954.merged.1609581695@nixpkgs.nixlore.dev>
-In-Reply-To: <106954@nixpkgs.nixlore.dev>
-References: <106954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: fix Before= on the systemd-vconsole-setup unit
+Date: Sat, 02 Jan 2021 10:04:15 +0000
+Message-ID: <106787.merged.1609581855@nixpkgs.nixlore.dev>
+In-Reply-To: <106787@nixpkgs.nixlore.dev>
+References: <106787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106954
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106787
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c2884c4011a9496b67ae2ccd8af126854628014b.
+Merged into master as 88738dd72d05ce6bcb7e5e2bb2ff0836d3cfa776.
