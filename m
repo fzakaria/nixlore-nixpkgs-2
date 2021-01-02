@@ -1,24 +1,15 @@
-From: "schvabodka-man" <schvabodka-man@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xenia(Xbox 360 emulator)
-Date: Sat, 02 Jan 2021 10:51:40 +0000
-Message-ID: <108212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring: refactor
+Date: Sat, 02 Jan 2021 10:57:13 +0000
+Message-ID: <108062.merged.1609585033@nixpkgs.nixlore.dev>
+In-Reply-To: <108062@nixpkgs.nixlore.dev>
+References: <108062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108212
-X-GitHub-Login: schvabodka-man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108062
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Xbox 360 emulator. Already working and can run tons of games. There is already an rpcs3 in repos(PS3 emu) so it would be kinda nice pair :)
-
-**Metadata**
-
-* homepage URL: https://xenia.jp
-* source URL: https://github.com/xenia-project/xenia
-* license: https://github.com/xenia-project/xenia/blob/master/LICENSE - some custom FOSS license
-* platforms: Linux and Windows. No macos support
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108212
+Merged into master as 77839b5a5570cd2fadd12507ea046a61d91f2622.
