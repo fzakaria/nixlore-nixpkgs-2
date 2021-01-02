@@ -1,33 +1,47 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayvnc: 0.3.1 -> 0.4.0
-Date: Sat, 02 Jan 2021 14:48:19 +0000
-Message-ID: <108226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayvnc: 0.3.1 -> 0.4.0
+Date: Sat, 02 Jan 2021 14:48:20 +0000
+Message-ID: <108226.patch.ac0fe3b0c016@nixpkgs.nixlore.dev>
+In-Reply-To: <108226@nixpkgs.nixlore.dev>
+References: <108226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108226/commits/ac0fe3b0c016115b5fa94db700a2d2953c1402a0
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Depends on #108004.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108226
-base-commit: ada4111334d77e1d8fc8ab4d63c4d42cc7a09ab3
+ pkgs/applications/networking/remote/wayvnc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/wayvnc/default.nix b/pkgs/applications/networking/remote/wayvnc/default.nix
+index e8fbec0d91a9..8c647eb2b531 100644
+--- a/pkgs/applications/networking/remote/wayvnc/default.nix
++++ b/pkgs/applications/networking/remote/wayvnc/default.nix
+@@ -1,20 +1,20 @@
+ { stdenv, fetchFromGitHub, meson, pkg-config, ninja, scdoc
+-, pixman, libxkbcommon, wayland, neatvnc, libdrm, libX11, aml
++, pixman, libxkbcommon, wayland, neatvnc, libdrm, libX11, aml, pam
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wayvnc";
+-  version = "0.3.1";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "any1";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1vlrk6zdkv0kl1ckxv65nay9vm6yjrs4kadsdvp42nryiifrdhad";
++    sha256 = "0q48fgh6gf3jicy4bk3kq18h9lhqfq9qz32ri6j9ffvbb8mcw64s";
+   };
+ 
+   nativeBuildInputs = [ meson pkg-config ninja scdoc wayland ];
+-  buildInputs = [ pixman libxkbcommon wayland neatvnc libdrm libX11 aml ];
++  buildInputs = [ pixman libxkbcommon wayland neatvnc libdrm libX11 aml pam ];
+ 
+   meta = with stdenv.lib; {
+     description = "A VNC server for wlroots based Wayland compositors";
