@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The NixOS SD image cannot be cross-compiled
-Date: Fri, 01 Jan 2021 22:42:43 +0000
-Message-ID: <106759.c753399378@nixpkgs.nixlore.dev>
-In-Reply-To: <106759@nixpkgs.nixlore.dev>
-References: <106759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 1.9.5d -> 1.9.6c
+Date: Sat, 02 Jan 2021 01:43:14 +0000
+Message-ID: <106998.c753415690@nixpkgs.nixlore.dev>
+In-Reply-To: <106998@nixpkgs.nixlore.dev>
+References: <106998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106759#issuecomment-753399378
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106998#issuecomment-753415690
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least the aarch64 sd image did build in https://github.com/NixOS/nixpkgs/pull/108173.
+Result of `nixpkgs-review pr 106998` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sunvox
+
+Working fine and code LGTM
