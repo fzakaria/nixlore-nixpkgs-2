@@ -1,33 +1,40 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgroundcontrol: 4.0.10 -> 4.0.11
-Date: Sat, 02 Jan 2021 03:25:53 +0000
-Message-ID: <108190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgroundcontrol: 4.0.10 -> 4.0.11
+Date: Sat, 02 Jan 2021 03:25:54 +0000
+Message-ID: <108190.patch.92e33047928f@nixpkgs.nixlore.dev>
+In-Reply-To: <108190@nixpkgs.nixlore.dev>
+References: <108190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108190/commits/92e33047928f66b783efef525cdd1da6da882954
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates QGroundControl to the latest version. Tested that the application opens correctly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108190
-base-commit: 0b0760b5e0a899f88ab88fae0098d63a933c6d51
+ pkgs/applications/science/robotics/qgroundcontrol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
+index 8710b88ced36..023a4fc8b6a3 100644
+--- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
++++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
+@@ -6,7 +6,7 @@
+ 
+ mkDerivation rec {
+   pname = "qgroundcontrol";
+-  version = "4.0.10";
++  version = "4.0.11";
+ 
+   qtInputs = [
+     qtbase qtcharts qtlocation qtserialport qtsvg qtquickcontrols2
+@@ -62,7 +62,7 @@ mkDerivation rec {
+     owner = "mavlink";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1jmhhd2nwxq3m9rzzmrjls8f6hhj52ia71b1sv4vvcjh802cha8g";
++    sha256 = "14pk1vmcpg2cc5p100chbhnynclcwyqmyb2n2w11vvk0l2c9z1gz";
+     fetchSubmodules = true;
+   };
+ 
