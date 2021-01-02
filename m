@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
-Date: Sat, 02 Jan 2021 19:22:31 +0000
-Message-ID: <108092.rc550912311@nixpkgs.nixlore.dev>
-In-Reply-To: <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
-References: <108092@nixpkgs.nixlore.dev> <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] Update Haskell package set to Stackage Nightly 2021-01-02 (plus other fixes)
+Date: Sat, 02 Jan 2021 19:22:34 +0000
+Message-ID: <108252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#discussion_r550912311
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/freeplane/default.nix b/pkgs/applications/misc/freeplane/default.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Mind-mapping software";
-> +    homepage = "https://freeplane.org/";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.linux;
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2021-01-08 20:00 +01:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-Considering this is a Java package, it should work in macOS too right :thinking: ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108252
+base-commit: e49e3a756b325ca47f31c11bddd296d807f2eca0
