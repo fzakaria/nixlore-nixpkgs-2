@@ -1,112 +1,134 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] slang: cleanup and minor changes
-Date: Sat, 02 Jan 2021 20:53:38 +0000
-Message-ID: <108261.patch.cdad15e51ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] jed: init at 0.99-19
+Date: Sat, 02 Jan 2021 20:53:39 +0000
+Message-ID: <108261.patch.03b1d53aceb6@nixpkgs.nixlore.dev>
 In-Reply-To: <108261@nixpkgs.nixlore.dev>
 References: <108261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261/commits/cdad15e51ab65ef07e11219ca662a9e73241ac65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261/commits/03b1d53aceb64eb178c9012bd87538c29d2f5077
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, adding myself to maintainers list
 ---
- pkgs/development/libraries/slang/default.nix | 58 +++++++++++++++-----
- 1 file changed, 45 insertions(+), 13 deletions(-)
+ pkgs/applications/editors/jed/default.nix | 95 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/applications/editors/jed/default.nix
 
-diff --git a/pkgs/development/libraries/slang/default.nix b/pkgs/development/libraries/slang/default.nix
-index 9b7905c180a9..010590b0fcd9 100644
---- a/pkgs/development/libraries/slang/default.nix
-+++ b/pkgs/development/libraries/slang/default.nix
-@@ -1,10 +1,19 @@
--{ stdenv, fetchurl, ncurses, pcre, libpng, zlib, readline, libiconv }:
-+{ stdenv, fetchurl
-+, libiconv
-+, libpng
-+, ncurses
-+, pcre
-+, readline
-+, zlib
-+}:
- 
- stdenv.mkDerivation rec {
--  name = "slang-2.3.2";
-+  pname = "slang";
-+  version = "2.3.2";
+diff --git a/pkgs/applications/editors/jed/default.nix b/pkgs/applications/editors/jed/default.nix
+new file mode 100644
+index 000000000000..e3be0139abf4
+--- /dev/null
++++ b/pkgs/applications/editors/jed/default.nix
+@@ -0,0 +1,95 @@
++{ stdenv, fetchzip
++, pkg-config
++, gpm
++, libXext
++, libXft
++, libXt
++, ncurses5
++, slang
++} :
 +
-   src = fetchurl {
--    url = "https://www.jedsoft.org/releases/slang/${name}.tar.bz2";
--    sha256 = "06p379fqn6w38rdpqi98irxi2bf4llb0rja3dlgkqz7nqh7kp7pw";
-+    url = "https://www.jedsoft.org/releases/slang/${pname}-${version}.tar.bz2";
-+    sha256 = "sha256-/J47D8T2fDwfbUPJDBalxC0Re44oRXxbRoMbi1064xo=";
-   };
- 
-   outputs = [ "out" "dev" "man" "doc" ];
-@@ -13,21 +22,24 @@ stdenv.mkDerivation rec {
- 
-   # Fix some wrong hardcoded paths
-   preConfigure = ''
--    sed -i -e "s|/usr/lib/terminfo|${ncurses.out}/lib/terminfo|" configure
--    sed -i -e "s|/usr/lib/terminfo|${ncurses.out}/lib/terminfo|" src/sltermin.c
--    sed -i -e "s|/bin/ln|ln|" src/Makefile.in
--    sed -i -e "s|-ltermcap|-lncurses|" ./configure
-+    sed -ie "s|/usr/lib/terminfo|${ncurses.out}/lib/terminfo|" configure
-+    sed -ie "s|/usr/lib/terminfo|${ncurses.out}/lib/terminfo|" src/sltermin.c
-+    sed -ie "s|/bin/ln|ln|" src/Makefile.in
-+    sed -ie "s|-ltermcap|-lncurses|" ./configure
-   '';
- 
-   configureFlags = [
--    "--with-png=${libpng.dev}"
--    "--with-z=${zlib.dev}"
-     "--with-pcre=${pcre.dev}"
-+    "--with-png=${libpng.dev}"
-     "--with-readline=${readline.dev}"
-+    "--with-z=${zlib.dev}"
-   ];
- 
-   buildInputs = [
--    pcre libpng zlib readline
-+    libpng
-+    pcre
-+    readline
-+    zlib
-   ] ++ stdenv.lib.optionals (stdenv.isDarwin) [ libiconv ];
- 
-   propagatedBuildInputs = [ ncurses ];
-@@ -41,10 +53,30 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "A multi-platform programmer's library designed to allow a developer to create robust software";
-+    description = "A small, embeddable multi-platform programming library";
++stdenv.mkDerivation rec {
++  pname = "jed";
++  version = "0.99-19";
++
++  src = fetchzip {
++    url = "https://www.jedsoft.org/releases/${pname}/${pname}-${version}.tar.bz2";
++    sha256 = "sha256-vzeX0P+2+IuKtrX+2lQDeJj7VMDS6XurD2pb2jhxy2Q=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    gpm
++    libXext
++    libXft
++    libXt
++    ncurses5
++    slang
++  ];
++
++  configureFlags = [
++    "CC=cc"
++    "--with-slang=${slang}"
++    "JED_ROOT=${placeholder "out"}/share/jed"
++  ];
++
++  makeFlags = [
++    "jed" "xjed" "rgrep"
++  ];
++
++  postPatch = ''
++    for i in autoconf/Makefile autoconf/Makefile.in \
++             doc/tm/Makefile src/Makefile.in; do
++      sed -e 's|/bin/cp|cp|' -i $i
++    done
++    for i in autoconf/aclocal.m4 configure; do
++      sed -e 's|ncurses5|ncurses|' -i $i
++    done
++  '';
++
++  postInstall = ''
++    install -D src/objs/rgrep $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A programmable text editor written around S-Lang";
 +    longDescription = ''
-+      S-Lang is an interpreted language that was designed from the start to be
-+      easily embedded into a program to provide it with a powerful extension
-+      language. Examples of programs that use S-Lang as an extension language
-+      include the jed text editor and the slrn newsreader. Although S-Lang does
-+      not exist as a separate application, it is distributed with a quite
-+      capable program called slsh ("slang-shell") that embeds the interpreter
-+      and allows one to execute S-Lang scripts, or simply experiment with S-Lang
-+      at an interactive prompt. Many of the the examples in this document are
-+      presented in the context of one of the above applications.
++      JED is a freely available text editor for Unix, VMS, MSDOS, OS/2, BeOS,
++      QNX, and win9X/NT platforms. Although it is a powerful editor designed for
++      use by programmers, its drop-down menu facility make it one of the
++      friendliest text editors around. Hence it is ideal for composing simple
++      email messages as well as editing complex programs in a variety of
++      computer languages.
 +
-+      S-Lang is also a programmer's library that permits a programmer to develop
-+      sophisticated platform-independent software. In addition to providing the
-+      S-Lang interpreter, the library provides facilities for screen management,
-+      keymaps, low-level terminal I/O, etc. However, this document is concerned
-+      only with the extension language and does not address these other features
-+      of the S-Lang library. For information about the other components of the
-+      library, the reader is referred to the S-Lang Library C Programmer's
-+      Guide.
++      JED makes extensive use of the S-Lang library, which endows it with the
++      powerful S-Lang scripting language. Some of its features are:
++
++      - Color syntax highlighting on color terminals, e.g., Linux console or a
++        remote color terminal via dialup (as well as Xjed)
++      - Folding support
++      - Drop-down menus on _ALL_ terminals/platforms
++      - Emulation of Emacs, EDT, Wordstar, Borland, and Brief editors
++      - Extensible in the C-like S-Lang language making the editor completely
++        customizable.
++      - Capable of reading GNU info files from within JED's info browser
++      - A variety of programming modes (with syntax highlighting) are available
++        including C, C++, FORTRAN, TeX, HTML, SH, python, IDL, DCL, NROFF...
++      - Edit TeX files with AUC-TeX style editing (BiBTeX support too)
++      - Asynchronous subprocess support allowing one to compile from within the
++        editor
++      - Built-in support for the GPM mouse driver on Linux console
++      - Abbreviation mode and Dynamic abbreviation mode
++      - 8 bit clean with mute/dead key support
++      - Supported on most Unix, VMS, OS/2, MSDOS (386+), win9X/NT, QNX, and BeOS
++        systems
++      - Rectangular cut/paste; regular expressions; incremental searches; search
++        replace across multiple files; multiple windows; multiple buffers; shell
++        modes; directory editor (dired); mail; rmail; ispell; and much, much
++        more
 +    '';
-     homepage = "http://www.jedsoft.org/slang/";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
-   };
- }
++    homepage = "https://www.jedsoft.org/jed/index.html";
++    license = licenses.gpl2Plus;
++    platforms = slang.meta.platforms;
++  };
++}
++# TODO: build tex documentation
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c9a1f4cce95..c0f40358818b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22477,6 +22477,8 @@ in
+ 
+   jdupes = callPackage ../tools/misc/jdupes { };
+ 
++  jed = callPackage ../applications/editors/jed { };
++
+   jedit = callPackage ../applications/editors/jedit { };
+ 
+   jgmenu = callPackage ../applications/misc/jgmenu { };
