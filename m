@@ -1,27 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fishy" <fishy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pslib: Init at 0.4.6
-Date: Sat, 02 Jan 2021 18:03:40 +0000
-Message-ID: <107058.rc550905546@nixpkgs.nixlore.dev>
-In-Reply-To: <107058.rc550708720@nixpkgs.nixlore.dev>
-References: <107058@nixpkgs.nixlore.dev> <107058.rc550708720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_2-dev: init at dev.go2go branch
+Date: Sat, 02 Jan 2021 18:39:57 +0000
+Message-ID: <107538.c753513817@nixpkgs.nixlore.dev>
+In-Reply-To: <107538@nixpkgs.nixlore.dev>
+References: <107538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107058#discussion_r550905546
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107538#issuecomment-753513817
+X-GitHub-Login: fishy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pslib/default.nix b/pkgs/development/libraries/pslib/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  done
-> +  mkdir -p $dev/include
-> +  mv ../include/libps $dev/include
-> +  if test -d nix-support; then
-> +      mv nix-support $dev
-> +  fi
-> +  mkdir -p $doc/share/doc/${pname}
-> +  cp -r ../doc/. $doc/share/doc/${pname}
+With the merge of this (or at least I believe so, I'm new to nixpkgs), my `go-1.15.6` auto upgraded to `go-2` with `nix-channel --update && nix-env -u`.
 
-Sure. Thank you for reminding.
+Should we rename this one as something like `go2-2` to avoid that? Or what's the correct way to "pin" my go at `1.*`, but still keep updated?
