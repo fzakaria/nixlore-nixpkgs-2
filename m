@@ -1,30 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.reflink: init at 0.2.1
-Date: Sat, 02 Jan 2021 08:39:04 +0000
-Message-ID: <108203.rc550859518@nixpkgs.nixlore.dev>
-In-Reply-To: <108203.patch.a1668d0d7b48@nixpkgs.nixlore.dev>
-References: <108203@nixpkgs.nixlore.dev> <108203.patch.a1668d0d7b48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hole: init at 0.5.1
+Date: Sat, 02 Jan 2021 08:39:12 +0000
+Message-ID: <108202.c753448078@nixpkgs.nixlore.dev>
+In-Reply-To: <108202@nixpkgs.nixlore.dev>
+References: <108202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108203#discussion_r550859518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108202#issuecomment-753448078
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reflink/default.nix b/pkgs/development/python-modules/reflink/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ cffi pytestrunner ];
-> +
-> +  checkInputs = [ pytestCheckHook ];
-> +
-> +  # FIXME: These do not work, and I have been unable to figure out why.
-> +  doCheck = false;
-> +
+Result of `nixpkgs-review pr 108202` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pythonImportsCheck = [ "reflink" ];
+  3 packages built:
 
-```
+- python37Packages.hole
+- python38Packages.hole
+- python39Packages.hole
