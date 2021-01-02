@@ -1,52 +1,51 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
-Date: Sat, 02 Jan 2021 16:34:10 +0000
-Message-ID: <108228.c753494875@nixpkgs.nixlore.dev>
-In-Reply-To: <108228@nixpkgs.nixlore.dev>
-References: <108228@nixpkgs.nixlore.dev>
+Subject: KDE will stuck when logging in again after using Firefox
+Date: Sat, 02 Jan 2021 16:37:24 +0000
+Message-ID: <108234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-753494875
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108234
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The apparmor service is in use. Does not write an error in the logs.
+**Describe the bug**
+KDE will stuck when logging in after using Firefox
 
-Disabling apparmor service doesn't fixed error:
+Restarting the `display-manager` service does not workaround the issue.
+
+Additionally, powering down through a terminal will stuck at "stopping X11 server".
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install KDE (plasma5 and sddm) and Firefox
+2. Reboot
+3. Log in
+4. Open Firefox
+5. Close Firefox
+5. Log out
+6. Try to log in again
+
+**Expected behavior**
+
+KDE should start normally
+
+**Notify maintainers**
+
+@ttuegel @nyanloutre
+
+**Metadata**
 ```
-2021-01-02 19:29:35: netdata INFO  : PLUGINSD[slabinfo] : connected to '/nix/store/xl0n8dqgrqvcr5ypk5n1apdna2q861lh-wrapped-plugins/libexec/netdata/plugins.d/slabinfo.plugin' running on pid 12653
-2021-01-02 19:29:35: /nix/store/xl0n8dqgrqvcr5ypk5n1apdna2q861lh-wrapped-plugins/libexec/netdata/plugins.d/slabinfo.plugin ERROR : MAIN : PROCFILE: Cannot open file '/proc/slabinfo'  (errno 13, Permission denied)
-2021-01-02 19:29:35: /nix/store/xl0n8dqgrqvcr5ypk5n1apdna2q861lh-wrapped-plugins/libexec/netdata/plugins.d/slabinfo.plugin ERROR : MAIN : 
-2021-01-02 19:29:35: netdata INFO  : PLUGINSD[perf] : connected to '/nix/store/xl0n8dqgrqvcr5ypk5n1apdna2q861lh-wrapped-plugins/libexec/netdata/plugins.d/perf.plugin' running on pid 12654<- Cannot open file '/proc/slabinfo
-```
-Worked with this patch:
-```
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.16, NixOS, 21.03pre260232.733e537a8ad (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(eduardosm): `""`
+ - channels(root): `"nixos-21.03pre260232.733e537a8ad"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 3ce310acf23..64fa92be865 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -14,7 +14,7 @@
-
- let
-   apparmor-series = "2.13";
--  apparmor-patchver = "6";
-+  apparmor-patchver = "5";
-   apparmor-version = apparmor-series + "." + apparmor-patchver;
-
-   apparmor-meta = component: with stdenv.lib; {
-@@ -27,7 +27,7 @@ let
-
-   apparmor-sources = fetchurl {
-     url = "https://launchpad.net/apparmor/${apparmor-series}/${apparmor-version}/+download/apparmor-${apparmor-version}.tar.gz";
--    sha256 = "13xshy7905d9q9n8d8i0jmdi9m36wr525g4wlsp8k21n7yvvh9j4";
-+    sha256 = "05x7r99k00r97v1cq2f711lv6yqzhbl8zp1i1c7kxra4v0a2lzk3";
-   };
-
-   prePatchCommon = ''
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108234
