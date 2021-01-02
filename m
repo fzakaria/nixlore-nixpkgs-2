@@ -1,64 +1,50 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bowtie: init at at 1.3.0
-Date: Sat, 02 Jan 2021 18:47:53 +0000
-Message-ID: <108249.patch.03b99f0721a2@nixpkgs.nixlore.dev>
-In-Reply-To: <108249@nixpkgs.nixlore.dev>
-References: <108249@nixpkgs.nixlore.dev>
+Subject: Spotify can't connect to the internet
+Date: Sat, 02 Jan 2021 18:48:11 +0000
+Message-ID: <108250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108249/commits/03b99f0721a29bfa48084ff163af1e11f82dac3a
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108250
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/bowtie/default.nix        | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/science/biology/bowtie/default.nix
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/applications/science/biology/bowtie/default.nix b/pkgs/applications/science/biology/bowtie/default.nix
-new file mode 100644
-index 000000000000..964eeddb461d
---- /dev/null
-+++ b/pkgs/applications/science/biology/bowtie/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, zlib }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bowtie";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "BenLangmead";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0da2kzyfsn6xv8mlqsv2vv7k8g0c9d2vgqzq8yqk888yljdzcrjp";
-+  };
-+
-+  buildInputs = [ zlib ];
-+
-+  installFlags = [ "prefix=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "An ultrafast memory-efficient short read aligner";
-+    license = licenses.artistic2;
-+    homepage = "http://bowtie-bio.sf.net/bowtie";
-+    maintainers = with maintainers; [ prusnak ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06c84a162217..c1f63d2df105 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1616,6 +1616,8 @@ in
- 
-   boot = callPackage ../development/tools/build-managers/boot { };
- 
-+  bowtie = callPackage ../applications/science/biology/bowtie { };
-+
-   bowtie2 = callPackage ../applications/science/biology/bowtie2 { };
- 
-   boxfs = callPackage ../tools/filesystems/boxfs { };
+When launching Spotify, you're stuck in offline mode.
+
+This is what it prints:
+```
+/nix/store/4rzsppz4691825dq4875xvsk6xjcw5d1-spotify-1.1.46.916.g416cacf1/bin/.spotify-wrapped: /nix/store/ia429zh1fwri3wyq66671i86fqbkhx8q-curl-7.74.0/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/4rzsppz4691825dq4875xvsk6xjcw5d1-spotify-1.1.46.916.g416cacf1/bin/.spotify-wrapped)
+/nix/store/l3ngqlwk5qrczva404kyaxfzls88fkgq-spotify-unwrapped-1.1.46.916.g416cacf1/share/spotify/.spotify-wrapped: /nix/store/ia429zh1fwri3wyq66671i86fqbkhx8q-curl-7.74.0/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/l3ngqlwk5qrczva404kyaxfzls88fkgq-spotify-unwrapped-1.1.46.916.g416cacf1/share/spotify/.spotify-wrapped)
+/nix/store/l3ngqlwk5qrczva404kyaxfzls88fkgq-spotify-unwrapped-1.1.46.916.g416cacf1/share/spotify/.spotify-wrapped: /nix/store/ia429zh1fwri3wyq66671i86fqbkhx8q-curl-7.74.0/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/l3ngqlwk5qrczva404kyaxfzls88fkgq-spotify-unwrapped-1.1.46.916.g416cacf1/share/spotify/.spotify-wrapped)
+/proc/self/exe: /nix/store/ia429zh1fwri3wyq66671i86fqbkhx8q-curl-7.74.0/lib/libcurl-gnutls.so.4: no version information available (required by /proc/self/exe)
+```
+Anyone able to reproduce?
+
+**Additional context**
+Add any other context about the problem here.
+
+Tried with state from a working Spotify from a previous Nixpkgs rev and after deleting Spotify's cache & config dirs.
+
+Logging in worked, weirdly.
+
+**Notify maintainers**
+
+@timokau @ma27
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108250
