@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cfn-lint: 0.35.1 -> 0.42.0
-Date: Fri, 01 Jan 2021 20:29:59 +0000
-Message-ID: <105658.merged.1609532999@nixpkgs.nixlore.dev>
-In-Reply-To: <105658@nixpkgs.nixlore.dev>
-References: <105658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oksh: init at 6.8.1
+Date: Sat, 02 Jan 2021 01:23:52 +0000
+Message-ID: <105605.c753414099@nixpkgs.nixlore.dev>
+In-Reply-To: <105605@nixpkgs.nixlore.dev>
+References: <105605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105605#issuecomment-753414099
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89259458bfb6dc28807ee9d5811bbe6520aa1e53.
+Result of `nixpkgs-review pr 105605` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- oksh
