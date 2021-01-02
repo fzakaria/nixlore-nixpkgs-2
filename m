@@ -1,35 +1,41 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "Charles Duffy" <charles@dyfis.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttygif: add missing dependencies on xwd, imagemagick
-Date: Sat, 02 Jan 2021 20:41:45 +0000
-Message-ID: <108260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttygif: add missing dependencies on xwd, imagemagick
+Date: Sat, 02 Jan 2021 20:41:46 +0000
+Message-ID: <108260.patch.0d758e68a236@nixpkgs.nixlore.dev>
+In-Reply-To: <108260@nixpkgs.nixlore.dev>
+References: <108260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108260/commits/0d758e68a2362f343448af770cc2c42f409945ee
 X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As currently packaged, ttygif can fail at execution time due to being unable to find the `convert` command (from ImageMagick), or the `xwd` command (from `xorg`, used to take screenshots).
-
-This PR wraps the executable, adding the dependencies to the PATH.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108260
-base-commit: dfd80244d204208b81b6ae29a018422c643dce11
+ pkgs/tools/misc/ttygif/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/ttygif/default.nix b/pkgs/tools/misc/ttygif/default.nix
+index 5a14dade01b8..dd74f5effed6 100644
+--- a/pkgs/tools/misc/ttygif/default.nix
++++ b/pkgs/tools/misc/ttygif/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, makeWrapper, imagemagick, xorg }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ttygif";
+@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "CC:=$(CC)" "PREFIX=${placeholder "out"}" ];
+ 
++  nativeBuildInputs = [ makeWrapper ];
++  postInstall = ''
++    wrapProgram $out/bin/ttygif \
++      --prefix PATH : ${stdenv.lib.makeBinPath [ imagemagick xorg.xwd ]}
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/icholy/ttygif";
+     description = "Convert terminal recordings to animated gifs";
