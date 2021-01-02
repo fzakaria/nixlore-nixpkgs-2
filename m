@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
-Date: Sat, 02 Jan 2021 03:07:29 +0000
-Message-ID: <108186.rc550836017@nixpkgs.nixlore.dev>
-In-Reply-To: <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
-References: <108186@nixpkgs.nixlore.dev> <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
+Date: Sat, 02 Jan 2021 03:07:42 +0000
+Message-ID: <108164.c753423034@nixpkgs.nixlore.dev>
+In-Reply-To: <108164@nixpkgs.nixlore.dev>
+References: <108164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#discussion_r550836017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#issuecomment-753423034
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/catboost/nix-support.patch b/pkgs/development/python-modules/catboost/nix-support.patch
-> @@ -0,0 +1,124 @@
-> [...]
-> ++        makefile = 'python{}.{}CLANG7-LINUX-X86_64.makefile'.format(python_version()[0], 'CUDA.' if self.with_cuda else '')
-> +         make_cmd = [
-> +             'make', '-f', '../../make/' + makefile,
-> +-            'CC=clang-5.0',
-> +-            'CXX=clang++-5.0',
-> ++            'CC=clang',
-> ++            'CXX=clang++',
-> ++            'PYTHON=python2',
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-What about python3?
+Result of `nixpkgs-review pr 108164` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- solanum
