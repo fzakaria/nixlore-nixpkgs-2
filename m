@@ -1,80 +1,88 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyarlo: init at 0.2.4
-Date: Sat, 02 Jan 2021 17:04:34 +0000
-Message-ID: <108236.patch.457567e5c221@nixpkgs.nixlore.dev>
-In-Reply-To: <108236@nixpkgs.nixlore.dev>
-References: <108236@nixpkgs.nixlore.dev>
+Subject: More user-friendly ACME failure warnings
+Date: Sat, 02 Jan 2021 17:08:23 +0000
+Message-ID: <108237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108236/commits/457567e5c22156bfffa685282ca795bdc13bce66
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108237
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyarlo/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyarlo/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/pyarlo/default.nix b/pkgs/development/python-modules/pyarlo/default.nix
-new file mode 100644
-index 000000000000..76fe9bc0a108
---- /dev/null
-+++ b/pkgs/development/python-modules/pyarlo/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, pytestCheckHook
-+, requests
-+, requests-mock
-+, sseclient-py
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyarlo";
-+  version = "0.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "tchellomello";
-+    repo = "python-arlo";
-+    rev = version;
-+    sha256 = "0pp7y2llk4xnf6zh57j5xas0gw5zqm42qaqssd8p4qa3g5rds8k3";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    sseclient-py
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    mock
-+    requests-mock
-+  ];
-+
-+  pythonImportsCheck = [ "pyarlo" ];
-+
-+  meta = with lib; {
-+    description = "Python library to work with Netgear Arlo cameras";
-+    homepage = "https://github.com/tchellomello/python-arlo";
-+    license = with licenses; [ lgpl3Plus ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a53b50146fec..38d4d3a80587 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4972,6 +4972,8 @@ in {
- 
-   pyannotate = callPackage ../development/python-modules/pyannotate { };
- 
-+  pyarlo = callPackage ../development/python-modules/pyarlo { };
-+
-   pyarrow = callPackage ../development/python-modules/pyarrow { inherit (pkgs) arrow-cpp cmake pkgconfig; };
- 
-   pyasn1 = callPackage ../development/python-modules/pyasn1 { };
+I have seen quite a few users get confused by the output of `nixos-rebuild switch` when an ACME certificate renewal fails.
+```
+warning: error(s) [...]
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. set up enableACME for a host that doesn't point to the hosts IP (yet)
+2. nixos-rebuild switch
+
+**Expected behavior**
+The user should be informed that the ACME renewal was not successful, but that self-signed certs are deployed until a renewal is possible, and that all other services were started successfully.
+
+**Screenshots**
+```
+building Nix...                                                                                                   
+building the system configuration...                     
+these derivations will be built:                                                                                                                                                                                                     
+  /nix/store/0mqaznwfvw8gjpcjk3wmq3qxipgm3zdy-nixos-system-web-2-21.03pre257780.e9158eca70a.drv                                                                                                                                      
+building '/nix/store/0mqaznwfvw8gjpcjk3wmq3qxipgm3zdy-nixos-system-web-2-21.03pre257780.e9158eca70a.drv'...                                                                                                                          
+copying 3 paths...                                                                                                
+copying path '/nix/store/mclzskymizcc71b3m1s53lx66jjd5ybb-grub-config.xml' to 'ssh://clerie@web-2.net.clerie.de'...                                                                                                                  
+copying path '/nix/store/jg4c7cv8qjgw12dqy5r2s6kcxq1h4m6g-install-grub.sh' to 'ssh://clerie@web-2.net.clerie.de'...                                                                                                                  
+copying path '/nix/store/h761y5waw17im92vs4h77yaqqizlvlyf-nixos-system-web-2-21.03pre257780.e9158eca70a' to 'ssh://clerie@web-2.net.clerie.de'...
+updating GRUB 2 menu...                                  
+activating the configuration...                          
+setting up /etc...                                       
+reloading user units for clerie...                       
+setting up tmpfiles                                      
+reloading the following units: dbus.service                                                                       
+restarting the following units: nginx.service            
+the following new units were started: acme-bubblesort.clerie.de.timer, acme-fixperms.service                      
+warning: the following units failed: acme-bubblesort.clerie.de.service                                            
+
+● acme-bubblesort.clerie.de.service - Renew ACME certificate for bubblesort.clerie.de                             
+     Loaded: loaded (/nix/store/9wq1lkflhilxd47ky15gjqv1davdfn1h-unit-acme-bubblesort.clerie.de.service/acme-bubblesort.clerie.de.service; enabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Sat 2021-01-02 17:57:22 CET; 198ms ago                              
+TriggeredBy: ● acme-bubblesort.clerie.de.timer           
+    Process: 1179 ExecStart=/nix/store/hyiqma814sj8zh00fj09c26j6ipgrnsq-unit-script-acme-bubblesort.clerie.de-start/bin/acme-bubblesort.clerie.de-start (code=exited, status=1/FAILURE)
+   Main PID: 1179 (code=exited, status=1/FAILURE)        
+         IP: 15.9K in, 7.9K out                          
+        CPU: 166ms                                       
+
+Jan 02 17:57:16 web-2 acme-bubblesort.clerie.de-start[1180]: 2021/01/02 17:57:16 [INFO] [bubblesort.clerie.de] acme: Trying to solve HTTP-01
+Jan 02 17:57:22 web-2 acme-bubblesort.clerie.de-start[1180]: 2021/01/02 17:57:22 [INFO] Deactivating auth: https://acme-v02.api.letsencrypt.org/acme/authz-v3/9767801138
+Jan 02 17:57:22 web-2 acme-bubblesort.clerie.de-start[1180]: 2021/01/02 17:57:22 [INFO] Unable to deactivate the authorization: https://acme-v02.api.letsencrypt.org/acme/authz-v3/9767801138
+Jan 02 17:57:22 web-2 acme-bubblesort.clerie.de-start[1180]: 2021/01/02 17:57:22 Could not obtain certificates:   
+Jan 02 17:57:22 web-2 acme-bubblesort.clerie.de-start[1180]:         error: one or more domains had a problem:    
+Jan 02 17:57:22 web-2 acme-bubblesort.clerie.de-start[1180]: [bubblesort.clerie.de] acme: error: 403 :: urn:ietf:params:acme:error:unauthorized :: Invalid response from https://bubblesort.clerie.de/.well-known/acme-challenge/Bh5F
+Yw5TncSgkBsLRrpyIL48mUzymEINC6VO39sw2pA [2a01:4f8:c0c:99ae::1]: "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body bgcolor=\"white\">\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>", url:
+Jan 02 17:57:22 web-2 systemd[1]: acme-bubblesort.clerie.de.service: Main process exited, code=exited, status=1/FAILURE
+Jan 02 17:57:22 web-2 systemd[1]: acme-bubblesort.clerie.de.service: Failed with result 'exit-code'.              
+Jan 02 17:57:22 web-2 systemd[1]: Failed to start Renew ACME certificate for bubblesort.clerie.de.                
+Jan 02 17:57:22 web-2 systemd[1]: acme-bubblesort.clerie.de.service: Consumed 166ms CPU time, received 15.8K IP traffic, sent 7.9K IP traffic.
+warning: error(s) occurred while switching to the new configuration
+```
+**Additional context**
+Many people expect something to be seriously wrong when a tool tells them that an "error" occured. Some people are not able to differentiate what has failed and what went fine from the current output.
+
+**Notify maintainers**
+
+**Metadata**
+N/A / happens on every version
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- security/acme
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108237
