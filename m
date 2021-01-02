@@ -1,51 +1,25 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE will stuck when logging in again after using Firefox
-Date: Sat, 02 Jan 2021 16:37:24 +0000
-Message-ID: <108234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ambiclimate: init at 0.2.1
+Date: Sat, 02 Jan 2021 16:38:58 +0000
+Message-ID: <108233.rc550898212@nixpkgs.nixlore.dev>
+In-Reply-To: <108233.patch.ebf4ede91478@nixpkgs.nixlore.dev>
+References: <108233@nixpkgs.nixlore.dev> <108233.patch.ebf4ede91478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108234
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108233#discussion_r550898212
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-KDE will stuck when logging in after using Firefox
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -25,7 +25,7 @@
+>      "almond" = ps: with ps; [ aiohttp-cors ]; # missing inputs: pyalmond
+>      "alpha_vantage" = ps: with ps; [ ]; # missing inputs: alpha_vantage
+>      "amazon_polly" = ps: with ps; [ boto3 ];
+> -    "ambiclimate" = ps: with ps; [ aiohttp-cors ]; # missing inputs: ambiclimate
+> +    "ambiclimate" = ps: with ps; [ aiohttp-cors ambiclimate ];
 
-Restarting the `display-manager` service does not workaround the issue.
+<s>Please move this into a separate commit as you are modifying the home-assistant package.</s>
 
-Additionally, powering down through a terminal will stuck at "stopping X11 server".
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install KDE (plasma5 and sddm) and Firefox
-2. Reboot
-3. Log in
-4. Open Firefox
-5. Close Firefox
-5. Log out
-6. Try to log in again
-
-**Expected behavior**
-
-KDE should start normally
-
-**Notify maintainers**
-
-@ttuegel @nyanloutre
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.16, NixOS, 21.03pre260232.733e537a8ad (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(eduardosm): `""`
- - channels(root): `"nixos-21.03pre260232.733e537a8ad"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108234
+I'm a bit torn here, since reverting it separately is probably not too helpful, it's just how I've had it seen done in the past and it made sense to me to separate it like that.
