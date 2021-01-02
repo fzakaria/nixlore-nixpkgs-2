@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.zarith:_1.10_=E2=86=92_1.11?=
-Date: Sat, 02 Jan 2021 08:52:26 +0000
-Message-ID: <107620.merged.1609577546@nixpkgs.nixlore.dev>
-In-Reply-To: <107620@nixpkgs.nixlore.dev>
-References: <107620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] properties-cpp: move cmake, pkg-config to nativeBuildInputs, clean up
+Date: Sat, 02 Jan 2021 09:49:42 +0000
+Message-ID: <107863.merged.1609580982@nixpkgs.nixlore.dev>
+In-Reply-To: <107863@nixpkgs.nixlore.dev>
+References: <107863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107620
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f134db16bd8500755312fbc3bf80de4bd5b20635.
+Merged into master as 56bb1b0f7a33e5d487dc2bf2e846794f4dcb4d01.
