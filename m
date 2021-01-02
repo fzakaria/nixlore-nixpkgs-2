@@ -1,35 +1,24 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs manual/gnome: clarify the glib setup hook
-Date: Sat, 02 Jan 2021 12:07:38 +0000
-Message-ID: <108218.patch.a8341ce372f8@nixpkgs.nixlore.dev>
-In-Reply-To: <108218@nixpkgs.nixlore.dev>
-References: <108218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-json-exporter: unstable-2017-10-06 -> 0.2.0
+Date: Sat, 02 Jan 2021 12:09:56 +0000
+Message-ID: <108179.rc550875839@nixpkgs.nixlore.dev>
+In-Reply-To: <108179.rc550829169@nixpkgs.nixlore.dev>
+References: <108179@nixpkgs.nixlore.dev> <108179.rc550829169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108218/commits/a8341ce372f83991505eb1e3045076d0c86d98e4
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108179#discussion_r550875839
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clarify loading the glib setup hook is not done automatically,
-so to add the gsettings schema's to the XDG_DATA_DIRS you
-will have to load it explicitly (like in
-https://github.com/NixOS/nixpkgs/pull/108216)
----
- doc/languages-frameworks/gnome.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+> @@ -241,7 +242,9 @@ let
+>          wait_for_open_port(80)
+>          wait_for_unit("prometheus-json-exporter.service")
+>          wait_for_open_port(7979)
+> -        succeed("curl -sSf localhost:7979/metrics | grep -q 'json_test_metric 1'")
+> +        succeed(
+> +            "curl -sSf 'localhost:7979/metrics?target=http://localhost' | grep -q 'json_test_metric 1'"
 
-diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
-index 00bd524b0c50..36ff3fa66b9d 100644
---- a/doc/languages-frameworks/gnome.section.md
-+++ b/doc/languages-frameworks/gnome.section.md
-@@ -72,7 +72,7 @@ For convenience, it also adds `dconf.lib` for a GIO module implementing a GSetti
- 
- - `wrapGAppsHook` itself will add the package’s `share` directory to `XDG_DATA_DIRS`.
- 
--- []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGAppsHook` will prepend it to `XDG_DATA_DIRS`.
-+- When also loaded, the []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` which `wrapGAppsHook` will then prepend to `XDG_DATA_DIRS`.
- 
- - []{#ssec-gnome-hooks-gdk-pixbuf} `gdk-pixbuf` setup hook will populate `GDK_PIXBUF_MODULE_FILE` with the path to biggest `loaders.cache` file from the dependencies containing [GdkPixbuf loaders](ssec-gnome-gdk-pixbuf-loaders). This works fine when there are only two packages containing loaders (`gdk-pixbuf` and e.g. `librsvg`) – it will choose the second one, reasonably expecting that it will be bigger since it describes extra loader in addition to the default ones. But when there are more than two loader packages, this logic will break. One possible solution would be constructing a custom cache file for each package containing a program like `services/x11/gdk-pixbuf.nix` NixOS module does. `wrapGAppsHook` copies the `GDK_PIXBUF_MODULE_FILE` environment variable into the produced wrapper.
- 
+Oh yeah, I missed switching to the probe endpoint. Thanks for the hint :+1:
