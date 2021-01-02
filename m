@@ -1,15 +1,33 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ft2-clone: 1.41_fix -> 1.42, fix darwin
-Date: Sat, 02 Jan 2021 12:10:50 +0000
-Message-ID: <108167.c753466365@nixpkgs.nixlore.dev>
-In-Reply-To: <108167@nixpkgs.nixlore.dev>
-References: <108167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ViennaRNA: init at 2.4.17
+Date: Sat, 02 Jan 2021 12:15:32 +0000
+Message-ID: <108219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108167#issuecomment-753466365
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108219
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 not a regression, but if you have the time to test some fix commits we can try to make it build
+###### Motivation for this change
+
+- new package for "Prediction and comparison of RNA secondary structures"
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108219
+base-commit: 82dcbdfb9fe973548a5a481c467a2cde19aa0b7d
