@@ -1,35 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperwork: 2.0.1 -> 2.0.2, libinsane: 1.0.8 -> 1.0.9
-Date: Sat, 02 Jan 2021 23:04:56 +0000
-Message-ID: <108247.c753541075@nixpkgs.nixlore.dev>
-In-Reply-To: <108247@nixpkgs.nixlore.dev>
-References: <108247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] r-modules: Updated definitions of CRAN and Bioc packages.
+Date: Sat, 02 Jan 2021 23:05:39 +0000
+Message-ID: <108268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108247#issuecomment-753541075
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108268
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Updated the R package definitions.
 
-Result of `nixpkgs-review pr 108247` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This involved two manual code changes:
 
-14 packages built:
+  1. Removing a few deleted packages from default.nix
+  2. Renaming the "assert" package to "r_assert" in generate-r-packages.R because "assert" is a keyword in Nix
 
-- libinsane
-- paperwork
-- python37Packages.paperwork-backend
-- python37Packages.paperwork-shell
-- python37Packages.openpaperwork-core
-- python37Packages.openpaperwork-gtk
-- python38Packages.openpaperwork-core
-- python38Packages.openpaperwork-gtk
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-- python39Packages.paperwork-backend
-- python39Packages.openpaperwork-core
-- python39Packages.openpaperwork-gtk
-- python39Packages.paperwork-shell
+I followed the steps in [the R manual section](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/r.section.md), testing the result with `nix-build test-evaluation.nix --dry-run`.
+
+###### Motivation for this change
+
+R package set was last updated >4 months ago (2020-08-19).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108268
+base-commit: 92a391c20be629054d89e9031269542a874adf36
