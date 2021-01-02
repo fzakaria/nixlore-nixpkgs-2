@@ -1,50 +1,49 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nodePackages.typescript-language-server: add typescript dependency
-Date: Sat, 02 Jan 2021 16:55:59 +0000
-Message-ID: <108235.patch.4f5c437c98d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nodePackages.ijavascript: init at 5.2.0
+Date: Sat, 02 Jan 2021 16:56:00 +0000
+Message-ID: <108235.patch.d4a9f0c84225@nixpkgs.nixlore.dev>
 In-Reply-To: <108235@nixpkgs.nixlore.dev>
 References: <108235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108235/commits/4f5c437c98d35ce7dfcfbc847c2eae77e0778a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108235/commits/d4a9f0c84225e72aa1d718ad8a61bfb5a1e1612b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-typescript-language-server is a wrapper around tsserver and is useless
-without it
 ---
- pkgs/development/node-packages/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/node-packages/default.nix        | 7 +++++++
+ pkgs/development/node-packages/node-packages.json | 1 +
+ 2 files changed, 8 insertions(+)
 
 diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index c8694a46bd14..1ecb19b4cbfa 100644
+index 1ecb19b4cbfa..36ba75df33f8 100644
 --- a/pkgs/development/node-packages/default.nix
 +++ b/pkgs/development/node-packages/default.nix
-@@ -189,6 +189,10 @@ let
-       meta.broken = since "10";
+@@ -77,6 +77,13 @@ let
+       buildInputs = [ self.node-gyp-build pkgs.unbound ];
      };
  
-+    stf = super.stf.override {
-+      meta.broken = since "10";
-+    };
-+
-     tedicross = super."tedicross-git+https://github.com/TediCross/TediCross.git#v0.8.7".override {
-       nativeBuildInputs = [ pkgs.makeWrapper ];
-       postInstall = ''
-@@ -205,8 +209,12 @@ let
-       '';
-     });
- 
--    stf = super.stf.override {
--      meta.broken = since "10";
-+    typescript-language-server = super.typescript-language-server.override {
-+      nativeBuildInputs = [ pkgs.makeWrapper ];
-+      postInstall = ''
-+        wrapProgram "$out/bin/typescript-language-server" \
-+          --prefix PATH : ${stdenv.lib.makeBinPath [ self.typescript ]}
++    ijavascript = super.ijavascript.override (oldAttrs: {
++      preRebuild = ''
++        export NPM_CONFIG_ZMQ_EXTERNAL=true
 +      '';
-     };
- 
-     vega-cli = super.vega-cli.override {
++      buildInputs = oldAttrs.buildInputs ++ [ self.node-gyp-build pkgs.zeromq ];
++    });
++
+     insect = super.insect.override (drv: {
+       nativeBuildInputs = drv.nativeBuildInputs or [] ++ [ pkgs.psc-package self.pulp ];
+     });
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index defb2703f098..4fa73b59e506 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -107,6 +107,7 @@
+ , "hs-airdrop"
+ , "hs-client"
+ , "hueadm"
++, "ijavascript"
+ , "inliner"
+ , "imapnotify"
+ , "indium"
