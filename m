@@ -1,21 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiopulse: init at 0.4.2
-Date: Sat, 02 Jan 2021 17:43:20 +0000
-Message-ID: <108244.c753506852@nixpkgs.nixlore.dev>
-In-Reply-To: <108244@nixpkgs.nixlore.dev>
-References: <108244@nixpkgs.nixlore.dev>
+Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
+Date: Sat, 02 Jan 2021 17:45:20 +0000
+Message-ID: <108228.c753507115@nixpkgs.nixlore.dev>
+In-Reply-To: <108228@nixpkgs.nixlore.dev>
+References: <108228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108244#issuecomment-753506852
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-753507115
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108244` [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.aiopulse
-- python38Packages.aiopulse
-- python39Packages.aiopulse
+Sorry, wrong checked.
+Working with branch d4905b1370d, with branch f1c65de110f - not working - f1c65de110f.
+Compare - https://github.com/NixOS/nixpkgs/compare/d4905b1370d...f1c65de110f
+Looking for a error further.
