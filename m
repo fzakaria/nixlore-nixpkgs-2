@@ -1,15 +1,44 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/32] Merge pull request #108470 from markus1189/threadscope-jailbreak
-Date: Sat, 02 Jan 2021 19:22:53 +0000
-Message-ID: <108252.patch.c871aec2a342@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/32] profiteur: jailbreak and un-break
+Date: Sat, 02 Jan 2021 19:22:54 +0000
+Message-ID: <108252.patch.662eba1245ac@nixpkgs.nixlore.dev>
 In-Reply-To: <108252@nixpkgs.nixlore.dev>
 References: <108252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252/commits/c871aec2a3429c0ed215edb5aa0cedbbf099efee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252/commits/662eba1245ace86350d624dc01c14cb39196098c
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c871aec2a3429c0ed215edb5aa0cedbbf099efee is a merge and has no patch of its own.]
+---
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 05740979b8ac..72f8654a57e7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1552,4 +1552,8 @@ self: super: {
+   servant-client      = doJailbreak super.servant-client;
+   servant-client-core = doJailbreak super.servant-client-core;
+ 
++  # overly strict dependency on aeson
++  # https://github.com/jaspervdj/profiteur/issues/33
++  profiteur = doJailbreak (super.profiteur);
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index cf9d977b26dc..b58105ba3b30 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8975,7 +8975,6 @@ broken-packages:
+   - prof-flamegraph
+   - prof2dot
+   - prof2pretty
+-  - profiteur
+   - profunctor-monad
+   - progress
+   - progress-meter
