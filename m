@@ -1,24 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/command-not-found: don't suggest nix-env
-Date: Sat, 02 Jan 2021 04:04:53 +0000
-Message-ID: <108184.rc550839963@nixpkgs.nixlore.dev>
-In-Reply-To: <108184.rc550836057@nixpkgs.nixlore.dev>
-References: <108184@nixpkgs.nixlore.dev> <108184.rc550836057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
+Date: Sat, 02 Jan 2021 04:06:08 +0000
+Message-ID: <108164.c753428189@nixpkgs.nixlore.dev>
+In-Reply-To: <108164@nixpkgs.nixlore.dev>
+References: <108164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108184#discussion_r550839963
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#issuecomment-753428189
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-> @@ -36,16 +36,17 @@
->          exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
->      } else {
->          print STDERR <<EOF;
-> -The program ‘$program’ is currently not installed. You can install it by typing:
-> -  nix-env -iA nixos.$package
-> +The program ‘$program’ is not in your PATH. You can make it available in a
-
-Addressed in a separate commit.
+Not many details, added `__darwinAllowLocalNetworking = true;` for good measure.
