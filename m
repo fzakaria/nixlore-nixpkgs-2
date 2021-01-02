@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cloudflare: 2.8.14 -> 2.8.15
-Date: Sat, 02 Jan 2021 07:01:21 +0000
-Message-ID: <108197.patch.f68a47d4cd74@nixpkgs.nixlore.dev>
-In-Reply-To: <108197@nixpkgs.nixlore.dev>
-References: <108197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luajit_2_0: 2.0.5-2020-09-27 -> 2.0.5-2020-12-28, luajit_2_1: 2.1.0-2020-09-30 -> 2.1.0-2020-12-28
+Date: Sat, 02 Jan 2021 07:26:47 +0000
+Message-ID: <108198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108197/commits/f68a47d4cd74eaddeebe30044a6dcff86ccb82a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108198
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloudflare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cloudflare/default.nix b/pkgs/development/python-modules/cloudflare/default.nix
-index a7b6d204f199..a21faa492dfe 100644
---- a/pkgs/development/python-modules/cloudflare/default.nix
-+++ b/pkgs/development/python-modules/cloudflare/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "cloudflare";
--  version = "2.8.14";
-+  version = "2.8.15";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5787892fdee3a6408b4290de0371426ab778a7ebf44decad9d843cab1ef0a1ac";
-+    sha256 = "1f47bd324f80e91487dea2c79be934b1dc612bcfa63e784dcf74c6a2f52a41cc";
-   };
- 
-   propagatedBuildInputs = [
+Various bugfixes.
+
+luajit_2_1: https://github.com/LuaJIT/LuaJIT/compare/e9af1ab...6537875
+luajit_2_0: https://github.com/LuaJIT/LuaJIT/compare/e8ec6fe...56c04ac
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108198
+base-commit: 71e24364c9773d2d4058ad3b488d618603b80023
