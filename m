@@ -1,44 +1,64 @@
-From: "afreakk" <afreakk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qutebrowser tab crashes on certain websites
-Date: Sat, 02 Jan 2021 15:10:26 +0000
-Message-ID: <108227@nixpkgs.nixlore.dev>
+Subject: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
+Date: Sat, 02 Jan 2021 15:14:21 +0000
+Message-ID: <108228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108227
-X-GitHub-Login: afreakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. visit https://www.tradingview.com/ with qutebrowser
-2. tab then crashes and shows
+**Describe the bug**
+After update libcap from `2.27` to `2.44` error working capabilites.
 ```
-Unable to load page
-Error while opening https://www.tradingview.com/
-Renderer process was killed
+2021-01-02 18:10:15: /nix/store/xl0n8dqgrqvcr5ypk5n1apdna2q861lh-wrapped-plugins/libexec/netdata/plugins.d/slabinfo.plugin ERROR : MAIN : PROCFILE: Cannot open file '/proc/slabinfo' (errno 13, Permission denied)
+2021-01-02 18:10:15: /nix/store/xl0n8dqgrqvcr5ypk5n1apdna2q861lh-wrapped-plugins/libexec/netdata/plugins.d/slabinfo.plugin ERROR : MAIN : <- Cannot open file '/proc/slabinfo
 ```
-In stderr it outputs 
+and
 ```
-libpng warning: iCCP: known incorrect sRGB profile
-[2369:2369:0102/160144.650878:ERROR:render_process_host_impl.cc(5024)] Terminating render process for bad Mojo message: Received bad user message: No binder found for interface blink.mojom.InstalledAppProvider for the frame/document scope
-[2369:2369:0102/160144.651366:ERROR:bad_message.cc(27)] Terminating renderer for bad IPC message, reason 123
-16:01:44 ERROR: Renderer process was killed
+cat /proc/slabinfo
+cat: /proc/slabinfo: Permission denied
 ```
-Not quite sure if its something wrong with webengine, or qutebrowser, or the nix-package.
+Netdata configuration:
+```
+  services.netdata = {
+    enable = true;
+    config = {
+      plugins = {
+        "enable running new plugins" = "no";
+        "proc" = "yes";
+        "diskspace" = "no";
+        "cgroups" = "no";
+        "tc" = "no";
+        "idlejitter" = "no";
+        "slabinfo" = "yes";
+        "ebpf_process" = "no";
+        "charts.d" = "no";
+        "nfacct" = "no";
+        "fping" = "no";
+        "go.d" = "no";
+        "ioping" = "no";
+        "python.d" = "no";
+        "node.d" = "no";
+        "perf" = "no";
+        "freeipmi" = "no";
+        "apps" = "no";
+      };
+    };
+  };
+```
+Wrappers cat:
+```
+    security.wrappers.cat = {
+      source = "${pkgs.coreutils}/bin/cat";
+      capabilities = "cap_dac_override=ep";
+    };
 
-**Metadata**
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.85, NixOS, 21.03pre260232.733e537a8ad (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.03pre260232.733e537a8ad"`
- - channels(afreak): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+**Notify maintainers**
+cc @Mic92 @flokli @ajs124
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/108227
+GitHub: https://github.com/NixOS/nixpkgs/issues/108228
