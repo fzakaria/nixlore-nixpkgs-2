@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.10.1 -> 5.10.4
-Date: Sat, 02 Jan 2021 19:42:19 +0000
-Message-ID: <108239.c753520530@nixpkgs.nixlore.dev>
-In-Reply-To: <108239@nixpkgs.nixlore.dev>
-References: <108239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.09]_Backport_zulip:_5.4.3_=E2=86=92_5.5.0?=
+Date: Sat, 02 Jan 2021 19:43:00 +0000
+Message-ID: <108073.c753520631@nixpkgs.nixlore.dev>
+In-Reply-To: <108073@nixpkgs.nixlore.dev>
+References: <108073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108239#issuecomment-753520530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108073#issuecomment-753520631
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
