@@ -1,59 +1,69 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.quandl: Cleanup, fix inputs
-Date: Sat, 02 Jan 2021 10:11:57 +0000
-Message-ID: <108209.patch.ff30fcecfe88@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.ldapdomaindump: Init at 0.9.3
+Date: Sat, 02 Jan 2021 10:11:58 +0000
+Message-ID: <108209.patch.18c96c037bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <108209@nixpkgs.nixlore.dev>
 References: <108209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108209/commits/ff30fcecfe8871b42980d484ea606ce105b51ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108209/commits/18c96c037bc66a2bb65f5b90204b91ecf16af501
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/quandl/default.nix         | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ .../python-modules/ldapdomaindump/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++++-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/ldapdomaindump/default.nix
 
-diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
-index 33fc54241d9a..56b80a4676b8 100644
---- a/pkgs/development/python-modules/quandl/default.nix
-+++ b/pkgs/development/python-modules/quandl/default.nix
-@@ -1,11 +1,10 @@
--{
--  lib, fetchPypi, buildPythonPackage, isPy3k, pythonOlder,
--  # runtime dependencies
--  pandas, numpy, requests, inflection, python-dateutil, six, more-itertools, importlib-metadata,
--  # test suite dependencies
--  nose, unittest2, flake8, httpretty, mock, jsondate, parameterized, faker, factory_boy,
--  # additional runtime dependencies are required on Python 2.x
--  pyOpenSSL ? null, ndg-httpsclient ? null, pyasn1 ? null
-+{ lib, fetchPypi, buildPythonPackage, isPy3k, pythonOlder
-+# runtime dependencies
-+, pandas, numpy, requests, inflection, python-dateutil, six, more-itertools, importlib-metadata
-+# test suite dependencies
-+, nose, unittest2, flake8, httpretty, mock, jsondate, parameterized, faker, factory_boy
-+# additional runtime dependencies are required on Python 2.x
-+, pyopenssl, ndg-httpsclient, pyasn1
- }:
+diff --git a/pkgs/development/python-modules/ldapdomaindump/default.nix b/pkgs/development/python-modules/ldapdomaindump/default.nix
+new file mode 100644
+index 000000000000..3e1358cd8f22
+--- /dev/null
++++ b/pkgs/development/python-modules/ldapdomaindump/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, dnspython, future, ldap3 }:
++
++buildPythonPackage rec {
++  pname = "ldapdomaindump";
++  version = "0.9.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "10cis8cllpa9qi5qil9k7521ag3921mxwg2wj9nyn0lk41rkjagc";
++  };
++
++  propagatedBuildInputs = [ dnspython future ldap3 ];
++
++  # requires ldap server
++  doCheck = false;
++  pythonImportsCheck = [ "ldapdomaindump" ];
++
++  meta = with lib; {
++    description = "Active Directory information dumper via LDAP";
++    homepage = "https://github.com/dirkjanm/ldapdomaindump/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb5d8e784e9c..be5484ff56fe 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3383,9 +3383,13 @@ in {
  
- buildPythonPackage rec {
-@@ -19,8 +18,6 @@ buildPythonPackage rec {
-     sha256 = "0zpw0nwqr4g56l9z4my0fahfgpcmfx74acbmv6nfx1dmq5ggraf3";
-   };
+   lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
  
--  doCheck = true;
--
-   checkInputs = [
-     nose
-     unittest2
-@@ -42,7 +39,7 @@ buildPythonPackage rec {
-     six
-     more-itertools
-   ] ++ lib.optionals (!isPy3k) [
--    pyOpenSSL
-+    pyopenssl
-     ndg-httpsclient
-     pyasn1
-   ] ++ lib.optionals (pythonOlder "3.8") [
++  ldap = callPackage ../development/python-modules/ldap {
++    inherit (pkgs) openldap cyrus_sasl;
++  };
++
+   ldap3 = callPackage ../development/python-modules/ldap3 { };
+ 
+-  ldap = callPackage ../development/python-modules/ldap { inherit (pkgs) openldap cyrus_sasl; };
++  ldapdomaindump = callPackage ../development/python-modules/ldapdomaindump { };
+ 
+   ldappool = callPackage ../development/python-modules/ldappool { };
+ 
