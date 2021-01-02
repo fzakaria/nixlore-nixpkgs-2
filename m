@@ -1,50 +1,21 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/command-not-found: don't use fancy quotes
-Date: Sat, 02 Jan 2021 00:32:10 +0000
-Message-ID: <108184.patch.e4cd9a8f043c@nixpkgs.nixlore.dev>
-In-Reply-To: <108184@nixpkgs.nixlore.dev>
-References: <108184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyrec: 1.0.8 -> ovh-ttyrec 1.1.6.6
+Date: Sat, 02 Jan 2021 00:33:43 +0000
+Message-ID: <108182.c753409805@nixpkgs.nixlore.dev>
+In-Reply-To: <108182@nixpkgs.nixlore.dev>
+References: <108182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108184/commits/e4cd9a8f043cb6f10f56da4bc08896cd22b0a10f
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108182#issuecomment-753409805
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../programs/command-not-found/command-not-found.pl       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Is it okay to take over the `ttyrec` name when switching source trees, or should this have a new top-level entry?
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-index a48c077f53a8..63c4925d4333 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.pl
-+++ b/nixos/modules/programs/command-not-found/command-not-found.pl
-@@ -27,8 +27,8 @@ if (!defined $res || scalar @$res == 0) {
-     my $package = @$res[0]->{package};
-     if ($ENV{"NIX_AUTO_INSTALL"} // "") {
-         print STDERR <<EOF;
--The program ‘$program’ is currently not installed. It is provided by
--the package ‘$package’, which I will now install for you.
-+The program '$program' is currently not installed. It is provided by
-+the package '$package', which I will now install for you.
- EOF
-         ;
-         exit 126 if system("nix-env", "-iA", "nixos.$package") == 0;
-@@ -36,14 +36,14 @@ EOF
-         exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
-     } else {
-         print STDERR <<EOF;
--The program ‘$program’ is not in your PATH. You can make it available in a
-+The program '$program' is not in your PATH. You can make it available in a
- ephemeral shell by typing:
-   nix-shell -p $package
- EOF
-     }
- } else {
-     print STDERR <<EOF;
--The program ‘$program’ is not in your PATH. It is provided by several packages.
-+The program '$program' is not in your PATH. It is provided by several packages.
- You can make it available in a ephemeral shell by typing one of the following:
- EOF
-     print STDERR "  nix-shell -p $_->{package}\n" foreach @$res;
+The old one had its last release 14 years ago and if it is a drop in replacement I think it is finish.
+
+> Is @zimbatm okay with remaining on the maintainers list with this change?
+
+It is broken since almost a year so I think this should be fine.
