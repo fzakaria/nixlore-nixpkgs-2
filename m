@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: refactor
-Date: Sat, 02 Jan 2021 10:57:13 +0000
-Message-ID: <108062.merged.1609585033@nixpkgs.nixlore.dev>
-In-Reply-To: <108062@nixpkgs.nixlore.dev>
-References: <108062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Openssl mingw fix
+Date: Sat, 02 Jan 2021 10:58:18 +0000
+Message-ID: <108170.c753459485@nixpkgs.nixlore.dev>
+In-Reply-To: <108170@nixpkgs.nixlore.dev>
+References: <108170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108062
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-753459485
+X-GitHub-Login: brano543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77839b5a5570cd2fadd12507ea046a61d91f2622.
+@SuperSandro2000: I am having trouble to add @peti as reviewer. There is no option for me to add any user as reviewer. Could you please help me?
