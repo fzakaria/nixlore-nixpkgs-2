@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.zstandard: 0.15.0 -> 0.15.1
-Date: Sat, 02 Jan 2021 09:06:03 +0000
-Message-ID: <108196.c753449951@nixpkgs.nixlore.dev>
-In-Reply-To: <108196@nixpkgs.nixlore.dev>
-References: <108196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-git: init at 2020-07-13
+Date: Sat, 02 Jan 2021 09:11:26 +0000
+Message-ID: <108205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108196#issuecomment-753449951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108205
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108196` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+###### Things done
 
-- mitmproxy (python38Packages.mitmproxy)
-- python39Packages.mitmproxy
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  6 packages built:
-
-- python37Packages.mitmproxy
-- python37Packages.uproot3
-- python37Packages.zstandard
-- python38Packages.uproot3
-- python38Packages.zstandard
-- python39Packages.zstandard
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108205
+base-commit: f621108dbc431b16b2277df9de734541d99351dd
