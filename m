@@ -1,21 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyi2cflash: init at 0.2.2
-Date: Sat, 02 Jan 2021 14:45:19 +0000
-Message-ID: <108223.c753482057@nixpkgs.nixlore.dev>
-In-Reply-To: <108223@nixpkgs.nixlore.dev>
-References: <108223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Wine update
+Date: Sat, 02 Jan 2021 14:46:05 +0000
+Message-ID: <108225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108223#issuecomment-753482057
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108225
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108223` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+Regular wineUnstable+staging update to 6.0-rc4 (include intermediate steps)
 
-- python37Packages.pyi2cflash
-- python38Packages.pyi2cflash
-- python39Packages.pyi2cflash
+(wowStaging and 32bit staging tested and works well for me)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108225
+base-commit: 82dcbdfb9fe973548a5a481c467a2cde19aa0b7d
