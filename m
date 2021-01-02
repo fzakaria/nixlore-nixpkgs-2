@@ -1,48 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
-Date: Sat, 02 Jan 2021 00:31:26 +0000
-Message-ID: <108181.c753409566@nixpkgs.nixlore.dev>
-In-Reply-To: <108181@nixpkgs.nixlore.dev>
-References: <108181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/command-not-found: don't suggest nix-env
+Date: Sat, 02 Jan 2021 00:32:08 +0000
+Message-ID: <108184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181#issuecomment-753409566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108184
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+It's well documented, and evident to anyone who spends any amount of time
+helping people on IRC, that `nix-env` is a huge foot-gun. In an effort to limit
+beginners exposure to this, I think we should _not_ let `command-not-found`
+suggest it, and instead tell people to use `nix-shell`.
 
-Result of `nixpkgs-review pr 108181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This should help avoid a lot of frustration for beginners and save those who
+provide support on IRC from diagnosing `nix-env` misuse constantly.
 
-  1 package failed to build and are new build failure:
+cc. @grahamc
 
-- tdlib-purple
+###### Things done
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-tdlib-purple.log:
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix:30:5:
-```
-   |
-30 |     license = licenses.gpl2;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-[1;33mwarning: missing-phase-hooks[0m
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix:22:3:
-```
-   |
-22 |   installPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
-
-The second comment about installPhase should not be included but right now everything is always included. Working on a fix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108184
+base-commit: 014440d7105ce2be945b79dc957dd08720a9c029
