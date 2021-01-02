@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita: 7.7 -> 8.0
-Date: Sat, 02 Jan 2021 14:22:35 +0000
-Message-ID: <108222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita: 7.7 -> 8.0
+Date: Sat, 02 Jan 2021 14:22:36 +0000
+Message-ID: <108222.patch.6a0b44b3946e@nixpkgs.nixlore.dev>
+In-Reply-To: <108222@nixpkgs.nixlore.dev>
+References: <108222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108222/commits/6a0b44b3946e845035fbb3f99a8fcc36a00b5ead
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [8.0](https://github.com/darkomarko42/Marwaita/releases/tag/8.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108222
-base-commit: cdd8031fca5169c2ff952e57e2c81ccd5e9fde03
+ pkgs/data/themes/marwaita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
+index b50eb855a969..c3ff0bb433a6 100644
+--- a/pkgs/data/themes/marwaita/default.nix
++++ b/pkgs/data/themes/marwaita/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita";
+-  version = "7.7";
++  version = "8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "09r9ggngskazddhcm9c2n0cjc4qs9215vyri4i02cbp1jl82kwvg";
++    sha256 = "0ljigm5z13r0idfkjgy5ysq9pzdj66ql269p5phhp47aagmjcv3s";
+   };
+ 
+   buildInputs = [
