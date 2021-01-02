@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.np: init at 7.0.0
-Date: Sat, 02 Jan 2021 16:51:14 +0000
-Message-ID: <106665.closed.1609606274@nixpkgs.nixlore.dev>
-In-Reply-To: <106665@nixpkgs.nixlore.dev>
-References: <106665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Migrate qt515
+Date: Sat, 02 Jan 2021 18:02:23 +0000
+Message-ID: <106742.r560647894@nixpkgs.nixlore.dev>
+In-Reply-To: <106742@nixpkgs.nixlore.dev>
+References: <106742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106742#pullrequestreview-560647894
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
