@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arduino: 'save as' dialog crashes with 'arduino: No GSettings schemas are installed on the system'
-Date: Sat, 02 Jan 2021 10:30:00 +0000
-Message-ID: <100137.c753457182@nixpkgs.nixlore.dev>
-In-Reply-To: <100137@nixpkgs.nixlore.dev>
-References: <100137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cdk8s-cli: init at 1.0.0-beta.5
+Date: Sat, 02 Jan 2021 16:43:43 +0000
+Message-ID: <100540.c753496581@nixpkgs.nixlore.dev>
+In-Reply-To: <100540@nixpkgs.nixlore.dev>
+References: <100540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100137#issuecomment-753457182
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100540#issuecomment-753496581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please see the gnome section of the nixpkgs manual. There's an FAQ with that error message.
-
-Right, https://nixos.org/manual/nixpkgs/unstable/#ssec-gnome-packaging . I'll look into that a bit.
+PR got combined with a few other node updates. Closing so that the update goes trough smoothly.
