@@ -1,15 +1,32 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keybase package is incomplete
-Date: Sat, 02 Jan 2021 16:49:46 +0000
-Message-ID: <108091.c753497810@nixpkgs.nixlore.dev>
-In-Reply-To: <108091@nixpkgs.nixlore.dev>
-References: <108091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Combined nodePackages update and init
+Date: Sat, 02 Jan 2021 16:55:56 +0000
+Message-ID: <108235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108091#issuecomment-753497810
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keybase (unluckily imho) needs the running service so you can put `services.keybase.enable = true;` in your system configuration or if you don't like having the service always active you can run `keybase service` to launch it in foreground without the need for a systemd unit
+###### Motivation for this change
+#107200 #107168 #106665 #94945 #73119 #108178 #100540
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108235
+base-commit: d47eae33b0c01add740007f5cf83f3faeb0dc12d
