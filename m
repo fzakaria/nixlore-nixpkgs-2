@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ambiclimate: init at 0.2.1
-Date: Sat, 02 Jan 2021 16:48:27 +0000
-Message-ID: <108233.merged.1609606107@nixpkgs.nixlore.dev>
-In-Reply-To: <108233@nixpkgs.nixlore.dev>
-References: <108233@nixpkgs.nixlore.dev>
+Subject: Re: Keybase package is incomplete
+Date: Sat, 02 Jan 2021 16:49:46 +0000
+Message-ID: <108091.c753497810@nixpkgs.nixlore.dev>
+In-Reply-To: <108091@nixpkgs.nixlore.dev>
+References: <108091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108233
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108091#issuecomment-753497810
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d47eae33b0c01add740007f5cf83f3faeb0dc12d.
+Keybase (unluckily imho) needs the running service so you can put `services.keybase.enable = true;` in your system configuration or if you don't like having the service always active you can run `keybase service` to launch it in foreground without the need for a systemd unit
