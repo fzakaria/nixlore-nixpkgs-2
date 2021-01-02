@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3: Fix clang / llvm build with optimizations
-Date: Fri, 01 Jan 2021 18:31:22 +0000
-Message-ID: <103715.r560599282@nixpkgs.nixlore.dev>
-In-Reply-To: <103715@nixpkgs.nixlore.dev>
-References: <103715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.3.11 -> 0.4.63
+Date: Sat, 02 Jan 2021 17:55:38 +0000
+Message-ID: <103613.c753508397@nixpkgs.nixlore.dev>
+In-Reply-To: <103613@nixpkgs.nixlore.dev>
+References: <103613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103715#pullrequestreview-560599282
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103613#issuecomment-753508397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@ofborg eval
