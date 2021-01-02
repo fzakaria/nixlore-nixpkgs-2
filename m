@@ -1,26 +1,36 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-git: init at 2020-07-13
-Date: Sat, 02 Jan 2021 10:23:38 +0000
-Message-ID: <108205.c753456467@nixpkgs.nixlore.dev>
-In-Reply-To: <108205@nixpkgs.nixlore.dev>
-References: <108205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.blockchain: init at 1.4.4
+Date: Sat, 02 Jan 2021 10:35:43 +0000
+Message-ID: <108211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108205#issuecomment-753456467
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108211
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-nixpkgs-review pr 108205
+###### Motivation for this change
+Python client Blockchain Bitcoin Developer API
 
-1 package added:
-vimPlugins.vim-git (init at 2020-07-13)
+https://github.com/blockchain/api-v1-client-python
 
-28 packages updated:
-spacevim vimPlugins.coc-nvim (2020-12-30 → 2021-01-02) vimPlugins.completion-nvim (2020-12-31 → 2021-01-01) vimPlugins.defx-git (2020-12-17 → 2021-01-01) vimPlugins.deol-nvim (2020-12-30 → 2021-01-02) vimPlugins.nvim-highlite (2020-12-30 → 2020-12-31) vimPlugins.nvim-lspconfig (2020-12-30 → 2021-01-01) vimPlugins.nvim-lsputils (2020-12-29 → 2020-12-31) vimPlugins.nvim-treesitter (2020-12-30 → 2021-01-02) vimplugin-nvim-treesitter-context vimPlugins.nvim-treesitter-textobjects (2020-12-27 → 2021-01-01) vimPlugins.Spacegray-vim (2020-12-23 → 2021-01-02) vimPlugins.telescope-nvim (2020-12-31 → 2021-01-01) vimPlugins.vim-airline (2020-12-30 → 2021-01-01) vimPlugins.airline (2020-12-30 → 2021-01-01) vimPlugins.vim-clap (2020-12-16 → 2021-01-01) vimPlugins.vim-floaterm (2020-12-18 → 2021-01-01) vimplugin-vim-hexokinase vimPlugins.vim-lsp (2020-12-31 → 2021-01-02) vimPlugins.vim-ocaml (2020-10-11 → 2021-01-01) vimPlugins.vim-polyglot (2020-12-30 → 2021-01-01) vimPlugins.polyglot (2020-12-30 → 2021-01-01) vimPlugins.vim-visual-multi (2020-12-31 → 2021-01-01) vimPlugins.vim-vsnip (2020-12-19 → 2020-12-31) vimPlugins.vimsence (2020-11-02 → 2021-01-01) vimPlugins.vista-vim (2020-12-27 → 2021-01-01) vimPlugins.yats-vim (2020-12-06 → 2021-01-01) vimPlugins.YouCompleteMe (2020-12-16 → 2020-12-31)
+This is a Home Assistant dependency.
 
-27 packages built:
-spacevim vimPlugins.Spacegray-vim vimPlugins.YouCompleteMe vimPlugins.airline vimPlugins.coc-nvim vimPlugins.completion-nvim vimPlugins.defx-git vimPlugins.deol-nvim vimPlugins.nvim-highlite vimPlugins.nvim-lspconfig vimPlugins.nvim-lsputils vimPlugins.nvim-treesitter vimPlugins.nvim-treesitter-context vimPlugins.nvim-treesitter-textobjects vimPlugins.polyglot vimPlugins.telescope-nvim vimPlugins.vim-clap vimPlugins.vim-floaterm vimPlugins.vim-git vimPlugins.vim-hexokinase vimPlugins.vim-lsp vimPlugins.vim-ocaml vimPlugins.vim-visual-multi vimPlugins.vim-vsnip vimPlugins.vimsence vimPlugins.vista-vim vimPlugins.yats-vim
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108211
+base-commit: 93c73833262157382cfa1d30010dce2d3b1eb426
