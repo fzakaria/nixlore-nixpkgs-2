@@ -1,15 +1,24 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: w32api fails to build on mingwW64
-Date: Thu, 31 Dec 2020 01:11:50 +0000
-Message-ID: <91983.c752808086@nixpkgs.nixlore.dev>
-In-Reply-To: <91983@nixpkgs.nixlore.dev>
-References: <91983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{confuse,mediafile}: init
+Date: Sat, 02 Jan 2021 02:36:20 +0000
+Message-ID: <91789.c753420036@nixpkgs.nixlore.dev>
+In-Reply-To: <91789@nixpkgs.nixlore.dev>
+References: <91789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91983#issuecomment-752808086
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91789#issuecomment-753420036
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Result of `nixpkgs-review pr 91789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python37Packages.confuse
+- python37Packages.mediafile
+- python38Packages.confuse
+- python38Packages.mediafile
+- python39Packages.confuse
+- python39Packages.mediafile
