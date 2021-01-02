@@ -1,49 +1,41 @@
 From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/firejail: error out on absolute desktop file
-Date: Sat, 02 Jan 2021 08:36:05 +0000
-Message-ID: <108204.patch.33aa4834e2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/firejail: canonicalize wrapped binary path
+Date: Sat, 02 Jan 2021 08:36:06 +0000
+Message-ID: <108204.patch.4cd868cd0b97@nixpkgs.nixlore.dev>
 In-Reply-To: <108204@nixpkgs.nixlore.dev>
 References: <108204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108204/commits/33aa4834e2fbfe06477d409b3ff8fd1f2b57478e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108204/commits/4cd868cd0b973c41a5cad704af7b35e7d3864766
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per @symphorien's review, it's better to error out when a desktop file
-specifies an absolute path to the unwrapped binary than to echo a
-warning which will likely be missed.
+Many packages have symlinked aliases which don't work when just passing
+the binary name to firejail, presumably because the binary name points
+to the firejailed wrapper which results in the firejailed wrapper
+calling another firejailed wrapper.
 
-In cases where the desktop file cannot be wrapped, the same behavior can
-be achieved by adding the binaries to wrappedBinaries and doing a
-conventional installation of the given package.
+For example, before this change the libreoffice wrapper called "firejail
+soffice" where the soffice wrapper called "firejail /nix/store...soffice".
+The soffice wrapper worked but the libreoffice wrapper yielded:
+
+    firejail: /nix/store/v6l2sacryfr88yqq0pq7sia8wfgm9q31-wrapper.c:203: main: Assertion `!(st.st_mode & S_ISUID) || (st.st_uid == geteuid())' failed.
 ---
- nixos/modules/programs/firejail.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/programs/firejail.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
-index 494fbf80f9fb..05da7a26f7f0 100644
+index 05da7a26f7f0..337e76a716bb 100644
 --- a/nixos/modules/programs/firejail.nix
 +++ b/nixos/modules/programs/firejail.nix
-@@ -44,7 +44,7 @@ let
-       paths = [ pkg ];
-       postBuild = ''
+@@ -46,7 +46,7 @@ let
          [[ -d "$out/share/applications" ]] && grep -q -R Exec=/ "$out/share/applications" && \
--          >&2 echo "WARNING: ${pkg.name} desktop file is not firejailed."
-+          >&2 echo -e "\033[1mERROR: ${pkg.name} desktop file cannot be firejailed because it specifies an absolute path to the unwrapped binary. Please use wrappedBinaries or better yet fix the ${pkg.name} desktop file in nixpkgs and/or upstream.\033[0m" && exit 1
+           >&2 echo -e "\033[1mERROR: ${pkg.name} desktop file cannot be firejailed because it specifies an absolute path to the unwrapped binary. Please use wrappedBinaries or better yet fix the ${pkg.name} desktop file in nixpkgs and/or upstream.\033[0m" && exit 1
          for bin in $(find "$out/bin" -type l); do
-           oldbin="$(readlink "$bin")"
+-          oldbin="$(readlink "$bin")"
++          oldbin="$(realpath "$bin")"
            rm "$bin"
-@@ -120,9 +120,7 @@ in {
-         Compared to <option>wrappedBinaries</option>,
-         this e.g. has the advantage of providing desktop entries and icons.
-         However, you should be careful about using these packages'
--        libraries as they will not be wrapped. Note also that applications may
--        not be firejailed if invoked via a desktop file that specifies an
--        absolute path to the unwrapped binary.
-+        libraries as they will not be wrapped.
-       '';
-     };
-   };
+           cat <<_EOF >"$bin"
+         #! ${pkgs.runtimeShell} -e
