@@ -1,15 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] qtlocation: fix build with Qt < 5.15
-Date: Sat, 02 Jan 2021 13:25:28 +0000
-Message-ID: <108050.c753473568@nixpkgs.nixlore.dev>
-In-Reply-To: <108050@nixpkgs.nixlore.dev>
-References: <108050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/acme: Backport account missing fixes
+Date: Sat, 02 Jan 2021 13:45:00 +0000
+Message-ID: <107769.c753475335@nixpkgs.nixlore.dev>
+In-Reply-To: <107769@nixpkgs.nixlore.dev>
+References: <107769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108050#issuecomment-753473568
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107769#issuecomment-753475335
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As opposed to the other pull request, this one patches both files that need it and it fixes both Qt 5.12 and Qt 5.14.
+Okay, this broke my ACME **again** with the following error:
+```
+acme-<redacted>-start[1582]: 2021/01/02 11:55:15 Account <redacted> is not registered. Use 'run' to register a new account.
+```
+Fix was - again - to recreate `/var/lib/acme` and restart all affected services.
