@@ -1,27 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
-Date: Sat, 02 Jan 2021 12:48:15 +0000
-Message-ID: <108191.rc550878709@nixpkgs.nixlore.dev>
-In-Reply-To: <108191.rc550859743@nixpkgs.nixlore.dev>
-References: <108191@nixpkgs.nixlore.dev> <108191.rc550859743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure: 1.10.1.727 -> 1.10.1.763
+Date: Sat, 02 Jan 2021 12:55:41 +0000
+Message-ID: <108187.r560635074@nixpkgs.nixlore.dev>
+In-Reply-To: <108187@nixpkgs.nixlore.dev>
+References: <108187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108191#discussion_r550878709
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108187#pullrequestreview-560635074
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/signumone-ks/default.nix b/pkgs/applications/misc/signumone-ks/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  unpackPhase = ''
-> +    dpkg-deb -x ${src} ./
-> +  '';
-> +
-> +  installPhase = ''
-> +    DESKTOP_PATH=$out/share/applications/signumone-ks.desktop
-> +
-> +    mkdir -p $out/{bin,share/applications}
+Approved.
 
-Done
+Thanks!
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
