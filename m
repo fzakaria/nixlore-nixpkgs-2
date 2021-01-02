@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
-Date: Sat, 02 Jan 2021 15:47:39 +0000
-Message-ID: <104674.r560642033@nixpkgs.nixlore.dev>
-In-Reply-To: <104674@nixpkgs.nixlore.dev>
-References: <104674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
+Date: Sat, 02 Jan 2021 17:54:17 +0000
+Message-ID: <104782.c753508203@nixpkgs.nixlore.dev>
+In-Reply-To: <104782@nixpkgs.nixlore.dev>
+References: <104782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#pullrequestreview-560642033
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#issuecomment-753508203
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+@freezeboy please target master because for a python packages a 100 to 500 rebuilds are quick to build.
