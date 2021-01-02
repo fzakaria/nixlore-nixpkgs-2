@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.dulwich: 0.20.14 -> 0.20.15
-Date: Sat, 02 Jan 2021 19:48:47 +0000
-Message-ID: <107452.c753521418@nixpkgs.nixlore.dev>
-In-Reply-To: <107452@nixpkgs.nixlore.dev>
-References: <107452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pslib: Init at 0.4.6
+Date: Sat, 02 Jan 2021 20:17:18 +0000
+Message-ID: <107058.merged.1609618638@nixpkgs.nixlore.dev>
+In-Reply-To: <107058@nixpkgs.nixlore.dev>
+References: <107058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107452#issuecomment-753521418
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107058
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Break-outs:
-
-- pep517: https://github.com/NixOS/nixpkgs/pull/108255
+Merged into master as a460b167f4ef3646341a8dc59195e5bac945ea77.
