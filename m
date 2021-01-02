@@ -1,29 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcimem: init at unstable-2018-08-29
-Date: Sat, 02 Jan 2021 23:01:16 +0000
-Message-ID: <108267.rc550930575@nixpkgs.nixlore.dev>
-In-Reply-To: <108267.patch.fac1372074a8@nixpkgs.nixlore.dev>
-References: <108267@nixpkgs.nixlore.dev> <108267.patch.fac1372074a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonix: 0.1.6 -> 0.1.7, fix python module
+Date: Sat, 02 Jan 2021 23:02:21 +0000
+Message-ID: <108259.rc550930660@nixpkgs.nixlore.dev>
+In-Reply-To: <108259.patch.f3074391a113@nixpkgs.nixlore.dev>
+References: <108259@nixpkgs.nixlore.dev> <108259.patch.f3074391a113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108267#discussion_r550930575
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108259#discussion_r550930660
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pcimem/default.nix b/pkgs/os-specific/linux/pcimem/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    install -D pcimem "$out/bin/pcimem"
-> +    install -D README "$out/doc/README"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = ''a simple method of reading and writing to memory registers on a PCI card'';
+> diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
+> @@ -18,6 +18,10 @@ buildPythonPackage rec {
+>  
+>    buildInputs = [ nix boost ];
+>  
+> +  postInstall = ''
+> +    PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH python -c "import nix"
 
-```suggestion
-    description = "Simple method of reading and writing to memory registers on a PCI card";
+Afaik the same as: 
+
+```
+pythonImportsCheck = [ "nix" ];
 ```
