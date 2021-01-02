@@ -1,19 +1,35 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2: 0.2.1 -> 0.2.2
-Date: Sat, 02 Jan 2021 23:03:57 +0000
-Message-ID: <108266.r560659852@nixpkgs.nixlore.dev>
-In-Reply-To: <108266@nixpkgs.nixlore.dev>
-References: <108266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperwork: 2.0.1 -> 2.0.2, libinsane: 1.0.8 -> 1.0.9
+Date: Sat, 02 Jan 2021 23:04:56 +0000
+Message-ID: <108247.c753541075@nixpkgs.nixlore.dev>
+In-Reply-To: <108247@nixpkgs.nixlore.dev>
+References: <108247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108266#pullrequestreview-560659852
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108247#issuecomment-753541075
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-commit message should read:
+Result of `nixpkgs-review pr 108247` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`idris2: 0.2.1 -> 0.2.2`
+14 packages built:
+
+- libinsane
+- paperwork
+- python37Packages.paperwork-backend
+- python37Packages.paperwork-shell
+- python37Packages.openpaperwork-core
+- python37Packages.openpaperwork-gtk
+- python38Packages.openpaperwork-core
+- python38Packages.openpaperwork-gtk
+- python38Packages.paperwork-backend
+- python38Packages.paperwork-shell
+- python39Packages.paperwork-backend
+- python39Packages.openpaperwork-core
+- python39Packages.openpaperwork-gtk
+- python39Packages.paperwork-shell
