@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix NixOS cross-compilation SD Image
-Date: Sat, 02 Jan 2021 10:14:05 +0000
-Message-ID: <108173.c753455468@nixpkgs.nixlore.dev>
-In-Reply-To: <108173@nixpkgs.nixlore.dev>
-References: <108173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
+Date: Sat, 02 Jan 2021 10:17:34 +0000
+Message-ID: <108181.rc550866800@nixpkgs.nixlore.dev>
+In-Reply-To: <108181.rc550823953@nixpkgs.nixlore.dev>
+References: <108181@nixpkgs.nixlore.dev> <108181.rc550823953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108173#issuecomment-753455468
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181#discussion_r550866800
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assumed staging-next to get merged soon anyways, and only did test on that branch.
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    owner = "ars3niy";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1inamfzbrz0sy4y431jgwjfg6lz14a7c71khrg02481raxchhzzf";
+> +  };
+> +
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
 
-Hopefully in a day or two. Waiting for some aarch64 results.
+good to know :)
