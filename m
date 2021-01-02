@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sourcetrail: fix hash for SourceTrailPythonIndexer
-Date: Sat, 02 Jan 2021 23:23:38 +0000
-Message-ID: <107533.c753542851@nixpkgs.nixlore.dev>
-In-Reply-To: <107533@nixpkgs.nixlore.dev>
-References: <107533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libschrift: init at 0.9.1
+Date: Sat, 02 Jan 2021 23:23:39 +0000
+Message-ID: <107285.c753542853@nixpkgs.nixlore.dev>
+In-Reply-To: <107285@nixpkgs.nixlore.dev>
+References: <107285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107533#issuecomment-753542851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107285#issuecomment-753542853
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
