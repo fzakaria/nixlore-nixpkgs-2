@@ -1,17 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: use gcc9 for aarch64
-Date: Sat, 02 Jan 2021 11:00:49 +0000
-Message-ID: <108200.c753459768@nixpkgs.nixlore.dev>
-In-Reply-To: <108200@nixpkgs.nixlore.dev>
-References: <108200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/command-not-found: don't suggest nix-env
+Date: Sat, 02 Jan 2021 11:04:38 +0000
+Message-ID: <108184.c753460192@nixpkgs.nixlore.dev>
+In-Reply-To: <108184@nixpkgs.nixlore.dev>
+References: <108184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108200#issuecomment-753459768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108184#issuecomment-753460192
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @flokli you have access to an aarch64 machine right? Could you test this change a bit?
+`nix-shell` has its own footguns as well, such as adding a whole bunch of environment variables which come from the build environment.
 
-Nah, it's not powerful enough to build huge rebuilds. We could have tested on the community builder, though ;-)
+But I agree, `nix-env` is worse, and considering `nix-shell` is the tool we promote on nixos.org for exactly that purpose, it's probably more suitable.
