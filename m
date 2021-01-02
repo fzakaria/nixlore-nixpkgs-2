@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evilpixie: 0.2 -> 0.2.1
+Subject: Re: [PATCH 0/1] dasel: 1.11.0 -> 1.12.0
 Date: Sat, 02 Jan 2021 17:41:32 +0000
-Message-ID: <108215.c753506607@nixpkgs.nixlore.dev>
-In-Reply-To: <108215@nixpkgs.nixlore.dev>
-References: <108215@nixpkgs.nixlore.dev>
+Message-ID: <108229.c753506604@nixpkgs.nixlore.dev>
+In-Reply-To: <108229@nixpkgs.nixlore.dev>
+References: <108229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108215#issuecomment-753506607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108229#issuecomment-753506604
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
