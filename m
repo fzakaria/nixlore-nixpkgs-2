@@ -1,43 +1,15 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] haskellPackages.threadscope: jailbreak to fix build
-Date: Sat, 02 Jan 2021 19:22:40 +0000
-Message-ID: <108252.patch.d812bb9bb258@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] Merge pull request #108460 from markus1189/unbreak-arbtt
+Date: Sat, 02 Jan 2021 19:22:41 +0000
+Message-ID: <108252.patch.d89f4561de6e@nixpkgs.nixlore.dev>
 In-Reply-To: <108252@nixpkgs.nixlore.dev>
 References: <108252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252/commits/d812bb9bb2582e82ec4cac2b0e249db4673f511f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252/commits/d89f4561de6e2b327fbf2ff581c4cc804cf95df0
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
- 2 files changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index cf9d977b26dc..3fc527cb9250 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -10584,7 +10584,6 @@ broken-packages:
-   - Thingie
-   - thorn
-   - threadmanager
--  - threadscope
-   - threepenny-editors
-   - threepenny-gui-contextmenu
-   - threepenny-gui-flexbox
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 9cc048125172..8ee415a13d5b 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -808,4 +808,7 @@ self: super: builtins.intersectAttrs super {
- 
-   # tests depend on a specific version of solc
-   hevm = dontCheck (doJailbreak super.hevm);
-+
-+  # waiting for https://github.com/haskell/ThreadScope/pull/115
-+  threadscope = doJailbreak super.threadscope;
- }
+[nixlore: commit d89f4561de6e2b327fbf2ff581c4cc804cf95df0 is a merge and has no patch of its own.]
