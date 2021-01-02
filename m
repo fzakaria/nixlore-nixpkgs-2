@@ -1,49 +1,41 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 1.11.0 -> 1.12.0
-Date: Sat, 02 Jan 2021 15:38:18 +0000
-Message-ID: <108229.patch.a500ff1c5196@nixpkgs.nixlore.dev>
-In-Reply-To: <108229@nixpkgs.nixlore.dev>
-References: <108229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adminer: Clean up
+Date: Sat, 02 Jan 2021 15:39:36 +0000
+Message-ID: <108230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108229/commits/a500ff1c51966cdc64e66e6f40233c8130eb2d9d
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108230
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added
-- Add -c, --compact flag to remove pretty-print formatting from JSON output.
-- Defined storage.IndentOption(indent string) ReadWriteOption.
-- Defined storage.PrettyPrintOption(enabled bool) ReadWriteOption.
+###### Motivation for this change
+﻿- Drop unused arguments.
+- Do not use both php and phpPackages since those can have different PHP versions.
+- Do not use with statement just for a single composer package.
+- Add phase hooks so that one can easily customize the derivation.
+- Clarify license to gpl-2.0-only.
+- Add jtojnar to maintainers.
 
-Changed
-- Changed storage.Parser funcs to allow the passing of ...ReadWriteOption.
+cc @haskelious
+Also your github handle is out of date:
+https://github.com/NixOS/nixpkgs/blob/d47eae33b0c01add740007f5cf83f3faeb0dc12d/maintainers/maintainer-list.nix#L8504
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/dasel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index 8853ff266a6a..7bb61a3addde 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xyh41vb2rypajjzbysw6k8x39bna8j3fmxcqyjcrqs0dzx78nk3";
-+    sha256 = "69igz0Q7pT0f6PsbZWHcwUiTKRTTzj7r5E6E5ExUoJo=";
-   };
- 
--  vendorSha256 = "1il1vnv0v97qh8f47md5i6qaac2k8par0pd0z7zqg67vxq6gim85";
-+  vendorSha256 = "BdX4DO77mIf/+aBdkNVFUzClsIml1UMcgvikDbbdgcY=";
- 
-   buildFlagsArray = ''
-     -ldflags=-s -w -X github.com/tomwright/dasel/internal.Version=${version}
+GitHub: https://github.com/NixOS/nixpkgs/pull/108230
+base-commit: a90d0cd34cebfca4d66901a07998875f77d5897f
