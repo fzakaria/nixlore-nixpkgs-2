@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup: free() Invalid Pointer
-Date: Sat, 02 Jan 2021 21:06:05 +0000
-Message-ID: <108262.c753529879@nixpkgs.nixlore.dev>
-In-Reply-To: <108262@nixpkgs.nixlore.dev>
-References: <108262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pep517: 0.8.2 -> 0.9.1
+Date: Sat, 02 Jan 2021 21:09:13 +0000
+Message-ID: <108255.r560655703@nixpkgs.nixlore.dev>
+In-Reply-To: <108255@nixpkgs.nixlore.dev>
+References: <108255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753529879
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108255#pullrequestreview-560655703
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm can you please give us a backtrace from `gdb`? (should be doable by running `coredumpctl gdb` and then `bt`). It would be also helpful to tell which command exactly failed (should be in the `coredumpctl` output).
+Approved.
+
+untested, changes looks fine
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
