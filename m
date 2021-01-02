@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.schiene: init at 0.23
-Date: Sat, 02 Jan 2021 17:30:06 +0000
-Message-ID: <108241.c753505206@nixpkgs.nixlore.dev>
-In-Reply-To: <108241@nixpkgs.nixlore.dev>
-References: <108241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.loader.grub: add extraInstallCommands option
+Date: Sat, 02 Jan 2021 17:30:53 +0000
+Message-ID: <108242.c753505306@nixpkgs.nixlore.dev>
+In-Reply-To: <108242@nixpkgs.nixlore.dev>
+References: <108242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108241#issuecomment-753505206
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108242#issuecomment-753505306
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108241` [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  3 packages built:
-
-- python37Packages.schiene
-- python38Packages.schiene
-- python39Packages.schiene
+https://discourse.nixos.org/t/is-it-possible-to-have-a-config-system-overlay/10783/4
