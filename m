@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.trytond: 5.8.1 -> 5.8.2
-Date: Sat, 02 Jan 2021 08:42:19 +0000
-Message-ID: <108192.merged.1609576939@nixpkgs.nixlore.dev>
-In-Reply-To: <108192@nixpkgs.nixlore.dev>
-References: <108192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
+Date: Sat, 02 Jan 2021 08:43:07 +0000
+Message-ID: <108191.rc550859743@nixpkgs.nixlore.dev>
+In-Reply-To: <108191.patch.17fafad9062a@nixpkgs.nixlore.dev>
+References: <108191@nixpkgs.nixlore.dev> <108191.patch.17fafad9062a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108191#discussion_r550859743
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d87e7d19bdc37bea35c005ccc11832f693ee808.
+> diff --git a/pkgs/applications/misc/signumone-ks/default.nix b/pkgs/applications/misc/signumone-ks/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  unpackPhase = ''
+> +    dpkg-deb -x ${src} ./
+> +  '';
+> +
+> +  installPhase = ''
+> +    DESKTOP_PATH=$out/share/applications/signumone-ks.desktop
+> +
+> +    mkdir -p $out/{bin,share/applications}
+
+```suggestion
+    mkdir -p $out/bin $out/share/applications
+```
