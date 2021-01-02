@@ -1,31 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
-Date: Sat, 02 Jan 2021 03:37:59 +0000
-Message-ID: <108186.rc550838116@nixpkgs.nixlore.dev>
-In-Reply-To: <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
-References: <108186@nixpkgs.nixlore.dev> <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haxePackages.hxcpp: 3.4.64 -> 4.1.15
+Date: Sat, 02 Jan 2021 03:38:14 +0000
+Message-ID: <108183.c753425691@nixpkgs.nixlore.dev>
+In-Reply-To: <108183@nixpkgs.nixlore.dev>
+References: <108183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#discussion_r550838116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108183#issuecomment-753425691
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  setupPyBuildFlags = [ "--with-ymake=no" ];
-> +  CUDA_ROOT = lib.optional withCuda cudatoolkit;
-> +
-> +  # Tests use custom "ya" tool, not yet supported.
-> +  dontUseSetuptoolsCheck = true;
-> +
-> +  # Would use setup.py --parallel=..., but setupPyBuildFlags are quoted.
-> +  MAKEFLAGS = "-j$(NIX_BUILD_CORES)";
+This is a semi-automatic executed nixpkgs-review. If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-  MAKEFLAGS = "-j $NIX_BUILD_CORES";
-```
+Result of `nixpkgs-review pr 108183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think caused some issue why my machine froze.
+1 package built:
+
+- hxcpp (haxePackages.hxcpp)
