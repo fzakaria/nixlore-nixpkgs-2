@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunvox: 1.9.5d -> 1.9.6c
-Date: Sat, 02 Jan 2021 02:43:02 +0000
-Message-ID: <106998.c753420604@nixpkgs.nixlore.dev>
-In-Reply-To: <106998@nixpkgs.nixlore.dev>
-References: <106998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] stdenv: trim random seed to avoid reference cycles
+Date: Sat, 02 Jan 2021 07:57:56 +0000
+Message-ID: <106954.c753445039@nixpkgs.nixlore.dev>
+In-Reply-To: <106954@nixpkgs.nixlore.dev>
+References: <106954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106998#issuecomment-753420604
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106954#issuecomment-753445039
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/320
+cc @dezgeg as you are the maintainer for release-cross.nix bootstrapTools
