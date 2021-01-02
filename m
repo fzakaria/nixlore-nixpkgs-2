@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadvisor: 0.36.0 -> 0.37.0
-Date: Sat, 02 Jan 2021 17:41:34 +0000
-Message-ID: <108148.c753506611@nixpkgs.nixlore.dev>
-In-Reply-To: <108148@nixpkgs.nixlore.dev>
-References: <108148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopulse: init at 0.4.2
+Date: Sat, 02 Jan 2021 17:43:20 +0000
+Message-ID: <108244.c753506852@nixpkgs.nixlore.dev>
+In-Reply-To: <108244@nixpkgs.nixlore.dev>
+References: <108244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108148#issuecomment-753506611
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108244#issuecomment-753506852
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 108244` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/321
+  3 packages built:
+
+- python37Packages.aiopulse
+- python38Packages.aiopulse
+- python39Packages.aiopulse
