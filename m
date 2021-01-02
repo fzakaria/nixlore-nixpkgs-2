@@ -1,27 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Sat, 02 Jan 2021 21:38:48 +0000
-Message-ID: <108032.rc550923937@nixpkgs.nixlore.dev>
-In-Reply-To: <108032.rc550741933@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev> <108032.rc550741933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/acme: Backport account missing fixes
+Date: Sat, 02 Jan 2021 21:54:30 +0000
+Message-ID: <107769.c753534433@nixpkgs.nixlore.dev>
+In-Reply-To: <107769@nixpkgs.nixlore.dev>
+References: <107769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550923937
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107769#issuecomment-753534433
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -160,6 +160,63 @@ stdenv.mkDerivation {
-> [...]
-> +
-> +      # journalctl --grep require libpcre so lets provide it
-> +      { name = "libpcre2-8.so.0"; pkg = pcre2; }
-> +    ];
-> +
-> +    patchDlOpen = dl: if dl.pkg == null then ''
-> +      # remove the dependency on the library by replacing it with an invalid path
-> +      for file in $(grep -lr 'dlopen("${dl.name}"' src); do
+@andir Does @Ma27's fix also fix it for you?
 
-Good point. I've written those for systemd in the past but here I think the proposed solution is more "readable" for the average person that is not familiar with coccinelle. I guess I could try to come up with another verison of this and we compare it for readability?
+@m1cr0man Do you know if it's possible to make it such that we can somehow handle this case automatically? It's unfortunate that what fixes some system breaks it for others (at least once) -- and I imagine that even undoing the backport won't help, as  people will still get the problem in the next NixOS release.
