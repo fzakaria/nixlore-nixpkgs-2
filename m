@@ -1,19 +1,34 @@
-From: "jakeisnt" <jakeisnt@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.esy: init at 0.6.7
-Date: Sat, 02 Jan 2021 00:59:34 +0000
-Message-ID: <108178.c753411997@nixpkgs.nixlore.dev>
-In-Reply-To: <108178@nixpkgs.nixlore.dev>
-References: <108178@nixpkgs.nixlore.dev>
+Subject: imv: release 4.2.0 is out
+Date: Sat, 02 Jan 2021 01:17:23 +0000
+Message-ID: <108185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108178#issuecomment-753411997
-X-GitHub-Login: jakeisnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108185
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm not sure where the `util-linux` -> `utillinux` change came from; I can revert that as necessary if it's not part of the process. I just followed the documentation for adding an NPM package to nixpkgs.
-> 
-> it comes from node2nix. Maybe we need to bump it in nixpkgs to fix [svanderburg/node2nix#213](https://github.com/svanderburg/node2nix/issues/213). Please revert it. Also I am probably going to take your PR and merge it with two other nodePackages updates.
+###### Checklist
 
-Done! That sounds great, feel free to do so.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+See: https://github.com/eXeC64/imv/releases/tag/v4.2.0
+
+###### Project name
+`nix search` name: `imv`
+current version: `4.1.0`
+desired version: `4.2.0`
+
+###### Notify maintainers
+
+maintainers: cc: @rnhmjoj @markus1189
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108185
