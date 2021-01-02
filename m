@@ -1,40 +1,32 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python38Packages.dask: flaky?
-Date: Sat, 02 Jan 2021 05:16:46 +0000
-Message-ID: <108193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.gnuplot: autoreconf is not needed any longer.
+Date: Sat, 02 Jan 2021 05:22:30 +0000
+Message-ID: <108194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108193
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108194
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There may be something flaky about the python3{789}Packages.dask build. It's been going on and off on hydra. I can't reliably reproduce the failures seen on hydra locally when building from the exact same commits that failed on hydra, but I have observed the same failure at least once on my machine.
-![image](https://user-images.githubusercontent.com/641278/103451160-955e8a00-4c8e-11eb-83ec-7f0e5ef644e6.png)
+###### Motivation for this change
+Closes #108104
 
-https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.dask.x86_64-linux/all
+###### Things done
 
-**Expected behavior**
-dask should build cleanly.
-
-
-**Notify maintainers**
-@FRidh
-
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.14, NixOS, 20.09.2290.647cc06986c (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-20.09.2290.647cc06986c"`
- - channels(mcgibbon): `"home-manager-20.09, nixos-21.03pre260232.733e537a8ad"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/108193
+GitHub: https://github.com/NixOS/nixpkgs/pull/108194
+base-commit: da613094f76df071b255d456eb6a124edeba2ce9
