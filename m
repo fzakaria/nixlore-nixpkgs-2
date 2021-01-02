@@ -1,15 +1,15 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
-Date: Sat, 02 Jan 2021 04:09:02 +0000
-Message-ID: <107784.r560619443@nixpkgs.nixlore.dev>
-In-Reply-To: <107784@nixpkgs.nixlore.dev>
-References: <107784@nixpkgs.nixlore.dev>
+Subject: Re: VCV Rack doesn't build anymore (again)
+Date: Sat, 02 Jan 2021 06:07:20 +0000
+Message-ID: <107580.c753437139@nixpkgs.nixlore.dev>
+In-Reply-To: <107580@nixpkgs.nixlore.dev>
+References: <107580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#pullrequestreview-560619443
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107580#issuecomment-753437139
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Seems like a PR for VCV derivation is in order. I can do it, if you haven't yet created one @ddelabru
