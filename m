@@ -1,20 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When specifying leaveDotGit within fetchFromGitHub, it fails with an error unless fetchSubmodules is also set.
-Date: Sat, 02 Jan 2021 10:18:12 +0000
-Message-ID: <107556.c753455839@nixpkgs.nixlore.dev>
-In-Reply-To: <107556@nixpkgs.nixlore.dev>
-References: <107556@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiled git uses wrong bash
+Date: Sat, 02 Jan 2021 10:22:03 +0000
+Message-ID: <107639.c753456255@nixpkgs.nixlore.dev>
+In-Reply-To: <107639@nixpkgs.nixlore.dev>
+References: <107639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107556#issuecomment-753455839
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107639#issuecomment-753456255
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I still have the problem of needing the revision ID and not having an easy way to get that from the version information.
+@matthewbauer there seems to be a lot more things pulling in native bash in a semi-minimal system:
 
-If you don't want to put it manually at each update, you could do
-```
-(builtins.fetchGit { url = "https://github.com/lightvector/KataGo"; ref = "v1.7.0"; }).rev 
-```
+![image](https://user-images.githubusercontent.com/183879/103455366-b5bd3180-4cec-11eb-8941-24ad5fd6baa1.png)
