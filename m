@@ -1,33 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: 4.12 -> 4.13
-Date: Sat, 02 Jan 2021 22:59:21 +0000
-Message-ID: <108254.c753540678@nixpkgs.nixlore.dev>
-In-Reply-To: <108254@nixpkgs.nixlore.dev>
-References: <108254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcimem: init at unstable-2018-08-29
+Date: Sat, 02 Jan 2021 22:59:56 +0000
+Message-ID: <108267.rc550930513@nixpkgs.nixlore.dev>
+In-Reply-To: <108267.patch.fac1372074a8@nixpkgs.nixlore.dev>
+References: <108267@nixpkgs.nixlore.dev> <108267.patch.fac1372074a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108254#issuecomment-753540678
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108267#discussion_r550930513
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/os-specific/linux/pcimem/default.nix b/pkgs/os-specific/linux/pcimem/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  commit = "09724edb1783a98da2b7ae53c5aaa87493aabc9b";
+> +
+> +  src = fetchurl {
+> +    urls = [
+> +      "https://github.com/billfarrow/pcimem/archive/${commit}.tar.gz"
+> +    ];
+> +    sha256 = "0p7gxg3kqx3zsykmixy9zla8yvf3x8qdm0s7rcs6anvzcxpsi3rb";
+> +  };
 
-Result of `nixpkgs-review pr 108254` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```suggestion
+  version = "unstable-2018-08-29";
 
-12 packages built:
-
-- acpidump-all
-- amdfwtool
-- cbfstool
-- cbmem
-- coreboot-utils
-- ectool
-- ifdtool
-- intelmetool
-- inteltool
-- msrtool
-- nvramtool
-- superiotool
+  src = fetchFromGitHub {
+    owner = "billfarrow"
+    repo = pname;
+    rev = "09724edb1783a98da2b7ae53c5aaa87493aabc9b";
+    sha256 = "TODO";
+  };
+```
