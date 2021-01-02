@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure: 1.10.1.727 -> 1.10.1.763
+Subject: Re: [PATCH 0/1] adminer: Clean up
 Date: Sat, 02 Jan 2021 19:37:18 +0000
-Message-ID: <108187.c753519956@nixpkgs.nixlore.dev>
-In-Reply-To: <108187@nixpkgs.nixlore.dev>
-References: <108187@nixpkgs.nixlore.dev>
+Message-ID: <108230.c753519958@nixpkgs.nixlore.dev>
+In-Reply-To: <108230@nixpkgs.nixlore.dev>
+References: <108230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108187#issuecomment-753519956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108230#issuecomment-753519958
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
