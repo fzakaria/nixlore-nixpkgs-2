@@ -1,17 +1,21 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.11.0 -> 1.12.0
-Date: Sat, 02 Jan 2021 19:04:17 +0000
-Message-ID: <108229.r560650379@nixpkgs.nixlore.dev>
-In-Reply-To: <108229@nixpkgs.nixlore.dev>
-References: <108229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminer: Clean up
+Date: Sat, 02 Jan 2021 19:06:24 +0000
+Message-ID: <108230.c753516684@nixpkgs.nixlore.dev>
+In-Reply-To: <108230@nixpkgs.nixlore.dev>
+References: <108230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108229#pullrequestreview-560650379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108230#issuecomment-753516684
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 108230` [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+  1 package built:
+
+- adminer
+
+Don't know how to really test this, but code-wise looks good and it builds.
