@@ -1,19 +1,29 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lndconnect: init at 0.2.0
-Date: Thu, 31 Dec 2020 00:56:28 +0000
-Message-ID: <98969.r560239887@nixpkgs.nixlore.dev>
-In-Reply-To: <98969@nixpkgs.nixlore.dev>
-References: <98969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wargus: init at 2.4.3
+Date: Sat, 02 Jan 2021 09:01:04 +0000
+Message-ID: <98665.rc550861039@nixpkgs.nixlore.dev>
+In-Reply-To: <98665.patch.50847e0b174a@nixpkgs.nixlore.dev>
+References: <98665@nixpkgs.nixlore.dev> <98665.patch.50847e0b174a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98969#pullrequestreview-560239887
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98665#discussion_r550861039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/wargus/stratagus.nix b/pkgs/games/wargus/stratagus.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "wargus";
+> +    repo = "stratagus";
+> +    rev = "v${version}";
+> +    sha256 = "128m5n9axq007xi8a002ig7d4dyw8j060542x220ld66ibfprhcn";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig ];
 
-Was able to produce working QR code on a nix-bitcoin instance using `lndconnect --datadir=/var/lib/lnd --configfile=/var/lib/lnd/lnd.conf`. LGTM!
-
-Reviewed-by: mmilata <mmilata@users.noreply.github.com>
+```suggestion
+  nativeBuildInputs = [ cmake pkg-config ];
+```
