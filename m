@@ -1,27 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ViennaRNA: init at 2.4.17
-Date: Sat, 02 Jan 2021 17:18:22 +0000
-Message-ID: <108219.rc550901650@nixpkgs.nixlore.dev>
-In-Reply-To: <108219.rc550900862@nixpkgs.nixlore.dev>
-References: <108219@nixpkgs.nixlore.dev> <108219.rc550900862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boot.loader.grub: add extraInstallCommands option
+Date: Sat, 02 Jan 2021 17:26:54 +0000
+Message-ID: <108242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108219#discussion_r550901650
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108242
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/molecular-dynamics/viennarna/default.nix b/pkgs/applications/science/molecular-dynamics/viennarna/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    url = "https://www.tbi.univie.ac.at/RNA/download/sourcecode/2_4_x/${pname}-${version}.tar.gz";
-> +    sha256 = "08f1h2a8fn1s2zwf1244smiydhgwxgcnzy6irpdlmpvwygv0irmi";
-> +  };
-> +
-> +  buildInputs = [
-> +    gsl
-> +    mpfr
-> +    perl
+###### Motivation for this change
 
-How? Should I just try it and test whether it builds with `perl` moved to `nativeBuildInputs`? Should I also try to move `python3`?
+We might want to execute some commands after the bootloader has been installed along with its menu entires, eg for signature checks. This option adds an easy way to do that for GRUB.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108242
+base-commit: 2f5037444ea14f93554364f334281bac8348f2de
