@@ -1,21 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyrec: 1.0.8 -> ovh-ttyrec 1.1.6.6
-Date: Sat, 02 Jan 2021 00:33:43 +0000
-Message-ID: <108182.c753409805@nixpkgs.nixlore.dev>
-In-Reply-To: <108182@nixpkgs.nixlore.dev>
-References: <108182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.branca: 0.4.1 -> 0.4.2
+Date: Sat, 02 Jan 2021 00:35:30 +0000
+Message-ID: <108168.c753409975@nixpkgs.nixlore.dev>
+In-Reply-To: <108168@nixpkgs.nixlore.dev>
+References: <108168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108182#issuecomment-753409805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108168#issuecomment-753409975
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it okay to take over the `ttyrec` name when switching source trees, or should this have a new top-level entry?
+Result of `nixpkgs-review pr 108168` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The old one had its last release 14 years ago and if it is a drop in replacement I think it is finish.
+  2 packages failed to build:
 
-> Is @zimbatm okay with remaining on the maintainers list with this change?
+- python37Packages.osmnx
+- python38Packages.osmnx
 
-It is broken since almost a year so I think this should be fine.
+  6 packages built:
+
+- python37Packages.branca
+- python37Packages.folium
+- python38Packages.branca
+- python38Packages.folium
+- python39Packages.branca
+- python39Packages.folium
+
+some tests are failing probably due to sandbox
