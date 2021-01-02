@@ -1,17 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/command-not-found: don't suggest nix-env
-Date: Sat, 02 Jan 2021 03:08:31 +0000
-Message-ID: <108184.r560617811@nixpkgs.nixlore.dev>
-In-Reply-To: <108184@nixpkgs.nixlore.dev>
-References: <108184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgroundcontrol: 4.0.10 -> 4.0.11
+Date: Sat, 02 Jan 2021 03:25:53 +0000
+Message-ID: <108190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108184#pullrequestreview-560617811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108190
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Updates QGroundControl to the latest version. Tested that the application opens correctly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108190
+base-commit: 0b0760b5e0a899f88ab88fae0098d63a933c6d51
