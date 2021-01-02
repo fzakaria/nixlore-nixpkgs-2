@@ -1,15 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual/gnome: clarify the glib setup hook
-Date: Sat, 02 Jan 2021 17:16:44 +0000
-Message-ID: <108218.c753502599@nixpkgs.nixlore.dev>
-In-Reply-To: <108218@nixpkgs.nixlore.dev>
-References: <108218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.schiene: init at 0.23
+Date: Sat, 02 Jan 2021 17:17:19 +0000
+Message-ID: <108241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108218#issuecomment-753502599
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fact that the other setup hooks are not added automatically is true for all the setup hooks in the list and it is hinted by “It works in conjunction with other setup hooks that populate environment variables”. Previously, this statement with a colon directly preceded the list but it got less clear in https://github.com/NixOS/nixpkgs/commit/acfc45baccda8f16278793b9cdd8e6617f85960a#diff-f9526e8695d8507478b5271f99ff90e2a49a40ce1209615ad622223a0bce2289
+###### Motivation for this change
+Python library for interacting with Bahn.de.
+
+https://github.com/kennell/schiene
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108241
+base-commit: d47eae33b0c01add740007f5cf83f3faeb0dc12d
