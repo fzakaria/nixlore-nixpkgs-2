@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Sat, 02 Jan 2021 01:36:20 +0000
-Message-ID: <105026.c753415085@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
+Date: Sat, 02 Jan 2021 15:47:15 +0000
+Message-ID: <104674.c753489061@nixpkgs.nixlore.dev>
+In-Reply-To: <104674@nixpkgs.nixlore.dev>
+References: <104674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-753415085
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674#issuecomment-753489061
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+LGTM, thank you! Let's just check the darwin build before landing.
 
-https://discourse.nixos.org/t/macos-m1-issues/10771/5
+@ofborg build deno
