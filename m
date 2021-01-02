@@ -1,27 +1,31 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
-Date: Sat, 02 Jan 2021 10:17:54 +0000
-Message-ID: <108181.rc550866821@nixpkgs.nixlore.dev>
-In-Reply-To: <108181.rc550824392@nixpkgs.nixlore.dev>
-References: <108181@nixpkgs.nixlore.dev> <108181.rc550824392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.xml2rfc: Fix dependencies
+Date: Sat, 02 Jan 2021 10:18:41 +0000
+Message-ID: <108210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181#discussion_r550866821
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/tdlib-purple/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
-> +    "-Dtgvoip_INCLUDE_DIRS=${libtgvoip.dev}/include/tgvoip"
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig ];
+###### Motivation for this change
 
-pkg-config was not needed after all
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108210
+base-commit: d47eae33b0c01add740007f5cf83f3faeb0dc12d
