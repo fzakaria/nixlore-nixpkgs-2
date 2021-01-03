@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Sun, 03 Jan 2021 17:49:00 +0000
-Message-ID: <95797.rc551034919@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jan 2021 17:53:17 +0000
+Message-ID: <95797.rc551035328@nixpkgs.nixlore.dev>
 In-Reply-To: <95797.rc550810847@nixpkgs.nixlore.dev>
 References: <95797@nixpkgs.nixlore.dev> <95797.rc550810847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r551034919
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r551035328
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.bsd3;
 > +    platforms = platforms.all;
 
-I still would set `platforms.linux` here (or `platforms.unix` if it is everything minus macOS), and after the package is fixed I would use `platforms.linux + platforms.darwin`.
+I think broken is better in this case, since according to the manual:
+* platforms is all platforms where the package _should_ work ("is supported"), and hyvelytracker is supposed to work on darwin too (there's even a xcode project file)
+* broken is all platforms where the package should work but doesn't, as is happening here
+
+and hydra won't try to build it anyway if it's marked as broken
