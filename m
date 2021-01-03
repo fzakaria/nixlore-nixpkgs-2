@@ -1,31 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] [20.09] chromium: 87.0.4280.66 -> 87.0.4280.88
-Date: Sun, 03 Jan 2021 18:18:49 +0000
-Message-ID: <108336@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] chromiumDev: 88.0.4324.11 -> 88.0.4324.27
+Date: Sun, 03 Jan 2021 18:18:50 +0000
+Message-ID: <108336.patch.791404526a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <108336@nixpkgs.nixlore.dev>
+References: <108336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108336/commits/791404526a2cbbed3db8a33172c84b0d3c7bdb9a
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8eb2551e51a610729ed51613f4fd981243c74848)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108336
-base-commit: 743311f51406038cbd806a4f32839f9ba0aa2966
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 6281013a6814..c106838b3548 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -31,9 +31,9 @@
+     }
+   },
+   "dev": {
+-    "version": "88.0.4324.11",
+-    "sha256": "123gqbxrn508wxdj3is0kzccml5zwnf8pfl90xdizvzcm3wy5315",
+-    "sha256bin64": "11bswhxpnw7qi6lagfpgxh4yh56w7l0bc3rqwf975cbq2cnzpjby",
++    "version": "88.0.4324.27",
++    "sha256": "0mciiyh3sn2zrl8g6znylc2pm9sb0wzsclgavf7mmlknri5sjblc",
++    "sha256bin64": "0ax27j42167yyx90h5k6ra898kn626w5cvgmafm3al9kyfsx36m4",
+     "deps": {
+       "gn": {
+         "version": "2020-11-05",
