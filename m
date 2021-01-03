@@ -1,38 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] zeromq: 4.3.3 -> 4.3.4
-Date: Sun, 03 Jan 2021 17:01:00 +0000
-Message-ID: <108332.patch.4b05cd620f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] rhash: 1.4.0 -> 1.4.1
+Date: Sun, 03 Jan 2021 17:01:01 +0000
+Message-ID: <108332.patch.87a6f5df62ff@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/4b05cd620f2ea1700dd85396722b9deba3554176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/87a6f5df62ffb9770d9b84ba4b0f5f38bf1bc98e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zeromq/4.x.nix | 4 ++--
+ pkgs/tools/security/rhash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
-index a3c35d123b6a..b37dfbdd7077 100644
---- a/pkgs/development/libraries/zeromq/4.x.nix
-+++ b/pkgs/development/libraries/zeromq/4.x.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/tools/security/rhash/default.nix b/pkgs/tools/security/rhash/default.nix
+index f4cc65f5d8e7..c602ec622cd2 100644
+--- a/pkgs/tools/security/rhash/default.nix
++++ b/pkgs/tools/security/rhash/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, which }:
  
  stdenv.mkDerivation rec {
-   pname = "zeromq";
--  version = "4.3.3";
-+  version = "4.3.4";
+-  version = "1.4.0";
++  version = "1.4.1";
+   pname = "rhash";
  
    src = fetchFromGitHub {
-     owner = "zeromq";
-     repo = "libzmq";
+     owner = "rhash";
+     repo = "RHash";
      rev = "v${version}";
--    sha256 = "155kb0ih0xj4jvd39bq8d04bgvhy9143r3632ks1m04455z4qdzd";
-+    sha256 = "sha256-epOEyHOswUGVwzz0FLxhow/zISmZHxsIgmpOV8C8bQM=";
+-    sha256 = "18zgr1bjzz8v6rckz2q2hx9f2ssbv8qfwclzpbyjaz0c1c9lqqar";
++    sha256 = "sha256-kmi1FtJYPBUdMfJlzEsQkTwcYB99isP3yzH1EYlk54g=";
    };
  
-   nativeBuildInputs = [ cmake asciidoc pkg-config ];
+   nativeBuildInputs = [ which ];
