@@ -1,27 +1,31 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rkvm: init at ...
-Date: Sun, 03 Jan 2021 07:22:48 +0000
-Message-ID: <108288.rc550967673@nixpkgs.nixlore.dev>
-In-Reply-To: <108288.rc550967555@nixpkgs.nixlore.dev>
-References: <108288@nixpkgs.nixlore.dev> <108288.rc550967555@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jan 2021 07:25:16 +0000
+Message-ID: <108288.c753579495@nixpkgs.nixlore.dev>
+In-Reply-To: <108288@nixpkgs.nixlore.dev>
+References: <108288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108288#discussion_r550967673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108288#issuecomment-753579495
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rkvm/default.nix b/pkgs/applications/misc/rkvm/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = "ec404c69b38f7feff5103f898612734ee8d7ee95";
-> +    sha256 = "sha256-YZXHbZ71EsSyAtTenQ4rgp1fJbatkk7BW4Cmr/RpyXc=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-1sxP74xt3DGCAhY6Dolaz2JB3Q6CTvtkgln08AMGmc0=";
-> +
-> +  postPatch = ''
-> +    sed -i 's|.clang_arg("-I/usr/include/libevdev-1.0/")|.clang_arg("-I${libevdev}/include/libevdev-1.0").clang_arg("-I${linuxHeaders}/include")|g' ./input/build.rs
+With the version I just pushed, this is the trailing result of `nix build -L .#rkvm`:
 
-Hi @SuperSandro2000, thanks for looking so fast. I've left this as a draft as someones helping me in IRC. I plan to file bugs upstream, wait for them, something before marking this as ready. Or at least writing this in a slightly more readable way at least.
+```
+rkvm-unstable-ec404c69> error: failed to run custom build command for `input v0.2.0 (/build/source/input)`
+rkvm-unstable-ec404c69> Caused by:
+rkvm-unstable-ec404c69>   process didn't exit successfully: `/build/source/target/release/build/input-8e4ca7164380d3b7/build-script-build` (exit code: 101)
+rkvm-unstable-ec404c69>   --- stdout
+rkvm-unstable-ec404c69>   cargo:rerun-if-changed=glue/glue.h
+rkvm-unstable-ec404c69>   cargo:rustc-link-lib=evdev
+rkvm-unstable-ec404c69>   --- stderr
+rkvm-unstable-ec404c69>   /nix/store/0avnch9kw2il7xqssha6ahxx03i38xi9-linux-headers-5.9.8/include/linux/input.h:13:10: fatal error: 'sys/time.h' file not found
+rkvm-unstable-ec404c69>   /nix/store/0avnch9kw2il7xqssha6ahxx03i38xi9-linux-headers-5.9.8/include/linux/input.h:13:10: fatal error: 'sys/time.h' file not found, err: true
+rkvm-unstable-ec404c69>   thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: ()', input/build.rs:21:10
+rkvm-unstable-ec404c69>   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+rkvm-unstable-ec404c69> warning: build failed, waiting for other jobs to finish...
+rkvm-unstable-ec404c69> error: build failed
+```
