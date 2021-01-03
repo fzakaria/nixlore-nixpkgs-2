@@ -1,50 +1,38 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.scipy: 1.6.0 -> 1.6.1
-Date: Sun, 03 Jan 2021 17:00:55 +0000
-Message-ID: <108332.patch.3974d96160cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pcsclite: 1.9.0 -> 1.9.1
+Date: Sun, 03 Jan 2021 17:00:56 +0000
+Message-ID: <108332.patch.c06071b6c66f@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/3974d96160cdf100efff97b578a24fffc3ac85c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/c06071b6c66f02295d134cbfb18878186a4a85a1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scipy/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/security/pcsclite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 8d08e43bc713..0bc8499a373b 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -9,11 +9,11 @@ let
-   });
- in buildPythonPackage rec {
-   pname = "scipy";
--  version = "1.6.0";
-+  version = "1.6.1";
+diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+index 1d874a16da64..3d966c575cf2 100644
+--- a/pkgs/tools/security/pcsclite/default.nix
++++ b/pkgs/tools/security/pcsclite/default.nix
+@@ -3,13 +3,13 @@
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rh5b1rwdcvvagld8vpxnpaibszy1skpx39a0fwzd5gx5pwcjvfb";
-+    sha256 = "048vd4c843xaq45yk3kn491gvqnvhp2i9rxhg671ddlh923fpz64";
+ stdenv.mkDerivation rec {
+   pname = "pcsclite";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   outputs = [ "bin" "out" "dev" "doc" "man" ];
+ 
+   src = fetchurl {
+     url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
+-    sha256 = "1y9f9zipnrmgiw0mxrvcgky8vfrcmg6zh40gbln5a93i2c1x8j01";
++    sha256 = "sha256-c8R4m3h2qDOnD0k82iFlXf6FaJ2bfilwHCQyduVeaDo=";
    };
  
-   checkInputs = [ nose pytest ];
-@@ -53,9 +53,10 @@ in buildPythonPackage rec {
- 
-   SCIPY_USE_G77_ABI_WRAPPER = 1;
- 
--  meta = {
--    description = "SciPy (pronounced 'Sigh Pie') is open-source software for mathematics, science, and engineering. ";
-+  meta = with lib; {
-+    description = "SciPy (pronounced 'Sigh Pie') is open-source software for mathematics, science, and engineering";
-     homepage = "https://www.scipy.org/";
--    maintainers = with lib.maintainers; [ fridh ];
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.fridh ];
-   };
- }
+   patches = [ ./no-dropdir-literals.patch ];
