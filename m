@@ -1,15 +1,23 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: Wrap an unwrapped derivation
-Date: Sun, 03 Jan 2021 04:55:56 +0000
-Message-ID: <106959.c753568008@nixpkgs.nixlore.dev>
-In-Reply-To: <106959@nixpkgs.nixlore.dev>
-References: <106959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: add optional nvml support
+Date: Sun, 03 Jan 2021 09:17:56 +0000
+Message-ID: <107030.c753589197@nixpkgs.nixlore.dev>
+In-Reply-To: <107030@nixpkgs.nixlore.dev>
+References: <107030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106959#issuecomment-753568008
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107030#issuecomment-753589197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably does not, as nix-index only relies on `nix-env`. A better option might be to remove the wrapper altogether.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 107030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- nomad (nomad_0_12)
+- nomad_0_11
