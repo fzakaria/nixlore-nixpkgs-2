@@ -1,27 +1,35 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
-Date: Sun, 03 Jan 2021 09:46:28 +0000
-Message-ID: <108275.rc550982363@nixpkgs.nixlore.dev>
-In-Reply-To: <108275.rc550980974@nixpkgs.nixlore.dev>
-References: <108275@nixpkgs.nixlore.dev> <108275.rc550980974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
+Date: Sun, 03 Jan 2021 09:46:32 +0000
+Message-ID: <108287.rc550982377@nixpkgs.nixlore.dev>
+In-Reply-To: <108287.rc550978441@nixpkgs.nixlore.dev>
+References: <108287@nixpkgs.nixlore.dev> <108287.rc550978441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550982363
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550982377
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -6,51 +6,57 @@
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -7,10 +7,8 @@ let
 > [...]
-> -, enableWeb            ? true
-> +, enableAbsubmit         ? stdenv.lib.elem stdenv.hostPlatform.system essentia-extractor.meta.platforms, essentia-extractor ? null
-> +, enableAcousticbrainz   ? true
-> +, enableAcoustid         ? true
-> +, enableBadfiles         ? true, flac ? null, mp3val ? null
-> +, enableBeatport         ? true
-> +, enableBpsync           ? true
-> +, enableConvert          ? true, ffmpeg_3 ? null
+>    # building in a sandbox, we fetch the dependency source manually.
+> -  pfft-source = fetchFromBitbucket {
+> -    owner = "jpommier";
+> -    repo = "pffft";
+> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+> +  pfft-source = fetchzip {
+> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+>      sha256 = "084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1";
 
-Done
+I have changed the hash first (I'm aware of this behavior). Here's what I did:
+
+- change the hash to `"0000...00"` (same length)
+- `nix repl -I nixpkgs=. '<nixpkgs>'`
+- invoke `:b vcv-rack`
+- Get the hash from failure message, and update the source
+- in the repl `:r`
+- then `:b vcv-rack`
+- this gave me back a cached build path
