@@ -1,30 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
-Date: Sun, 03 Jan 2021 09:38:37 +0000
-Message-ID: <108275.rc550981526@nixpkgs.nixlore.dev>
-In-Reply-To: <108275.patch.cea2b9eff478@nixpkgs.nixlore.dev>
-References: <108275@nixpkgs.nixlore.dev> <108275.patch.cea2b9eff478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
+Date: Sun, 03 Jan 2021 09:39:48 +0000
+Message-ID: <108287.rc550981648@nixpkgs.nixlore.dev>
+In-Reply-To: <108287.rc550978441@nixpkgs.nixlore.dev>
+References: <108287@nixpkgs.nixlore.dev> <108287.rc550978441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550981526
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550981648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -187,25 +203,16 @@ in pythonPackages.buildPythonApplication rec {
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -7,10 +7,8 @@ let
 > [...]
-> -      sha256 = "13n2gzmcgfi0m2ycl2r1hpczgksplnkc3y6b66vg57rx5y8nnv5c";
-> -    })
-> -
-> -    # Fixes 548 tests due to breaking changes to the ast module
-> -    # https://github.com/beetbox/beets/pull/3621
-> -    # Can be dropped after 1.4.9
-> -    ./compatibility-with-breaking-changes-to-the-ast-module.patch
-> +    ./replaygain-default-ffmpeg.patch
+>    # building in a sandbox, we fetch the dependency source manually.
+> -  pfft-source = fetchFromBitbucket {
+> -    owner = "jpommier";
+> -    repo = "pffft";
+> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+> +  pfft-source = fetchzip {
+> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+>      sha256 = "084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1";
 
-```suggestion
-    # Since we don't package bs1770gain, we make the replaygain plugin use ffmpeg by default
-    ./replaygain-default-ffmpeg.patch
-```
+You can put in whatever URL you want and the hash is not invalidated. The only way I know to test this is to change the hash and test of the old one is still generated.
