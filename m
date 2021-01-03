@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-wipe: init at 0.3.0
-Date: Sun, 03 Jan 2021 13:56:13 +0000
-Message-ID: <108279.merged.1609682173@nixpkgs.nixlore.dev>
-In-Reply-To: <108279@nixpkgs.nixlore.dev>
-References: <108279@nixpkgs.nixlore.dev>
+Subject: Re: switching users doesn't work since staging merge
+Date: Sun, 03 Jan 2021 14:10:56 +0000
+Message-ID: <108313.c753623339@nixpkgs.nixlore.dev>
+In-Reply-To: <108313@nixpkgs.nixlore.dev>
+References: <108313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108279
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108313#issuecomment-753623339
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e811acdce410130fe05e55caff9c9059b52d48f.
+> pam was upgraded #107185. Could you rebuild and test without that commit?
+
+Indeed, reverting d703c1ef25775dbe94e9120fe988db24c2df48c3 fixes the problem
