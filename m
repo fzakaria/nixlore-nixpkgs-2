@@ -1,27 +1,36 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
-Date: Sun, 03 Jan 2021 09:59:19 +0000
-Message-ID: <108275.rc550983840@nixpkgs.nixlore.dev>
-In-Reply-To: <108275.rc550981834@nixpkgs.nixlore.dev>
-References: <108275@nixpkgs.nixlore.dev> <108275.rc550981834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove enableParallelBuilding = true if using cmake
+Date: Sun, 03 Jan 2021 10:00:29 +0000
+Message-ID: <108300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550983840
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108300
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -217,11 +224,7 @@ in pythonPackages.buildPythonApplication rec {
-> [...]
->      sed -i -e 's,\(util\.command_output(\)\([^)]\+\)),\1[b"${ffmpeg_3.bin}/bin/ffmpeg" if args[0] == b"ffmpeg" else args[0]] + \2[1:]),' beetsplug/convert.py
->    '' + optionalString enableReplaygain ''
-> -    sed -i -re '
-> -      s!^( *cmd *= *b?['\'''"])(bs1770gain['\'''"])!\1${bs1770gain}/bin/\2!
-> -    ' beetsplug/replaygain.py
-> -    sed -i -e 's/if has_program.*bs1770gain.*:/if True:/' \
-> -      test/test_replaygain.py
-> +    sed -i -e 's,"ffmpeg","${ffmpeg_3.bin}/bin/ffmpeg",' beetsplug/replaygain.py
+##### Motivation for this change
+`cmake` in `nativeBuildInputs` already sets `enableParallelBuilding` to true.
 
-Did the `substituteAll`. I dislike conditional patching, so did not do that.
+Checked files
+```ShellSession
+$ ag -l "cmake" | xargs ag -l "enableParallelBuilding = true" > check.txt && wc -l check.txt
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108300
+base-commit: fb2311d4307f9873ccd38c7f080fbf1df8f17daa
