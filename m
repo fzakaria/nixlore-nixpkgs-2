@@ -1,33 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
-Date: Sun, 03 Jan 2021 12:07:11 +0000
-Message-ID: <108287.rc550997188@nixpkgs.nixlore.dev>
-In-Reply-To: <108287.rc550978441@nixpkgs.nixlore.dev>
-References: <108287@nixpkgs.nixlore.dev> <108287.rc550978441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.14.1 -> 2.0.1
+Date: Sun, 03 Jan 2021 12:07:30 +0000
+Message-ID: <108272.rc550997219@nixpkgs.nixlore.dev>
+In-Reply-To: <108272.rc550952493@nixpkgs.nixlore.dev>
+References: <108272@nixpkgs.nixlore.dev> <108272.rc550952493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550997188
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#discussion_r550997219
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-> @@ -7,10 +7,8 @@ let
+> diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
->    # building in a sandbox, we fetch the dependency source manually.
-> -  pfft-source = fetchFromBitbucket {
-> -    owner = "jpommier";
-> -    repo = "pffft";
-> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
-> +  pfft-source = fetchzip {
-> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
->      sha256 = "084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1";
+> +  # There are no rust tests
+> +  doCheck = false;
+> +  # python tests fail with "make sure your test modules/packages have valid Python names"
+> +  doInstallCheck = false;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm644 -t dist target/wheels/*.whl
 
-```
-$ nix-prefetch-url --unpack https://vcvrack.com/downloads/dep/pffft.zip
-...
-084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1
-```
-
-👍
+This is actually part of the diff for https://github.com/NixOS/nixpkgs/pull/108271. And there is no such thing as `preInstallPhase`. I could move it to preInstall, but that would make it harder to use overrideAttrs to add a new preInstall. So I think it's good like this. It's also copied from pkgs/development/python-modules/retworkx/default.nix. If you still think this should be different, please comment on https://github.com/NixOS/nixpkgs/pull/108271.
