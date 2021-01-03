@@ -1,31 +1,35 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] solanum: enable parallel building
-Date: Sun, 03 Jan 2021 16:05:53 +0000
-Message-ID: <108330.patch.089ff21e213c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] solanum: use autoreconfHook269
+Date: Sun, 03 Jan 2021 16:05:54 +0000
+Message-ID: <108330.patch.7dfb3fb5f6d4@nixpkgs.nixlore.dev>
 In-Reply-To: <108330@nixpkgs.nixlore.dev>
 References: <108330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330/commits/089ff21e213caa6da857744fe8864ebfa83542e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330/commits/7dfb3fb5f6d48bc3eb8aed67a04d8e02d9b49aa2
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The newer version that autoreconfHook defaults to isn't compatible with
+the package just yet.
 ---
- pkgs/servers/irc/solanum/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
-index 0ae030ba59d1..1d39526ed1ee 100644
---- a/pkgs/servers/irc/solanum/default.nix
-+++ b/pkgs/servers/irc/solanum/default.nix
-@@ -50,6 +50,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index beeecbea57ef..43dc5f75b596 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8029,7 +8029,9 @@ in
  
-   doCheck = !stdenv.isDarwin;
+   solaar = callPackage ../applications/misc/solaar {};
  
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     description = "An IRCd for unified networks";
-     homepage = "https://github.com/solanum-ircd/solanum";
+-  solanum = callPackage ../servers/irc/solanum {};
++  solanum = callPackage ../servers/irc/solanum {
++    autoreconfHook = buildPackages.autoreconfHook269;
++  };
+ 
+   sourceHighlight = callPackage ../tools/text/source-highlight { };
+ 
