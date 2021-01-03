@@ -1,17 +1,15 @@
-From: "Thunderbottom" <Thunderbottom@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup: free() Invalid Pointer
+Subject: Re: [PATCH 0/1] python3Packages.aiomultiprocess: init at 0.8.0
 Date: Sun, 03 Jan 2021 17:53:32 +0000
-Message-ID: <108262.c753653112@nixpkgs.nixlore.dev>
-In-Reply-To: <108262@nixpkgs.nixlore.dev>
-References: <108262@nixpkgs.nixlore.dev>
+Message-ID: <108316.c753653114@nixpkgs.nixlore.dev>
+In-Reply-To: <108316@nixpkgs.nixlore.dev>
+References: <108316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753653112
-X-GitHub-Login: Thunderbottom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108316#issuecomment-753653114
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could set up a new instance on hetzner and replicate my current setup there. Maybe it really is a _filesystem_ issue?
-
-~Also, did you use the nixos-community script for the setup? I too might set it up that way, then.~ Nevermind, I missed the first line.
+@GrahamcOfBorg build python3Packages.aiomultiprocess
