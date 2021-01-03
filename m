@@ -1,30 +1,23 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] droidcam: init at 1.6
-Date: Sun, 03 Jan 2021 23:03:42 +0000
-Message-ID: <108346.rc551065806@nixpkgs.nixlore.dev>
-In-Reply-To: <108346.patch.9c8de43f3c04@nixpkgs.nixlore.dev>
-References: <108346@nixpkgs.nixlore.dev> <108346.patch.9c8de43f3c04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telescope-fzy-native-nvim: init at 2021-01-02
+Date: Sun, 03 Jan 2021 23:04:24 +0000
+Message-ID: <108264.c753689215@nixpkgs.nixlore.dev>
+In-Reply-To: <108264@nixpkgs.nixlore.dev>
+References: <108264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108346#discussion_r551065806
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108264#issuecomment-753689215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/droidcam/default.nix b/pkgs/applications/video/droidcam/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    substituteInPlace linux/src/droidcam.c \
-> +      --replace "/opt/droidcam-icon.png" "$out/share/icons/hicolor/droidcam.png"
-> +  '';
-> + 
-> +  preBuild = ''
-> +    cd linux
-> +    makeFlagsArray+=("JPEG=$(pkg-config --libs --cflags libturbojpeg)")
-> +  '';
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-    makeFlagsArray+=("USBMUXD=$(pkg-config --libs --cflags libusbmuxd-2.0)")
-  '';
-```
+Result of `nixpkgs-review pr 108264` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- spacevim
+- vimPlugins.telescope-fzy-native-nvim
