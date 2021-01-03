@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bowtie: init at at 1.3.0
-Date: Sun, 03 Jan 2021 09:03:25 +0000
-Message-ID: <108249.merged.1609664605@nixpkgs.nixlore.dev>
-In-Reply-To: <108249@nixpkgs.nixlore.dev>
-References: <108249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.gnuplot: autoreconf is not needed any longer.
+Date: Sun, 03 Jan 2021 09:03:49 +0000
+Message-ID: <108194.r560679446@nixpkgs.nixlore.dev>
+In-Reply-To: <108194@nixpkgs.nixlore.dev>
+References: <108194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108194#pullrequestreview-560679446
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ae069c9902e25280ef7b73a7f36b9f3e9f0c1b0.
+Approved.
+
+LGTM.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
