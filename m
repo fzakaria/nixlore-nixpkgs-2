@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zdoom: refactor
-Date: Sun, 03 Jan 2021 23:08:14 +0000
-Message-ID: <108299.c753689667@nixpkgs.nixlore.dev>
-In-Reply-To: <108299@nixpkgs.nixlore.dev>
-References: <108299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-wipe: init at 0.3.0
+Date: Sun, 03 Jan 2021 23:10:11 +0000
+Message-ID: <108279.c753689880@nixpkgs.nixlore.dev>
+In-Reply-To: <108279@nixpkgs.nixlore.dev>
+References: <108279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299#issuecomment-753689667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108279#issuecomment-753689880
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,8 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108279` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-2 packages built:
+1 package built:
 
-- zdbsp
-- zdoom
+- cargo-wipe
