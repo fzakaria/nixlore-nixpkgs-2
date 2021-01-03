@@ -1,15 +1,27 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-DetectSpellLang: init at 2020-01-13
-Date: Sun, 03 Jan 2021 14:18:43 +0000
-Message-ID: <107026.c753624400@nixpkgs.nixlore.dev>
-In-Reply-To: <107026@nixpkgs.nixlore.dev>
-References: <107026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/acme: Fixes for account creation and remove tmpfiles usage
+Date: Sun, 03 Jan 2021 14:24:30 +0000
+Message-ID: <106857.rc551012419@nixpkgs.nixlore.dev>
+In-Reply-To: <106857.patch.514a0b6d8adf@nixpkgs.nixlore.dev>
+References: <106857@nixpkgs.nixlore.dev> <106857.patch.514a0b6d8adf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107026#issuecomment-753624400
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106857#discussion_r551012419
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien removed the patch, should be good now!
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -54,23 +59,34 @@ let
+> [...]
+> -
+> +  # Ensures that directories which are shared across all certs
+> +  # exist and have the correct user and group, since group
+> +  # is configurable on a per-cert basis.
+> +  userMigrationService = let
+>      script = with builtins; concatStringsSep "\n" (mapAttrsToList (cert: data: ''
+> -      for fixpath in /var/lib/acme/${escapeShellArg cert} /var/lib/acme/.lego/${escapeShellArg cert}; do
+> +      chown -R acme .lego/accounts
+
+this can go outside mapAttrsToList
