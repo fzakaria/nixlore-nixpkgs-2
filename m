@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
-Date: Sun, 03 Jan 2021 05:48:23 +0000
-Message-ID: <107784.r560670400@nixpkgs.nixlore.dev>
-In-Reply-To: <107784@nixpkgs.nixlore.dev>
-References: <107784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next (with gcc 10, binutils 2.34 and autoconf 2.70)
+Date: Sun, 03 Jan 2021 08:59:31 +0000
+Message-ID: <107783.merged.1609664371@nixpkgs.nixlore.dev>
+In-Reply-To: <107783@nixpkgs.nixlore.dev>
+References: <107783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#pullrequestreview-560670400
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107783
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed per review comments.
+Merged into master as f7267e9797ac07efd6e9e2f4b21bb0068779b5b6.
