@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.desktop-notifier: 3.2.0 -> 3.2.2
-Date: Sun, 03 Jan 2021 17:01:32 +0000
-Message-ID: <108332.patch.6a2a7b34e2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.django_evolution: 2.1 -> 2.1.2
+Date: Sun, 03 Jan 2021 17:01:33 +0000
+Message-ID: <108332.patch.6e464934ddb1@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/6a2a7b34e2deb95c8748b4cb850ae9f9337854e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/6e464934ddb1701fc152f77a87d8f82ae1183d5d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/desktop-notifier/default.nix | 4 ++--
+ pkgs/development/python-modules/django_evolution/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index 83deaed67a08..22289195651f 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/django_evolution/default.nix b/pkgs/development/python-modules/django_evolution/default.nix
+index 816442d6e2a8..16358c54c1a7 100644
+--- a/pkgs/development/python-modules/django_evolution/default.nix
++++ b/pkgs/development/python-modules/django_evolution/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "desktop-notifier";
--  version = "3.2.0";
-+  version = "3.2.2";
+   pname = "django_evolution";
+-  version = "2.1";
++  version = "2.1.2";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-D8/amC6SwXkm8Ao8G2Vn9FNpbqyFJFBUVcngkW5g8k0=";
-+    sha256 = "0b333594af6e54677f9620480226dbc88ec6dd7c004352de9268d01aa49467f4";
+-    sha256 = "997efdc7f27248fd3c5e9eeccae1cfee046dfead037b171d30cbe6e91c9ca3d7";
++    sha256 = "28bad07b5e29a0ea4bd9727c6927cbee25d349d21606a553a0c748fbee0c073c";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ django ];
