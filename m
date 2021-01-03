@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: enable build on unix
-Date: Sun, 03 Jan 2021 12:20:25 +0000
-Message-ID: <108303.c753608908@nixpkgs.nixlore.dev>
-In-Reply-To: <108303@nixpkgs.nixlore.dev>
-References: <108303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corerad: 0.2.8 -> 0.3.0
+Date: Sun, 03 Jan 2021 12:22:30 +0000
+Message-ID: <108310.r560691926@nixpkgs.nixlore.dev>
+In-Reply-To: <108310@nixpkgs.nixlore.dev>
+References: <108310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108303#issuecomment-753608908
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108310#pullrequestreview-560691926
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build codec2
+Approved.
+
+Result of `nixpkgs-review pr 108310`
+```
+1 package built:
+corerad
+```
+
+Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>
