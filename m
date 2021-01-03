@@ -1,33 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adblock: init at 0.4.0
-Date: Sun, 03 Jan 2021 12:23:00 +0000
-Message-ID: <108271.rc550998730@nixpkgs.nixlore.dev>
-In-Reply-To: <108271.rc550944635@nixpkgs.nixlore.dev>
-References: <108271@nixpkgs.nixlore.dev> <108271.rc550944635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldeep: init at 1.0.9
+Date: Sun, 03 Jan 2021 12:23:54 +0000
+Message-ID: <108120.rc550998850@nixpkgs.nixlore.dev>
+In-Reply-To: <108120.rc550800506@nixpkgs.nixlore.dev>
+References: <108120@nixpkgs.nixlore.dev> <108120.rc550800506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108271#discussion_r550998730
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108120#discussion_r550998850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    maturin build --release --manylinux off --strip
-> +    runHook postBuild
-> +  '';
 > +
-> +  # There are no rust tests
-> +  doCheck = false;
-> +  # python tests fail with "make sure your test modules/packages have valid Python names"
-> +  doInstallCheck = false;
+> +buildPythonApplication rec {
+> +  pname = "ldeep";
+> +  version = "1.0.9";
+> +
+> +  src = fetchPypi {
+> +    inherit pname;
+> +    inherit version;
 
-I added the pythonImportsCheckHook to nativeBuildInputs and set pythonImportsCheck as you requested. Now the imports check is run:
-
-```
-Check whether the following modules can be imported: adblock
-```
-
-Thanks for the great idea! I forgot this existed.
+Updated
