@@ -1,25 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonix: 0.1.6 -> 0.1.7, fix python module
-Date: Sun, 03 Jan 2021 08:56:44 +0000
-Message-ID: <108259.rc550977041@nixpkgs.nixlore.dev>
-In-Reply-To: <108259.rc550964799@nixpkgs.nixlore.dev>
-References: <108259@nixpkgs.nixlore.dev> <108259.rc550964799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldapdomaindump: init at 0.9.3
+Date: Sun, 03 Jan 2021 09:00:14 +0000
+Message-ID: <108135.c753587697@nixpkgs.nixlore.dev>
+In-Reply-To: <108135@nixpkgs.nixlore.dev>
+References: <108135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108259#discussion_r550977041
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108135#issuecomment-753587697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
-> @@ -18,6 +18,13 @@ buildPythonPackage rec {
->  
->    buildInputs = [ nix boost ];
->  
-> +  postInstall = ''
-> +    # XXX why does pythonImportsCheck not set this?
-> +    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
+Result of `nixpkgs-review pr 108135` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-May want to create a `pyproject.toml` for the project that uses `mesonpep517` as build backend. Then the backend will use meson to build a wheel and we install the wheel using pip.
-https://github.com/FRidh/mesonpep517examples
+  1 package built:
+
+- ldapdomaindump
