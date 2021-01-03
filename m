@@ -1,17 +1,33 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLuaPackage: pass propagatedBuildInputs to final derivation
-Date: Sun, 03 Jan 2021 13:11:13 +0000
-Message-ID: <108311.c753614759@nixpkgs.nixlore.dev>
-In-Reply-To: <108311@nixpkgs.nixlore.dev>
-References: <108311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinnwand: use poetry-core instead of poetry
+Date: Sun, 03 Jan 2021 13:14:40 +0000
+Message-ID: <108318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108311#issuecomment-753614759
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108318
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto thx for quick response! `GC64` should be stable, so far I didn't have any problems. If you can get trace please open separate issue, I'll take a look.
+to reduce build-time closure
 
-You can try latest luajit ( https://github.com/NixOS/nixpkgs/pull/108198 ) it has few bugfixes which are maybe related.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108318
+base-commit: beef4b95a9664b713e9107641a006cf627ae4c26
