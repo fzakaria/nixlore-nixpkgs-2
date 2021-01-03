@@ -1,33 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.denonavr: 0.9.9 -> 0.9.10
-Date: Sun, 03 Jan 2021 15:22:41 +0000
-Message-ID: <108326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.denonavr: 0.9.9 -> 0.9.10
+Date: Sun, 03 Jan 2021 15:22:42 +0000
+Message-ID: <108326.patch.699b3ce797cc@nixpkgs.nixlore.dev>
+In-Reply-To: <108326@nixpkgs.nixlore.dev>
+References: <108326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108326/commits/699b3ce797cc61c0e4153aef00f982b5b21bd1df
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release that fixes builds with Python 3.9: https://github.com/NixOS/nixpkgs/pull/107975#issuecomment-753630345
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108326
-base-commit: e95ef6a681edcef426cb9148b5bd037d52601d4b
+ pkgs/development/python-modules/denonavr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
+index 3d047213f7f5..b02e1e498b9d 100644
+--- a/pkgs/development/python-modules/denonavr/default.nix
++++ b/pkgs/development/python-modules/denonavr/default.nix
+@@ -3,14 +3,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "denonavr";
+-  version = "0.9.9";
++  version = "0.9.10";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "scarface-4711";
+     repo = "denonavr";
+     rev = version;
+-    sha256 = "08zh8rdadmxcgr707if6g5k5j2xz21s6jrn4kxh1c7xqpgdfggd9";
++    sha256 = "sha256-3ap8F3ayBTpaR98md+gT0+hkIWlFBNxStTGWT5AL//A=";
+   };
+ 
+   propagatedBuildInputs = [
