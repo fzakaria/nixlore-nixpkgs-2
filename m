@@ -1,19 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] virtualbox: 6.1.14 -> 6.1.16
-Date: Sun, 03 Jan 2021 05:33:56 +0000
-Message-ID: <107421.r560670284@nixpkgs.nixlore.dev>
-In-Reply-To: <107421@nixpkgs.nixlore.dev>
-References: <107421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docker-buildx: init at 0.5.1
+Date: Sun, 03 Jan 2021 09:20:42 +0000
+Message-ID: <107302.c753589441@nixpkgs.nixlore.dev>
+In-Reply-To: <107302@nixpkgs.nixlore.dev>
+References: <107302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107421#pullrequestreview-560670284
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107302#issuecomment-753589441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Didn't test but code-wise LGTM.
+Result of `nixpkgs-review pr 107302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+1 package built:
+
+- docker-buildx
