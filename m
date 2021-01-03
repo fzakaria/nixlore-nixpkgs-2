@@ -1,15 +1,28 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.jupyterlab: 2.2.9 -> 3.0.11
-Date: Sun, 03 Jan 2021 17:40:44 +0000
-Message-ID: <107869.c753651357@nixpkgs.nixlore.dev>
-In-Reply-To: <107869@nixpkgs.nixlore.dev>
-References: <107869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vassal: 3.3.2 -> 3.14.12
+Date: Sun, 03 Jan 2021 17:41:47 +0000
+Message-ID: <107897.rc551034144@nixpkgs.nixlore.dev>
+In-Reply-To: <107897.rc550704841@nixpkgs.nixlore.dev>
+References: <107897@nixpkgs.nixlore.dev> <107897.rc550704841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107869#issuecomment-753651357
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107897#discussion_r551034144
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SuperSandro2000, thanks for your review and feedback. I've added the pytest checks where possible and integrated your change requests.
+> diff --git a/pkgs/games/vassal/default.nix b/pkgs/games/vassal/default.nix
+> @@ -1,19 +1,21 @@
+> -{ stdenv, fetchurl, jre, makeWrapper }:
+> +{ stdenv, fetchzip, jre, makeWrapper }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "VASSAL-3.3.2";
+> +  pname = "VASSAL";
+> +  version = "3.4.12";
+> +  name = "${pname}-${version}";
+
+According to this: http://blog.ielliott.io/nix-docs/stdenv-mkDerivation.html
+
+name is set to "${pname}-${version}"
