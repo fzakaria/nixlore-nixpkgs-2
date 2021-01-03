@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "2chilled" <2chilled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-flamegraph: 0.3.0 -> 0.4.0 and clean up
-Date: Sun, 03 Jan 2021 18:17:55 +0000
-Message-ID: <108064.merged.1609697875@nixpkgs.nixlore.dev>
-In-Reply-To: <108064@nixpkgs.nixlore.dev>
-References: <108064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.8.8 -> 1.8.9
+Date: Sun, 03 Jan 2021 18:18:26 +0000
+Message-ID: <108214.c753656465@nixpkgs.nixlore.dev>
+In-Reply-To: <108214@nixpkgs.nixlore.dev>
+References: <108214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108064
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108214#issuecomment-753656465
+X-GitHub-Login: 2chilled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d9e4d223f92c33adf0e7edc483b7d887142717a.
+@Patryk27 Within the actual pcloud binary there is a reference to `/usr/bin/wget`. Unfortunately we cannot easily replace that with a nix path without breaking the binary itself. Maybe there are some tools around for tasks like that, don't know.
