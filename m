@@ -1,38 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pcsclite: 1.9.0 -> 1.9.1
-Date: Sun, 03 Jan 2021 17:00:56 +0000
-Message-ID: <108332.patch.c06071b6c66f@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] libqmi: 1.26.8 -> 1.26.10
+Date: Sun, 03 Jan 2021 17:00:57 +0000
+Message-ID: <108332.patch.ce0705e3bb53@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/c06071b6c66f02295d134cbfb18878186a4a85a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/ce0705e3bb53bb2a51725be1ebe556e86ed0717e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pcsclite/default.nix | 4 ++--
+ pkgs/development/libraries/libqmi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index 1d874a16da64..3d966c575cf2 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index 7bd3fa97029a..42d8cbf28596 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "pcsclite";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   outputs = [ "bin" "out" "dev" "doc" "man" ];
+   pname = "libqmi";
+-  version = "1.26.8";
++  version = "1.26.10";
  
    src = fetchurl {
-     url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
--    sha256 = "1y9f9zipnrmgiw0mxrvcgky8vfrcmg6zh40gbln5a93i2c1x8j01";
-+    sha256 = "sha256-c8R4m3h2qDOnD0k82iFlXf6FaJ2bfilwHCQyduVeaDo=";
+     url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-73bclasKBjIaG9Jeh1SJy6Esn2YRl0ygE1zwZ7sgyWA=";
++    sha256 = "sha256-fABD8GyHXlzx3jwMlMzH9bBYYry82eT7DV0UJ30dq1k=";
    };
  
-   patches = [ ./no-dropdir-literals.patch ];
+   outputs = [ "out" "dev" "devdoc" ];
