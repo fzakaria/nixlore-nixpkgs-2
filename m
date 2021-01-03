@@ -1,15 +1,26 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: 1.8.8 -> 1.8.9
-Date: Sun, 03 Jan 2021 18:39:25 +0000
-Message-ID: <108214.c753659036@nixpkgs.nixlore.dev>
-In-Reply-To: <108214@nixpkgs.nixlore.dev>
-References: <108214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
+Date: Sun, 03 Jan 2021 18:42:23 +0000
+Message-ID: <108338.rc551040409@nixpkgs.nixlore.dev>
+In-Reply-To: <108338.patch.13fad0f81b2b@nixpkgs.nixlore.dev>
+References: <108338@nixpkgs.nixlore.dev> <108338.patch.13fad0f81b2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108214#issuecomment-753659036
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#discussion_r551040409
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@2chilled when push comes to shove, there's always `buildFHSUserEnv` (e.g. https://vaibhavsagar.com/blog/2018/03/17/faking-non-nixos-stack/) - I'll try to take a look and see what I can do; do you know where / when pcloud tries to launch `wget`?
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -42,24 +49,26 @@ def system_dir(profile, generation):
+>  efi /efi/memtest86/BOOTX64.efi
+>  """
+>  
+> -def write_loader_conf(profile, generation):
+> +def generation_conf_filename(profile, generation, specialisation):
+> +    profile_part = "-%s" % profile if profile else ""
+> +    specialisation_part = "-specialisation-%s" % specialisation if specialisation else ""
+> +    return "nixos{profile_part}{specialisation_part}-generation-{generation}.conf".format(**locals())
+
+Using python f-strings instead of `.format()` is probably a better choice here.
