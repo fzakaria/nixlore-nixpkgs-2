@@ -1,33 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bdf2psf: 1.999 -> 1.200
-Date: Sun, 03 Jan 2021 09:18:58 +0000
-Message-ID: <108296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bdf2psf: 1.999 -> 1.200
+Date: Sun, 03 Jan 2021 09:18:59 +0000
+Message-ID: <108296.patch.3488d7ba1f8e@nixpkgs.nixlore.dev>
+In-Reply-To: <108296@nixpkgs.nixlore.dev>
+References: <108296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108296/commits/3488d7ba1f8e41071c8e06b4a73711dad25b75af
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (`[gohufont uw-ttyp0 uni-vga]`)
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108296
-base-commit: a319714fbc686c2f6d204fe06b547adbfa817485
+ pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
+index 676467c9b67d..d7faaf460203 100644
+--- a/pkgs/tools/misc/bdf2psf/default.nix
++++ b/pkgs/tools/misc/bdf2psf/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bdf2psf";
+-  version = "1.199";
++  version = "1.200";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
+-    sha256 = "0qs0qrdagvnh4z20wp4v3v4ry6j5jihlpv3iqzzhdzzxjfrw9m9y";
++    sha256 = "07z686h2fv9b3446fcym0sfzxwgkm9cc4bd3zhpv6j8bdfadnjxw";
+   };
+ 
+   nativeBuildInputs = [ dpkg ];
