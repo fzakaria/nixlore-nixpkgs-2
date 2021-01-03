@@ -1,19 +1,29 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-wipe: init at 0.3.0
-Date: Sun, 03 Jan 2021 01:36:49 +0000
-Message-ID: <108279.c753554104@nixpkgs.nixlore.dev>
-In-Reply-To: <108279@nixpkgs.nixlore.dev>
-References: <108279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adblock: init at 0.4.0
+Date: Sun, 03 Jan 2021 01:41:03 +0000
+Message-ID: <108271.r560664250@nixpkgs.nixlore.dev>
+In-Reply-To: <108271@nixpkgs.nixlore.dev>
+References: <108271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108279#issuecomment-753554104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108271#pullrequestreview-560664250
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108279` [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+Could you also add support for the `updateScript`? This makes it easy to upgrade it in future.
 
-- cargo-wipe
+I believe:
+
+```nix
+  passthru = {
+    updateScript = nix-update-script {
+      attrPath = pname;
+    };
+  };
+```
+
+Should do the trick.
