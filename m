@@ -1,24 +1,45 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.17.0
-Date: Sun, 03 Jan 2021 12:01:20 +0000
-Message-ID: <108130.c753606579@nixpkgs.nixlore.dev>
-In-Reply-To: <108130@nixpkgs.nixlore.dev>
-References: <108130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corerad: 0.2.8 -> 0.3.0
+Date: Sun, 03 Jan 2021 12:04:01 +0000
+Message-ID: <108310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108130#issuecomment-753606579
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108310
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can check Nix versions here:
-- I got the issue with 2.4pre20201201_5a6ddb3 `error: stack overflow (possible infinite recursion)`
-- Hydra had the issue with nix-2.4pre20201118_79aa7d9 `error: unexpected end-of-file`
-- 2.3.10 on nixos-unstable `error: unexpected end-of-file`
-- 2.3.9 on nixos-20.09 `error: unexpected end-of-file`
-- 2.3.6 on nixos-20.03 `error: unexpected end-of-file`
+###### Motivation for this change
 
-~Also regarding tail call optimization https://github.com/NixOS/nix/issues/1150.~
+First stable CoreRAD release!
 
-Adjusting ulimit resolves the issue https://github.com/NixOS/nix/issues/3821#issuecomment-723513646, https://github.com/NixOS/nix/issues/3462#issue-590944752. Derivation is 5 MB, which is pretty huge. Old version is 3.2 MB. Upstream issue https://github.com/svanderburg/node2nix/issues/46.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Builds and runs, tests continue to pass:
+```
+$ ./result/bin/corerad -h
+CoreRAD v0.3.0 (2021-01-03)
+flags:
+  -c string
+        path to configuration file (default "corerad.toml")
+  -init
+        write out a default configuration file to "corerad.toml" and exit
+```
+/cc @jonringer @marsam @zowoq (thanks for reviews on previous PRs)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108310
+base-commit: aaf4dddc1d557457e5f405c3cb6d2d5ea12d1068
