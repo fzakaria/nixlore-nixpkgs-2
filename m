@@ -1,39 +1,57 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/shadow: add switch user subtest
-Date: Sun, 03 Jan 2021 12:56:28 +0000
-Message-ID: <108314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/shadow: add switch user subtest
+Date: Sun, 03 Jan 2021 12:56:29 +0000
+Message-ID: <108314.patch.74aa934c7619@nixpkgs.nixlore.dev>
+In-Reply-To: <108314@nixpkgs.nixlore.dev>
+References: <108314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108314/commits/74aa934c7619bed649086ff4b781d7fb645f144d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/108313
-
-This is a failing test and this is intended. To confirm this test succeeds when the bug is not present:
-```
-$ git checkout b0587cfbd1d6ec5730032891712ea260c177ab4f # one before the staging merge
-$ git checkout 74aa934c7619bed649086ff4b781d7fb645f144d nixos/tests/shadow.nix
-$ nix-build nixos/tests/shadow.nix
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108314
-base-commit: 3998ca7a80fa79b01101e7b3bc87cfe27bb2c766
+ nixos/tests/shadow.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/tests/shadow.nix b/nixos/tests/shadow.nix
+index 0cc1d6811400..8f8cdef7ef9d 100644
+--- a/nixos/tests/shadow.nix
++++ b/nixos/tests/shadow.nix
+@@ -2,6 +2,7 @@ let
+   password1 = "foobar";
+   password2 = "helloworld";
+   password3 = "bazqux";
++  password4 = "asdf123";
+ in import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "shadow";
+   meta = with pkgs.stdenv.lib.maintainers; { maintainers = [ nequissimus ]; };
+@@ -19,6 +20,10 @@ in import ./make-test-python.nix ({ pkgs, ... }: {
+         password = password2;
+         shell = pkgs.shadow;
+       };
++      users.ash = {
++        password = password4;
++        shell = pkgs.bash;
++      };
+     };
+   };
+ 
+@@ -41,6 +46,15 @@ in import ./make-test-python.nix ({ pkgs, ... }: {
+         shadow.wait_for_file("/tmp/1")
+         assert "emma" in shadow.succeed("cat /tmp/1")
+ 
++    with subtest("Switch user"):
++        shadow.send_chars("su - ash\n")
++        shadow.sleep(2)
++        shadow.send_chars("${password4}\n")
++        shadow.sleep(2)
++        shadow.send_chars("whoami > /tmp/3\n")
++        shadow.wait_for_file("/tmp/3")
++        assert "ash" in shadow.succeed("cat /tmp/3")
++
+     with subtest("Change password"):
+         shadow.send_key("alt-f3")
+         shadow.wait_until_succeeds(f"[ $(fgconsole) = 3 ]")
