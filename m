@@ -1,27 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Updates
-Date: Sun, 03 Jan 2021 02:25:32 +0000
-Message-ID: <108261.rc550945744@nixpkgs.nixlore.dev>
-In-Reply-To: <108261.rc550943094@nixpkgs.nixlore.dev>
-References: <108261@nixpkgs.nixlore.dev> <108261.rc550943094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2020.12.31 -> 2021.01.03
+Date: Sun, 03 Jan 2021 02:26:56 +0000
+Message-ID: <108281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261#discussion_r550945744
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108281
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/slang/default.nix b/pkgs/development/libraries/slang/default.nix
-> @@ -1,10 +1,19 @@
-> [...]
-> +  pname = "slang";
-> +  version = "2.3.2";
-> +
->    src = fetchurl {
-> -    url = "https://www.jedsoft.org/releases/slang/${name}.tar.bz2";
-> -    sha256 = "06p379fqn6w38rdpqi98irxi2bf4llb0rja3dlgkqz7nqh7kp7pw";
-> +    url = "https://www.jedsoft.org/releases/slang/${pname}-${version}.tar.bz2";
-> +    sha256 = "sha256-/J47D8T2fDwfbUPJDBalxC0Re44oRXxbRoMbi1064xo=";
+https://github.com/ytdl-org/youtube-dl/releases/tag/2021.01.03
 
-It is not so messy, I think. It is just a batch update, following a logical flow from dependencies to apps.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108281
+base-commit: 88d2028549d0248e3415539fc0b38fc712b3c076
