@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavemon: 0.9.2 -> 0.9.3
-Date: Sun, 03 Jan 2021 09:08:15 +0000
-Message-ID: <108290.r560679722@nixpkgs.nixlore.dev>
-In-Reply-To: <108290@nixpkgs.nixlore.dev>
-References: <108290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
+Date: Sun, 03 Jan 2021 09:09:27 +0000
+Message-ID: <108287.rc550978441@nixpkgs.nixlore.dev>
+In-Reply-To: <108287.patch.7964c9827f7a@nixpkgs.nixlore.dev>
+References: <108287@nixpkgs.nixlore.dev> <108287.patch.7964c9827f7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108290#pullrequestreview-560679722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550978441
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -7,10 +7,8 @@ let
+> [...]
+>    # building in a sandbox, we fetch the dependency source manually.
+> -  pfft-source = fetchFromBitbucket {
+> -    owner = "jpommier";
+> -    repo = "pffft";
+> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+> +  pfft-source = fetchzip {
+> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+>      sha256 = "084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Did you double check if this hash changed?
