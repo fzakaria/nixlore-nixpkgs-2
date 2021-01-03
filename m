@@ -1,25 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.13.4 -> 1.14.0
-Date: Sun, 03 Jan 2021 09:29:15 +0000
-Message-ID: <108257.c753590367@nixpkgs.nixlore.dev>
-In-Reply-To: <108257@nixpkgs.nixlore.dev>
-References: <108257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.certifi: 2020.11.8 -> 2020.12.5
+Date: Sun, 03 Jan 2021 09:31:07 +0000
+Message-ID: <108297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108257#issuecomment-753590367
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108297
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might be better to group your automated replies into one comment for all platforms
+###### Motivation for this change
+Update to latest upstream release 2020.12.5
 
-I have no idea how to easily to this when the command is run on two machines. I would need to parse the comments and edit one. Sounds a bit tricky.
+Commit log: https://github.com/certifi/python-certifi/commits/master
 
-> and only add a link to an explanation.
+###### Things done
 
-I can probably remove some of the explanations when I finalized the readme in the repo.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Even better would be an optional GitHub actions check like ofBorg's if that's possible.
-
-Github actions are nice if you run Shellcheck over your code but not when you done a gigabyte repo which takes 3 minutes and then build up to a hundred packages. Also the free tier is probably not enough for my usage.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108297
+base-commit: 07165c7226bb5300ea0b56b52a5d9401fbb20fd4
