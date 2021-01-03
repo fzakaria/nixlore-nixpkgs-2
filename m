@@ -1,29 +1,31 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
-Date: Sun, 03 Jan 2021 08:55:42 +0000
-Message-ID: <108287.rc550976913@nixpkgs.nixlore.dev>
-In-Reply-To: <108287.rc550974070@nixpkgs.nixlore.dev>
-References: <108287@nixpkgs.nixlore.dev> <108287.rc550974070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] megatools: use wrapGAppsNoGuiHook
+Date: Sun, 03 Jan 2021 08:55:43 +0000
+Message-ID: <108293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550976913
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108293
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-> @@ -7,10 +7,8 @@ let
-> [...]
->    # `glfw` submodule (see above) and because we can not access the network when
->    # building in a sandbox, we fetch the dependency source manually.
-> -  pfft-source = fetchFromBitbucket {
-> -    owner = "jpommier";
-> -    repo = "pffft";
-> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
-> +  pfft-source = fetchzip {
-> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+###### Motivation for this change
 
-Good thought! Here it is: https://web.archive.org/web/20210103085010/https://vcvrack.com/downloads/dep/pffft.zip
+###### Things done
 
-Please note that the archive is still available at https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz for the time being as well. I think we're covered.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108293
+base-commit: 590feeecfbbe947d8f85a335c48846b5af0bdd35
