@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.certifi: 2020.11.8 -> 2020.12.5
-Date: Sun, 03 Jan 2021 09:31:07 +0000
-Message-ID: <108297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.certifi: 2020.11.8 -> 2020.12.5
+Date: Sun, 03 Jan 2021 09:31:08 +0000
+Message-ID: <108297.patch.a3a8737bec58@nixpkgs.nixlore.dev>
+In-Reply-To: <108297@nixpkgs.nixlore.dev>
+References: <108297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108297/commits/a3a8737bec581b9d14387934e646f499612d9bb2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2020.12.5
-
-Commit log: https://github.com/certifi/python-certifi/commits/master
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108297
-base-commit: 07165c7226bb5300ea0b56b52a5d9401fbb20fd4
+ pkgs/development/python-modules/certifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index e86ad90caeb0..eac32816caca 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "certifi";
+-  version = "2020.11.8";
++  version = "2020.12.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f05def092c44fbf25834a51509ef6e631dc19765ab8a57b4e7ab85531f0a9cf4";
++    sha256 = "177mdbw0livdjvp17sz6wsfrc32838m9y59v871gpgv2888raj8s";
+   };
+ 
+   pythonImportsCheck = [ "certifi" ];
