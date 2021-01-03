@@ -1,17 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup: free() Invalid Pointer
-Date: Sun, 03 Jan 2021 13:20:40 +0000
-Message-ID: <108262.c753616186@nixpkgs.nixlore.dev>
-In-Reply-To: <108262@nixpkgs.nixlore.dev>
-References: <108262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nitrokey-app: 1.3.2 -> 1.4.2
+Date: Sun, 03 Jan 2021 13:24:12 +0000
+Message-ID: <108319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753616186
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108319
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it's confusing but we can create many `php` executables on NixOS. We specifically want you to run `/nix/store/6g0pahbisdd1jg26y5ixm3ywc04qrx4w-php-with-extensions-7.3.24/bin/php`, not `php` from a `nix-shell`. I believe if you run this `php` with a `-i` or even without arguments we'll have a better idea.
+The option group was removed because it is no longer used in the
+udev-rules that come with the libnitrokey.
 
-Thanks!
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108319
+base-commit: f9ced01f4ac5c269e2ce73ec629cad115b0c725d
