@@ -1,36 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.libusb1: 1.9 -> 1.9.1
-Date: Sun, 03 Jan 2021 08:55:39 +0000
-Message-ID: <108292.patch.b0587cfbd1d6@nixpkgs.nixlore.dev>
-In-Reply-To: <108292@nixpkgs.nixlore.dev>
-References: <108292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
+Date: Sun, 03 Jan 2021 08:55:42 +0000
+Message-ID: <108287.rc550976913@nixpkgs.nixlore.dev>
+In-Reply-To: <108287.rc550974070@nixpkgs.nixlore.dev>
+References: <108287@nixpkgs.nixlore.dev> <108287.rc550974070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108292/commits/b0587cfbd1d6ec5730032891712ea260c177ab4f
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550976913
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libusb1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -7,10 +7,8 @@ let
+> [...]
+>    # `glfw` submodule (see above) and because we can not access the network when
+>    # building in a sandbox, we fetch the dependency source manually.
+> -  pfft-source = fetchFromBitbucket {
+> -    owner = "jpommier";
+> -    repo = "pffft";
+> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+> +  pfft-source = fetchzip {
+> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
 
-diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
-index c12888b3a8cf..eb1842d9e840 100644
---- a/pkgs/development/python-modules/libusb1/default.nix
-+++ b/pkgs/development/python-modules/libusb1/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "libusb1";
--  version = "1.9";
-+  version = "1.9.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256:0l7vj04xm0i5ikxjdqrr5939q7amh0hfp0fqifkcvyjv9fvhyz65";
-+    sha256 = "14ljk7rywy3fiv23dpayvk14y1ywma729r3b1x2cxf68919g2gnh";
-   };
- 
-   postPatch = ''
+Good thought! Here it is: https://web.archive.org/web/20210103085010/https://vcvrack.com/downloads/dep/pffft.zip
+
+Please note that the archive is still available at https://bitbucket.org/jpommier/pffft/get/74d7261be17cf659d5930d4830609406bd7553e3.tar.gz for the time being as well. I think we're covered.
