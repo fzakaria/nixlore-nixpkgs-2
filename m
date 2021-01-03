@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] droidcam: init at 1.6
-Date: Sun, 03 Jan 2021 21:04:04 +0000
-Message-ID: <108346.c753675832@nixpkgs.nixlore.dev>
-In-Reply-To: <108346@nixpkgs.nixlore.dev>
-References: <108346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: Includes the necessary patches for the build in the 5.10 kernel
+Date: Sun, 03 Jan 2021 21:04:42 +0000
+Message-ID: <108285.c753675912@nixpkgs.nixlore.dev>
+In-Reply-To: <108285@nixpkgs.nixlore.dev>
+References: <108285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108346#issuecomment-753675832
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108285#issuecomment-753675912
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-D'oh, missed that.
+@blitz can you take a look at this (and possibly at the virtualbox tests, which don't seem to run for me)
