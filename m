@@ -1,28 +1,23 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Updates
-Date: Sun, 03 Jan 2021 01:51:37 +0000
-Message-ID: <108261.r560664439@nixpkgs.nixlore.dev>
-In-Reply-To: <108261@nixpkgs.nixlore.dev>
-References: <108261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/workflows/manual-{nixos,nixpkgs}.yml: fix restrict eval
+Date: Sun, 03 Jan 2021 01:52:02 +0000
+Message-ID: <108280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261#pullrequestreview-560664439
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108280
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/NixOS/nixpkgs/runs/1638075046?check_suite_focus=true#step:5:6
 
-Thanks for the PR. The first commit need some love and while on that, would you be willing to add auto-update support?
-
-Maybe:
-```nix
-  passthru = {
-    updateScript = nix-update-script {
-      attrPath = pname;
-    };
-  };
+```
+error: access to path '/home/runner/work/nixpkgs/nixpkgs/nixos/release.nix' is forbidden in restricted mode
 ```
 
-On the nix files do the trick.
+@Mic92 Does this still work how you intended? https://github.com/NixOS/nixpkgs/pull/106036#issuecomment-739464756
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108280
+base-commit: c1149a77c1446fdcbdae5f2135dc40124a1afb8f
