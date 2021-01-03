@@ -1,12 +1,12 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
-Date: Sun, 03 Jan 2021 20:32:10 +0000
-Message-ID: <108338.c753672059@nixpkgs.nixlore.dev>
-In-Reply-To: <108338@nixpkgs.nixlore.dev>
-References: <108338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.openwrt-luci-rpc: 1.1.6 -> 1.1.7
+Date: Sun, 03 Jan 2021 20:32:33 +0000
+Message-ID: <108344.c753672124@nixpkgs.nixlore.dev>
+In-Reply-To: <108344@nixpkgs.nixlore.dev>
+References: <108344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#issuecomment-753672059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108344#issuecomment-753672124
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
