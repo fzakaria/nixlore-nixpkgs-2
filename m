@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: add optional nvml support
-Date: Sun, 03 Jan 2021 10:19:55 +0000
-Message-ID: <107030.c753595497@nixpkgs.nixlore.dev>
-In-Reply-To: <107030@nixpkgs.nixlore.dev>
-References: <107030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan: 1.2.141 -> 1.2.162
+Date: Sun, 03 Jan 2021 11:03:43 +0000
+Message-ID: <106945.merged.1609671823@nixpkgs.nixlore.dev>
+In-Reply-To: <106945@nixpkgs.nixlore.dev>
+References: <106945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107030#issuecomment-753595497
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106945
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverted in 6c9b5071e4d645c8d6757175f398c52d4883eb30.
+Merged into master as cbc4bd99716ff751df18b7b1abc55e069d5f1cd0.
