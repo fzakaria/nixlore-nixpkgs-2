@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: allow overriding fastcgi params
-Date: Sun, 03 Jan 2021 00:46:01 +0000
-Message-ID: <108277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: allow overriding fastcgi params
+Date: Sun, 03 Jan 2021 00:46:02 +0000
+Message-ID: <108277.patch.a852ebf55377@nixpkgs.nixlore.dev>
+In-Reply-To: <108277@nixpkgs.nixlore.dev>
+References: <108277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108277/commits/a852ebf55377b8a33f31f3d504d2852a95923b59
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,23 +31,78 @@ Nginx allows the fastcgi_param directive in http and server scopes as
 well as location, but here I only support location.  It would be
 possible to support the others, but I don't think it's worth it.  It
 would be a possible future enhancement if somebody has a need for it.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108277
-base-commit: 52a4a170b9f5d719f5529ea3119b52864aa357d0
+ .../services/web-servers/nginx/default.nix    | 31 +++++++++++++++++++
+ .../web-servers/nginx/location-options.nix    | 10 ++++++
+ 2 files changed, 41 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 62671e9d7484..7fcd61880ea8 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -27,6 +27,33 @@ let
+   ) cfg.virtualHosts;
+   enableIPv6 = config.networking.enableIPv6;
+ 
++  defaultFastcgiParams = {
++    SCRIPT_FILENAME   = "$document_root$fastcgi_script_name";
++    QUERY_STRING      = "$query_string";
++    REQUEST_METHOD    = "$request_method";
++    CONTENT_TYPE      = "$content_type";
++    CONTENT_LENGTH    = "$content_length";
++
++    SCRIPT_NAME       = "$fastcgi_script_name";
++    REQUEST_URI       = "$request_uri";
++    DOCUMENT_URI      = "$document_uri";
++    DOCUMENT_ROOT     = "$document_root";
++    SERVER_PROTOCOL   = "$server_protocol";
++    REQUEST_SCHEME    = "$scheme";
++    HTTPS             = "$https if_not_empty";
++
++    GATEWAY_INTERFACE = "CGI/1.1";
++    SERVER_SOFTWARE   = "nginx/$nginx_version";
++
++    REMOTE_ADDR       = "$remote_addr";
++    REMOTE_PORT       = "$remote_port";
++    SERVER_ADDR       = "$server_addr";
++    SERVER_PORT       = "$server_port";
++    SERVER_NAME       = "$server_name";
++
++    REDIRECT_STATUS   = "200";
++  };
++
+   recommendedProxyConfig = pkgs.writeText "nginx-recommended-proxy-headers.conf" ''
+     proxy_set_header        Host $host;
+     proxy_set_header        X-Real-IP $remote_addr;
+@@ -283,6 +310,10 @@ let
+         proxy_set_header Upgrade $http_upgrade;
+         proxy_set_header Connection $connection_upgrade;
+       ''}
++      ${concatStringsSep "\n"
++        (mapAttrsToList (n: v: ''fastcgi_param ${n} "${v}";'')
++          (optionalAttrs (config.fastcgiParams != {})
++            (defaultFastcgiParams // config.fastcgiParams)))}
+       ${optionalString (config.index != null) "index ${config.index};"}
+       ${optionalString (config.tryFiles != null) "try_files ${config.tryFiles};"}
+       ${optionalString (config.root != null) "root ${config.root};"}
+diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+index f2fc07255725..5a7f5188b6cf 100644
+--- a/nixos/modules/services/web-servers/nginx/location-options.nix
++++ b/nixos/modules/services/web-servers/nginx/location-options.nix
+@@ -101,6 +101,16 @@ with lib;
+       '';
+     };
+ 
++    fastcgiParams = mkOption {
++      type = types.attrsOf types.str;
++      default = {};
++      description = ''
++        FastCGI parameters to override.  Unlike in the Nginx
++        configuration file, overriding only some default parameters
++        won't unset the default values for other parameters.
++      '';
++    };
++
+     extraConfig = mkOption {
+       type = types.lines;
+       default = "";
