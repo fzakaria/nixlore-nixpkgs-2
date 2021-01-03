@@ -1,17 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellSrc2Nix: Use wrapped cabal2nix
-Date: Sun, 03 Jan 2021 03:23:22 +0000
-Message-ID: <108248.c753562001@nixpkgs.nixlore.dev>
-In-Reply-To: <108248@nixpkgs.nixlore.dev>
-References: <108248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-download: Fix build by bumping url from 1.6.0 to 1.6.1
+Date: Sun, 03 Jan 2021 03:56:17 +0000
+Message-ID: <108283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108248#issuecomment-753562001
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108283
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mentioned in https://github.com/NixOS/nixpkgs/issues/108246#issuecomment-753561883, but I don't _think_ this is the correct solution.  We explicitly switched to using `cabal2nix-unwrapped` in https://github.com/NixOS/nixpkgs/pull/81125.
+###### Motivation for this change
 
-However, I don't know why @bgamari would be seeing this error.
+url 1.6.0 no longer builds with Rust 1.40 and later due to a lifetime bug uncovered by NLL (Xion/cargo-download#7).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108283
+base-commit: 88d2028549d0248e3415539fc0b38fc712b3c076
