@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup: free() Invalid Pointer
-Date: Sun, 03 Jan 2021 18:08:49 +0000
-Message-ID: <108262.c753655085@nixpkgs.nixlore.dev>
-In-Reply-To: <108262@nixpkgs.nixlore.dev>
-References: <108262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlmap: 1.4.11 -> 1.4.12
+Date: Sun, 03 Jan 2021 18:10:24 +0000
+Message-ID: <108335.c753655281@nixpkgs.nixlore.dev>
+In-Reply-To: <108335@nixpkgs.nixlore.dev>
+References: <108335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753655085
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108335#issuecomment-753655281
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be a good idea. I'm sorry, but I currently don't know what else could be the issue atm.
+Result of `nixpkgs-review pr 108335` [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.sqlmap
+- sqlmap (python38Packages.sqlmap)
+- python39Packages.sqlmap
