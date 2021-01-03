@@ -1,10 +1,12 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kinfocenter: fix symlink to systemsettings5
-Date: Sun, 03 Jan 2021 22:33:35 +0000
-Message-ID: <108356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kinfocenter: fix symlink to systemsettings5
+Date: Sun, 03 Jan 2021 22:33:36 +0000
+Message-ID: <108356.patch.64e191c9ee37@nixpkgs.nixlore.dev>
+In-Reply-To: <108356@nixpkgs.nixlore.dev>
+References: <108356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108356/commits/64e191c9ee3786a748d9c2d9a63507161b4b8256
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,33 @@ Usually CMake's `find_package` should be able to locate the
 `systemsettings5` binary, but fails for reasons unknown to do so on
 NixOS - so for now fixing the symlink manually as part of the `preFixup`
 phase will do the job of making `kinfocenter` work again.
-
-###### Motivation for this change
-Get rid of this message when starting **Info Center**:
-![image](https://user-images.githubusercontent.com/48491/103490397-c91aea80-4e1b-11eb-858c-52a861d694d5.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108356
-base-commit: 9c9c6461ba79a6c233741760045f3b44be5924dd
+ pkgs/desktops/plasma-5/kinfocenter.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
+index c8213482d79d..23e225bd7440 100644
+--- a/pkgs/desktops/plasma-5/kinfocenter.nix
++++ b/pkgs/desktops/plasma-5/kinfocenter.nix
+@@ -5,7 +5,7 @@
+   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
+   kdeclarative, kdelibs4support, ki18n, kiconthemes, kio, kirigami2, kpackage,
+   kservice, kwayland, kwidgetsaddons, kxmlgui, libraw1394, libGLU, pciutils,
+-  solid
++  solid, systemsettings
+ }:
+ 
+ mkDerivation {
+@@ -15,6 +15,11 @@ mkDerivation {
+   buildInputs = [
+     kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
+     kdeclarative kdelibs4support ki18n kiconthemes kio kirigami2 kpackage
+-    kservice kwayland kwidgetsaddons kxmlgui libraw1394 libGLU pciutils solid
++    kservice kwayland kwidgetsaddons kxmlgui libraw1394 libGLU pciutils solid systemsettings
+   ];
++  preFixup = ''
++    # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in the same directory,
++    # while it is actually located in a completely different store path
++    ln -sf ${lib.getBin systemsettings}/bin/systemsettings5 $out/bin/kinfocenter
++  '';
+ }
