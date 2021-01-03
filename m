@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.cx_Freeze: 6.4.1 -> 6.4.2
-Date: Sun, 03 Jan 2021 17:01:29 +0000
-Message-ID: <108332.patch.c0e2b5f02853@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.cypari2: 2.1.1 -> 2.1.2
+Date: Sun, 03 Jan 2021 17:01:30 +0000
+Message-ID: <108332.patch.baf88b14c9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/c0e2b5f028539b445169e87a61c2f2f0b4ba9ca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/baf88b14c9f0ec911a98aa8cdee696de85659399
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cx_freeze/default.nix | 4 ++--
+ pkgs/development/python-modules/cypari2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cx_freeze/default.nix b/pkgs/development/python-modules/cx_freeze/default.nix
-index 1c3ee6892990..53f0ef656e20 100644
---- a/pkgs/development/python-modules/cx_freeze/default.nix
-+++ b/pkgs/development/python-modules/cx_freeze/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index a7115d1e940d..8c189848fc3b 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -11,11 +11,11 @@
  buildPythonPackage rec {
-   pname = "cx_Freeze";
--  version = "6.4.1";
-+  version = "6.4.2";
+   pname = "cypari2";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.1.1";
++  version = "2.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "043513b85e33038e38cc0571cea1f3ee8044ec083891c9a5dad1d436894424ea";
-+    sha256 = "fe0af7c658442402bcd209f993219a6ab98a951459495b4a141eb03b552a1c68";
+-    sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
++    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
    };
  
-   disabled = pythonOlder "3.5";
+   # This differs slightly from the default python installPhase in that it pip-installs
