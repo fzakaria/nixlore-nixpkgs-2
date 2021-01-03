@@ -1,23 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
-Date: Sun, 03 Jan 2021 09:49:38 +0000
-Message-ID: <108275.rc550982700@nixpkgs.nixlore.dev>
-In-Reply-To: <108275.rc550981915@nixpkgs.nixlore.dev>
-References: <108275@nixpkgs.nixlore.dev> <108275.rc550981915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zdoom: refactor
+Date: Sun, 03 Jan 2021 09:53:50 +0000
+Message-ID: <108299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550982700
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -284,7 +284,7 @@ in pythonPackages.buildPythonApplication rec {
->      description = "Music tagger and library organizer";
->      homepage = "http://beets.io";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ aszlig domenkozar pjones ];
-> +    maintainers = with maintainers; [ aszlig domenkozar lovesegfault pjones ];
+###### Motivation for this change
 
-Done.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108299
+base-commit: 174267e601bc2d525a685084d9712841b3ef93da
