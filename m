@@ -1,15 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: libappindicator is linux only
-Date: Sun, 03 Jan 2021 11:19:44 +0000
-Message-ID: <108286.merged.1609672784@nixpkgs.nixlore.dev>
-In-Reply-To: <108286@nixpkgs.nixlore.dev>
-References: <108286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stegseek: init at 0.5
+Date: Sun, 03 Jan 2021 11:28:03 +0000
+Message-ID: <108298.r560688607@nixpkgs.nixlore.dev>
+In-Reply-To: <108298@nixpkgs.nixlore.dev>
+References: <108298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108286
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108298#pullrequestreview-560688607
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fab050e022d8f4a5e5ae4d3d9e3ea3d1ed31b36b.
+Approved.
+
+- [x] builds
+- [x] license correct
+- [x] binary works as far as outputting the help section
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
