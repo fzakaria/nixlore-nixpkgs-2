@@ -1,31 +1,37 @@
-From: "brano543" <brano543@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Openssl mingw fix
-Date: Sun, 03 Jan 2021 09:49:26 +0000
-Message-ID: <108170.c753592236@nixpkgs.nixlore.dev>
-In-Reply-To: <108170@nixpkgs.nixlore.dev>
-References: <108170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stegseek: init at 0.5
+Date: Sun, 03 Jan 2021 09:49:28 +0000
+Message-ID: <108298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-753592236
-X-GitHub-Login: brano543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Florian,
+###### Motivation for this change
+Stegseek is a lightning fast steghide cracker that can be
+used to extract hidden data from files.
 
-I am unable to reproduce the issue you are having. I have tested my changes against latest nixpkgs-unstable branch.
-```
- "nixpkgs": {
-        "branch": "nixpkgs-unstable",
-        "description": "Nix Packages collection",
-        "homepage": "",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "2080afd039999a58d60596d04cefb32ef5fcc2a2",
-        "sha256": "0i677swvj8fxfwg3jibd0xl33rn0rq0adnniim8jnp384whnh8ry",
-        "type": "tarball",
-        "url": "https://github.com/NixOS/nixpkgs/archive/2080afd039999a58d60596d04cefb32ef5fcc2a2.tar.gz",
-        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
-    }
-```
+https://github.com/RickdeJager/stegseek
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108298
+base-commit: 20489e31cd2cada27690612689a3bf5e608c5109
