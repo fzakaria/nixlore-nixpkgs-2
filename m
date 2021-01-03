@@ -1,39 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Thunderbottom" <Thunderbottom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.flufl_i18n: 3.1.3 -> 3.1.4
-Date: Sun, 03 Jan 2021 12:57:32 +0000
-Message-ID: <108315.patch.2d9e62aeda9e@nixpkgs.nixlore.dev>
-In-Reply-To: <108315@nixpkgs.nixlore.dev>
-References: <108315@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-setup: free() Invalid Pointer
+Date: Sun, 03 Jan 2021 12:57:46 +0000
+Message-ID: <108262.c753613241@nixpkgs.nixlore.dev>
+In-Reply-To: <108262@nixpkgs.nixlore.dev>
+References: <108262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108315/commits/2d9e62aeda9e4e8ae8215eff78af61f736288a7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753613241
+X-GitHub-Login: Thunderbottom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flufl/i18n.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No worries, and thank you for all the help so far! I'm willing to give as much information as required to help fix this issue.
 
-diff --git a/pkgs/development/python-modules/flufl/i18n.nix b/pkgs/development/python-modules/flufl/i18n.nix
-index b980449661ee..8b0c98635507 100644
---- a/pkgs/development/python-modules/flufl/i18n.nix
-+++ b/pkgs/development/python-modules/flufl/i18n.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "flufl.i18n";
--  version = "3.1.3";
-+  version = "3.1.4";
- 
-   propagatedBuildInputs = [ atpublic ];
- 
-@@ -12,6 +12,6 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "dcca738be27f2c43ddf6f9307667a17478353190071f38a9f92c9af8d2252ba4";
-+    sha256 = "e19036292a825a69f0e0a87566d1628830c69eecd3b0295d22f582039477a6bb";
-   };
- }
+Just so we are on the same page, I am deploying nextcloud on my server through nixops. To answer your questions:
+
+1. Yes, that is all that I have in my nextcloud configuration, no overlays.
+2. Both the SHA hashes match with yours:
+   ```
+    # nix-store -q --hash /nix/store/6g0pahbisdd1jg26y5ixm3ywc04qrx4w-php-with-extensions-7.3.24
+    sha256:0kzkziw9xca7a03libnai2m766y167bh61s6dmmassbjyvx533m0
+
+    # nix-store -q --hash $(dirname $(dirname $(readlink -f /nix/store/6g0pahbisdd1jg26y5ixm3ywc04qrx4w-php-with-extensions-7.3.24/bin/.php-wrapped)))
+    sha256:04hc8xmn0b267a3h062dg4w9af3fx488644ndx2jbvr8g2zn221k
+    ```
+3. The output is too long, and it _does_ fail in the end: https://del.dog/urrofobuph.txt
+4. I haven't set up anything that uses php other than nextcloud, and there is no extra configuration other than the one I stated in the OP.
+
+Let me know if there's any other information I could provide. Thanks!
