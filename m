@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs is a mess
-Date: Sun, 03 Jan 2021 11:10:06 +0000
-Message-ID: <107539.c753600870@nixpkgs.nixlore.dev>
-In-Reply-To: <107539@nixpkgs.nixlore.dev>
-References: <107539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
+Date: Sun, 03 Jan 2021 12:23:13 +0000
+Message-ID: <107440.rc550998769@nixpkgs.nixlore.dev>
+In-Reply-To: <107440.rc550345360@nixpkgs.nixlore.dev>
+References: <107440@nixpkgs.nixlore.dev> <107440.rc550345360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-753600870
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#discussion_r550998769
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was thinking of pulling subsets out of all-packages, into a new attrset and then "overlaying" it back on top of pkgs to get the same pkgs set we have right now 
+> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  configurePhase = ''
+> +    mkdir -p $out/deps
+> +    mkdir -p $out/.hex
+> +    export HEX_HOME="$out/.hex";
+> +    export MIX_HOME="$TEMPDIR/.mix";
+> +    export MIX_DEPS_PATH="$out/deps";
+> +  '';
 
-We should also have a `release-*.nix` that have all these sets as attributes, so we can easily test evaluate a package set. Writing this as I am tracking a recursion error on master...
+Yes, I think we are talking about the same thing. If it is already checked by mix, then I guess there's no need to worry about it ^^
