@@ -1,17 +1,15 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.47.0 -> 0.48.0
-Date: Sun, 03 Jan 2021 01:42:56 +0000
-Message-ID: <108263.r560664288@nixpkgs.nixlore.dev>
-In-Reply-To: <108263@nixpkgs.nixlore.dev>
-References: <108263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow overriding fastcgi params
+Date: Sun, 03 Jan 2021 01:45:36 +0000
+Message-ID: <108277.c753554659@nixpkgs.nixlore.dev>
+In-Reply-To: <108277@nixpkgs.nixlore.dev>
+References: <108277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108263#pullrequestreview-560664288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108277#issuecomment-753554659
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Your change looks nice but there is a build error on the CI steps. I am in doubt if the error is related, it seems a false failure to me.
