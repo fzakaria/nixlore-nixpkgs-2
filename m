@@ -1,30 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r-modules: Updated definitions of CRAN and Bioc packages.
-Date: Sun, 03 Jan 2021 23:01:06 +0000
-Message-ID: <108268.c753688799@nixpkgs.nixlore.dev>
-In-Reply-To: <108268@nixpkgs.nixlore.dev>
-References: <108268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tld: 0.12.3 -> 0.12.4
+Date: Sun, 03 Jan 2021 23:03:15 +0000
+Message-ID: <108291.c753689083@nixpkgs.nixlore.dev>
+In-Reply-To: <108291@nixpkgs.nixlore.dev>
+References: <108291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108268#issuecomment-753688799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108291#issuecomment-753689083
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin patch
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```diff
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 387a5d0bb63..7cdb5f72658 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -379,6 +379,7 @@ let
-     rmutil = lib.optionals stdenv.isDarwin [ pkgs.libiconv ];
-     robustbase = lib.optionals stdenv.isDarwin [ pkgs.libiconv ];
-     SparseM = lib.optionals stdenv.isDarwin [ pkgs.libiconv ];
-+    hexbin = lib.optionals stdenv.isDarwin [ pkgs.libiconv ];
-     svKomodo = [ pkgs.which ];
-     nat = [ pkgs.which ];
-     nat_templatebrains = [ pkgs.which ];
-```
+Result of `nixpkgs-review pr 108291` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- photon
+- python37Packages.tld
+- python38Packages.tld
+- python39Packages.tld
