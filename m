@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Thunderbottom" <Thunderbottom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
-Date: Sun, 03 Jan 2021 18:32:13 +0000
-Message-ID: <108338.c753658219@nixpkgs.nixlore.dev>
-In-Reply-To: <108338@nixpkgs.nixlore.dev>
-References: <108338@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-setup: free() Invalid Pointer
+Date: Sun, 03 Jan 2021 18:34:02 +0000
+Message-ID: <108262.c753658452@nixpkgs.nixlore.dev>
+In-Reply-To: <108262@nixpkgs.nixlore.dev>
+References: <108262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#issuecomment-753658219
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753658452
+X-GitHub-Login: Thunderbottom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-boot
+I shall update here when I get around setting it up (tomorrow, maybe). Thank you all for your time and effort! Really appreciate all the help :)
