@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adblock: init at 0.4.0
-Date: Sun, 03 Jan 2021 04:00:59 +0000
-Message-ID: <108271.c753564331@nixpkgs.nixlore.dev>
-In-Reply-To: <108271@nixpkgs.nixlore.dev>
-References: <108271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.14.1 -> 2.0.1
+Date: Sun, 03 Jan 2021 04:01:45 +0000
+Message-ID: <108272.rc550952493@nixpkgs.nixlore.dev>
+In-Reply-To: <108272.r560667927@nixpkgs.nixlore.dev>
+References: <108272@nixpkgs.nixlore.dev> <108272.r560667927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108271#issuecomment-753564331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#discussion_r550952493
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay. However, I couldn't get it to work with the maintainer script without it being set. Am I missing something?
+> diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  # There are no rust tests
+> +  doCheck = false;
+> +  # python tests fail with "make sure your test modules/packages have valid Python names"
+> +  doInstallCheck = false;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm644 -t dist target/wheels/*.whl
 
-I don' think that works with nix-update. I still don't think we should add the update passthru like this for every page.
+Please move this into preInstallPhase.
