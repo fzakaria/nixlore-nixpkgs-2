@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Sun, 03 Jan 2021 17:46:44 +0000
-Message-ID: <95797.rc551034664@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jan 2021 17:49:00 +0000
+Message-ID: <95797.rc551034919@nixpkgs.nixlore.dev>
 In-Reply-To: <95797.rc550810847@nixpkgs.nixlore.dev>
 References: <95797@nixpkgs.nixlore.dev> <95797.rc550810847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r551034664
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r551034919
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.bsd3;
 > +    platforms = platforms.all;
 
-I got ahold of a darwin environment, rebased and tested this. It does not build. Marked as broken.
+I still would set `platforms.linux` here (or `platforms.unix` if it is everything minus macOS), and after the package is fixed I would use `platforms.linux + platforms.darwin`.
