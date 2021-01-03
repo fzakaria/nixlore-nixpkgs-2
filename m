@@ -1,17 +1,25 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellSrc2Nix: Use wrapped cabal2nix
-Date: Sun, 03 Jan 2021 09:26:03 +0000
-Message-ID: <108248.c753590000@nixpkgs.nixlore.dev>
-In-Reply-To: <108248@nixpkgs.nixlore.dev>
-References: <108248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jc: 1.13.4 -> 1.14.0
+Date: Sun, 03 Jan 2021 09:29:15 +0000
+Message-ID: <108257.c753590367@nixpkgs.nixlore.dev>
+In-Reply-To: <108257@nixpkgs.nixlore.dev>
+References: <108257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108248#issuecomment-753590000
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108257#issuecomment-753590367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @cdepillabout that it's surprising that cabal2nix calls nix-prefetch-url, and that this solution is not great, since we loose all the benefits of `cabal2nix-unwrapped`.
+> Might be better to group your automated replies into one comment for all platforms
 
-I'm wondering what the nix-prefetch-url call is exactly, if it is legitimate, and if so, if it is possible to make another wrapper that has just nix-prefetch-url without the many other prefetch scripts.
+I have no idea how to easily to this when the command is run on two machines. I would need to parse the comments and edit one. Sounds a bit tricky.
+
+> and only add a link to an explanation.
+
+I can probably remove some of the explanations when I finalized the readme in the repo.
+
+> Even better would be an optional GitHub actions check like ofBorg's if that's possible.
+
+Github actions are nice if you run Shellcheck over your code but not when you done a gigabyte repo which takes 3 minutes and then build up to a hundred packages. Also the free tier is probably not enough for my usage.
