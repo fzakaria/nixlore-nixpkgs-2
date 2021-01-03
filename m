@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Combined nodePackages update and init
-Date: Sun, 03 Jan 2021 08:15:39 +0000
-Message-ID: <108235.merged.1609661739@nixpkgs.nixlore.dev>
-In-Reply-To: <108235@nixpkgs.nixlore.dev>
-References: <108235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fetch pffft from upstream project website instead of bitbucket
+Date: Sun, 03 Jan 2021 08:27:38 +0000
+Message-ID: <108287.rc550974070@nixpkgs.nixlore.dev>
+In-Reply-To: <108287.patch.7964c9827f7a@nixpkgs.nixlore.dev>
+References: <108287@nixpkgs.nixlore.dev> <108287.patch.7964c9827f7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108287#discussion_r550974070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada3931e6dab2c08e4278f5ff5645a478fd73aef.
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -7,10 +7,8 @@ let
+> [...]
+>    # `glfw` submodule (see above) and because we can not access the network when
+>    # building in a sandbox, we fetch the dependency source manually.
+> -  pfft-source = fetchFromBitbucket {
+> -    owner = "jpommier";
+> -    repo = "pffft";
+> -    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+> +  pfft-source = fetchzip {
+> +    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+
+Can you upload it to archive.org?
