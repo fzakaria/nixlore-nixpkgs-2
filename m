@@ -1,23 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Updates
-Date: Sun, 03 Jan 2021 02:19:57 +0000
-Message-ID: <108261.rc550945356@nixpkgs.nixlore.dev>
-In-Reply-To: <108261.rc550944133@nixpkgs.nixlore.dev>
-References: <108261@nixpkgs.nixlore.dev> <108261.rc550944133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
+Date: Sun, 03 Jan 2021 02:22:23 +0000
+Message-ID: <108275.rc550945489@nixpkgs.nixlore.dev>
+In-Reply-To: <108275.patch.264f7981eefa@nixpkgs.nixlore.dev>
+References: <108275@nixpkgs.nixlore.dev> <108275.patch.264f7981eefa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261#discussion_r550945356
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550945489
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/dialog/default.nix b/pkgs/development/tools/misc/dialog/default.nix
-> @@ -1,4 +1,5 @@
-> -{ stdenv, fetchurl, ncurses
-> +{ stdenv, fetchurl
-> +, ncurses
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20727,8 +20727,6 @@ in
+>  
+>    bristol = callPackage ../applications/audio/bristol { };
+>  
+> -  bs1770gain = callPackage ../applications/audio/bs1770gain { };
 
-stdenv and fetchurl rarely change, they are mainly used for downloading and some general utilities.
-
-The other lines are the real dependencies, and they are more likely to be added or removed. This way, it makes the commits clearer.
+I would still prefer if we add a throw alias to not create any eval errors anywhere. The message should just be that the package got removed.
