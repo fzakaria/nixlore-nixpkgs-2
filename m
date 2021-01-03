@@ -1,24 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonix: 0.1.6 -> 0.1.7, fix python module
-Date: Sun, 03 Jan 2021 06:47:17 +0000
-Message-ID: <108259.rc550964799@nixpkgs.nixlore.dev>
-In-Reply-To: <108259.patch.f3074391a113@nixpkgs.nixlore.dev>
-References: <108259@nixpkgs.nixlore.dev> <108259.patch.f3074391a113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.47.0 -> 0.48.0
+Date: Sun, 03 Jan 2021 06:48:06 +0000
+Message-ID: <108263.c753576718@nixpkgs.nixlore.dev>
+In-Reply-To: <108263@nixpkgs.nixlore.dev>
+References: <108263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108259#discussion_r550964799
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108263#issuecomment-753576718
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
-> @@ -18,6 +18,13 @@ buildPythonPackage rec {
->  
->    buildInputs = [ nix boost ];
->  
-> +  postInstall = ''
-> +    # XXX why does pythonImportsCheck not set this?
-> +    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
+Result of `nixpkgs-review pr 108263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@FRidh @jonringer Why is this line necessary? This build install a python modules with meson. Is there something else necessary. The python module is a shared-library only, no python source code.
+  1 package built:
+
+- starship
