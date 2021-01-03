@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luajit_2_0: 2.0.5-2020-09-27 -> 2.0.5-2020-12-28, luajit_2_1: 2.1.0-2020-09-30 -> 2.1.0-2020-12-28
-Date: Sun, 03 Jan 2021 14:39:12 +0000
-Message-ID: <108198.merged.1609684752@nixpkgs.nixlore.dev>
-In-Reply-To: <108198@nixpkgs.nixlore.dev>
-References: <108198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: use pam_faillock instead of pam_tally
+Date: Sun, 03 Jan 2021 14:47:58 +0000
+Message-ID: <108325.c753628240@nixpkgs.nixlore.dev>
+In-Reply-To: <108325@nixpkgs.nixlore.dev>
+References: <108325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108198
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108325#issuecomment-753628240
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 499792889db010e29213963544b0de7f5af66fe0.
+Probably not too much has changed, see https://access.redhat.com/solutions/649663
