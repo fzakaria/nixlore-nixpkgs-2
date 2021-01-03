@@ -1,40 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiomultiprocess: init at 0.8.0
-Date: Sun, 03 Jan 2021 13:04:11 +0000
-Message-ID: <108316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiomultiprocess: init at 0.8.0
+Date: Sun, 03 Jan 2021 13:04:12 +0000
+Message-ID: <108316.patch.9e4f214de36f@nixpkgs.nixlore.dev>
+In-Reply-To: <108316@nixpkgs.nixlore.dev>
+References: <108316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108316/commits/9e4f214de36f50f294422247f9f1a582cbcfe6a2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-aiomultiprocess presents a simple interface, while running a full
-AsyncIO event loop on each child process, enabling levels of
-concurrency never before seen in a Python application. Each child
-process can execute multiple coroutines at once, limited only by
-the workload and number of cores available.
-
-https://github.com/omnilib/aiomultiprocess
-
-This will be needed for an update of the `theHarvester` package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108316
-base-commit: beef4b95a9664b713e9107641a006cf627ae4c26
+ .../aiomultiprocess/default.nix               | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiomultiprocess/default.nix
+
+diff --git a/pkgs/development/python-modules/aiomultiprocess/default.nix b/pkgs/development/python-modules/aiomultiprocess/default.nix
+new file mode 100644
+index 000000000000..9b648d595379
+--- /dev/null
++++ b/pkgs/development/python-modules/aiomultiprocess/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "aiomultiprocess";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "omnilib";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0vkj1vgvlv828pi3sn0hjzdy9f0j63gljs2ylibbsaixa7mbkpvy";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "aiomultiprocess/tests/*.py" ];
++  pythonImportsCheck = [ "aiomultiprocess" ];
++
++  meta = with lib; {
++    description = "Python module to improve performance";
++    longDescription = ''
++      aiomultiprocess presents a simple interface, while running a full
++      AsyncIO event loop on each child process, enabling levels of
++      concurrency never before seen in a Python application. Each child
++      process can execute multiple coroutines at once, limited only by
++      the workload and number of cores available.
++    '';
++    homepage = "https://github.com/omnilib/aiomultiprocess";
++    license = with licenses; [ mit ];
++    maintainers = [ maintainers.fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cfb9ac52ccb1..4e48b424947e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -237,6 +237,8 @@ in {
+ 
+   aiolifx-effects = callPackage ../development/python-modules/aiolifx-effects { };
+ 
++  aiomultiprocess = callPackage ../development/python-modules/aiomultiprocess { };
++
+   aiomysql = callPackage ../development/python-modules/aiomysql { };
+ 
+   aionotify = callPackage ../development/python-modules/aionotify { };
