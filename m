@@ -1,31 +1,54 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codec2: enable build on unix
-Date: Sun, 03 Jan 2021 10:09:42 +0000
-Message-ID: <108303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codec2: enable build on unix
+Date: Sun, 03 Jan 2021 10:09:43 +0000
+Message-ID: <108303.patch.c8f70e0e9797@nixpkgs.nixlore.dev>
+In-Reply-To: <108303@nixpkgs.nixlore.dev>
+References: <108303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108303/commits/c8f70e0e9797eee0b889f3cea772749d7d7fdfd2
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108303
-base-commit: 20489e31cd2cada27690612689a3bf5e608c5109
+ pkgs/development/libraries/codec2/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/codec2/default.nix b/pkgs/development/libraries/codec2/default.nix
+index 1f387f711e72..4a648b1f32a8 100644
+--- a/pkgs/development/libraries/codec2/default.nix
++++ b/pkgs/development/libraries/codec2/default.nix
+@@ -1,11 +1,8 @@
+-{ stdenv, fetchFromGitHub, cmake } :
++{ stdenv, fetchFromGitHub, cmake }:
+ 
+-let
+-  version = "0.9.2";
+-
+-in stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "codec2";
+-  inherit version;
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "drowe67";
+@@ -14,15 +11,13 @@ in stdenv.mkDerivation {
+     sha256 = "1jpvr7bra8srz8jvnlbmhf8andbaavq5v01qjnp2f61za93rzwba";
+   };
+ 
+-  enableParallelBuilding = true;
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   meta = with stdenv.lib; {
+     description = "Speech codec designed for communications quality speech at low data rates";
+     homepage = "http://www.rowetel.com/blog/?page_id=452";
+     license = licenses.lgpl21;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ markuskowa ];
+   };
+ }
