@@ -1,25 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
-Date: Sun, 03 Jan 2021 07:14:08 +0000
-Message-ID: <108275.rc550966929@nixpkgs.nixlore.dev>
-In-Reply-To: <108275.patch.264f7981eefa@nixpkgs.nixlore.dev>
-References: <108275@nixpkgs.nixlore.dev> <108275.patch.264f7981eefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rkvm: init at ...
+Date: Sun, 03 Jan 2021 07:18:47 +0000
+Message-ID: <108288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550966929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108288
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -78,6 +78,7 @@ mapAliases ({
->    bittorrentSync = throw "bittorrentSync has been deprecated by resilio-sync."; # added 2019-06-03
->    bittorrentSync14 = throw "bittorrentSync14 has been deprecated by resilio-sync."; # added 2019-06-03
->    bittorrentSync20 = throw "bittorrentSync20 has been deprecated by resilio-sync."; # added 2019-06-03
-> +  bs1770gain = throw "bs1770gain has been removed from nixpkgs, as it distributed hate speech."; # added 2021-01-02
+###### Motivation for this change
+Fixes #108276 by adding `rkvm`.
 
-```suggestion
-  bs1770gain = throw "bs1770gain has been removed from nixpkgs."; # added 2021-01-02
-```
-Lets just leave it like this.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108288
+base-commit: 52a4a170b9f5d719f5529ea3119b52864aa357d0
