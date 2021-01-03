@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.66.3 -> 2.66.4
-Date: Sun, 03 Jan 2021 02:30:26 +0000
-Message-ID: <108282.patch.1d04b81a3efc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.66.3 -> 2.66.4
+Date: Sun, 03 Jan 2021 02:31:30 +0000
+Message-ID: <108282.c753558364@nixpkgs.nixlore.dev>
 In-Reply-To: <108282@nixpkgs.nixlore.dev>
 References: <108282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108282/commits/1d04b81a3efc721c9164af8c03d2c6f110927d22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108282#issuecomment-753558364
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Already on staging.
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 3382af17c35d..57f05d410fbf 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.66.3";
-+  version = "2.66.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1cdmyyycw2mf5s0f5sfd59q91223s4smcqi8n2fwrccwm5ji7wvr";
-+    sha256 = "l9+GcOMvn9T3OSsJgOZh3WJQEgFdWDUNoeWOND9K+YQ=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+@ryantm we should probably finally add the check for this.
