@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_2-dev: change pname/version to use unstable format
-Date: Sun, 03 Jan 2021 12:58:36 +0000
-Message-ID: <108270.c753613335@nixpkgs.nixlore.dev>
-In-Reply-To: <108270@nixpkgs.nixlore.dev>
-References: <108270@nixpkgs.nixlore.dev>
+Subject: Re: switching users doesn't work since staging merge
+Date: Sun, 03 Jan 2021 12:58:57 +0000
+Message-ID: <108313.c753613363@nixpkgs.nixlore.dev>
+In-Reply-To: <108313@nixpkgs.nixlore.dev>
+References: <108313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108270#issuecomment-753613335
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108313#issuecomment-753613363
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg doesn't seem to like it either, failed on x86_64-linux here and the original PR.
-
-aarch64-linux on ofborg is fine, builds locally on x86_64-nixos.
+pam was upgraded https://github.com/NixOS/nixpkgs/pull/107185. Could you rebuild and test without that commit?
