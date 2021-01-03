@@ -1,27 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
-Date: Sun, 03 Jan 2021 09:49:08 +0000
-Message-ID: <108275.rc550982663@nixpkgs.nixlore.dev>
-In-Reply-To: <108275.rc550981526@nixpkgs.nixlore.dev>
-References: <108275@nixpkgs.nixlore.dev> <108275.rc550981526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Openssl mingw fix
+Date: Sun, 03 Jan 2021 09:49:26 +0000
+Message-ID: <108170.c753592236@nixpkgs.nixlore.dev>
+In-Reply-To: <108170@nixpkgs.nixlore.dev>
+References: <108170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#discussion_r550982663
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-753592236
+X-GitHub-Login: brano543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -187,25 +203,16 @@ in pythonPackages.buildPythonApplication rec {
-> [...]
-> -      sha256 = "13n2gzmcgfi0m2ycl2r1hpczgksplnkc3y6b66vg57rx5y8nnv5c";
-> -    })
-> -
-> -    # Fixes 548 tests due to breaking changes to the ast module
-> -    # https://github.com/beetbox/beets/pull/3621
-> -    # Can be dropped after 1.4.9
-> -    ./compatibility-with-breaking-changes-to-the-ast-module.patch
-> +    ./replaygain-default-ffmpeg.patch
+Hello Florian,
 
-Done
+I am unable to reproduce the issue you are having. I have tested my changes against latest nixpkgs-unstable branch.
+```
+ "nixpkgs": {
+        "branch": "nixpkgs-unstable",
+        "description": "Nix Packages collection",
+        "homepage": "",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2080afd039999a58d60596d04cefb32ef5fcc2a2",
+        "sha256": "0i677swvj8fxfwg3jibd0xl33rn0rq0adnniim8jnp384whnh8ry",
+        "type": "tarball",
+        "url": "https://github.com/NixOS/nixpkgs/archive/2080afd039999a58d60596d04cefb32ef5fcc2a2.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    }
+```
