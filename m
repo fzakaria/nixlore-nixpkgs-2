@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] libqmi: 1.26.8 -> 1.26.10
-Date: Sun, 03 Jan 2021 17:00:57 +0000
-Message-ID: <108332.patch.ce0705e3bb53@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] spidermonkey: use LLVM 11
+Date: Sun, 03 Jan 2021 17:00:58 +0000
+Message-ID: <108332.patch.87768f2fed8f@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/ce0705e3bb53bb2a51725be1ebe556e86ed0717e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/87768f2fed8f0e5c39fcb2333c3397e4455f64b6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now that rustc has moved to LLVM 11, this prevent needing to build two LLVM
+versions.
 ---
- pkgs/development/libraries/libqmi/default.nix | 4 ++--
+ pkgs/development/interpreters/spidermonkey/78.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 7bd3fa97029a..42d8cbf28596 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
+index 81ebcedf7bc0..e04069f6aecc 100644
+--- a/pkgs/development/interpreters/spidermonkey/78.nix
++++ b/pkgs/development/interpreters/spidermonkey/78.nix
+@@ -15,7 +15,7 @@
+ , rustc
+ , rust-cbindgen
+ , yasm
+-, llvmPackages
++, llvmPackages_11
+ , nspr
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libqmi";
--  version = "1.26.8";
-+  version = "1.26.10";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
--    sha256 = "sha256-73bclasKBjIaG9Jeh1SJy6Esn2YRl0ygE1zwZ7sgyWA=";
-+    sha256 = "sha256-fABD8GyHXlzx3jwMlMzH9bBYYry82eT7DV0UJ30dq1k=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoconf213
+     cargo
+-    llvmPackages.llvm # for llvm-objdump
++    llvmPackages_11.llvm # for llvm-objdump
+     perl
+     pkg-config
+     python3
