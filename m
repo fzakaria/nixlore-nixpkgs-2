@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] droidcam: init at 1.6
-Date: Sun, 03 Jan 2021 21:41:13 +0000
-Message-ID: <108346.r560727147@nixpkgs.nixlore.dev>
-In-Reply-To: <108346@nixpkgs.nixlore.dev>
-References: <108346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfpc: 4.4.1 -> 4.5.0
+Date: Sun, 03 Jan 2021 21:41:45 +0000
+Message-ID: <108307.r560727188@nixpkgs.nixlore.dev>
+In-Reply-To: <108307@nixpkgs.nixlore.dev>
+References: <108307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108346#pullrequestreview-560727147
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108307#pullrequestreview-560727188
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
