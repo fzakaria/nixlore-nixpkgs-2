@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deno: 1.5.3 -> 1.5.4 -> 1.6.0 -> 1.6.1 -> 1.6.2 -> 1.6.3
-Date: Sun, 03 Jan 2021 11:21:39 +0000
-Message-ID: <104674.merged.1609672899@nixpkgs.nixlore.dev>
-In-Reply-To: <104674@nixpkgs.nixlore.dev>
-References: <104674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] treewide: change the occurrences of "name" to "pname-version"
+Date: Sun, 03 Jan 2021 23:07:17 +0000
+Message-ID: <104662.c753689560@nixpkgs.nixlore.dev>
+In-Reply-To: <104662@nixpkgs.nixlore.dev>
+References: <104662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104674
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104662#issuecomment-753689560
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2847e386238c9f7b217d1ae7b5e08ee4783e6f2a.
+/rebase-staging
