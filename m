@@ -1,31 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megatools: use wrapGAppsNoGuiHook
-Date: Sun, 03 Jan 2021 08:55:43 +0000
-Message-ID: <108293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megatools: use wrapGAppsNoGuiHook
+Date: Sun, 03 Jan 2021 08:55:44 +0000
+Message-ID: <108293.patch.244503020cb0@nixpkgs.nixlore.dev>
+In-Reply-To: <108293@nixpkgs.nixlore.dev>
+References: <108293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108293/commits/244503020cb078f7af3ffcd0f13f6ba5b59e1827
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The gui packages pulled in by wrapGAppsHook aren't needed as it's a cli tool.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108293
-base-commit: 590feeecfbbe947d8f85a335c48846b5af0bdd35
+ pkgs/tools/networking/megatools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
+index 43bbc62be954..2a957c8a3f41 100644
+--- a/pkgs/tools/networking/megatools/default.nix
++++ b/pkgs/tools/networking/megatools/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchgit, autoreconfHook, pkg-config, glib, fuse, curl, glib-networking
+-, asciidoc, libxml2, docbook_xsl, docbook_xml_dtd_45, libxslt, wrapGAppsHook }:
++, asciidoc, libxml2, docbook_xsl, docbook_xml_dtd_45, libxslt, wrapGAppsNoGuiHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "megatools";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    autoreconfHook pkg-config wrapGAppsHook asciidoc libxml2
++    autoreconfHook pkg-config wrapGAppsNoGuiHook asciidoc libxml2
+     docbook_xsl docbook_xml_dtd_45 libxslt
+   ];
+   buildInputs = [ glib glib-networking curl ]
