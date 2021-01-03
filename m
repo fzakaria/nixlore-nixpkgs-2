@@ -1,66 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: switching users doesn't work since staging merge
-Date: Sun, 03 Jan 2021 12:39:50 +0000
-Message-ID: <108313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] beets: 1.4.9 -> unstable-2020-12-22
+Date: Sun, 03 Jan 2021 12:41:07 +0000
+Message-ID: <108275.c753611196@nixpkgs.nixlore.dev>
+In-Reply-To: <108275@nixpkgs.nixlore.dev>
+References: <108275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108313
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108275#issuecomment-753611196
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-Running
-
-`$ su - pbb`
-
-results in the following error:
-
-`su: Module is unknown`
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Build a nixos vm with two users from master, for example with this nixos-config:
-```
-{ ... }:
-
-{
-  users.users.root.initialPassword = "123";
-  users.users.a = {
-    isNormalUser = true;
-    initialPassword = "123";
-  };
-  users.users.b = {
-    isNormalUser = true;
-    initialPassword = "123";
-  };
-}
-```
-2. log in as a
-3. attempt to switch the user using "su - b"
-
-**Expected behavior**
-After entering the correct password, a shell in the requested user should be started.
-
-**Screenshots**
-![screenshot1](https://user-images.githubusercontent.com/3250809/103478507-87605480-4dc7-11eb-82e0-9e87e3e6965a.png)
-
-**Additional context**
-I commented in https://github.com/NixOS/nixpkgs/pull/107783#issuecomment-753126619 before it was merged to raise awareness of this problem.
-
-I hope this will not reach nixos-unstable and lock someone out of their system.
-
-**Notify maintainers**
-
-**Metadata**
-
-`shadow` doesn't have a mantainer, but these people changed it previously:
-
-@NeQuissimus @dtzWill @TredwellGit
-
-Also pinging @FRidh because this was part of the staging PR
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108313
+It'd be nice to get a :+1: from a Darwin user for this, to make sure the darwin build succeeds as well. Also, I don't have currently at hand a functional beets library to test that basic commands work, but I guess we should count upon the tests. Also, for the record, the files in `./result` show up that `substituteAll` patches have worked.
