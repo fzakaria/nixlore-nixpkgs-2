@@ -1,15 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-download: Fix build by bumping url from 1.6.0 to 1.6.1
-Date: Sun, 03 Jan 2021 06:39:33 +0000
-Message-ID: <108283.merged.1609655973@nixpkgs.nixlore.dev>
-In-Reply-To: <108283@nixpkgs.nixlore.dev>
-References: <108283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonix: 0.1.6 -> 0.1.7, fix python module
+Date: Sun, 03 Jan 2021 06:45:35 +0000
+Message-ID: <108259.rc550964592@nixpkgs.nixlore.dev>
+In-Reply-To: <108259.rc550930660@nixpkgs.nixlore.dev>
+References: <108259@nixpkgs.nixlore.dev> <108259.rc550930660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108283
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108259#discussion_r550964592
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aabff599947e391b3edc46f8c1972bda65c29f63.
+> diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
+> @@ -18,6 +18,10 @@ buildPythonPackage rec {
+>  
+>    buildInputs = [ nix boost ];
+>  
+> +  postInstall = ''
+> +    PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH python -c "import nix"
+
+Mhm. Maybe I miss some python metadata that importlib expects?
