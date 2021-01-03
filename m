@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix double quoted strings in meta.description
-Date: Sun, 03 Jan 2021 18:25:14 +0000
-Message-ID: <108099.c753657404@nixpkgs.nixlore.dev>
-In-Reply-To: <108099@nixpkgs.nixlore.dev>
-References: <108099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-json-exporter: unstable-2017-10-06 -> 0.2.0
+Date: Sun, 03 Jan 2021 18:28:13 +0000
+Message-ID: <108179.merged.1609698493@nixpkgs.nixlore.dev>
+In-Reply-To: <108179@nixpkgs.nixlore.dev>
+References: <108179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108099#issuecomment-753657404
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108179
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben for this I would try to get a rebuild-0 if possible? Or rather if there are intentional hash-changes, do those as separate commits.
+Merged into master as 3b57908018dfb72fbacd60b25d5fd326f02087d5.
