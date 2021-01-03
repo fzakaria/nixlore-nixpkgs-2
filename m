@@ -1,16 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64 build failures with gcc 10 and binutils 2.34
-Date: Sun, 03 Jan 2021 10:37:04 +0000
-Message-ID: <108111.c753597279@nixpkgs.nixlore.dev>
-In-Reply-To: <108111@nixpkgs.nixlore.dev>
-References: <108111@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-setup: free() Invalid Pointer
+Date: Sun, 03 Jan 2021 10:45:58 +0000
+Message-ID: <108262.c753598383@nixpkgs.nixlore.dev>
+In-Reply-To: <108262@nixpkgs.nixlore.dev>
+References: <108262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108111#issuecomment-753597279
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753598383
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using gcc 9 for now with aarch64.
-https://github.com/NixOS/nixpkgs/issues/108305 (duplicate)
+Looks like it fails to load an extension and at some point, in `glibc` or `numactl`, tries to free memory that isn't freeable. It never seems to reach any actual PHP code execution.
+
+Are you able to run `php` at all on the machine?
