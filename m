@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.3.13 ->! 2.4.2
-Date: Tue, 29 Dec 2020 03:14:07 +0000
-Message-ID: <89198.closed.1609211647@nixpkgs.nixlore.dev>
-In-Reply-To: <89198@nixpkgs.nixlore.dev>
-References: <89198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
+Date: Sun, 03 Jan 2021 09:00:58 +0000
+Message-ID: <89493.c753587759@nixpkgs.nixlore.dev>
+In-Reply-To: <89493@nixpkgs.nixlore.dev>
+References: <89493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#issuecomment-753587759
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 89493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- wait-for-it
