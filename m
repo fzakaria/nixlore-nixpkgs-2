@@ -1,15 +1,15 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow overriding fastcgi params
-Date: Sun, 03 Jan 2021 01:45:36 +0000
-Message-ID: <108277.c753554659@nixpkgs.nixlore.dev>
-In-Reply-To: <108277@nixpkgs.nixlore.dev>
-References: <108277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Updates
+Date: Sun, 03 Jan 2021 01:47:21 +0000
+Message-ID: <108261.c753554764@nixpkgs.nixlore.dev>
+In-Reply-To: <108261@nixpkgs.nixlore.dev>
+References: <108261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108277#issuecomment-753554659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108261#issuecomment-753554764
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your change looks nice but there is a build error on the CI steps. I am in doubt if the error is related, it seems a false failure to me.
+This triggers a huge number of rebuilds, please target `staging` in this case.
