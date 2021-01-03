@@ -1,25 +1,29 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moto: 1.3.14 -> 1.3.16
-Date: Sun, 03 Jan 2021 14:10:05 +0000
-Message-ID: <107838.rc551010767@nixpkgs.nixlore.dev>
-In-Reply-To: <107838.rc551010458@nixpkgs.nixlore.dev>
-References: <107838@nixpkgs.nixlore.dev> <107838.rc551010458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/acme: Backport account missing fixes
+Date: Sun, 03 Jan 2021 14:33:43 +0000
+Message-ID: <107769.c753626526@nixpkgs.nixlore.dev>
+In-Reply-To: <107769@nixpkgs.nixlore.dev>
+References: <107769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107838#discussion_r551010767
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107769#issuecomment-753626526
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-> @@ -88,9 +88,8 @@ buildPythonPackage rec {
->                -e test_passthrough_requests
->    '';
->  
-> -  # Disabling because of 20 failing tests due to https://github.com/spulec/moto/issues/2728
-> -  # We should enable these as soon as possible again though. Note the issue
-> -  # is unrelated to the docutils 0.16 bump.
-> +  # Disabling because multiple tests still rely on boto, like
+> Okay, this broke my ACME **again** with the following error:
+>
+> ```
+> acme-<redacted>-start[1582]: 2021/01/02 11:55:15 Account <redacted> is not registered. Use 'run' to register a new account.
+> ```
+>
+> Fix was - again - to recreate `/var/lib/acme` and restart all affected services.
 
-Ah. You already mentioned that boto is broken on python3.9, so that wouldn't work there. Nevermind then.
+I don't have a good guess as to how this is occurring. It could be an instance of the account creation race conditions I suppose (do you have multiple certs with the same account email?). The code in this PR _explicitly_ checks if your account registration files exist - so unless they got deleted between the conditional and lego running then it should just be working.
+
+Hmm. I wonder if lego is creating files in the accounts folder even if it fails to create an account? This could happen if your very first renewal fails. Could you take a quick look at the accounts directory for the affected cert (if you still have it)?
+
+> @m1cr0man Do you know if it's possible to make it such that we can somehow handle this case automatically? It's unfortunate that what fixes some system breaks it for others (at least once) -- and I imagine that even undoing the backport won't help, as people will still get the problem in the next NixOS release.
+
+I'm hopeful that #106857 will cover these cases, but failing that I don't have a root cause for this issue right now, so I can't fix it automatically Blowing away /var/lib/acme or any cert related files automatically would not be a sensible thing to do.
