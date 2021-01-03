@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add lotide, hitide and service definitions for both
-Date: Sun, 03 Jan 2021 14:48:29 +0000
-Message-ID: <107505.c753628301@nixpkgs.nixlore.dev>
-In-Reply-To: <107505@nixpkgs.nixlore.dev>
-References: <107505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Add `/run/opengl-driver` to bubblewrap bind mounts
+Date: Sun, 03 Jan 2021 15:32:00 +0000
+Message-ID: <107486.c753634428@nixpkgs.nixlore.dev>
+In-Reply-To: <107486@nixpkgs.nixlore.dev>
+References: <107486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107505#issuecomment-753628301
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107486#issuecomment-753634428
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer apply this to fix: https://github.com/NixOS/nixpkgs/commit/a5c9b67a31f8670370d809552fdc53cf649944eb
+@worldofpeace I opened two new PRs, one to revert the epiphany removal (#108107) and another to backport both that and this one (#107981).
