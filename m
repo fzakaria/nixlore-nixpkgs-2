@@ -1,76 +1,66 @@
 From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] valhalla: init at 3.1.0
-Date: Sun, 03 Jan 2021 22:19:49 +0000
-Message-ID: <108354.patch.e3c1b424a4fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libpostal: init at 1.0.0
+Date: Sun, 03 Jan 2021 22:19:50 +0000
+Message-ID: <108354.patch.bb2ee4c3b051@nixpkgs.nixlore.dev>
 In-Reply-To: <108354@nixpkgs.nixlore.dev>
 References: <108354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354/commits/e3c1b424a4fdabfe670472d3d98fd51434698744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354/commits/bb2ee4c3b0514543b5a1b17d57201f08bdd7274f
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/valhalla/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/valhalla/default.nix
+ .../libraries/libpostal/default.nix           | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/libpostal/default.nix
 
-diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
+diff --git a/pkgs/development/libraries/libpostal/default.nix b/pkgs/development/libraries/libpostal/default.nix
 new file mode 100644
-index 000000000000..6eac19bcb2cd
+index 000000000000..e6c507ad2bff
 --- /dev/null
-+++ b/pkgs/development/libraries/valhalla/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+, zlib, curl, protobuf, prime-server, boost, sqlite, libspatialite
-+, luajit, geos, python3, zeromq }:
++++ b/pkgs/development/libraries/libpostal/default.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "valhalla";
-+  version = "3.1.0";
++  pname = "libpostal";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "valhalla";
-+    repo = "valhalla";
-+    rev = version;
-+    sha256 = "04vxvzy6hnhdvb9lh1p5vqzzi2drv0g4l2gnbdp44glipbzgd4dr";
-+    fetchSubmodules = true;
++    owner = "openvenues";
++    repo = "libpostal";
++    rev = "v${version}";
++    sha256 = "0qf5nkfkfjl2ylkrnw7kzax71y85gkr8i24glyp9rflyzmpj6giy";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [
-+    zlib curl protobuf prime-server boost sqlite libspatialite
-+    luajit geos python3 zeromq
-+  ];
++  nativeBuildInputs = [ autoreconfHook ];
 +
-+  cmakeFlags = [
-+    "-DENABLE_TESTS=OFF"
-+    "-DENABLE_BENCHMARKS=OFF"
-+  ];
++  configureFlags = [
++    "--disable-data-download"
++  ] ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "--disable-sse2" ];
 +
 +  meta = with lib; {
-+    description = "Open Source Routing Engine for OpenStreetMap";
-+    homepage = "https://valhalla.readthedocs.io/";
++    description = "A C library for parsing/normalizing street addresses around the world. Powered by statistical NLP and open geo data";
++    homepage = "https://github.com/openvenues/libpostal";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.Thra11 ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f2281a99713..5b88083d8888 100644
+index 5b88083d8888..05f4b56dcfc5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17324,6 +17324,10 @@ in
+@@ -15598,6 +15598,8 @@ in
+   libpng_apng = libpng.override { apngSupport = true; };
+   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
  
-   vale = callPackage ../tools/text/vale { };
- 
-+  valhalla = callPackage ../development/libraries/valhalla {
-+    boost = boost.override { enablePython = true; python = python38; };
-+  };
++  libpostal = callPackage ../development/libraries/libpostal { };
 +
-   vamp-plugin-sdk = callPackage ../development/libraries/audio/vamp-plugin-sdk { };
+   libpaper = callPackage ../development/libraries/libpaper { };
  
-   vc = callPackage ../development/libraries/vc { };
+   libpfm = callPackage ../development/libraries/libpfm { };
