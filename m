@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokei: 12.0.4 -> 12.1.1
-Date: Sun, 03 Jan 2021 15:29:28 +0000
-Message-ID: <108327.c753634107@nixpkgs.nixlore.dev>
-In-Reply-To: <108327@nixpkgs.nixlore.dev>
-References: <108327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.11.0 -> 1.12.0
+Date: Sun, 03 Jan 2021 15:51:30 +0000
+Message-ID: <108229.merged.1609689090@nixpkgs.nixlore.dev>
+In-Reply-To: <108229@nixpkgs.nixlore.dev>
+References: <108229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108327#issuecomment-753634107
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108229
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tokei
+Merged into master as dfd80244d204208b81b6ae29a018422c643dce11.
