@@ -1,37 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stegseek: init at 0.5
-Date: Sun, 03 Jan 2021 09:49:28 +0000
-Message-ID: <108298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stegseek: init at 0.5
+Date: Sun, 03 Jan 2021 09:49:29 +0000
+Message-ID: <108298.patch.4523be286f05@nixpkgs.nixlore.dev>
+In-Reply-To: <108298@nixpkgs.nixlore.dev>
+References: <108298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108298/commits/4523be286f05e5fcfd581bdb01984ab02db707bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Stegseek is a lightning fast steghide cracker that can be
-used to extract hidden data from files.
-
-https://github.com/RickdeJager/stegseek
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108298
-base-commit: 20489e31cd2cada27690612689a3bf5e608c5109
+ pkgs/tools/security/stegseek/default.nix | 44 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/security/stegseek/default.nix
+
+diff --git a/pkgs/tools/security/stegseek/default.nix b/pkgs/tools/security/stegseek/default.nix
+new file mode 100644
+index 000000000000..b3d518a719fa
+--- /dev/null
++++ b/pkgs/tools/security/stegseek/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, cmake
++, fetchFromGitHub
++, libjpeg
++, libmcrypt
++, libmhash
++, libtool
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "stegseek";
++  version = "0.5";
++
++  src = fetchFromGitHub {
++    owner = "RickdeJager";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "19hzr5533b607ihmjj71x682qjr45s75cqxh9zap21z16346ahqn";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    libjpeg
++    libmcrypt
++    libmhash
++    libtool
++    zlib
++  ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    description = "Tool to crack steganography";
++    longDescription = ''
++      Stegseek is a lightning fast steghide cracker that can be
++      used to extract hidden data from files.
++    '';
++    homepage = "https://github.com/RickdeJager/stegseek";
++    license = with licenses; [ gpl2Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f119b0cf891..f62eb51acebe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16278,6 +16278,8 @@ in
+ 
+   steghide = callPackage ../tools/security/steghide {};
+ 
++  stegseek = callPackage ../tools/security/stegseek {};
++
+   stlport = callPackage ../development/libraries/stlport { };
+ 
+   streamlink = callPackage ../applications/video/streamlink { pythonPackages = python3Packages; };
