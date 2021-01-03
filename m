@@ -1,19 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: init at unstable-2020-12-14
-Date: Sun, 03 Jan 2021 02:41:32 +0000
-Message-ID: <108164.c753559232@nixpkgs.nixlore.dev>
-In-Reply-To: <108164@nixpkgs.nixlore.dev>
-References: <108164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adblock: init at 0.4.0
+Date: Sun, 03 Jan 2021 02:51:13 +0000
+Message-ID: <108271.c753559818@nixpkgs.nixlore.dev>
+In-Reply-To: <108271@nixpkgs.nixlore.dev>
+References: <108271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108164#issuecomment-753559232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108271#issuecomment-753559818
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108164` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108271` [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- solanum
+- python37Packages.adblock
+- python38Packages.adblock
+- python39Packages.adblock
+
+Tested with #108272, seems to work fine.
