@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.forbiddenfruit: 0.1.3 -> 0.1.4
-Date: Sun, 03 Jan 2021 17:01:45 +0000
-Message-ID: <108332.patch.e9ee22872a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.fs: 2.4.11 -> 2.4.12
+Date: Sun, 03 Jan 2021 17:01:46 +0000
+Message-ID: <108332.patch.0baf396fc4ab@nixpkgs.nixlore.dev>
 In-Reply-To: <108332@nixpkgs.nixlore.dev>
 References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/e9ee22872a54a0c846c98fa6daf4b76e1da54196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332/commits/0baf396fc4abf05ab0fdb1971fef36b7c9836de1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/forbiddenfruit/default.nix | 4 ++--
+ pkgs/development/python-modules/fs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/forbiddenfruit/default.nix b/pkgs/development/python-modules/forbiddenfruit/default.nix
-index 1bb3b17e9df3..6ad99a12581e 100644
---- a/pkgs/development/python-modules/forbiddenfruit/default.nix
-+++ b/pkgs/development/python-modules/forbiddenfruit/default.nix
-@@ -5,12 +5,12 @@
- }:
+diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
+index 1f784a06e2ea..aa6831441d89 100644
+--- a/pkgs/development/python-modules/fs/default.nix
++++ b/pkgs/development/python-modules/fs/default.nix
+@@ -20,11 +20,11 @@
  
  buildPythonPackage rec {
--  version = "0.1.3";
-+  version = "0.1.4";
-   pname = "forbiddenfruit";
+   pname = "fs";
+-  version = "2.4.11";
++  version = "2.4.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1188a07cc24a9bd2c529dad06490b80a6fc88cde968af4d7861da81686b2cc8c";
-+    sha256 = "e3f7e66561a29ae129aac139a85d610dbf3dd896128187ed5454b6421f624253";
+-    sha256 = "cc99d476b500f993df8ef697b96dc70928ca2946a455c396a566efe021126767";
++    sha256 = "c10ba188b14d6213a1ca950efd004931abbfa64b294c80bbf1045753831bf42f";
    };
  
-   checkInputs = [ nose ];
+   buildInputs = [ glibcLocales ];
