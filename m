@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moto: 1.3.14 -> 1.3.16
-Date: Mon, 04 Jan 2021 18:15:48 +0000
-Message-ID: <107838.c754132289@nixpkgs.nixlore.dev>
-In-Reply-To: <107838@nixpkgs.nixlore.dev>
-References: <107838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: 3.8.6 -> 3.8.7.
+Date: Mon, 04 Jan 2021 19:48:56 +0000
+Message-ID: <107725.merged.1609789736@nixpkgs.nixlore.dev>
+In-Reply-To: <107725@nixpkgs.nixlore.dev>
+References: <107725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107838#issuecomment-754132289
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107725
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated this PR to re-enable the tests. Quite a few need to be disabled or ignored, but there are still many that run.
+Merged into staging as 507efdb11fcdbf59199b2fe4717d6799ff623a2a.
