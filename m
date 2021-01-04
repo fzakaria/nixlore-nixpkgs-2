@@ -1,15 +1,17 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
-Date: Mon, 04 Jan 2021 09:56:10 +0000
-Message-ID: <108093.c753877319@nixpkgs.nixlore.dev>
-In-Reply-To: <108093@nixpkgs.nixlore.dev>
-References: <108093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 4.2.0 -> 4.3.0
+Date: Mon, 04 Jan 2021 09:56:47 +0000
+Message-ID: <108377.r560902160@nixpkgs.nixlore.dev>
+In-Reply-To: <108377@nixpkgs.nixlore.dev>
+References: <108377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#issuecomment-753877319
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108377#pullrequestreview-560902160
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjlbach thx for push this into upstream, I've packaged it in my [private overlay together with vscode extension](https://github.com/lblasc/nixos-config/blob/master/pkgs/overlay/pkgs/misc/vscode-extensions/lua.nix) it was frustrated experience.. anyway your version is much more cleaner then mine.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
