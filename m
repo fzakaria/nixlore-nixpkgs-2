@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis: build with TLS support
-Date: Mon, 04 Jan 2021 12:24:46 +0000
-Message-ID: <107860.r560990833@nixpkgs.nixlore.dev>
-In-Reply-To: <107860@nixpkgs.nixlore.dev>
-References: <107860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
+Date: Mon, 04 Jan 2021 13:00:41 +0000
+Message-ID: <108032.c753961558@nixpkgs.nixlore.dev>
+In-Reply-To: <108032@nixpkgs.nixlore.dev>
+References: <108032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107860#pullrequestreview-560990833
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#issuecomment-753961558
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Doesn't this remove the ability to enable certain dependencies dynamically at runtime, which is (I assume) the whole point of systemd's use of `dlopen`?
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Also, all this grep magic seems hard to maintain. Wouldn't it be simpler to use a regular patch?
