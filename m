@@ -1,53 +1,56 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/46] pythonPackages.sentry-sdk: Disable tests
-Date: Mon, 04 Jan 2021 09:53:15 +0000
-Message-ID: <108378.patch.5a8b375db408@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/46] evdevremapkeys: Disable tests, remove name use
+Date: Mon, 04 Jan 2021 09:53:16 +0000
+Message-ID: <108378.patch.ffc02499d6c5@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/5a8b375db408d6f99543a2f0e41b325542f40687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/ffc02499d6c581d7f0fd4a802bfb7c353a47e7c4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sentry-sdk/default.nix      | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/tools/inputmethods/evdevremapkeys/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 9df9453b2b4d..5f640d44b1ca 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -42,12 +42,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/inputmethods/evdevremapkeys/default.nix b/pkgs/tools/inputmethods/evdevremapkeys/default.nix
+index 0dc6f6739257..d70bf80d1ce2 100644
+--- a/pkgs/tools/inputmethods/evdevremapkeys/default.nix
++++ b/pkgs/tools/inputmethods/evdevremapkeys/default.nix
+@@ -1,11 +1,8 @@
+ { stdenv, fetchFromGitHub, python3Packages }:
  
-   propagatedBuildInputs = [ urllib3 certifi ];
+-let
+-  pythonPackages = python3Packages;
+-
+-in pythonPackages.buildPythonPackage rec {
+-  name = "${pname}-0.1.0";
++python3Packages.buildPythonPackage rec {
+   pname = "evdevremapkeys";
++  version = "0.1.0";
  
--  meta = with stdenv.lib; {
--    homepage = "https://github.com/getsentry/sentry-python";
--    description = "New Python SDK for Sentry.io";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ gebner ];
--  };
+   src = fetchFromGitHub {
+     owner = "philipl";
+@@ -14,13 +11,18 @@ in pythonPackages.buildPythonPackage rec {
+     sha256 = "0c9slflakm5jqd8s1zpxm7gmrrk0335m040d7m70hnsak42jvs2f";
+   };
  
-   # The Sentry tests need access to `/etc/protocols` (the tests call
-   # `socket.getprotobyname('tcp')`, which reads from this file). Normally
-@@ -57,5 +51,17 @@ buildPythonPackage rec {
-     export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols
-     export LD_PRELOAD=${libredirect}/lib/libredirect.so
-   '';
-+
-   postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
-+
-+  # no tests
+-  propagatedBuildInputs = with pythonPackages; [ 
++  propagatedBuildInputs = with python3Packages; [
+     pyyaml
+     pyxdg
+     python-daemon
+     evdev
+   ];
+ 
++  # hase no tests
 +  doCheck = false;
-+  pythonImportsCheck = [ "sentry_sdk" ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/getsentry/sentry-python";
-+    description = "New Python SDK for Sentry.io";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ gebner ];
-+  };
- }
++  pythonImportsCheck = [ "evdevremapkeys" ];
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/philipl/evdevremapkeys";
+     description = "Daemon to remap events on linux input devices";
