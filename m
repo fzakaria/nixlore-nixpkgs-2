@@ -1,27 +1,22 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anbox: unstable-2019-11-15 -> unstable-2020-11-29
-Date: Mon, 04 Jan 2021 01:55:39 +0000
-Message-ID: <108351.rc551086573@nixpkgs.nixlore.dev>
-In-Reply-To: <108351.rc551074439@nixpkgs.nixlore.dev>
-References: <108351@nixpkgs.nixlore.dev> <108351.rc551074439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: 0.2.1 -> 0.2.2
+Date: Mon, 04 Jan 2021 01:59:08 +0000
+Message-ID: <108266.c753718895@nixpkgs.nixlore.dev>
+In-Reply-To: <108266@nixpkgs.nixlore.dev>
+References: <108266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108351#discussion_r551086573
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108266#issuecomment-753718895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
-> @@ -45,27 +49,42 @@ in
-> [...]
-> +    gtest
-> +    libbfd
-> +    libcap
-> +    libdwarf
->      libGL
-> +    lxc
-> +    mesa
-> +    pkgconfig
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Thanks for spotting this, amended. uwu
+Result of `nixpkgs-review pr 108266` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- idris2
