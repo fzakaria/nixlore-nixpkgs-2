@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 04 Jan 2021 22:19:34 +0000
-Message-ID: <108423.c754257616@nixpkgs.nixlore.dev>
-In-Reply-To: <108423@nixpkgs.nixlore.dev>
-References: <108423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Fix streamLayeredImage for symlinks
+Date: Mon, 04 Jan 2021 22:23:52 +0000
+Message-ID: <108416.r561390428@nixpkgs.nixlore.dev>
+In-Reply-To: <108416@nixpkgs.nixlore.dev>
+References: <108416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423#issuecomment-754257616
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108416#pullrequestreview-561390428
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-proper fix for python38 is found #108430. The commit was only reverted on staging-next, but staging will have python3.8.7
+Approved.
+
+It does look good to me, given the tests pass. And I appreciate the test case.
+
+Reviewed-by: utdemir <utdemir@users.noreply.github.com>
