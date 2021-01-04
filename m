@@ -1,36 +1,45 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] [nix-update-cpan] perlPackages.MooXHandlesVia: 0.001008 -> 0.001009
-Date: Mon, 04 Jan 2021 19:55:08 +0000
-Message-ID: <108423.patch.76efe2530364@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] [nix-update-cpan] perlPackages.MusicBrainzDiscID: 0.03 -> 0.06
+Date: Mon, 04 Jan 2021 19:55:09 +0000
+Message-ID: <108423.patch.102001b43c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/76efe253036420b87da8426d957ef8f7b024af2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/102001b43c5d52dcdb85b43c3d42bf671dcc12a3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9fd75e678ec2..b65dc905fc2b 100644
+index b65dc905fc2b..2983c884773f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13657,10 +13657,10 @@ let
- 
-   MooXHandlesVia = buildPerlPackage {
-     pname = "MooX-HandlesVia";
--    version = "0.001008";
-+    version = "0.001009";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MA/MATTP/MooX-HandlesVia-0.001008.tar.gz";
--      sha256 = "b0946f23b3537763b8a96b8a83afcdaa64fce4b45235e98064845729acccfe8c";
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/MooX-HandlesVia-0.001009.tar.gz";
-+      sha256 = "04kcyflg49rclxa1nm035c05jpyvhdacjyy1wklbgv4li3im6qvi";
+@@ -14609,16 +14609,16 @@ let
      };
-     buildInputs = [ MooXTypesMooseLike TestException TestFatal ];
-     propagatedBuildInputs = [ DataPerl Moo ];
+   };
+ 
+-  MusicBrainzDiscID = buildPerlModule {
++  MusicBrainzDiscID = buildPerlPackage {
+     pname = "MusicBrainz-DiscID";
+-    version = "0.03";
++    version = "0.06";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/N/NJ/NJH/MusicBrainz-DiscID-0.03.tar.gz";
+-      sha256 = "0fjph2q3yp0aa87gckv3391s47m13wbyylj7jb7vqx7hv0pzj0jh";
++      url = "mirror://cpan/authors/id/N/NJ/NJH/MusicBrainz-DiscID-0.06.tar.gz";
++      sha256 = "1azc91jnwa3gdmy9pc8mflakgvsvf69ywwlqllxmdzwpk386w2xs";
+     };
+     perlPreHook = stdenv.lib.optionalString stdenv.isi686 "export LD=$CC"; # fix undefined reference to `__stack_chk_fail_local'
+-    # Build.PL in this package uses which to find pkg-config -- make it use path instead
+-    patchPhase = ''sed -ie 's/`which pkg-config`/"pkg-config"/' Build.PL'';
++    # Makefile.PL in this package uses which to find pkg-config -- make it use path instead
++    patchPhase = ''sed -ie 's/`which pkg-config`/"pkg-config"/' Makefile.PL'';
+     doCheck = false; # The main test performs network access
+     nativeBuildInputs = [ pkgs.pkgconfig ];
+     propagatedBuildInputs = [ pkgs.libdiscid ];
