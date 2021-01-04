@@ -1,17 +1,25 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.10.1 -> 5.10.4
-Date: Mon, 04 Jan 2021 23:06:42 +0000
-Message-ID: <108239.c754276188@nixpkgs.nixlore.dev>
-In-Reply-To: <108239@nixpkgs.nixlore.dev>
-References: <108239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.flufl_i18n: 3.1.3 -> 3.1.4
+Date: Mon, 04 Jan 2021 23:19:16 +0000
+Message-ID: <108315.r561414905@nixpkgs.nixlore.dev>
+In-Reply-To: <108315@nixpkgs.nixlore.dev>
+References: <108315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108239#issuecomment-754276188
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108315#pullrequestreview-561414905
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR author cannot set the status to `needs_merger`. Please wait for an external review.
+Approved.
 
-If you are not the PR author and you are reading this, please review the [usage](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md) of this bot. You may be able to help. Please make an honest attempt to resolve all outstanding issues before setting to `needs_merger`.
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/108315
+
+10 packages built:
+mailman python37Packages.flufl_i18n python37Packages.mailman python37Packages.mailman-hyperkitty python38Packages.flufl_i18n python38Packages.mailman python38Packages.mailman-hyperkitty python39Packages.flufl_i18n python39Packages.mailman python39Packages.mailman-hyperkitty
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
