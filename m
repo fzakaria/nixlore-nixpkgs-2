@@ -1,65 +1,63 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/46] pythonPackages.pytest-snapshot: init at 0.4.2
-Date: Mon, 04 Jan 2021 09:53:05 +0000
-Message-ID: <108378.patch.74440de5ca9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/46] pythonPackages.graphql-relay: init at 3.0.0
+Date: Mon, 04 Jan 2021 09:53:06 +0000
+Message-ID: <108378.patch.27d9cca2be12@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/74440de5ca9fcf173f7133ab2bbb903ee4fd9177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/27d9cca2be12f011001206edf872f580c15256f5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-snapshot/default.nix               | 26 +++++++++++++++++++
+ .../python-modules/graphql-relay/default.nix  | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-snapshot/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/graphql-relay/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-snapshot/default.nix b/pkgs/development/python-modules/pytest-snapshot/default.nix
+diff --git a/pkgs/development/python-modules/graphql-relay/default.nix b/pkgs/development/python-modules/graphql-relay/default.nix
 new file mode 100644
-index 000000000000..42f399bb67f9
+index 000000000000..fa6a9ec60a73
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-snapshot/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchPypi, packaging, pytest, setuptools-scm }:
++++ b/pkgs/development/python-modules/graphql-relay/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, graphql-core, pytestCheckHook }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-snapshot";
-+  version = "0.4.2";
++  pname = "graphql-relay";
++  version = "3.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1p33fcplfykwf5mdwg25n8hjgzxpx8w1iprjnfzibpxclfrxmy5i";
++    sha256 = "0mjmpf4abrxfyln0ykxq4xa6lp7xwgqr8631qp011hv0nfl6jgxd";
 +  };
 +
-+  nativeBuildInputs = [ setuptools-scm ];
++  propagatedBuildInputs = [ graphql-core ];
 +
-+  propagatedBuildInputs = [ packaging pytest ];
++  checkInputs = [ pytestCheckHook ];
 +
-+  # pypi does not contain tests and GitHub archive is not supported because setuptools-scm can't detect the version
-+  doCheck = false;
-+  pythonImportsCheck = [ "pytest_snapshot" ];
++  pythonImportsCheck = [ "graphql_relay" ];
 +
 +  meta = with lib; {
-+    description = "A plugin to enable snapshot testing with pytest";
-+    homepage = "https://github.com/joseph-roitman/pytest-snapshot/";
++    description = "A library to help construct a graphql-py server supporting react-relay";
++    homepage = "https://github.com/graphql-python/graphql-relay-py/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ef32dfecf8f9..a6bc60168f17 100644
+index a6bc60168f17..691da3a66f2f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5946,6 +5946,8 @@ in {
+@@ -2673,6 +2673,8 @@ in {
  
-   pytest-services = callPackage ../development/python-modules/pytest-services { };
+   graphql-core = callPackage ../development/python-modules/graphql-core { };
  
-+  pytest-snapshot = callPackage ../development/python-modules/pytest-snapshot { };
++  graphql-relay = callPackage ../development/python-modules/graphql-relay { };
 +
-   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
+   graphql-server-core = callPackage ../development/python-modules/graphql-server-core { };
  
-   pytest-socket = callPackage ../development/python-modules/pytest-socket { };
+   graph-tool = callPackage ../development/python-modules/graph-tool/2.x.x.nix { inherit (pkgs) pkg-config; };
