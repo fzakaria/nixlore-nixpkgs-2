@@ -1,16 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: use gcc9 for x86_32
-Date: Mon, 04 Jan 2021 16:36:15 +0000
-Message-ID: <108401.c754079760@nixpkgs.nixlore.dev>
-In-Reply-To: <108401@nixpkgs.nixlore.dev>
-References: <108401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 2.1 -> 2.1.1
+Date: Mon, 04 Jan 2021 16:38:12 +0000
+Message-ID: <108393.c754080845@nixpkgs.nixlore.dev>
+In-Reply-To: <108393@nixpkgs.nixlore.dev>
+References: <108393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108401#issuecomment-754079760
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108393#issuecomment-754080845
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note nixos-combined does not have that many more failures
-https://hydra.nixos.org/eval/1639745?filter=i686-linux&compare=1637798&full= (comparison is with a week ago)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108393` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- visidata
