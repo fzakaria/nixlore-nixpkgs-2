@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] [nix-update-cpan] perlPackages.HTTPMessage: 6.25 -> 6.26
-Date: Mon, 04 Jan 2021 19:54:39 +0000
-Message-ID: <108423.patch.99138c47b0e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] [nix-update-cpan] perlPackages.IOAIO: 4.72 -> 4.73
+Date: Mon, 04 Jan 2021 19:54:40 +0000
+Message-ID: <108423.patch.3ccacfb6e063@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/99138c47b0e97de81217dcc3238cd96c96c8a67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/3ccacfb6e063c28a9d025495960bd08caf624f24
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e09ef44ac9e1..322a9fa54212 100644
+index 322a9fa54212..f3f4d1a64c96 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9762,10 +9762,10 @@ let
+@@ -10096,10 +10096,10 @@ let
  
-   HTTPMessage = buildPerlPackage {
-     pname = "HTTP-Message";
--    version = "6.25";
-+    version = "6.26";
+   IOAIO = buildPerlPackage {
+     pname = "IO-AIO";
+-    version = "4.72";
++    version = "4.73";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETHER/HTTP-Message-6.25.tar.gz";
--      sha256 = "21f46502e87d57f43b7a38f81916464b079f5d50fe529458391c0ad529e0075a";
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Message-6.26.tar.gz";
-+      sha256 = "1q952w7r1yj4s2v2cly5zzir7v45nj4h2fbad63bphvmvrcw7rkc";
+-      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/IO-AIO-4.72.tar.gz";
+-      sha256 = "17vfbqagpab8lsbf5nmp2frvxw7hvsyy2i87dpid8djzr615wnvf";
++      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/IO-AIO-4.73.tar.gz";
++      sha256 = "0nmcwj385zdk65z8b9ivsvbm1d7a3d5gfnhy7mkbgyi4h33lfnws";
      };
-     buildInputs = [ TryTiny ];
-     propagatedBuildInputs = [ EncodeLocale HTTPDate IOHTML LWPMediaTypes URI ];
+     buildInputs = [ CanaryStability ];
+     propagatedBuildInputs = [ commonsense ];
