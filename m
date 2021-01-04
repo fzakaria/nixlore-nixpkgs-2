@@ -1,32 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/46] pythonPackage.trezor_agent: Disable tests
-Date: Mon, 04 Jan 2021 09:52:50 +0000
-Message-ID: <108378.patch.07d506d27202@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/46] steamcontroller: Disable tests, cleanup
+Date: Mon, 04 Jan 2021 09:52:51 +0000
+Message-ID: <108378.patch.1abf8fae0118@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/07d506d27202bad2f50785bcad2670f0c23bf76e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/1abf8fae0118527087a828645c49606d4817e231
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trezor_agent/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/misc/drivers/steamcontroller/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
-index 82cb14b31cb1..fa9c11e95def 100644
---- a/pkgs/development/python-modules/trezor_agent/default.nix
-+++ b/pkgs/development/python-modules/trezor_agent/default.nix
-@@ -24,6 +24,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/misc/drivers/steamcontroller/default.nix b/pkgs/misc/drivers/steamcontroller/default.nix
+index ca5607b53072..4877886d500d 100644
+--- a/pkgs/misc/drivers/steamcontroller/default.nix
++++ b/pkgs/misc/drivers/steamcontroller/default.nix
+@@ -21,10 +21,12 @@ buildPythonApplication {
+   '';
  
-   propagatedBuildInputs = [ setuptools trezor libagent ecdsa ed25519 mnemonic keepkey semver wheel pinentry ];
+   buildInputs = [ libusb1 ];
+-  propagatedBuildInputs =
+-    [ psutil python3Packages.libusb1 ]
++  propagatedBuildInputs = [ psutil python3Packages.libusb1 ]
+     ++ lib.optionals GyroplotSupport [ pyqtgraph pyside ];
  
 +  doCheck = false;
-+  pythonImportsCheck = [ "libagent" ];
++  pythonImportsCheck = [ "steamcontroller" ];
 +
    meta = with stdenv.lib; {
-     description = "Using Trezor as hardware SSH agent";
-     homepage = "https://github.com/romanz/trezor-agent";
+     description = "A standalone Steam controller driver";
+     homepage    = "https://github.com/ynsta/steamcontroller";
