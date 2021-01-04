@@ -1,39 +1,36 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] [nix-update-cpan] perlPackages.SQLAbstractLimit: 0.141 -> 0.142
-Date: Mon, 04 Jan 2021 19:55:35 +0000
-Message-ID: <108423.patch.42d69352f02b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] [nix-update-cpan] perlPackages.SQLStatement: 1.412 -> 1.414
+Date: Mon, 04 Jan 2021 19:55:36 +0000
+Message-ID: <108423.patch.1131181f54fa@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/42d69352f02b17ef5b5f89f97491e661d251aa97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/1131181f54faf2a37814b868bd814d329ed5573e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 75f4b23590bf..2328e29455d1 100644
+index 2328e29455d1..15a577def645 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18283,12 +18283,12 @@ let
-     };
-   };
+@@ -18307,10 +18307,10 @@ let
  
--  SQLAbstractLimit = buildPerlModule {
-+  SQLAbstractLimit = buildPerlPackage {
-     pname = "SQL-Abstract-Limit";
--    version = "0.141";
-+    version = "0.142";
+   SQLStatement = buildPerlPackage {
+     pname = "SQL-Statement";
+-    version = "1.412";
++    version = "1.414";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DA/DAVEBAIRD/SQL-Abstract-Limit-0.141.tar.gz";
--      sha256 = "1qqh89kz065mkgyg5pjcgbf8qcpzfk8vf1lgkbwynknadmv87zqg";
-+      url = "mirror://cpan/authors/id/A/AS/ASB/SQL-Abstract-Limit-0.142.tar.gz";
-+      sha256 = "0y2q7mxngm9m2kvr6isvxra4frb1cjbiplp381p6hhifn7xfz8fl";
+-      url = "mirror://cpan/authors/id/R/RE/REHSACK/SQL-Statement-1.412.tar.gz";
+-      sha256 = "65c870883379c11b53f19ead10aaac241ccc86a90bbab77f6376fe750720e5c8";
++      url = "mirror://cpan/authors/id/R/RE/REHSACK/SQL-Statement-1.414.tar.gz";
++      sha256 = "0j8sg36wc3nwfb2gj3fv75f0iv7s7q7vl6b5l3fywdm1lv7vvs6x";
      };
-     propagatedBuildInputs = [ DBI SQLAbstract ];
-     buildInputs = [ TestDeep TestException ];
+     buildInputs = [ MathBaseConvert TestDeep TextSoundex ];
+     propagatedBuildInputs = [ Clone ModuleRuntime ParamsUtil ];
