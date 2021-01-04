@@ -1,18 +1,33 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginx: add VOD-related modules from Kaltura
-Date: Mon, 04 Jan 2021 17:04:57 +0000
-Message-ID: <108406.c754095735@nixpkgs.nixlore.dev>
-In-Reply-To: <108406@nixpkgs.nixlore.dev>
-References: <108406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nitime: 0.8.1 -> 0.9
+Date: Mon, 04 Jan 2021 17:05:23 +0000
+Message-ID: <108407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108406#issuecomment-754095735
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108407
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, even though there are some recent releases for two of the three modules, some bugfixes and performance improvements didn't make into a release yet. See:
+###### Motivation for this change
 
-- https://github.com/kaltura/nginx-secure-token-module/commit/e0f5fa410b0784d8783f8c0db74020540155cab9 (only in master)
-- https://github.com/kaltura/nginx-vod-module/commit/a5c6825c9ae595d81c143515d3c02e2202abaebe (only in master)
+Update nitime to 0.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108407
+base-commit: 611bf53476586eaf1526991059bf9f6434b125d8
