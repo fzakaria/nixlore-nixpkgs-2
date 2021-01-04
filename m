@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] [nix-update-cpan] perlPackages.IPCSysV: 2.08 -> 2.09
-Date: Mon, 04 Jan 2021 19:54:44 +0000
-Message-ID: <108423.patch.74718ed75930@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] [nix-update-cpan] perlPackages.JSONMaybeXS: 1.004002 -> 1.004003
+Date: Mon, 04 Jan 2021 19:54:45 +0000
+Message-ID: <108423.patch.8c7ed202905b@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/74718ed75930ca00403c95248a4ee44b83b4586e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/8c7ed202905bd8158d26b63d3f1034414621332c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3b6246be3ae3..2259abdba2ed 100644
+index 2259abdba2ed..b6cb3b4b58ea 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10480,10 +10480,10 @@ let
+@@ -10687,10 +10687,10 @@ let
  
-   IPCSysV = buildPerlPackage {
-     pname = "IPC-SysV";
--    version = "2.08";
-+    version = "2.09";
+   JSONMaybeXS = buildPerlPackage {
+     pname = "JSON-MaybeXS";
+-    version = "1.004002";
++    version = "1.004003";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MH/MHX/IPC-SysV-2.08.tar.gz";
--      sha256 = "1b89bf3a2564f578bd9cd17659ac53e064c28ef7dd80e3cb5efef4ba6126ea4f";
-+      url = "mirror://cpan/authors/id/M/MH/MHX/IPC-SysV-2.09.tar.gz";
-+      sha256 = "1g9ddlba4w2jpasn4sh5v1spag4x87rhfv7b0w8gsj6mfhf595qq";
+-      url = "mirror://cpan/authors/id/E/ET/ETHER/JSON-MaybeXS-1.004002.tar.gz";
+-      sha256 = "1dbpdlrk4pjwbn3wzawwsj57jqzdvi01h4kqpknwbl1n7gf2z3iv";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/JSON-MaybeXS-1.004003.tar.gz";
++      sha256 = "1grg8saa318bs4x2wqnww7y0nra7azrzg35bk5pgvkwxzwbkpvjv";
      };
      meta = {
-       description = "System V IPC constants and system calls";
+       description = "Use L<Cpanel::JSON::XS> with a fallback to L<JSON::XS> and L<JSON::PP>";
