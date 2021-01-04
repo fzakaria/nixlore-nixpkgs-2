@@ -1,10 +1,12 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools: Fix streamLayeredImage for symlinks
-Date: Mon, 04 Jan 2021 18:50:17 +0000
-Message-ID: <108416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools: Fix streamLayeredImage for symlinks
+Date: Mon, 04 Jan 2021 18:50:18 +0000
+Message-ID: <108416.patch.08b0d02944eb@nixpkgs.nixlore.dev>
+In-Reply-To: <108416@nixpkgs.nixlore.dev>
+References: <108416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108416/commits/08b0d02944eb94359726ac61af3c3ab84b53ee7d
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 When archiving `/nix/store/foo` and `foo` is itself a symlink, we must
 not traverse the symlink target, but archive the `foo` symlink itself
-
-I think this is sufficient to fix #107021 but I don't know a lot about the streaming mechanics here.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108416
-base-commit: 61b8a2c72011b5dd53f212cc9edcc2078ba28bde
+ pkgs/build-support/docker/stream_layered_image.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
+index cbae0f723f92..e35bd0b0e8c0 100644
+--- a/pkgs/build-support/docker/stream_layered_image.py
++++ b/pkgs/build-support/docker/stream_layered_image.py
+@@ -83,7 +83,11 @@ def archive_paths_to(obj, paths, mtime):
+ 
+         for path in paths:
+             path = pathlib.Path(path)
+-            files = itertools.chain([path], path.rglob("*"))
++            if path.is_symlink():
++                files = [path]
++            else:
++                files = itertools.chain([path], path.rglob("*"))
++
+             for filename in sorted(files):
+                 ti = append_root(tar.gettarinfo(filename))
+ 
