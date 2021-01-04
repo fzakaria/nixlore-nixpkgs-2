@@ -1,24 +1,33 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-nuke: init at 2.14.0
-Date: Mon, 04 Jan 2021 19:38:42 +0000
-Message-ID: <108420.rc551525812@nixpkgs.nixlore.dev>
-In-Reply-To: <108420.patch.2bb0558d0af2@nixpkgs.nixlore.dev>
-References: <108420@nixpkgs.nixlore.dev> <108420.patch.2bb0558d0af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-manjaro: 1.6 -> 1.8
+Date: Mon, 04 Jan 2021 19:38:44 +0000
+Message-ID: <108421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108420#discussion_r551525812
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108421
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -967,6 +967,8 @@ in
->  
->    aws-google-auth = python3Packages.callPackage ../tools/admin/aws-google-auth { };
->  
-> +  aws-nuke= python3Packages.callPackage ../tools/admin/aws-nuke { };
+###### Motivation for this change
 
-```suggestion
-  aws-nuke = python3Packages.callPackage ../tools/admin/aws-nuke { };
-```
+Update to version [1.8](https://github.com/darkomarko42/Marwaita-manjaro/releases/tag/1.8)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108421
+base-commit: f284b44089bfd83bdba704789cb4ac457c374831
