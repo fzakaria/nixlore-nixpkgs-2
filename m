@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] [nix-update-cpan] perlPackages.JSONMaybeXS: 1.004002 -> 1.004003
-Date: Mon, 04 Jan 2021 19:54:45 +0000
-Message-ID: <108423.patch.8c7ed202905b@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] [nix-update-cpan] perlPackages.JSONValidator: 4.02 -> 4.10
+Date: Mon, 04 Jan 2021 19:54:46 +0000
+Message-ID: <108423.patch.525cfe7eb920@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/8c7ed202905bd8158d26b63d3f1034414621332c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/525cfe7eb92024c76b0d184242f29bb19199aa6e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2259abdba2ed..b6cb3b4b58ea 100644
+index b6cb3b4b58ea..5612f099fb2b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10687,10 +10687,10 @@ let
+@@ -10740,10 +10740,10 @@ let
  
-   JSONMaybeXS = buildPerlPackage {
-     pname = "JSON-MaybeXS";
--    version = "1.004002";
-+    version = "1.004003";
+   JSONValidator = buildPerlPackage {
+     pname = "JSON-Validator";
+-    version = "4.02";
++    version = "4.10";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETHER/JSON-MaybeXS-1.004002.tar.gz";
--      sha256 = "1dbpdlrk4pjwbn3wzawwsj57jqzdvi01h4kqpknwbl1n7gf2z3iv";
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/JSON-MaybeXS-1.004003.tar.gz";
-+      sha256 = "1grg8saa318bs4x2wqnww7y0nra7azrzg35bk5pgvkwxzwbkpvjv";
+-      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.02.tar.gz";
+-      sha256 = "0ix6k7b7sawbfqsjfj2w9symfr6d7jvpjqc6c6ag8b5my8k932sy";
++      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.10.tar.gz";
++      sha256 = "15hgjldd85ada8anz5fdrlnixvwqahnvv3hprcvr9jgj3gvx0lww";
      };
-     meta = {
-       description = "Use L<Cpanel::JSON::XS> with a fallback to L<JSON::XS> and L<JSON::PP>";
+     buildInputs = [ TestDeep ];
+     propagatedBuildInputs = [ DataValidateDomain DataValidateIP Mojolicious NetIDNEncode YAMLLibYAML ];
