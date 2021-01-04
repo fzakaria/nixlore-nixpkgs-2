@@ -1,13 +1,13 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-nuke: init at 2.14.0
-Date: Mon, 04 Jan 2021 19:41:47 +0000
-Message-ID: <108420.rc551527213@nixpkgs.nixlore.dev>
-In-Reply-To: <108420.patch.2bb0558d0af2@nixpkgs.nixlore.dev>
-References: <108420@nixpkgs.nixlore.dev> <108420.patch.2bb0558d0af2@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jan 2021 19:42:41 +0000
+Message-ID: <108420.rc551527637@nixpkgs.nixlore.dev>
+In-Reply-To: <108420.rc551527213@nixpkgs.nixlore.dev>
+References: <108420@nixpkgs.nixlore.dev> <108420.rc551527213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108420#discussion_r551527213
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108420#discussion_r551527637
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  aws-nuke = python3Packages.callPackage ../tools/admin/aws-nuke { };
 
-Should be the regular `callPackage`, no?
+Hah. My copy-paste is leaking!
