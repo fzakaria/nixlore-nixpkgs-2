@@ -1,72 +1,67 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] lomiri.geonames: init at unstable 2019-02-14
-Date: Mon, 04 Jan 2021 02:49:26 +0000
-Message-ID: <108366.patch.793d78a5e50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] lomiri.dbus-test-runner: init at unstable 2019-01-09
+Date: Mon, 04 Jan 2021 02:49:27 +0000
+Message-ID: <108366.patch.2fc11a4ac05f@nixpkgs.nixlore.dev>
 In-Reply-To: <108366@nixpkgs.nixlore.dev>
 References: <108366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/793d78a5e50eb05cbd70d7224862762bc0ac16bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/2fc11a4ac05f5fc0a5beff8e5556d5f6dff89f07
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix          |  1 +
- pkgs/desktops/lomiri/geonames/default.nix | 35 +++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/geonames/default.nix
+ .../lomiri/dbus-test-runner/default.nix       | 30 +++++++++++++++++++
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/dbus-test-runner/default.nix
 
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index cf1c014b1848..da97dbdf0b79 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -6,5 +6,6 @@ let
-     cmake-extras = callPackage ./cmake-extras { };
-     libqtdbustest = callPackage ./libqtdbustest { };
-     unity-api = callPackage ./unity-api { };
-+    geonames = callPackage ./geonames { };
-   };
- in makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/geonames/default.nix b/pkgs/desktops/lomiri/geonames/default.nix
+diff --git a/pkgs/desktops/lomiri/dbus-test-runner/default.nix b/pkgs/desktops/lomiri/dbus-test-runner/default.nix
 new file mode 100644
-index 000000000000..156114194cdc
+index 000000000000..687a2cef6a72
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/geonames/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchbzr
-+, gnome2, autoreconfHook, pkg-config
-+, glib
++++ b/pkgs/desktops/lomiri/dbus-test-runner/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub
++, autoreconfHook, gnome3, intltool, pkg-config, bustle
++, glib, dbus-glib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "geonames-unstable";
-+  version = "2019-02-14";
++  pname = "dbus-test-runner-unstable";
++  version = "2019-01-09";
 +
-+  # https://github.com/ubports/geonames is LFS-enabled, can't fetch
-+  src = fetchbzr {
-+    url = "lp:geonames";
-+    rev = "29";
-+    sha256 = "05jn4bbqma5q2zkxpdgk6jmvdxmjd5p6n58c5gmm244gd3aasznc";
++  src = fetchFromGitHub {
++    owner = "ubports";
++    repo = "dbus-test-runner";
++    rev = "86d63d119566974bd841cacd3202599b3b1a845d";
++    sha256 = "08696ab8ldi22s9ch030sdyzp3m8llszcvhm6span41h782708lm";
 +  };
 +
++  # TODO better fix?
 +  postPatch = ''
-+    mkdir m4
-+    gtkdocize --copy
++    for Werrorfile in {src,libdbustest,tests}/Makefile.am; do
++      substituteInPlace $Werrorfile \
++        --replace "-Werror" ""
++    done
 +  '';
 +
 +  enableParallelBuilding = true;
 +
-+  nativeBuildInputs = [ gnome2.gtk-doc autoreconfHook pkg-config ];
++  nativeBuildInputs = [ autoreconfHook gnome3.gnome-common intltool pkg-config bustle ];
 +
-+  buildInputs = [ glib ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Parse and query the geonames database dump";
-+    homepage = "https://github.com/ubports/geonames";
-+    license = with licenses; [ gpl3Only cc-by-30 ];
-+    maintainers = with maintainers; [ OPNA2608 ];
-+    platforms = platforms.linux;
-+  };
++  buildInputs = [ glib dbus-glib ];
 +}
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index da97dbdf0b79..c826cbefadd3 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -7,5 +7,6 @@ let
+     libqtdbustest = callPackage ./libqtdbustest { };
+     unity-api = callPackage ./unity-api { };
+     geonames = callPackage ./geonames { };
++    dbus-test-runner = callPackage ./dbus-test-runner{ };
+   };
+ in makeScope libsForQt5.newScope packages
