@@ -1,36 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imv: 4.1.0 -> 4.2.0
-Date: Mon, 04 Jan 2021 15:18:26 +0000
-Message-ID: <108309.rc551379120@nixpkgs.nixlore.dev>
-In-Reply-To: <108309.rc551352308@nixpkgs.nixlore.dev>
-References: <108309@nixpkgs.nixlore.dev> <108309.rc551352308@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_kakounePlugins:_use_vim=E2=80=99s_update.py_scr?= =?utf-8?q?ipt_to_generate_plugins?=
+Date: Mon, 04 Jan 2021 15:18:47 +0000
+Message-ID: <108363.c754036028@nixpkgs.nixlore.dev>
+In-Reply-To: <108363@nixpkgs.nixlore.dev>
+References: <108363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108309#discussion_r551379120
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108363#issuecomment-754036028
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
-> @@ -1,61 +1,116 @@
-> [...]
-> +, libxkbcommon
->  , libGLU
-> -, libheif
-> +, wayland
-> +, withFreeimage ? true
-> +, freeimage
-> +, withLibtiff ? true
-> +, libtiff
+A few high-level thoughts:
 
-That's not necessary since `nix` is evaluated lazily. The resulting derivation won't reference `libsomething` and if you absolutely want to you can do the following without an evaluation error:
+I'm not fond of importing the vim script and monkey-patching it.  As much as I am normally opposed to copying code, this introduces a hidden dependency, and a surprising one.  If a Vim maintainer changes something trivial about that script, they would break Kakoune's plugins, which is "surprising" a la "principle of least surprise".  Copying it might be better.  Moving shared functionality into something intended to be a library, if there is one for python routines, would be a non-fragile way of deduplicating the functionality.
 
-```nix
-imv.override {
-  withFreeimage = false;
-  freeimage = null;
-}
-```
+Boiling down to a repo list is nice, but it seems like every plugin would need to update `overrides.nix` anyway, at least for the license and probably for more meta.  That makes adding plugins a bit more confusing, and smells like "shotgun surgery".
 
-Shouldn't be necessary though. This approach saves a lot of asserts in our case and makes the code simpler and easier to read and I don't know of any disadvantages, since if `withSomething` is false, `libsomething` will never be evaluated.
+Last, the default `installPhase` doesn't copy files to the kakoune autoload directory, so the plugins will not get loaded, unless they do so in `overrides.nix`.
