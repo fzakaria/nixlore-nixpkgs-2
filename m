@@ -1,25 +1,24 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: init at 2.0.0
-Date: Mon, 04 Jan 2021 09:34:57 +0000
-Message-ID: <108372.r560887685@nixpkgs.nixlore.dev>
-In-Reply-To: <108372@nixpkgs.nixlore.dev>
-References: <108372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zdoom: refactor
+Date: Mon, 04 Jan 2021 09:40:13 +0000
+Message-ID: <108299.rc551207144@nixpkgs.nixlore.dev>
+In-Reply-To: <108299.rc551178238@nixpkgs.nixlore.dev>
+References: <108299@nixpkgs.nixlore.dev> <108299.rc551178238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108372#pullrequestreview-560887685
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299#discussion_r551207144
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/zdoom/zdbsp.nix b/pkgs/games/zdoom/zdbsp.nix
+> @@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+>      description = "ZDoom's internal node builder for DOOM maps";
+>      homepage = "https://zdoom.org/wiki/ZDBSP";
+>      license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ertes];
+> -    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ ertes ];
 
-- [x] builds on NixOS unstable
-```
-1 package built:
-gdu
-```
-- [x] binary works
-- [x] license correct
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+https://byorgey.wordpress.com/2018/05/21/ertugrul-soylemez-1985-2018/
