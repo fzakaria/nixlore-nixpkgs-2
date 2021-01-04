@@ -1,18 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] dovecot: 2.3.11.3 -> 2.3.13
-Date: Mon, 04 Jan 2021 16:41:50 +0000
-Message-ID: <108405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dovecot: 2.3.11.3 -> 2.3.13
+Date: Mon, 04 Jan 2021 16:41:51 +0000
+Message-ID: <108405.patch.1925a37b88b8@nixpkgs.nixlore.dev>
+In-Reply-To: <108405@nixpkgs.nixlore.dev>
+References: <108405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108405/commits/1925a37b88b82c6a550f22eede60a0ce800af38b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Backport of #108404
 
 This fixes CVE_2020-24386, CVE-2020-25725 and a bunch of regular bugs
 [1].
@@ -27,16 +25,30 @@ This fixes CVE_2020-24386, CVE-2020-25725 and a bunch of regular bugs
 
 [1] https://raw.githubusercontent.com/dovecot/core/2.3.13/NEWS
 
-
-
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-
+(cherry picked from commit 58c7d3ff17a6e39110702acd69b81f12fab4c029)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108405
-base-commit: c5c6009fb436efe5732e07cd0e5692f495321752
+ pkgs/servers/mail/dovecot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index a12c86cd3f0f..70184729f76e 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dovecot";
+-  version = "2.3.11.3";
++  version = "2.3.13";
+ 
+   nativeBuildInputs = [ perl pkgconfig ];
+   buildInputs =
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dovecot.org/releases/2.3/${pname}-${version}.tar.gz";
+-    sha256 = "1p5gp8jbavcsaara5mfn5cbrnlxssajnchczbgmmfzr7228fmnfk";
++    sha256 = "1i7ijss79a23v7b6lycfzaa8r5rh01k0h0b9h0j4a6n11sw7by53";
+   };
+ 
+   enableParallelBuilding = true;
