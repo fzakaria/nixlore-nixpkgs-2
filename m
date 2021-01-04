@@ -1,26 +1,15 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vassal: 3.3.2 -> 3.14.12
-Date: Mon, 04 Jan 2021 07:35:44 +0000
-Message-ID: <107897.rc551154723@nixpkgs.nixlore.dev>
-In-Reply-To: <107897.rc550704841@nixpkgs.nixlore.dev>
-References: <107897@nixpkgs.nixlore.dev> <107897.rc550704841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.csv: use Dune 2
+Date: Mon, 04 Jan 2021 08:03:02 +0000
+Message-ID: <107819.merged.1609747382@nixpkgs.nixlore.dev>
+In-Reply-To: <107819@nixpkgs.nixlore.dev>
+References: <107819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107897#discussion_r551154723
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107819
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/vassal/default.nix b/pkgs/games/vassal/default.nix
-> @@ -1,19 +1,21 @@
-> -{ stdenv, fetchurl, jre, makeWrapper }:
-> +{ stdenv, fetchzip, jre, makeWrapper }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "VASSAL-3.3.2";
-> +  pname = "VASSAL";
-> +  version = "3.4.12";
-> +  name = "${pname}-${version}";
-
-I didn't know that. Updated
+Merged into master as b8087628db04568027cba857cdecaa8599592902.
