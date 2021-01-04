@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] [nix-update-cpan] perlPackages.PkgConfig: 0.24026 -> 0.25026
-Date: Mon, 04 Jan 2021 19:55:25 +0000
-Message-ID: <108423.patch.b13e39825e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] [nix-update-cpan] perlPackages.Plack: 1.0047 -> 1.0048
+Date: Mon, 04 Jan 2021 19:55:26 +0000
+Message-ID: <108423.patch.770cbe859fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/b13e39825e1e39522e83d77c89bd34a271a17187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/770cbe859fbc148ac690946250ff230143f5ee08
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 70371cf1aaf2..7845d48333b8 100644
+index 7845d48333b8..ae76d59d75a2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16544,10 +16544,10 @@ let
+@@ -16558,10 +16558,10 @@ let
  
-   PkgConfig = buildPerlPackage {
-     pname = "PkgConfig";
--    version = "0.24026";
-+    version = "0.25026";
+   Plack = buildPerlPackage {
+     pname = "Plack";
+-    version = "1.0047";
++    version = "1.0048";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PL/PLICEASE/PkgConfig-0.24026.tar.gz";
--      sha256 = "345d44562802ddf3da70faf817e2d1884808166d00480fcce6d7b92005d91aee";
-+      url = "mirror://cpan/authors/id/P/PL/PLICEASE/PkgConfig-0.25026.tar.gz";
-+      sha256 = "1862hzlkibqsgynrnwg43acycp4rlsv19gsybjwq39nnqb9mxfjd";
+-      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-1.0047.tar.gz";
+-      sha256 = "322c93f5acc0a0f0e11fd4a76188f978bdc14338a9f1df3ae535227017046561";
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-1.0048.tar.gz";
++      sha256 = "19j2wnzsl0wl31ww4c2p1pahidwsr9hnylm2as8qadxl35gg5x9h";
      };
-     meta = {
-       description = "Pure-Perl Core-Only replacement for pkg-config";
+     buildInputs = [ AuthenSimplePasswd CGIEmulatePSGI FileShareDirInstall HTTPRequestAsCGI HTTPServerSimplePSGI IOHandleUtil LWP LWPProtocolhttp10 LogDispatchArray MIMETypes TestMockTimeHiRes TestRequires TestSharedFork TestTCP ];
+     propagatedBuildInputs = [ ApacheLogFormatCompiler CookieBaker DevelStackTraceAsHTML FileShareDir FilesysNotifySimple HTTPEntityParser HTTPHeadersFast HTTPMessage TryTiny ];
