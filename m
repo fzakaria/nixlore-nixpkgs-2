@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] [nix-update-cpan] perlPackages.DistZilla: 6.015 -> 6.017
-Date: Mon, 04 Jan 2021 19:54:16 +0000
-Message-ID: <108423.patch.e60cdaa9d84b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] [nix-update-cpan] perlPackages.EmailOutlookMessage: 0.919 -> 0.920
+Date: Mon, 04 Jan 2021 19:54:17 +0000
+Message-ID: <108423.patch.2f1aad1a1838@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/e60cdaa9d84b14218d29635fc963b2d57e2d5e37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/2f1aad1a18386b4a46468f23b3922b62f6b978ac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e7e69347bdbc..4a72b1630ab9 100644
+index 4a72b1630ab9..86b72d1f4444 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6373,10 +6373,10 @@ let
+@@ -6919,10 +6919,10 @@ let
  
-   DistZilla = buildPerlPackage {
-     pname = "Dist-Zilla";
--    version = "6.015";
-+    version = "6.017";
+   EmailOutlookMessage = buildPerlModule {
+     pname = "Email-Outlook-Message";
+-    version = "0.919";
++    version = "0.920";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Dist-Zilla-6.015.tar.gz";
--      sha256 = "06w9mdk46y4n2dshkx6laphkqk08wfw6bqpsa5q2yb4lky0yb212";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Dist-Zilla-6.017.tar.gz";
-+      sha256 = "1vkg5cyazhy2kdffwlcr2k52awlyfzxgr0vggs9mx2xc6g7313aw";
+-      url = "mirror://cpan/authors/id/M/MV/MVZ/Email-Outlook-Message-0.919.tar.gz";
+-      sha256 = "0fb1gymqa8nlj540dmbb1rhs2b0ln3y9ippbgj0miswcw92iaayb";
++      url = "mirror://cpan/authors/id/M/MV/MVZ/Email-Outlook-Message-0.920.tar.gz";
++      sha256 = "1063wpdf90k1f6vcqvs92cwm93zvmh3l09pfnrrsp6vqkyah48lj";
      };
-     buildInputs = [ CPANMetaCheck TestDeep TestFailWarnings TestFatal TestFileShareDir ];
-     propagatedBuildInputs = [ AppCmd CPANUploader ConfigMVPReaderINI DateTime FileCopyRecursive FileFindRule FileShareDirInstall Filepushd LogDispatchouli MooseXLazyRequire MooseXSetOnce MooseXTypesPerl PathTiny PerlPrereqScanner SoftwareLicense TermEncoding TermUI YAMLTiny ];
+     propagatedBuildInputs = [ EmailMIME EmailSender IOAll IOString OLEStorage_Lite ];
+     preCheck = "rm t/internals.t t/plain_jpeg_attached.t"; # these tests expect EmailMIME version 1.946 and fail with 1.949 (the output difference in benign)
