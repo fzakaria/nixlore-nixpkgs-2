@@ -1,39 +1,36 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] [nix-update-cpan] perlPackages.NumberFraction: 2.01 -> 3.0.3
-Date: Mon, 04 Jan 2021 19:55:14 +0000
-Message-ID: <108423.patch.c5b0de9c6ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] [nix-update-cpan] perlPackages.OggVorbisHeaderPurePerl: 1.04 -> 1.05
+Date: Mon, 04 Jan 2021 19:55:15 +0000
+Message-ID: <108423.patch.c5f070326430@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/c5b0de9c6ba388783a70464487f3bdd62f6dbe96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/c5f0703264305a55d7455e50a373e4cf47941fdb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 72cb7cde6c78..a3c84fc87856 100644
+index a3c84fc87856..12764fbee224 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15548,12 +15548,12 @@ let
+@@ -15644,10 +15644,10 @@ let
  
-   NumberFraction = buildPerlModule {
-     pname = "Number-Fraction";
--    version = "2.01";
-+    version = "3.0.3";
+   OggVorbisHeaderPurePerl = buildPerlPackage {
+     pname = "Ogg-Vorbis-Header-PurePerl";
+-    version = "1.04";
++    version = "1.05";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Number-Fraction-2.01.tar.gz";
--      sha256 = "1ysv5md4dmz95zc0gy8ivb21nhqxyv8vrc5lr2sgshsjrdqsi185";
-+      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Number-Fraction-v3.0.3.tar.gz";
-+      sha256 = "1vqhd6ngrxhfykf4qz358divjhcnp9v688fp3zi6n5757x1sl01v";
+-      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Ogg-Vorbis-Header-PurePerl-1.04.tar.gz";
+-      sha256 = "04xcjbpkp6mc57f1626871xy3aqnmp8nr21hfsazih8mzklld5sg";
++      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Ogg-Vorbis-Header-PurePerl-1.05.tar.gz";
++      sha256 = "0gm5zl1zdi7wra64qz5mm93rkhypwvmaccvcn2k24w9dyh43h7aj";
      };
--    propagatedBuildInputs = [ Moose ];
-+    propagatedBuildInputs = [ Moo MooXTypesMooseLike ];
-     meta = {
-       description = "Perl extension to model fractions";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+ 
+     # The testing mechanism is erorrneous upstream. See http://matrix.cpantesters.org/?dist=Ogg-Vorbis-Header-PurePerl+1.0
