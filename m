@@ -1,31 +1,30 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/34] lomiri.cmake-extras: Fix typo
-Date: Mon, 04 Jan 2021 02:49:48 +0000
-Message-ID: <108366.patch.34aee76c4cce@nixpkgs.nixlore.dev>
-In-Reply-To: <108366@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-modules: Updated definitions of CRAN and Bioc packages.
+Date: Mon, 04 Jan 2021 02:56:27 +0000
+Message-ID: <108268.c753731272@nixpkgs.nixlore.dev>
+In-Reply-To: <108268@nixpkgs.nixlore.dev>
+References: <108268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/34aee76c4cce05b7943c33d34799dcaf594d9ea6
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108268#issuecomment-753731272
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/cmake-extras/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/desktops/lomiri/cmake-extras/default.nix b/pkgs/desktops/lomiri/cmake-extras/default.nix
-index 5c9df0584fca..c8bb52061402 100644
---- a/pkgs/desktops/lomiri/cmake-extras/default.nix
-+++ b/pkgs/desktops/lomiri/cmake-extras/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     description = "A collection of add-ons for the CMake build tool";
-     homepage = "https://gitlab.com/ubports/core/cmake-extras";
-     license = licenses.gpl3Only;
--    maintainers = with maintianers; [ OPNA2608 ];
-+    maintainers = with maintainers; [ OPNA2608 ];
-     platforms = platforms.linux;
-   };
- }
+Result of `nixpkgs-review pr 108268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- rstudioWrapper: log was empty
+
+5 packages built:
+
+- python37Packages.rpy2
+- python38Packages.rpy2
+- rWrapper
+- sage
+- sageWithDoc
