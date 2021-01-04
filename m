@@ -1,65 +1,110 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/46] pythonPackages.noiseprotocol: Init at 1.2.2
-Date: Mon, 04 Jan 2021 09:52:44 +0000
-Message-ID: <108378.patch.95aed5517d43@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/46] pythonPackages.rpy2: 3.3.6 -> 3.4.1, cleanup, fix build on darwin
+Date: Mon, 04 Jan 2021 09:52:45 +0000
+Message-ID: <108378.patch.4a184896fc9e@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/95aed5517d43dc4aa2899d4b39cbc4212cfbfd64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/4a184896fc9ebce5c4dcec66fc144fe0d9c2ceaf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/noiseprotocol/default.nix  | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/noiseprotocol/default.nix
+ .../python-modules/rpy2/default.nix           | 41 +++++++++----------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/noiseprotocol/default.nix b/pkgs/development/python-modules/noiseprotocol/default.nix
-new file mode 100644
-index 000000000000..76ed1b1fc2a0
---- /dev/null
-+++ b/pkgs/development/python-modules/noiseprotocol/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, cryptography, pytestCheckHook }:
-+
-+buildPythonPackage rec {
-+  pname = "noiseprotocol";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "plizonczyk";
-+    repo = "noiseprotocol";
-+    rev = "v${version}";
-+    sha256 = "1mk0rqpjifdv3v1cjwkdnjbrfmzzjm9f3qqs1r8vii4j2wvhm6am";
-+  };
-+
-+  propagatedBuildInputs = [ cryptography ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "noise" ];
-+
-+  meta = with lib; {
-+    description = "Noise Protocol Framework";
-+    homepage = "https://github.com/plizonczyk/noiseprotocol/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c31831e3736f..0a0306ef8b03 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4247,6 +4247,8 @@ in {
+diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
+index 055341dfd1d3..0b042288fb75 100644
+--- a/pkgs/development/python-modules/rpy2/default.nix
++++ b/pkgs/development/python-modules/rpy2/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , python
+ , buildPythonPackage
+ , fetchpatch
+@@ -20,30 +21,37 @@
+ , cffi
+ , tzlocal
+ , simplegeneric
+-, pytest
++, pytestCheckHook
+ , extraRPackages ? []
+ }:
  
-   noise = callPackage ../development/python-modules/noise { };
+ buildPythonPackage rec {
+-    version = "3.3.6";
++    version = "3.4.1";
+     pname = "rpy2";
  
-+  noiseprotocol = callPackage ../development/python-modules/noiseprotocol { };
+     disabled = isPyPy;
+     src = fetchPypi {
+       inherit version pname;
+-      sha256 = "0xvfkxvh01r5ibd5mpisp8bz385hgpn27b988y8v65z7hqr3y1nf";
++      sha256 = "1qnjjlgh6i31z45jykwd29n1336gq678fn9zw7gh0rv5d6sn0hv4";
+     };
+ 
++    patches = [
++      # R_LIBS_SITE is used by the nix r package to point to the installed R libraries.
++      # This patch sets R_LIBS_SITE when rpy2 is imported.
++      ./rpy2-3.x-r-libs-site.patch
++    ];
 +
-   nose2 = callPackage ../development/python-modules/nose2 { };
++    postPatch = ''
++      substituteInPlace 'rpy2/rinterface_lib/embedded.py' --replace '@NIX_R_LIBS_SITE@' "$R_LIBS_SITE"
++      substituteInPlace 'requirements.txt' --replace 'pytest' ""
++    '';
++
+     buildInputs = [
+-      R
+       pcre
+       lzma
+       bzip2
+       zlib
+       icu
+-
+-      # is in the upstream `requires` although it shouldn't be -- this is easier than patching it away
+-      pytest
+     ] ++ (with rPackages; [
+       # packages expected by the test framework
+       ggplot2
+@@ -58,23 +66,10 @@ buildPythonPackage rec {
+       tidyr
+     ]) ++ extraRPackages ++ rWrapper.recommendedPackages;
  
-   nose = callPackage ../development/python-modules/nose { };
+-    checkPhase = ''
+-      pytest
+-    '';
+-
+     nativeBuildInputs = [
+       R # needed at setup time to detect R_HOME (alternatively set R_HOME explicitly)
+     ];
+ 
+-    patches = [
+-      # R_LIBS_SITE is used by the nix r package to point to the installed R libraries.
+-      # This patch sets R_LIBS_SITE when rpy2 is imported.
+-      ./rpy2-3.x-r-libs-site.patch
+-    ];
+-    postPatch = ''
+-      substituteInPlace 'rpy2/rinterface_lib/embedded.py' --replace '@NIX_R_LIBS_SITE@' "$R_LIBS_SITE"
+-    '';
+-
+     propagatedBuildInputs = [
+       ipython
+       jinja2
+@@ -86,8 +81,10 @@ buildPythonPackage rec {
+       simplegeneric
+     ];
+ 
++    doCheck = !stdenv.isDarwin;
++
+     checkInputs = [
+-      pytest
++      pytestCheckHook
+     ];
+ 
+     meta = {
