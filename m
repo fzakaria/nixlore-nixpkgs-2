@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] [nix-update-cpan] perlPackages.GD: 2.72 -> 2.73
-Date: Mon, 04 Jan 2021 19:54:29 +0000
-Message-ID: <108423.patch.9bdbebae61ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] [nix-update-cpan] perlPackages.GitAutofixup: 0.002007 -> 0.003001
+Date: Mon, 04 Jan 2021 19:54:30 +0000
+Message-ID: <108423.patch.8de23f11338f@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/9bdbebae61ced64585e3ef2ba42860c099bd5c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/8de23f11338fd348808aac7be8f04537757e4b06
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 66907d06e284..78b98a1bf1f5 100644
+index 78b98a1bf1f5..180c4b59a531 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8480,10 +8480,10 @@ let
+@@ -8626,10 +8626,10 @@ let
  
-   GD = buildPerlPackage {
-     pname = "GD";
--    version = "2.72";
-+    version = "2.73";
+   GitAutofixup = buildPerlPackage rec {
+     pname = "App-Git-Autofixup";
+-    version = "0.002007";
++    version = "0.003001";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RU/RURBAN/GD-2.72.tar.gz";
--      sha256 = "014ik1rng6cnjfgdarkyy5m6wl4pdzc2b445m27krfn3zh9hgl31";
-+      url = "mirror://cpan/authors/id/R/RU/RURBAN/GD-2.73.tar.gz";
-+      sha256 = "0arjpa8id6k5yjxfq0j2hsinhhjzjch5lwk6gscf48l54drrw729";
+-      url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.002007.tar.gz";
+-      sha256 = "1ydy15pibva0qr5vrv5mqyzw3zlc3wbszzv7932vh7m88vv6gfr6";
++      url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.003001.tar.gz";
++      sha256 = "1q7im0zj238k5agwi7d1mz26a8r0wrxwfwp1l8n5k777gx3b5xhp";
      };
- 
-     buildInputs = [ pkgs.gd pkgs.libjpeg pkgs.zlib pkgs.freetype pkgs.libpng pkgs.fontconfig pkgs.xorg.libXpm ExtUtilsPkgConfig TestFork ];
+     meta = {
+       maintainers = [ maintainers.DamienCassou ];
