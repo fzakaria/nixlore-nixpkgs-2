@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellSrc2Nix: Use wrapped cabal2nix
-Date: Mon, 04 Jan 2021 02:42:00 +0000
-Message-ID: <108248.c753727988@nixpkgs.nixlore.dev>
-In-Reply-To: <108248@nixpkgs.nixlore.dev>
-References: <108248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.micawber: 0.5.1 -> 0.5.2
+Date: Mon, 04 Jan 2021 02:44:51 +0000
+Message-ID: <108361.merged.1609728291@nixpkgs.nixlore.dev>
+In-Reply-To: <108361@nixpkgs.nixlore.dev>
+References: <108361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108248#issuecomment-753727988
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108361
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bgamari Thanks for looking into this.
-
-If anyone is willing to debug the `process` call in `fetchLocal`, I'd be really interested in what is exactly failing here.
+Merged into master as bd9f7e46e8039f81adddc3262314e4d57556ab0a.
