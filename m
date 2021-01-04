@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: use gcc9 for x86_32
-Date: Mon, 04 Jan 2021 16:14:32 +0000
-Message-ID: <108401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: use gcc9 for x86_32
+Date: Mon, 04 Jan 2021 16:14:33 +0000
+Message-ID: <108401.patch.bf3c1ed71e03@nixpkgs.nixlore.dev>
+In-Reply-To: <108401@nixpkgs.nixlore.dev>
+References: <108401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108401/commits/bf3c1ed71e034df26dcf7261b0736a9714d5c8fe
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,21 @@ Content-Transfer-Encoding: 8bit
 pkgsi686Linux.efivar is part of the nixos-unstable channel and currently
 fails to build with gcc10.
 
-In the spirit of 22f1c746dfbd9f83f63002f5ad79bc48dec21189.
-
 Fixes https://github.com/NixOS/nixpkgs/issues/108375
-
-###### Motivation for this change
-Unbreak nixos-unstable. I'm still not sure if we should have switched that early, but I don't want another staging cycle to fix the channels either.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108401
-base-commit: 4445bb7284f43feb2f3253d8fb1964f901df5ba1
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df1e8fdd0400..52e82edc1423 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9193,7 +9193,7 @@ in
+     else ../development/compilers/gcc/10);
+   gcc = if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
+     then gcc6 else
+-      if stdenv.targetPlatform.isAarch64 then gcc9 else gcc10;
++      if stdenv.targetPlatform.isAarch64 || stdenv.targetPlatform.isx86_32 then gcc9 else gcc10;
+   gcc-unwrapped = gcc.cc;
+ 
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
