@@ -1,31 +1,38 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] dbeaver: use jdk11 because AlgorithmId.md5WithRSAEncryption_oid was removed with jdk 15
-Date: Mon, 04 Jan 2021 19:00:55 +0000
-Message-ID: <108417.patch.3a9dfaf5fc00@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] dbeaver: 7.3.3 -> 7.3.4
+Date: Mon, 04 Jan 2021 19:00:56 +0000
+Message-ID: <108417.patch.0c542cb1fc2b@nixpkgs.nixlore.dev>
 In-Reply-To: <108417@nixpkgs.nixlore.dev>
 References: <108417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108417/commits/3a9dfaf5fc0050d802988a8ed8b6c32f1e7bbcc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108417/commits/0c542cb1fc2b8d8fa9c6aa21f6bad2e15330b85b
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/dbeaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e0263f75769..ba3118226946 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3480,6 +3480,8 @@ in
-   davfs2 = callPackage ../tools/filesystems/davfs2 { };
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 0e92fc9e62de..325511209d62 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -27,13 +27,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "dbeaver-ce";
+-  version = "7.3.3"; # When updating also update fetchedMavenDeps.sha256
++  version = "7.3.4"; # When updating also update fetchedMavenDeps.sha256
  
-   dbeaver = callPackage ../applications/misc/dbeaver {
-+    jdk = jdk11; # AlgorithmId.md5WithRSAEncryption_oid was removed in jdk15
-+
-     # TODO: remove once maven uses JDK 11
-     # error: org/eclipse/tycho/core/p2/P2ArtifactRepositoryLayout has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
-     maven = maven.override {
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "sha256-FlnPPf7Fa4FH4/ORMgZbeUT3ScCRNtLDuZCRnqUAjU0=";
++    sha256 = "sha256-fgQeKnDm3m453Rqg1tb9R+H5uZgFnSwpPR6DDrInK4U=";
+   };
+ 
+   fetchedMavenDeps = stdenv.mkDerivation {
