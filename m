@@ -1,31 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bloomvdomino" <0x@ytex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kora-icon-theme: init at 1.3.4
-Date: Mon, 04 Jan 2021 21:34:49 +0000
-Message-ID: <108429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bloomvdomino
+Date: Mon, 04 Jan 2021 21:34:50 +0000
+Message-ID: <108429.patch.641e7b681947@nixpkgs.nixlore.dev>
+In-Reply-To: <108429@nixpkgs.nixlore.dev>
+References: <108429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108429/commits/641e7b681947e149b052deb04ad3bf00afd61aca
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108429
-base-commit: a43963db12774a01af9159981d877bb8326463ca
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4e7d4746385c..184089882ec2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1162,6 +1162,12 @@
+     githubId = 37907;
+     name = "Julian Stecklina";
+   };
++  bloomvdomino = {
++    name = "Laura Fäßler";
++    email = "0x@ytex.de";
++    github = "bloomvdomino";
++    githubId = 33204710;
++  };
+   bluescreen303 = {
+     email = "mathijs@bluescreen303.nl";
+     github = "bluescreen303";
