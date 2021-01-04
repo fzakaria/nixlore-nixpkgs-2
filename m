@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-homed support
-Date: Mon, 04 Jan 2021 20:27:18 +0000
-Message-ID: <91243.c754199513@nixpkgs.nixlore.dev>
-In-Reply-To: <91243@nixpkgs.nixlore.dev>
-References: <91243@nixpkgs.nixlore.dev>
+Subject: Re: Improper use of meson features in upstream package phoc
+Date: Mon, 04 Jan 2021 20:27:19 +0000
+Message-ID: <91181.c754199527@nixpkgs.nixlore.dev>
+In-Reply-To: <91181@nixpkgs.nixlore.dev>
+References: <91181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91243#issuecomment-754199513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91181#issuecomment-754199527
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
