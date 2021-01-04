@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] [nix-update-cpan] perlPackages.EmailSender: 1.300034 -> 1.300035
-Date: Mon, 04 Jan 2021 19:54:18 +0000
-Message-ID: <108423.patch.08300d5ef1b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] [nix-update-cpan] perlPackages.Encode: 3.07 -> 3.08
+Date: Mon, 04 Jan 2021 19:54:19 +0000
+Message-ID: <108423.patch.d63e4c23b022@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/08300d5ef1b6b077b4b263564f648bff972d900c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d63e4c23b0224bbab8c435425de32a9d19316b9d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 86b72d1f4444..1c0fe6f452b2 100644
+index 1c0fe6f452b2..ea912a0ee602 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6936,10 +6936,10 @@ let
+@@ -6998,10 +6998,10 @@ let
  
-   EmailSender = buildPerlPackage {
-     pname = "Email-Sender";
--    version = "1.300034";
-+    version = "1.300035";
+   Encode = buildPerlPackage {
+     pname = "Encode";
+-    version = "3.07";
++    version = "3.08";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-1.300034.tar.gz";
--      sha256 = "05ac38a63b053c7c3846ffa45196e4483a5785941b0bfb615b22b7a4f04c5291";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-1.300035.tar.gz";
-+      sha256 = "0yfssp3rqdx1dmgvnygarzgkpkhqm28r5sd0gh87ksk8yxndhjql";
+-      url = "mirror://cpan/authors/id/D/DA/DANKOGAI/Encode-3.07.tar.gz";
+-      sha256 = "34a4ec9b574b7a6c6132c4ab3ded490fd600bc7ce382124aeda58bb1e112910f";
++      url = "mirror://cpan/authors/id/D/DA/DANKOGAI/Encode-3.08.tar.gz";
++      sha256 = "0nvvs5a7sz2x38isr5na31fa6ja85cpvmbn07qx0l50ss00ks1pd";
      };
-     buildInputs = [ CaptureTiny ];
-     propagatedBuildInputs = [ EmailAbstract EmailAddress MooXTypesMooseLike SubExporter Throwable TryTiny ];
+     meta = {
+       description = "Character encodings in Perl";
