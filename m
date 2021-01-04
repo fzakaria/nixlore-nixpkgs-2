@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] [nix-update-cpan] perlPackages.FileRemove: 1.58 -> 1.60
-Date: Mon, 04 Jan 2021 19:54:27 +0000
-Message-ID: <108423.patch.d9e4bee86761@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] [nix-update-cpan] perlPackages.FileShareDir: 1.116 -> 1.118
+Date: Mon, 04 Jan 2021 19:54:28 +0000
+Message-ID: <108423.patch.1214c171b347@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d9e4bee86761552ca0309d7ca39d74f801dc4ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/1214c171b3478bdf82b1e9b6e8b18137a474ed8d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5aaa472b1104..2356d7ae4e3f 100644
+index 2356d7ae4e3f..66907d06e284 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8081,10 +8081,10 @@ let
+@@ -8105,10 +8105,10 @@ let
  
-   FileRemove = buildPerlModule {
-     pname = "File-Remove";
--    version = "1.58";
-+    version = "1.60";
+   FileShareDir = buildPerlPackage {
+     pname = "File-ShareDir";
+-    version = "1.116";
++    version = "1.118";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/File-Remove-1.58.tar.gz";
--      sha256 = "1n6h5w3sp2bs4cfrifdx2z15cfpb4r536179mx1a12xbmj1yrxl1";
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/File-Remove-1.60.tar.gz";
-+      sha256 = "19lc9xr8w38i4bq3mbr0hadmyjm1dgyh6587gmlxbipdzx02lvp8";
+-      url = "mirror://cpan/authors/id/R/RE/REHSACK/File-ShareDir-1.116.tar.gz";
+-      sha256 = "0a43rfb0a1fpxh4d2dayarkdxw4cx9a2krkk87zmcilcz7yhpnar";
++      url = "mirror://cpan/authors/id/R/RE/REHSACK/File-ShareDir-1.118.tar.gz";
++      sha256 = "0n69h793jxz1zkp8ng6yqjwdh0yr0py0c8sg1bf5iyaxlc5s5civ";
      };
-   };
- 
+     propagatedBuildInputs = [ ClassInspector ];
+     meta = {
