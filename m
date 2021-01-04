@@ -1,15 +1,31 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
-Date: Mon, 04 Jan 2021 09:57:51 +0000
-Message-ID: <108093.c753878102@nixpkgs.nixlore.dev>
-In-Reply-To: <108093@nixpkgs.nixlore.dev>
-References: <108093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ngt, katago: stdenv.hostPlatform.avxSupport, cleanups, raxml: cleanups
+Date: Mon, 04 Jan 2021 10:03:55 +0000
+Message-ID: <108379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#issuecomment-753878102
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108379
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My version is only cleaner because of upstream patches 😆 You're welcome! Hopefully 1.9.1 gets cut soon and we can get this in.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108379
+base-commit: 174267e601bc2d525a685084d9712841b3ef93da
