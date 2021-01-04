@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] [nix-update-cpan] perlPackages.IOHTML: 1.001 -> 1.004
-Date: Mon, 04 Jan 2021 19:54:41 +0000
-Message-ID: <108423.patch.2f19d93bef37@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] [nix-update-cpan] perlPackages.IOPager: 1.03 -> 2.10
+Date: Mon, 04 Jan 2021 19:54:42 +0000
+Message-ID: <108423.patch.7a5522cf97eb@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/2f19d93bef37231a47973d0086463da30ab0fcb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/7a5522cf97eb6d494b9d4d50801354ecd55c7916
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f3f4d1a64c96..a62c76b30809 100644
+index a62c76b30809..bfd11f27237e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10213,10 +10213,10 @@ let
+@@ -10269,11 +10269,11 @@ let
+   };
  
-   IOHTML = buildPerlPackage {
-     pname = "IO-HTML";
--    version = "1.001";
-+    version = "1.004";
+   IOPager = buildPerlPackage {
+-    version = "1.03";
++    version = "2.10";
+     pname = "IO-Pager";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/C/CJ/CJM/IO-HTML-1.001.tar.gz";
--      sha256 = "ea78d2d743794adc028bc9589538eb867174b4e165d7d8b5f63486e6b828e7e0";
-+      url = "mirror://cpan/authors/id/C/CJ/CJM/IO-HTML-1.004.tar.gz";
-+      sha256 = "1xcbplf8rxb3z4wz66h5w7vy1g83bkxksxwnjp1z5fv3jksjsyy8";
+-      url = "mirror://cpan/authors/id/J/JP/JPIERCE/IO-Pager-1.03.tgz";
+-      sha256 = "13mmykrb391584wkw907zrmy4hg1fa9hj3zw58whdq5bjc66r1mc";
++      url = "mirror://cpan/authors/id/J/JP/JPIERCE/IO-Pager-2.10.tgz";
++      sha256 = "15dimh3i61y6kybhbap91kwh9837xfww072rh95h7j40sb1did5w";
      };
-     meta = {
-       description = "Open an HTML file with automatic charset detection";
+     propagatedBuildInputs = [ pkgs.more FileWhich TermReadKey ]; # `more` used in tests
+   };
