@@ -1,32 +1,86 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] appimage-run: fix #108426
-Date: Mon, 04 Jan 2021 21:25:04 +0000
-Message-ID: <108427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] appimage-run: add regression test
+Date: Mon, 04 Jan 2021 21:25:05 +0000
+Message-ID: <108427.patch.b28e5f3c9a60@nixpkgs.nixlore.dev>
+In-Reply-To: <108427@nixpkgs.nixlore.dev>
+References: <108427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108427/commits/b28e5f3c9a60ac2ae89390660671530221fbfd2a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #108426
-Adds regression tests for this issue and https://github.com/NixOS/nixpkgs/issues/101137
-You can test that it tests the latter by locally reverting 4d51f95
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108427
-base-commit: f35bf8ef29d2bd9e4f1a915202de355e126a9ffd
+ .../appimage-run/default.nix                  |  4 +++-
+ .../package-management/appimage-run/test.nix  | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  7 +++++-
+ 3 files changed, 33 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/tools/package-management/appimage-run/test.nix
+
+diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
+index 3bc59f2ad148..98a04dff8f89 100644
+--- a/pkgs/tools/package-management/appimage-run/default.nix
++++ b/pkgs/tools/package-management/appimage-run/default.nix
+@@ -1,4 +1,4 @@
+-{ appimageTools, buildFHSUserEnv, extraPkgs ? pkgs: [] }:
++{ appimageTools, buildFHSUserEnv, extraPkgs ? pkgs: [], appimage-run-tests ? null }:
+ 
+ let
+   fhsArgs = appimageTools.defaultFhsEnvArgs;
+@@ -8,4 +8,6 @@ in buildFHSUserEnv (fhsArgs // {
+   targetPkgs = pkgs: [ appimageTools.appimage-exec ]
+     ++ fhsArgs.targetPkgs pkgs ++ extraPkgs pkgs;
+   runScript = "appimage-exec.sh";
++
++  passthru.tests.appimage-run = appimage-run-tests;
+ })
+diff --git a/pkgs/tools/package-management/appimage-run/test.nix b/pkgs/tools/package-management/appimage-run/test.nix
+new file mode 100644
+index 000000000000..c9bc63c08a8e
+--- /dev/null
++++ b/pkgs/tools/package-management/appimage-run/test.nix
+@@ -0,0 +1,24 @@
++{ runCommand, fetchurl, appimage-run, glibcLocales, file }:
++let
++  # any AppImage usable on cli, really
++  sample-appImage = fetchurl {
++    url = "https://github.com/AppImage/AppImageKit/releases/download/12/appimagetool-x86_64.AppImage";
++    sha256 =  "04ws94q71bwskmhizhwmaf41ma4wabvfgjgkagr8wf3vakgv866r";
++  };
++in
++  runCommand "appimage-run-tests" {
++    buildInputs = [ appimage-run glibcLocales file ];
++    meta.platforms = [ "x86_64-linux" ];
++  }
++  ''
++    export HOME=$(mktemp -d)
++    set -x
++    # regression test for #101137, must come first
++    LANG=fr_FR appimage-run ${sample-appImage} --list ${sample-appImage}
++    # regression test for #108426
++    cp ${sample-appImage} foo.appImage
++    LANG=fr_FR appimage-run ${sample-appImage} --list foo.appImage
++    set +x
++    touch $out
++  ''
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65ac1da50306..70b124a7b2ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -852,7 +852,12 @@ in
+     inherit (androidenv.androidPkgs_9_0) build-tools;
+   };
+ 
+-  appimage-run = callPackage ../tools/package-management/appimage-run {};
++  appimage-run = callPackage ../tools/package-management/appimage-run { };
++  appimage-run-tests = callPackage ../tools/package-management/appimage-run/test.nix {
++    appimage-run = appimage-run.override {
++      appimage-run-tests = null; /* break boostrap cycle for passthru.tests */
++    };
++  };
+ 
+   appimagekit = callPackage ../tools/package-management/appimagekit {};
+ 
