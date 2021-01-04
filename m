@@ -1,19 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "criena" <criena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatrace: 0.13 -> 0.16.1
-Date: Mon, 04 Jan 2021 11:18:44 +0000
-Message-ID: <108383.c753917550@nixpkgs.nixlore.dev>
-In-Reply-To: <108383@nixpkgs.nixlore.dev>
-References: <108383@nixpkgs.nixlore.dev>
+Subject: Miniflux: PostgreSQL server is forced to be local
+Date: Mon, 04 Jan 2021 11:23:12 +0000
+Message-ID: <108386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108383#issuecomment-753917550
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386
+X-GitHub-Login: criena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108383` [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
 
-  1 package built:
+When trying to define a DB server, I get the following error:
+```
+# nixos-rebuild switch --upgrade
+unpacking channels...
+building Nix...
+building the system configuration...
+error: The option `services.miniflux.config.DATABASE_URL' has conflicting definitions, in `/etc/nixos/configuration.nix' and `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/web-apps/miniflux.nix'.
+(use '--show-trace' to show detailed location information)
+```
+Also it appears that the package sets `services.postgresql.enable = true;` without checking whether a DB server was already specified or not. And the created systemd service requires `postgresql.service` to run.
 
-- fatrace
+**To Reproduce**
+
+Nix config:
+```
+services.miniflux = {
+  config = {
+    DATABASE_URL = "postgresql://username:password@host/database";
+    LISTEN_ADDR = "localhost:8080";
+  };
+  enable = true;
+};
+```
+**Expected behavior**
+
+The package should not take care of the PostgreSQL part itself.
+
+**Notify maintainers**
+
+@nornagon
+@JohnAZoidberg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108386
