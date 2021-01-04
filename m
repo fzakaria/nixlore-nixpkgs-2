@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] [nix-update-cpan] perlPackages.LocaleCodes: 3.65 -> 3.66
-Date: Mon, 04 Jan 2021 19:54:55 +0000
-Message-ID: <108423.patch.25da2eacc332@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] [nix-update-cpan] perlPackages.LogLog4perl: 1.52 -> 1.53
+Date: Mon, 04 Jan 2021 19:54:56 +0000
+Message-ID: <108423.patch.a077793a94ee@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/25da2eacc33289f4a535d48be085dcee613b2150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/a077793a94ee109efeeb91d1dc46139827e30076
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f4807f4c4005..7d720c38e769 100644
+index 7d720c38e769..ccf4ed51dde4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11307,10 +11307,10 @@ let
+@@ -11653,10 +11653,10 @@ let
  
-   LocaleCodes = buildPerlPackage {
-     pname = "Locale-Codes";
--    version = "3.65";
-+    version = "3.66";
+   LogLog4perl = buildPerlPackage {
+     pname = "Log-Log4perl";
+-    version = "1.52";
++    version = "1.53";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.65.tar.gz";
--      sha256 = "8e0a3f5f9a5f9ec027dcfc6e21ad414b10e3a5c0826b3f9ea498e1a79881cd5d";
-+      url = "mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.66.tar.gz";
-+      sha256 = "1rspbig3zb7l7s1mlsk9n0rrisy8qrzwn0ix6a7sd372arnwvylr";
+-      url = "mirror://cpan/authors/id/E/ET/ETJ/Log-Log4perl-1.52.tar.gz";
+-      sha256 = "be1cbc318f0c7c40b3062127994691d14a05881f268bbd2611e789b4fdd306b1";
++      url = "mirror://cpan/authors/id/E/ET/ETJ/Log-Log4perl-1.53.tar.gz";
++      sha256 = "13n39byny3yif3x6nrj9iriw8jhbhxqavwrrlm277v3f066v9gwg";
      };
      meta = {
-       description = "A distribution of modules to handle locale codes";
+       homepage = "https://mschilli.github.io/log4perl/";
