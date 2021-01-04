@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
-Date: Mon, 04 Jan 2021 21:42:53 +0000
-Message-ID: <107974.merged.1609796573@nixpkgs.nixlore.dev>
-In-Reply-To: <107974@nixpkgs.nixlore.dev>
-References: <107974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: 3.8.6 -> 3.8.7.
+Date: Mon, 04 Jan 2021 22:08:32 +0000
+Message-ID: <107725.c754253089@nixpkgs.nixlore.dev>
+In-Reply-To: <107725@nixpkgs.nixlore.dev>
+References: <107725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107974
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107725#issuecomment-754253089
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b5f65612350780d929b979e888c10e7cd442dab8.
+if the commit message was `python38: ...` the patch regression would have been caught, ofborg just build python2
