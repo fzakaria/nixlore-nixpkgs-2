@@ -1,72 +1,65 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/46] pythonPackages.snapshottest: init at 0.6.0
-Date: Mon, 04 Jan 2021 09:53:04 +0000
-Message-ID: <108378.patch.7cf04dc9ad3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/46] pythonPackages.pytest-snapshot: init at 0.4.2
+Date: Mon, 04 Jan 2021 09:53:05 +0000
+Message-ID: <108378.patch.74440de5ca9f@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/7cf04dc9ad3dfabddce0af03b1b51aa42d1f73ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/74440de5ca9fcf173f7133ab2bbb903ee4fd9177
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/snapshottest/default.nix   | 33 +++++++++++++++++++
+ .../pytest-snapshot/default.nix               | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/snapshottest/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-snapshot/default.nix
 
-diff --git a/pkgs/development/python-modules/snapshottest/default.nix b/pkgs/development/python-modules/snapshottest/default.nix
+diff --git a/pkgs/development/python-modules/pytest-snapshot/default.nix b/pkgs/development/python-modules/pytest-snapshot/default.nix
 new file mode 100644
-index 000000000000..b20f9afff9e6
+index 000000000000..42f399bb67f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/snapshottest/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fastdiff
-+, six
-+, termcolor
-+, pytestCheckHook
-+, pytest-cov
-+, django
-+}:
++++ b/pkgs/development/python-modules/pytest-snapshot/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchPypi, packaging, pytest, setuptools-scm }:
 +
 +buildPythonPackage rec {
-+  pname = "snapshottest";
-+  version = "0.6.0";
++  pname = "pytest-snapshot";
++  version = "0.4.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0g35ggqw4jd9zmazw55kj6gfjdghv49qx4jw5q231qyqj8fzijmv";
++    sha256 = "1p33fcplfykwf5mdwg25n8hjgzxpx8w1iprjnfzibpxclfrxmy5i";
 +  };
 +
-+  propagatedBuildInputs = [ fastdiff six termcolor ];
++  nativeBuildInputs = [ setuptools-scm ];
 +
-+  checkInputs = [ django pytestCheckHook pytest-cov ];
++  propagatedBuildInputs = [ packaging pytest ];
 +
-+  pythonImportsCheck = [ "snapshottest" ];
++  # pypi does not contain tests and GitHub archive is not supported because setuptools-scm can't detect the version
++  doCheck = false;
++  pythonImportsCheck = [ "pytest_snapshot" ];
 +
 +  meta = with lib; {
-+    description = "Snapshot testing for pytest, unittest, Django, and Nose";
-+    homepage = "https://github.com/syrusakbary/snapshottest";
++    description = "A plugin to enable snapshot testing with pytest";
++    homepage = "https://github.com/joseph-roitman/pytest-snapshot/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3ea1268fe2f..ef32dfecf8f9 100644
+index ef32dfecf8f9..a6bc60168f17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6981,6 +6981,8 @@ in {
+@@ -5946,6 +5946,8 @@ in {
  
-   snapperGUI = callPackage ../development/python-modules/snappergui { };
+   pytest-services = callPackage ../development/python-modules/pytest-services { };
  
-+  snapshottest = callPackage ../development/python-modules/snapshottest { };
++  pytest-snapshot = callPackage ../development/python-modules/pytest-snapshot { };
 +
-   sniffio = callPackage ../development/python-modules/sniffio { };
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
  
-   snitun = callPackage ../development/python-modules/snitun { };
+   pytest-socket = callPackage ../development/python-modules/pytest-socket { };
