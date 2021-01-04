@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumatui: init at 0.1.16
-Date: Sun, 03 Jan 2021 02:14:42 +0000
-Message-ID: <91644.c753557111@nixpkgs.nixlore.dev>
-In-Reply-To: <91644@nixpkgs.nixlore.dev>
-References: <91644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mariadb: 10.4.15 -> 10.5.8
+Date: Mon, 04 Jan 2021 06:49:22 +0000
+Message-ID: <91944.c753792170@nixpkgs.nixlore.dev>
+In-Reply-To: <91944@nixpkgs.nixlore.dev>
+References: <91944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91644#issuecomment-753557111
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91944#issuecomment-753792170
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+cc @flokli @aanderse @ajs124
