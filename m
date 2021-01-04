@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vault: Support secure config file
-Date: Mon, 04 Jan 2021 18:07:21 +0000
-Message-ID: <107323.c754128049@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jan 2021 18:09:59 +0000
+Message-ID: <107323.c754129414@nixpkgs.nixlore.dev>
 In-Reply-To: <107323@nixpkgs.nixlore.dev>
 References: <107323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107323#issuecomment-754128049
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107323#issuecomment-754129414
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse That is correct. I failed to explain that, but your comment got me thinking and digging a bit deeper, leading to #108411 which can probably replace this PR.
+On the plus side what you have done here never occurred to me before, and is probably something that will useful to me. So again, thank you very much! :smiley:
