@@ -1,61 +1,32 @@
 From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Update default.nix and generic.nix: updated deps for vtk and freecad (vtk8 doesn't build with gcc10)
-Date: Mon, 04 Jan 2021 21:05:50 +0000
-Message-ID: <108424.patch.a099f03c01a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Update default.nix: remove superfluous experiment from freecad recipe
+Date: Mon, 04 Jan 2021 21:05:51 +0000
+Message-ID: <108424.patch.1a9ae5c8c31c@nixpkgs.nixlore.dev>
 In-Reply-To: <108424@nixpkgs.nixlore.dev>
 References: <108424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424/commits/a099f03c01a12e7cb69736fbf69029d5931de53c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424/commits/1a9ae5c8c31c8b94225a1609d438735ddc040879
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/freecad/default.nix | 4 ++++
- pkgs/development/libraries/vtk/generic.nix     | 4 ++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/freecad/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index f1e366b65699..52854bd774b0 100644
+index 52854bd774b0..97116d8f1112 100644
 --- a/pkgs/applications/graphics/freecad/default.nix
 +++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -26,6 +26,9 @@ in mkDerivation rec {
+@@ -26,9 +26,6 @@ in mkDerivation rec {
      wrapQtAppsHook
    ];
  
-+  # extra python pkgs for WorkBenches
-+  # propagatedBuildInputs = [ yaml ];
-+
+-  # extra python pkgs for WorkBenches
+-  # propagatedBuildInputs = [ yaml ];
+-
    buildInputs = [
      cmake coin3d xercesc ode eigen opencascade-occt gts
      zlib swig gfortran soqt libf2c makeWrapper mpi vtk hdf5 medfile
-@@ -33,6 +36,7 @@ in mkDerivation rec {
-   ] ++ (with pythonPackages; [
-     matplotlib pycollada shiboken2 pyside2 pyside2-tools pivy python boost
-     GitPython # for addon manager
-+    scipy pyyaml # (at least for) PyrateWorkbench
-   ]);
- 
-   cmakeFlags = [
-diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-index 7bfd8d9fcfff..0e0a54552ba7 100644
---- a/pkgs/development/libraries/vtk/generic.nix
-+++ b/pkgs/development/libraries/vtk/generic.nix
-@@ -1,5 +1,5 @@
- { majorVersion, minorVersion, sourceSha256, patchesToFetch ? [] }:
--{ stdenv, lib, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
-+{ gcc9Stdenv, stdenv, lib, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
- , fetchpatch
- , enableQt ? false, wrapQtAppsHook, qtbase, qtx11extras, qttools
- , enablePython ? false, pythonInterpreter ? throw "vtk: Python support requested, but no python interpreter was given."
-@@ -13,7 +13,7 @@ let
- 
-   pythonMajor = lib.substring 0 1 pythonInterpreter.pythonVersion;
- 
--in stdenv.mkDerivation rec {
-+in gcc9Stdenv.mkDerivation rec {
-   pname = "vtk${optionalString enableQt "-qvtk"}";
-   version = "${majorVersion}.${minorVersion}";
- 
