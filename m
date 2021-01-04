@@ -1,86 +1,91 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] lomiri.qdjango: init at unstable 2018-03-07
-Date: Mon, 04 Jan 2021 02:49:41 +0000
-Message-ID: <108366.patch.77f100e06dfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] lomiri.libusermetrics: init at unstable 2019-01-01
+Date: Mon, 04 Jan 2021 02:49:42 +0000
+Message-ID: <108366.patch.7d782633cbc4@nixpkgs.nixlore.dev>
 In-Reply-To: <108366@nixpkgs.nixlore.dev>
 References: <108366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/77f100e06dfa3daa51aa8952cecedb7b2d19b821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/7d782633cbc4b4fe77f7e8afa959c30bce8d9a40
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix         |  1 +
- pkgs/desktops/lomiri/qdjango/default.nix | 49 ++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/qdjango/default.nix
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ .../lomiri/libusermetrics/default.nix         | 54 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/libusermetrics/default.nix
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 62e656e695c4..6ff975a65e44 100644
+index 6ff975a65e44..9759d4866126 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -21,5 +21,6 @@ let
-     gmenuharness = callPackage ./gmenuharness { };
+@@ -22,5 +22,6 @@ let
      indicator-network = callPackage ./indicator-network { };
      deviceinfo = callPackage ./deviceinfo { };
-+    qdjango = callPackage ./qdjango { };
+     qdjango = callPackage ./qdjango { };
++    libusermetrics = callPackage ./libusermetrics { };
    };
  in makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/qdjango/default.nix b/pkgs/desktops/lomiri/qdjango/default.nix
+diff --git a/pkgs/desktops/lomiri/libusermetrics/default.nix b/pkgs/desktops/lomiri/libusermetrics/default.nix
 new file mode 100644
-index 000000000000..1173dfc4e299
+index 000000000000..c9ebd232a264
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/qdjango/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/desktops/lomiri/libusermetrics/default.nix
+@@ -0,0 +1,54 @@
 +{ mkDerivation, lib, fetchFromGitHub
-+, qmake, doxygen
-+, qtbase
++, cmake, cmake-extras, intltool
++, qtbase, qtxmlpatterns, libapparmor, gsettings-qt, click, qdjango, libqtdbustest
++# click-ubuntu dependencies
++, json-glib
 +}:
 +
 +mkDerivation rec {
-+  pname = "qdjango-unstable";
-+  version = "2018-03-07";
++  pname = "libusermetrics-unstable";
++  version = "2019-01-01";
 +
 +  src = fetchFromGitHub {
-+    owner = "jlaine";
-+    repo = "qdjango";
-+    rev = "bda4755ece9d173a67b880e498027fcdc51598a8";
-+    sha256 = "0jf2ycp17j22pbwykl4746znhwc9xwi0937j6bavvgr5q9zd3iz4";
++    owner = "ubports";
++    repo = "libusermetrics";
++    rev = "ed7dd5d3fb5b01c345f942561008c4ca86568b34";
++    sha256 = "051wal8bhd0ww0zspiid5j5z4nfdjyrl8xj673qy59iax3s15xbs";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace qdjango.pro \
-+      --replace 'dist.depends = docs' 'htmldocs.depends = docs'
++    substituteInPlace data/CMakeLists.txt \
++      --replace "/etc" "$out/etc"
 +  '';
 +
-+  nativeBuildInputs = [ qmake doxygen ];
++  nativeBuildInputs = [ cmake cmake-extras intltool ];
 +
-+  buildInputs = [ qtbase ];
++  buildInputs = [ qtbase qtxmlpatterns libapparmor gsettings-qt click qdjango libqtdbustest json-glib ];
 +
-+  postConfigure = ''
-+    # This project provides Qt Tests (testlib, testcase) and wants to install them to qtbase's directory
-+    # Force recursive Makefile creation, manually patch qtbase paths
-+    make qmake_all
-+    for makeFile in $(find tests -name Makefile); do
-+      echo $makeFile
-+      substituteInPlace $makeFile \
-+        --replace '$(INSTALL_ROOT)${qtbase.dev}/tests/' '$(INSTALL_ROOT)${placeholder "out"}/tests/'
-+    done
-+  '';
++  # TODO can't find click pkg-config dependencies?
++  NIX_CFLAGS_COMPILE = [
++    "-isystem ${json-glib.dev}/include/json-glib-1.0"
++  ];
 +
-+  postInstall = ''
-+    # These don't seem to be required to be installed in the first place, and they cause /build reference problems
-+    rm -rf $out/tests
-+  '';
++  cmakeFlags = [ "-DGSETTINGS_LOCALINSTALL=ON" ];
 +
 +  meta = with lib; {
-+    description = "A Qt-based C++ web framework";
-+    homepage = "https://github.com/jlaine/qdjango/";
-+    license = licenses.lgpl21Plus;
++    description = "Library for exporting anonymous metrics about users";
++    longDescription = ''
++      Libusermetrics enables apps to locally store interesting numerical data for
++      later presentation. For example in the Ubuntu Greeter "flower" infographic.
++
++      * All data is stored locally in /var/usermetrics/.
++      * No data is centrally collected via a web-service or otherwise, and no data is
++        sent over the internet.
++
++      The only data that can be stored is numerical, for example "number of e-mails"
++      or "number of pictures taken". No personally identifying information is stored
++      using this library.
++    '';
++    homepage = "https://launchpad.net/libusermetrics";
++    license = with licenses; [ lgpl3Only lgpl21Only gpl3Only ];
 +    maintainers = with maintainers; [ OPNA2608 ];
-+    platforms = platforms.all;
++    platforms = platforms.linux;
 +  };
 +}
