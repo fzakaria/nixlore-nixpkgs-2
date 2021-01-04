@@ -1,33 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Mon, 04 Jan 2021 19:54:06 +0000
-Message-ID: <108423@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] [nix-update-cpan] perlPackages.DateTimeFormatNatural: 1.10 -> 1.11
+Date: Mon, 04 Jan 2021 19:54:07 +0000
+Message-ID: <108423.patch.e73b2826f43d@nixpkgs.nixlore.dev>
+In-Reply-To: <108423@nixpkgs.nixlore.dev>
+References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/e73b2826f43d10030def6bf13a9c934090409422
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108423
-base-commit: 5ca3562611081e11a56b26011add124dc639fa06
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 19cad59785fe..5405f4368adc 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5253,10 +5253,10 @@ let
+ 
+   DateTimeFormatNatural = buildPerlModule {
+     pname = "DateTime-Format-Natural";
+-    version = "1.10";
++    version = "1.11";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.10.tar.gz";
+-      sha256 = "0ahia58vs5f8ymskain1a6vl6b4fhkar1cmakq5q92zzhvmgx6z1";
++      url = "mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.11.tar.gz";
++      sha256 = "0lj5yh1k4dl06p9ydyscd4ic330w8ygz88m38bhzlbz42kxv13vk";
+     };
+     buildInputs = [ ModuleUtil TestMockTime ];
+     propagatedBuildInputs = [ Clone DateTime ListMoreUtils ParamsValidate boolean ];
