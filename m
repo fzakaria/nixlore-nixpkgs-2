@@ -1,37 +1,53 @@
-From: "Raimon Grau" <raimonster@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.37.3 -> 0.37.4
-Date: Mon, 04 Jan 2021 14:19:30 +0000
-Message-ID: <108395.patch.b13e8fefccf7@nixpkgs.nixlore.dev>
-In-Reply-To: <108395@nixpkgs.nixlore.dev>
-References: <108395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autobahn: 20.7.1 -> 20.12.3
+Date: Mon, 04 Jan 2021 14:20:14 +0000
+Message-ID: <108390.c754001432@nixpkgs.nixlore.dev>
+In-Reply-To: <108390@nixpkgs.nixlore.dev>
+References: <108390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108395/commits/b13e8fefccf72cc39f895ad673d88b355ee8a53f
-X-GitHub-Login: kidd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108390#issuecomment-754001432
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 8e16a59452eb..25702df7b380 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.37.3";
-+  version = "0.37.4";
- 
-   src = fetchurl {
--    url = "http://downloads.metabase.com/v${version}/metabase.jar";
--    sha256 = "0ka0k0ficvw8srpaa89l0jdzpl4n7hjwz18r41kw1hzk2ydd3p5c";
-+    url = "https://downloads.metabase.com/v${version}/metabase.jar";
-+    sha256 = "0l781b7mc33kkp4ic57ylghxw671b4ldv6b0wgphmrrwmp0cd3vm";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Result of `nixpkgs-review pr 108390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- grab-site: log was empty
+
+28 packages built:
+
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- gnome-keysign
+- magic-wormhole (python38Packages.magic-wormhole)
+- python37Packages.autobahn
+- python37Packages.buildbot
+- python37Packages.buildbot-full
+- python37Packages.buildbot-ui
+- python37Packages.channels
+- python37Packages.channels-redis
+- python37Packages.daphne
+- python37Packages.magic-wormhole
+- python37Packages.magic-wormhole-mailbox-server
+- python37Packages.python-binance
+- python38Packages.autobahn
+- python38Packages.channels
+- python38Packages.channels-redis
+- python38Packages.daphne
+- python38Packages.magic-wormhole-mailbox-server
+- python38Packages.python-binance
+- python39Packages.autobahn
+- python39Packages.channels
+- python39Packages.channels-redis
+- python39Packages.daphne
+- python39Packages.magic-wormhole
+- python39Packages.magic-wormhole-mailbox-server
+- python39Packages.python-binance
