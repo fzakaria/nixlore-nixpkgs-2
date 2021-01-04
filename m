@@ -1,36 +1,38 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] [nix-update-cpan] perlPackages.Gnome2Canvas: 1.002 -> 1.004
-Date: Mon, 04 Jan 2021 19:54:32 +0000
-Message-ID: <108423.patch.d6bde2e2b72c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] [nix-update-cpan] perlPackages.Graph: 0.9704 -> 0.9712
+Date: Mon, 04 Jan 2021 19:54:33 +0000
+Message-ID: <108423.patch.3b7debe69fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d6bde2e2b72c329808de97cdf87806259b8c1624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/3b7debe69fb111c78a8f71a1883fbaa59201d810
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c4a794efd322..77aee21f8425 100644
+index 77aee21f8425..c7ea4ca8dfbe 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8732,10 +8732,10 @@ let
+@@ -8861,11 +8861,12 @@ let
  
-   Gnome2Canvas = buildPerlPackage {
-     pname = "Gnome2-Canvas";
--    version = "1.002";
-+    version = "1.004";
+   Graph = buildPerlPackage {
+     pname = "Graph";
+-    version = "0.9704";
++    version = "0.9712";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TS/TSCH/Gnome2-Canvas-1.002.tar.gz";
--      sha256 = "47a34204cd5f3a0ef5c8b9e1c9c96f41740edab7e9abf1d0560fa8666ba1916e";
-+      url = "mirror://cpan/authors/id/X/XA/XAOC/Gnome2-Canvas-1.004.tar.gz";
-+      sha256 = "0g42bfmqq5395m55np95pfj4i1qbrmx2ml4zhi4cw4sx4fdv7drr";
+-      url = "mirror://cpan/authors/id/J/JH/JHI/Graph-0.9704.tar.gz";
+-      sha256 = "099a1gca0wj5zs0cffncjqp2mjrdlk9i6325ks89ml72gfq8wpij";
++      url = "mirror://cpan/authors/id/E/ET/ETJ/Graph-0.9712.tar.gz";
++      sha256 = "1as4ngbqxrjv9f31hm3wg8pyiyrz5fbbvlpfsrm68k1yskwkgkcg";
      };
-     buildInputs = [ pkgs.gnome2.libgnomecanvas ];
-     meta = {
++    propagatedBuildInputs = [ HeapFibonacci ];
+   };
+ 
+   GraphViz = buildPerlPackage {
