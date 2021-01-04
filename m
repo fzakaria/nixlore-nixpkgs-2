@@ -1,31 +1,36 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] last: 1145 -> 1170
-Date: Mon, 04 Jan 2021 23:30:19 +0000
-Message-ID: <108435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] last: 1145 -> 1170
+Date: Mon, 04 Jan 2021 23:30:20 +0000
+Message-ID: <108435.patch.62432c855f35@nixpkgs.nixlore.dev>
+In-Reply-To: <108435@nixpkgs.nixlore.dev>
+References: <108435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108435/commits/62432c855f3512bdac7f909f5d5f12e221ac2bb2
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108435
-base-commit: a43963db12774a01af9159981d877bb8326463ca
+ pkgs/applications/science/biology/last/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
+index 0976e5a10802..6db7ae55da84 100644
+--- a/pkgs/applications/science/biology/last/default.nix
++++ b/pkgs/applications/science/biology/last/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "last";
+-  version = "1145";
++  version = "1170";
+ 
+   src = fetchurl {
+     url = "http://last.cbrc.jp/last-${version}.zip";
+-    sha256 = "0g54nmxxrirgid1i1k5i6rf7vnjpk9548sy06yqb4fj7vdzqgq99";
++    sha256 = "sha256-hBuG6QGXtBrvNrtaZU+i8gxu2ZQw+srFRkbuWoL5JHc=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
