@@ -1,23 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault: Support secure config file
-Date: Mon, 04 Jan 2021 13:15:54 +0000
-Message-ID: <107323.c753968604@nixpkgs.nixlore.dev>
-In-Reply-To: <107323@nixpkgs.nixlore.dev>
-References: <107323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sundials: 5.3.0 -> 5.6.1
+Date: Mon, 04 Jan 2021 13:18:38 +0000
+Message-ID: <107286.c753969881@nixpkgs.nixlore.dev>
+In-Reply-To: <107286@nixpkgs.nixlore.dev>
+References: <107286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107323#issuecomment-753968604
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107286#issuecomment-753969881
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse
+@idontgetoutmuch please don't build sundials manually via make, or via `nix-shell`. There can be anything leaking in from your global environment. This says very few about whether the actual attribute does build or not - a `nix-build -A sundials` in a checkout of this would provide much more insight.
 
-> This seems like a step backwards. The sysadmin now needs to choose between security vs the benefits of NixOS.
-
-Which NixOS feature or security aspect does this PR neglect?
-
-> There are a number of modules which take config files and replace dummy text with real passwords in a secure way in the `systemd` `preStart` script and this seems like it would be a good fit here too.
-
-That's not a generic solution though. Where the password goes depends on which storage backend is chosen, so the module would have to know about all the backends.
+I'm not sure about the state of sandboxing on darwin - you might want to remove any globally installed libraries first.
