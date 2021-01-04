@@ -1,68 +1,36 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] [nix-update-cpan] perlPackages.DBIxClass: 0.082841 -> 0.082842
-Date: Mon, 04 Jan 2021 19:54:15 +0000
-Message-ID: <108423.patch.f3ed0369c26e@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] [nix-update-cpan] perlPackages.DistZilla: 6.015 -> 6.017
+Date: Mon, 04 Jan 2021 19:54:16 +0000
+Message-ID: <108423.patch.e60cdaa9d84b@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/f3ed0369c26e6b1377c6d0c5d7e7feaf5713dbbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/e60cdaa9d84b14218d29635fc963b2d57e2d5e37
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dependencies:
-perlPackages.SQLAbstractClassic: init at 1.91
-
-DBIx::Class replaced dependency SQL::Abstract with
-SQL::Abstract::Classic
-https://metacpan.org/source/RIBASUSHI/DBIx-Class-0.082842/Changes
 ---
- pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 75578b3ead3b..e7e69347bdbc 100644
+index e7e69347bdbc..4a72b1630ab9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5815,13 +5815,13 @@ let
+@@ -6373,10 +6373,10 @@ let
  
-   DBIxClass = buildPerlPackage {
-     pname = "DBIx-Class";
--    version = "0.082841";
-+    version = "0.082842";
+   DistZilla = buildPerlPackage {
+     pname = "Dist-Zilla";
+-    version = "6.015";
++    version = "6.017";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082841.tar.gz";
--      sha256 = "d705f85825aced299020534349778537524526d64f524217ca362787f683c3bd";
-+      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082842.tar.gz";
-+      sha256 = "1rh7idjjbibc1zmiaaarask434lh0lx7f2xyfwmy37k9fa0xcpmh";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Dist-Zilla-6.015.tar.gz";
+-      sha256 = "06w9mdk46y4n2dshkx6laphkqk08wfw6bqpsa5q2yb4lky0yb212";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/Dist-Zilla-6.017.tar.gz";
++      sha256 = "1vkg5cyazhy2kdffwlcr2k52awlyfzxgr0vggs9mx2xc6g7313aw";
      };
-     buildInputs = [ DBDSQLite TestDeep TestException TestWarn ];
--    propagatedBuildInputs = [ ClassAccessorGrouped ClassC3Componentised ConfigAny ContextPreserve DBI DataDumperConcise DataPage DevelGlobalDestruction ModuleFind PathClass SQLAbstract ScopeGuard SubName namespaceclean ];
-+    propagatedBuildInputs = [ ClassAccessorGrouped ClassC3Componentised ConfigAny ContextPreserve DBI DataDumperConcise DataPage DevelGlobalDestruction ModuleFind PathClass SQLAbstractClassic ScopeGuard SubName namespaceclean ];
-     meta = {
-       homepage = "https://metacpan.org/pod/DBIx::Class";
-       description = "Extensible and flexible object <-> relational mapper";
-@@ -18265,6 +18265,21 @@ let
-     };
-   };
- 
-+  SQLAbstractClassic = buildPerlPackage {
-+    pname = "SQL-Abstract-Classic";
-+    version = "1.91";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/SQL-Abstract-Classic-1.91.tar.gz";
-+      sha256 = "0a7g13hs3kdxrjn43sfli09mgsi9d6w0dfw6hlk268av17yisgaf";
-+    };
-+    buildInputs = [ TestDeep TestException TestWarn ];
-+    propagatedBuildInputs = [ SQLAbstract ];
-+    meta = {
-+      description = "Generate SQL from Perl data structures";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   SQLAbstractLimit = buildPerlModule {
-     pname = "SQL-Abstract-Limit";
-     version = "0.141";
+     buildInputs = [ CPANMetaCheck TestDeep TestFailWarnings TestFatal TestFileShareDir ];
+     propagatedBuildInputs = [ AppCmd CPANUploader ConfigMVPReaderINI DateTime FileCopyRecursive FileFindRule FileShareDirInstall Filepushd LogDispatchouli MooseXLazyRequire MooseXSetOnce MooseXTypesPerl PathTiny PerlPrereqScanner SoftwareLicense TermEncoding TermUI YAMLTiny ];
