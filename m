@@ -1,33 +1,32 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.servant-client[-core]: jailbreak to support QuickCheck 2.14
-Date: Mon, 04 Jan 2021 00:39:22 +0000
-Message-ID: <108362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.servant-client[-core]: jailbreak to support QuickCheck 2.14
+Date: Mon, 04 Jan 2021 00:39:23 +0000
+Message-ID: <108362.patch.ecbea7739fef@nixpkgs.nixlore.dev>
+In-Reply-To: <108362@nixpkgs.nixlore.dev>
+References: <108362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108362/commits/ecbea7739fefc252cfd4271cf3895f1280b85099
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Unblocks unstable by allowing cachix to build (cc @domenkozar)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108362
-base-commit: 77d190f10931c1d06d87bf6d772bf65346c71777
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e09f83a056c4..05740979b8ac 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1547,4 +1547,9 @@ self: super: {
+   # https://github.com/Gabriel439/Haskell-Nix-Derivation-Library/pull/10
+   nix-derivation = doJailbreak super.nix-derivation;
+ 
++  # Break out of overspecified constraint on QuickCheck.
++  # Fixed by https://github.com/haskell-servant/servant/commit/08579ca0039410e04d6c36c975ddc20165819db6
++  servant-client      = doJailbreak super.servant-client;
++  servant-client-core = doJailbreak super.servant-client-core;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
