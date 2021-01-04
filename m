@@ -1,56 +1,62 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/46] evdevremapkeys: Disable tests, remove name use
-Date: Mon, 04 Jan 2021 09:53:16 +0000
-Message-ID: <108378.patch.ffc02499d6c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/46] pythonPackages.backports-datetime-fromisoformat: Init at 1.0.0
+Date: Mon, 04 Jan 2021 09:53:17 +0000
+Message-ID: <108378.patch.8eee1cbdb7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/ffc02499d6c581d7f0fd4a802bfb7c353a47e7c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/8eee1cbdb7a79d147fc2b3db8d93c1cf7034dafa
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/evdevremapkeys/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../default.nix                               | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
 
-diff --git a/pkgs/tools/inputmethods/evdevremapkeys/default.nix b/pkgs/tools/inputmethods/evdevremapkeys/default.nix
-index 0dc6f6739257..d70bf80d1ce2 100644
---- a/pkgs/tools/inputmethods/evdevremapkeys/default.nix
-+++ b/pkgs/tools/inputmethods/evdevremapkeys/default.nix
-@@ -1,11 +1,8 @@
- { stdenv, fetchFromGitHub, python3Packages }:
- 
--let
--  pythonPackages = python3Packages;
--
--in pythonPackages.buildPythonPackage rec {
--  name = "${pname}-0.1.0";
-+python3Packages.buildPythonPackage rec {
-   pname = "evdevremapkeys";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "philipl";
-@@ -14,13 +11,18 @@ in pythonPackages.buildPythonPackage rec {
-     sha256 = "0c9slflakm5jqd8s1zpxm7gmrrk0335m040d7m70hnsak42jvs2f";
-   };
- 
--  propagatedBuildInputs = with pythonPackages; [ 
-+  propagatedBuildInputs = with python3Packages; [
-     pyyaml
-     pyxdg
-     python-daemon
-     evdev
-   ];
- 
-+  # hase no tests
+diff --git a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+new file mode 100644
+index 000000000000..7db161b86110
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "backports-datetime-fromisoformat";
++  version = "1.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0p0gyhfqq6gssf3prsy0pcfq5w0wx2w3pcjqbwx3imvc92ls4xwm";
++  };
++
++  # no tests in pypi package
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "evdevremapkeys" ];
++  pythonImportsCheck = [ "backports.datetime_fromisoformat" ];
 +
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/philipl/evdevremapkeys";
-     description = "Daemon to remap events on linux input devices";
++  meta = with lib; {
++    description = "Backport of Python 3.7's datetime.fromisoformat";
++    homepage = "https://github.com/movermeyer/backports.datetime_fromisoformat";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d3e6a0c340d2..5120035d3c95 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -782,6 +782,8 @@ in {
+ 
+   backports_csv = callPackage ../development/python-modules/backports_csv { };
+ 
++  backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
++
+   backports_functools_lru_cache = callPackage ../development/python-modules/backports_functools_lru_cache { };
+ 
+   backports_lzma = callPackage ../development/python-modules/backports_lzma { };
