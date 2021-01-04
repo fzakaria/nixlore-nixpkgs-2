@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] [nix-update-cpan] perlPackages.DevelPatchPerl: 2.00 -> 2.04
-Date: Mon, 04 Jan 2021 19:54:10 +0000
-Message-ID: <108423.patch.0c8653c62dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] [nix-update-cpan] perlPackages.DevelPPPort: 3.60 -> 3.62
+Date: Mon, 04 Jan 2021 19:54:11 +0000
+Message-ID: <108423.patch.125fa4a0e6c1@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/0c8653c62dbe18a6f1838913510d3cb210bcc5fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/125fa4a0e6c11bfb69ce1fd3dcee6e540cdd5b58
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ca476142625e..a8a36d85f356 100644
+index a8a36d85f356..ca8755e4f3ed 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5491,10 +5491,10 @@ let
+@@ -5520,10 +5520,10 @@ let
  
-   DevelPatchPerl = buildPerlPackage {
-     pname = "Devel-PatchPerl";
--    version = "2.00";
-+    version = "2.04";
+   DevelPPPort = buildPerlPackage {
+     pname = "Devel-PPPort";
+-    version = "3.60";
++    version = "3.62";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BI/BINGOS/Devel-PatchPerl-2.00.tar.gz";
--      sha256 = "07yy02v86ia7j8qbn46jqan8c8d6xdqigvv5a4wmkqwln7jxmhrr";
-+      url = "mirror://cpan/authors/id/B/BI/BINGOS/Devel-PatchPerl-2.04.tar.gz";
-+      sha256 = "1q8xhz2sdlz2266pjl8j9vcixbhcaxsprmvsx56ra998miayc42p";
+-      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Devel-PPPort-3.60.tar.gz";
+-      sha256 = "0c7f36d2c63e1bbe4fd9670f3b093a207175068764884b9d67ea27aed6c07ea6";
++      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Devel-PPPort-3.62.tar.gz";
++      sha256 = "16w1mmx304bhql27mgy0l1qjwjr86vn7j0133i0hln9fdz2097gi";
      };
-     propagatedBuildInputs = [ Filepushd ModulePluggable ];
      meta = {
+       description = "Perl/Pollution/Portability";
