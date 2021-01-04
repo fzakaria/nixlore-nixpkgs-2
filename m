@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] [nix-update-cpan] perlPackages.JSONValidator: 4.02 -> 4.10
-Date: Mon, 04 Jan 2021 19:54:46 +0000
-Message-ID: <108423.patch.525cfe7eb920@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] [nix-update-cpan] perlPackages.JSONXS: 4.02 -> 4.03
+Date: Mon, 04 Jan 2021 19:54:47 +0000
+Message-ID: <108423.patch.bfc83d01a730@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/525cfe7eb92024c76b0d184242f29bb19199aa6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/bfc83d01a730de667683456e743c34608ac0c324
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b6cb3b4b58ea..5612f099fb2b 100644
+index 5612f099fb2b..d72ef6802e94 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10740,10 +10740,10 @@ let
+@@ -10773,10 +10773,10 @@ let
  
-   JSONValidator = buildPerlPackage {
-     pname = "JSON-Validator";
+   JSONXS = buildPerlPackage {
+     pname = "JSON-XS";
 -    version = "4.02";
-+    version = "4.10";
++    version = "4.03";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.02.tar.gz";
--      sha256 = "0ix6k7b7sawbfqsjfj2w9symfr6d7jvpjqc6c6ag8b5my8k932sy";
-+      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.10.tar.gz";
-+      sha256 = "15hgjldd85ada8anz5fdrlnixvwqahnvv3hprcvr9jgj3gvx0lww";
+-      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.02.tar.gz";
+-      sha256 = "05ngmpc0smlfzgyhyagd5gza8g93r8hik858kmr186h770higbd5";
++      url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.03.tar.gz";
++      sha256 = "0s4hdfjwi1sq3cx4bjxrg8k1s4nhb0vm6948iklag89gbzs3cmai";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ DataValidateDomain DataValidateIP Mojolicious NetIDNEncode YAMLLibYAML ];
+     propagatedBuildInputs = [ TypesSerialiser ];
+     buildInputs = [ CanaryStability ];
