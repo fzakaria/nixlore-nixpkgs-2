@@ -1,69 +1,41 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dovecot_pigeonhole: 0.5.11 -> 0.5.13
-Date: Mon, 04 Jan 2021 16:41:44 +0000
-Message-ID: <108404.patch.bedb3528b650@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/dovecot: enable dovecot_pigeonhole plugin
+Date: Mon, 04 Jan 2021 16:41:45 +0000
+Message-ID: <108404.patch.653f805f098d@nixpkgs.nixlore.dev>
 In-Reply-To: <108404@nixpkgs.nixlore.dev>
 References: <108404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108404/commits/bedb3528b6509af96d029cc4b08584800cb93ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108404/commits/653f805f098de519f0204e1eed00b26e80d03ce2
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates to the latest version. According to the changelog 0.5.12
-was skipped. The changes in this release are required to be compatible
-with the latest dovecot release.
+This plugin is used commonly enough that we should ensure it still
+builds (and dovecot works) after loading it.
 
-Changes:
-  - duplicate: The test was handled badly in a multiscript (sieve_before,
-    sieve_after) scenario in which an earlier script in the sequence with
-    a duplicate test succeeded, while a later script caused a runtime
-    failure. In that case, the message is recorded for duplicate tracking,
-    while the message may not actually have been delivered in the end.
-  - editheader: Sieve interpreter entered infinite loop at startup when
-    the "editheader" configuration listed an invalid header name. This
-    problem can only be triggered by the administrator.
-  - relational: The Sieve relational extension can cause a segfault at
-    compile time. This is triggered by invalid script syntax. The segfault
-    happens when this match type is the last argument of the test command.
-    This situation is not possible in a valid script; positional arguments
-    are normally present after that, which would prevent the segfault.
-  - sieve: For some Sieve commands the provided mailbox name is not
-    properly checked for UTF-8 validity, which can cause assert crashes at
-    runtime when an invalid mailbox name is encountered. This can be
-    caused by the user by writing a bad Sieve script involving the
-    affected commands ("mailboxexists", "specialuse_exists").
-    This can be triggered by the remote sender only when the user has
-    written a Sieve script that passes message content to one of the
-    affected commands.
-  - sieve: Large sequences of 8-bit octets passed to certain Sieve
-    commands that create or modify message headers that allow UTF-8 text
-    (vacation, notify and addheader) can cause the delivery or IMAP
-    process (when IMAPSieve is used) to enter a memory-consuming
-    semi-infinite loop that ends when the process exceeds its memory
-    limits. Logged in users can cause these hangs only for their own
-    processes.
+This is not yet perfect as we aren't testing any of it's functionality
+but at least we ensure that dovecot continues to do the regular job.
 ---
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/dovecot.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index 5c01453cb277..a65bc28ec40b 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.11";
-+  version = "0.5.13";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "1w5mryv6izh1gv7davnl94rb0pvh5bxl2bydzbfla1b83x22m5qb";
-+    sha256 = "05xz2d82ck6lmv94nbc3qff09j8b60a5640i3fmqwqsvv9kfa7wi";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+diff --git a/nixos/tests/dovecot.nix b/nixos/tests/dovecot.nix
+index bcbe234fd805..1129e3b45d9d 100644
+--- a/nixos/tests/dovecot.nix
++++ b/nixos/tests/dovecot.nix
+@@ -4,8 +4,11 @@ import ./make-test-python.nix {
+   machine = { pkgs, ... }: {
+     imports = [ common/user-account.nix ];
+     services.postfix.enable = true;
+-    services.dovecot2.enable = true;
+-    services.dovecot2.protocols = [ "imap" "pop3" ];
++    services.dovecot2 = {
++      enable = true;
++      protocols = [ "imap" "pop3" ];
++      modules = [ pkgs.dovecot_pigeonhole ];
++    };
+     environment.systemPackages = let
+       sendTestMail = pkgs.writeScriptBin "send-testmail" ''
+         #!${pkgs.runtimeShell}
