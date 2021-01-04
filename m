@@ -1,15 +1,22 @@
 From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulseaudio-dlna: build failure: needs python >=3.6
-Date: Mon, 04 Jan 2021 14:05:30 +0000
-Message-ID: <108394.c753993435@nixpkgs.nixlore.dev>
-In-Reply-To: <108394@nixpkgs.nixlore.dev>
-References: <108394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: Includes the necessary patches for the build in the 5.10 kernel
+Date: Mon, 04 Jan 2021 14:06:09 +0000
+Message-ID: <108285.c753993753@nixpkgs.nixlore.dev>
+In-Reply-To: <108285@nixpkgs.nixlore.dev>
+References: <108285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394#issuecomment-753993435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108285#issuecomment-753993753
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @vcunat @jonringer @adisbladis @mogorman
+I tried your branch and can confirm that:
+
+* VirtualBox is starting
+* I was able to resume a Windows 10 VM
+* I was able to resume an ArchLinux VM
+
+Kernel: `Linux nixo-t14s 5.10.4 #1-NixOS SMP Wed Dec 30 10:54:29 UTC 2020 x86_64 
+GNU/Linux`
