@@ -1,15 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certifi: 2020.11.8 -> 2020.12.5
-Date: Mon, 04 Jan 2021 08:23:36 +0000
-Message-ID: <108297.merged.1609748616@nixpkgs.nixlore.dev>
-In-Reply-To: <108297@nixpkgs.nixlore.dev>
-References: <108297@nixpkgs.nixlore.dev>
+Subject: cachix does not build (broken dependency) blocking nixpkgs-unstable
+Date: Mon, 04 Jan 2021 08:29:07 +0000
+Message-ID: <108374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108374
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b6af78fdf5c1017ada336cc642684287945d24d5.
+**Describe the bug**
+https://hydra.nixos.org/build/134154387
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108374
