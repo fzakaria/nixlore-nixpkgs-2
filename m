@@ -1,12 +1,12 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] lomiri.gmenuharness: init at unstable 2020-05-17
-Date: Mon, 04 Jan 2021 02:49:38 +0000
-Message-ID: <108366.patch.9979529d2c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] lomiri.indicator-network: init at unstable 2019-09-07
+Date: Mon, 04 Jan 2021 02:49:39 +0000
+Message-ID: <108366.patch.7107863522aa@nixpkgs.nixlore.dev>
 In-Reply-To: <108366@nixpkgs.nixlore.dev>
 References: <108366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/9979529d2c7021f8882929735fbc90e1675a26c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/7107863522aaebd21551328d2162ba731b33ed26
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/lomiri/default.nix              |  1 +
- pkgs/desktops/lomiri/gmenuharness/default.nix | 31 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/gmenuharness/default.nix
+ .../lomiri/indicator-network/default.nix      | 40 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/indicator-network/default.nix
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 89939eb9c1f1..15f43d8a49f7 100644
+index 15f43d8a49f7..ccd11ee4625d 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -18,5 +18,6 @@ let
-     system-settings = callPackage ./system-settings { };
+@@ -19,5 +19,6 @@ let
      url-dispatcher = callPackage ./url-dispatcher { };
      libqofono = callPackage ./libqofono { };
-+    gmenuharness = callPackage ./gmenuharness { };
+     gmenuharness = callPackage ./gmenuharness { };
++    indicator-network = callPackage ./indicator-network { };
    };
  in makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/gmenuharness/default.nix b/pkgs/desktops/lomiri/gmenuharness/default.nix
+diff --git a/pkgs/desktops/lomiri/indicator-network/default.nix b/pkgs/desktops/lomiri/indicator-network/default.nix
 new file mode 100644
-index 000000000000..e0c8aa84edac
+index 000000000000..d3b3d7fd6f23
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/gmenuharness/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/desktops/lomiri/indicator-network/default.nix
+@@ -0,0 +1,40 @@
 +{ mkDerivation, lib, fetchFromGitHub
-+, cmake, cmake-extras
-+, glib, unity-api, qtbase, libqtdbustest
++, cmake, cmake-extras, intltool
++, qtbase, unity-api, ofono, networkmanager, libsecret, url-dispatcher, gsettings-qt, libqofono, libqtdbustest, libqtdbusmock, gmenuharness
 +}:
 +
 +mkDerivation rec {
-+  pname = "gmenuharness-unstable";
-+  version = "2020-05-17";
++  pname = "indicator-network-unstable";
++  version = "2019-09-07";
 +
 +  src = fetchFromGitHub {
 +    owner = "ubports";
-+    repo = "gmenuharness";
-+    rev = "c7242648fa0a85b6ff810db8676deb7e51974182";
-+    sha256 = "1m7mf2rx7rsw0ipyjkq0m5cm5hzd2g7hkyhj7grn3cfymvg9avnl";
++    repo = "indicator-network";
++    rev = "2539978c51684822733fbbd7ebb6971d671492a0";
++    sha256 = "18dm2mwki5827b369mj1yrdpcmw1x97mhg8f94hgivjyvx793sa8";
 +  };
 +
-+  nativeBuildInputs = [ cmake cmake-extras ];
++  postPatch = ''
++    substituteInPlace data/CMakeLists.txt \
++      --replace "/usr" "$out"
++  '';
 +
-+  buildInputs = [ glib unity-api qtbase libqtdbustest ];
++  nativeBuildInputs = [ cmake cmake-extras intltool ];
++
++  buildInputs = [ qtbase unity-api ofono networkmanager libsecret url-dispatcher gsettings-qt libqofono libqtdbustest libqtdbusmock gmenuharness ];
++
++  cmakeFlags = [ "-DGSETTINGS_LOCALINSTALL=ON" ];
 +
 +  meta = with lib; {
-+    description = "GMenu harness library";
++    description = "Systems settings menu service - Network indicator";
 +    longDescription = ''
-+      This is a library to test GMenuModel structures.
++      The Indicator-network service is responsible for exporting the system settings
++      menu through dbus.
++      Includes the Ubuntu Connectivity API.
 +    '';
-+    homepage = "https://launchpad.net/gmenuharness";
-+    license = licenses.lgpl3Only;
++    homepage = "https://launchpad.net/indicator-network";
++    license = with licenses; [ gpl3Only lgpl3Only ];
 +    maintainers = with maintainers; [ OPNA2608 ];
 +    platforms = platforms.linux;
 +  };
