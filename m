@@ -1,12 +1,12 @@
 From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Mon, 04 Jan 2021 18:57:56 +0000
-Message-ID: <100402.rc551504384@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jan 2021 19:06:40 +0000
+Message-ID: <100402.rc551508838@nixpkgs.nixlore.dev>
 In-Reply-To: <100402.rc526317841@nixpkgs.nixlore.dev>
 References: <100402@nixpkgs.nixlore.dev> <100402.rc526317841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551504384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551508838
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        # !!! We'd like "nv" here, but it segfaults the X server.
 > -        default = [ "radeon" "cirrus" "vesa" "modesetting" ];
 
-As far as I am aware, `nouveau` is better than `modesetting` for NVIDIA.
+With `default = [ "amdgpu" "nouveau" "modesetting" ];` is there any situation where `vesa` would be needed?
