@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] [nix-update-cpan] perlPackages.MojoPg: 4.19 -> 4.22
-Date: Mon, 04 Jan 2021 19:55:06 +0000
-Message-ID: <108423.patch.26a13e8d4107@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] [nix-update-cpan] perlPackages.Moo: 2.004000 -> 2.004004
+Date: Mon, 04 Jan 2021 19:55:07 +0000
+Message-ID: <108423.patch.bd11cefbb19d@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/26a13e8d4107b5db5fea71906aa2c5226e417f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/bd11cefbb19d8c7812c53a654fbdfa6bcc1abee3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a62e435a46fc..e07f45baa89f 100644
+index e07f45baa89f..9fd75e678ec2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13575,10 +13575,10 @@ let
+@@ -13622,10 +13622,10 @@ let
  
-   MojoPg = buildPerlPackage {
-     pname = "Mojo-Pg";
--    version = "4.19";
-+    version = "4.22";
+   Moo = buildPerlPackage {
+     pname = "Moo";
+-    version = "2.004000";
++    version = "2.004004";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.19.tar.gz";
--      sha256 = "5061eaddddb52c9daf2cbc34bb21e9aeea6ae58a22775fdf1ffa747905ebc992";
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.22.tar.gz";
-+      sha256 = "11s3f3km6i3in9wx9q4rkxgvj9rc6w8pdahrc19hi6zkxz3i87nr";
+-      url = "mirror://cpan/authors/id/H/HA/HAARG/Moo-2.004000.tar.gz";
+-      sha256 = "323240d000394cf38ec42e865b05cb8928f625c82c9391cd2cdc72b33c51b834";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Moo-2.004004.tar.gz";
++      sha256 = "0ii2rzzs0wfc697d7v3s76fi1y3kl7p1hvxbv330i1vq2nqpfjvi";
      };
-     propagatedBuildInputs = [ DBDPg Mojolicious SQLAbstract ];
-     buildInputs = [ TestDeep ];
+     buildInputs = [ TestFatal ];
+     propagatedBuildInputs = [ ClassMethodModifiers ModuleRuntime RoleTiny SubQuote ];
