@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] [nix-update-cpan] perlPackages.FilePath: 2.17 -> 2.18
-Date: Mon, 04 Jan 2021 19:54:26 +0000
-Message-ID: <108423.patch.d57f2ff86341@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] [nix-update-cpan] perlPackages.FileRemove: 1.58 -> 1.60
+Date: Mon, 04 Jan 2021 19:54:27 +0000
+Message-ID: <108423.patch.d9e4bee86761@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d57f2ff863416cddb97928ed9e2704d9da5cbf8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d9e4bee86761552ca0309d7ca39d74f801dc4ce5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 28aeb4f347a1..5aaa472b1104 100644
+index 5aaa472b1104..2356d7ae4e3f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8022,10 +8022,10 @@ let
+@@ -8081,10 +8081,10 @@ let
  
-   FilePath = buildPerlPackage {
-     pname = "File-Path";
--    version = "2.17";
-+    version = "2.18";
+   FileRemove = buildPerlModule {
+     pname = "File-Remove";
+-    version = "1.58";
++    version = "1.60";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.17.tar.gz";
--      sha256 = "8c506dfd69a70fdd5f1212fe58fbc53620a89a8293e2ac6860570f868269fb31";
-+      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.18.tar.gz";
-+      sha256 = "1pddss5hwzng0rxgsi8cz3hcsaarkxzkayydx53dylxkxlbhl3wq";
+-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/File-Remove-1.58.tar.gz";
+-      sha256 = "1n6h5w3sp2bs4cfrifdx2z15cfpb4r536179mx1a12xbmj1yrxl1";
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/File-Remove-1.60.tar.gz";
++      sha256 = "19lc9xr8w38i4bq3mbr0hadmyjm1dgyh6587gmlxbipdzx02lvp8";
      };
-     meta = {
-       description = "Create or remove directory trees";
+   };
+ 
