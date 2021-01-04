@@ -1,25 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flufl_i18n: 3.1.3 -> 3.1.4
-Date: Mon, 04 Jan 2021 23:19:16 +0000
-Message-ID: <108315.r561414905@nixpkgs.nixlore.dev>
-In-Reply-To: <108315@nixpkgs.nixlore.dev>
-References: <108315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bedops: init 2.4.39
+Date: Mon, 04 Jan 2021 23:20:27 +0000
+Message-ID: <108433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108315#pullrequestreview-561414905
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108433
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/108315
+###### Things done
 
-10 packages built:
-mailman python37Packages.flufl_i18n python37Packages.mailman python37Packages.mailman-hyperkitty python38Packages.flufl_i18n python38Packages.mailman python38Packages.mailman-hyperkitty python39Packages.flufl_i18n python39Packages.mailman python39Packages.mailman-hyperkitty
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108433
+base-commit: f295110b26195185e5d43a46bd87e639722cfba7
