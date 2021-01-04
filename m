@@ -1,15 +1,24 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laminar: 0.8 -> 1.0
-Date: Mon, 04 Jan 2021 10:34:04 +0000
-Message-ID: <108334.c753896285@nixpkgs.nixlore.dev>
-In-Reply-To: <108334@nixpkgs.nixlore.dev>
-References: <108334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zdoom: refactor
+Date: Mon, 04 Jan 2021 10:35:55 +0000
+Message-ID: <108299.rc551236316@nixpkgs.nixlore.dev>
+In-Reply-To: <108299.rc551178238@nixpkgs.nixlore.dev>
+References: <108299@nixpkgs.nixlore.dev> <108299.rc551178238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108334#issuecomment-753896285
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299#discussion_r551236316
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mentioning @KAction as maintainer, since that apparently hadn‘t happened automatically.
+> diff --git a/pkgs/games/zdoom/zdbsp.nix b/pkgs/games/zdoom/zdbsp.nix
+> @@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+>      description = "ZDoom's internal node builder for DOOM maps";
+>      homepage = "https://zdoom.org/wiki/ZDBSP";
+>      license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ertes];
+> -    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ ertes ];
+
+sure, why not
