@@ -1,41 +1,42 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/dovecot: enable dovecot_pigeonhole plugin
-Date: Mon, 04 Jan 2021 16:41:45 +0000
-Message-ID: <108404.patch.653f805f098d@nixpkgs.nixlore.dev>
-In-Reply-To: <108404@nixpkgs.nixlore.dev>
-References: <108404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] dovecot: 2.3.11.3 -> 2.3.13
+Date: Mon, 04 Jan 2021 16:41:50 +0000
+Message-ID: <108405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108404/commits/653f805f098de519f0204e1eed00b26e80d03ce2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108405
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This plugin is used commonly enough that we should ensure it still
-builds (and dovecot works) after loading it.
+###### Motivation for this change
 
-This is not yet perfect as we aren't testing any of it's functionality
-but at least we ensure that dovecot continues to do the regular job.
+Backport of #108404
+
+This fixes CVE_2020-24386, CVE-2020-25725 and a bunch of regular bugs
+[1].
+
+* CVE-2020-24386: Specially crafted command can cause IMAP hibernate to
+	  allow logged in user to access other people's emails and filesystem
+	  information.
+
+* CVE-2020-25275: Mail delivery / parsing crashed when the 10 000th MIME part was
+  message/rfc822 (or if parent was multipart/digest). This happened
+  due to earlier MIME parsing changes for CVE-2020-12100.
+
+[1] https://raw.githubusercontent.com/dovecot/core/2.3.13/NEWS
+
+
+
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+
 ---
- nixos/tests/dovecot.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/dovecot.nix b/nixos/tests/dovecot.nix
-index bcbe234fd805..1129e3b45d9d 100644
---- a/nixos/tests/dovecot.nix
-+++ b/nixos/tests/dovecot.nix
-@@ -4,8 +4,11 @@ import ./make-test-python.nix {
-   machine = { pkgs, ... }: {
-     imports = [ common/user-account.nix ];
-     services.postfix.enable = true;
--    services.dovecot2.enable = true;
--    services.dovecot2.protocols = [ "imap" "pop3" ];
-+    services.dovecot2 = {
-+      enable = true;
-+      protocols = [ "imap" "pop3" ];
-+      modules = [ pkgs.dovecot_pigeonhole ];
-+    };
-     environment.systemPackages = let
-       sendTestMail = pkgs.writeScriptBin "send-testmail" ''
-         #!${pkgs.runtimeShell}
+GitHub: https://github.com/NixOS/nixpkgs/pull/108405
+base-commit: c5c6009fb436efe5732e07cd0e5692f495321752
