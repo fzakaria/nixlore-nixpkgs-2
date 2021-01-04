@@ -1,36 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-whois: init at 0.7.3
-Date: Mon, 04 Jan 2021 10:56:00 +0000
-Message-ID: <108384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-whois: init at 0.7.3
+Date: Mon, 04 Jan 2021 10:56:01 +0000
+Message-ID: <108384.patch.779662af3029@nixpkgs.nixlore.dev>
+In-Reply-To: <108384@nixpkgs.nixlore.dev>
+References: <108384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108384/commits/779662af30293df050e7ea7403611a6babaae073
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to produce parsed WHOIS data
-
-https://github.com/richardpenman/whois
-
-This is a Home Assistant dependency. Also, related to #81418.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108384
-base-commit: 6ac4c2d1f60e8e3b37ac55e230edd5a321aa8a49
+ .../python-modules/python-whois/default.nix   | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-whois/default.nix
+
+diff --git a/pkgs/development/python-modules/python-whois/default.nix b/pkgs/development/python-modules/python-whois/default.nix
+new file mode 100644
+index 000000000000..c4d163100ca9
+--- /dev/null
++++ b/pkgs/development/python-modules/python-whois/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, future
++, nose
++, pytestCheckHook
++, simplejson
++}:
++
++buildPythonPackage rec {
++  pname = "python-whois";
++  version = "0.7.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "05jaxbnlw5wck0hl124py364jqrx7a4mmv0hy3d2jzvmp0012sk5";
++  };
++
++  propagatedBuildInputs = [ future ];
++
++  checkInputs = [
++    nose
++    pytestCheckHook
++    simplejson
++  ];
++
++  # Exclude tests that require network access
++  disabledTests = [
++    "test_dk_parse"
++    "test_ipv4"
++    "test_ipv6"
++  ];
++  pythonImportsCheck = [ "whois" ];
++
++  meta = with lib; {
++    description = "Python module to produce parsed WHOIS data";
++    homepage = "https://github.com/richardpenman/whois";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cfb9ac52ccb1..c91cbc93214b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6147,6 +6147,8 @@ in {
+ 
+   python-vlc = callPackage ../development/python-modules/python-vlc { };
+ 
++  python-whois = callPackage ../development/python-modules/python-whois { };
++
+   python-wifi = callPackage ../development/python-modules/python-wifi { };
+ 
+   python-xmp-toolkit = callPackage ../development/python-modules/python-xmp-toolkit { };
