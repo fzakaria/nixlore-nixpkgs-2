@@ -1,67 +1,81 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/34] lomiri.libqtdbusmock: init at unstable 2019-09-09
-Date: Mon, 04 Jan 2021 02:49:31 +0000
-Message-ID: <108366.patch.44249af41aa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/34] lomiri.dbus-cpp: init at unstable 2018-04-09
+Date: Mon, 04 Jan 2021 02:49:32 +0000
+Message-ID: <108366.patch.01986b4e640f@nixpkgs.nixlore.dev>
 In-Reply-To: <108366@nixpkgs.nixlore.dev>
 References: <108366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/44249af41aa62b3765a1aaf90859f58c9e42b482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/01986b4e640f87d32513eb521a464e03564faab9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix              |  1 +
- .../desktops/lomiri/libqtdbusmock/default.nix | 30 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/libqtdbusmock/default.nix
+ pkgs/desktops/lomiri/dbus-cpp/default.nix | 44 +++++++++++++++++++++++
+ pkgs/desktops/lomiri/default.nix          |  1 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/dbus-cpp/default.nix
 
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index d28d6ee75c8b..a499c3828cca 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -11,5 +11,6 @@ let
-     qmenumodel = callPackage ./qmenumodel { };
-     ubuntu-app-launch = callPackage ./ubuntu-app-launch { };
-     ubuntu-ui-toolkit = callPackage ./ubuntu-ui-toolkit { };
-+    libqtdbusmock = callPackage ./libqtdbusmock { };
-   };
- in makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/libqtdbusmock/default.nix b/pkgs/desktops/lomiri/libqtdbusmock/default.nix
+diff --git a/pkgs/desktops/lomiri/dbus-cpp/default.nix b/pkgs/desktops/lomiri/dbus-cpp/default.nix
 new file mode 100644
-index 000000000000..d6b933c9d0ab
+index 000000000000..d884d0524a5d
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/libqtdbusmock/default.nix
-@@ -0,0 +1,30 @@
-+{ mkDerivation, lib, fetchFromGitHub
-+, cmake, cmake-extras
-+, qtbase, libqtdbustest, networkmanager
++++ b/pkgs/desktops/lomiri/dbus-cpp/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchFromGitHub, fetchpatch
++, cmake, cmake-extras, lsb-release, properties-cpp
++, boost, libxml2, dbus, process-cpp
 +}:
 +
-+mkDerivation rec {
-+  pname = "libqtdbusmock-unstable";
-+  version = "2019-09-09";
++stdenv.mkDerivation rec {
++  pname = "dbus-cpp-unstable";
++  version = "2018-04-09";
 +
 +  src = fetchFromGitHub {
-+    owner = "ubports";
-+    repo = "libqtdbusmock";
-+    rev = "1e9fd84aa31c7b858b90e2bbbdcadf081549fa65";
-+    sha256 = "1i1lwapnn9jk7wa8v4x88lc175snqzljz2773rbqfwa0i1rccb7g";
++    owner = "lib-cpp";
++    repo = "dbus-cpp";
++    rev = "967dc1caf0efe0a1286c308e8e8dd1bf7da5f3ee";
++    sha256 = "17n7gnqc6zlcjj80rk982rnpn4q1jck99mlj263n45psxq78hq23";
 +  };
 +
-+  nativeBuildInputs = [ cmake cmake-extras ];
++  patches = [
++    (fetchpatch {
++      name = "dbus-cpp-Fix_build_with_newer_Boost.patch";
++      url = "https://github.com/lib-cpp/dbus-cpp/pull/2/commits/0cec0d810b5762d943c113aa27677a625661e189.patch";
++      sha256 = "15b3g3lbgydygvdnq3c2bydybp35azmn3dgp0f6silg27am50s8j";
++    })
++  ];
 +
-+  buildInputs = [ qtbase libqtdbustest networkmanager ];
++  nativeBuildInputs = [ cmake lsb-release cmake-extras properties-cpp ];
 +
-+  meta= with lib; {
-+    description = "Library for mocking DBus interactions using Qt";
++  buildInputs = [ boost libxml2 dbus process-cpp ];
++
++  cmakeFlags = [
++    "-DCMAKE_CXX_FLAGS=-Wno-error=deprecated-copy"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Header-only dbus-binding leveraging C++-11";
 +    longDescription = ''
-+      A simple library for mocking DBus services with a Qt API.
++      A header-only dbus-binding leveraging C++-11, relying on compile-time
++      polymorphism to integrate with arbitrary type systems.
 +    '';
-+    license = licenses.lgpl3Only;
++    # CMake files are GPL2+, everything else LGPL3
++    license = with licenses; [ lgpl3Only gpl2Plus ];
 +    maintainers = with maintainers; [ OPNA2608 ];
 +    platforms = platforms.linux;
 +  };
 +}
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index a499c3828cca..08d1f9ca2eb1 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -12,5 +12,6 @@ let
+     ubuntu-app-launch = callPackage ./ubuntu-app-launch { };
+     ubuntu-ui-toolkit = callPackage ./ubuntu-ui-toolkit { };
+     libqtdbusmock = callPackage ./libqtdbusmock { };
++    dbus-cpp = callPackage ./dbus-cpp { };
+   };
+ in makeScope libsForQt5.newScope packages
