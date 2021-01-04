@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] pythonPackages: cleanups, test disabled if there are not tests, dependency fixes, add aliases for pytest packages with _
-Date: Mon, 04 Jan 2021 19:22:25 +0000
-Message-ID: <108378.rc551517043@nixpkgs.nixlore.dev>
-In-Reply-To: <108378.rc551321534@nixpkgs.nixlore.dev>
-References: <108378@nixpkgs.nixlore.dev> <108378.rc551321534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-nuke: init at 2.14.0
+Date: Mon, 04 Jan 2021 19:33:53 +0000
+Message-ID: <108420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378#discussion_r551517043
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108420
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  postBuild = ''
-> +    cd ../..
-> +  '';
-> +
-> +  installPhase = ''
+###### Motivation for this change
 
-I am going to pass the wheel through a let in here and working in another PR on the hook otherwise this one gets never merged.
+Package https://github.com/rebuy-de/aws-nuke
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108420
+base-commit: f284b44089bfd83bdba704789cb4ac457c374831
