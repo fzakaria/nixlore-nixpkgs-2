@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: init at 1.3.0
-Date: Mon, 04 Jan 2021 14:21:13 +0000
-Message-ID: <108388.c754001955@nixpkgs.nixlore.dev>
-In-Reply-To: <108388@nixpkgs.nixlore.dev>
-References: <108388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imv: 4.1.0 -> 4.2.0
+Date: Mon, 04 Jan 2021 14:23:31 +0000
+Message-ID: <108309.rc551345533@nixpkgs.nixlore.dev>
+In-Reply-To: <108309.patch.4f927ee34182@nixpkgs.nixlore.dev>
+References: <108309@nixpkgs.nixlore.dev> <108309.patch.4f927ee34182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108388#issuecomment-754001955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108309#discussion_r551345533
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
+> @@ -1,61 +1,116 @@
+> [...]
+>  
+> +let
+> +  windowSystem =
+> +    let
+> +      # alias wayland too avoid infinite recursion
+> +      wl = wayland;
+> +    in rec {
+> +      x11 = {
 
-Result of `nixpkgs-review pr 108388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- cargo-valgrind
+Cool idea!
