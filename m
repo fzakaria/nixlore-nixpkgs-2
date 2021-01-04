@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] pythonPackages: cleanups, test disabled if there are not tests, dependency fixes, add aliases for pytest packages with _
-Date: Mon, 04 Jan 2021 17:25:15 +0000
-Message-ID: <108378.rc551457334@nixpkgs.nixlore.dev>
-In-Reply-To: <108378.rc551321534@nixpkgs.nixlore.dev>
-References: <108378@nixpkgs.nixlore.dev> <108378.rc551321534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: add VOD-related modules from Kaltura
+Date: Mon, 04 Jan 2021 17:40:23 +0000
+Message-ID: <108406.r561213542@nixpkgs.nixlore.dev>
+In-Reply-To: <108406@nixpkgs.nixlore.dev>
+References: <108406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378#discussion_r551457334
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108406#pullrequestreview-561213542
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  postBuild = ''
-> +    cd ../..
-> +  '';
-> +
-> +  installPhase = ''
+Approved.
 
-Ideally build functions are composed of hooks, so the latter.
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
