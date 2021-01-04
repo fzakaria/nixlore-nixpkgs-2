@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] [nix-update-cpan] perlPackages.MojoJWT: 0.08 -> 0.09
-Date: Mon, 04 Jan 2021 19:55:05 +0000
-Message-ID: <108423.patch.0fc47bb9e82c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [nix-update-cpan] perlPackages.MojoPg: 4.19 -> 4.22
+Date: Mon, 04 Jan 2021 19:55:06 +0000
+Message-ID: <108423.patch.26a13e8d4107@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/0fc47bb9e82cc434c0f891368373c27c52fab054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/26a13e8d4107b5db5fea71906aa2c5226e417f56
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index df114fc50abb..a62e435a46fc 100644
+index a62e435a46fc..e07f45baa89f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13558,10 +13558,10 @@ let
+@@ -13575,10 +13575,10 @@ let
  
-   MojoJWT = buildPerlModule {
-     pname = "Mojo-JWT";
--    version = "0.08";
-+    version = "0.09";
+   MojoPg = buildPerlPackage {
+     pname = "Mojo-Pg";
+-    version = "4.19";
++    version = "4.22";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JB/JBERGER/Mojo-JWT-0.08.tar.gz";
--      sha256 = "c910229e1182266b6666a2d65deea381a04e48d3aa788c42461b3184006934de";
-+      url = "mirror://cpan/authors/id/J/JB/JBERGER/Mojo-JWT-0.09.tar.gz";
-+      sha256 = "11jqm2sbgf5nikkb0d56xxwrd74757ks53nh8p72nvqc7sc06kn0";
+-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.19.tar.gz";
+-      sha256 = "5061eaddddb52c9daf2cbc34bb21e9aeea6ae58a22775fdf1ffa747905ebc992";
++      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.22.tar.gz";
++      sha256 = "11s3f3km6i3in9wx9q4rkxgvj9rc6w8pdahrc19hi6zkxz3i87nr";
      };
-     buildInputs = [ ModuleBuildTiny ];
-     propagatedBuildInputs = [ Mojolicious ];
+     propagatedBuildInputs = [ DBDPg Mojolicious SQLAbstract ];
+     buildInputs = [ TestDeep ];
