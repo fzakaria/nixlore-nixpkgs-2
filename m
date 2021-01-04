@@ -1,37 +1,68 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] [nix-update-cpan] perlPackages.DBFile: 1.853 -> 1.855
-Date: Mon, 04 Jan 2021 19:54:14 +0000
-Message-ID: <108423.patch.6346861c683d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] [nix-update-cpan] perlPackages.DBIxClass: 0.082841 -> 0.082842
+Date: Mon, 04 Jan 2021 19:54:15 +0000
+Message-ID: <108423.patch.f3ed0369c26e@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/6346861c683d80f3f0b98c6018b7d59d60b1157b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/f3ed0369c26e6b1377c6d0c5d7e7feaf5713dbbb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dependencies:
+perlPackages.SQLAbstractClassic: init at 1.91
+
+DBIx::Class replaced dependency SQL::Abstract with
+SQL::Abstract::Classic
+https://metacpan.org/source/RIBASUSHI/DBIx-Class-0.082842/Changes
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3b49404426a0..75578b3ead3b 100644
+index 75578b3ead3b..e7e69347bdbc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5727,11 +5727,11 @@ let
+@@ -5815,13 +5815,13 @@ let
  
-   DBFile = buildPerlPackage {
-     pname = "DB_File";
--    version = "1.853";
-+    version = "1.855";
- 
+   DBIxClass = buildPerlPackage {
+     pname = "DBIx-Class";
+-    version = "0.082841";
++    version = "0.082842";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PM/PMQS/DB_File-1.853.tar.gz";
--      sha256 = "1y967si45vj0skip1hnhicbv9da29fv6qcfwnsbnvj06n36mkj6h";
-+      url = "mirror://cpan/authors/id/P/PM/PMQS/DB_File-1.855.tar.gz";
-+      sha256 = "0q599h7g4jkzks5dxf1zifx9k7l9vif26r2dlgkzxkg6bfif5zyr";
+-      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082841.tar.gz";
+-      sha256 = "d705f85825aced299020534349778537524526d64f524217ca362787f683c3bd";
++      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082842.tar.gz";
++      sha256 = "1rh7idjjbibc1zmiaaarask434lh0lx7f2xyfwmy37k9fa0xcpmh";
      };
+     buildInputs = [ DBDSQLite TestDeep TestException TestWarn ];
+-    propagatedBuildInputs = [ ClassAccessorGrouped ClassC3Componentised ConfigAny ContextPreserve DBI DataDumperConcise DataPage DevelGlobalDestruction ModuleFind PathClass SQLAbstract ScopeGuard SubName namespaceclean ];
++    propagatedBuildInputs = [ ClassAccessorGrouped ClassC3Componentised ConfigAny ContextPreserve DBI DataDumperConcise DataPage DevelGlobalDestruction ModuleFind PathClass SQLAbstractClassic ScopeGuard SubName namespaceclean ];
+     meta = {
+       homepage = "https://metacpan.org/pod/DBIx::Class";
+       description = "Extensible and flexible object <-> relational mapper";
+@@ -18265,6 +18265,21 @@ let
+     };
+   };
  
-     preConfigure = ''
++  SQLAbstractClassic = buildPerlPackage {
++    pname = "SQL-Abstract-Classic";
++    version = "1.91";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/SQL-Abstract-Classic-1.91.tar.gz";
++      sha256 = "0a7g13hs3kdxrjn43sfli09mgsi9d6w0dfw6hlk268av17yisgaf";
++    };
++    buildInputs = [ TestDeep TestException TestWarn ];
++    propagatedBuildInputs = [ SQLAbstract ];
++    meta = {
++      description = "Generate SQL from Perl data structures";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   SQLAbstractLimit = buildPerlModule {
+     pname = "SQL-Abstract-Limit";
+     version = "0.141";
