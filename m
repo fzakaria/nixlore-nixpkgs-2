@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.autobahn: 20.7.1 -> 20.12.3
-Date: Mon, 04 Jan 2021 12:46:37 +0000
-Message-ID: <108390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.autobahn: 20.7.1 -> 20.12.3
+Date: Mon, 04 Jan 2021 12:46:38 +0000
+Message-ID: <108390.patch.8d668463b088@nixpkgs.nixlore.dev>
+In-Reply-To: <108390@nixpkgs.nixlore.dev>
+References: <108390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108390/commits/8d668463b0883b2e21ba2e2635cd5f9bbc409b18
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 20.12.3.
-
-This fixes [CVE-2020-35678](https://nvd.nist.gov/vuln/detail/CVE-2020-35678) -> [Upstream change](https://github.com/crossbario/autobahn-python/pull/1439).
-
-Change log: https://autobahn.readthedocs.io/en/latest/changelog.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108390
-base-commit: dd23fc0ca20389fecceb6b946ba7741b05efadfb
+ pkgs/development/python-modules/autobahn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+index 909fb65996ba..12aa86774d88 100644
+--- a/pkgs/development/python-modules/autobahn/default.nix
++++ b/pkgs/development/python-modules/autobahn/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ buildPythonPackage rec {
+   pname = "autobahn";
+-  version = "20.7.1";
++  version = "20.12.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "86bbce30cdd407137c57670993a8f9bfdfe3f8e994b889181d85e844d5aa8dfb";
++    sha256 = "15b8zm7jalwisfwc08szxy3bh2bnn0hd41dbsnswi0lqwbh962j1";
+   };
+ 
+   propagatedBuildInputs = [ six txaio twisted zope_interface cffi cryptography pynacl ] ++
