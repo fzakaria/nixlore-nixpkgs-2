@@ -1,21 +1,58 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup: free() Invalid Pointer
-Date: Mon, 04 Jan 2021 12:47:27 +0000
-Message-ID: <108262.c753955921@nixpkgs.nixlore.dev>
-In-Reply-To: <108262@nixpkgs.nixlore.dev>
-References: <108262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 2.9.2 -> 2.10.0
+Date: Mon, 04 Jan 2021 12:53:05 +0000
+Message-ID: <108145.c753958320@nixpkgs.nixlore.dev>
+In-Reply-To: <108145@nixpkgs.nixlore.dev>
+References: <108145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753955921
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108145#issuecomment-753958320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, that's good. If you run into additional problems, try disabling the whole profile - it changes lots of options that could be detrimental to stability, performance or both.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I don't think any package or service should have to check `environment.memoryAllocator.provider` - the option already warns in its description that
+Result of `nixpkgs-review pr 108145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Selecting an alternative allocator (i.e., anything other than `libc`) may result in instability, data loss, and/or service failure.
+1 package marked as broken and skipped:
 
-It should therefore be considered highly experimental, as should the `hardened.nix` profile. It should probably be noted in the manual and source of the profile that it's risky, though.
+- python39Packages.sqlalchemy_migrate
+
+  1 package failed to build and are new build failure:
+
+- pytrainer: log was empty
+
+29 packages built:
+
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- buildbot-worker (python38Packages.buildbot-worker)
+- python37Packages.buildbot
+- python37Packages.buildbot-full
+- python37Packages.buildbot-pkg
+- python37Packages.buildbot-plugins.console-view
+- python37Packages.buildbot-plugins.grid-view
+- python37Packages.buildbot-plugins.waterfall-view
+- python37Packages.buildbot-plugins.wsgi-dashboards
+- python37Packages.buildbot-plugins.www
+- python37Packages.buildbot-ui
+- python37Packages.buildbot-worker
+- python37Packages.sqlalchemy_migrate
+- python38Packages.buildbot-pkg
+- python38Packages.buildbot-plugins.console-view
+- python38Packages.buildbot-plugins.grid-view
+- python38Packages.buildbot-plugins.waterfall-view
+- python38Packages.buildbot-plugins.wsgi-dashboards
+- python38Packages.buildbot-plugins.www
+- python38Packages.sqlalchemy_migrate
+- python39Packages.buildbot-pkg
+- python39Packages.buildbot-plugins.console-view
+- python39Packages.buildbot-plugins.grid-view
+- python39Packages.buildbot-plugins.waterfall-view
+- python39Packages.buildbot-plugins.wsgi-dashboards
+- python39Packages.buildbot-plugins.www
+- python39Packages.buildbot-worker
