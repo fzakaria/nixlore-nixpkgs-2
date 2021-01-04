@@ -1,35 +1,61 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add scipy and pyyaml to FreeCAD, fix vtk8 build on gcc10
-Date: Mon, 04 Jan 2021 21:05:49 +0000
-Message-ID: <108424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Update default.nix and generic.nix: updated deps for vtk and freecad (vtk8 doesn't build with gcc10)
+Date: Mon, 04 Jan 2021 21:05:50 +0000
+Message-ID: <108424.patch.a099f03c01a1@nixpkgs.nixlore.dev>
+In-Reply-To: <108424@nixpkgs.nixlore.dev>
+References: <108424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424/commits/a099f03c01a12e7cb69736fbf69029d5931de53c
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Custom build of `freecad` (for additional python modules needed by additional Workbenches) fails due to `vtk` build failing on `gcc10`
-
-###### Things done
-
-FreeCAD `PyrateWorkbench` (possibly others) needs `scipy` and `pyyaml`, these were added to the py-packages in the `freecad` nix. The `freecad` dep `vtk-8.2.0` fails to build with `gcc10`, modified the build file to require the `gcc9` env.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108424
-base-commit: 32b542bd48e3a6a844f1bd60ac02f3838650bed2
+ pkgs/applications/graphics/freecad/default.nix | 4 ++++
+ pkgs/development/libraries/vtk/generic.nix     | 4 ++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index f1e366b65699..52854bd774b0 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -26,6 +26,9 @@ in mkDerivation rec {
+     wrapQtAppsHook
+   ];
+ 
++  # extra python pkgs for WorkBenches
++  # propagatedBuildInputs = [ yaml ];
++
+   buildInputs = [
+     cmake coin3d xercesc ode eigen opencascade-occt gts
+     zlib swig gfortran soqt libf2c makeWrapper mpi vtk hdf5 medfile
+@@ -33,6 +36,7 @@ in mkDerivation rec {
+   ] ++ (with pythonPackages; [
+     matplotlib pycollada shiboken2 pyside2 pyside2-tools pivy python boost
+     GitPython # for addon manager
++    scipy pyyaml # (at least for) PyrateWorkbench
+   ]);
+ 
+   cmakeFlags = [
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 7bfd8d9fcfff..0e0a54552ba7 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -1,5 +1,5 @@
+ { majorVersion, minorVersion, sourceSha256, patchesToFetch ? [] }:
+-{ stdenv, lib, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
++{ gcc9Stdenv, stdenv, lib, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
+ , fetchpatch
+ , enableQt ? false, wrapQtAppsHook, qtbase, qtx11extras, qttools
+ , enablePython ? false, pythonInterpreter ? throw "vtk: Python support requested, but no python interpreter was given."
+@@ -13,7 +13,7 @@ let
+ 
+   pythonMajor = lib.substring 0 1 pythonInterpreter.pythonVersion;
+ 
+-in stdenv.mkDerivation rec {
++in gcc9Stdenv.mkDerivation rec {
+   pname = "vtk${optionalString enableQt "-qvtk"}";
+   version = "${majorVersion}.${minorVersion}";
+ 
