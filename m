@@ -1,34 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: patch runtime dlopen calls
-Date: Mon, 04 Jan 2021 13:35:28 +0000
-Message-ID: <108032.c753978205@nixpkgs.nixlore.dev>
-In-Reply-To: <108032@nixpkgs.nixlore.dev>
-References: <108032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
+Date: Mon, 04 Jan 2021 14:05:00 +0000
+Message-ID: <107965.c753993162@nixpkgs.nixlore.dev>
+In-Reply-To: <107965@nixpkgs.nixlore.dev>
+References: <107965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108032#issuecomment-753978205
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-753993162
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 05:11 04.01.21, Florian Klink wrote:
-> Making this overridable was discussed in https://github.com/NixOS/nixpkgs/pull/108032#discussion_r550501341, but left out for now. We could expose this somehow, and graphical systems could possibly pass in another `systemd.package`.
+I looked through this PR briefly, and I was wondering if it's possible to have the optimizations as a deterministic input. That would probably be a separate PR, though.
 
-We might even allow for runtime detection explicitly in some case. I
-could imagine some of the features to be runtime discoverable by
-pointing them at /run/current-system/systemd/extra-libs (or something
-like that). This would still make the location explicit and NixOS would
-still have full control over the used shared libraries.
+Something like:
+1. Generate optimizations as part of a (new) derivation.
+2. Use optimizations as input to the python interpreter build. This could either be an optional or default argument, I'm open to either.
+3. Output a deterministic, but optimized, python interpreter.
 
-I could really see this happening and I wouldn't mind it being that way.
-As long as we are not relying on LD_LIBRARY_PATH etc.. during runtime.
-The daemon might be executed in a different environment than your
-`systemctl` or `journalctl` invocations thus having a well defined
-location for those sounds sane.
-
-I would probably *not* want this in a systemctl that is shipped for
-users of just nixpkgs on e.g. Debian. There you probably want the
-explict dependency (as introduced in this PR) to not accidentially mix
-it with system libs or being required to create "weird"
-/run/current-system/… directories.
+Honestly, I haven't looked enough into the python optimization process to know if this is possible, it just seemed like a best-of-both-worlds scenario.
