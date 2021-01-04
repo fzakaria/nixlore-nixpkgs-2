@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] [nix-update-cpan] perlPackages.ExtUtilsMakeMaker: 7.46 -> 7.56
-Date: Mon, 04 Jan 2021 19:54:21 +0000
-Message-ID: <108423.patch.07f756ab6ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] [nix-update-cpan] perlPackages.FileHomeDir: 1.004 -> 1.006
+Date: Mon, 04 Jan 2021 19:54:22 +0000
+Message-ID: <108423.patch.4fd291ee0da0@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/07f756ab6ce5f896a03df0e8b8fffd6b6f3ba8f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/4fd291ee0da048fdade76128f45fabe602a22990
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 49b2fcbded04..5e1cafafab17 100644
+index 5e1cafafab17..3d4e8364674a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7457,10 +7457,10 @@ let
+@@ -7867,10 +7867,10 @@ let
  
-   ExtUtilsMakeMaker = buildPerlPackage {
-     pname = "ExtUtils-MakeMaker";
--    version = "7.46";
-+    version = "7.56";
+   FileHomeDir = buildPerlPackage {
+     pname = "File-HomeDir";
+-    version = "1.004";
++    version = "1.006";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BI/BINGOS/ExtUtils-MakeMaker-7.46.tar.gz";
--      sha256 = "8f4a107565392d0f36c99c849a3bfe7126ba58148a4dca334c139add0dd0d328";
-+      url = "mirror://cpan/authors/id/B/BI/BINGOS/ExtUtils-MakeMaker-7.56.tar.gz";
-+      sha256 = "05h058iwx81qs384kgyx34qnhqznavzwmhdsin65c434hga8jly9";
+-      url = "mirror://cpan/authors/id/R/RE/REHSACK/File-HomeDir-1.004.tar.gz";
+-      sha256 = "45f67e2bb5e60a7970d080e8f02079732e5a8dfc0c7c3cbdb29abfb3f9f791ad";
++      url = "mirror://cpan/authors/id/R/RE/REHSACK/File-HomeDir-1.006.tar.gz";
++      sha256 = "0ll8akqmwrh9q3nkxhv2caxlaya1fr20nbhjsjsxmxph5p33fdsr";
      };
+     propagatedBuildInputs = [ FileWhich ];
      meta = {
-       description = "Create a module Makefile";
