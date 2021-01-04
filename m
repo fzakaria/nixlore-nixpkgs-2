@@ -1,31 +1,37 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] varscan: 2.4.2 -> 2.4.4
-Date: Mon, 04 Jan 2021 23:55:55 +0000
-Message-ID: <108437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] varscan: 2.4.2 -> 2.4.4
+Date: Mon, 04 Jan 2021 23:55:56 +0000
+Message-ID: <108437.patch.56dd3fa1724e@nixpkgs.nixlore.dev>
+In-Reply-To: <108437@nixpkgs.nixlore.dev>
+References: <108437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108437/commits/56dd3fa1724eb89f0132b653ac3318f768fc394f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108437
-base-commit: a43963db12774a01af9159981d877bb8326463ca
+ pkgs/applications/science/biology/varscan/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/varscan/default.nix b/pkgs/applications/science/biology/varscan/default.nix
+index e97c8f14451f..2c395650e175 100644
+--- a/pkgs/applications/science/biology/varscan/default.nix
++++ b/pkgs/applications/science/biology/varscan/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "varscan";
+-  version = "2.4.2";
++  version = "2.4.4";
+ 
+   src = fetchurl {
+-    url = "https://github.com/dkoboldt/varscan/releases/download/${version}/VarScan.v${version}.jar";
+-    sha256 = "0cfhshinyqgwc6i7zf8lhbfybyly2x5anrz824zyvdhzz5i69zrl";
++    url = "https://github.com/dkoboldt/varscan/raw/master/VarScan.v${version}.jar";
++    sha256 = "sha256-+yO3KrZ2+1qJvQIJHCtsmv8hC5a+4E2d7mrvTYtygU0=";
+   };
+ 
+   buildInputs = [ jre makeWrapper ];
