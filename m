@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] [nix-update-cpan] perlPackages.LinkEmbedder: 1.14 -> 1.15
-Date: Mon, 04 Jan 2021 19:54:52 +0000
-Message-ID: <108423.patch.600ff01ede00@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] [nix-update-cpan] perlPackages.ListMoreUtils: 0.428 -> 0.430
+Date: Mon, 04 Jan 2021 19:54:53 +0000
+Message-ID: <108423.patch.9d4e372070ba@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/600ff01ede0039782689161ae15b86d8febb5403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/9d4e372070bab760282639d9989cd1b1abca77e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f2871a74edac..44342574f490 100644
+index 44342574f490..a526a4880fc5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11117,10 +11117,10 @@ let
+@@ -11252,10 +11252,10 @@ let
  
-   LinkEmbedder = buildPerlPackage {
-     pname = "LinkEmbedder";
--    version = "1.14";
-+    version = "1.15";
+   ListMoreUtils = buildPerlPackage {
+     pname = "List-MoreUtils";
+-    version = "0.428";
++    version = "0.430";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/LinkEmbedder-1.14.tar.gz";
--      sha256 = "1dzbh40g773ivawn1smii6jz3kisz07pcn9sbqarc857q5zaf8dq";
-+      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/LinkEmbedder-1.15.tar.gz";
-+      sha256 = "0ij2jvsiqnqz3qlzw8k3q37ys05wfh1ks2n692hs3bpg7ds3n8bc";
+-      url = "mirror://cpan/authors/id/R/RE/REHSACK/List-MoreUtils-0.428.tar.gz";
+-      sha256 = "713e0945d5f16e62d81d5f3da2b6a7b14a4ce439f6d3a7de74df1fd166476cc2";
++      url = "mirror://cpan/authors/id/R/RE/REHSACK/List-MoreUtils-0.430.tar.gz";
++      sha256 = "09v5cipjf634a1176wy2wicibzz51lry0d0yim9rnbfl5j2ggcb3";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ Mojolicious ];
+     propagatedBuildInputs = [ ExporterTiny ListMoreUtilsXS ];
+     meta = {
