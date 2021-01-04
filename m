@@ -1,17 +1,40 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulseaudio-dlna: build failure: needs python >=3.6
-Date: Mon, 04 Jan 2021 16:39:52 +0000
-Message-ID: <108394.c754081786@nixpkgs.nixlore.dev>
-In-Reply-To: <108394@nixpkgs.nixlore.dev>
-References: <108394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dovecot: 2.3.11.3 -> 2.3.13
+Date: Mon, 04 Jan 2021 16:41:41 +0000
+Message-ID: <108404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394#issuecomment-754081786
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108404
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tbh I wasn't aware of the state of that project. Seems to be abandoned: https://github.com/masmu/pulseaudio-dlna/pull/389#issuecomment-633384801
+###### Motivation for this change
 
-Should we ~mark is as broken~, remove it or try to get that python 3 branch running?
+This fixes CVE_2020-24386, CVE-2020-25725 and a bunch of regular bugs
+[1].
+
+* CVE-2020-24386: Specially crafted command can cause IMAP hibernate to
+	  allow logged in user to access other people's emails and filesystem
+	  information.
+
+* CVE-2020-25275: Mail delivery / parsing crashed when the 10 000th MIME part was
+  message/rfc822 (or if parent was multipart/digest). This happened
+  due to earlier MIME parsing changes for CVE-2020-12100.
+
+[1] https://raw.githubusercontent.com/dovecot/core/2.3.13/NEWS
+
+
+
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108404
+base-commit: bf77245202a01e542a38ba74a8800b80070eb28f
