@@ -1,12 +1,12 @@
 From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Mon, 04 Jan 2021 18:30:40 +0000
-Message-ID: <100402.rc551490484@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jan 2021 18:36:06 +0000
+Message-ID: <100402.rc551493093@nixpkgs.nixlore.dev>
 In-Reply-To: <100402.rc526317841@nixpkgs.nixlore.dev>
 References: <100402@nixpkgs.nixlore.dev> <100402.rc526317841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551490484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551493093
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        # !!! We'd like "nv" here, but it segfaults the X server.
 > -        default = [ "radeon" "cirrus" "vesa" "modesetting" ];
 
-What I am trying to understand is why someone would want to use `nouveau` at all when `nvidia` is available considering how `nvidia` is 16 to 20 times faster than `nouveau`, supports Vulkan, supports modern OpenGL, supports CUDA, etc.
+Also, the only situation I am aware of where `vesa` would be necessary is when Nixpkgs has an outdated version of `nvidia` and someone is trying to use a GPU that requires a newer version. In which case I would much prefer just to keep `nvidia` updated.
