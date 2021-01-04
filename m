@@ -1,47 +1,45 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zathura: fix fish completions
-Date: Mon, 04 Jan 2021 18:36:01 +0000
-Message-ID: <108413.patch.09f63b8b4cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <108413@nixpkgs.nixlore.dev>
-References: <108413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gnome3: Package all the Gnome extensions
+Date: Mon, 04 Jan 2021 18:41:31 +0000
+Message-ID: <108414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108413/commits/09f63b8b4cbbcf9740e56d1162c2aa1537e3732b
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fish completion checks the plugin directory for supported file types
-to complete. However the plugin dir checked was the one of the
-zathura_core derivation which of course has no plugin dir. We now patch
-up the referenced path in the wrapper derivation.
----
- pkgs/applications/misc/zathura/wrapper.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+![image](https://user-images.githubusercontent.com/131599/109440092-4d12dc80-7a31-11eb-88c3-b4425f538b21.png)
 
-diff --git a/pkgs/applications/misc/zathura/wrapper.nix b/pkgs/applications/misc/zathura/wrapper.nix
-index 7cd52e0c74f1..60e3bb9fd535 100644
---- a/pkgs/applications/misc/zathura/wrapper.nix
-+++ b/pkgs/applications/misc/zathura/wrapper.nix
-@@ -7,10 +7,19 @@ symlinkJoin {
- 
-   buildInputs = [ makeWrapper ];
- 
--  postBuild = ''
-+  postBuild = let
-+    fishCompletion = "share/fish/vendor_completions.d/zathura.fish";
-+  in ''
-     makeWrapper ${zathura_core.bin}/bin/zathura $out/bin/zathura \
-       --prefix PATH ":" "${lib.makeBinPath [ file ]}" \
-       --add-flags --plugins-dir="$out/lib/zathura"
-+
-+    # zathura fish completion references the zathura_core derivation to
-+    # check for supported plugins which live in the wrapper derivation,
-+    # so we need to fix the path to reference $out instead.
-+    rm "$out/${fishCompletion}"
-+    substitute "${zathura_core.out}/${fishCompletion}" "$out/${fishCompletion}" \
-+      --replace "${zathura_core.out}" "$out"
-   '';
- 
-   meta = with lib; {
+###### Motivation for this change
+
+An automatic way to do this that scales up and requires little manual intervention is really needed. It works by scraping extensions.gnome.org with a python script,
+that writes all relevant information into the `extensions.json`. Every attribute of besaid file can be built into a package using `buildShellExtension`.
+
+Extensions are grouped by Gnome shell version for practical reasons. Only extensions for Gnome 3.36 and 3.38 were added for now. If desired, we can always add older versions later on.
+The extensions are exposed as an attrset, `pkgs.gnome36Extensions` and `pkgs.gnome38Extensions` respectively. The package name of each extensions is generated automatically
+from its name and also contains its running index ID (e.g. `pkgs.gnome36Extensions.system-monitor-120`) to avoid collisions.
+
+The old, manually packaged extensions under `pkgs.gnomeExtensions` are left as they are for now for backwards compatibility. We could link them to the new ones and then remove
+the manual packaging, or keep them, or delete them alltogether. We could also link `pkgs.gnomeExtensions` to `pkgs.gnome38Extensions` or whatever the most recent version is (similar to what is done for `pythonPackages`).
+
+You can have a look at all the extensions [in my NUR](https://nur.nix-community.org/repos/piegames/).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 108414"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108414
+base-commit: b930639c9020b004e43eb3f462459926bace319a
