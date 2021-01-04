@@ -1,17 +1,39 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure: 1.10.1.727 -> 1.10.1.763
-Date: Mon, 04 Jan 2021 18:34:05 +0000
-Message-ID: <108187.c754141513@nixpkgs.nixlore.dev>
-In-Reply-To: <108187@nixpkgs.nixlore.dev>
-References: <108187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zathura: fix fish completions
+Date: Mon, 04 Jan 2021 18:36:00 +0000
+Message-ID: <108413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108187#issuecomment-754141513
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108413
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR author cannot set the status to `needs_merger`. Please wait for an external review.
 
-If you are not the PR author and you are reading this, please review the [usage](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md) of this bot. You may be able to help. Please make an honest attempt to resolve all outstanding issues before setting to `needs_merger`.
+###### Motivation for this change
+
+The fish completion for zathura on master only completes options, not files.
+
+The fish completion checks the plugin directory for supported file types
+to complete. However the plugin dir checked was the one of the
+zathura_core derivation which of course has no plugin dir. We now patch
+up the referenced path in the wrapper derivation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108413
+base-commit: 9af686703d6513a5b0ab01f52516d149f686267d
