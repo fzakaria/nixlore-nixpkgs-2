@@ -1,81 +1,75 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] lomiri.dbus-cpp: init at unstable 2018-04-09
-Date: Mon, 04 Jan 2021 02:49:32 +0000
-Message-ID: <108366.patch.01986b4e640f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] lomiri.trust-store: init at unstable 2020-10-08
+Date: Mon, 04 Jan 2021 02:49:33 +0000
+Message-ID: <108366.patch.b2652a6f6413@nixpkgs.nixlore.dev>
 In-Reply-To: <108366@nixpkgs.nixlore.dev>
 References: <108366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/01986b4e640f87d32513eb521a464e03564faab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/b2652a6f6413b40b05625a05b4c2c1d19bce27a9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/dbus-cpp/default.nix | 44 +++++++++++++++++++++++
- pkgs/desktops/lomiri/default.nix          |  1 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/dbus-cpp/default.nix
+ pkgs/desktops/lomiri/default.nix             |  1 +
+ pkgs/desktops/lomiri/trust-store/default.nix | 38 ++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/trust-store/default.nix
 
-diff --git a/pkgs/desktops/lomiri/dbus-cpp/default.nix b/pkgs/desktops/lomiri/dbus-cpp/default.nix
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 08d1f9ca2eb1..8edc825a00e4 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -13,5 +13,6 @@ let
+     ubuntu-ui-toolkit = callPackage ./ubuntu-ui-toolkit { };
+     libqtdbusmock = callPackage ./libqtdbusmock { };
+     dbus-cpp = callPackage ./dbus-cpp { };
++    trust-store = callPackage ./trust-store{ };
+   };
+ in makeScope libsForQt5.newScope packages
+diff --git a/pkgs/desktops/lomiri/trust-store/default.nix b/pkgs/desktops/lomiri/trust-store/default.nix
 new file mode 100644
-index 000000000000..d884d0524a5d
+index 000000000000..5a6123d90087
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/dbus-cpp/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, fetchFromGitHub, fetchpatch
-+, cmake, cmake-extras, lsb-release, properties-cpp
-+, boost, libxml2, dbus, process-cpp
++++ b/pkgs/desktops/lomiri/trust-store/default.nix
+@@ -0,0 +1,38 @@
++{ mkDerivation, lib, fetchFromGitHub
++, cmake, cmake-extras, gtest, gmock, properties-cpp
++, qtbase, qtdeclarative, boost, mir_1, glog, process-cpp, dbus-cpp, libapparmor, dbus
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "dbus-cpp-unstable";
-+  version = "2018-04-09";
++mkDerivation rec {
++  pname = "trust-store-unstable";
++  version = "2020-10-08";
 +
 +  src = fetchFromGitHub {
-+    owner = "lib-cpp";
-+    repo = "dbus-cpp";
-+    rev = "967dc1caf0efe0a1286c308e8e8dd1bf7da5f3ee";
-+    sha256 = "17n7gnqc6zlcjj80rk982rnpn4q1jck99mlj263n45psxq78hq23";
++    owner = "ubports";
++    repo = "trust-store";
++    rev = "ad94b8bcdfeafc7ff7c80bc3693f8fecb4b9b70e";
++    sha256 = "1qfi1zmipx8rjb4hkibj6q9g9ps2rw8fqd7j3w739rqbikknp9z6";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "dbus-cpp-Fix_build_with_newer_Boost.patch";
-+      url = "https://github.com/lib-cpp/dbus-cpp/pull/2/commits/0cec0d810b5762d943c113aa27677a625661e189.patch";
-+      sha256 = "15b3g3lbgydygvdnq3c2bydybp35azmn3dgp0f6silg27am50s8j";
-+    })
-+  ];
++  # patches = [
++  #   ../patches/trust-store/0001-Remove-coverage-report.patch
++  #   ../patches/trust-store/0002-Use-pkg-config-for-GTest.patch
++  # ];
 +
-+  nativeBuildInputs = [ cmake lsb-release cmake-extras properties-cpp ];
++  nativeBuildInputs = [ cmake cmake-extras gtest gmock properties-cpp ];
 +
-+  buildInputs = [ boost libxml2 dbus process-cpp ];
++  buildInputs = [ qtbase qtdeclarative boost mir_1 glog process-cpp dbus-cpp libapparmor dbus ];
 +
-+  cmakeFlags = [
-+    "-DCMAKE_CXX_FLAGS=-Wno-error=deprecated-copy"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Header-only dbus-binding leveraging C++-11";
++  meta = with lib; {
++    description = "C++11 library for persisting trust requests";
 +    longDescription = ''
-+      A header-only dbus-binding leveraging C++-11, relying on compile-time
-+      polymorphism to integrate with arbitrary type systems.
++      An API for creating, reading, updating and deleting trust requests answered by
++      users.
++      Provides a common implementation of a trust store to be used by trusted
++      helpers.
 +    '';
-+    # CMake files are GPL2+, everything else LGPL3
-+    license = with licenses; [ lgpl3Only gpl2Plus ];
++    license = licenses.lgpl3Only;
 +    maintainers = with maintainers; [ OPNA2608 ];
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index a499c3828cca..08d1f9ca2eb1 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -12,5 +12,6 @@ let
-     ubuntu-app-launch = callPackage ./ubuntu-app-launch { };
-     ubuntu-ui-toolkit = callPackage ./ubuntu-ui-toolkit { };
-     libqtdbusmock = callPackage ./libqtdbusmock { };
-+    dbus-cpp = callPackage ./dbus-cpp { };
-   };
- in makeScope libsForQt5.newScope packages
