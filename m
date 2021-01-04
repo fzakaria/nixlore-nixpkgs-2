@@ -1,17 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd: add verbose option
-Date: Mon, 04 Jan 2021 05:46:59 +0000
-Message-ID: <108294.r560789869@nixpkgs.nixlore.dev>
-In-Reply-To: <108294@nixpkgs.nixlore.dev>
-References: <108294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.servant-client[-core]: jailbreak to support QuickCheck 2.14
+Date: Mon, 04 Jan 2021 05:58:14 +0000
+Message-ID: <108362.c753774088@nixpkgs.nixlore.dev>
+In-Reply-To: <108362@nixpkgs.nixlore.dev>
+References: <108362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108294#pullrequestreview-560789869
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108362#issuecomment-753774088
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@r-burns Thanks for fixing this, I've confirmed this builds on Linux.
 
-Have not tested, but looks good to me except for the one minor suggestion.
+@GrahamcOfBorg build cachix
