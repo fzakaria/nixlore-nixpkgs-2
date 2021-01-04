@@ -1,36 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.glances-api: init at 0.2.0
-Date: Mon, 04 Jan 2021 21:08:27 +0000
-Message-ID: <108425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.glances-api: init at 0.2.0
+Date: Mon, 04 Jan 2021 21:08:28 +0000
+Message-ID: <108425.patch.9a719a0e5dac@nixpkgs.nixlore.dev>
+In-Reply-To: <108425@nixpkgs.nixlore.dev>
+References: <108425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108425/commits/9a719a0e5dacaad194fb9df0c146bcde26a2444d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python API for interacting with Glances.
-
-https://github.com/home-assistant-ecosystem/python-glances-api
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108425
-base-commit: 91b89bdbdf4c712db39e3fa37738a2e257715991
+ .../python-modules/glances-api/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glances-api/default.nix
+
+diff --git a/pkgs/development/python-modules/glances-api/default.nix b/pkgs/development/python-modules/glances-api/default.nix
+new file mode 100644
+index 000000000000..23e152c300f3
+--- /dev/null
++++ b/pkgs/development/python-modules/glances-api/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, aiohttp
++, async-timeout
++}:
++
++buildPythonPackage rec {
++  pname = "glances-api";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-ecosystem";
++    repo = "python-glances-api";
++    rev = version;
++    sha256 = "0rgv77n0lvr7d3vk4qc8svipxafmm6s4lfxrl976hsygrhaqidch";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++  ];
++
++  # no tests are present
++  doCheck = false;
++  pythonImportsCheck = [ "glances_api" ];
++
++  meta = with lib; {
++    description = "Python Wrapper for interacting with the Volkszahler API";
++    homepage = "https://github.com/home-assistant-ecosystem/python-glances-api";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4a3577020af7..b6bc33b2db71 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2466,6 +2466,8 @@ in {
+ 
+   glances = throw "glances has moved to pkgs.glances"; # added 2020-20-28
+ 
++  glances-api = callPackage ../development/python-modules/glances-api { };
++
+   glasgow = callPackage ../development/python-modules/glasgow { };
+ 
+   glob2 = callPackage ../development/python-modules/glob2 { };
