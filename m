@@ -1,12 +1,12 @@
 From: "Francesco Zanini" <francesco@zanini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nginxModules.vod: init at 2020-12-31
-Date: Mon, 04 Jan 2021 16:55:12 +0000
-Message-ID: <108406.patch.4872487cf4c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nginxModules.secure-token: init at 2020-08-28
+Date: Mon, 04 Jan 2021 16:55:13 +0000
+Message-ID: <108406.patch.f98c8b3d0414@nixpkgs.nixlore.dev>
 In-Reply-To: <108406@nixpkgs.nixlore.dev>
 References: <108406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108406/commits/4872487cf4c8e5c5017faed02573918e20637ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108406/commits/f98c8b3d0414840d4b80e1c4ddf73672ea16becd
 X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index ae658a7fdd4e..a08138343d40 100644
+index a08138343d40..9f358f1a0df2 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -462,6 +462,17 @@ in
-     inputs = [ pkgs.ffmpeg_3 ];
+@@ -320,6 +320,17 @@ in
+     };
    };
  
-+  vod = {
++  secure-token = {
 +    src = fetchFromGitHub {
-+      name = "vod";
++      name = "secure-token";
 +      owner = "kaltura";
-+      repo = "nginx-vod-module";
-+      rev = "e46079f51282d5a378e6911714b5f3a533bb7700";
-+      sha256 = "0pzzq4xcq7jg8mxwnz7srj1nczg9ajd1b8q58qlm03lny8nd2hr5";
++      repo = "nginx-secure-token-module";
++      rev = "95bdc0d1aca06ea7fe42555f71e65910bd74914d";
++      sha256 = "19wzck1xzq4kz7nyabcwzlank1k7wi7w2wn2c1mwz374c79g8ggp";
 +    };
-+    inputs = [ pkgs.ffmpeg_3 pkgs.fdk_aac pkgs.openssl pkgs.libxml2 pkgs.libiconv ];
++    inputs = [ pkgs.openssl ];
 +  };
 +
-   vts = {
+   set-misc = {
      src = fetchFromGitHub {
-       name = "vts";
+       name = "set-misc";
