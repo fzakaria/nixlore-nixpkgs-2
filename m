@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita-manjaro: 1.6 -> 1.8
-Date: Mon, 04 Jan 2021 19:38:44 +0000
-Message-ID: <108421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita-manjaro: 1.6 -> 1.8
+Date: Mon, 04 Jan 2021 19:38:45 +0000
+Message-ID: <108421.patch.af4a92ec7e64@nixpkgs.nixlore.dev>
+In-Reply-To: <108421@nixpkgs.nixlore.dev>
+References: <108421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108421/commits/af4a92ec7e641a3e97b3aa85cb009947f357b0aa
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.8](https://github.com/darkomarko42/Marwaita-manjaro/releases/tag/1.8)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108421
-base-commit: f284b44089bfd83bdba704789cb4ac457c374831
+ pkgs/data/themes/marwaita-manjaro/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita-manjaro/default.nix b/pkgs/data/themes/marwaita-manjaro/default.nix
+index 6750c0119968..27b503b842df 100644
+--- a/pkgs/data/themes/marwaita-manjaro/default.nix
++++ b/pkgs/data/themes/marwaita-manjaro/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita-manjaro";
+-  version = "1.6";
++  version = "1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "133b9ri1yhvwrm9fm648mq0xnbr9mccy6yar7d390n4659j09v3s";
++    sha256 = "0zxj20inwdfxhsc7cq6b3ijkxmrhnrwvbmyb1lw4vfjs4p4wrws0";
+   };
+ 
+   buildInputs = [
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Manjaro Style (green version) of Marwaita GTK theme";
+     homepage = "https://www.pling.com/p/1351213/";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.romildo ];
+   };
