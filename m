@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zdoom: refactor
-Date: Mon, 04 Jan 2021 08:44:44 +0000
-Message-ID: <108299.rc551180393@nixpkgs.nixlore.dev>
-In-Reply-To: <108299.rc551178238@nixpkgs.nixlore.dev>
-References: <108299@nixpkgs.nixlore.dev> <108299.rc551178238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.servant-client[-core]: jailbreak to support QuickCheck 2.14
+Date: Mon, 04 Jan 2021 08:49:13 +0000
+Message-ID: <108362.c753844470@nixpkgs.nixlore.dev>
+In-Reply-To: <108362@nixpkgs.nixlore.dev>
+References: <108362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299#discussion_r551180393
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108362#issuecomment-753844470
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/zdoom/zdbsp.nix b/pkgs/games/zdoom/zdbsp.nix
-> @@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
->      description = "ZDoom's internal node builder for DOOM maps";
->      homepage = "https://zdoom.org/wiki/ZDBSP";
->      license = licenses.gpl2Plus;
-> -    maintainers = with maintainers; [ertes];
-> -    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ ertes ];
-
-He was pretty active the last year.
+Fwiw I was able to build cachix on aarch64, so maybe the ofborg error was spurious. I guess we will see what Hydra thinks.
