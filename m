@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] [nix-update-cpan] perlPackages.Moo: 2.004000 -> 2.004004
-Date: Mon, 04 Jan 2021 19:55:07 +0000
-Message-ID: <108423.patch.bd11cefbb19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] [nix-update-cpan] perlPackages.MooXHandlesVia: 0.001008 -> 0.001009
+Date: Mon, 04 Jan 2021 19:55:08 +0000
+Message-ID: <108423.patch.76efe2530364@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/bd11cefbb19d8c7812c53a654fbdfa6bcc1abee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/76efe253036420b87da8426d957ef8f7b024af2b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e07f45baa89f..9fd75e678ec2 100644
+index 9fd75e678ec2..b65dc905fc2b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13622,10 +13622,10 @@ let
+@@ -13657,10 +13657,10 @@ let
  
-   Moo = buildPerlPackage {
-     pname = "Moo";
--    version = "2.004000";
-+    version = "2.004004";
+   MooXHandlesVia = buildPerlPackage {
+     pname = "MooX-HandlesVia";
+-    version = "0.001008";
++    version = "0.001009";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HA/HAARG/Moo-2.004000.tar.gz";
--      sha256 = "323240d000394cf38ec42e865b05cb8928f625c82c9391cd2cdc72b33c51b834";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Moo-2.004004.tar.gz";
-+      sha256 = "0ii2rzzs0wfc697d7v3s76fi1y3kl7p1hvxbv330i1vq2nqpfjvi";
+-      url = "mirror://cpan/authors/id/M/MA/MATTP/MooX-HandlesVia-0.001008.tar.gz";
+-      sha256 = "b0946f23b3537763b8a96b8a83afcdaa64fce4b45235e98064845729acccfe8c";
++      url = "mirror://cpan/authors/id/T/TO/TOBYINK/MooX-HandlesVia-0.001009.tar.gz";
++      sha256 = "04kcyflg49rclxa1nm035c05jpyvhdacjyy1wklbgv4li3im6qvi";
      };
-     buildInputs = [ TestFatal ];
-     propagatedBuildInputs = [ ClassMethodModifiers ModuleRuntime RoleTiny SubQuote ];
+     buildInputs = [ MooXTypesMooseLike TestException TestFatal ];
+     propagatedBuildInputs = [ DataPerl Moo ];
