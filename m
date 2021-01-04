@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] [nix-update-cpan] perlPackages.DevelPPPort: 3.60 -> 3.62
-Date: Mon, 04 Jan 2021 19:54:11 +0000
-Message-ID: <108423.patch.125fa4a0e6c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] [nix-update-cpan] perlPackages.DBDCSV: 0.55 -> 0.56
+Date: Mon, 04 Jan 2021 19:54:12 +0000
+Message-ID: <108423.patch.9d5ae3bb086d@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/125fa4a0e6c11bfb69ce1fd3dcee6e540cdd5b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/9d5ae3bb086d89221da1ed39bc4491f96322e491
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a8a36d85f356..ca8755e4f3ed 100644
+index ca8755e4f3ed..abd95082a665 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5520,10 +5520,10 @@ let
+@@ -5579,10 +5579,10 @@ let
  
-   DevelPPPort = buildPerlPackage {
-     pname = "Devel-PPPort";
--    version = "3.60";
-+    version = "3.62";
+   DBDCSV = buildPerlPackage {
+     pname = "DBD-CSV";
+-    version = "0.55";
++    version = "0.56";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Devel-PPPort-3.60.tar.gz";
--      sha256 = "0c7f36d2c63e1bbe4fd9670f3b093a207175068764884b9d67ea27aed6c07ea6";
-+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Devel-PPPort-3.62.tar.gz";
-+      sha256 = "16w1mmx304bhql27mgy0l1qjwjr86vn7j0133i0hln9fdz2097gi";
+-      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBD-CSV-0.55.tgz";
+-      sha256 = "4670028e46df9a3c2791740445e8a4c82840b6667cee5dd796bc5a6ad9266ddb";
++      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBD-CSV-0.56.tgz";
++      sha256 = "16rhgchwlnnvjklca0d4sa3lmlj29zc0iwclk41y5fz6kg8c2qjs";
      };
-     meta = {
-       description = "Perl/Pollution/Portability";
+     propagatedBuildInputs = [ DBI SQLStatement TextCSV_XS ];
+   };
