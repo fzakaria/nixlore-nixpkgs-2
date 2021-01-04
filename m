@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] [nix-update-cpan] perlPackages.EmailOutlookMessage: 0.919 -> 0.920
-Date: Mon, 04 Jan 2021 19:54:17 +0000
-Message-ID: <108423.patch.2f1aad1a1838@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] [nix-update-cpan] perlPackages.EmailSender: 1.300034 -> 1.300035
+Date: Mon, 04 Jan 2021 19:54:18 +0000
+Message-ID: <108423.patch.08300d5ef1b6@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/2f1aad1a18386b4a46468f23b3922b62f6b978ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/08300d5ef1b6b077b4b263564f648bff972d900c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4a72b1630ab9..86b72d1f4444 100644
+index 86b72d1f4444..1c0fe6f452b2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6919,10 +6919,10 @@ let
+@@ -6936,10 +6936,10 @@ let
  
-   EmailOutlookMessage = buildPerlModule {
-     pname = "Email-Outlook-Message";
--    version = "0.919";
-+    version = "0.920";
+   EmailSender = buildPerlPackage {
+     pname = "Email-Sender";
+-    version = "1.300034";
++    version = "1.300035";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MV/MVZ/Email-Outlook-Message-0.919.tar.gz";
--      sha256 = "0fb1gymqa8nlj540dmbb1rhs2b0ln3y9ippbgj0miswcw92iaayb";
-+      url = "mirror://cpan/authors/id/M/MV/MVZ/Email-Outlook-Message-0.920.tar.gz";
-+      sha256 = "1063wpdf90k1f6vcqvs92cwm93zvmh3l09pfnrrsp6vqkyah48lj";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-1.300034.tar.gz";
+-      sha256 = "05ac38a63b053c7c3846ffa45196e4483a5785941b0bfb615b22b7a4f04c5291";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-1.300035.tar.gz";
++      sha256 = "0yfssp3rqdx1dmgvnygarzgkpkhqm28r5sd0gh87ksk8yxndhjql";
      };
-     propagatedBuildInputs = [ EmailMIME EmailSender IOAll IOString OLEStorage_Lite ];
-     preCheck = "rm t/internals.t t/plain_jpeg_attached.t"; # these tests expect EmailMIME version 1.946 and fail with 1.949 (the output difference in benign)
+     buildInputs = [ CaptureTiny ];
+     propagatedBuildInputs = [ EmailAbstract EmailAddress MooXTypesMooseLike SubExporter Throwable TryTiny ];
