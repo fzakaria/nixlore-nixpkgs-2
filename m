@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] [nix-update-cpan] perlPackages.GitAutofixup: 0.002007 -> 0.003001
-Date: Mon, 04 Jan 2021 19:54:30 +0000
-Message-ID: <108423.patch.8de23f11338f@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] [nix-update-cpan] perlPackages.GlibObjectIntrospection: 0.048 -> 0.049
+Date: Mon, 04 Jan 2021 19:54:31 +0000
+Message-ID: <108423.patch.736394b0984a@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/8de23f11338fd348808aac7be8f04537757e4b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/736394b0984a66fe32527b5e6e3907d800aa78f5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 78b98a1bf1f5..180c4b59a531 100644
+index 180c4b59a531..c4a794efd322 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8626,10 +8626,10 @@ let
+@@ -8702,10 +8702,10 @@ let
  
-   GitAutofixup = buildPerlPackage rec {
-     pname = "App-Git-Autofixup";
--    version = "0.002007";
-+    version = "0.003001";
+   GlibObjectIntrospection = buildPerlPackage {
+     pname = "Glib-Object-Introspection";
+-    version = "0.048";
++    version = "0.049";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.002007.tar.gz";
--      sha256 = "1ydy15pibva0qr5vrv5mqyzw3zlc3wbszzv7932vh7m88vv6gfr6";
-+      url = "mirror://cpan/authors/id/T/TO/TORBIAK/App-Git-Autofixup-0.003001.tar.gz";
-+      sha256 = "1q7im0zj238k5agwi7d1mz26a8r0wrxwfwp1l8n5k777gx3b5xhp";
+-      url = "mirror://cpan/authors/id/X/XA/XAOC/Glib-Object-Introspection-0.048.tar.gz";
+-      sha256 = "01dx5w6r4nl3rgnz7wvgvqfaa48xmzy90p95d5k6315q44610kx6";
++      url = "mirror://cpan/authors/id/X/XA/XAOC/Glib-Object-Introspection-0.049.tar.gz";
++      sha256 = "0mxg6pz8qfyipw0ypr54alij0c4adzg94f62702b2a6hkp5jhij6";
      };
+     propagatedBuildInputs = [ pkgs.gobject-introspection Glib ];
      meta = {
-       maintainers = [ maintainers.DamienCassou ];
