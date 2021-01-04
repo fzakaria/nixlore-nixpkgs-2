@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] [nix-update-cpan] perlPackages.MailMessage: 3.009 -> 3.010
-Date: Mon, 04 Jan 2021 19:54:59 +0000
-Message-ID: <108423.patch.d752e4cea800@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] [nix-update-cpan] perlPackages.MIMETypes: 2.17 -> 2.18
+Date: Mon, 04 Jan 2021 19:55:00 +0000
+Message-ID: <108423.patch.6c6ffd32e862@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d752e4cea8007e5cf3baea48fdc7315fe130583c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/6c6ffd32e86261bbc96fd54763cb8253e073a65d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bad1ef212cfb..0041f6c61fc6 100644
+index 0041f6c61fc6..f90804547e5e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11951,10 +11951,10 @@ let
+@@ -12728,10 +12728,10 @@ let
  
-   MailMessage = buildPerlPackage {
-      pname = "Mail-Message";
--     version = "3.009";
-+     version = "3.010";
-      src = fetchurl {
--       url = "mirror://cpan/authors/id/M/MA/MARKOV/Mail-Message-3.009.tar.gz";
--       sha256 = "06ngjxnw0r5s6fnwc6qd2710p5v28ssgjkghkw8nqy2glacczlir";
-+       url = "mirror://cpan/authors/id/M/MA/MARKOV/Mail-Message-3.010.tar.gz";
-+       sha256 = "04wblxrkcjwn7hw6vkvf307lbpc9blj1glqmm59q3642wcd4nhaq";
-      };
-      propagatedBuildInputs = [ IOStringy MIMETypes MailTools URI UserIdentity ];
-      meta = {
+   MIMETypes = buildPerlPackage {
+     pname = "MIME-Types";
+-    version = "2.17";
++    version = "2.18";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MA/MARKOV/MIME-Types-2.17.tar.gz";
+-      sha256 = "1xlg7q6h8zyb8534sy0iqn90py18kilg419q6051bwqz5zadfkp0";
++      url = "mirror://cpan/authors/id/M/MA/MARKOV/MIME-Types-2.18.tar.gz";
++      sha256 = "1glml03gyj5xkadn3vcxzm06bvi343j1jg6ksz69is9a3yj3bjii";
+     };
+     meta = {
+       description = "Definition of MIME types";
