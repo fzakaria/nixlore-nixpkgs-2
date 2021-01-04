@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] [nix-update-cpan] perlPackages.FileMimeInfo: 0.29 -> 0.30
-Date: Mon, 04 Jan 2021 19:54:25 +0000
-Message-ID: <108423.patch.16c8f43778cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] [nix-update-cpan] perlPackages.FilePath: 2.17 -> 2.18
+Date: Mon, 04 Jan 2021 19:54:26 +0000
+Message-ID: <108423.patch.d57f2ff86341@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/16c8f43778cf8b1c87ecee7c8e91df5ad2619ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/d57f2ff863416cddb97928ed9e2704d9da5cbf8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 24a815f9a642..28aeb4f347a1 100644
+index 28aeb4f347a1..5aaa472b1104 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7951,10 +7951,10 @@ let
+@@ -8022,10 +8022,10 @@ let
  
-   FileMimeInfo = buildPerlPackage {
-     pname = "File-MimeInfo";
--    version = "0.29";
-+    version = "0.30";
+   FilePath = buildPerlPackage {
+     pname = "File-Path";
+-    version = "2.17";
++    version = "2.18";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MICHIELB/File-MimeInfo-0.29.tar.gz";
--      sha256 = "1sh8r6vczyz08zm8vfsjmkg6a165wch54akjdrd1vbifcmwjg5pi";
-+      url = "mirror://cpan/authors/id/M/MI/MICHIELB/File-MimeInfo-0.30.tar.gz";
-+      sha256 = "0wm87gpagb35d7c4nyaf9z3ry0jb3g5xpyjfzcxqcfxyj2zy9ip2";
+-      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.17.tar.gz";
+-      sha256 = "8c506dfd69a70fdd5f1212fe58fbc53620a89a8293e2ac6860570f868269fb31";
++      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.18.tar.gz";
++      sha256 = "1pddss5hwzng0rxgsi8cz3hcsaarkxzkayydx53dylxkxlbhl3wq";
      };
-     doCheck = false; # Failed test 'desktop file is the right one'
-     buildInputs = [ FileBaseDir FileDesktopEntry ];
+     meta = {
+       description = "Create or remove directory trees";
