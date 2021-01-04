@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] [nix-update-cpan] perlPackages.Plack: 1.0047 -> 1.0048
-Date: Mon, 04 Jan 2021 19:55:26 +0000
-Message-ID: <108423.patch.770cbe859fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] [nix-update-cpan] perlPackages.PPIxQuoteLike: 0.012 -> 0.013
+Date: Mon, 04 Jan 2021 19:55:27 +0000
+Message-ID: <108423.patch.4457fbc7d9ad@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/770cbe859fbc148ac690946250ff230143f5ee08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/4457fbc7d9add5bb63e054e9b8022b903a54e6b2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7845d48333b8..ae76d59d75a2 100644
+index ae76d59d75a2..4893ffc89c6b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16558,10 +16558,10 @@ let
+@@ -16827,10 +16827,10 @@ let
  
-   Plack = buildPerlPackage {
-     pname = "Plack";
--    version = "1.0047";
-+    version = "1.0048";
+   PPIxQuoteLike = buildPerlModule {
+     pname = "PPIx-QuoteLike";
+-    version = "0.012";
++    version = "0.013";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-1.0047.tar.gz";
--      sha256 = "322c93f5acc0a0f0e11fd4a76188f978bdc14338a9f1df3ae535227017046561";
-+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-1.0048.tar.gz";
-+      sha256 = "19j2wnzsl0wl31ww4c2p1pahidwsr9hnylm2as8qadxl35gg5x9h";
+-      url = "mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.012.tar.gz";
+-      sha256 = "0g69wgj3libxf03q2sp7wcs6m42yps38fi8ndwlz5saqxnwpdz27";
++      url = "mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.013.tar.gz";
++      sha256 = "05qq5lk7a91jzn2vld906nvrpqbhxvy40s2qdymm5lkqha1k67ld";
      };
-     buildInputs = [ AuthenSimplePasswd CGIEmulatePSGI FileShareDirInstall HTTPRequestAsCGI HTTPServerSimplePSGI IOHandleUtil LWP LWPProtocolhttp10 LogDispatchArray MIMETypes TestMockTimeHiRes TestRequires TestSharedFork TestTCP ];
-     propagatedBuildInputs = [ ApacheLogFormatCompiler CookieBaker DevelStackTraceAsHTML FileShareDir FilesysNotifySimple HTTPEntityParser HTTPHeadersFast HTTPMessage TryTiny ];
+     propagatedBuildInputs = [ PPI Readonly ];
+     meta = {
