@@ -1,35 +1,32 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: use gcc9 for x86_32
-Date: Mon, 04 Jan 2021 16:14:33 +0000
-Message-ID: <108401.patch.bf3c1ed71e03@nixpkgs.nixlore.dev>
-In-Reply-To: <108401@nixpkgs.nixlore.dev>
-References: <108401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] appgate-sdp: init at 5.1.2
+Date: Mon, 04 Jan 2021 16:21:13 +0000
+Message-ID: <108402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108401/commits/bf3c1ed71e034df26dcf7261b0736a9714d5c8fe
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsi686Linux.efivar is part of the nixos-unstable channel and currently
-fails to build with gcc10.
+###### Motivation for this change
+Add appgate-sdp vpn client
 
-Fixes https://github.com/NixOS/nixpkgs/issues/108375
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df1e8fdd0400..52e82edc1423 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9193,7 +9193,7 @@ in
-     else ../development/compilers/gcc/10);
-   gcc = if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
-     then gcc6 else
--      if stdenv.targetPlatform.isAarch64 then gcc9 else gcc10;
-+      if stdenv.targetPlatform.isAarch64 || stdenv.targetPlatform.isx86_32 then gcc9 else gcc10;
-   gcc-unwrapped = gcc.cc;
- 
-   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
+GitHub: https://github.com/NixOS/nixpkgs/pull/108402
+base-commit: e42f2b2aebd036937a9b0325ec98ee58a0b5a59d
