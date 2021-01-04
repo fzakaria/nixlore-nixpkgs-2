@@ -1,67 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ngt: use stdenv.hostPlatform.avxSupport, cleanup
-Date: Mon, 04 Jan 2021 10:03:56 +0000
-Message-ID: <108379.patch.9932103ead6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] katago: Use stdenv.hostPlatform.avx2Support
+Date: Mon, 04 Jan 2021 10:03:57 +0000
+Message-ID: <108379.patch.9daf938d371f@nixpkgs.nixlore.dev>
 In-Reply-To: <108379@nixpkgs.nixlore.dev>
 References: <108379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108379/commits/9932103ead6c4f8013e9e3768e7bacf0cd0e3e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108379/commits/9daf938d371f2b8ab1bd849b6214c02413e4d7f0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ngt/default.nix | 15 ++++++++++-----
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 11 insertions(+), 6 deletions(-)
+ pkgs/games/katago/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/ngt/default.nix b/pkgs/development/libraries/ngt/default.nix
-index 977bdf9afe37..7d766eb5d879 100644
---- a/pkgs/development/libraries/ngt/default.nix
-+++ b/pkgs/development/libraries/ngt/default.nix
-@@ -1,8 +1,13 @@
--{ stdenv, fetchFromGitHub, cmake, llvmPackages, enableAVX ? false }:
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, llvmPackages
-+, enableAVX ? stdenv.hostPlatform.avxSupport
+diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+index 0f9e4b8d67a8..a9ac9e8ac598 100644
+--- a/pkgs/games/katago/default.nix
++++ b/pkgs/games/katago/default.nix
+@@ -14,11 +14,12 @@
+ , ocl-icd ? null
+ , gperftools ? null
+ , eigen ? null
+-, enableAVX2 ? false
++, enableAVX2 ? stdenv.hostPlatform.avx2Support
+ , enableBigBoards ? false
+ , enableCuda ? false
+ , enableGPU ? true
+-, enableTcmalloc ? true}:
++, enableTcmalloc ? true
 +}:
-+
- stdenv.mkDerivation rec {
-   pname = "NGT";
-   version = "v1.12.3-alpha";
--  nativeBuildInputs = [ cmake ];
  
-   src = fetchFromGitHub {
-     owner = "yahoojapan";
-@@ -11,11 +16,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-nu0MJNpaenOB4+evoSVLKmPIuZXVj1Rm9x53+TfhezY=";
-   };
- 
-+  nativeBuildInputs = [ cmake ];
-   buildInputs = [ llvmPackages.openmp ];
--  NIX_ENFORCE_NO_NATIVE=! enableAVX;
--  __AVX2__ = if enableAVX then 1 else 0;
+ assert !enableGPU -> (
+   eigen != null &&
+@@ -103,8 +104,6 @@ in env.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib"
+   '';
  
 -  enableParallelBuilding = true;
-+  NIX_ENFORCE_NO_NATIVE = ! enableAVX;
-+  __AVX2__ = if enableAVX then 1 else 0;
- 
+-
    meta = with stdenv.lib; {
-     homepage = "https://github.com/yahoojapan/NGT";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 898eb4c7bf46..b5c669083b72 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23450,7 +23450,7 @@ in
- 
-   nedit = callPackage ../applications/editors/nedit { };
- 
--  ngt = callPackage ../development/libraries/ngt { enableAVX = false; };
-+  ngt = callPackage ../development/libraries/ngt { };
- 
-   nheko = libsForQt5.callPackage ../applications/networking/instant-messengers/nheko { };
- 
+     description = "Go engine modeled after AlphaGo Zero";
+     homepage    = "https://github.com/lightvector/katago";
