@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] [nix-update-cpan] perlPackages.DateTimeFormatNatural: 1.10 -> 1.11
-Date: Mon, 04 Jan 2021 19:54:07 +0000
-Message-ID: <108423.patch.e73b2826f43d@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] [nix-update-cpan] perlPackages.DateTimeTimeZone: 2.39 -> 2.44
+Date: Mon, 04 Jan 2021 19:54:08 +0000
+Message-ID: <108423.patch.8154ac737972@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/e73b2826f43d10030def6bf13a9c934090409422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/8154ac7379728bf5205829648b03a53404b9b6d7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 19cad59785fe..5405f4368adc 100644
+index 5405f4368adc..9f5ad2dabf30 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5253,10 +5253,10 @@ let
+@@ -5369,10 +5369,10 @@ let
  
-   DateTimeFormatNatural = buildPerlModule {
-     pname = "DateTime-Format-Natural";
--    version = "1.10";
-+    version = "1.11";
+   DateTimeTimeZone = buildPerlPackage {
+     pname = "DateTime-TimeZone";
+-    version = "2.39";
++    version = "2.44";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.10.tar.gz";
--      sha256 = "0ahia58vs5f8ymskain1a6vl6b4fhkar1cmakq5q92zzhvmgx6z1";
-+      url = "mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.11.tar.gz";
-+      sha256 = "0lj5yh1k4dl06p9ydyscd4ic330w8ygz88m38bhzlbz42kxv13vk";
+-      url = "mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.39.tar.gz";
+-      sha256 = "65a49083bf465b42c6a65df575efaceb87b5ba5a997d4e91e6ddba57190c8fca";
++      url = "mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.44.tar.gz";
++      sha256 = "09j5rqid1mv0cgm1vc89l2anbb3q8w4bzlm7sqrkiz9dk82x8gap";
      };
-     buildInputs = [ ModuleUtil TestMockTime ];
-     propagatedBuildInputs = [ Clone DateTime ListMoreUtils ParamsValidate boolean ];
+     buildInputs = [ TestFatal TestRequires ];
+     propagatedBuildInputs = [ ClassSingleton ParamsValidationCompiler Specio namespaceautoclean ];
