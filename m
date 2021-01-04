@@ -1,19 +1,24 @@
-From: "Thunderbottom" <Thunderbottom@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup: free() Invalid Pointer
-Date: Mon, 04 Jan 2021 11:59:59 +0000
-Message-ID: <108262.c753935741@nixpkgs.nixlore.dev>
-In-Reply-To: <108262@nixpkgs.nixlore.dev>
-References: <108262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.openwrt-luci-rpc: 1.1.6 -> 1.1.7
+Date: Mon, 04 Jan 2021 12:04:26 +0000
+Message-ID: <108344.c753937669@nixpkgs.nixlore.dev>
+In-Reply-To: <108344@nixpkgs.nixlore.dev>
+References: <108344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108262#issuecomment-753935741
-X-GitHub-Login: Thunderbottom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108344#issuecomment-753937669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 amazing! Seems like that was the issue.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-@talyz yeah, I did have `hardened.nix` in my system configuration. I just manually set `environment.memoryAllocator.provider = "libc"` and everything worked fine!
+Result of `nixpkgs-review pr 108344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So does this mean the PHP package needs to check if the `memoryAllocator` provider is set to `scudo` and warn about it?
+3 packages built:
+
+- python37Packages.openwrt-luci-rpc
+- python38Packages.openwrt-luci-rpc
+- python39Packages.openwrt-luci-rpc
