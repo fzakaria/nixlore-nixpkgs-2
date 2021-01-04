@@ -1,97 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/46] pythonPackages.starlette: 0.13.8 -> 0.14.1
-Date: Mon, 04 Jan 2021 09:52:56 +0000
-Message-ID: <108378.patch.02611868a475@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/46] pythonPackages.typesystem: Use pytestCheckHook
+Date: Mon, 04 Jan 2021 09:52:57 +0000
+Message-ID: <108378.patch.e141a444e964@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/02611868a47575d084602fa01e32b539c003ba3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378/commits/e141a444e964bef061e135324d20811a4bf30cb3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/starlette/default.nix      | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/typesystem/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index ff8a93d335ea..60ac29715f31 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -2,33 +2,34 @@
- , stdenv
+diff --git a/pkgs/development/python-modules/typesystem/default.nix b/pkgs/development/python-modules/typesystem/default.nix
+index bfaed58b13fb..e993363769a8 100644
+--- a/pkgs/development/python-modules/typesystem/default.nix
++++ b/pkgs/development/python-modules/typesystem/default.nix
+@@ -2,7 +2,7 @@
  , buildPythonPackage
  , fetchFromGitHub
-+, isPy27
- , aiofiles
- , graphene
- , itsdangerous
- , jinja2
-+, python-multipart
- , pyyaml
- , requests
--, ujson
--, python-multipart
+ , isPy27
 -, pytest
--, uvicorn
--, isPy27
--, darwin
--, databases
- , aiosqlite
-+, databases
 +, pytestCheckHook
-+, pytest-asyncio
-+, pytestcov
-+, typing-extensions
-+, ApplicationServices
- }:
- 
- buildPythonPackage rec {
-   pname = "starlette";
- 
--  version = "0.13.8";
-+  version = "0.14.1";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "encode";
-     repo = pname;
-     rev = version;
--    sha256 = "11i0yd8cqwscixajl734g11vf8pghki11c81chzfh8ifmj6mf9jk";
-+    sha256 = "0s0zl0ylxc5d9666zkvbwqfhngvjd79al1y69k674i0pkq2zg50j";
-   };
- 
-   propagatedBuildInputs = [
-@@ -36,22 +37,21 @@ buildPythonPackage rec {
-     graphene
-     itsdangerous
-     jinja2
-+    python-multipart
-     pyyaml
-     requests
--    ujson
--    uvicorn
--    python-multipart
--    databases
--  ] ++ stdenv.lib.optional stdenv.isDarwin [ darwin.apple_sdk.frameworks.ApplicationServices ];
-+  ] ++ lib.optional stdenv.isDarwin [ ApplicationServices ];
+ , pytestcov
+ , jinja2
+ , pyyaml
+@@ -26,14 +26,11 @@ buildPythonPackage rec {
+   ];
  
    checkInputs = [
 -    pytest
-     aiosqlite
-+    databases
-+    graphene
 +    pytestCheckHook
-+    pytest-asyncio
-+    pytestcov
-+    typing-extensions
+     pytestcov
    ];
  
+-  # for some reason jinja2 not picking up forms directory (1% of tests)
 -  checkPhase = ''
--    pytest --ignore=tests/test_graphql.py
+-    pytest --ignore=tests/test_forms.py
 -  '';
-   pythonImportsCheck = [ "starlette" ];
++  disabledTests = [ "test_to_json_schema_complex_regular_expression" ];
  
    meta = with lib; {
+     description = "A type system library for Python";
