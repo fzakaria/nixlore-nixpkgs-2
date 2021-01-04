@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
-Date: Mon, 04 Jan 2021 16:35:44 +0000
-Message-ID: <108402.rc551427958@nixpkgs.nixlore.dev>
-In-Reply-To: <108402.patch.6e76293eb296@nixpkgs.nixlore.dev>
-References: <108402@nixpkgs.nixlore.dev> <108402.patch.6e76293eb296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.34.0 -> 0.35.0
+Date: Mon, 04 Jan 2021 16:36:00 +0000
+Message-ID: <108397.c754079641@nixpkgs.nixlore.dev>
+In-Reply-To: <108397@nixpkgs.nixlore.dev>
+References: <108397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r551427958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108397#issuecomment-754079641
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10174,6 +10174,16 @@
->      github = "ymarkus";
->      githubId = 62380378;
->    };
-> +  ymatsiuk = {
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Please put this into a separate commit with the message ``maintainers: add ymatsiuk``.
+Result of `nixpkgs-review pr 108397` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- eksctl
