@@ -1,51 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto*: 0.8.7 -> 0.8.8
-Date: Mon, 04 Jan 2021 15:48:56 +0000
-Message-ID: <108399.c754052941@nixpkgs.nixlore.dev>
-In-Reply-To: <108399@nixpkgs.nixlore.dev>
-References: <108399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.34.0 -> 0.35.0
+Date: Mon, 04 Jan 2021 15:53:01 +0000
+Message-ID: <108397.c754055261@nixpkgs.nixlore.dev>
+In-Reply-To: <108397@nixpkgs.nixlore.dev>
+References: <108397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108399#issuecomment-754052941
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108397#issuecomment-754055261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108399` [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  33 packages built:
+Result of `nixpkgs-review pr 108397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- dune-release
-- jackline
-- ocamlPackages.ca-certs
-- ocamlPackages.cohttp-lwt-unix
-- ocamlPackages.conduit-lwt-unix
-- ocamlPackages.curly
-- ocamlPackages.dns-certify
-- ocamlPackages.dns-cli
-- ocamlPackages.dns-client
-- ocamlPackages.dns-resolver
-- ocamlPackages.dns-server
-- ocamlPackages.dns-stub
-- ocamlPackages.dns-tsig
-- ocamlPackages.git
-- ocamlPackages.git-http
-- ocamlPackages.git-unix
-- ocamlPackages.graphql-cohttp
-- ocamlPackages.hkdf
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-http
-- ocamlPackages.irmin-unix
-- ocamlPackages.mirage-crypto
-- ocamlPackages.mirage-crypto-pk
-- ocamlPackages.mirage-crypto-rng
-- ocamlPackages.mirage-crypto-rng-async
-- ocamlPackages.mirage-crypto-rng-mirage
-- ocamlPackages.ocsigen-start
-- ocamlPackages.opium
-- ocamlPackages.otr
-- ocamlPackages.prof_spacetime
-- ocamlPackages.tls
-- ocamlPackages.x509
+1 package built:
+
+- eksctl
