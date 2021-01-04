@@ -1,21 +1,24 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_kakounePlugins:_use_vim=E2=80=99s_update.py_scr?= =?utf-8?q?ipt_to_generate_plugins?=
-Date: Mon, 04 Jan 2021 15:18:47 +0000
-Message-ID: <108363.c754036028@nixpkgs.nixlore.dev>
-In-Reply-To: <108363@nixpkgs.nixlore.dev>
-References: <108363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-whois: init at 0.7.3
+Date: Mon, 04 Jan 2021 15:24:14 +0000
+Message-ID: <108384.c754039077@nixpkgs.nixlore.dev>
+In-Reply-To: <108384@nixpkgs.nixlore.dev>
+References: <108384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108363#issuecomment-754036028
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108384#issuecomment-754039077
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few high-level thoughts:
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I'm not fond of importing the vim script and monkey-patching it.  As much as I am normally opposed to copying code, this introduces a hidden dependency, and a surprising one.  If a Vim maintainer changes something trivial about that script, they would break Kakoune's plugins, which is "surprising" a la "principle of least surprise".  Copying it might be better.  Moving shared functionality into something intended to be a library, if there is one for python routines, would be a non-fragile way of deduplicating the functionality.
+Result of `nixpkgs-review pr 108384` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Boiling down to a repo list is nice, but it seems like every plugin would need to update `overrides.nix` anyway, at least for the license and probably for more meta.  That makes adding plugins a bit more confusing, and smells like "shotgun surgery".
+3 packages built:
 
-Last, the default `installPhase` doesn't copy files to the kakoune autoload directory, so the plugins will not get loaded, unless they do so in `overrides.nix`.
+- python37Packages.python-whois
+- python38Packages.python-whois
+- python39Packages.python-whois
