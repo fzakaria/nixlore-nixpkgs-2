@@ -1,36 +1,39 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] [nix-update-cpan] perlPackages.NetPing: 2.73 -> 2.74
-Date: Mon, 04 Jan 2021 19:55:13 +0000
-Message-ID: <108423.patch.4d9e8863b0d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] [nix-update-cpan] perlPackages.NumberFraction: 2.01 -> 3.0.3
+Date: Mon, 04 Jan 2021 19:55:14 +0000
+Message-ID: <108423.patch.c5b0de9c6ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/4d9e8863b0d0bc74c4fb6eca19a79a6c9b0184d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/c5b0de9c6ba388783a70464487f3bdd62f6dbe96
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 324a55b48b11..72cb7cde6c78 100644
+index 72cb7cde6c78..a3c84fc87856 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15213,10 +15213,10 @@ let
+@@ -15548,12 +15548,12 @@ let
  
-   NetPing = buildPerlPackage {
-     pname = "Net-Ping";
--    version = "2.73";
-+    version = "2.74";
+   NumberFraction = buildPerlModule {
+     pname = "Number-Fraction";
+-    version = "2.01";
++    version = "3.0.3";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RU/RURBAN/Net-Ping-2.73.tar.gz";
--      sha256 = "a5fbeafd3e65778364bead8800ae6a06d468ed68208619b5d4c1debd4d197cf2";
-+      url = "mirror://cpan/authors/id/R/RU/RURBAN/Net-Ping-2.74.tar.gz";
-+      sha256 = "04bxfglhxvffbwcg32rm1bzv54h183jyazhih5apqppdpdcqjami";
+-      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Number-Fraction-2.01.tar.gz";
+-      sha256 = "1ysv5md4dmz95zc0gy8ivb21nhqxyv8vrc5lr2sgshsjrdqsi185";
++      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Number-Fraction-v3.0.3.tar.gz";
++      sha256 = "1vqhd6ngrxhfykf4qz358divjhcnp9v688fp3zi6n5757x1sl01v";
      };
+-    propagatedBuildInputs = [ Moose ];
++    propagatedBuildInputs = [ Moo MooXTypesMooseLike ];
      meta = {
-       description = "Check a remote host for reachability";
+       description = "Perl extension to model fractions";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
