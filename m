@@ -1,12 +1,12 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/34] lomiri.qmenumodel: init at unstable 2018-07-27
-Date: Mon, 04 Jan 2021 02:49:28 +0000
-Message-ID: <108366.patch.7695f80fa588@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/34] lomiri.ubuntu-app-launch: init at unstable 2018-11-03
+Date: Mon, 04 Jan 2021 02:49:29 +0000
+Message-ID: <108366.patch.8e82c8726ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <108366@nixpkgs.nixlore.dev>
 References: <108366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/7695f80fa588476e209432d4de5d6fc844872edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366/commits/8e82c8726ba2645597bb4320d973a83855f0f189
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,129 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/lomiri/default.nix              |  1 +
- .../0001-Fix_CMake_Qt5_in_tests.patch         | 68 +++++++++++++++++++
- pkgs/desktops/lomiri/qmenumodel/default.nix   | 29 ++++++++
- 3 files changed, 98 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/qmenumodel/0001-Fix_CMake_Qt5_in_tests.patch
- create mode 100644 pkgs/desktops/lomiri/qmenumodel/default.nix
+ .../lomiri/ubuntu-app-launch/default.nix      | 42 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/ubuntu-app-launch/default.nix
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index c826cbefadd3..3f61ce3b1133 100644
+index 3f61ce3b1133..8dad31ca6cd8 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -8,5 +8,6 @@ let
-     unity-api = callPackage ./unity-api { };
+@@ -9,5 +9,6 @@ let
      geonames = callPackage ./geonames { };
      dbus-test-runner = callPackage ./dbus-test-runner{ };
-+    qmenumodel = callPackage ./qmenumodel { };
+     qmenumodel = callPackage ./qmenumodel { };
++    ubuntu-app-launch = callPackage ./ubuntu-app-launch { };
    };
  in makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/qmenumodel/0001-Fix_CMake_Qt5_in_tests.patch b/pkgs/desktops/lomiri/qmenumodel/0001-Fix_CMake_Qt5_in_tests.patch
+diff --git a/pkgs/desktops/lomiri/ubuntu-app-launch/default.nix b/pkgs/desktops/lomiri/ubuntu-app-launch/default.nix
 new file mode 100644
-index 000000000000..a3df873df356
+index 000000000000..7956d48ec3e7
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/qmenumodel/0001-Fix_CMake_Qt5_in_tests.patch
-@@ -0,0 +1,68 @@
-+From e67dde2fe33650b5c3252f2bcb0b20273ccf004f Mon Sep 17 00:00:00 2001
-+From: OPNA2608 <christoph.neidahl@gmail.com>
-+Date: Sun, 3 Jan 2021 17:28:43 +0100
-+Subject: [PATCH] Fix CMake Qt5 in tests
-+
-+---
-+ tests/client/CMakeLists.txt | 12 ++++++++++--
-+ tests/script/CMakeLists.txt |  7 +++++--
-+ 2 files changed, 15 insertions(+), 4 deletions(-)
-+
-+diff --git a/tests/client/CMakeLists.txt b/tests/client/CMakeLists.txt
-+index ed2f1aa..5a05c78 100644
-+--- a/tests/client/CMakeLists.txt
-++++ b/tests/client/CMakeLists.txt
-+@@ -1,11 +1,17 @@
-+ macro(declare_test testname)
-+     add_executable(${testname} ${testname}.cpp)
-+-    qt5_use_modules(${testname} Core DBus Widgets Test Qml Quick)
-++    find_package(Qt5Core REQUIRED)
-++    find_package(Qt5DBus REQUIRED)
-++    find_package(Qt5Widgets REQUIRED)
-++    find_package(Qt5Test REQUIRED)
-++    find_package(Qt5Qml REQUIRED)
-++    find_package(Qt5Quick REQUIRED)
-+     target_link_libraries(${testname}
-+                           qmenumodel
-+                           dbusmenuscript
-+                           ${GLIB_LDFLAGS}
-+                           ${GIO_LDFLAGS}
-++                          Qt5::Core Qt5::DBus Qt5::Widgets Qt5::Test Qt5::Qml Qt5::Quick
-+     )
-+ 
-+     if(TEST_XML_OUTPUT)
-+@@ -27,11 +33,13 @@ endmacro(declare_test testname)
-+ 
-+ macro(declare_simple_test testname)
-+     add_executable(${testname} ${testname}.cpp)
-+-    qt5_use_modules(${testname} Core Test)
-++    find_package(Qt5Core REQUIRED)
-++    find_package(Qt5Test REQUIRED)
-+     target_link_libraries(${testname}
-+                           qmenumodel
-+                           ${GLIB_LDFLAGS}
-+                           ${GIO_LDFLAGS}
-++                          Qt5::Core Qt5::Test
-+     )
-+ 
-+     add_test(${testname}
-+diff --git a/tests/script/CMakeLists.txt b/tests/script/CMakeLists.txt
-+index afa073b..22ea04c 100644
-+--- a/tests/script/CMakeLists.txt
-++++ b/tests/script/CMakeLists.txt
-+@@ -2,7 +2,10 @@ project(dbusmenuscript)
-+ 
-+ add_library(dbusmenuscript STATIC dbusmenuscript.cpp)
-+ 
-+-set_target_properties(dbusmenuscript PROPERTIES COMPILE_FLAGS -fPIC)
-++find_package(Qt5Core REQUIRED)
-++find_package(Qt5DBus REQUIRED)
-++find_package(Qt5Test REQUIRED)
-++target_link_libraries(dbusmenuscript Qt5::Core Qt5::DBus Qt5::Test)
-+ 
-+-qt5_use_modules(dbusmenuscript Core DBus Test)
-++set_target_properties(dbusmenuscript PROPERTIES COMPILE_FLAGS -fPIC)
-+ 
-+-- 
-+2.29.2
-+
-diff --git a/pkgs/desktops/lomiri/qmenumodel/default.nix b/pkgs/desktops/lomiri/qmenumodel/default.nix
-new file mode 100644
-index 000000000000..05b37eb6d555
---- /dev/null
-+++ b/pkgs/desktops/lomiri/qmenumodel/default.nix
-@@ -0,0 +1,29 @@
-+{ mkDerivation, fetchFromGitHub
-+, cmake, cmake-extras, pkg-config, dbus-test-runner
-+, qtbase, qtdeclarative, qtquickcontrols2
++++ b/pkgs/desktops/lomiri/ubuntu-app-launch/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchFromGitHub
++, cmake, cmake-extras
++, gobject-introspection, lttng-ust, json-glib, zeitgeist, dbus, dbus-test-runner, mir_1, curl, unity-api, gtest, gmock, properties-cpp
 +}:
 +
-+mkDerivation rec {
-+  pname = "qmenumodel-unstable";
-+  version = "2018-07-27";
++stdenv.mkDerivation rec {
++  pname = "ubuntu-app-launch-unstable";
++  version = "2018-11-03";
 +
 +  src = fetchFromGitHub {
 +    owner = "ubports";
-+    repo = "qmenumodel";
-+    # branch to follow should be "xenial_-_qt-5-12" (I think?), but required commit is only in master
-+    rev = "30e3dc541966abfd2ac1436caec7cd4bebdf996e";
-+    sha256 = "1zzsh3k9g4z7l3043rr2cnlmvd854n2cafhm6gz4a8lj2jwn0kwg";
++    repo = "ubuntu-app-launch";
++    # current branch to follow is "bionic_-_libertine-optional"
++    rev = "456c701bb221fd01fce95ece7f653076bda3ade7";
++    sha256 = "1cvy4q4r7p94615l8kbdsbhcjwisxd3aq767iydqa867cf1blrgx";
 +  };
 +
-+  patches = [ ./0001-Fix_CMake_Qt5_in_tests.patch ];
-+
 +  postPatch = ''
-+    substituteInPlace libqmenumodel/src/qmenumodel.pc.in \
-+      --replace '@CMAKE_INSTALL_LIBDIR@' 'lib' \
-+      --replace '@CMAKE_INSTALL_INCLUDEDIR@' 'include'
++    substituteInPlace tests/CMakeLists.txt \
++      --replace '$''\{GMOCK_LIBRARIES}' '$''\{GTEST_BOTH_LIBRARIES} $''\{GMOCK_LIBRARIES}'
 +  '';
 +
-+  nativeBuildInputs = [ cmake cmake-extras dbus-test-runner ];
++  nativeBuildInputs = [ cmake cmake-extras ];
 +
-+  buildInputs = [ qtbase qtdeclarative qtquickcontrols2 ];
++  buildInputs = [ gobject-introspection lttng-ust json-glib zeitgeist dbus dbus-test-runner mir_1 curl unity-api gtest gmock properties-cpp ];
++
++  cmakeFlags = [
++    "-DCMAKE_C_FLAGS=-Wno-error=deprecated-declarations"
++    "-DCMAKE_CXX_FLAGS=-Wno-error=deprecated-declarations"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Session init system job for Launching Applications";
++    longDescription = ''
++      Upstart Job file and associated utilities that is used to launch
++      applications in a standard and confined way.
++    '';
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ OPNA2608 ];
++    platforms = platforms.linux;
++  };
 +}
