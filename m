@@ -1,17 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithHoogle fails to build index if all dependencies are GHC core libraries
-Date: Mon, 04 Jan 2021 07:43:40 +0000
-Message-ID: <108100.c753813701@nixpkgs.nixlore.dev>
-In-Reply-To: <108100@nixpkgs.nixlore.dev>
-References: <108100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
+Date: Mon, 04 Jan 2021 07:46:21 +0000
+Message-ID: <108366.rc551158038@nixpkgs.nixlore.dev>
+In-Reply-To: <108366.rc551142514@nixpkgs.nixlore.dev>
+References: <108366@nixpkgs.nixlore.dev> <108366.rc551142514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108100#issuecomment-753813701
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r551158038
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@poscat0x04 Thanks for reporting this.
+> diff --git a/pkgs/desktops/lomiri/dbus-test-runner/default.nix b/pkgs/desktops/lomiri/dbus-test-runner/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    sha256 = "08696ab8ldi22s9ch030sdyzp3m8llszcvhm6span41h782708lm";
+> +  };
+> +
+> +  # TODO better fix?
+> +  postPatch = ''
+> +    for Werrorfile in {src,libdbustest,tests}/Makefile.am; do
+> +      substituteInPlace $Werrorfile \
+> +        --replace "-Werror" ""
 
-Could post a way to reproduce this without using flakes?
+That package doesn't use cmake so that won't work.
