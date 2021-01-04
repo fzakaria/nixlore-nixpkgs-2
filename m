@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mariadb: 10.4.15 -> 10.5.8
-Date: Mon, 04 Jan 2021 14:39:47 +0000
-Message-ID: <91944.r561079460@nixpkgs.nixlore.dev>
-In-Reply-To: <91944@nixpkgs.nixlore.dev>
-References: <91944@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.python-mapnik: lacks Proj support
+Date: Mon, 04 Jan 2021 20:27:20 +0000
+Message-ID: <91889.c754199532@nixpkgs.nixlore.dev>
+In-Reply-To: <91889@nixpkgs.nixlore.dev>
+References: <91889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91944#pullrequestreview-561079460
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91889#issuecomment-754199532
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
