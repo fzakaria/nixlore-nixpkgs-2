@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zdoom: refactor
-Date: Mon, 04 Jan 2021 09:40:13 +0000
-Message-ID: <108299.rc551207144@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jan 2021 09:43:46 +0000
+Message-ID: <108299.rc551208921@nixpkgs.nixlore.dev>
 In-Reply-To: <108299.rc551178238@nixpkgs.nixlore.dev>
 References: <108299@nixpkgs.nixlore.dev> <108299.rc551178238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299#discussion_r551207144
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108299#discussion_r551208921
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = platforms.linux;
 > +    maintainers = with maintainers; [ ertes ];
 
-https://byorgey.wordpress.com/2018/05/21/ertugrul-soylemez-1985-2018/
+Sorry to hear that. I will take over maintenance of `zdbsp` then.
