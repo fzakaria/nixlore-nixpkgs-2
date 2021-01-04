@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] [nix-update-cpan] perlPackages.ListMoreUtilsXS: 0.428 -> 0.430
-Date: Mon, 04 Jan 2021 19:54:54 +0000
-Message-ID: <108423.patch.2b4223d096e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] [nix-update-cpan] perlPackages.LocaleCodes: 3.65 -> 3.66
+Date: Mon, 04 Jan 2021 19:54:55 +0000
+Message-ID: <108423.patch.25da2eacc332@nixpkgs.nixlore.dev>
 In-Reply-To: <108423@nixpkgs.nixlore.dev>
 References: <108423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/2b4223d096e4b52951ec8792ed46747883174960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108423/commits/25da2eacc33289f4a535d48be085dcee613b2150
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a526a4880fc5..f4807f4c4005 100644
+index f4807f4c4005..7d720c38e769 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11267,10 +11267,10 @@ let
+@@ -11307,10 +11307,10 @@ let
  
-   ListMoreUtilsXS = buildPerlPackage {
-      pname = "List-MoreUtils-XS";
--     version = "0.428";
-+     version = "0.430";
-      src = fetchurl {
--       url = "mirror://cpan/authors/id/R/RE/REHSACK/List-MoreUtils-XS-0.428.tar.gz";
--       sha256 = "0bfndmnkqaaf3gffprak143bzplxd69c368jxgr7rzlx88hyd7wx";
-+       url = "mirror://cpan/authors/id/R/RE/REHSACK/List-MoreUtils-XS-0.430.tar.gz";
-+       sha256 = "0hmjkhmk1qlzbg8skq7g1zral07k1x0fk4w2fpcfr7hpgkaldkp8";
-      };
-      preConfigure = ''
-        export LD=$CC
+   LocaleCodes = buildPerlPackage {
+     pname = "Locale-Codes";
+-    version = "3.65";
++    version = "3.66";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.65.tar.gz";
+-      sha256 = "8e0a3f5f9a5f9ec027dcfc6e21ad414b10e3a5c0826b3f9ea498e1a79881cd5d";
++      url = "mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.66.tar.gz";
++      sha256 = "1rspbig3zb7l7s1mlsk9n0rrisy8qrzwn0ix6a7sd372arnwvylr";
+     };
+     meta = {
+       description = "A distribution of modules to handle locale codes";
