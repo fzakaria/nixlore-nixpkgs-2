@@ -1,32 +1,161 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass-git-helper: 1.1.0 -> 1.1.1
-Date: Tue, 05 Jan 2021 21:00:39 +0000
-Message-ID: <108513.c754896304@nixpkgs.nixlore.dev>
-In-Reply-To: <108513@nixpkgs.nixlore.dev>
-References: <108513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.cstruct: 5.0.0 -> 6.0.0
+Date: Tue, 05 Jan 2021 21:02:07 +0000
+Message-ID: <108492.c754897052@nixpkgs.nixlore.dev>
+In-Reply-To: <108492@nixpkgs.nixlore.dev>
+References: <108492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108513#issuecomment-754896304
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108492#issuecomment-754897052
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting this error when building. do you know off-hand if that's a new dependency on your side?
-```
-======================================================================
-ERROR: test_passgithelper (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: test_passgithelper
-Traceback (most recent call last):
-  File "/nix/store/papbnjfxwrdkmz6xfp7v2q7nxyvgcr5l-python3-3.8.6/lib/python3.8/unittest/loader.py", lin>
-    module = self._get_module_from_name(name)
-  File "/nix/store/papbnjfxwrdkmz6xfp7v2q7nxyvgcr5l-python3-3.8.6/lib/python3.8/unittest/loader.py", lin>
-    __import__(name)
-  File "/build/source/test_passgithelper.py", line 7, in <module>
-    from pytest_mock import MockFixture
-ModuleNotFoundError: No module named 'pytest_mock'
+Build failures are due to #96090.
 
+Result of `nixpkgs-review pr 108492` [1](https://github.com/Mic92/nixpkgs-review)
 
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
+  2 packages failed to build:
+
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-unix
+
+  136 packages built:
+
+- beluga
+- coqPackages.coq-elpi
+- coqPackages.hierarchy-builder
+- dune-release
+- flow
+- fstar
+- jackline
+- libbap
+- liquidsoap
+- ocamlPackages.arp
+- ocamlPackages.asn1-combinators
+- ocamlPackages.bisect_ppx
+- ocamlPackages.bitstring
+- ocamlPackages.ca-certs
+- ocamlPackages.cohttp-async
+- ocamlPackages.cohttp-lwt-unix
+- ocamlPackages.conduit
+- ocamlPackages.conduit-async
+- ocamlPackages.conduit-lwt
+- ocamlPackages.conduit-lwt-unix
+- ocamlPackages.cow
+- ocamlPackages.cstruct
+- ocamlPackages.cstruct-lwt
+- ocamlPackages.cstruct-sexp
+- ocamlPackages.cstruct-unix
+- ocamlPackages.curly
+- ocamlPackages.digestif
+- ocamlPackages.dns
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.dns-tsig
+- ocamlPackages.duff
+- ocamlPackages.eliom
+- ocamlPackages.elpi
+- ocamlPackages.eqaf
+- ocamlPackages.ethernet
+- ocamlPackages.ezjsonm
+- ocamlPackages.fiat-p256
+- ocamlPackages.git
+- ocamlPackages.git-http
+- ocamlPackages.git-unix
+- ocamlPackages.graphql-cohttp
+- ocamlPackages.graphql_ppx
+- ocamlPackages.hacl_x25519
+- ocamlPackages.hex
+- ocamlPackages.hkdf
+- ocamlPackages.io-page
+- ocamlPackages.io-page-unix
+- ocamlPackages.ipaddr-cstruct
+- ocamlPackages.ipaddr-sexp
+- ocamlPackages.iri
+- ocamlPackages.irmin
+- ocamlPackages.irmin-chunk
+- ocamlPackages.irmin-fs
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mem
+- ocamlPackages.irmin-pack
+- ocamlPackages.irmin-test
+- ocamlPackages.jingoo
+- ocamlPackages.jwto
+- ocamlPackages.lwt_ppx
+- ocamlPackages.macaddr-cstruct
+- ocamlPackages.macaddr-sexp
+- ocamlPackages.metrics-mirage
+- ocamlPackages.mirage-block
+- ocamlPackages.mirage-block-combinators
+- ocamlPackages.mirage-block-ramdisk
+- ocamlPackages.mirage-block-unix
+- ocamlPackages.mirage-channel
+- ocamlPackages.mirage-console
+- ocamlPackages.mirage-console-unix
+- ocamlPackages.mirage-crypto
+- ocamlPackages.mirage-crypto-pk
+- ocamlPackages.mirage-crypto-rng
+- ocamlPackages.mirage-crypto-rng-async
+- ocamlPackages.mirage-crypto-rng-mirage
+- ocamlPackages.mirage-flow
+- ocamlPackages.mirage-flow-combinators
+- ocamlPackages.mirage-flow-unix
+- ocamlPackages.mirage-fs
+- ocamlPackages.mirage-logs
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-net
+- ocamlPackages.mirage-profile
+- ocamlPackages.mirage-protocols
+- ocamlPackages.mirage-random
+- ocamlPackages.mirage-random-test
+- ocamlPackages.mirage-stack
+- ocamlPackages.mirage-types
+- ocamlPackages.mirage-types-lwt
+- ocamlPackages.mirage-unix
+- ocamlPackages.mirage-vnetif
+- ocamlPackages.mustache
+- ocamlPackages.nocrypto
+- ocamlPackages.ocaml-monadic
+- ocamlPackages.ocsigen-start
+- ocamlPackages.ocsigen-toolkit
+- ocamlPackages.ocsigen_server
+- ocamlPackages.opium
+- ocamlPackages.opium_kernel
+- ocamlPackages.otr
+- ocamlPackages.pcap-format
+- ocamlPackages.pgocaml
+- ocamlPackages.pgocaml_ppx
+- ocamlPackages.phylogenetics
+- ocamlPackages.piqi
+- ocamlPackages.piqi-ocaml
+- ocamlPackages.ppx_cstruct
+- ocamlPackages.ppx_deriving
+- ocamlPackages.ppx_deriving-4-5
+- ocamlPackages.ppx_deriving_rpc
+- ocamlPackages.ppx_deriving_yojson
+- ocamlPackages.ppx_import
+- ocamlPackages.ppx_tools_versioned
+- ocamlPackages.prof_spacetime
+- ocamlPackages.randomconv
+- ocamlPackages.reason
+- ocamlPackages.rpclib-lwt
+- ocamlPackages.sedlex
+- ocamlPackages.sedlex_2
+- ocamlPackages.tcpip
+- ocamlPackages.tls
+- ocamlPackages.visitors
+- ocamlPackages.x509
+- ocamlPackages.xtmpl
+- python37Packages.bap
+- python38Packages.bap
+- python39Packages.bap
+- satysfi
+- stog
