@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
-Date: Sun, 03 Jan 2021 16:08:04 +0000
-Message-ID: <103138.r560708070@nixpkgs.nixlore.dev>
-In-Reply-To: <103138@nixpkgs.nixlore.dev>
-References: <103138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use wrapQtApp in puddletag
+Date: Tue, 05 Jan 2021 00:02:59 +0000
+Message-ID: <103093.c754299104@nixpkgs.nixlore.dev>
+In-Reply-To: <103093@nixpkgs.nixlore.dev>
+References: <103093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#pullrequestreview-560708070
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093#issuecomment-754299104
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+@peterhoeg the problem arises when you have different qt versions installed (your system/desktop has different qt then the program you run).
