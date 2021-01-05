@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "hirenashah" <hirenashah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.python-mapnik: lacks Proj support
-Date: Mon, 04 Jan 2021 20:27:20 +0000
-Message-ID: <91889.c754199532@nixpkgs.nixlore.dev>
-In-Reply-To: <91889@nixpkgs.nixlore.dev>
-References: <91889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zynaddsubfx: use zyn-fusion as default gui module
+Date: Tue, 05 Jan 2021 16:24:01 +0000
+Message-ID: <91674.c754742161@nixpkgs.nixlore.dev>
+In-Reply-To: <91674@nixpkgs.nixlore.dev>
+References: <91674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91889#issuecomment-754199532
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#issuecomment-754742161
+X-GitHub-Login: hirenashah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+It's working well for me as well. It'd be nice to get this merged. @SuperSandro2000 can you have a look?
