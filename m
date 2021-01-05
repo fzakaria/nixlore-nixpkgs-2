@@ -1,23 +1,27 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Tue, 05 Jan 2021 00:04:58 +0000
-Message-ID: <105877.rc551641431@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc550701064@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc550701064@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 00:05:52 +0000
+Message-ID: <105877.rc551641707@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc550701301@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc550701301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r551641431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r551641707
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -39,19 +42,22 @@ let
->        iris = callPackage ../development/coq-modules/iris {};
->        ltac2 = callPackage ../development/coq-modules/ltac2 {};
->        math-classes = callPackage ../development/coq-modules/math-classes { };
-> -      inherit (callPackage ../development/coq-modules/mathcomp {})
-> -        mathcomp_ mathcomp-config
+> @@ -64,23 +70,22 @@ let
+> [...]
+> -        let p = v.compatibleCoqVersions or (_: true); in
+> -        lib.optional (p coq.coq-version)
+> -          (lib.nameValuePair name (
+> -            if lib.isAttrs v && v.recurseForDerivations or false
+> -            then filterCoqPackages coq v
+> -            else v))
+> +      lib.concatMap (name: let v = set.${name} or null; in
+> +          lib.optional (! v.meta.coqFilter or false)
 
-Were should I document this?
+Indeed this is an internal variable, maybe I should even raise an error if one tries to override it.
