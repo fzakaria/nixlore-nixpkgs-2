@@ -1,15 +1,25 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: fix fish completions
-Date: Tue, 05 Jan 2021 05:48:52 +0000
-Message-ID: <108413.merged.1609825732@nixpkgs.nixlore.dev>
-In-Reply-To: <108413@nixpkgs.nixlore.dev>
-References: <108413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: Inline static overlay
+Date: Tue, 05 Jan 2021 05:50:09 +0000
+Message-ID: <108450.rc551729504@nixpkgs.nixlore.dev>
+In-Reply-To: <108450.patch.a52f9a18bf28@nixpkgs.nixlore.dev>
+References: <108450@nixpkgs.nixlore.dev> <108450.patch.a52f9a18bf28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108413
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108450#discussion_r551729504
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a27606ab1781a01a75f7c2d519fd6ee2b4b867c.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -33,9 +33,9 @@ in
+>  , profilingDetail ? "exported-functions"
+>  # TODO enable shared libs for cross-compiling
+>  , enableSharedExecutables ? false
+> -, enableSharedLibraries ? (ghc.enableShared or false)
+> +, enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false)
+
+It might be nice to have a quick note here explaining that `hostPlatform.isStatic` means that we don't want any shared libraries built (or maybe they are not available to link against?).
+
+(Actually I don't know this, I'm just guessing from the names... which is why it would be nice to have a comment about it.)
