@@ -1,39 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: update component-packages
-Date: Tue, 05 Jan 2021 18:04:55 +0000
-Message-ID: <108499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant: fix typo in parse-requirements.py
+Date: Tue, 05 Jan 2021 18:04:56 +0000
+Message-ID: <108499.patch.61f383851e91@nixpkgs.nixlore.dev>
+In-Reply-To: <108499@nixpkgs.nixlore.dev>
+References: <108499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108499/commits/61f383851e9193186d5ecc08d41d5a3aef04ddc9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There are two Python modules for `whois` tasks present:
-
-- python3Packages.whois
-- python3Packages.python-whois
-
-The preference is set to `python-whois`.
-
-This PR also reverts #108469. This change will come with the next release. At the moment the upstream change is only present in the development releases of Home Assistant. `parse-requirements.py` will pick it up then.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108499
-base-commit: 12677c44d547ea242be07651472fb39685e580a8
+ pkgs/servers/home-assistant/parse-requirements.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index 4fa4b8a48ee4..5bcab0a0d5b2 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -30,7 +30,7 @@ from urllib.request import urlopen
+ COMPONENT_PREFIX = "homeassistant.components"
+ PKG_SET = "python3Packages"
+ 
+-# If some requirements are matched by multiple python packages,
++# If some requirements are matched by multiple Python packages,
+ # the following can be used to choose one of them
+ PKG_PREFERENCES = {
+     # Use python3Packages.youtube-dl-light instead of python3Packages.youtube-dl
