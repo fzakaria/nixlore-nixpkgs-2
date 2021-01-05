@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-calendar: add GNOME/gnome-calendar#84
-Date: Tue, 05 Jan 2021 20:53:10 +0000
-Message-ID: <108514.merged.1609879990@nixpkgs.nixlore.dev>
-In-Reply-To: <108514@nixpkgs.nixlore.dev>
-References: <108514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] streamlink: 1.5.0 -> 2.0.0, streamlink-twitch-gui-bin: 1.10.0 -> 1.11.0
+Date: Tue, 05 Jan 2021 20:53:24 +0000
+Message-ID: <108370.c754892637@nixpkgs.nixlore.dev>
+In-Reply-To: <108370@nixpkgs.nixlore.dev>
+References: <108370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108514
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108370#issuecomment-754892637
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5fb62c9387f5adb9f3177c1483067f4235e4f36.
+Result of `nixpkgs-review pr 108370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- streamlink
+- streamlink-twitch-gui-bin
+
+`streamlink-twitch-gui-bin` is working now.
