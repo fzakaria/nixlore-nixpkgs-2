@@ -1,19 +1,36 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "nixos/gnome3: don't install epiphany default"
-Date: Tue, 05 Jan 2021 15:11:22 +0000
-Message-ID: <108107.rc551992520@nixpkgs.nixlore.dev>
-In-Reply-To: <108107.rc551984556@nixpkgs.nixlore.dev>
-References: <108107@nixpkgs.nixlore.dev> <108107.rc551984556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.material-shell: 10 -> 12
+Date: Tue, 05 Jan 2021 15:12:47 +0000
+Message-ID: <108485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108107#discussion_r551992520
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108485
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -409,9 +409,7 @@ in
->          baobab
+###### Motivation for this change
 
-Done!
+Version 12 released :tada:
+https://github.com/material-shell/material-shell/releases/tag/12
+
+I built it locally, and can confirm that the new window resizing feature works.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108485
+base-commit: 57e1a17ad0f185e64758d6bc55ce18237c2520f5
