@@ -1,30 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-manjaro: 1.6 -> 1.8
-Date: Tue, 05 Jan 2021 21:52:28 +0000
-Message-ID: <108421.c754924539@nixpkgs.nixlore.dev>
-In-Reply-To: <108421@nixpkgs.nixlore.dev>
-References: <108421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.bluepy: Set platform to linux only as in readme
+Date: Tue, 05 Jan 2021 21:53:10 +0000
+Message-ID: <108523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108421#issuecomment-754924539
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Result of `nixpkgs-review pr 108421` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> > > 1 package marked as broken and skipped:
-> > > ```
-> > > * marwaita-manjaro
-> > > ```
-> > 
-> > 
-> > I do not have access to a darwin machine to test on it.
-> > I do not see any details in [#108421 (checks)](https://github.com/NixOS/nixpkgs/pull/108421/checks) about building on darwin.
-> > So I do not know why it fails on darwin.
-> > @SuperSandro2000 any clues?
-> > Should the platform to this package be restricted to linux?
-> 
-> It is marked as broken because `gtk-engines-2.20.2` is. It is fine like this.
+###### Motivation for this change
 
-Is this kind of failure easy to spot? How would one easily discover for himself that `gtk-engines-2.20.2` is the cause here?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108523
+base-commit: 33935a883d0b1b4771ecb2132fefe2f0a3901a4b
