@@ -1,54 +1,81 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] moe: 1.10 -> 1.11
-Date: Tue, 05 Jan 2021 02:37:30 +0000
-Message-ID: <108445.patch.e2a3c741260f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] tilda: 1.5.2 -> 1.5.4
+Date: Tue, 05 Jan 2021 02:37:31 +0000
+Message-ID: <108445.patch.6af002bdd8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <108445@nixpkgs.nixlore.dev>
 References: <108445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445/commits/e2a3c741260f1985224ed0459febd20fec261320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445/commits/6af002bdd8dcf6117f777b588aa6d932467a4c47
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/moe/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../terminal-emulators/tilda/default.nix      | 36 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/editors/moe/default.nix b/pkgs/applications/editors/moe/default.nix
-index 060abda33d0d..d6dbe1006528 100644
---- a/pkgs/applications/editors/moe/default.nix
-+++ b/pkgs/applications/editors/moe/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchurl
--, lzip, ncurses
+diff --git a/pkgs/applications/terminal-emulators/tilda/default.nix b/pkgs/applications/terminal-emulators/tilda/default.nix
+index 0a672b039f6b..560a47a9cdb8 100644
+--- a/pkgs/applications/terminal-emulators/tilda/default.nix
++++ b/pkgs/applications/terminal-emulators/tilda/default.nix
+@@ -1,23 +1,35 @@
+-{ stdenv, fetchFromGitHub, pkgconfig
+-, autoreconfHook, gettext, expat, pcre2
+-, libconfuse, vte, gtk
+-, makeWrapper }:
 +{ stdenv
-+, fetchurl
-+, ncurses
-+, lzip
- }:
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, expat
++, gettext
++, gtk
++, libconfuse
++, pcre2
++, vte
++, makeWrapper
++}:
  
 -with stdenv.lib;
  stdenv.mkDerivation rec {
 -
-   pname = "moe";
--  version = "1.10";
-+  version = "1.11";
+   pname = "tilda";
+-  version = "1.5.2";
++  version = "1.5.4";
  
-   src = fetchurl {
-     url = "mirror://gnu/moe/${pname}-${version}.tar.lz";
--    sha256 = "0fymywdiy9xqppcmvgs7mf7d3gfrky3jp5jkxs2l3v93asml9zcc";
-+    sha256 = "sha256-DvvLz1pKjZZlQcbLCZugq2QWeANm286C2f+ZWoWl4vk=";
+   src = fetchFromGitHub {
+     owner = "lanoxx";
+     repo = "tilda";
+     rev = "${pname}-${version}";
+-    sha256 = "0psq0f4s0s92bba6wwcf6b0j7i59b76svqxhvpavwv53yvhmmamn";
++    sha256 = "sha256-uDx28jmjNUyzJbgTJiHbjI9U5mYb9bnfl/9AjbxNUWA=";
    };
  
-   prePatch = ''
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ lzip ];
-   buildInputs = [ ncurses ];
+-  nativeBuildInputs = [ autoreconfHook makeWrapper pkgconfig ];
+-  buildInputs = [ gettext pcre2 libconfuse vte gtk ];
++  nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
++  buildInputs = [
++    gettext
++    gtk
++    libconfuse
++    pcre2
++    vte
++  ];
+ 
+   LD_LIBRARY_PATH = "${expat.out}/lib"; # ugly hack for xgettext to work during build
+ 
+@@ -30,10 +42,10 @@ stdenv.mkDerivation rec {
+         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+   '';
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "A small, 8-bit clean editor";
-     longDescription = ''
-       GNU moe is a powerful, 8-bit clean, console text editor for ISO-8859 and
+     description = "A Gtk based drop down terminal for Linux and Unix";
+     homepage = "https://github.com/lanoxx/tilda/";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = [ maintainers.AndersonTorres ];
+     platforms = platforms.linux;
+   };
