@@ -1,75 +1,30 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tumpa: init at 0.1.1
-Date: Tue, 05 Jan 2021 21:51:49 +0000
-Message-ID: <108522.patch.d80b8a450493@nixpkgs.nixlore.dev>
-In-Reply-To: <108522@nixpkgs.nixlore.dev>
-References: <108522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-manjaro: 1.6 -> 1.8
+Date: Tue, 05 Jan 2021 21:52:28 +0000
+Message-ID: <108421.c754924539@nixpkgs.nixlore.dev>
+In-Reply-To: <108421@nixpkgs.nixlore.dev>
+References: <108421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108522/commits/d80b8a4504939bc8def94cc6f5d9c8123cb5c0ec
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108421#issuecomment-754924539
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tumpa/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/tumpa/default.nix
+> > > Result of `nixpkgs-review pr 108421` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > > 1 package marked as broken and skipped:
+> > > ```
+> > > * marwaita-manjaro
+> > > ```
+> > 
+> > 
+> > I do not have access to a darwin machine to test on it.
+> > I do not see any details in [#108421 (checks)](https://github.com/NixOS/nixpkgs/pull/108421/checks) about building on darwin.
+> > So I do not know why it fails on darwin.
+> > @SuperSandro2000 any clues?
+> > Should the platform to this package be restricted to linux?
+> 
+> It is marked as broken because `gtk-engines-2.20.2` is. It is fine like this.
 
-diff --git a/pkgs/development/python-modules/tumpa/default.nix b/pkgs/development/python-modules/tumpa/default.nix
-new file mode 100644
-index 000000000000..28560feb04fb
---- /dev/null
-+++ b/pkgs/development/python-modules/tumpa/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, pyside2
-+, johnnycanencrypt
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tumpa";
-+  version = "0.1.1";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "kushaldas";
-+    repo = "tumpa";
-+    rev = "v${version}";
-+    sha256 = "1wvs64s0jxn4p8zr643d2hcczw3a175r6ib3481gdhjx38kgxjbq";
-+  };
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+    johnnycanencrypt
-+    pyside2
-+  ];
-+
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "OpenPGP key creation and smartcard access";
-+    homepage = "https://github.com/kushaldas/tumpa";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ _0x4A6F ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7810b82c5474..d98e142a4f8c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7560,6 +7560,8 @@ in {
- 
-   tubeup = callPackage ../development/python-modules/tubeup { };
- 
-+  tumpa = callPackage ../development/python-modules/tumpa { };
-+
-   tvdb_api = callPackage ../development/python-modules/tvdb_api { };
- 
-   tvnamer = callPackage ../development/python-modules/tvnamer { };
+Is this kind of failure easy to spot? How would one easily discover for himself that `gtk-engines-2.20.2` is the cause here?
