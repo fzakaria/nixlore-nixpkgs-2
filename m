@@ -1,47 +1,33 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_josm:_17329_=E2=86=92_17428?=
-Date: Tue, 05 Jan 2021 11:05:51 +0000
-Message-ID: <108467.patch.1a4d3227af78@nixpkgs.nixlore.dev>
-In-Reply-To: <108467@nixpkgs.nixlore.dev>
-References: <108467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openhmd: 0.3.0-rc1-20181218 -> 0.3.0
+Date: Tue, 05 Jan 2021 11:11:08 +0000
+Message-ID: <108468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108467/commits/1a4d3227af78de711a4894fd5f9ccce46dd2c1ce
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108468
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index eab2519ad08e..30e7882b60b7 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -1,20 +1,20 @@
- { stdenv, fetchurl, fetchsvn, makeWrapper, unzip, jre, libXxf86vm }:
- let
-   pname = "josm";
--  version = "17329";
-+  version = "17428";
-   srcs = {
-     jar = fetchurl {
-       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--      sha256 = "0hra146akadqz9acj1xa2vzrmipfzf8li7sgsmk169xr991y653k";
-+      sha256 = "0fhnq0836jp72br808hhw1ki70zc9wqcwfhnizb8pzjvs4wgx36w";
-     };
-     macosx = fetchurl {
-       url = "https://josm.openstreetmap.de/download/macosx/josm-macosx-${version}.zip";
--      sha256 = "0i09jnfqbcirmic9vayrp78lnyk4mfh7ax3v3cs8kyqhk930pscf";
-+      sha256 = "126yy6y7mkpqzkrkqkzzn3mwnl1yjkmd5k895k7mmk2inmcsvqgm";
-     };
-     pkg = fetchsvn {
-       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
-       rev = version;
--      sha256 = "0ybjca6dhnbwl3xqwrc91c444fzs1zrlnz7qr3l79s1vll9r4qd1";
-+      sha256 = "198kq490y5wzxz0a5prb9anykq6dzg0imxfkchsas233inbzggql";
-     };
-   };
- in
+update to latest stable
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108468
+base-commit: 9dd4ddac2f6aca666250e4848b91698878a0652c
