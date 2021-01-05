@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cakelisp: init at 0.1.0
-Date: Tue, 05 Jan 2021 04:59:36 +0000
-Message-ID: <107439.c754396960@nixpkgs.nixlore.dev>
-In-Reply-To: <107439@nixpkgs.nixlore.dev>
-References: <107439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: 2.1.1 -> 2.1.2
+Date: Tue, 05 Jan 2021 05:57:51 +0000
+Message-ID: <107550.c754417310@nixpkgs.nixlore.dev>
+In-Reply-To: <107550@nixpkgs.nixlore.dev>
+References: <107550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107439#issuecomment-754396960
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107550#issuecomment-754417310
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107439` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cakelisp
+It looks like perhaps this did not build on x86_64-darwin on hydra, despite building for Sandro: https://hydra.nixos.org/build/134332798
