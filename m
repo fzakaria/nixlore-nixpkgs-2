@@ -1,22 +1,39 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add scipy and pyyaml to FreeCAD, fix vtk8 build on gcc10
-Date: Tue, 05 Jan 2021 18:00:59 +0000
-Message-ID: <108424.c754800208@nixpkgs.nixlore.dev>
-In-Reply-To: <108424@nixpkgs.nixlore.dev>
-References: <108424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: update component-packages
+Date: Tue, 05 Jan 2021 18:04:55 +0000
+Message-ID: <108499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424#issuecomment-754800208
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108499
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think You need add this other patch too to make VTK8 compile with QT5.15:
+###### Motivation for this change
+There are two Python modules for `whois` tasks present:
 
-```
- {
-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sci-libs/vtk/files/vtk-8.2.0-qt-5.15.patch?id=3ca9613d7ad604c93d714e29b116952561e4e41c";
-      sha256 = "sha256-BFjoKws1hVD3Ly9RS4lGN62J6RTyI1E8ATHrZdzg7ds=";
-}
-```
+- python3Packages.whois
+- python3Packages.python-whois
+
+The preference is set to `python-whois`.
+
+This PR also reverts #108469. This change will come with the next release. At the moment the upstream change is only present in the development releases of Home Assistant. `parse-requirements.py` will pick it up then.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108499
+base-commit: 12677c44d547ea242be07651472fb39685e580a8
