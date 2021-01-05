@@ -1,74 +1,75 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] libstrophe: 0.10.0 -> 0.10.1
-Date: Tue, 05 Jan 2021 02:37:35 +0000
-Message-ID: <108445.patch.cd3271e5b98c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] magic-vlsi: 8.3.80 -> 8.3.109
+Date: Tue, 05 Jan 2021 02:37:36 +0000
+Message-ID: <108445.patch.e8183d46871e@nixpkgs.nixlore.dev>
 In-Reply-To: <108445@nixpkgs.nixlore.dev>
 References: <108445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445/commits/cd3271e5b98c728c34fe7e91d7a7c371798764f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445/commits/e8183d46871ec92a3ddde13da694eddcdca96a3c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also, add myself to maintainers list.
 ---
- .../libraries/libstrophe/default.nix          | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ .../electronics/magic-vlsi/default.nix        | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
-index 428e23f33f51..0c7828c954f2 100644
---- a/pkgs/development/libraries/libstrophe/default.nix
-+++ b/pkgs/development/libraries/libstrophe/default.nix
-@@ -1,17 +1,26 @@
--{ stdenv, fetchFromGitHub, automake, autoconf, libtool, openssl, expat, pkgconfig, check }:
+diff --git a/pkgs/applications/science/electronics/magic-vlsi/default.nix b/pkgs/applications/science/electronics/magic-vlsi/default.nix
+index 6667f2be9c3d..d6c9011efa68 100644
+--- a/pkgs/applications/science/electronics/magic-vlsi/default.nix
++++ b/pkgs/applications/science/electronics/magic-vlsi/default.nix
+@@ -1,19 +1,37 @@
+-{ stdenv, fetchurl
+-, m4, tcsh, libX11, tcl, tk
+-, cairo, ncurses, mesa_glu, python3
 +{ stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, automake
-+, autoconf
-+, libtool
-+, openssl
-+, expat
-+, check
-+}:
++, fetchurl
++, python3
++, m4
++, cairo
++, libX11
++, mesa_glu
++, ncurses
++, tcl
++, tcsh
++, tk
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "libstrophe";
--  version = "0.10.0";
-+  version = "0.10.1";
+   pname = "magic-vlsi";
+-  version = "8.3.80";
++  version = "8.3.109";
  
-   src = fetchFromGitHub {
-     owner = "strophe";
-     repo = pname;
-     rev = version;
--    sha256 = "1hizw695fw0cy88h1dpl9pvniapml2zw9yvxck8xvxbqfz54jwja";
-+    sha256 = "sha256-6byg7hE0DN/cbf9NHpK/2DhXZyuelYAp+SA7vVUgo4U=";
+   src = fetchurl {
+     url    = "http://opencircuitdesign.com/magic/archive/magic-${version}.tgz";
+-    sha256 = "0a5x4sh5xsr79pqbgv6221jc4fvaxkg2pvrdhy1cs4bmsc1sbm9j";
++    sha256 = "sha256-ZK4OF5XwjW1OJmOVUFqLklfpM10eIwCILygqIyjRbEQ=";
    };
  
--  nativeBuildInputs = [ automake autoconf pkgconfig libtool check ];
-+  nativeBuildInputs = [ automake autoconf pkg-config libtool check ];
-   buildInputs = [ openssl expat ];
+-  buildInputs = [ m4 tcsh libX11 tcl tk cairo ncurses mesa_glu ];
+   nativeBuildInputs = [ python3 ];
++  buildInputs = [
++    cairo
++    libX11
++    m4
++    mesa_glu
++    ncurses
++    tcl
++    tcsh
++    tk
++  ];
++
+   enableParallelBuilding = true;
  
-   dontDisableStatic = true;
-@@ -20,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A simple, lightweight C library for writing XMPP clients";
-     longDescription = ''
-       libstrophe is a lightweight XMPP client library written in C. It has
-@@ -28,8 +37,8 @@ stdenv.mkDerivation rec {
-       runs well on both Linux, Unix, and Windows based platforms.
-     '';
-     homepage = "https://strophe.im/libstrophe/";
--    license = with stdenv.lib.licenses; [ gpl3 mit ];
--    platforms = stdenv.lib.platforms.unix;
--    maintainers = with stdenv.lib.maintainers; [ devhell flosse ];
-+    license = with licenses; [ gpl3 mit ];
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ devhell flosse ];
+   configureFlags = [
+@@ -37,6 +55,6 @@ stdenv.mkDerivation rec {
+     description = "VLSI layout tool written in Tcl";
+     homepage    = "http://opencircuitdesign.com/magic/";
+     license     = licenses.mit;
+-    maintainers = with maintainers; [ anna328p thoughtpolice ];
++    maintainers = with maintainers; [ anna328p thoughtpolice AndersonTorres ];
    };
  }
