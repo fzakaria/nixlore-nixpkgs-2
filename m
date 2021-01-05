@@ -1,24 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pywilight: init at 0.0.65
-Date: Tue, 05 Jan 2021 23:51:48 +0000
-Message-ID: <108431.c754971494@nixpkgs.nixlore.dev>
-In-Reply-To: <108431@nixpkgs.nixlore.dev>
-References: <108431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] picom: misc fixes
+Date: Tue, 05 Jan 2021 23:52:52 +0000
+Message-ID: <108530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108431#issuecomment-754971494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108530
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 108431` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+- Build option `build_docs` was renamed to `with_docs` quite sometime ago: yshui/picom@3f2a671. This means that the manpage were not being build.
+- Remove CFLAG `-fno-strict-aliasing` that seems to not be used anywhere in the upstream repository. This was probably added for `compton` a long time ago and never removed, since I can't find the commit that added this.
+- Use release build. This is recommended upstream: https://github.com/yshui/picom#to-build.
 
-3 packages built:
+Also, add myself as maintainer.
 
-- python37Packages.pywilight
-- python38Packages.pywilight
-- python39Packages.pywilight
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+~
+❯ nix path-info -S /nix/store/zm67sy1dgccz8iz7gy9vw0s01cj5i2r7-picom-8.2/bin/picom # before
+/nix/store/zm67sy1dgccz8iz7gy9vw0s01cj5i2r7-picom-8.2	 156816464
+
+~
+❯ nix path-info -S /nix/store/s1m8hars4bzjsidlkkphzycaaq24a46z-picom-8.2/bin/picom # after
+/nix/store/s1m8hars4bzjsidlkkphzycaaq24a46z-picom-8.2	 156825808
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108530
+base-commit: 544d4f3a91fc55ddb475bbc8adc31f9e783c2881
