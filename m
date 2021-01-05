@@ -1,34 +1,42 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook: 0.4.4 -> 0.4.5
-Date: Tue, 05 Jan 2021 15:01:25 +0000
-Message-ID: <108483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook: 0.4.4 -> 0.4.5
+Date: Tue, 05 Jan 2021 15:01:26 +0000
+Message-ID: <108483.patch.397c5a3d0848@nixpkgs.nixlore.dev>
+In-Reply-To: <108483@nixpkgs.nixlore.dev>
+References: <108483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108483/commits/397c5a3d0848c2c7ded3fe669d839ee1ee64e317
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Not sure what the process is for security issues, but version 0.4.4 was affected by a security vulnerability.
-The CVE for the vulnerability is [CVE-2020-26297](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-26297).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108483
-base-commit: 441c85b26c981cbdd357f7a51f81cd3acde2abc3
+ pkgs/tools/text/mdbook/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index 8e0350177425..d95f9854d544 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook";
+-  version = "0.4.4";
++  version = "0.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang-nursery";
+     repo = "mdBook";
+     rev = "v${version}";
+-    sha256 = "0nqr5a27i91m71fhpycf60q54qplc920y1fmk9hav3pbb9wcc5dl";
++    sha256 = "11v2x0q8pn7hbmznqy872ksr7szyiki9cfhapymjhkf5nwfvcdbb";
+   };
+ 
+-  cargoSha256 = "1p72iwl9ca7a92nf6wyjjbn0qns0xxb4xrbz2r2nmd83cxs0fplg";
++  cargoSha256 = "1psgqj04hzv7p18h4phsahxg4rj9yz38b8mh111k6l8m4r83kd75";
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
