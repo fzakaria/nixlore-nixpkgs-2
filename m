@@ -1,27 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] soldat-unstable: init at unstable-2020-11-26; gamenetworkingsockets: init at 1.2.0
-Date: Tue, 05 Jan 2021 10:21:03 +0000
-Message-ID: <108436.rc551840896@nixpkgs.nixlore.dev>
-In-Reply-To: <108436.rc551659960@nixpkgs.nixlore.dev>
-References: <108436@nixpkgs.nixlore.dev> <108436.rc551659960@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 10:21:15 +0000
+Message-ID: <108436.rc551840994@nixpkgs.nixlore.dev>
+In-Reply-To: <108436.rc551659353@nixpkgs.nixlore.dev>
+References: <108436@nixpkgs.nixlore.dev> <108436.rc551659353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108436#discussion_r551840896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108436#discussion_r551840994
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/soldat-unstable/default.nix b/pkgs/games/soldat-unstable/default.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/pkgs/development/libraries/gamenetworkingsockets/default.nix b/pkgs/development/libraries/gamenetworkingsockets/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +        --add-flags "-fs_userpath \"$configDir\"" \
-> +        --add-flags "-fs_basepath \"${base}/share/soldat\""
-> +    done
-> +  '';
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Soldat is a unique 2D (side-view) multiplayer action game";
-> +    license = licenses.mit; # game assets are CC BY 4.0
+> +  nativeBuildInputs = [ cmake ninja go ];
+> +
+> +  cmakeFlags = [ "-G Ninja" ];
+> +
+> +  # tmp home for go
+> +  preBuild = "export HOME=\"$(mktemp -d)\"";
 
-Done.
+Makes literally no difference.
