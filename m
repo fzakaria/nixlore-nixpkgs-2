@@ -1,81 +1,89 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] tilda: 1.5.2 -> 1.5.4
-Date: Tue, 05 Jan 2021 02:37:31 +0000
-Message-ID: <108445.patch.6af002bdd8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pekwm: 0.1.17 -> 0.1.18
+Date: Tue, 05 Jan 2021 02:37:32 +0000
+Message-ID: <108445.patch.ea2d4e5445fc@nixpkgs.nixlore.dev>
 In-Reply-To: <108445@nixpkgs.nixlore.dev>
 References: <108445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445/commits/6af002bdd8dcf6117f777b588aa6d932467a4c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445/commits/ea2d4e5445fcd1876f20a4c8cc5977f880ba1c0d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../terminal-emulators/tilda/default.nix      | 36 ++++++++++++-------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ .../window-managers/pekwm/default.nix         | 43 +++++++++++++------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/tilda/default.nix b/pkgs/applications/terminal-emulators/tilda/default.nix
-index 0a672b039f6b..560a47a9cdb8 100644
---- a/pkgs/applications/terminal-emulators/tilda/default.nix
-+++ b/pkgs/applications/terminal-emulators/tilda/default.nix
-@@ -1,23 +1,35 @@
--{ stdenv, fetchFromGitHub, pkgconfig
--, autoreconfHook, gettext, expat, pcre2
--, libconfuse, vte, gtk
--, makeWrapper }:
+diff --git a/pkgs/applications/window-managers/pekwm/default.nix b/pkgs/applications/window-managers/pekwm/default.nix
+index da2c11c873b1..dce727ee29b3 100644
+--- a/pkgs/applications/window-managers/pekwm/default.nix
++++ b/pkgs/applications/window-managers/pekwm/default.nix
+@@ -1,20 +1,37 @@
+-{ stdenv, fetchurl, pkgconfig
+-, libpng, libjpeg
+-, libXext, libXft, libXpm, libXrandr, libXinerama }:
 +{ stdenv
 +, fetchFromGitHub
-+, autoreconfHook
 +, pkg-config
-+, expat
-+, gettext
-+, gtk
-+, libconfuse
-+, pcre2
-+, vte
-+, makeWrapper
++, cmake
++, libXext
++, libXft
++, libXinerama
++, libXpm
++, libXrandr
++, libjpeg
++, libpng
 +}:
  
--with stdenv.lib;
  stdenv.mkDerivation rec {
 -
-   pname = "tilda";
--  version = "1.5.2";
-+  version = "1.5.4";
+   pname = "pekwm";
+-  version = "0.1.17";
++  version = "0.1.18";
  
-   src = fetchFromGitHub {
-     owner = "lanoxx";
-     repo = "tilda";
-     rev = "${pname}-${version}";
--    sha256 = "0psq0f4s0s92bba6wwcf6b0j7i59b76svqxhvpavwv53yvhmmamn";
-+    sha256 = "sha256-uDx28jmjNUyzJbgTJiHbjI9U5mYb9bnfl/9AjbxNUWA=";
+-  src = fetchurl {
+-    url = "https://www.pekwm.org/projects/pekwm/files/${pname}-${version}.tar.bz2";
+-    sha256 = "003x6bxj1lb2ljxz3v414bn0rdl6z68c0r185fxwgs1qkyzx67wa";
++  src = fetchFromGitHub {
++    owner = "pekdon";
++    repo = "pekwm";
++    rev = "release-${version}";
++    sha256 = "sha256-R1XDEk097ycMI3R4SjUEJv37CiMaDCQMvg7N8haN0MM=";
    };
  
--  nativeBuildInputs = [ autoreconfHook makeWrapper pkgconfig ];
--  buildInputs = [ gettext pcre2 libconfuse vte gtk ];
-+  nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ libpng libjpeg
+-  libXext libXft libXpm libXrandr libXinerama ];
++  nativeBuildInputs = [ pkg-config cmake ];
 +  buildInputs = [
-+    gettext
-+    gtk
-+    libconfuse
-+    pcre2
-+    vte
++    libXext
++    libXft
++    libXinerama
++    libXpm
++    libXrandr
++    libjpeg
++    libpng
 +  ];
  
-   LD_LIBRARY_PATH = "${expat.out}/lib"; # ugly hack for xgettext to work during build
- 
-@@ -30,10 +42,10 @@ stdenv.mkDerivation rec {
-         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A Gtk based drop down terminal for Linux and Unix";
-     homepage = "https://github.com/lanoxx/tilda/";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     maintainers = [ maintainers.AndersonTorres ];
-     platforms = platforms.linux;
+   meta = with stdenv.lib; {
+     description = "A lightweight window manager";
+@@ -24,7 +41,7 @@ stdenv.mkDerivation rec {
+       longer resembles aewm++ at all. It has a much expanded
+       feature-set, including window grouping (similar to ion, pwm, or
+       fluxbox), autoproperties, xinerama, keygrabber that supports
+-      keychains, and much more.      
++      keychains, and much more.
+       - Lightweight and Unobtrusive, a window manager shouldn't be
+         noticed.
+       - Very configurable, we all work and think in different ways.
+@@ -33,7 +50,7 @@ stdenv.mkDerivation rec {
+       - Chainable Keygrabber, usability for everyone.
+     '';
+       homepage = "http://www.pekwm.org";
+-      license = licenses.gpl2;
++      license = licenses.gpl2Plus;
+       maintainers = [ maintainers.AndersonTorres ];
+       platforms = platforms.linux;
    };
