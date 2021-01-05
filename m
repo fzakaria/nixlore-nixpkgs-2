@@ -1,19 +1,22 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: init at 1.3.0
-Date: Tue, 05 Jan 2021 23:33:48 +0000
-Message-ID: <108388.c754965269@nixpkgs.nixlore.dev>
-In-Reply-To: <108388@nixpkgs.nixlore.dev>
-References: <108388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: future-proof tests for date impurity issues
+Date: Tue, 05 Jan 2021 23:34:42 +0000
+Message-ID: <108079.c754965567@nixpkgs.nixlore.dev>
+In-Reply-To: <108079@nixpkgs.nixlore.dev>
+References: <108079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108388#issuecomment-754965269
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108079#issuecomment-754965567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It kinda work. The `valgrind` is not installed ... dunno why.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```
-error: valgrind executable not found in `PATH` (No such file or directory (os error 2))
-```
+Result of `nixpkgs-review pr 108079` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- python3Packages.cfn-lint
