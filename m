@@ -1,39 +1,57 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ott-mode: Factor our from ott
-Date: Tue, 05 Jan 2021 19:38:28 +0000
-Message-ID: <108507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ott-mode: Init (version inherited from ott)
+Date: Tue, 05 Jan 2021 19:38:29 +0000
+Message-ID: <108507.patch.0f52f3092889@nixpkgs.nixlore.dev>
+In-Reply-To: <108507@nixpkgs.nixlore.dev>
+References: <108507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108507/commits/0f52f3092889153a1aec19f650005359f2bba5fa
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> ott-mode: Init (version inherited from ott)
->
-> This way it is pre-compiled.
-
->  ott: Don't also install emacs mode
->
-> There is now a separate package for that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This way it is pre-compiled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108507
-base-commit: f35bf8ef29d2bd9e4f1a915202de355e126a9ffd
+ .../editors/emacs-modes/manual-packages.nix         | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix                     |  2 +-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+index dfe287a7f402..1ff64fe28134 100644
+--- a/pkgs/applications/editors/emacs-modes/manual-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+@@ -114,6 +114,19 @@
+   org-mac-link =
+     callPackage ./org-mac-link { };
+ 
++  ott-mode = self.trivialBuild {
++    pname = "ott-mod";
++
++    inherit (external.ott) src version;
++
++    postUnpack = "mv $sourceRoot/emacs/ott-mode.el $sourceRoot";
++
++    meta = {
++      description = "Standalone package providing ott-mode without building ott and with compiled bytecode.";
++      inherit (external.Agda.meta) homepage license;
++    };
++  };
++
+   perl-completion =
+     callPackage ./perl-completion { };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 36dafc455852..349acbb03164 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21089,7 +21089,7 @@ in
+       inherit
+         autoconf automake editorconfig-core-c git libffi libpng pkgconfig
+         poppler rtags w3m zlib substituteAll rustPlatform cmake llvmPackages
+-        libtool zeromq openssl;
++        libtool zeromq openssl ott;
+     };
+   };
+ 
