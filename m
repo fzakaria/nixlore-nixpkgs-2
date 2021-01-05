@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems (v2)
-Date: Tue, 05 Jan 2021 19:32:19 +0000
-Message-ID: <108504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems
+Date: Tue, 05 Jan 2021 19:32:20 +0000
+Message-ID: <108504.patch.0956c50f4b97@nixpkgs.nixlore.dev>
+In-Reply-To: <108504@nixpkgs.nixlore.dev>
+References: <108504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108504/commits/0956c50f4b97400e8b693a4d72fc4f31e7469f26
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 (The first version of this change, in commit 39fad297fd, broke
 `nix-build -A nixosTests.installer.simpleUefiSystemdBoot`. This is the
@@ -45,21 +45,40 @@ After:
 * Successful build and run.
 
 Fixes #107255
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108504
-base-commit: ca908523246ffa9064d14ab8daaacf032798453d
+ flake.nix         | 5 +++++
+ nixos/default.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/flake.nix b/flake.nix
+index cf0185d3ad6a..537f91ee5e71 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -39,6 +39,11 @@
+                     modules = modules ++ [
+                       ./nixos/modules/virtualisation/qemu-vm.nix
+                       { virtualisation.useBootLoader = true; }
++                      ({ config, ... }: {
++                        virtualisation.useEFIBoot =
++                          config.boot.loader.systemd-boot.enable ||
++                          config.boot.loader.efi.canTouchEfiVariables;
++                      })
+                     ];
+                   })).config;
+               in
+diff --git a/nixos/default.nix b/nixos/default.nix
+index 45da78e9261c..c11872f1441a 100644
+--- a/nixos/default.nix
++++ b/nixos/default.nix
+@@ -22,6 +22,11 @@ let
+       [ configuration
+         ./modules/virtualisation/qemu-vm.nix
+         { virtualisation.useBootLoader = true; }
++        ({ config, ... }: {
++          virtualisation.useEFIBoot =
++            config.boot.loader.systemd-boot.enable ||
++            config.boot.loader.efi.canTouchEfiVariables;
++        })
+       ];
+   }).config;
+ 
