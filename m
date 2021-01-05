@@ -1,17 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: rename from services.mingetty
-Date: Tue, 05 Jan 2021 15:07:05 +0000
-Message-ID: <108465.r561865811@nixpkgs.nixlore.dev>
-In-Reply-To: <108465@nixpkgs.nixlore.dev>
-References: <108465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.4 -> 0.4.5
+Date: Tue, 05 Jan 2021 15:08:23 +0000
+Message-ID: <108483.c754694253@nixpkgs.nixlore.dev>
+In-Reply-To: <108483@nixpkgs.nixlore.dev>
+References: <108483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108465#pullrequestreview-561865811
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108483#issuecomment-754694253
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 108483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+  8 packages built:
+
+- disnix
+- disnixos
+- dydisnix
+- hydra-unstable
+- mdbook
+- nix-review (nixpkgs-review)
+- nix-update
+- nixFlakes (nixUnstable)
