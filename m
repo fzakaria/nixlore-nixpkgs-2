@@ -1,16 +1,16 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] wrapFish: add fish shell wrapper package
-Date: Tue, 05 Jan 2021 16:36:58 +0000
-Message-ID: <108491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wrapFish: add fish shell wrapper package
+Date: Tue, 05 Jan 2021 16:36:59 +0000
+Message-ID: <108491.patch.ae5c6621825f@nixpkgs.nixlore.dev>
+In-Reply-To: <108491@nixpkgs.nixlore.dev>
+References: <108491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491/commits/ae5c6621825f73fb32a734b4bf2127655369f97a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This adds a wrapper for fish which allows creating shells pre-initialised
 with some completions, functions, and configuration scripts from given paths
@@ -19,27 +19,53 @@ or from fish plugin packages (`pkgs.fishPlugins.*`).
 This is especially handy when one wants to try a plugin in an ephemeral shell.
 
 GitHub: see https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550612519
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-
-###### CC
-
-CC @rnhmjoj
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108491
-base-commit: bd4c31411e6b41f6cb08d99c1ce71341bda1e1b8
+ pkgs/shells/fish/wrapper.nix    | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/shells/fish/wrapper.nix
+
+diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
+new file mode 100644
+index 000000000000..053568bc6b9b
+--- /dev/null
++++ b/pkgs/shells/fish/wrapper.nix
+@@ -0,0 +1,25 @@
++{ lib, writeShellScriptBin, fish }:
++
++with lib;
++
++makeOverridable ({
++  completionDirs ? [],
++  functionDirs ? [],
++  confDirs ? [],
++  pluginPkgs ? []
++}:
++
++let
++  vendorDir = kind: plugin: "${plugin}/share/fish/vendor_${kind}.d";
++  complPath = completionDirs ++ map (vendorDir "completions") pluginPkgs;
++  funcPath = functionDirs ++ map (vendorDir "functions") pluginPkgs;
++  confPath = confDirs ++ map (vendorDir "conf") pluginPkgs;
++  safeConfPath = map escapeShellArg confPath;
++
++in writeShellScriptBin "fish" ''
++  ${fish}/bin/fish --init-command "
++    set --prepend fish_complete_path ${escapeShellArgs complPath}
++    set --prepend fish_function_path ${escapeShellArgs funcPath}
++    for c in {${concatStringsSep "," safeConfPath}}/*; source $c; end
++  " "$@"
++'')
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4ca2d6f7418..2e6911c6939c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8843,6 +8843,8 @@ in
+ 
+   fish = callPackage ../shells/fish { };
+ 
++  wrapFish = callPackage ../shells/fish/wrapper.nix { };
++
+   fishPlugins = recurseIntoAttrs (callPackage ../shells/fish/plugins { });
+ 
+   ion = callPackage ../shells/ion {
