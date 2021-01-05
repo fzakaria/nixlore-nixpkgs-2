@@ -1,36 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.avea: init at 1.5.1
-Date: Tue, 05 Jan 2021 21:24:18 +0000
-Message-ID: <108517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.avea: init at 1.5.1
+Date: Tue, 05 Jan 2021 21:24:19 +0000
+Message-ID: <108517.patch.ed17f6a6fce4@nixpkgs.nixlore.dev>
+In-Reply-To: <108517@nixpkgs.nixlore.dev>
+References: <108517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108517/commits/ed17f6a6fce46ebb4774ad5495831346aca18d92
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for interacting with Elgato's Avea bulb.
-
-https://github.com/k0rventen/avea
-
-This is a home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108517
-base-commit: f52c8d57056b7994004a927a0bc08ff609e0216b
+ .../python-modules/avea/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/avea/default.nix
+
+diff --git a/pkgs/development/python-modules/avea/default.nix b/pkgs/development/python-modules/avea/default.nix
+new file mode 100644
+index 000000000000..10674ca667df
+--- /dev/null
++++ b/pkgs/development/python-modules/avea/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, bluepy
++}:
++
++buildPythonPackage rec {
++  pname = "avea";
++  version = "1.5.1";
++
++  src = fetchFromGitHub {
++    owner = "k0rventen";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "13s21dnhbh10dd60xq2cklp5jyv46rpl3nivn1imcswp02930ihz";
++  };
++
++  propagatedBuildInputs = [
++    bluepy
++  ];
++
++  # no tests are present
++  doCheck = false;
++  pythonImportsCheck = [ "avea" ];
++
++  meta = with lib; {
++    description = "Python module for interacting with Elgato's Avea bulb";
++    homepage = "https://github.com/k0rventen/avea";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 32d972937c0b..d72fd7928c48 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -516,6 +516,8 @@ in {
+ 
+   av = callPackage ../development/python-modules/av { inherit (pkgs) pkgconfig; };
+ 
++  avea = callPackage ../development/python-modules/avea { };
++
+   avro3k = callPackage ../development/python-modules/avro3k { };
+ 
+   avro = callPackage ../development/python-modules/avro { };
