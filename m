@@ -1,27 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "nixos/gnome3: don't install epiphany default"
-Date: Tue, 05 Jan 2021 15:00:30 +0000
-Message-ID: <108107.rc551985606@nixpkgs.nixlore.dev>
-In-Reply-To: <108107.rc550752030@nixpkgs.nixlore.dev>
-References: <108107@nixpkgs.nixlore.dev> <108107.rc550752030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: 0.4.4 -> 0.4.5
+Date: Tue, 05 Jan 2021 15:01:25 +0000
+Message-ID: <108483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108107#discussion_r551985606
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108483
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -1337,13 +1337,6 @@ CREATE ROLE postgres LOGIN SUPERUSER;
-> [...]
->     </listitem>
-> -   <listitem>
-> -    <para>
-> -      The GNOME desktop manager no longer default installs <package>gnome3.epiphany</package>.
-> -      It was chosen to do this as it has a usability breaking issue (see issue <link xlink:href="https://github.com/NixOS/nixpkgs/issues/98819">#98819</link>)
-> -      that makes it unsuitable to be a default app.
-> -    </para>
-> -   </listitem>
+###### Motivation for this change
 
-let's not remove this rl-2009. let's edit for the Okapi note to say it was readded. and then add a note below this saying that x & x change allowed it to be readded to defaults.
+Not sure what the process is for security issues, but version 0.4.4 was affected by a security vulnerability.
+The CVE for the vulnerability is [CVE-2020-26297](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-26297).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108483
+base-commit: 441c85b26c981cbdd357f7a51f81cd3acde2abc3
