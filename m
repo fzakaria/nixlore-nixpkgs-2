@@ -1,53 +1,36 @@
-From: "Attila Lendvai" <attila@lendvai.name>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/manual: In the preface, add link to #chap-contributing
-Date: Tue, 05 Jan 2021 14:40:10 +0000
-Message-ID: <108481.patch.d5b7f7bcf29a@nixpkgs.nixlore.dev>
-In-Reply-To: <108481@nixpkgs.nixlore.dev>
-References: <108481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pywizlight: init at 0.4.1
+Date: Tue, 05 Jan 2021 14:48:13 +0000
+Message-ID: <108482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108481/commits/d5b7f7bcf29ac360873f20260ae0c9d14154458c
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108482
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turned the freetext suggestion about opening the build output
-into a copy-pastable xdg-open line.
+###### Motivation for this change
+Python connector for WiZ light bulbs.
 
-Renamed title to 'Contributing to this manual'.
+https://github.com/sbidy/pywizlight
+
+This is a Home Assistant dependency (to be precise HACS).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/contributing-to-this-manual.xml | 2 +-
- nixos/doc/manual/preface.xml                     | 6 +++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/doc/manual/contributing-to-this-manual.xml b/nixos/doc/manual/contributing-to-this-manual.xml
-index 935dd66bc141..137e04bb313b 100644
---- a/nixos/doc/manual/contributing-to-this-manual.xml
-+++ b/nixos/doc/manual/contributing-to-this-manual.xml
-@@ -1,7 +1,7 @@
- <chapter xmlns="http://docbook.org/ns/docbook"
-          xmlns:xlink="http://www.w3.org/1999/xlink"
-          xml:id="chap-contributing">
-- <title>Contributing to this documentation</title>
-+ <title>Contributing to this manual</title>
-  <para>
-   The DocBook sources of NixOS' manual are in the <filename
- xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual">
-diff --git a/nixos/doc/manual/preface.xml b/nixos/doc/manual/preface.xml
-index 6ac9ae7e7861..0f7db6ef1a82 100644
---- a/nixos/doc/manual/preface.xml
-+++ b/nixos/doc/manual/preface.xml
-@@ -21,7 +21,11 @@
-    xlink:href="https://discourse.nixos.org">Discourse</literal> or
-   on the <link
-    xlink:href="irc://irc.freenode.net/#nixos">
--  <literal>#nixos</literal> channel on Freenode</link>. Bugs should be
-+  <literal>#nixos</literal> channel on Freenode</link>, or
-+  consider
-+  <link
-+   xlink:href="#chap-contributing">
-+   contributing to this manual</link>. Bugs should be
-   reported in
-   <link
-    xlink:href="https://github.com/NixOS/nixpkgs/issues">NixOS’
+GitHub: https://github.com/NixOS/nixpkgs/pull/108482
+base-commit: e10ef1faec06abf2dce04d87ee671164969b68ef
