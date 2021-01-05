@@ -1,19 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 2.6.5 -> 2.6.8
-Date: Tue, 05 Jan 2021 22:02:07 +0000
-Message-ID: <108521.c754929064@nixpkgs.nixlore.dev>
-In-Reply-To: <108521@nixpkgs.nixlore.dev>
-References: <108521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bluepy: Set platform to linux only as in readme
+Date: Tue, 05 Jan 2021 22:03:59 +0000
+Message-ID: <108523.r562170324@nixpkgs.nixlore.dev>
+In-Reply-To: <108523@nixpkgs.nixlore.dev>
+References: <108523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108521#issuecomment-754929064
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108523#pullrequestreview-562170324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+https://github.com/IanHarvey/bluepy/blob/master/README.md#bluepy
 
-- vale
+> At present it runs on Linux only;
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
