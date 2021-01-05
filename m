@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add kdeapps
-Date: Mon, 04 Jan 2021 19:05:14 +0000
-Message-ID: <98212.c754157719@nixpkgs.nixlore.dev>
-In-Reply-To: <98212@nixpkgs.nixlore.dev>
-References: <98212@nixpkgs.nixlore.dev>
+Subject: Re: Slack crashes intermittently
+Date: Tue, 05 Jan 2021 23:19:12 +0000
+Message-ID: <98245.c754959945@nixpkgs.nixlore.dev>
+In-Reply-To: <98245@nixpkgs.nixlore.dev>
+References: <98245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212#issuecomment-754157719
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98245#issuecomment-754959945
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased and removed the 3 obsolete files
+Can we close this issue? i3 was 4.18.3 was backported to `release-20.09`: https://github.com/NixOS/nixpkgs/pull/104757
