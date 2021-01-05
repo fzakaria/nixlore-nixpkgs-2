@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.arbtt: unbreak
-Date: Tue, 05 Jan 2021 16:58:12 +0000
-Message-ID: <108460.r561962912@nixpkgs.nixlore.dev>
-In-Reply-To: <108460@nixpkgs.nixlore.dev>
-References: <108460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.holmes: unbreak
+Date: Tue, 05 Jan 2021 17:03:16 +0000
+Message-ID: <108459.r561967097@nixpkgs.nixlore.dev>
+In-Reply-To: <108459@nixpkgs.nixlore.dev>
+References: <108459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108460#pullrequestreview-561962912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108459#pullrequestreview-561967097
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on `x86_64-linux`.
+Builds on `x86_64-linux`.
 
 Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
