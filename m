@@ -1,31 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: add pyeverlights to component-packages
-Date: Tue, 05 Jan 2021 12:23:47 +0000
-Message-ID: <108472.patch.77c1a017048f@nixpkgs.nixlore.dev>
-In-Reply-To: <108472@nixpkgs.nixlore.dev>
-References: <108472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: updates
+Date: Tue, 05 Jan 2021 12:27:55 +0000
+Message-ID: <108389.c754605616@nixpkgs.nixlore.dev>
+In-Reply-To: <108389@nixpkgs.nixlore.dev>
+References: <108389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108472/commits/77c1a017048f672503f5452a5c4e076d2de70b81
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108389#issuecomment-754605616
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> idea-ultimate (with dwm as window manager) exits with following error, after some interactions
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 855e52cdbd84..8830139d120b 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -234,7 +234,7 @@
-     "essent" = ps: with ps; [ ]; # missing inputs: PyEssent
-     "etherscan" = ps: with ps; [ ]; # missing inputs: python-etherscan-api
-     "eufy" = ps: with ps; [ ]; # missing inputs: lakeside
--    "everlights" = ps: with ps; [ ]; # missing inputs: pyeverlights
-+    "everlights" = ps: with ps; [ pyeverlights ];
-     "evohome" = ps: with ps; [ ]; # missing inputs: evohome-async
-     "ezviz" = ps: with ps; [ ]; # missing inputs: pyezviz
-     "facebook" = ps: with ps; [ ];
+Interesting, I've been using idea-community from this PR (with notion as window manager) for a while and didn't have problems so far - you'd expect them to be pretty similar in how they interact with xcb.
+
+Perhaps we should roll back the ultimate upgrade until someone has time to look into this properly?
