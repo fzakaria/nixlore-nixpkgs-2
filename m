@@ -1,15 +1,29 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Tue, 05 Jan 2021 11:22:08 +0000
-Message-ID: <92708.c754576342@nixpkgs.nixlore.dev>
-In-Reply-To: <92708@nixpkgs.nixlore.dev>
-References: <92708@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 13:41:52 +0000
+Message-ID: <92708.rc551938216@nixpkgs.nixlore.dev>
+In-Reply-To: <92708.patch.be94ded77feb@nixpkgs.nixlore.dev>
+References: <92708@nixpkgs.nixlore.dev> <92708.patch.be94ded77feb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-754576342
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#discussion_r551938216
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imv works fine.
+> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+> @@ -1,37 +1,23 @@
+> [...]
+> +{ lib, stdenv, fetchzip, unzip, darwin, libtiff
+> +, libpng, zlib, libwebp, libraw, openexr, openjpeg
+> +, libjpeg, jxrlib, pkgconfig, fetchpatch }:
+>  
+>  stdenv.mkDerivation {
+> -  name = "freeimage-3.18.0";
+> +  pname = "freeimage";
+> +  version = "unstable-r1859-3.19.0";
+
+```suggestion
+  version = "unstable-2020-07-04";
+```
