@@ -1,26 +1,37 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add scipy and pyyaml to FreeCAD, fix vtk8 build on gcc10
-Date: Tue, 05 Jan 2021 19:32:43 +0000
-Message-ID: <108424.rc552148297@nixpkgs.nixlore.dev>
-In-Reply-To: <108424.patch.7305c0af96b4@nixpkgs.nixlore.dev>
-References: <108424@nixpkgs.nixlore.dev> <108424.patch.7305c0af96b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aiohomekit: init at 0.2.60
+Date: Tue, 05 Jan 2021 19:34:04 +0000
+Message-ID: <108505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424#discussion_r552148297
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/8.x.nix b/pkgs/development/libraries/vtk/8.x.nix
-> @@ -5,5 +5,11 @@ import ./generic.nix {
->    patchesToFetch = [{
->     url = "https://gitlab.kitware.com/vtk/vtk/-/commit/257b9d7b18d5f3db3fe099dc18f230e23f7dfbab.diff";
->     sha256 = "0qdahp4f4gcaznr28j06d5fyxiis774ys0p335aazf7h51zb8rzy";
-> -  }];
-> +  }
-> +  {
-> +    meta.description = "Fix compiling with gcc-10+";
+###### Motivation for this change
+This Python library implements the HomeKit protocol for controlling
+Homekit accessories.
 
-Congrats on your first PR!
-Note that the meta.description is something that should be used to describe a package as opposed to a patch for a package. You can drop that line.
+https://github.com/Jc2k/aiohomekit
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108505
+base-commit: bb3e0885d90ddd636b71c913239c99bd1403f06d
