@@ -1,31 +1,46 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vale: 2.6.5 -> 2.6.8
-Date: Tue, 05 Jan 2021 21:45:40 +0000
-Message-ID: <108521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vale: 2.6.5 -> 2.6.8
+Date: Tue, 05 Jan 2021 21:45:41 +0000
+Message-ID: <108521.patch.0c1a71e8559a@nixpkgs.nixlore.dev>
+In-Reply-To: <108521@nixpkgs.nixlore.dev>
+References: <108521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108521/commits/0c1a71e8559a83e2b4151cb8a879d7aaf7588421
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108521
-base-commit: 17f6b50c56c19e604d45abbc6a6fd2a2f56caca7
+ pkgs/tools/text/vale/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index 11c611710cd2..52a5c9341f85 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "vale";
+-  version = "2.6.5";
++  version = "2.6.8";
+ 
+   subPackages = [ "." ];
+   outputs = [ "out" "data" ];
+@@ -11,13 +11,11 @@ buildGoModule rec {
+     owner  = "errata-ai";
+     repo   = "vale";
+     rev    = "v${version}";
+-    sha256 = "0rvcxlw8xd7sjcsvr6di04l8ml990im2c8yl3hn8054wkp51yb4l";
++    sha256 = "sha256-evvnIM8sd/eHpI2FYOlgjvGn8awTVc1f5QDIYAvhqmk=";
+   };
+ 
+   vendorSha256 = null;
+ 
+-  doCheck = false;
+-
+   postInstall = ''
+     mkdir -p $data/share/vale
+     cp -r styles $data/share/vale
