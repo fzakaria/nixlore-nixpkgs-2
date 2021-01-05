@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xf86videovesa: 2.4.0 -> 2.5.0
-Date: Tue, 05 Jan 2021 03:14:49 +0000
-Message-ID: <108442.c754362345@nixpkgs.nixlore.dev>
-In-Reply-To: <108442@nixpkgs.nixlore.dev>
-References: <108442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitime: 0.8.1 -> 0.9
+Date: Tue, 05 Jan 2021 03:21:31 +0000
+Message-ID: <108407.c754364521@nixpkgs.nixlore.dev>
+In-Reply-To: <108407@nixpkgs.nixlore.dev>
+References: <108407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108442#issuecomment-754362345
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108407#issuecomment-754364521
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are you targeting staging with one rebuild?
+Results of `nixpkgs-review pr` on NixOS:
+
+```
+3 packages built:
+python37Packages.nitime python38Packages.nitime python39Packages.nitime
+```
