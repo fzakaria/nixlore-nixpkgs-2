@@ -1,13 +1,13 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Tue, 05 Jan 2021 00:08:22 +0000
-Message-ID: <100402.rc551642437@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 01:09:44 +0000
+Message-ID: <100402.rc551660120@nixpkgs.nixlore.dev>
 In-Reply-To: <100402.rc526317841@nixpkgs.nixlore.dev>
 References: <100402@nixpkgs.nixlore.dev> <100402.rc526317841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551642437
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551660120
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,13 @@ Content-Transfer-Encoding: 8bit
 > -        # !!! We'd like "nv" here, but it segfaults the X server.
 > -        default = [ "radeon" "cirrus" "vesa" "modesetting" ];
 
->We also only attempt to use 24bpp if the alternative would be pseudocolor, but note that since xserver 1.20 24bpp will not work at all.
+> Do you still want me to add it?
 
-Nixpkgs uses xserver > 1.20.
+I still see value (because in the worst case the user will have no video, but in the slightly better case the user will have video but no accel), but:
+
+> We now refuse to run on machines with UEFI firmware (on Linux only, patches welcome for other OSes) since **it won't work in the general case and you probably have a kernel framebuffer driver running already**.
+> All users are recommended to upgrade, ideally to a better video card and/or dri
+
+So maybe we should add `fbdev` as fallback instead? I also found this article about Fedora changing the default: https://www.phoronix.com/scan.php?page=news_item&px=Fedora-VESA-FBDEV-Planning
+
+But I don't know if they're setting `fbdev` or using something else.
