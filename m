@@ -1,15 +1,19 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] profiteur: jailbreak and un-break
-Date: Tue, 05 Jan 2021 16:56:10 +0000
-Message-ID: <108452.r561960127@nixpkgs.nixlore.dev>
-In-Reply-To: <108452@nixpkgs.nixlore.dev>
-References: <108452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.arbtt: unbreak
+Date: Tue, 05 Jan 2021 16:58:12 +0000
+Message-ID: <108460.r561962912@nixpkgs.nixlore.dev>
+In-Reply-To: <108460@nixpkgs.nixlore.dev>
+References: <108460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108452#pullrequestreview-561960127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108460#pullrequestreview-561962912
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Tested on `x86_64-linux`.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
