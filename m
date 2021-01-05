@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/getty: add services.getty.loginOptions
-Date: Tue, 05 Jan 2021 17:06:21 +0000
-Message-ID: <108497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/getty: add services.getty.loginOptions
+Date: Tue, 05 Jan 2021 17:06:22 +0000
+Message-ID: <108497.patch.b49bbb133d57@nixpkgs.nixlore.dev>
+In-Reply-To: <108497@nixpkgs.nixlore.dev>
+References: <108497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108497/commits/b49bbb133d57406c669b585867389b48041dba0a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,23 +21,57 @@ With this change, I can set
 
 and have my username prefilled, but with my password still
 required (unlike the normal autologinUser behaviour).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108497
-base-commit: 12677c44d547ea242be07651472fb39685e580a8
+ nixos/modules/services/ttys/getty.nix | 31 +++++++++++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index 68ab81837772..ecfabef5fb13 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -3,9 +3,19 @@
+ with lib;
+ 
+ let
++  cfg = config.services.getty;
++
++  loginArgs = [
++    "--login-program" "${pkgs.shadow}/bin/login"
++  ] ++ optionals (cfg.autologinUser != null) [
++    "--autologin" cfg.autologinUser
++  ] ++ optionals (cfg.loginOptions != null) [
++    "--login-options" cfg.loginOptions
++  ];
+ 
+-  autologinArg = optionalString (config.services.getty.autologinUser != null) "--autologin ${config.services.getty.autologinUser}";
+-  gettyCmd = extraArgs: "@${pkgs.util-linux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login ${autologinArg} ${extraArgs}";
++  gettyCmd = extraArgs:
++    "@${pkgs.util-linux}/sbin/agetty agetty ${escapeShellArgs loginArgs} "
++      + extraArgs;
+ 
+ in
+ 
+@@ -30,6 +40,23 @@ in
+         '';
+       };
+ 
++      loginOptions = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Template for arguments to be passed to
++          <citerefentry><refentrytitle>login</refentrytitle>
++          <manvolnum>1</manvolnum></citerefentry>.
++
++          See <citerefentry><refentrytitle>agetty</refentrytitle>
++          <manvolnum>1</manvolnum></citerefentry> for details,
++          including security considerations.  If unspecified, agetty
++          will not be invoked with a <option>--login-options</option>
++          option.
++        '';
++        example = "-h darkstar -- \u";
++      };
++
+       greetingLine = mkOption {
+         type = types.str;
+         description = ''
