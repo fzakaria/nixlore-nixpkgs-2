@@ -1,64 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.24.4 -> 0.25.0
-Date: Tue, 05 Jan 2021 20:15:12 +0000
-Message-ID: <108510.patch.8710256ef45c@nixpkgs.nixlore.dev>
-In-Reply-To: <108510@nixpkgs.nixlore.dev>
-References: <108510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/httpd: fix lua paths
+Date: Tue, 05 Jan 2021 20:16:54 +0000
+Message-ID: <108511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108510/commits/8710256ef45c8cbab1a4340d3f69108cfdd32526
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108511
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/releases/tag/0.25.0
----
- pkgs/tools/misc/fzf/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+###### Motivation for this change
+My recent pull request #107649 contained an error. You could not use a direct lua package (e.g. the `lua5_3` attribute) but had to use a derivation created with the `withPackages` helper that is in the lua attribute.
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index b114ee2373c1..837277a5c858 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -1,20 +1,28 @@
--{ lib, buildGoModule, fetchFromGitHub, writeText, runtimeShell, ncurses, perl }:
-+{ lib, buildGoModule, fetchFromGitHub, writeText, runtimeShell, ncurses, perl, fetchpatch }:
- 
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.24.4";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = pname;
-     rev = version;
--    sha256 = "17k32wr70sp7ag69xww2q9mrgnzakgkjw6la04n3jlhfa5z37dzj";
-+    sha256 = "1j5bfxl4w8w3n89p051y8dhxg0py9l98v7r2gkr63bg4lj32faz8";
-   };
- 
-   vendorSha256 = "0dd0qm1fxp3jnlrhfaas8fw87cj7rygaac35a9nk3xh2xsk7q35p";
- 
-   outputs = [ "out" "man" ];
- 
-+  patches = [
-+    # Fix test failure on go 1.15
-+    (fetchpatch {
-+      url = "https://github.com/junegunn/fzf/commit/82791f7efccde5b30da0b4d44f10d214ae5c0c0d.patch";
-+      sha256 = "1nybsz09h8cnvxjnkmx9c52g8z0x6pvrn230hw1va5a3pvmg01z1";
-+    })
-+  ];
-+
-   fishHook = writeText "load-fzf-keybindings.fish" "fzf_key_bindings";
- 
-   buildInputs = [ ncurses ];
-@@ -24,7 +32,7 @@ buildGoModule rec {
-   ];
- 
-   # The vim plugin expects a relative path to the binary; patch it to abspath.
--  patchPhase = ''
-+  postPatch = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/fzf.vim
- 
-     if ! grep -q $out plugin/fzf.vim; then
+This changes makes it so that you can now also use an empty lua interpreter. In other words, this:
+```nix
+services.httpd.package = pkgs.apacheHttpd.override { luaSupport = true; };
+```
+gave an error, but with this change it works.
+
+###### Notify Maintainers
+@lovek323 @peti 
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108511
+base-commit: 3155a9e966ab674f8f228ae0d0f8b7f2de8a3bd5
