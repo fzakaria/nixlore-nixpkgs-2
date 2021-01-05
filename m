@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component-packages
-Date: Tue, 05 Jan 2021 18:04:58 +0000
-Message-ID: <108499.patch.e128ef4c4c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <108499@nixpkgs.nixlore.dev>
-References: <108499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyarlo: init at 0.2.4
+Date: Tue, 05 Jan 2021 18:14:39 +0000
+Message-ID: <108236.rc552106891@nixpkgs.nixlore.dev>
+In-Reply-To: <108236.rc550905602@nixpkgs.nixlore.dev>
+References: <108236@nixpkgs.nixlore.dev> <108236.rc550905602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108499/commits/e128ef4c4c0dadb67d41e955fa22d46968fb512c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108236#discussion_r552106891
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyarlo/default.nix b/pkgs/development/python-modules/pyarlo/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    requests
+> +    sseclient-py
+> +  ];
+> +
+> +  # tests are not present in the PyPI source
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0fd33b5c31ac..ca6005910156 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -64,7 +64,7 @@
-     "avion" = ps: with ps; [ ]; # missing inputs: avion
-     "avri" = ps: with ps; [ pycountry ]; # missing inputs: avri-api
-     "awair" = ps: with ps; [ ]; # missing inputs: python_awair
--    "aws" = ps: with ps; [ ]; # missing inputs: aiobotocore
-+    "aws" = ps: with ps; [ aiobotocore ];
-     "axis" = ps: with ps; [ aiohttp-cors paho-mqtt ]; # missing inputs: axis
-     "azure_devops" = ps: with ps; [ ]; # missing inputs: aioazuredevops
-     "azure_event_hub" = ps: with ps; [ ]; # missing inputs: azure-eventhub
-@@ -243,7 +243,7 @@
-     "familyhub" = ps: with ps; [ ]; # missing inputs: python-family-hub-local
-     "fan" = ps: with ps; [ ];
-     "fastdotcom" = ps: with ps; [ ]; # missing inputs: fastdotcom
--    "feedreader" = ps: with ps; [ feedparser ];
-+    "feedreader" = ps: with ps; [ ]; # missing inputs: feedparser-homeassistant
-     "ffmpeg" = ps: with ps; [ ha-ffmpeg ];
-     "ffmpeg_motion" = ps: with ps; [ ha-ffmpeg ];
-     "ffmpeg_noise" = ps: with ps; [ ha-ffmpeg ];
+Source is now pulled from GitHub and tests are executed.
