@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pkern" <pkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] bambootracker: 0.4.4 -> 0.4.5
-Date: Tue, 05 Jan 2021 00:23:52 +0000
-Message-ID: <103808.r561438800@nixpkgs.nixlore.dev>
-In-Reply-To: <103808@nixpkgs.nixlore.dev>
-References: <103808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/spamassassin: Avoid network dependency on boot
+Date: Tue, 05 Jan 2021 14:04:24 +0000
+Message-ID: <103902.c754655434@nixpkgs.nixlore.dev>
+In-Reply-To: <103902@nixpkgs.nixlore.dev>
+References: <103902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103808#pullrequestreview-561438800
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103902#issuecomment-754655434
+X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-gui launches fine
-
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/103808
-
-1 package built:
-bambootracker
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I re-added a script to only call sa-compile if updates have been installed. So now we are down to just a superfluous spamd reload in that case (because ExecStartPost cannot distinguish the two cases and we require elevation to do the systemctl invocation).
