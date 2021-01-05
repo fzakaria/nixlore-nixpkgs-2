@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkbcomp: 1.4.2 -> 1.4.4
-Date: Mon, 04 Jan 2021 17:07:57 +0000
-Message-ID: <103712.merged.1609780077@nixpkgs.nixlore.dev>
-In-Reply-To: <103712@nixpkgs.nixlore.dev>
-References: <103712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] bambootracker: 0.4.4 -> 0.4.5
+Date: Tue, 05 Jan 2021 00:23:52 +0000
+Message-ID: <103808.r561438800@nixpkgs.nixlore.dev>
+In-Reply-To: <103808@nixpkgs.nixlore.dev>
+References: <103808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103712
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103808#pullrequestreview-561438800
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8121c9badbc0d04944161292799ba2ea603c9a45.
+Approved.
+
+diff LGTM
+gui launches fine
+
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/103808
+
+1 package built:
+bambootracker
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
