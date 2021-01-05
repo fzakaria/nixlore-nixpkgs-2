@@ -1,100 +1,99 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rustPlatform.buildRustPackage: Add maturin support
-Date: Tue, 05 Jan 2021 03:12:35 +0000
-Message-ID: <108447.patch.608dd11ea502@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python: Init maturinWheelHook
+Date: Tue, 05 Jan 2021 03:12:36 +0000
+Message-ID: <108447.patch.46841e259706@nixpkgs.nixlore.dev>
 In-Reply-To: <108447@nixpkgs.nixlore.dev>
 References: <108447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108447/commits/608dd11ea50246c120084ed892377211f32a3544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108447/commits/46841e259706e9c39f64068e8f6bc72595f3b8a1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/default.nix | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ .../interpreters/python/hooks/default.nix      |  9 +++++++++
+ .../python/hooks/maturin-unpack-hook.sh        | 18 ++++++++++++++++++
+ .../python/mk-python-derivation.nix            |  3 +++
+ pkgs/top-level/python-packages.nix             |  1 +
+ 4 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/hooks/maturin-unpack-hook.sh
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 9e8e32035d0d..e73026246e3c 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -34,6 +34,8 @@
- , cargoUpdateHook ? ""
- , cargoDepsHook ? ""
- , cargoBuildFlags ? []
-+, maturinBuildFlags ? []
-+, buildTool ? "cargo"
- , buildType ? "release"
- , meta ? {}
- , target ? rust.toRustTargetSpec stdenv.hostPlatform
-@@ -53,6 +55,7 @@
- , ... } @ args:
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 1a64c79232bc..9cd70c969f07 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -37,6 +37,15 @@ in rec {
+       deps = [ ];
+     } ./egg-unpack-hook.sh) {};
  
- assert cargoVendorDir == null -> !(cargoSha256 == "" && cargoHash == "");
-+assert buildTool == "cargo" || buildType == "maturin";
- assert buildType == "release" || buildType == "debug";
- 
- let
-@@ -205,7 +208,7 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // stdenv.lib.optional
-     runHook postConfigure
-   '';
- 
--  buildPhase = with builtins; args.buildPhase or ''
-+  buildPhase = with builtins; args.buildPhase or (''
-     ${stdenv.lib.optionalString (buildAndTestSubdir != null) "pushd ${buildAndTestSubdir}"}
-     runHook preBuild
- 
-@@ -216,10 +219,14 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // stdenv.lib.optional
-       "CXX_${rust.toRustTarget stdenv.buildPlatform}"="${cxxForBuild}" \
-       "CC_${rust.toRustTarget stdenv.hostPlatform}"="${ccForHost}" \
-       "CXX_${rust.toRustTarget stdenv.hostPlatform}"="${cxxForHost}" \
--      cargo build -j $NIX_BUILD_CORES \
-+    '' + stdenv.lib.optionalString (buildTool == "cargo") ''
-+      cargo build -j $NIX_BUILD_CORES --frozen ${concatStringsSep " " cargoBuildFlags} \
-+    '' + stdenv.lib.optionalString (buildTool == "maturin") ''
-+      maturin build --manylinux off --strip \
-+        --cargo-extra-args="-j $NIX_BUILD_CORES --frozen ${concatStringsSep " " maturinBuildFlags}" \
-+    '' + ''
-         ${stdenv.lib.optionalString (buildType == "release") "--release"} \
--        --target ${target} \
--        --frozen ${concatStringsSep " " cargoBuildFlags}
-+        --target ${target}
-     )
- 
-     runHook postBuild
-@@ -235,7 +242,7 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // stdenv.lib.optional
-       -maxdepth 1 \
-       -type f \
-       -executable ! \( -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \))
--  '';
-+  '');
- 
-   checkPhase = args.checkPhase or (let
-     argstr = "${stdenv.lib.optionalString (checkType == "release") "--release"} --target ${target} --frozen";
-@@ -255,9 +262,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // stdenv.lib.optional
- 
-   inherit releaseDir tmpDir;
- 
--  installPhase = args.installPhase or ''
-+  installPhase = args.installPhase or (''
-     runHook preInstall
--
-+  '' + stdenv.lib.optionalString (buildTool == "cargo") ''
-     # rename the output dir to a architecture independent one
-     mapfile -t targets < <(find "$NIX_BUILD_TOP" -type d | grep '${tmpDir}$')
-     for target in "''${targets[@]}"; do
-@@ -272,8 +279,11 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // stdenv.lib.optional
-       -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \
-       -print0 | xargs -r -0 cp -t $out/lib
-     rmdir --ignore-fail-on-non-empty $out/lib $out/bin
-+  '' + stdenv.lib.optionalString (buildTool == "maturin") ''
-+    install -Dm644 -t $out target/wheels/*.whl
-+  '' + ''
-     runHook postInstall
--  '';
-+  '');
- 
-   passthru = { inherit cargoDeps; } // (args.passthru or {});
- 
++  maturinWheelHook = callPackage ({ }:
++    makeSetupHook {
++      name = "maturin-unpack-hook";
++      deps = [ ];
++      substitutions = {
++        inherit pythonInterpreter;
++      };
++    } ./maturin-unpack-hook.sh) {};
++
+   flitBuildHook = callPackage ({ flit }:
+     makeSetupHook {
+       name = "flit-build-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/maturin-unpack-hook.sh b/pkgs/development/interpreters/python/hooks/maturin-unpack-hook.sh
+new file mode 100644
+index 000000000000..0db10f936fba
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/maturin-unpack-hook.sh
+@@ -0,0 +1,18 @@
++# Setup hook to use in case a maturin generated wheel should be unpacked
++echo "Sourcing maturin setup hook"
++
++wheelUnpackPhase(){
++    echo "Executing maturinWheelUnpackPhase"
++    runHook preUnpack
++
++    mkdir -p dist
++    cp "$src"/*.whl dist
++
++#     runHook postUnpack # Calls find...?
++    echo "Finished executing maturinWheelUnpackPhase"
++}
++
++if [ -z "${dontMaturinWheelUnpackPhase-}" ] && [ -z "${unpackPhase-}" ]; then
++    echo "Using maturinWheelUnpackPhase"
++    unpackPhase=maturinWheelUnpackPhase
++fi
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 670c870f1077..527d10a2ced6 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -12,6 +12,7 @@
+ , update-python-libraries
+ , setuptools
+ , flitBuildHook
++, maturinWheelHook
+ , pipBuildHook
+ , pipInstallHook
+ , pythonCatchConflictsHook
+@@ -125,6 +126,8 @@ let
+       setuptoolsBuildHook
+     ] ++ lib.optionals (format == "flit") [
+       flitBuildHook
++    ] ++ lib.optionals (format == "maturin") [
++      maturinWheelHook
+     ] ++ lib.optionals (format == "pyproject") [
+       pipBuildHook
+     ] ++ lib.optionals (format == "wheel") [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4a3577020af7..af406ee87f0e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -109,6 +109,7 @@ in {
+     eggBuildHook
+     eggInstallHook
+     flitBuildHook
++    maturinWheelHook
+     pipBuildHook
+     pipInstallHook
+     pytestCheckHook
