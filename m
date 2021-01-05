@@ -1,34 +1,32 @@
 From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Misc updates
-Date: Tue, 05 Jan 2021 05:02:10 +0000
-Message-ID: <108445.c754397858@nixpkgs.nixlore.dev>
-In-Reply-To: <108445@nixpkgs.nixlore.dev>
-References: <108445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scipy: 1.5.4 -> 1.6.0
+Date: Tue, 05 Jan 2021 05:18:04 +0000
+Message-ID: <108455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108445#issuecomment-754397858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108455
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://docs.scipy.org/doc/scipy/reference/release.1.6.0.html
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- otter
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages failed to build:
-
-- magic-vlsi
-- orangefs
-- tcsh
-
-  6 packages built:
-
-- icewm
-- moe
-- pekwm
-- qmplay2
-- tilda
-- ytree
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108455
+base-commit: 5748022aa3a4536dd91cfe66a9b582f44f0a06ea
