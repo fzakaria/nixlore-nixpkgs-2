@@ -1,27 +1,27 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Tue, 05 Jan 2021 00:06:56 +0000
-Message-ID: <105877.rc551642036@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc550701301@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc550701301@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 08:34:46 +0000
+Message-ID: <105877.rc551785279@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc550700400@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc550700400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r551642036
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r551785279
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -64,23 +70,22 @@ let
+> diff --git a/pkgs/development/coq-modules/mathcomp-finmap/default.nix b/pkgs/development/coq-modules/mathcomp-finmap/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -        let p = v.compatibleCoqVersions or (_: true); in
-> -        lib.optional (p coq.coq-version)
-> -          (lib.nameValuePair name (
-> -            if lib.isAttrs v && v.recurseForDerivations or false
-> -            then filterCoqPackages coq v
-> -            else v))
-> +      lib.concatMap (name: let v = set.${name} or null; in
-> +          lib.optional (! v.meta.coqFilter or false)
+> +    "1.0.0".sha256          = "0sah7k9qm8sw17cgd02f0x84hki8vj8kdz7h15i7rmz08rj0whpa";
+> +  };
+> +
+> +  propagatedBuildInputs = [ mathcomp.ssreflect ];
+> +
+> +  meta = {
+> +    description = "A finset and finmap library";
+> +    homepage = "https://github.com/math-comp/finmap";
 
-The way to declare a package incompatible and withdraw it from `coqPackages` is tp set `defaultVersion` to `null`.
+Alright!
