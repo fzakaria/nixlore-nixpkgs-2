@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto*: 0.8.7 -> 0.8.8
-Date: Tue, 05 Jan 2021 07:55:32 +0000
-Message-ID: <108399.merged.1609833332@nixpkgs.nixlore.dev>
-In-Reply-To: <108399@nixpkgs.nixlore.dev>
-References: <108399@nixpkgs.nixlore.dev>
+Subject: foliate: eBook viewer
+Date: Tue, 05 Jan 2021 07:56:28 +0000
+Message-ID: <108461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108399
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 412450dcd771addd3b8119b09871fcf416aedb81.
+**Project description**
+A simple and modern eBook viewer for Linux desktops
+
+**Metadata**
+
+* homepage URL: https://johnfactotum.github.io/foliate/
+* source URL: https://johnfactotum.github.io/foliate/
+* license: bsd
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108461
