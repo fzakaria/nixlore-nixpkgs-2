@@ -1,12 +1,12 @@
 From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Tue, 05 Jan 2021 01:26:44 +0000
-Message-ID: <100402.rc551664532@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 01:47:52 +0000
+Message-ID: <100402.rc551670567@nixpkgs.nixlore.dev>
 In-Reply-To: <100402.rc526317841@nixpkgs.nixlore.dev>
 References: <100402@nixpkgs.nixlore.dev> <100402.rc526317841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551664532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r551670567
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        # !!! We'd like "nv" here, but it segfaults the X server.
 > -        default = [ "radeon" "cirrus" "vesa" "modesetting" ];
 
-Can you test to make sure that `fbdev` does not supersede `modesetting` on Intel?
+https://github.com/NixOS/nixpkgs/pull/108442 https://github.com/NixOS/nixpkgs/pull/108443
