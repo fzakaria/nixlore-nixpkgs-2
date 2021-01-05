@@ -1,71 +1,96 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] wrapFish: add fish shell wrapper package
-Date: Tue, 05 Jan 2021 16:36:59 +0000
-Message-ID: <108491.patch.ae5c6621825f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fishPlugins.buildFishPlugin: use wrapFish
+Date: Tue, 05 Jan 2021 16:37:00 +0000
+Message-ID: <108491.patch.648a3db93437@nixpkgs.nixlore.dev>
 In-Reply-To: <108491@nixpkgs.nixlore.dev>
 References: <108491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491/commits/ae5c6621825f73fb32a734b4bf2127655369f97a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491/commits/648a3db9343755a3d380c3247bc0bb2f3b4c5b30
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a wrapper for fish which allows creating shells pre-initialised
-with some completions, functions, and configuration scripts from given paths
-or from fish plugin packages (`pkgs.fishPlugins.*`).
-
-This is especially handy when one wants to try a plugin in an ephemeral shell.
-
-GitHub: see https://github.com/NixOS/nixpkgs/pull/107834#discussion_r550612519
 ---
- pkgs/shells/fish/wrapper.nix    | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/shells/fish/wrapper.nix
+ .../shells/fish/plugins/build-fish-plugin.nix | 34 +++++++------------
+ pkgs/shells/fish/plugins/pure.nix             |  2 +-
+ 2 files changed, 13 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
-new file mode 100644
-index 000000000000..053568bc6b9b
---- /dev/null
-+++ b/pkgs/shells/fish/wrapper.nix
-@@ -0,0 +1,25 @@
-+{ lib, writeShellScriptBin, fish }:
-+
-+with lib;
-+
-+makeOverridable ({
-+  completionDirs ? [],
-+  functionDirs ? [],
-+  confDirs ? [],
-+  pluginPkgs ? []
-+}:
-+
-+let
-+  vendorDir = kind: plugin: "${plugin}/share/fish/vendor_${kind}.d";
-+  complPath = completionDirs ++ map (vendorDir "completions") pluginPkgs;
-+  funcPath = functionDirs ++ map (vendorDir "functions") pluginPkgs;
-+  confPath = confDirs ++ map (vendorDir "conf") pluginPkgs;
-+  safeConfPath = map escapeShellArg confPath;
-+
-+in writeShellScriptBin "fish" ''
-+  ${fish}/bin/fish --init-command "
-+    set --prepend fish_complete_path ${escapeShellArgs complPath}
-+    set --prepend fish_function_path ${escapeShellArgs funcPath}
-+    for c in {${concatStringsSep "," safeConfPath}}/*; source $c; end
-+  " "$@"
-+'')
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4ca2d6f7418..2e6911c6939c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8843,6 +8843,8 @@ in
+diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+index e2ec342e5440..98e0912a33c6 100644
+--- a/pkgs/shells/fish/plugins/build-fish-plugin.nix
++++ b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+@@ -1,23 +1,6 @@
+-{ stdenv, lib, writeShellScriptBin, writeScript, fish }:
++{ stdenv, lib, writeScript, wrapFish }:
  
-   fish = callPackage ../shells/fish { };
+-let
+-  rtpPath = "share/fish";
+-
+-  mapToFuncPath = v:
+-    if lib.isString v
+-    then v
+-    else "${v}/${rtpPath}/vendor_functions.d";
+-
+-  fishWithFunctionPath = plugins: let
+-    funcPaths = map mapToFuncPath plugins;
+-  in writeShellScriptBin "fish" ''
+-    ${fish}/bin/fish \
+-      --init-command \
+-        "set --prepend fish_function_path ${lib.escapeShellArgs funcPaths}" \
+-      "$@"
+-  '';
+-
+-in attrs@{
++attrs@{
+   pname,
+   version,
+   src,
+@@ -32,7 +15,9 @@ in attrs@{
+   installPath ? lib.getName pname,
  
-+  wrapFish = callPackage ../shells/fish/wrapper.nix { };
+   checkInputs ? [],
+-  # plugins or paths to add to the function path of the test fish shell
++  # plugin packages to add to the vendor paths of the test fish shell
++  checkPlugins ? [],
++  # vendor directories to add to the function path of the test fish shell
+   checkFunctionPath ? [],
+   # test script to be executed in a fish shell
+   checkPhase ? "",
+@@ -52,7 +37,7 @@ stdenv.mkDerivation (attrs // {
+     (
+       install_vendor_files() {
+         source="$1"
+-        target="$out/${rtpPath}/vendor_$2.d"
++        target="$out/share/fish/vendor_$2.d"
+ 
+         [ -d $source ] || return 0
+         mkdir -p $target
+@@ -69,7 +54,12 @@ stdenv.mkDerivation (attrs // {
+   '';
+ 
+   inherit doCheck;
+-  checkInputs = [ (fishWithFunctionPath checkFunctionPath) ] ++ checkInputs;
 +
-   fishPlugins = recurseIntoAttrs (callPackage ../shells/fish/plugins { });
++  checkInputs = [ (wrapFish {
++    pluginPkgs = checkPlugins;
++    functionDirs = checkFunctionPath;
++  }) ] ++ checkInputs;
++
+   checkPhase = ''
+     export HOME=$(mktemp -d)  # fish wants a writable home
+     fish "${writeScript "${name}-test" checkPhase}"
+diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
+index 54af2e0663e8..3221f6b97ca7 100644
+--- a/pkgs/shells/fish/plugins/pure.nix
++++ b/pkgs/shells/fish/plugins/pure.nix
+@@ -12,7 +12,7 @@ buildFishPlugin rec {
+   };
  
-   ion = callPackage ../shells/ion {
+   checkInputs = [ git ];
+-  checkFunctionPath = [ fishtape ];
++  checkPlugins = [ fishtape ];
+   checkPhase = ''
+     # https://github.com/rafaelrinaldi/pure/issues/264
+     rm tests/_pure_string_width.test.fish
