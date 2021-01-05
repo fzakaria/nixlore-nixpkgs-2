@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyeverlights: init at 0.1.0
-Date: Tue, 05 Jan 2021 12:23:45 +0000
-Message-ID: <108472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyeverlights: init at 0.1.0
+Date: Tue, 05 Jan 2021 12:23:46 +0000
+Message-ID: <108472.patch.1e27d0aed344@nixpkgs.nixlore.dev>
+In-Reply-To: <108472@nixpkgs.nixlore.dev>
+References: <108472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108472/commits/1e27d0aed344fe4c2c32b81932022c4248e9a4c4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for interfacing with an EverLights control box.
-
-https://github.com/joncar/pyeverlights
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108472
-base-commit: 0d7ccb77915b54f28c2ceb95e4a59f11c2826593
+ .../python-modules/pyeverlights/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyeverlights/default.nix
+
+diff --git a/pkgs/development/python-modules/pyeverlights/default.nix b/pkgs/development/python-modules/pyeverlights/default.nix
+new file mode 100644
+index 000000000000..00b9f8fb0154
+--- /dev/null
++++ b/pkgs/development/python-modules/pyeverlights/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "pyeverlights";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "joncar";
++    repo = pname;
++    rev = version;
++    sha256 = "16xpq933j8yydq78fnf4f7ivyw5a45ix4mfycpmm91aj549p6pm0";
++  };
++
++  propagatedBuildInputs = [ aiohttp ];
++
++  # no tests are present
++  doCheck = false;
++  pythonImportsCheck = [ "pyeverlights" ];
++
++  meta = with lib; {
++    description = "Python module for interfacing with an EverLights control box";
++    homepage = "https://github.com/joncar/pyeverlights";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 90f41d6edaf4..ce543237430b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6169,6 +6169,8 @@ in {
+ 
+   python-xmp-toolkit = callPackage ../development/python-modules/python-xmp-toolkit { };
+ 
++  pyeverlights = callPackage ../development/python-modules/pyeverlights { };
++
+   pytimeparse = callPackage ../development/python-modules/pytimeparse { };
+ 
+   pytmx = callPackage ../development/python-modules/pytmx { };
