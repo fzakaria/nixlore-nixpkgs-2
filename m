@@ -1,22 +1,22 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: 0.9.2 -> 0.9.3
-Date: Tue, 05 Jan 2021 14:14:05 +0000
-Message-ID: <108463.rc551956622@nixpkgs.nixlore.dev>
-In-Reply-To: <108463.rc551885039@nixpkgs.nixlore.dev>
-References: <108463@nixpkgs.nixlore.dev> <108463.rc551885039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.21.1.3795-ee64ab56f -> 1.21.1.3842-b0c7a97d9
+Date: Tue, 05 Jan 2021 14:17:55 +0000
+Message-ID: <108446.c754662790@nixpkgs.nixlore.dev>
+In-Reply-To: <108446@nixpkgs.nixlore.dev>
+References: <108446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#discussion_r551956622
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108446#issuecomment-754662790
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
-> @@ -23,7 +30,6 @@ mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "A database modeling tool for PostgreSQL";
-> -    longDescription = ''pgModeler (PostgreSQL Database Modeler) is an open source database modeling tool designed for PostgreSQL.'';
+Seems to work on x86_64-linux NixOS
 
-It seemed a bit redundant to me (rephrased description). Should I revert it?
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
