@@ -1,30 +1,41 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.profiteur: remove unnecessary parens
-Date: Tue, 05 Jan 2021 04:05:32 +0000
-Message-ID: <108452.patch.8ff0049baf84@nixpkgs.nixlore.dev>
-In-Reply-To: <108452@nixpkgs.nixlore.dev>
-References: <108452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: 2.34 -> 2.35.1
+Date: Tue, 05 Jan 2021 04:12:14 +0000
+Message-ID: <108453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108452/commits/8ff0049baf8402b512f113c9d76e08123c343fde
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108453
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Since we _finally_ succeeded at bumping to 2.34, this is the bump to 2.35(.1).
+Having run some tests locally, this seems much less eventful, thankfully, than
+the last one.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 72f8654a57e7..ce48c3578039 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1554,6 +1554,6 @@ self: super: {
- 
-   # overly strict dependency on aeson
-   # https://github.com/jaspervdj/profiteur/issues/33
--  profiteur = doJailbreak (super.profiteur);
-+  profiteur = doJailbreak super.profiteur;
- 
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+The only change I had to do was remove the no-plugins patch, which no longer
+applied. Looking at the source of 2.35.1 I think the patch is no longer
+necessary, but would like a second opinion / confirmation here as I'm not 100%
+on what the patch was even for in the first place.
+
+cc. @FRidh @luc65r @flokli @pbogdan @thefloweringash
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108453
+base-commit: 2f7fa4bb8887cc90f72a2b9173b603c9af9d62ea
