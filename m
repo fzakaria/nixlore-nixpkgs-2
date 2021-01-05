@@ -1,27 +1,22 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sympy: 1.6.2 -> 1.7.1
-Date: Tue, 05 Jan 2021 22:16:44 +0000
-Message-ID: <107663.rc552231942@nixpkgs.nixlore.dev>
-In-Reply-To: <107663.rc552136167@nixpkgs.nixlore.dev>
-References: <107663@nixpkgs.nixlore.dev> <107663.rc552136167@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.bisect=5Fppx:_1.4.0_=E2=86=92_2.5?= =?utf-8?q?.0?=
+Date: Tue, 05 Jan 2021 23:32:01 +0000
+Message-ID: <108026.c754964661@nixpkgs.nixlore.dev>
+In-Reply-To: <108026@nixpkgs.nixlore.dev>
+References: <108026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107663#discussion_r552231942
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108026#issuecomment-754964661
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
-> @@ -8,11 +8,11 @@
-> [...]
->    pname = "sympy";
-> -  version = "1.6.2";
-> +  version = "1.7.1";
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "1cfadcc80506e4b793f5b088558ca1fcbeaec24cd6fc86f1fdccaa3ee1d48708";
-> +    sha256 = "sha256-o96SYel1Nbg7uGB7DaLH0DEmZQ+v6isniWV7Ipwkay4=";
+Result of `nixpkgs-review pr 108026` [1](https://github.com/Mic92/nixpkgs-review)
 
-OK. Thank you for confirmation.
+  4 packages built:
+
+- ocamlPackages.arp
+- ocamlPackages.bisect_ppx
+- ocamlPackages.mirage-nat
+- ocamlPackages.tcpip
