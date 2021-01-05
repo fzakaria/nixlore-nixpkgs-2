@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varscan: 2.4.2 -> 2.4.4
-Date: Tue, 05 Jan 2021 22:33:47 +0000
-Message-ID: <108437.c754943009@nixpkgs.nixlore.dev>
-In-Reply-To: <108437@nixpkgs.nixlore.dev>
-References: <108437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtype: 2020-09-14 -> 0.3
+Date: Tue, 05 Jan 2021 22:36:51 +0000
+Message-ID: <108515.r562187508@nixpkgs.nixlore.dev>
+In-Reply-To: <108515@nixpkgs.nixlore.dev>
+References: <108515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108437#issuecomment-754943009
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108515#pullrequestreview-562187508
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 108437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looks good to me.
 
-1 package built:
-
-- varscan
+Reviewed-by: justinlovinger <justinlovinger@users.noreply.github.com>
