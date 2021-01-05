@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] Fix webkitgtk and reintroduce epiphany
-Date: Tue, 05 Jan 2021 15:46:55 +0000
-Message-ID: <107981.c754718488@nixpkgs.nixlore.dev>
-In-Reply-To: <107981@nixpkgs.nixlore.dev>
-References: <107981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins: create scope and add some plugins
+Date: Tue, 05 Jan 2021 15:48:23 +0000
+Message-ID: <107834.merged.1609861703@nixpkgs.nixlore.dev>
+In-Reply-To: <107834@nixpkgs.nixlore.dev>
+References: <107834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107981#issuecomment-754718488
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107834
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I've updated this PR with the requested changes from #108107.
+Merged into master as 99bfa4bb601bfc94a72296f0b2395a4f888e5d84.
