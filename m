@@ -1,36 +1,38 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "David Birks" <david@birks.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.material-shell: 10 -> 12
-Date: Tue, 05 Jan 2021 15:12:47 +0000
-Message-ID: <108485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.material-shell: 10 -> 12
+Date: Tue, 05 Jan 2021 15:12:48 +0000
+Message-ID: <108485.patch.5a71da77faf6@nixpkgs.nixlore.dev>
+In-Reply-To: <108485@nixpkgs.nixlore.dev>
+References: <108485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108485/commits/5a71da77faf62b2047e84d245f80dee95878cdc3
 X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 12 released :tada:
-https://github.com/material-shell/material-shell/releases/tag/12
-
-I built it locally, and can confirm that the new window resizing feature works.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108485
-base-commit: 57e1a17ad0f185e64758d6bc55ce18237c2520f5
+ pkgs/desktops/gnome-3/extensions/material-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/material-shell/default.nix b/pkgs/desktops/gnome-3/extensions/material-shell/default.nix
+index 1b8341a281f8..e7931fc4fc06 100644
+--- a/pkgs/desktops/gnome-3/extensions/material-shell/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/material-shell/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-material-shell";
+-  version = "10";
++  version = "12";
+ 
+   src = fetchFromGitHub {
+     owner = "material-shell";
+     repo = "material-shell";
+     rev = version;
+-    sha256 = "18d813n8s7ns8xp75zmlna7a8mi23rn9yqps51xvdd0sdgn72a1c";
++    sha256 = "0ikrh70drwr0pqjcdz7l1ky8xllpnk7myprjd4s61nqkx9j2iz44";
+   };
+ 
+   # This package has a Makefile, but it's used for building a zip for
