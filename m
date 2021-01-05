@@ -1,17 +1,15 @@
-From: "andyrichardson" <andyrichardson@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.onedark-theme: fix entrypoint
-Date: Tue, 05 Jan 2021 18:01:06 +0000
-Message-ID: <107817.c754800268@nixpkgs.nixlore.dev>
-In-Reply-To: <107817@nixpkgs.nixlore.dev>
-References: <107817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sympy: 1.6.2 -> 1.7.1
+Date: Tue, 05 Jan 2021 18:04:44 +0000
+Message-ID: <107663.c754802367@nixpkgs.nixlore.dev>
+In-Reply-To: <107663@nixpkgs.nixlore.dev>
+References: <107663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107817#issuecomment-754800268
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107663#issuecomment-754802367
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey sorry I haven't had time to get around to this yet - my contribution was a 5s change via the site!
-
-Pulling the repo and changing the commit message is a little more involved 😅 will sort it out later but feel free to make another PR and merge the fix if you want 👍
+Yep, this new run was all green, both on aarch64 and on x86_64. Sage seems OK with the update.
