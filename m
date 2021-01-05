@@ -1,36 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pywizlight: init at 0.4.1
-Date: Tue, 05 Jan 2021 14:48:13 +0000
-Message-ID: <108482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.asyncio-dgram: init at 1.1.1
+Date: Tue, 05 Jan 2021 14:48:14 +0000
+Message-ID: <108482.patch.8cdf46b4c851@nixpkgs.nixlore.dev>
+In-Reply-To: <108482@nixpkgs.nixlore.dev>
+References: <108482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108482/commits/8cdf46b4c851f1a8ddffa9fe087343aab82aab19
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python connector for WiZ light bulbs.
-
-https://github.com/sbidy/pywizlight
-
-This is a Home Assistant dependency (to be precise HACS).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108482
-base-commit: e10ef1faec06abf2dce04d87ee671164969b68ef
+ .../python-modules/asyncio-dgram/default.nix  | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asyncio-dgram/default.nix
+
+diff --git a/pkgs/development/python-modules/asyncio-dgram/default.nix b/pkgs/development/python-modules/asyncio-dgram/default.nix
+new file mode 100644
+index 000000000000..9edc215abcf7
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncio-dgram/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pytest-asyncio
++}:
++
++buildPythonPackage rec {
++  pname = "asyncio-dgram";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "jsbronder";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1zkmjvq47zw2fsbnzhr5mh9rsazx0z1f8m528ash25jrxsza5crm";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-asyncio  
++  ];
++
++  disabledTests = [ "test_protocol_pause_resume" ];
++  pythonImportsCheck = [ "asyncio_dgram" ];
++
++  meta = with lib; {
++    description = "Python support for higher level Datagram";
++    homepage = "https://github.com/jsbronder/asyncio-dgram";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
