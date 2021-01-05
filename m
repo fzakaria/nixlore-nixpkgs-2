@@ -1,16 +1,16 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cmake/setup-hook.sh: Don't skip build-RPATH
-Date: Tue, 05 Jan 2021 17:05:14 +0000
-Message-ID: <108496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cmake/setup-hook.sh: Don't skip build-RPATH
+Date: Tue, 05 Jan 2021 17:05:15 +0000
+Message-ID: <108496.patch.f7414e2b3ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <108496@nixpkgs.nixlore.dev>
+References: <108496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496/commits/f7414e2b3ac69f220e19b1ef9ddfe8d64650c5ca
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This should simplify using `nix-shell -A` or `nix develop` to develop
 CMake based projects. CMake features a mechanism to use a different
@@ -21,23 +21,23 @@ This should simplify the checkPhase for cmake based projects and
 hopefully not break anything.
 
 Fixes: #22060
-
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108496
-base-commit: d0d975c8c9ee1e45a0b6442f8dc2f3648159acd7
+ pkgs/development/tools/build-managers/cmake/setup-hook.sh | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index 89e8e0e197a0..50f23f1bb7b1 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -102,9 +102,8 @@ cmakeConfigurePhase() {
+         cmakeFlags="-DBUILD_TESTING=OFF $cmakeFlags"
+     fi
+ 
+-    # Avoid cmake resetting the rpath of binaries, on make install
+-    # And build always Release, to ensure optimisation flags
+-    cmakeFlags="-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release} -DCMAKE_SKIP_BUILD_RPATH=ON $cmakeFlags"
++    # Always build Release, to ensure optimisation flags
++    cmakeFlags="-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release} $cmakeFlags"
+ 
+     # Disable user package registry to avoid potential side effects
+     # and unecessary attempts to access non-existent home folder
