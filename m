@@ -1,15 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.pymetno: 0.5.1 -> 0.8.1 (#100131)
-Date: Tue, 05 Jan 2021 17:31:07 +0000
-Message-ID: <108306.merged.1609867867@nixpkgs.nixlore.dev>
-In-Reply-To: <108306@nixpkgs.nixlore.dev>
-References: <108306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.glances-api: init at 0.2.0
+Date: Tue, 05 Jan 2021 17:39:45 +0000
+Message-ID: <108425.c754787183@nixpkgs.nixlore.dev>
+In-Reply-To: <108425@nixpkgs.nixlore.dev>
+References: <108425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108425#issuecomment-754787183
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 4a75ca4a4e7d14e7b0b0230b3ea57b5bd7c16218.
+Result of `nixpkgs-review pr 108425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.glances-api
+- python38Packages.glances-api
+- python39Packages.glances-api
