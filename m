@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Tue, 05 Jan 2021 18:33:42 +0000
-Message-ID: <105877.c754819530@nixpkgs.nixlore.dev>
-In-Reply-To: <105877@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: support multiple `cargo` invocations
+Date: Tue, 05 Jan 2021 19:23:30 +0000
+Message-ID: <105825.c754846269@nixpkgs.nixlore.dev>
+In-Reply-To: <105825@nixpkgs.nixlore.dev>
+References: <105825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#issuecomment-754819530
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105825#issuecomment-754846269
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl how do I build all coqPackages but VST which depends on "unfree" compcert?
+Let's wait for another opinion then.
