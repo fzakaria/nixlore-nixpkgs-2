@@ -1,37 +1,53 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "Attila Lendvai" <attila@lendvai.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/manual: In the preface, add link to #chap-contributing
-Date: Tue, 05 Jan 2021 14:40:09 +0000
-Message-ID: <108481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/manual: In the preface, add link to #chap-contributing
+Date: Tue, 05 Jan 2021 14:40:10 +0000
+Message-ID: <108481.patch.d5b7f7bcf29a@nixpkgs.nixlore.dev>
+In-Reply-To: <108481@nixpkgs.nixlore.dev>
+References: <108481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108481/commits/d5b7f7bcf29ac360873f20260ae0c9d14154458c
 X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Turned the freetext suggestion about opening the build output
+into a copy-pastable xdg-open line.
 
-it took me long minutes to find out where the sources are for this document.
-
-###### Things done
-
-- in the preface i added a link to #chap-contributing
-- turned the freetext suggestion about opening the build output into a copy-pastable xdg-open line
-- renamed chapter title to 'Contributing to this manual'
-- tested the build on x86_64 nixos
-
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Renamed title to 'Contributing to this manual'.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108481
-base-commit: e3961ff41f0f6f6cb0927bcbc7235727eed288bf
+ nixos/doc/manual/contributing-to-this-manual.xml | 2 +-
+ nixos/doc/manual/preface.xml                     | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/contributing-to-this-manual.xml b/nixos/doc/manual/contributing-to-this-manual.xml
+index 935dd66bc141..137e04bb313b 100644
+--- a/nixos/doc/manual/contributing-to-this-manual.xml
++++ b/nixos/doc/manual/contributing-to-this-manual.xml
+@@ -1,7 +1,7 @@
+ <chapter xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xml:id="chap-contributing">
+- <title>Contributing to this documentation</title>
++ <title>Contributing to this manual</title>
+  <para>
+   The DocBook sources of NixOS' manual are in the <filename
+ xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual">
+diff --git a/nixos/doc/manual/preface.xml b/nixos/doc/manual/preface.xml
+index 6ac9ae7e7861..0f7db6ef1a82 100644
+--- a/nixos/doc/manual/preface.xml
++++ b/nixos/doc/manual/preface.xml
+@@ -21,7 +21,11 @@
+    xlink:href="https://discourse.nixos.org">Discourse</literal> or
+   on the <link
+    xlink:href="irc://irc.freenode.net/#nixos">
+-  <literal>#nixos</literal> channel on Freenode</link>. Bugs should be
++  <literal>#nixos</literal> channel on Freenode</link>, or
++  consider
++  <link
++   xlink:href="#chap-contributing">
++   contributing to this manual</link>. Bugs should be
+   reported in
+   <link
+    xlink:href="https://github.com/NixOS/nixpkgs/issues">NixOS’
