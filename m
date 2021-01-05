@@ -1,33 +1,45 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdu: 2.0.0 -> 2.1.0
-Date: Tue, 05 Jan 2021 07:17:26 +0000
-Message-ID: <108458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdu: 2.0.0 -> 2.1.0
+Date: Tue, 05 Jan 2021 07:17:27 +0000
+Message-ID: <108458.patch.fc2b28824a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <108458@nixpkgs.nixlore.dev>
+References: <108458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108458/commits/fc2b28824a0e7ae858d6c737b84e4ae5a17d1f73
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/dundee/gdu/releases/tag/v2.1.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108458
-base-commit: a334367ecd1d3964627d0c0ea247f634a34b119b
+ pkgs/tools/system/gdu/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
+index 943d504f67a3..a0b417726447 100644
+--- a/pkgs/tools/system/gdu/default.nix
++++ b/pkgs/tools/system/gdu/default.nix
+@@ -5,17 +5,19 @@
+ 
+ buildGoModule rec {
+   pname = "gdu";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dundee";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0239ppiilr8d43z9v27c9h7b5xkj2n9aacpf5a0h3rz4j0dkcwf7";
++    sha256 = "0gk36z8xzj7blwzs080fqsz76hn56c89xcsyil6n5cfkbyf85c6i";
+   };
+ 
+   vendorSha256 = "1jqbsda9bch3awdq816w4jybv7wz9mfflmvs5y2wsa2qnhn9nbyp";
+ 
++  buildFlagsArray = [ "-ldflags=-s -w -X main.AppVersion=${version}" ];
++
+   meta = with stdenv.lib; {
+     description = "Disk usage analyzer with console interface";
+     longDescription = ''
