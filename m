@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure: 1.10.1.727 -> 1.10.1.763
-Date: Tue, 05 Jan 2021 10:18:00 +0000
-Message-ID: <108187.merged.1609841880@nixpkgs.nixlore.dev>
-In-Reply-To: <108187@nixpkgs.nixlore.dev>
-References: <108187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soldat-unstable: init at unstable-2020-11-26; gamenetworkingsockets: init at 1.2.0
+Date: Tue, 05 Jan 2021 10:21:03 +0000
+Message-ID: <108436.rc551840896@nixpkgs.nixlore.dev>
+In-Reply-To: <108436.rc551659960@nixpkgs.nixlore.dev>
+References: <108436@nixpkgs.nixlore.dev> <108436.rc551659960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108187
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108436#discussion_r551840896
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dd4ddac2f6aca666250e4848b91698878a0652c.
+> diff --git a/pkgs/games/soldat-unstable/default.nix b/pkgs/games/soldat-unstable/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +        --add-flags "-fs_userpath \"$configDir\"" \
+> +        --add-flags "-fs_basepath \"${base}/share/soldat\""
+> +    done
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Soldat is a unique 2D (side-view) multiplayer action game";
+> +    license = licenses.mit; # game assets are CC BY 4.0
+
+Done.
