@@ -1,35 +1,30 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamviewer: fix desktop file
-Date: Tue, 05 Jan 2021 03:25:17 +0000
-Message-ID: <108448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamviewer: fix desktop file
+Date: Tue, 05 Jan 2021 03:25:18 +0000
+Message-ID: <108448.patch.265fd7bce2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <108448@nixpkgs.nixlore.dev>
+References: <108448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108448/commits/265fd7bce2c119eba6a613bbd9eaf1c49e86e64c
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Fixes #105049](https://github.com/NixOS/nixpkgs/issues/105094)
-
-Currently, only the `bin/teamviewer` works, the issue is that the desktop file calls `share/teamviewer/tv_bin/script/teamviewer` which needs to be wrapped as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108448
-base-commit: a7331d1403e7480b2a68700977cef290491ababc
+ pkgs/applications/networking/remote/teamviewer/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 9c3ed826a2d5..14a3d1d12bf6 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -50,6 +50,7 @@ mkDerivation rec {
+     wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+     wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes ]}"
+ 
++    wrapQtApp $out/share/teamviewer/tv_bin/script/teamviewer
+     wrapQtApp $out/bin/teamviewer
+   '';
+ 
