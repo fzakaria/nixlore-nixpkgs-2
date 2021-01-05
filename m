@@ -1,21 +1,17 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygal: unbreak with latest pytest
-Date: Tue, 05 Jan 2021 15:53:33 +0000
-Message-ID: <108488.c754722569@nixpkgs.nixlore.dev>
-In-Reply-To: <108488@nixpkgs.nixlore.dev>
-References: <108488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] streamlink: 1.5.0 -> 2.0.0, streamlink-twitch-gui-bin: 1.10.0 -> 1.11.0
+Date: Tue, 05 Jan 2021 15:54:12 +0000
+Message-ID: <108370.c754723018@nixpkgs.nixlore.dev>
+In-Reply-To: <108370@nixpkgs.nixlore.dev>
+References: <108370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108488#issuecomment-754722569
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108370#issuecomment-754723018
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@cole-h Could you also update `streamlink-twitch-gui-bin` :thinking: ?
 
-  3 packages built:
-
-- python37Packages.pygal
-- python38Packages.pygal
-- python39Packages.pygal
+https://github.com/streamlink/streamlink-twitch-gui/releases/tag/v1.11.0
