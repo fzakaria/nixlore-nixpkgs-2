@@ -1,31 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtype: 2020-09-14 -> 0.3
-Date: Tue, 05 Jan 2021 21:55:56 +0000
-Message-ID: <108515.rc552222745@nixpkgs.nixlore.dev>
-In-Reply-To: <108515.rc552196441@nixpkgs.nixlore.dev>
-References: <108515@nixpkgs.nixlore.dev> <108515.rc552196441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kora-icon-theme: init at 1.3.4
+Date: Tue, 05 Jan 2021 21:56:07 +0000
+Message-ID: <108429.merged.1609883767@nixpkgs.nixlore.dev>
+In-Reply-To: <108429@nixpkgs.nixlore.dev>
+References: <108429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108515#discussion_r552222745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108429
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
-> @@ -10,18 +11,18 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "atx";
->      repo = "wtype";
-> -    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
-> -    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-8q2PxI3ItR4tsP/KOiSlqnuK4ZSe7OdekheolEFVmys=";
-
-> Whoops, sorry.
-> 
-> Thanks! (fixed)
-
-It does not matter if it attribute is named sha256 or hash in this case but hash is nicer.
+Merged into master as 1cfa4cdc3e93b8ad825e1c78b709a554c9ccaaea.
