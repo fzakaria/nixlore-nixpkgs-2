@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soldat-unstable: init at unstable-2020-11-26; gamenetworkingsockets: init at 1.2.0
-Date: Tue, 05 Jan 2021 22:37:17 +0000
-Message-ID: <108436.c754944417@nixpkgs.nixlore.dev>
-In-Reply-To: <108436@nixpkgs.nixlore.dev>
-References: <108436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: init at 1.3.0
+Date: Tue, 05 Jan 2021 22:41:49 +0000
+Message-ID: <108388.c754946200@nixpkgs.nixlore.dev>
+In-Reply-To: <108388@nixpkgs.nixlore.dev>
+References: <108388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108436#issuecomment-754944417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108388#issuecomment-754946200
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Oh, good. I'll research how to do it.
 
-Result of `nixpkgs-review pr 108436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> You should probably create a wrapper here to make sure that `valgrind` can be found even if it's not installed globally or in a local profile.
 
-2 packages built:
-
-- gamenetworkingsockets
-- soldat-unstable
+I'll look very dumb but I did not find out how to do this. Do you have an example or documentation I could take look at?
