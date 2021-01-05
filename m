@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
-Date: Sun, 03 Jan 2021 14:21:49 +0000
-Message-ID: <99559.c753624837@nixpkgs.nixlore.dev>
-In-Reply-To: <99559@nixpkgs.nixlore.dev>
-References: <99559@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: hub-2.14.2: 4 advisories [7.5]
+Date: Tue, 05 Jan 2021 18:53:44 +0000
+Message-ID: <99789.c754830492@nixpkgs.nixlore.dev>
+In-Reply-To: <99789@nixpkgs.nixlore.dev>
+References: <99789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#issuecomment-753624837
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99789#issuecomment-754830492
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I propose merge - any outstanding issues from your point of view?
+@ckauhaus this seems like a false-positive: it refers to `gitAndTools.hub`, although the CVEs are for Jetbrains Hub.
