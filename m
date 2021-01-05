@@ -1,32 +1,31 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digikam: enable appstyles
-Date: Tue, 05 Jan 2021 00:00:01 +0000
-Message-ID: <108438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digikam: enable appstyles
+Date: Tue, 05 Jan 2021 00:00:02 +0000
+Message-ID: <108438.patch.32fefa8fb133@nixpkgs.nixlore.dev>
+In-Reply-To: <108438@nixpkgs.nixlore.dev>
+References: <108438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108438/commits/32fefa8fb133ed724bf3cb00d1dcb4d1d60d7a50
 X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Without this digikam forces the fusion style.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108438
-base-commit: a43963db12774a01af9159981d877bb8326463ca
+ pkgs/applications/graphics/digikam/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index 1e4b397db231..5832e97d4399 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -116,6 +116,7 @@ mkDerivation rec {
+     "-DENABLE_INTERNALMYSQL=1"
+     "-DENABLE_MEDIAPLAYER=1"
+     "-DENABLE_QWEBENGINE=on"
++    "-DENABLE_APPSTYLES=on"
+   ];
+ 
+   dontWrapGApps = true;
