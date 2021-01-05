@@ -1,17 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamlink: 1.5.0 -> 2.0.0, streamlink-twitch-gui-bin: 1.10.0 -> 1.11.0
-Date: Tue, 05 Jan 2021 15:54:12 +0000
-Message-ID: <108370.c754723018@nixpkgs.nixlore.dev>
-In-Reply-To: <108370@nixpkgs.nixlore.dev>
-References: <108370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: 1145 -> 1170
+Date: Tue, 05 Jan 2021 16:01:02 +0000
+Message-ID: <108435.r561914928@nixpkgs.nixlore.dev>
+In-Reply-To: <108435@nixpkgs.nixlore.dev>
+References: <108435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108370#issuecomment-754723018
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108435#pullrequestreview-561914928
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h Could you also update `streamlink-twitch-gui-bin` :thinking: ?
+Approved.
 
-https://github.com/streamlink/streamlink-twitch-gui/releases/tag/v1.11.0
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] all depending packages build (tebreak)
+
+Reviewed-by: ymarkus <ymarkus@users.noreply.github.com>
