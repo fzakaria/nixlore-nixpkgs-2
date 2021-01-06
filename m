@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskwarrior-tui: init at 0.9.5
-Date: Wed, 06 Jan 2021 19:33:14 +0000
-Message-ID: <108592.rc552921168@nixpkgs.nixlore.dev>
-In-Reply-To: <108592.rc552900049@nixpkgs.nixlore.dev>
-References: <108592@nixpkgs.nixlore.dev> <108592.rc552900049@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 1.22.0 -> 1.22.4, drop non-stable versions
+Date: Wed, 06 Jan 2021 19:33:27 +0000
+Message-ID: <108606.c755567881@nixpkgs.nixlore.dev>
+In-Reply-To: <108606@nixpkgs.nixlore.dev>
+References: <108606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108592#discussion_r552921168
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108606#issuecomment-755567881
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "kdheepak";
-> +    repo = "taskwarrior-tui";
-> +    rev = "v${version}";
-> +    sha256 = "1348ypjphm5f46civbrcxbbahwwl2j47z1hg8ndq1cg2bh5wb8kg";
-> +  };
-> +
-> +  # Because there's a test that requires terminal access
-
-`substituteInPlace src/main.rs --replace 'fn test_main' $'#[ignore]\nfn test_main'`
+Not sure, if there any user that wants to have the latest nix dev branch always updated automatically, it wouldn't be possible doing that
