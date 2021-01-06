@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pycapnp fixes
-Date: Wed, 06 Jan 2021 01:09:15 +0000
-Message-ID: <108088.c755004201@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 01:09:22 +0000
+Message-ID: <108088.merged.1609895362@nixpkgs.nixlore.dev>
 In-Reply-To: <108088@nixpkgs.nixlore.dev>
 References: <108088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108088#issuecomment-755004201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108088
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108088` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- python3Packages.pycapnp
+Merged into master as 454329cfc8ebbb80fd4b6fc550eb7bdcd49c35e0.
