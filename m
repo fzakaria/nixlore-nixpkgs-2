@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mindustry doesn't run on wayland
-Date: Sat, 02 Jan 2021 22:27:32 +0000
-Message-ID: <105592.c753537726@nixpkgs.nixlore.dev>
-In-Reply-To: <105592@nixpkgs.nixlore.dev>
-References: <105592@nixpkgs.nixlore.dev>
+Subject: Re: replace wpa_supplicant with iwd in the (minimal) iso image
+Date: Wed, 06 Jan 2021 20:03:06 +0000
+Message-ID: <105560.c755608562@nixpkgs.nixlore.dev>
+In-Reply-To: <105560@nixpkgs.nixlore.dev>
+References: <105560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105592#issuecomment-753537726
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105560#issuecomment-755608562
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately they also broke the natives build again. I'm working with upstream to resolve the issue: https://github.com/Anuken/Arc/issues/40
+@xaverdh, sorry for the delay, I've only now managed to test this. I've added `EAP-PEAP-ServerDomainMask` again, as you suggested, no luck unfortunately. The answer is always the same: bad_certificate :(
