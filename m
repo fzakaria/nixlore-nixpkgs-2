@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tumpa: init at 0.1.1
-Date: Wed, 06 Jan 2021 10:48:36 +0000
-Message-ID: <108522.rc552502503@nixpkgs.nixlore.dev>
-In-Reply-To: <108522.patch.e149a5c90cfe@nixpkgs.nixlore.dev>
-References: <108522@nixpkgs.nixlore.dev> <108522.patch.e149a5c90cfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
+Date: Wed, 06 Jan 2021 10:48:42 +0000
+Message-ID: <108547.rc552502541@nixpkgs.nixlore.dev>
+In-Reply-To: <108547.rc552402068@nixpkgs.nixlore.dev>
+References: <108547@nixpkgs.nixlore.dev> <108547.rc552402068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108522#discussion_r552502503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r552502541
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+> @@ -74,25 +82,50 @@ in
 > [...]
-> +  cargoPatches = [ ./Cargo.lock.patch ];
-> +
-> +  cargoSha256 = "0ifvpdizcdp2c5x2x2j1bhhy5a75q0pk7a63dmh52mlpmh45fy6r";
-> +
-> +  LIBCLANG_PATH = llvmPackages.libclang + "/lib";
-> +
-> +  propagatedBuildInputs = [
-> +    python
+> +        {
+> +          assertion = cfg.enableNvidia -> !config.virtualisation.docker.enableNvidia;
+> +          message = "Option enableNvidia conflicts with docker.enableNvidia";
+> +        }
+> +      ];
+> +    }
+> +    (mkIf cfg.enableNvidia {
+> +      environment.etc."nvidia-container-runtime/config.toml".source =
 
-That is a nativeBuildInput of maturin to check if python is available, right?
+There are some values that are different between the podman version and docker version though: https://github.com/NVIDIA/nvidia-container-runtime/issues/85#issuecomment-604931556. How should we handle that?
