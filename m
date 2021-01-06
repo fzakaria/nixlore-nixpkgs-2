@@ -1,59 +1,64 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/68] octave.pkgs.mvn: init at 1.1.0
-Date: Wed, 06 Jan 2021 07:56:58 +0000
-Message-ID: <108562.patch.3c945d5ea34a@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/68] octave.pkgs.nan: init at 3.5.2
+Date: Wed, 06 Jan 2021 07:56:59 +0000
+Message-ID: <108562.patch.e59d49eb32cf@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/3c945d5ea34adb6270984f19a42e19b86eb0d2c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/e59d49eb32cfe7c07e8df09b0236b1fa9dfb2fd8
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/mvn/default.nix            | 21 +++++++++++++++++++
+ .../octave-modules/nan/default.nix            | 26 +++++++++++++++++++
  pkgs/top-level/octave-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/octave-modules/mvn/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/nan/default.nix
 
-diff --git a/pkgs/development/octave-modules/mvn/default.nix b/pkgs/development/octave-modules/mvn/default.nix
+diff --git a/pkgs/development/octave-modules/nan/default.nix b/pkgs/development/octave-modules/nan/default.nix
 new file mode 100644
-index 000000000000..06fd1905604d
+index 000000000000..a0517db714bd
 --- /dev/null
-+++ b/pkgs/development/octave-modules/mvn/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/octave-modules/nan/default.nix
+@@ -0,0 +1,26 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
++, blas
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "mvn";
-+  version = "1.1.0";
++  pname = "nan";
++  version = "3.5.2";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "00w69hxqnqdm3744z6p7gvzci44a3gy228x6bgq3xf5n3jwicnmg";
++    sha256 = "0bp8zl50f8qj5sivl88kjdswm035v4li33fiq3v1gmh0pvgbcw7a";
 +  };
 +
++  buildInputs = [
++    blas
++  ];
++
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/mvn/index.html";
++    homepage = "https://octave.sourceforge.io/nan/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Multivariate normal distribution clustering and utility functions";
++    description = "A statistics and machine learning toolbox for data with and w/o missing values";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index e568807ea0ad..b19a2897e0da 100644
+index b19a2897e0da..2542d0d65519 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -145,6 +145,8 @@ makeScope newScope (self:
-       dolfin = null;
-     };
+@@ -147,6 +147,8 @@ makeScope newScope (self:
  
-+    mvn = callPackage ../development/octave-modules/mvn { };
+     mvn = callPackage ../development/octave-modules/mvn { };
+ 
++    nan = callPackage ../development/octave-modules/nan { };
 +
      signal = callPackage ../development/octave-modules/signal { };
  
