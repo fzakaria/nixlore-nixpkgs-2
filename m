@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.24 -> 1.0.0-alpha.31
-Date: Wed, 06 Jan 2021 19:20:59 +0000
-Message-ID: <108506.rc552915249@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 19:22:44 +0000
+Message-ID: <108506.rc552916098@nixpkgs.nixlore.dev>
 In-Reply-To: <108506.rc552600066@nixpkgs.nixlore.dev>
 References: <108506@nixpkgs.nixlore.dev> <108506.rc552600066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108506#discussion_r552915249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108506#discussion_r552916098
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  { stdenv
 > +, darwin
 
-Should I import pkgs then? I am not sure what to do here.
+The alternative from greping nixpkgs seems to be to import `pkgs` and substitute `darwin` for `pkgs.darwin`.
