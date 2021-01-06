@@ -1,72 +1,56 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/68] octave.pkgs.communications: init at 1.2.2
-Date: Wed, 06 Jan 2021 07:56:29 +0000
-Message-ID: <108562.patch.27f86a13de16@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/68] octave.pkgs.control: init at 3.2.0
+Date: Wed, 06 Jan 2021 07:56:30 +0000
+Message-ID: <108562.patch.0abd2425c7f7@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/27f86a13de169fe26707926df8ef2553be2d3da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/0abd2425c7f7f4a68604f3b5984dbfefc6140d9f
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/communications/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  4 +--
- 2 files changed, 32 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/octave-modules/communications/default.nix
+ .../octave-modules/control/default.nix        | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/control/default.nix
 
-diff --git a/pkgs/development/octave-modules/communications/default.nix b/pkgs/development/octave-modules/communications/default.nix
+diff --git a/pkgs/development/octave-modules/control/default.nix b/pkgs/development/octave-modules/control/default.nix
 new file mode 100644
-index 000000000000..492c837255f7
+index 000000000000..2d61e30cc60c
 --- /dev/null
-+++ b/pkgs/development/octave-modules/communications/default.nix
++++ b/pkgs/development/octave-modules/control/default.nix
 @@ -0,0 +1,31 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, signal
-+, hdf5
++, gfortran
++, lapack, blas
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "communications";
-+  version = "1.2.2";
++  pname = "control";
++  version = "3.2.0";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1xay2vjyadv3ja8dmqqzm2his8s0rvidz23nq1c2yl3xh1gavyck";
++    sha256 = "0gjyjsxs01x0nyc4cgn3d5af17l3lzs8h4hsm57nxd3as48dbwgs";
 +  };
 +
-+  buildInputs = [
-+    hdf5
++  nativeBuildInputs = [
++    gfortran
 +  ];
 +
-+  requiredOctavePackages = [
-+    signal
++  buildInputs = [
++    lapack blas
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/communications/index.html";
++    homepage = "https://octave.sourceforge.io/control/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = " Digital Communications, Error Correcting Codes (Channel Code), Source Code functions, Modulation and Galois Fields";
++    description = "Computer-Aided Control System Design (CACSD) Tools for GNU Octave, based on the proven SLICOT Library";
 +  };
 +}
-diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index d289877b487e..a6d3844fd25a 100644
---- a/pkgs/top-level/octave-packages.nix
-+++ b/pkgs/top-level/octave-packages.nix
-@@ -65,9 +65,7 @@ makeScope newScope (self:
- 
-     cgi = callPackage ../development/octave-modules/cgi { };
- 
--    communications = callPackage ../development/octave-modules/communications {
--      hdf5 = pkgs.hdf5;
--    };
-+    communications = callPackage ../development/octave-modules/communications { };
- 
-     control = callPackage ../development/octave-modules/control { };
- 
