@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Wed, 06 Jan 2021 07:39:47 +0000
-Message-ID: <105877.c755139135@nixpkgs.nixlore.dev>
-In-Reply-To: <105877@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev>
+Subject: Re: Convert dockertools from Docbook to CommonMark
+Date: Wed, 06 Jan 2021 11:36:14 +0000
+Message-ID: <105759.c755249510@nixpkgs.nixlore.dev>
+In-Reply-To: <105759@nixpkgs.nixlore.dev>
+References: <105759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#issuecomment-755139135
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105759#issuecomment-755249510
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe by changing the license of `compcert` to `unfreeRedistributable` if you believe it’s accurate.
+Hi @bryanasdev000, thanks for picking this up. Are you still working on this? If you're stuck, you could create a draft PR so someone can help, or if you've changed your mind that's also ok.
