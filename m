@@ -1,22 +1,15 @@
 From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgmodeler: 0.9.2 -> 0.9.3
-Date: Wed, 06 Jan 2021 22:10:43 +0000
-Message-ID: <108463.rc552989062@nixpkgs.nixlore.dev>
-In-Reply-To: <108463.rc551885039@nixpkgs.nixlore.dev>
-References: <108463@nixpkgs.nixlore.dev> <108463.rc551885039@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 22:11:01 +0000
+Message-ID: <108463.c755744503@nixpkgs.nixlore.dev>
+In-Reply-To: <108463@nixpkgs.nixlore.dev>
+References: <108463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#discussion_r552989062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#issuecomment-755744503
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
-> @@ -23,7 +30,6 @@ mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "A database modeling tool for PostgreSQL";
-> -    longDescription = ''pgModeler (PostgreSQL Database Modeler) is an open source database modeling tool designed for PostgreSQL.'';
-
-Ok, I've force pushed the change.
+@GrahamcOfBorg build pgmodeler
