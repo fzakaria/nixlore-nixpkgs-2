@@ -1,77 +1,91 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/69] pythonPackages.google_cloud_speech: Fix depedencies
-Date: Wed, 06 Jan 2021 00:45:20 +0000
-Message-ID: <108536.patch.a40a35d8da59@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/69] pythonPackages.google_cloud_spanner: 2.0.0 -> 2.1.0
+Date: Wed, 06 Jan 2021 00:45:21 +0000
+Message-ID: <108536.patch.93085779d9d0@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/a40a35d8da599d367117f586e86f58e1dfa4c967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/93085779d9d0e6df7aed3216bfc9be1d1781544a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_speech/default.nix           | 39 +++++++++++++------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ .../google_cloud_spanner/default.nix          | 49 +++++++++++++------
+ 1 file changed, 35 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_speech/default.nix b/pkgs/development/python-modules/google_cloud_speech/default.nix
-index 57b2efb9ebbc..a47298acc335 100644
---- a/pkgs/development/python-modules/google_cloud_speech/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_speech/default.nix
-@@ -1,5 +1,13 @@
--{ stdenv, buildPythonPackage, fetchPypi
--, google_api_core, pytest, mock }:
+diff --git a/pkgs/development/python-modules/google_cloud_spanner/default.nix b/pkgs/development/python-modules/google_cloud_spanner/default.nix
+index 38bd65aa091d..3d34f22f3c14 100644
+--- a/pkgs/development/python-modules/google_cloud_spanner/default.nix
++++ b/pkgs/development/python-modules/google_cloud_spanner/default.nix
+@@ -1,33 +1,54 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytestCheckHook, pythonOlder
+-, grpc_google_iam_v1, grpcio-gcp, google_api_core, google_cloud_core
+-, google_cloud_testutils, mock, pytest }:
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, google_api_core
++, grpc_google_iam_v1
++, google_cloud_core
++, google_cloud_testutils
 +, libcst
 +, mock
 +, proto-plus
 +, pytestCheckHook
 +, pytest-asyncio
++, sqlparse
 +}:
  
  buildPythonPackage rec {
-   pname = "google-cloud-speech";
-@@ -7,20 +15,29 @@ buildPythonPackage rec {
+   pname = "google-cloud-spanner";
+-  version = "2.0.0";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a7428190f4c10440148a273eb4c91480470b34180eec422b7325acdc0b2c0832";
-+    sha256 = "0ch85h5xrb15fcml5v0f30s0niw02k4v8gi7i8a40161yj882hm7";
+-    sha256 = "edac9d86ea2d8e87c048423f610cd3e5dbb6f9db7f1f9353ff133014689e97c6";
++    sha256 = "0mkkx6l3cbwfwng12zpisbv6m919fkhdb48xk24ayc19193bi86n";
    };
  
--  propagatedBuildInputs = [ google_api_core ];
--  checkInputs = [ pytest mock ];
-+  propagatedBuildInputs = [ libcst google_api_core proto-plus ];
+-  disabled = pythonOlder "3.5";
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"proto-plus == 1.11.0"' '"proto-plus"'
++  '';
++
++  propagatedBuildInputs = [ google_cloud_core grpc_google_iam_v1 libcst proto-plus sqlparse ];
  
--  checkPhase = ''
--    pytest tests/unit
--  '';
-+  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
-+
-+  pytestFlagsArray = [
-+    # requrire credentials
-+    "--ignore=tests/system/gapic/v1/test_system_speech_v1.py"
-+    "--ignore=tests/system/gapic/v1p1beta1/test_system_speech_v1p1beta1.py"
-+  ];
-+
+-  checkInputs = [ google_cloud_testutils mock pytestCheckHook ];
+-  propagatedBuildInputs =
+-    [ grpcio-gcp grpc_google_iam_v1 google_api_core google_cloud_core ];
++  checkInputs = [ google_cloud_testutils mock pytestCheckHook pytest-asyncio ];
+ 
+-  # prevent google directory from shadowing google imports
+-  # remove tests that require credentials
+   preCheck = ''
++    # prevent google directory from shadowing google imports
+     rm -r google
+-    rm tests/system/test_system.py
++    # disable tests which require credentials
++    rm tests/system/test_{system,system_dbapi}.py
++    rm tests/unit/spanner_dbapi/test_{connect,connection,cursor}.py
+   '';
+ 
 +  pythonImportsCheck = [
-+    "google.cloud.speech"
-+    "google.cloud.speech_v1"
-+    "google.cloud.speech_v1p1beta1"
++    "google.cloud.spanner_admin_database_v1"
++    "google.cloud.spanner_admin_instance_v1"
++    "google.cloud.spanner_dbapi"
++    "google.cloud.spanner_v1"
 +  ];
- 
++
    meta = with stdenv.lib; {
--    description = "Cloud Speech API enables integration of Google speech recognition into applications.";
--    homepage = "https://github.com/googleapis/google-cloud-python/tree/master/speech";
-+    description = "Google Cloud Speech API client library";
-+    homepage = "https://github.com/googleapis/python-speech";
+     description = "Cloud Spanner API client library";
+-    homepage = "https://pypi.org/project/google-cloud-spanner";
++    homepage = "https://github.com/googleapis/python-spanner";
      license = licenses.asl20;
--    maintainers = with maintainers; [ ];
+-    maintainers = [ maintainers.costrouc ];
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
