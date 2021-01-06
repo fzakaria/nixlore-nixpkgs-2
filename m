@@ -1,22 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport,teleport.client: 4.2.11 -> 5.1.2
-Date: Wed, 06 Jan 2021 21:58:40 +0000
-Message-ID: <108487.c755738708@nixpkgs.nixlore.dev>
-In-Reply-To: <108487@nixpkgs.nixlore.dev>
-References: <108487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmodeler: 0.9.2 -> 0.9.3
+Date: Wed, 06 Jan 2021 22:10:43 +0000
+Message-ID: <108463.rc552989062@nixpkgs.nixlore.dev>
+In-Reply-To: <108463.rc551885039@nixpkgs.nixlore.dev>
+References: <108463@nixpkgs.nixlore.dev> <108463.rc551885039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108487#issuecomment-755738708
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#discussion_r552989062
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
+> @@ -23,7 +30,6 @@ mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      description = "A database modeling tool for PostgreSQL";
+> -    longDescription = ''pgModeler (PostgreSQL Database Modeler) is an open source database modeling tool designed for PostgreSQL.'';
 
-Result of `nixpkgs-review pr 108487` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- teleport
+Ok, I've force pushed the change.
