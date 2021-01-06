@@ -1,25 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/69] pythonPackages.google*: Cleanups, updates, fix dependencies
-Date: Wed, 06 Jan 2021 02:37:03 +0000
-Message-ID: <108536.rc552331765@nixpkgs.nixlore.dev>
-In-Reply-To: <108536.patch.ac391fdc0bad@nixpkgs.nixlore.dev>
-References: <108536@nixpkgs.nixlore.dev> <108536.patch.ac391fdc0bad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: enable appstyles
+Date: Wed, 06 Jan 2021 02:38:16 +0000
+Message-ID: <108438.c755038656@nixpkgs.nixlore.dev>
+In-Reply-To: <108438@nixpkgs.nixlore.dev>
+References: <108438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536#discussion_r552331765
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108438#issuecomment-755038656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2519,7 +2519,7 @@ in {
->  
->    google-auth-oauthlib = callPackage ../development/python-modules/google-auth-oauthlib { };
->  
-> -  google-cloud-access-context-manager = callPackage ../development/python-modules/google-cloud-access-context-manager { };
-> +  google_cloud_access_context_manager = callPackage ../development/python-modules/google_cloud_access_context_manager { };
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-You already changed a lot of these.... but 
+Result of `nixpkgs-review pr 108438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please normalize the attribute name. According to the [python contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines), package names within nix should follow [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names)
+1 package built:
+
+- digikam
