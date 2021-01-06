@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 20:32:16 +0000
-Message-ID: <108547.c755649422@nixpkgs.nixlore.dev>
-In-Reply-To: <108547@nixpkgs.nixlore.dev>
-References: <108547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: replace extraConfig option with settings option
+Date: Wed, 06 Jan 2021 20:32:33 +0000
+Message-ID: <108440.c755649874@nixpkgs.nixlore.dev>
+In-Reply-To: <108440@nixpkgs.nixlore.dev>
+References: <108440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#issuecomment-755649422
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108440#issuecomment-755649874
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am using `nixpkgs-fmt` actually, I suppose the default config is aggressive/unstable?
-
-It is. Especially nixpkgs is not aligned with it. Maybe this change in future.
+I'll rebase the tests from my PR onto this change. Doing this with `settings` seems like the right way.
