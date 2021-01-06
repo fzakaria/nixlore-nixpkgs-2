@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-tui: 0.22.0 -> 0.23.0
-Date: Wed, 06 Jan 2021 14:29:36 +0000
-Message-ID: <108575.merged.1609943376@nixpkgs.nixlore.dev>
-In-Reply-To: <108575@nixpkgs.nixlore.dev>
-References: <108575@nixpkgs.nixlore.dev>
+Subject: Re: bladerf fails to build
+Date: Wed, 06 Jan 2021 14:34:25 +0000
+Message-ID: <108585.c755333473@nixpkgs.nixlore.dev>
+In-Reply-To: <108585@nixpkgs.nixlore.dev>
+References: <108585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108575
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108585#issuecomment-755333473
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01a5ab344f6cd4ee0acd94ce69c4acefd1922b22.
+Cannot reproduce this in master. I am on fb44e40f2a90d91081c0f437f667d6674d04fdbb. Was this fixed in 0a65d1c52d8c828e783b647d7c47b16cc7a0c7e6 ?
