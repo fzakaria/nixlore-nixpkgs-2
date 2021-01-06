@@ -1,15 +1,28 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: reduce derivation size and refactor
-Date: Wed, 06 Jan 2021 22:15:05 +0000
-Message-ID: <108611.merged.1609971305@nixpkgs.nixlore.dev>
-In-Reply-To: <108611@nixpkgs.nixlore.dev>
-References: <108611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Wed, 06 Jan 2021 22:15:56 +0000
+Message-ID: <108562.rc552991546@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.rc552655272@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.rc552655272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108611
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r552991546
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 544d4f3a91fc55ddb475bbc8adc31f9e783c2881.
+> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +
+> +in rec {
+> +
+> +  control = callPackage ../development/octave-modules/control {
+> +    gfortran = gfortran;
+> +    autoreconfHook = autoreconfHook;
+> +    lapack = lapack;
+> +    blas = blas;
+
+I'm sorry, but I'm not quite sure how that commit show-cases what you mean. 
+Would you mind explaining the general idea for me? I understand why having a different `gfortran` would be bad, but I'm not sure why manually specifying that `gfortran` is needed for that package is particularly "bad".
