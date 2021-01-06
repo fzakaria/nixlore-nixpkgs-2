@@ -1,36 +1,33 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pipewire: improve assertion messages
-Date: Wed, 06 Jan 2021 02:36:35 +0000
-Message-ID: <108541.patch.ddf11daac70f@nixpkgs.nixlore.dev>
-In-Reply-To: <108541@nixpkgs.nixlore.dev>
-References: <108541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nodejs: 10.23.0 -> 10.23.1, 12.20.0 -> 12.20.1, 14.15.3 -> 14.15.4, 15.5.0 -> 15.5.1
+Date: Wed, 06 Jan 2021 02:36:48 +0000
+Message-ID: <108542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108541/commits/ddf11daac70f9dd5b0e5d21f8566275d1c84f614
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108542
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/pipewire.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-index 0ef988d9e69f..134becf6b0c4 100644
---- a/nixos/modules/services/desktops/pipewire.nix
-+++ b/nixos/modules/services/desktops/pipewire.nix
-@@ -93,11 +93,11 @@ in {
-     assertions = [
-       {
-         assertion = cfg.pulse.enable -> !config.hardware.pulseaudio.enable;
--        message = "PipeWire based PulseAudio server emulation replaces PulseAudio";
-+        message = "PipeWire based PulseAudio server emulation replaces PulseAudio. This option requires `hardware.pulseaudio.enable` to be set to false";
-       }
-       {
-         assertion = cfg.jack.enable -> !config.services.jack.jackd.enable;
--        message = "PipeWire based JACK emulation doesn't use the JACK service";
-+        message = "PipeWire based JACK emulation doesn't use the JACK service. This option requires `services.jack.jackd.enable` to be set to false";
-       }
-     ];
- 
+https://nodejs.org/en/blog/vulnerability/january-2021-security-releases/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108542
+base-commit: a3ab47ec9067b5f9fccda506fc8641484c3d8e73
