@@ -1,27 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tumpa: init at 0.1.1
-Date: Wed, 06 Jan 2021 13:48:04 +0000
-Message-ID: <108522.rc552627906@nixpkgs.nixlore.dev>
-In-Reply-To: <108522.rc552500880@nixpkgs.nixlore.dev>
-References: <108522@nixpkgs.nixlore.dev> <108522.rc552500880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 0.3 -> 0.3.1
+Date: Wed, 06 Jan 2021 14:02:34 +0000
+Message-ID: <108508.c755315678@nixpkgs.nixlore.dev>
+In-Reply-To: <108508@nixpkgs.nixlore.dev>
+References: <108508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108522#discussion_r552627906
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108508#issuecomment-755315678
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tumpa/default.nix b/pkgs/development/python-modules/tumpa/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    johnnycanencrypt
-> +    pyside2
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "OpenPGP key creation and smartcard access";
-> +    homepage = "https://github.com/kushaldas/tumpa";
-> +    license = licenses.gpl3Plus;
+> Well, there is already @r-ryantm bot for this, wouldn't they possible conflict thinking ?
 
-Fixed.
+Well this one I would only put in my nix-update ci. it won't update other packages but nix-update.
