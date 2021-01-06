@@ -1,70 +1,59 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/68] octave.pkgs.image-acquisition: init at 0.2.2
-Date: Wed, 06 Jan 2021 07:56:48 +0000
-Message-ID: <108562.patch.bb3295b87e69@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/68] octave.pkgs.instrument-control: init at 0.6.0
+Date: Wed, 06 Jan 2021 07:56:49 +0000
+Message-ID: <108562.patch.b9bdc30807e5@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/bb3295b87e69de4b2bef949d8379c22b5ba39458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/b9bdc30807e5eaa76cecd9a1efccecddfd0da742
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../image-acquisition/default.nix             | 32 +++++++++++++++++++
+ .../instrument-control/default.nix            | 21 +++++++++++++++++++
  pkgs/top-level/octave-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/octave-modules/image-acquisition/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/instrument-control/default.nix
 
-diff --git a/pkgs/development/octave-modules/image-acquisition/default.nix b/pkgs/development/octave-modules/image-acquisition/default.nix
+diff --git a/pkgs/development/octave-modules/instrument-control/default.nix b/pkgs/development/octave-modules/instrument-control/default.nix
 new file mode 100644
-index 000000000000..08c4305999b3
+index 000000000000..51c8f300cc59
 --- /dev/null
-+++ b/pkgs/development/octave-modules/image-acquisition/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/octave-modules/instrument-control/default.nix
+@@ -0,0 +1,21 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, libv4l
-+, fltk
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "image-acquisition";
-+  version = "0.2.2";
++  pname = "instrument-control";
++  version = "0.6.0";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1amp6npkddnnz2i5rm6gvn65qrbn0nxzl2cja3dvc2xqg396wrhh";
++    sha256 = "0vckax6rx5v3fq5j6kb6n39a5zas9i24x4wvmjlhc8xbykkg5nkk";
 +  };
 +
-+  buildInputs = [
-+    libv4l
-+    fltk
-+  ];
-+
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/image-acquisition/index.html";
++    homepage = "https://octave.sourceforge.io/instrument-control/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Functions to capture images from connected devices";
-+    longDescription = ''
-+      The Octave-forge Image Aquisition package provides functions to
-+      capture images from connected devices. Currently only v4l2 is supported.
-+    '';
++    description = "Low level I/O functions for serial, i2c, spi, parallel, tcp, gpib, vxi11, udp and usbtmc interfaces";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 1c878135f2fe..ef2f9e4d3db6 100644
+index ef2f9e4d3db6..6094771842e4 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -113,6 +113,8 @@ makeScope newScope (self:
+@@ -115,6 +115,8 @@ makeScope newScope (self:
  
-     image = callPackage ../development/octave-modules/image { };
+     image-acquisition = callPackage ../development/octave-modules/image-acquisition { };
  
-+    image-acquisition = callPackage ../development/octave-modules/image-acquisition { };
++    instrument-control = callPackage ../development/octave-modules/instrument-control { };
 +
      io = callPackage ../development/octave-modules/io {
        inherit (octave) enableJava;
