@@ -1,35 +1,36 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
-Date: Wed, 06 Jan 2021 19:59:11 +0000
-Message-ID: <108402.c755603876@nixpkgs.nixlore.dev>
-In-Reply-To: <108402@nixpkgs.nixlore.dev>
-References: <108402@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 19:59:34 +0000
+Message-ID: <108402.rc552934151@nixpkgs.nixlore.dev>
+In-Reply-To: <108402.patch.239fa096b47e@nixpkgs.nixlore.dev>
+References: <108402@nixpkgs.nixlore.dev> <108402.patch.239fa096b47e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#issuecomment-755603876
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552934151
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse @SuperSandro2000 guys, please take another look into this PR.
-what I've done here is:
-* wrap binaries instead of manually adding systemd unit files
-* use unit files from `.deb`
-* iterate over files in loop and `substituteInPlace`
-* set `rpath` for all `*.so` files
-* `patchelf` required binaries
-* cleaned up dependencies list (left only required packages)
+> diff --git a/nixos/modules/programs/appgate-sdp.nix b/nixos/modules/programs/appgate-sdp.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf config.programs.appgate-sdp.enable {
+> +    boot.kernelModules = [ "tun" ];
+> +    environment.systemPackages = [ pkgs.appgate-sdp ];
+> +    services.dbus.packages = [ pkgs.appgate-sdp ];
+> +    systemd.packages = [ pkgs.appgate-sdp ];
 
-the only concern I have is `substituteInPlace` for some files causes warnings - not sure if that's something anyone cares about?
-example:
+Awesome! :tada: 
+
+Unfortunately there is [bug](https://github.com/NixOS/nixpkgs/issues/81138) in NixOS... so additional to this you should add something like this:
+
 ```
-for file in file1 file2 file3; do
-  substituteInPlace $file \
-    --replace a $out/a \
-    --replace b $out/b \
-    --replace c $out/c \
-    --replace d $out/d
-done
+systemd.services.appgate-dumb-resolver.wantedBy =  [ "multi-user.target" ];
+systemd.services.appgatedriver.wantedBy =  [ "multi-user.target" ];
+systemd.services.appgate-dumb-resolver.wantedBy =  [ "multi-user.target" ];
+systemd.services.appgate-resolver.wantedBy =  [ "multi-user.target" ];
 ```
-if `file1` doesn't contain `a` and `file2` `b` I'll get 2 warnings stating the same. Otherwise I would have to expand the loop. What is the preferred way?
