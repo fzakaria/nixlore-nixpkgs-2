@@ -1,34 +1,57 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsniff: unbreak the build
-Date: Wed, 06 Jan 2021 16:03:00 +0000
-Message-ID: <108591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsniff: unbreak the build
+Date: Wed, 06 Jan 2021 16:03:01 +0000
+Message-ID: <108591.patch.0f15ca239d19@nixpkgs.nixlore.dev>
+In-Reply-To: <108591@nixpkgs.nixlore.dev>
+References: <108591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108591/commits/0f15ca239d19edbd84ae7638b8ecd7e222aae355
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default optimization level triggers a gcc bug, breaking the build.
-This commit works around this bug by restricting the optimization level.
+We revert to using GCC 9 for compilation, in order to work around a GCC 10 bug
+resulting in a segfault when compiling.
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The alternative would be to restrict to optimization level -O1, but this
+disables fortify.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108591
-base-commit: f85194205d580e5808297863b0acbd893cf94273
+ pkgs/tools/networking/dsniff/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/dsniff/default.nix b/pkgs/tools/networking/dsniff/default.nix
+index db9c608e931b..3a8eab862cb1 100644
+--- a/pkgs/tools/networking/dsniff/default.nix
++++ b/pkgs/tools/networking/dsniff/default.nix
+@@ -1,6 +1,10 @@
+-{ stdenv, fetchFromGitLab, autoreconfHook, libpcap, db, glib, libnet, libnids, symlinkJoin, openssl
++{ gcc9Stdenv, lib, fetchFromGitLab, autoreconfHook, libpcap, db, glib, libnet, libnids, symlinkJoin, openssl
+ , rpcsvc-proto, libtirpc, libnsl
+ }:
++
++# We compile with GCC 9 since GCC 10 segfaults on the code
++# (see https://bugzilla.redhat.com/show_bug.cgi?id=1862809).
++
+ let
+   /*
+   dsniff's build system unconditionnaly wants static libraries and does not
+@@ -38,7 +42,7 @@ let
+     inherit (openssl) name;
+     paths = with openssl.override { static = true; }; [ out dev ];
+   };
+-in stdenv.mkDerivation rec {
++in gcc9Stdenv.mkDerivation rec {
+   pname = "dsniff";
+   version = "2.4b1";
+   # upstream is so old that nearly every distribution packages the beta version.
+@@ -71,7 +75,7 @@ in stdenv.mkDerivation rec {
+     "--with-openssl=${ssl}"
+   ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "collection of tools for network auditing and penetration testing";
+     longDescription = ''
+       dsniff, filesnarf, mailsnarf, msgsnarf, urlsnarf, and webspy passively monitor a network for interesting data (passwords, e-mail, files, etc.). arpspoof, dnsspoof, and macof facilitate the interception of network traffic normally unavailable to an attacker (e.g, due to layer-2 switching). sshmitm and webmitm implement active monkey-in-the-middle attacks against redirected SSH and HTTPS sessions by exploiting weak bindings in ad-hoc PKI.
