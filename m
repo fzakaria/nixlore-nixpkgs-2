@@ -1,47 +1,71 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/68] octave.pkgs.linear-algebra: init at 2.2.3
-Date: Wed, 06 Jan 2021 07:56:21 +0000
-Message-ID: <108562.patch.77fdefa2a8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/68] octave.pkgs.io: init at 2.6.3
+Date: Wed, 06 Jan 2021 07:56:22 +0000
+Message-ID: <108562.patch.6bb3161645dd@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/77fdefa2a8a5d831de4a0a1ab0e377a3dabbd438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/6bb3161645dd255af246b42a5a35e7e97f55bee1
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/linear-algebra/default.nix | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/development/octave-modules/linear-algebra/default.nix
+ .../development/octave-modules/io/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  2 +-
+ 2 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/octave-modules/io/default.nix
 
-diff --git a/pkgs/development/octave-modules/linear-algebra/default.nix b/pkgs/development/octave-modules/linear-algebra/default.nix
+diff --git a/pkgs/development/octave-modules/io/default.nix b/pkgs/development/octave-modules/io/default.nix
 new file mode 100644
-index 000000000000..18818c1db606
+index 000000000000..57058c5f95de
 --- /dev/null
-+++ b/pkgs/development/octave-modules/linear-algebra/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/octave-modules/io/default.nix
+@@ -0,0 +1,32 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
++, enableJava
++, jdk
++, unzip
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "linear-algebra";
-+  version = "2.2.3";
++  pname = "io";
++  version = "2.6.3";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1wwjpxp9vjc6lszh0z3kgy4hyzpib8rvvh6b74ijh9qk9r9nmvjk";
++    sha256 = "044y8lfp93fx0592mv6x2ss0nvjkjgvlci3c3ahav76pk1j3rikb";
 +  };
 +
++  buildInputs = [
++    (lib.optional enableJava jdk)
++  ];
++
++  propagatedBuildInputs = [
++    unzip
++  ];
++
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/linear-algebra/index.html";
-+    license = with licenses; [ gpl3Plus lgpl3Plus ];
-+    # They claim to have a FreeBSD license, but none of their code seems to have it.
++    homepage = "https://octave.sourceforge.io/io/index.html";
++    license = with licenses; [ gpl3Plus bsd2 ];
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Additional linear algebra code, including matrix functions";
++    description = "Input/Output in external formats";
 +  };
 +}
+diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
+index 73d514bcb0f2..897cd99e9270 100644
+--- a/pkgs/top-level/octave-packages.nix
++++ b/pkgs/top-level/octave-packages.nix
+@@ -76,7 +76,7 @@ makeScope newScope (self:
+     control = callPackage ../development/octave-modules/control { };
+ 
+     io = callPackage ../development/octave-modules/io {
+-      unzip = pkgs.unzip;
++      inherit (octave) enableJava;
+     };
+ 
+     level-set = callPackage ../development/octave-modules/level-set { };
