@@ -1,36 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] google-music-scripts: fix build
-Date: Wed, 06 Jan 2021 10:13:01 +0000
-Message-ID: <108572.patch.93f7742d6135@nixpkgs.nixlore.dev>
-In-Reply-To: <108572@nixpkgs.nixlore.dev>
-References: <108572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spamassassin: 3.4.3 -> 3.4.4
+Date: Wed, 06 Jan 2021 10:17:08 +0000
+Message-ID: <108559.r562514582@nixpkgs.nixlore.dev>
+In-Reply-To: <108559@nixpkgs.nixlore.dev>
+References: <108559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108572/commits/93f7742d6135ec53fd0197e453ef19fdb10a6184
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108559#pullrequestreview-562514582
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/google-music-scripts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks good to me. I couldn't test it as I've no setup using it and we are lacking a nixos test.
 
-diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
-index 272cf9025392..481a7ecb75b3 100644
---- a/pkgs/tools/audio/google-music-scripts/default.nix
-+++ b/pkgs/tools/audio/google-music-scripts/default.nix
-@@ -26,11 +26,11 @@ buildPythonApplication rec {
-     sha256 = "0apwgj86whrc077dfymvyb4qwj19bawyrx49g4kg364895v0rbbq";
-   };
- 
--  # pendulum pinning was to prevent PEP517 from trying to build from source
-+  # there are already later releases present
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "tomlkit>=0.5,<0.6" "tomlkit" \
--      --replace "pendulum>=2.0,<=3.0,!=2.0.5,!=2.1.0" "pendulum"
-+      --replace "attrs>=18.2,<19.4" "attrs"
-   '';
- 
-   propagatedBuildInputs = [
+I'd appreciate if we could add references to the two CVEs fixed in the release:
+
+```
+2020-01-28: Apache SpamAssassin 3.4.4 has been released! Apache SpamAssassin 3.4.4 is primarily a security release. In this release, there are bug fixes for two CVEs:
+
+CVE-2020-1931 for Nefarious rule configuration (.cf) files can be configured to run system commands with warnings.
+CVE-2020-1930 for Nefarious rule configuration (.cf) files can be configured to run system commands with sa-compile.`
+```
+
+(might be worth backporting to 20.09 as well)
