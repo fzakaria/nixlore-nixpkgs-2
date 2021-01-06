@@ -1,37 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 20:34:58 +0000
-Message-ID: <108547.c755652924@nixpkgs.nixlore.dev>
-In-Reply-To: <108547@nixpkgs.nixlore.dev>
-References: <108547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
+Date: Wed, 06 Jan 2021 20:39:22 +0000
+Message-ID: <108402.rc552950490@nixpkgs.nixlore.dev>
+In-Reply-To: <108402.rc552934151@nixpkgs.nixlore.dev>
+References: <108402@nixpkgs.nixlore.dev> <108402.rc552934151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#issuecomment-755652924
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552950490
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me with `nixpkgs-fmt 1.0.0` formatting `nixos/modules/virtualisation/podman.nix` on master only makes this change:
-```diff
-diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-index f554aeffb45..e108d9d8c5f 100644
---- a/nixos/modules/virtualisation/podman.nix
-+++ b/nixos/modules/virtualisation/podman.nix
-@@ -7,10 +7,11 @@ let
-   podmanPackage = (pkgs.podman.override { inherit (cfg) extraPackages; });
+> diff --git a/nixos/modules/programs/appgate-sdp.nix b/nixos/modules/programs/appgate-sdp.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf config.programs.appgate-sdp.enable {
+> +    boot.kernelModules = [ "tun" ];
+> +    environment.systemPackages = [ pkgs.appgate-sdp ];
+> +    services.dbus.packages = [ pkgs.appgate-sdp ];
+> +    systemd.packages = [ pkgs.appgate-sdp ];
 
-   # Provides a fake "docker" binary mapping to podman
--  dockerCompat = pkgs.runCommandNoCC "${podmanPackage.pname}-docker-compat-${podmanPackage.version}" {
--    outputs = [ "out" "man" ];
--    inherit (podmanPackage) meta;
--  } ''
-+  dockerCompat = pkgs.runCommandNoCC "${podmanPackage.pname}-docker-compat-${podmanPackage.version}"
-+    {
-+      outputs = [ "out" "man" ];
-+      inherit (podmanPackage) meta;
-+    } ''
-     mkdir -p $out/bin
-     ln -s ${podmanPackage}/bin/podman $out/bin/docker
-
-```
+You are 100% correct. `[Install]` section was present but the unit remained in `Inactive` state. I added suggested fix. Thanks!
