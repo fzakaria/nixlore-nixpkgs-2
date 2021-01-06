@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tim2CF" <tim2CF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.python-engineio: 3.13.2 -> 4.0.0
-Date: Wed, 06 Jan 2021 08:33:24 +0000
-Message-ID: <108566.c755162015@nixpkgs.nixlore.dev>
-In-Reply-To: <108566@nixpkgs.nixlore.dev>
-References: <108566@nixpkgs.nixlore.dev>
+Subject: nixpkgs 20.09 release is gone
+Date: Wed, 06 Jan 2021 08:38:52 +0000
+Message-ID: <108568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108566#issuecomment-755162015
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108568
+X-GitHub-Login: tim2CF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108566` [1](https://github.com/Mic92/nixpkgs-review)
+```shell
+evaluating file '/app/nix/nixpkgs20.nix'
+downloading 'https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz'...
+error: while evaluating the attribute 'buildInputs' of the derivation 'coins-agent-shell' at /app/nix/shell.nix:21:3:
+while evaluating 'getOutput' at /nix/store/ljscppi60hbm0g2b3y85g9dsq6jkfsya-source/lib/attrsets.nix:464:23, called from undefined position:
+while evaluating anonymous function at /nix/store/ljscppi60hbm0g2b3y85g9dsq6jkfsya-source/pkgs/stdenv/generic/make-derivation.nix:142:17, called from undefined position:
+while evaluating the file '/app/nix/nixpkgs20.nix':
+unable to download 'https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz': HTTP error 404
+```
 
-  11 packages built:
-
-- appdaemon
-- gdbgui
-- python37Packages.flask-socketio
-- python37Packages.python-engineio
-- python37Packages.python-socketio
-- python38Packages.flask-socketio
-- python38Packages.python-engineio
-- python38Packages.python-socketio
-- python39Packages.flask-socketio
-- python39Packages.python-engineio
-- python39Packages.python-socketio
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108568
