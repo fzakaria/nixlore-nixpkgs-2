@@ -1,17 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] postgresql: 9.5.23 -> 9.5.24, 9.6.19 -> 9.6.20, 10.14 -> 10.15, 11.9 -> 11.10, 12.4 -> 12.5
-Date: Wed, 06 Jan 2021 18:10:12 +0000
-Message-ID: <108495.c755466518@nixpkgs.nixlore.dev>
-In-Reply-To: <108495@nixpkgs.nixlore.dev>
-References: <108495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest: remove security.rngd setting
+Date: Wed, 06 Jan 2021 18:29:43 +0000
+Message-ID: <108544.rc552889632@nixpkgs.nixlore.dev>
+In-Reply-To: <108544.rc552782253@nixpkgs.nixlore.dev>
+References: <108544@nixpkgs.nixlore.dev> <108544.rc552782253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108495#issuecomment-755466518
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108544#discussion_r552889632
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I don't see much reason to wait, considering these are minor releases and the tests pass (I think?).
+> diff --git a/nixos/modules/profiles/qemu-guest.nix b/nixos/modules/profiles/qemu-guest.nix
+> @@ -15,5 +15,5 @@
+>        hwclock -s
+>      '';
+>  
+> -  security.rngd.enable = lib.mkDefault false;
 
-@roberth agreed: especially since those bumps fix a security issue.
+Sorry, that's what I had intended, instead I accidentally just reverted c27360ae47a76fe8de6a23a21e19e3d85e13dc0c.
+Fixed.
