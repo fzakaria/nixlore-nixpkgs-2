@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] postgresql: 9.5.23 -> 9.5.24, 9.6.19 -> 9.6.20, 10.14 -> 10.15, 11.9 -> 11.10, 12.4 -> 12.5
-Date: Wed, 06 Jan 2021 11:24:35 +0000
-Message-ID: <108495.c755244575@nixpkgs.nixlore.dev>
-In-Reply-To: <108495@nixpkgs.nixlore.dev>
-References: <108495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
+Date: Wed, 06 Jan 2021 11:25:42 +0000
+Message-ID: <108547.rc552518871@nixpkgs.nixlore.dev>
+In-Reply-To: <108547.rc552515926@nixpkgs.nixlore.dev>
+References: <108547@nixpkgs.nixlore.dev> <108547.rc552515926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108495#issuecomment-755244575
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r552518871
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+> @@ -120,16 +120,11 @@ in
+> [...]
+> -            ldconfig = "@${lib.getBin glibc}/bin/ldconfig";
+> -            no-cgroups = true;
+> -          };
+> -        };
+> +        pkgs.runCommandNoCC "" { } ''
+> +          cp ${../../../pkgs/applications/virtualization/nvidia-docker/podman-config.toml} \
+> +            $out/config.toml
+> +          substituteInPlace $out/config.toml --subst-by-var glibcbin ${lib.getBin pkgs.glibc}
 
-it got stuck somehow
-
-UPDATE: tests have succeeded, if you scroll down and see the succeeding ones, ignore the pendig ones.
+Done. Thanks for your patience.
