@@ -1,80 +1,77 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/69] pythonPackages.google-auth-httplib2: Cleanups
-Date: Wed, 06 Jan 2021 00:45:38 +0000
-Message-ID: <108536.patch.284f4fd69c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/69] pythonPackages.google-auth-oauthlib: Cleanups
+Date: Wed, 06 Jan 2021 00:45:39 +0000
+Message-ID: <108536.patch.11ef6fdd9c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/284f4fd69c481e70a33838a03a8d2dd2ed901d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/11ef6fdd9c9e641b39e56bf13e6e644becc4fa26
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-auth-httplib2/default.nix          | 35 ++++++++-----------
- 1 file changed, 15 insertions(+), 20 deletions(-)
+ .../google-auth-oauthlib/default.nix          | 27 +++++++------------
+ 1 file changed, 10 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-auth-httplib2/default.nix b/pkgs/development/python-modules/google-auth-httplib2/default.nix
-index ff5aa3b2bac7..71abc249e7b2 100644
---- a/pkgs/development/python-modules/google-auth-httplib2/default.nix
-+++ b/pkgs/development/python-modules/google-auth-httplib2/default.nix
-@@ -3,13 +3,11 @@
+diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+index bdea58de8999..17a98d7814e4 100644
+--- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
++++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+@@ -1,12 +1,9 @@
+ { lib
  , buildPythonPackage
  , fetchPypi
- , flask
--, mock
--, six
+-, pythonOlder
+-, isPy3k
+ , click
+ , mock
 -, pytest
--, pytest-localserver
- , google_auth
- , httplib2
--
-+, mock
+-, futures
 +, pytestCheckHook
-+, pytest-localserver
+ , google_auth
+ , requests_oauthlib
  }:
- 
+@@ -14,31 +11,27 @@
  buildPythonPackage rec {
-@@ -18,28 +16,25 @@ buildPythonPackage rec {
+   pname = "google-auth-oauthlib";
+   version = "0.4.2";
+-  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8d092cc60fb16517b12057ec0bba9185a96e3b7169d86ae12eae98e645b7bc39";
-+    sha256 = "0fdwnx2yd65f5vhnmn39f4xnxac5j6x0pv2p42qifrdi1z32q2cd";
+-    sha256 = "65b65bc39ad8cab15039b35e5898455d3d66296d0584d96fe0e79d67d04c51d9";
++    sha256 = "1nai9k86g7g7w1pxk105dllncgax8nc5hpmk758b3jnqkb1mpdk5";
    };
  
 -  checkInputs = [
--    flask mock six pytest pytest-localserver
--  ];
+-    click mock pytest
+-  ] ++ lib.optionals (!isPy3k) [ futures ];
 -
    propagatedBuildInputs = [
--    google_auth httplib2
+-    google_auth requests_oauthlib
 +    google_auth
-+    httplib2
++    requests_oauthlib
    ];
  
+-  doCheck = isPy3k;
 -  checkPhase = ''
+-    rm -fr tests/__pycache__/ google
 -    py.test
 -  '';
--
--  # ImportError: No module named google.auth
--  doCheck = isPy3k;
 +  checkInputs = [
-+    flask
++    click
 +    mock
 +    pytestCheckHook
-+    pytest-localserver
 +  ];
  
--  meta = {
-+  meta = with lib; {
-     description = "Google Authentication Library: httplib2 transport";
-     homepage = "https://github.com/GoogleCloudPlatform/google-auth-library-python-httplib2";
--    license = lib.licenses.asl20;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
+   meta = with lib; {
+     description = "Google Authentication Library: oauthlib integration";
+     homepage = "https://github.com/GoogleCloudPlatform/google-auth-library-python-oauthlib";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ terlar ];
++    maintainers = with maintainers; [ SuperSandro2000 terlar ];
    };
--
  }
