@@ -1,52 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sane: 2.8.2 -> 2.9.1
-Date: Wed, 06 Jan 2021 11:35:55 +0000
-Message-ID: <108493.c755249359@nixpkgs.nixlore.dev>
-In-Reply-To: <108493@nixpkgs.nixlore.dev>
-References: <108493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] postgresql: 9.5.23 -> 9.5.24, 9.6.19 -> 9.6.20, 10.14 -> 10.15, 11.9 -> 11.10, 12.4 -> 12.5
+Date: Wed, 06 Jan 2021 11:41:50 +0000
+Message-ID: <108495.r562635133@nixpkgs.nixlore.dev>
+In-Reply-To: <108495@nixpkgs.nixlore.dev>
+References: <108495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108493#issuecomment-755249359
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108495#pullrequestreview-562635133
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 108493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM
+I removed `stabilize-timetz-dst.patch` because it was already included in the release https://github.com/postgres/postgres/commit/4a071afbd056282746a5bc9362e87f579a56402d
 
-4 packages built:
-
-- ocrfeeder
-- python37Packages.sane
-- python38Packages.sane
-- python39Packages.sane
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.sane:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-python38Packages.sane:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-python39Packages.sane:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+Reviewed-by: marsam <marsam@users.noreply.github.com>
