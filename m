@@ -1,33 +1,50 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Steve Purcell" <steve@sanityinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [hdf4] Fix build on Darwin, which blocked gdal, postgis and more
-Date: Wed, 06 Jan 2021 00:09:17 +0000
-Message-ID: <108533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf4: fix build on darwin
+Date: Wed, 06 Jan 2021 00:09:18 +0000
+Message-ID: <108533.patch.0f4be28af526@nixpkgs.nixlore.dev>
+In-Reply-To: <108533@nixpkgs.nixlore.dev>
+References: <108533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108533/commits/0f4be28af526a8421efeb820e529f66d083cb0a2
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libtirpc library is not available on Darwin, which led to hdf4 failing to build and subsequently blocking dependent packages.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The fix here is to not include libtirc on Darwin, on which platform
+the library is unavailable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108533
-base-commit: 1f298dbc186cb12934eefc4a74e092bc2e3bfd1b
+ pkgs/tools/misc/hdf4/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index a1aff8575279..b5269a15867a 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -8,7 +8,8 @@
+ , zlib
+ , szip ? null
+ }:
+-
++let uselibtirpc = stdenv.isLinux;
++in
+ stdenv.mkDerivation rec {
+   pname = "hdf";
+   version = "4.2.15";
+@@ -49,12 +50,13 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libjpeg
+-    libtirpc
+     szip
+     zlib
++  ] ++ stdenv.lib.optionals uselibtirpc [
++    libtirpc
+   ];
+ 
+-  preConfigure = ''
++  preConfigure = stdenv.lib.optionalString uselibtirpc ''
+     # Make tirpc discovery work with CMAKE_PREFIX_PATH
+     substituteInPlace config/cmake/FindXDR.cmake \
+       --replace 'find_path(XDR_INCLUDE_DIR NAMES rpc/types.h PATHS "/usr/include" "/usr/include/tirpc")' \
