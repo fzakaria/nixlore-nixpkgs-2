@@ -1,27 +1,27 @@
 From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.slither-analyzer: 0.6.14 -> 0.7.0
-Date: Wed, 06 Jan 2021 23:36:16 +0000
-Message-ID: <108610.rc553018706@nixpkgs.nixlore.dev>
-In-Reply-To: <108610.rc552992351@nixpkgs.nixlore.dev>
-References: <108610@nixpkgs.nixlore.dev> <108610.rc552992351@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 23:37:06 +0000
+Message-ID: <108610.rc553018949@nixpkgs.nixlore.dev>
+In-Reply-To: <108610.rc552993035@nixpkgs.nixlore.dev>
+References: <108610@nixpkgs.nixlore.dev> <108610.rc552993035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108610#discussion_r553018706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108610#discussion_r553018949
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -2,10 +2,14 @@
+> diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+> @@ -13,13 +13,13 @@ buildPythonPackage rec {
 > [...]
->    pname = "crytic-compile";
-> -  version = "0.1.9";
-> +  version = "0.1.12";
+>    nativeBuildInputs = [ makeWrapper ];
+>    propagatedBuildInputs = [ crytic-compile prettytable setuptools ];
 >  
->    disabled = pythonOlder "3.6";
->  
-> +  patchPhase = ''
-> +    substituteInPlace setup.py --replace "0.1.9" "0.1.12"
+> -  postFixup = ''
+> +  postFixup = lib.optionalString withSolc ''
+>      wrapProgram $out/bin/slither \
+>        --prefix PATH : "${lib.makeBinPath [ solc ]}"
+>    '';
 
-sure, forgot to change that after testing
+it shells out
