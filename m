@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.slither-analyzer: 0.6.14 -> 0.7.0
-Date: Wed, 06 Jan 2021 22:20:03 +0000
-Message-ID: <108610.c755752356@nixpkgs.nixlore.dev>
-In-Reply-To: <108610@nixpkgs.nixlore.dev>
-References: <108610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Wed, 06 Jan 2021 22:21:43 +0000
+Message-ID: <108562.rc552993872@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.rc552671168@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.rc552671168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108610#issuecomment-755752356
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r552993872
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
-```
-<pkg-name>: <subject-line>
-```
-for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+> diff --git a/pkgs/development/interpreters/octave/wrapper.nix b/pkgs/development/interpreters/octave/wrapper.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +
+> +# Create an octave executable that knows about additional packages
+> +let
+> +  env = let
+> +    paths = extraLibs ++ [ octave ];
+> +    octavePath = "${octave}";
+> +    octaveExecutable = "${placeholder "out"}/bin/octave-cli";
+> +  in (buildEnv {
 
-in your case, the commit message should be:
-```
-python3Packages.slither-analyzer: 0.6.14 -> 0.7.0
-```
+See https://github.com/NixOS/nixpkgs/pull/108562/commits/12d41c4d14ab005b5cb07c5ca62b2a50b5ce5305
