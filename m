@@ -1,15 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 10:54:09 +0000
-Message-ID: <108547.c755230785@nixpkgs.nixlore.dev>
-In-Reply-To: <108547@nixpkgs.nixlore.dev>
-References: <108547@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 10:56:37 +0000
+Message-ID: <108547.rc552506290@nixpkgs.nixlore.dev>
+In-Reply-To: <108547.rc552402068@nixpkgs.nixlore.dev>
+References: <108547@nixpkgs.nixlore.dev> <108547.rc552402068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#issuecomment-755230785
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r552506290
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I will redo.
+> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+> @@ -74,25 +82,50 @@ in
+> [...]
+> +        {
+> +          assertion = cfg.enableNvidia -> !config.virtualisation.docker.enableNvidia;
+> +          message = "Option enableNvidia conflicts with docker.enableNvidia";
+> +        }
+> +      ];
+> +    }
+> +    (mkIf cfg.enableNvidia {
+> +      environment.etc."nvidia-container-runtime/config.toml".source =
+
+Reusing the `@@glibcbin@` `substituteInPlace` should be fine.
