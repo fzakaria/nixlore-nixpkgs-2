@@ -1,70 +1,59 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/68] octave.pkgs.octproj: init at 2.0.1
-Date: Wed, 06 Jan 2021 07:57:05 +0000
-Message-ID: <108562.patch.7913c41c719a@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/68] octave.pkgs.optics: init at 0.1.4
+Date: Wed, 06 Jan 2021 07:57:06 +0000
+Message-ID: <108562.patch.25b1e3370725@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/7913c41c719ac01bd93f5dc87038b2b60ca14f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/25b1e33707256e5737156b5964662b5e8f4634d4
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/octproj/default.nix        | 32 +++++++++++++++++++
+ .../octave-modules/optics/default.nix         | 21 +++++++++++++++++++
  pkgs/top-level/octave-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/octave-modules/octproj/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/optics/default.nix
 
-diff --git a/pkgs/development/octave-modules/octproj/default.nix b/pkgs/development/octave-modules/octproj/default.nix
+diff --git a/pkgs/development/octave-modules/optics/default.nix b/pkgs/development/octave-modules/optics/default.nix
 new file mode 100644
-index 000000000000..74596c015f85
+index 000000000000..1324c6cd4ba3
 --- /dev/null
-+++ b/pkgs/development/octave-modules/octproj/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/octave-modules/optics/default.nix
+@@ -0,0 +1,21 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, proj # >= 6.3.0
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "octproj";
-+  version = "2.0.1";
++  pname = "optics";
++  version = "0.1.4";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1mb8gb0r8kky47ap85h9qqdvs40mjp3ya0nkh45gqhy67ml06paq";
++    sha256 = "1d9z82241a1zmr8m1vgw10pyk81vn0q4dcyx7d05pigfn5gykrgc";
 +  };
 +
-+  # The sed changes below allow for the package to be compiled.
-+  patchPhase = ''
-+    sed -i s/"error(errorText)"/"error(\"%s\", errorText)"/g src/*.cc
-+    sed -i s/"warning(errorText)"/"warning(\"%s\", errorText)"/g src/*.cc
-+  '';
-+
-+  propagatedBuildInputs = [
-+    proj
-+  ];
-+
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/octproj/index.html";
++    homepage = "https://octave.sourceforge.io/optics/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "GNU Octave bindings to PROJ library for cartographic projections and CRS transformations";
++    description = "Functions covering various aspects of optics";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index a806f6c650ef..1f1625c4a07d 100644
+index 1f1625c4a07d..7ce9447586af 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -161,6 +161,8 @@ makeScope newScope (self:
+@@ -163,6 +163,8 @@ makeScope newScope (self:
  
-     octclip = callPackage ../development/octave-modules/octclip { };
+     octproj = callPackage ../development/octave-modules/octproj { };
  
-+    octproj = callPackage ../development/octave-modules/octproj { };
++    optics = callPackage ../development/octave-modules/optics { };
 +
      signal = callPackage ../development/octave-modules/signal { };
  
