@@ -1,27 +1,29 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
-Date: Wed, 06 Jan 2021 15:11:21 +0000
-Message-ID: <108402.rc552699969@nixpkgs.nixlore.dev>
-In-Reply-To: <108402.rc551566322@nixpkgs.nixlore.dev>
-References: <108402@nixpkgs.nixlore.dev> <108402.rc551566322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtype: 2020-09-14 -> 0.3
+Date: Wed, 06 Jan 2021 15:43:24 +0000
+Message-ID: <108515.rc552728236@nixpkgs.nixlore.dev>
+In-Reply-To: <108515.rc552597043@nixpkgs.nixlore.dev>
+References: <108515@nixpkgs.nixlore.dev> <108515.rc552597043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552699969
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108515#discussion_r552728236
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/appgate-sdp.nix b/nixos/modules/programs/appgate-sdp.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
+> @@ -10,18 +11,18 @@
 > [...]
-> +    systemd.services = {
-> +      appgatedriver = {
-> +        description = "AppGate driver service";
-> +        wantedBy = [ "multi-user.target" ];
-> +        serviceConfig = {
-> +          Restart = "always";
-> +          Type = "forking";
-> +          ExecStartPre = ''
+> -    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
+> -    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
+> +    rev = "v${version}";
+> +    hash = "sha256-8q2PxI3ItR4tsP/KOiSlqnuK4ZSe7OdekheolEFVmys=";
+>    };
+>  
+> -  nativeBuildInputs = [ meson ninja pkg-config wayland ];
+> +  nativeBuildInputs = [ meson ninja pkg-config wayland git ];
 
-Indeed it does include unit files, but I'm not sure how to wrap those.
+I didn't realize it was an optional dependency. I vaguely recall nix-build failed without it, but after removing nix-build is still happy and the app works (for my limited test of just a couple of keystrokes).
+
+I've updated the merge request accordingly.
