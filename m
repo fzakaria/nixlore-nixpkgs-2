@@ -1,23 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picom: misc fixes
-Date: Wed, 06 Jan 2021 00:11:35 +0000
-Message-ID: <108530.rc552275663@nixpkgs.nixlore.dev>
-In-Reply-To: <108530.rc552270842@nixpkgs.nixlore.dev>
-References: <108530@nixpkgs.nixlore.dev> <108530.rc552270842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droidcam: init at 1.6
+Date: Wed, 06 Jan 2021 00:13:13 +0000
+Message-ID: <108346.c754978469@nixpkgs.nixlore.dev>
+In-Reply-To: <108346@nixpkgs.nixlore.dev>
+References: <108346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108530#discussion_r552275663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108346#issuecomment-754978469
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
-> @@ -35,10 +35,10 @@ stdenv.mkDerivation rec {
->      libxdg_basedir
->    ];
->  
-> -  NIX_CFLAGS_COMPILE = "-fno-strict-aliasing";
-> +  mesonBuildType = "release";
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I mean the option in nixpkgs. I think the default value is plain.
+Result of `nixpkgs-review pr 108346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- droidcam
