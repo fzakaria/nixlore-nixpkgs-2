@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python38Packages.cffi: fix tests
-Date: Wed, 06 Jan 2021 18:03:46 +0000
-Message-ID: <108531.c755463044@nixpkgs.nixlore.dev>
-In-Reply-To: <108531@nixpkgs.nixlore.dev>
-References: <108531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] postgresql: 9.5.23 -> 9.5.24, 9.6.19 -> 9.6.20, 10.14 -> 10.15, 11.9 -> 11.10, 12.4 -> 12.5
+Date: Wed, 06 Jan 2021 18:10:12 +0000
+Message-ID: <108495.c755466518@nixpkgs.nixlore.dev>
+In-Reply-To: <108495@nixpkgs.nixlore.dev>
+References: <108495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108531#issuecomment-755463044
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108495#issuecomment-755466518
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternate pr: #108601
+>  I don't see much reason to wait, considering these are minor releases and the tests pass (I think?).
+
+@roberth agreed: especially since those bumps fix a security issue.
