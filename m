@@ -1,27 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.donjayamanne.githistory: init at 0.6.14
-Date: Wed, 06 Jan 2021 15:10:40 +0000
-Message-ID: <108584.rc552699536@nixpkgs.nixlore.dev>
-In-Reply-To: <108584.rc552687585@nixpkgs.nixlore.dev>
-References: <108584@nixpkgs.nixlore.dev> <108584.rc552687585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] germinal: init at 26
+Date: Wed, 06 Jan 2021 15:23:34 +0000
+Message-ID: <108589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108584#discussion_r552699536
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108589
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -95,6 +95,23 @@ let
-> [...]
-> +          maintainers = [ maintainers.superherointj ];
-> +        };
-> +        mktplcRef = {
-> +          name = "githistory";
-> +          publisher = "donjayamanne";
-> +          sha256 = "11x116hzqnhgbryp2kqpki1z5mlnwxb0ly9r1513m5vgbisrsn0i";
-> +          version = "0.6.14";
-> +        };
+###### Motivation for this change
 
-Added "meta" first because of alphabetical order. For automation routines this is desirable. It won't change order on automated update.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108589
+base-commit: 4746e1717f082663813861046c2774f395402bda
