@@ -1,37 +1,36 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slimserver: add perlPackages.ArchiveZip as a dependency
-Date: Wed, 06 Jan 2021 21:00:57 +0000
-Message-ID: <108612.patch.c9b075818c47@nixpkgs.nixlore.dev>
-In-Reply-To: <108612@nixpkgs.nixlore.dev>
-References: <108612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pymodbus: init at 2.4.0
+Date: Wed, 06 Jan 2021 21:02:01 +0000
+Message-ID: <108613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108612/commits/c9b075818c47c5eaa9f72acc06548a83883ef920
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slimserver uses `Archive::Zip`, in order to unpack plugins before
-installing them. Without this dependency, its `PluginDownloader`
-module will fail, printing the following error message instead:
+###### Motivation for this change
+Pymodbus is a full Modbus protocol implementation using twisted/torndo/asyncio for its asynchronous communications core. It can also be used without any third party dependencies (aside from pyserial) if a more lightweight project is needed.
 
-Slim::Utils::PluginDownloader::extract (102) error loading Archive::Zip
-Can't locate Archive/Zip.pm in @INC (you may need to install the Archive:
-:Zip module) (@INC contains: [...])
+https://github.com/riptideio/pymodbus
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/slimserver/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-index 8be2cc15d4a7..d045543813c5 100644
---- a/pkgs/servers/slimserver/default.nix
-+++ b/pkgs/servers/slimserver/default.nix
-@@ -14,6 +14,7 @@ perlPackages.buildPerlPackage rec {
-     makeWrapper
-     perlPackages.perl
-     perlPackages.AnyEvent
-+    perlPackages.ArchiveZip
-     perlPackages.AudioScan
-     perlPackages.CarpClan
-     perlPackages.CGI
+GitHub: https://github.com/NixOS/nixpkgs/pull/108613
+base-commit: 90d4109c23da03daeb7dece49f7f16492ae3d96c
