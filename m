@@ -1,33 +1,58 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clinfo: make it build again
-Date: Wed, 06 Jan 2021 03:04:29 +0000
-Message-ID: <108546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clinfo: make it build again
+Date: Wed, 06 Jan 2021 03:04:30 +0000
+Message-ID: <108546.patch.6501c91f9ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <108546@nixpkgs.nixlore.dev>
+References: <108546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108546/commits/6501c91f9ecbe63818b4397f6f9fd1ac74d22cd2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gcc is getting increasingly pedantic - that's a GoodThing(tm) in general but requires a workaround here.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108546
-base-commit: a3ab47ec9067b5f9fccda506fc8641484c3d8e73
+ pkgs/tools/system/clinfo/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/system/clinfo/default.nix b/pkgs/tools/system/clinfo/default.nix
+index 9e9b4df80880..7db7386c1111 100644
+--- a/pkgs/tools/system/clinfo/default.nix
++++ b/pkgs/tools/system/clinfo/default.nix
+@@ -4,16 +4,19 @@ stdenv.mkDerivation rec {
+   pname = "clinfo";
+   version = "3.0.20.11.20";
+ 
+-    src = fetchFromGitHub {
+-      owner = "Oblomov";
+-      repo = "clinfo";
+-      rev = version;
+-      sha256 = "052xfkbmgfpalmhfwn0dj5114x2mzwz29y37qqhhsdpaxsz0y422";
+-    };
++  src = fetchFromGitHub {
++    owner = "Oblomov";
++    repo = "clinfo";
++    rev = version;
++    sha256 = "052xfkbmgfpalmhfwn0dj5114x2mzwz29y37qqhhsdpaxsz0y422";
++  };
+ 
+   buildInputs = [ ocl-icd opencl-headers ];
+ 
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=stringop-truncation" ];
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=stringop-overflow"
++    "-Wno-error=stringop-truncation"
++  ];
+ 
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+@@ -21,7 +24,7 @@ stdenv.mkDerivation rec {
+     description = "Print all known information about all available OpenCL platforms and devices in the system";
+     homepage = "https://github.com/Oblomov/clinfo";
+     license = licenses.cc0;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ athas ];
++    platforms = platforms.linux;
+   };
+ }
