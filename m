@@ -1,30 +1,29 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: soundmodem
-Date: Wed, 06 Jan 2021 08:48:52 +0000
-Message-ID: <108545.c755168766@nixpkgs.nixlore.dev>
-In-Reply-To: <108545@nixpkgs.nixlore.dev>
-References: <108545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: 2.40.0 -> 2.41.0
+Date: Wed, 06 Jan 2021 08:58:56 +0000
+Message-ID: <108486.c755173598@nixpkgs.nixlore.dev>
+In-Reply-To: <108486@nixpkgs.nixlore.dev>
+References: <108486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108545#issuecomment-755168766
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108486#issuecomment-755173598
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to build it right now (on x86_64-linux), but the builder throws following error:
-```
-In file included from gendf9icfilt.cc:39:
-../matlib/mat.hh: In function 'void mdet(const T*, unsigned int)':
-../matlib/mat.hh:101:24: error: return-statement with a value, in function returning 'void' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-fpermissive-fpermissive8;;]
-  101 |                 return 0;
-      |                        ^
-make[2]: *** [Makefile:349: gendf9icfilt.o] Error 1
-make[2]: Leaving directory '/build/soundmodem-0.18/fsk'
-make[1]: *** [Makefile:348: all-recursive] Error 1
-make[1]: Leaving directory '/build/soundmodem-0.18'
-make: *** [Makefile:288: all] Error 2
-builder for '/nix/store/pjmpzcm01191h6ic75afa6lrd28wb2n3-soundmodem.drv' failed with exit code 2
-```
-As I haven't worked with C++, I don't know if this is a gcc issue or an error in the source code, could you please check? 
-I guess changing the return value might fix it.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108486` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+8 packages built:
+
+- librealsense (librealsenseWithoutCuda)
+- librealsenseWithCuda
+- python37Packages.pyrealsense2 (python37Packages.pyrealsense2WithoutCuda)
+- python37Packages.pyrealsense2WithCuda
+- python38Packages.pyrealsense2 (python38Packages.pyrealsense2WithoutCuda)
+- python38Packages.pyrealsense2WithCuda
+- python39Packages.pyrealsense2 (python39Packages.pyrealsense2WithoutCuda)
+- python39Packages.pyrealsense2WithCuda
