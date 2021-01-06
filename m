@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pillow: Add libxcb support, convert to generic; pythonPackages.pillow-simd: Init at 7.0.0.post3
-Date: Wed, 06 Jan 2021 14:26:18 +0000
-Message-ID: <108098.c755328789@nixpkgs.nixlore.dev>
-In-Reply-To: <108098@nixpkgs.nixlore.dev>
-References: <108098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtype: 2020-09-14 -> 0.3
+Date: Wed, 06 Jan 2021 14:27:44 +0000
+Message-ID: <108515.rc552662473@nixpkgs.nixlore.dev>
+In-Reply-To: <108515.rc552597043@nixpkgs.nixlore.dev>
+References: <108515@nixpkgs.nixlore.dev> <108515.rc552597043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108098#issuecomment-755328789
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108515#discussion_r552662473
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I was referring to this manual rebase https://github.com/NixOS/nixpkgs/pull/108098#event-4174211571
+> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
+> @@ -10,18 +11,18 @@
+> [...]
+> -    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
+> -    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
+> +    rev = "v${version}";
+> +    hash = "sha256-8q2PxI3ItR4tsP/KOiSlqnuK4ZSe7OdekheolEFVmys=";
+>    };
+>  
+> -  nativeBuildInputs = [ meson ninja pkg-config wayland ];
+> +  nativeBuildInputs = [ meson ninja pkg-config wayland git ];
 
-> automated via github actions.
-
-Judging by the timeline here and the workflow definition, I don't see a reason why it wouldn't suffer from the same problem, though I'll give it the benefit of the doubt until I see it happen again. The spam issue didn't occur with all rebases after all.
+It looks like the wtype meson build uses `git`: <https://github.com/atx/wtype/blob/master/meson.build#L11>.
