@@ -1,31 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-c-io: fix build on darwin
-Date: Wed, 06 Jan 2021 10:26:15 +0000
-Message-ID: <108574.patch.05e800dfee1a@nixpkgs.nixlore.dev>
-In-Reply-To: <108574@nixpkgs.nixlore.dev>
-References: <108574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify-tui: 0.22.0 -> 0.23.0
+Date: Wed, 06 Jan 2021 11:05:17 +0000
+Message-ID: <108575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108574/commits/05e800dfee1aa5fb218920a84a7fbda59ae79083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108575
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-io/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index c93b2748a3e2..eda87ba2c534 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_MODULE_PATH=${aws-c-common}/lib/cmake"
-   ];
- 
-+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error";
-+
-   meta = with lib; {
-     description = "AWS SDK for C module for IO and TLS";
-     homepage = "https://github.com/awslabs/aws-c-io";
+###### Motivation for this change
+
+https://github.com/Rigellute/spotify-tui/releases/tag/v0.23.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108575
+base-commit: fd0c2add78de18bff3303be35564efdcd8dca3f6
