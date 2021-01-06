@@ -1,27 +1,37 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Wed, 06 Jan 2021 22:22:03 +0000
-Message-ID: <108562.rc552993991@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.rc552659798@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.rc552659798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: fix build on darwin
+Date: Wed, 06 Jan 2021 22:25:59 +0000
+Message-ID: <108618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r552993991
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108618
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/wrapper.nix b/pkgs/development/interpreters/octave/wrapper.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      fi
-> +
-> +      for f in ${octavePath}/share/*; do
-> +          ln -s -t $out/share $f
-> +      done
-> +
-> +      if [ -L "$out/share/octave" ]; then
-> +         unlink "$out/share/octave"
+###### Motivation for this change
 
-See https://github.com/NixOS/nixpkgs/pull/108562/commits/f3dcd0b42e5f220d93aee46d502e0cda7783e841
+Regression introduced by https://github.com/NixOS/nixpkgs/pull/108341
+cc: @cpcloud
+
+Fixes https://github.com/NixOS/nixpkgs/issues/108603
+cc: @sirn
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108618
+base-commit: 544d4f3a91fc55ddb475bbc8adc31f9e783c2881
