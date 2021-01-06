@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 1.7.0 -> 1.8.0
-Date: Wed, 06 Jan 2021 04:51:18 +0000
-Message-ID: <107843.merged.1609908678@nixpkgs.nixlore.dev>
-In-Reply-To: <107843@nixpkgs.nixlore.dev>
-References: <107843@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.bisect=5Fppx:_1.4.0_=E2=86=92_2.5?= =?utf-8?q?.0?=
+Date: Wed, 06 Jan 2021 06:35:24 +0000
+Message-ID: <108026.merged.1609914924@nixpkgs.nixlore.dev>
+In-Reply-To: <108026@nixpkgs.nixlore.dev>
+References: <108026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107843
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108026
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b8b118236b270b36ec55ac0e71727c24ddf28db.
+Merged into master as ccc474d77ba7694976815d60c0f02ae9f4699eb7.
