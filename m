@@ -1,33 +1,38 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.xlib: 0.28 -> 0.29
-Date: Wed, 06 Jan 2021 22:33:16 +0000
-Message-ID: <108619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.xlib: 0.28 -> 0.29
+Date: Wed, 06 Jan 2021 22:33:17 +0000
+Message-ID: <108619.patch.0083c785fe2c@nixpkgs.nixlore.dev>
+In-Reply-To: <108619@nixpkgs.nixlore.dev>
+References: <108619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108619/commits/0083c785fe2ca67000e4a48243e09db5aa9cde74
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Technically fix Python 3.9 support (not tested): https://github.com/python-xlib/python-xlib/releases/tag/0.29
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108619
-base-commit: b3f079e40c6472114995866af25111f349705f75
+ pkgs/development/python-modules/xlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xlib/default.nix b/pkgs/development/python-modules/xlib/default.nix
+index 599abf1974cd..30a30232088e 100644
+--- a/pkgs/development/python-modules/xlib/default.nix
++++ b/pkgs/development/python-modules/xlib/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "xlib";
+-  version = "0.28";
++  version = "0.29";
+ 
+   src = fetchFromGitHub {
+     owner = "python-xlib";
+     repo = "python-xlib";
+     rev = version;
+-    sha256 = "13551vi65034pjf2g7zkw5dyjqcjfyk32a640g5jr055ssf0bjkc";
++    sha256 = "sha256-zOG1QzRa5uN36Ngv8i5s3mq+VIoRzxFj5ltUbKdonJ0=";
+   };
+ 
+   checkPhase = ''
