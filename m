@@ -1,48 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/69] pythonPackages.google-music: Enable on newer python versions
-Date: Wed, 06 Jan 2021 00:45:34 +0000
-Message-ID: <108536.patch.37206fb46599@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/69] pythonPackages.google-i18n-address: Use pytestCheckHook
+Date: Wed, 06 Jan 2021 00:45:35 +0000
+Message-ID: <108536.patch.d5942f037c92@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/37206fb46599993181dfbbe037643ff3a2c88002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/d5942f037c926064faff0f5e8485ff0514a4ddd7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-music/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/google-i18n-address/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-music/default.nix b/pkgs/development/python-modules/google-music/default.nix
-index 9d2f0def99b2..e5b42c5310f7 100644
---- a/pkgs/development/python-modules/google-music/default.nix
-+++ b/pkgs/development/python-modules/google-music/default.nix
-@@ -1,4 +1,6 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
- , appdirs
- , audio-metadata
- , google-music-proto
-@@ -14,7 +16,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/google-i18n-address/default.nix b/pkgs/development/python-modules/google-i18n-address/default.nix
+index 56a77258c8aa..590962590e5f 100644
+--- a/pkgs/development/python-modules/google-i18n-address/default.nix
++++ b/pkgs/development/python-modules/google-i18n-address/default.nix
+@@ -1,4 +1,4 @@
+-{ buildPythonPackage, fetchPypi, lib, requests, pytest, pytestcov, mock }:
++{ buildPythonPackage, fetchPypi, lib, requests, pytestCheckHook, mock }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b79956cc0df86345c74436ae6213b700345403c91d51947288806b174322573b";
-+    sha256 = "0fsp491ifsw0i1r98l8xr41m8d00nw9n5bin8k3laqzq1p65d6dp";
-   };
+ buildPythonPackage rec {
+   pname = "google-i18n-address";
+@@ -11,12 +11,12 @@ buildPythonPackage rec {
  
-   postPatch = ''
-@@ -35,8 +37,6 @@ buildPythonPackage rec {
-   # No tests
-   doCheck = false;
+   propagatedBuildInputs = [ requests ];
  
--  disabled = pythonOlder "3.6";
--
+-  checkInputs = [ pytest pytestcov mock ];
++  checkInputs = [ pytestCheckHook mock ];
+ 
    meta = with lib; {
-     homepage = "https://github.com/thebigmunch/google-music";
-     description = "A Google Music API wrapper";
+     description = "Google's i18n address data packaged for Python";
+     homepage = "https://pypi.org/project/google-i18n-address/";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
+     license = licenses.bsd3;
+   };
+ }
