@@ -1,13 +1,13 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
-Date: Wed, 06 Jan 2021 20:39:22 +0000
-Message-ID: <108402.rc552950490@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 20:42:55 +0000
+Message-ID: <108402.rc552951780@nixpkgs.nixlore.dev>
 In-Reply-To: <108402.rc552934151@nixpkgs.nixlore.dev>
 References: <108402@nixpkgs.nixlore.dev> <108402.rc552934151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552950490
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552951780
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.dbus.packages = [ pkgs.appgate-sdp ];
 > +    systemd.packages = [ pkgs.appgate-sdp ];
 
-You are 100% correct. `[Install]` section was present but the unit remained in `Inactive` state. I added suggested fix. Thanks!
+Ah ok. This module looks great!
