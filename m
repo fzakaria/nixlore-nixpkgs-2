@@ -1,78 +1,109 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/68] octave.pkgs.interval: init at 3.2.0
-Date: Wed, 06 Jan 2021 07:56:50 +0000
-Message-ID: <108562.patch.8ec29ea849c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/68] octave.pkgs.level-set: init at 2019-04-13
+Date: Wed, 06 Jan 2021 07:56:51 +0000
+Message-ID: <108562.patch.31c13c07d2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/8ec29ea849c9b416ce3fd0f84f47d9bc9fc6a004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/31c13c07d2f67fe18f7a6ffa9753dd90bb92be8c
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../octave-modules/interval/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/octave-modules/interval/default.nix
+1) Version 0.3.0 has numerous bugs due to not being updated for nearly 5
+years. So, I had to use fetchgit instead, grabbing HEAD of master.
 
-diff --git a/pkgs/development/octave-modules/interval/default.nix b/pkgs/development/octave-modules/interval/default.nix
+2) level-set uses a non-standard layout for its files (no MAKEFILE in
+the root of the package for octave to use), but instead has a build.sh
+script to run. This script *JUST* generates a tarball that can THEN be
+used for `pkg build`.
+`patchPhase` performs some substitutions on this to make it generate
+the tarball in a way we expect it to. This tarball ends up in the
+/build directory we have available to us.
+
+2.5) This script NEEDS automake, autoconf, and autoconf-archive to be
+available. This is unnecessary for other packages because Octave has a
+well-defined Makefile scheme that developers are supposed to follow
+that allows Octave to handle the building of packages.
+But this package breaks the mold.
+
+3) With the tarball we use to build being available, we need to then
+`cd` back to the previous location (as the script takes us from
+`/build` to `/tmp`. So we go back using `cd -`.
+
+4) Lastly, we can now use the standard `buildPhase` defined for
+`buildOctavePackage` and complete the building of level-set.
+
+Hopefully, this will be fixed in a later release, so it is easier to
+maintain.
+
+10/260 tests FAIL, where most of those 10 are due to improper usage of
+the parallel package. Overall, I believe this is a reasonable amount
+of passing tests to allow this to be marked as working.
+---
+ .../octave-modules/level-set/default.nix      | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/level-set/default.nix
+
+diff --git a/pkgs/development/octave-modules/level-set/default.nix b/pkgs/development/octave-modules/level-set/default.nix
 new file mode 100644
-index 000000000000..0891a6143852
+index 000000000000..d1f882904d59
 --- /dev/null
-+++ b/pkgs/development/octave-modules/interval/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/octave-modules/level-set/default.nix
+@@ -0,0 +1,54 @@
 +{ buildOctavePackage
 +, lib
-+, fetchurl
-+, mpfr
++, fetchgit
++, automake
++, autoconf
++, autoconf-archive
++, parallel
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "interval";
-+  version = "3.2.0";
++  pname = "level-set";
++  version = "2019-04-13";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "0a0sz7b4y53qgk1xr4pannn4w7xiin2pf74x7r54hrr1wf4abp20";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/octave/${pname}";
++    rev = "dbf46228a7582eef4fe5470fd00bc5b421dd33a5";
++    sha256 = "14qwa4j24m2j7njw8gbagkgmp040h6k0h7kyrrzgb9y0jm087qkl";
++    fetchSubmodules = false;
 +  };
 +
-+  propagatedBuildInputs = [
-+    mpfr
++  # The monstrosity of a regex below is to ensure that only error() calls are
++  # corrected to have a %s format specifier. However, logic_error() also
++  # exists, (a simple regex also matches that), but logic_error() doesn't
++  # require a format specifier. So, this regex was born to handle that...
++  patchPhase = ''
++    substituteInPlace build.sh --replace "level-set-0.3.1" "${pname}-${version}" \
++                               --replace "\`pwd\`" '/build'
++    sed -i -E 's#[^[:graph:]]error \(# error \(\"%s\", #g' src/*.cpp
++  '';
++
++  nativeBuildInputs = [
++    automake
++    autoconf
++    autoconf-archive
 +  ];
 +
++  requiredOctavePackages = [
++    parallel
++  ];
++
++  preBuild = ''
++    mkdir -p $out
++    source ./build.sh
++    cd -
++  '';
++
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/interval/index.html";
++    name = "Level Set";
++    homepage = "https://octave.sourceforge.io/level-set/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Interval arithmetic to evaluate functions over subsets of their domain";
-+    longDescription = ''
-+       The interval package for real-valued interval arithmetic allows one to
-+       evaluate functions over subsets of their domain. All results are verified,
-+       because interval computations automatically keep track of any errors.
-+
-+       These concepts can be used to handle uncertainties, estimate arithmetic
-+       errors and produce reliable results. Also it can be applied to
-+       computer-assisted proofs, constraint programming, and verified computing.
-+
-+       The implementation is based on interval boundaries represented by
-+       binary64 numbers and is conforming to IEEE Std 1788-2015, IEEE standard
-+       for interval arithmetic.
-+    '';
++    description = "Routines for calculating the time-evolution of the level-set equation and extracting geometric information from the level-set function";
 +  };
 +}
-diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 6094771842e4..61783fed750a 100644
---- a/pkgs/top-level/octave-packages.nix
-+++ b/pkgs/top-level/octave-packages.nix
-@@ -121,6 +121,8 @@ makeScope newScope (self:
-       inherit (octave) enableJava;
-     };
- 
-+    interval = callPackage ../development/octave-modules/interval { };
-+
-     level-set = callPackage ../development/octave-modules/level-set { };
- 
-     linear-algebra = callPackage ../development/octave-modules/linear-algebra { };
