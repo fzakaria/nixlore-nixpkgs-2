@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-docker: 2.0.3 -> 2.5.0
-Date: Wed, 06 Jan 2021 23:15:38 +0000
-Message-ID: <108607.c755772983@nixpkgs.nixlore.dev>
-In-Reply-To: <108607@nixpkgs.nixlore.dev>
-References: <108607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsniff: unbreak the build
+Date: Wed, 06 Jan 2021 23:32:43 +0000
+Message-ID: <108591.c755778575@nixpkgs.nixlore.dev>
+In-Reply-To: <108591@nixpkgs.nixlore.dev>
+References: <108591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108607#issuecomment-755772983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108591#issuecomment-755778575
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- nvidia-docker
+Ah, okay, I didn't know that, thanks for the handholding! I just force-pushed a new commit which switches to gcc9.
