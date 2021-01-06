@@ -1,66 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/69] grab-site: Fix package
-Date: Wed, 06 Jan 2021 00:44:48 +0000
-Message-ID: <108536.patch.ffced65ceefb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/69] top-level: cleanups
+Date: Wed, 06 Jan 2021 00:44:49 +0000
+Message-ID: <108536.patch.11aa63cd9527@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/ffced65ceefb1a863db7f870d955ca7936c093d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/11aa63cd952757b6b52c393ca045d0c0c81b5f54
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/grab-site/default.nix | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
-index e69823ab45d6..7ef1f110b696 100644
---- a/pkgs/tools/backup/grab-site/default.nix
-+++ b/pkgs/tools/backup/grab-site/default.nix
-@@ -1,5 +1,4 @@
- { stdenv, python37, fetchFromGitHub }:
--
- let
-   python = python37.override {
-     self = python;
-@@ -8,19 +7,32 @@ let
-     };
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be0c6266c4b9..5156c64a764b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7867,7 +7867,7 @@ in
  
--in with python.pkgs; buildPythonApplication rec {
--  version = "2.1.19";
--  name = "grab-site-${version}";
-+in
-+with python.pkgs; buildPythonApplication rec {
-+  pname = "grab-site";
-+  version = "2.2.0";
+   tikzit = libsForQt5.callPackage ../tools/typesetting/tikzit { };
  
-   src = fetchFromGitHub {
-     rev = version;
-     owner = "ArchiveTeam";
-     repo = "grab-site";
--    sha256 = "1v1hnhv5knzdl0kj3574ccwlh171vcb7faddp095ycdmiiybalk4";
-+    sha256 = "1jxcv9dral6h7vfpfqkp1yif6plj0vspzakymkj8hfl75nh0wpv8";
-   };
+-  tinc_pre = callPackage ../tools/networking/tinc/pre.nix {};
++  tinc_pre = callPackage ../tools/networking/tinc/pre.nix { };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"wpull @ https://github.com/ArchiveTeam/ludios_wpull/tarball/master#egg=wpull-3.0.7"' '"wpull"'
-+  '';
-+
-   propagatedBuildInputs = [
--    click ludios_wpull manhole lmdb autobahn fb-re2 websockets cchardet
-+    click
-+    ludios_wpull
-+    manhole
-+    lmdb
-+    autobahn
-+    fb-re2
-+    websockets
-+    cchardet
-   ];
+   tinycbor = callPackage ../development/libraries/tinycbor { };
  
-   checkPhase = ''
+@@ -7875,13 +7875,13 @@ in
+ 
+   tinyemu = callPackage ../applications/virtualization/tinyemu { };
+ 
+-  tinyfecvpn = callPackage ../tools/networking/tinyfecvpn {};
++  tinyfecvpn = callPackage ../tools/networking/tinyfecvpn { };
+ 
+   tinyobjloader = callPackage ../development/libraries/tinyobjloader { };
+ 
+   tinyprog = callPackage ../development/tools/misc/tinyprog { };
+ 
+-  tinyproxy = callPackage ../tools/networking/tinyproxy {};
++  tinyproxy = callPackage ../tools/networking/tinyproxy { };
+ 
+   tio = callPackage ../tools/misc/tio { };
+ 
