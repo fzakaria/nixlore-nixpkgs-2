@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitjacker: init at 0.0.2
-Date: Wed, 06 Jan 2021 17:00:30 +0000
-Message-ID: <107618.c755427875@nixpkgs.nixlore.dev>
-In-Reply-To: <107618@nixpkgs.nixlore.dev>
-References: <107618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sympy: 1.6.2 -> 1.7.1
+Date: Wed, 06 Jan 2021 17:09:47 +0000
+Message-ID: <107663.c755433414@nixpkgs.nixlore.dev>
+In-Reply-To: <107663@nixpkgs.nixlore.dev>
+References: <107663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107618#issuecomment-755427875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107663#issuecomment-755433414
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> Note that the `singular.pyx` Sage segfault is intermittent
+
+In that case I think it would be best to disable that test. Otherwise users will have to run the whole testsuite locally whenever the test fails on hydra.
+
+That is unrelated to this PR though. Thanks for the reviews @collares and @omasanori!
