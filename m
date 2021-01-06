@@ -1,35 +1,37 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypi-armstubs: fix native compilation on armv7l
-Date: Wed, 06 Jan 2021 10:18:28 +0000
-Message-ID: <108573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypi-armstubs: fix native compilation on armv7l
+Date: Wed, 06 Jan 2021 10:18:29 +0000
+Message-ID: <108573.patch.d6e97555bd02@nixpkgs.nixlore.dev>
+In-Reply-To: <108573@nixpkgs.nixlore.dev>
+References: <108573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108573/commits/d6e97555bd02f48654fb9f47f42645e8505713cc
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The armstubs would not build on armv7l native. See [Makefile](https://github.com/raspberrypi/tools/blob/master/armstubs/Makefile)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@samueldr
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108573
-base-commit: a9a348e8f5367c5d39fbd1963431136c7973c89d
+ pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+index 2f2d0081fffb..58705773b027 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+@@ -27,10 +27,10 @@ stdenv.mkDerivation {
+     "LD8=${stdenv.cc.targetPrefix}ld"
+     "OBJCOPY8=${stdenv.cc.targetPrefix}objcopy"
+     "OBJDUMP8=${stdenv.cc.targetPrefix}objdump"
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-    "LD=${stdenv.cc.targetPrefix}ld"
+-    "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
+-    "OBJDUMP=${stdenv.cc.targetPrefix}objdump"
++    "CC7=${stdenv.cc.targetPrefix}cc"
++    "LD7=${stdenv.cc.targetPrefix}ld"
++    "OBJCOPY7=${stdenv.cc.targetPrefix}objcopy"
++    "OBJDUMP7=${stdenv.cc.targetPrefix}objdump"
+   ]
+   ++ optionals (stdenv.isAarch64) [ "armstub8.bin" "armstub8-gic.bin" ]
+   ++ optionals (stdenv.isAarch32) [ "armstub7.bin" "armstub8-32.bin" "armstub8-32-gic.bin" ]
