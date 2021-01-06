@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 06:57:55 +0000
-Message-ID: <108547.rc552402068@nixpkgs.nixlore.dev>
-In-Reply-To: <108547.patch.890a298409c4@nixpkgs.nixlore.dev>
-References: <108547@nixpkgs.nixlore.dev> <108547.patch.890a298409c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Wed, 06 Jan 2021 06:58:05 +0000
+Message-ID: <108063.rc552402111@nixpkgs.nixlore.dev>
+In-Reply-To: <108063.rc552394211@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev> <108063.rc552394211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r552402068
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r552402111
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -74,25 +82,50 @@ in
+> diff --git a/pkgs/tools/text/mmdoc/default.nix b/pkgs/tools/text/mmdoc/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +        {
-> +          assertion = cfg.enableNvidia -> !config.virtualisation.docker.enableNvidia;
-> +          message = "Option enableNvidia conflicts with docker.enableNvidia";
-> +        }
-> +      ];
-> +    }
-> +    (mkIf cfg.enableNvidia {
-> +      environment.etc."nvidia-container-runtime/config.toml".source =
+> +    mkdir -p "$out/lib/mmdoc"
+> +    install "$src/bin/mmdoc" "$out/bin"
+> +    install "$src/lib/mmdoc/fuse.basic.min.js" "$out/lib/mmdoc"
+> +    install "$src/lib/mmdoc/highlight.pack.js" "$out/lib/mmdoc"
+> +    install "$src/lib/mmdoc/minimal.css" "$out/lib/mmdoc"
+> +    install "$src/lib/mmdoc/mono-blue.css" "$out/lib/mmdoc"
+> +    install "$src/lib/mmdoc/search.js" "$out/lib/mmdoc"
+> +    patchShebangs $out/bin
 
-The docker version of this lives in the nvidia package and the docker module only needs to source it, I think we should to the same here.
+It doesn't work if I don't do that though.
