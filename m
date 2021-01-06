@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python38: fix find_library patch logic
-Date: Wed, 06 Jan 2021 19:29:18 +0000
-Message-ID: <108601.c755562285@nixpkgs.nixlore.dev>
-In-Reply-To: <108601@nixpkgs.nixlore.dev>
-References: <108601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior-tui: init at 0.9.5
+Date: Wed, 06 Jan 2021 19:33:14 +0000
+Message-ID: <108592.rc552921168@nixpkgs.nixlore.dev>
+In-Reply-To: <108592.rc552900049@nixpkgs.nixlore.dev>
+References: <108592@nixpkgs.nixlore.dev> <108592.rc552900049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108601#issuecomment-755562285
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108592#discussion_r552921168
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We won't have a Python 3.8 older than 3.8.7 when the update is done so limiting to below 3.8.7 is not needed.
+> diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "kdheepak";
+> +    repo = "taskwarrior-tui";
+> +    rev = "v${version}";
+> +    sha256 = "1348ypjphm5f46civbrcxbbahwwl2j47z1hg8ndq1cg2bh5wb8kg";
+> +  };
+> +
+> +  # Because there's a test that requires terminal access
+
+`substituteInPlace src/main.rs --replace 'fn test_main' $'#[ignore]\nfn test_main'`
