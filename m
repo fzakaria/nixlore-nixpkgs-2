@@ -1,20 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Trigger restartIfChanged when group membership changes
-Date: Wed, 06 Jan 2021 11:43:27 +0000
-Message-ID: <108580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: Don't apologize
+Date: Wed, 06 Jan 2021 12:19:07 +0000
+Message-ID: <108581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108580
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108581
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suppose I have a directory owned by `root:nginx` I’m serving over HTTP with Nginx. I want to also access this directory from another service, but without making it world-readable, so I make a new group <var>foo</var> and make the nginx user a member of it. When I switch to my new configuration, nginx will not be able to access the directory, because new groups are only picked up when the service is restarted.
 
-But we already have the `restartIfChanged` mechanism, so we could also apply that to group changes of the user the service is running as. It looks like we currently just compare the service files, so it might be quite complicated to implement, but we do have all the required information.
+###### Motivation for this change
 
-I’m not sure how this should interact with `reloadIfChanged`, because a reload isn’t enough to pick up new groups. We’d have to decide whether to restart those services, or just leave them alone without the new groups.
+Warning about future breaking changes is wrong.
+
+ - It suggests that the maintainers don't value backwards compatibility.
+   They do.
+ - It implies that other parts of Nixpkgs won't ever break. They will.
+ - It implies that a well-defined "public" interface exists in Nixpkgs. It doesn't.
+ - If the reasons above didn't apply, it should have been in the manual
+   instead.
+
+Breaking changes will come, especially to the interface. That can be the
+only way we can make progress without breaking the image _contents_.
+
+I don't think dockerTools is any different from most of Nixpkgs in
+these regards.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/108580
+GitHub: https://github.com/NixOS/nixpkgs/pull/108581
+base-commit: f41f0643f851ce2454958802a21bc48fdd463012
