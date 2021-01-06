@@ -1,16 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Wed, 06 Jan 2021 21:57:37 +0000
-Message-ID: <108602.c755738218@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-docker: 2.0.3 -> 2.5.0
+Date: Wed, 06 Jan 2021 21:57:58 +0000
+Message-ID: <108607.rc552981264@nixpkgs.nixlore.dev>
+In-Reply-To: <108607.rc552949215@nixpkgs.nixlore.dev>
+References: <108607@nixpkgs.nixlore.dev> <108607.rc552949215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755738218
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108607#discussion_r552981264
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Disabled a flaky test `test_error_posted_as_event`
-- Disabled stripping, its not useful on the 6600+ python files and takes >2 minutes on my 6C/12T desktop.
+> diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
+> @@ -1,47 +1,63 @@
+> [...]
+> +    src = "${fetchFromGitHub {
+> +      owner = "NVIDIA";
+> +      repo = "nvidia-container-runtime";
+> +      rev = "v${version}";
+> +      sha256 = "095mks0r4079vawi50pk4zb5jk0g6s9idg2s1w55a0d27jkknldr";
+> +    }}/src";
+> +    preBuild = "go mod init main";
+> +    nativeBuildInputs = [ git ];
+
+I changed this to use `buildGoPackage`.
