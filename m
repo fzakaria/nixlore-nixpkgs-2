@@ -1,99 +1,53 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 03:11:04 +0000
-Message-ID: <108547.patch.c9955d06be19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nvidia-docker: install podman config
+Date: Wed, 06 Jan 2021 03:11:05 +0000
+Message-ID: <108547.patch.df43c0f9da1a@nixpkgs.nixlore.dev>
 In-Reply-To: <108547@nixpkgs.nixlore.dev>
 References: <108547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547/commits/c9955d06be19034cb25f58eb7d46d87c345d9dde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547/commits/df43c0f9da1ab1e2cbf55f467f1c47306b6d16ff
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/podman.nix | 57 ++++++++++++++++++-------
- 1 file changed, 41 insertions(+), 16 deletions(-)
+ .../virtualization/nvidia-docker/default.nix        |  3 +++
+ .../virtualization/nvidia-docker/podman-config.toml | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/nvidia-docker/podman-config.toml
 
-diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-index f554aeffb451..02709176ce61 100644
---- a/nixos/modules/virtualisation/podman.nix
-+++ b/nixos/modules/virtualisation/podman.nix
-@@ -1,6 +1,7 @@
- { config, lib, pkgs, utils, ... }:
- let
-   cfg = config.virtualisation.podman;
-+  toml = pkgs.formats.toml { };
- 
-   inherit (lib) mkOption types;
- 
-@@ -53,6 +54,14 @@ in
-       '';
-     };
- 
-+    enableNvidia = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Enable use of NVidia GPUs from within podman containers.
-+      '';
-+    };
+diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
+index 3f75e36ccae6..f46e2341c831 100644
+--- a/pkgs/applications/virtualization/nvidia-docker/default.nix
++++ b/pkgs/applications/virtualization/nvidia-docker/default.nix
+@@ -78,6 +78,9 @@ stdenv.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:/run/opengl-driver-32/lib
+     cp ${./config.toml} $out/etc/config.toml
+     substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc}
 +
-     extraPackages = mkOption {
-       type = with types; listOf package;
-       default = [ ];
-@@ -78,21 +87,37 @@ in
++    cp ${./podman-config.toml} $out/etc/podman-config.toml
++    substituteInPlace $out/etc/podman-config.toml --subst-var-by glibcbin ${lib.getBin glibc}
+   '';
  
-   };
- 
--  config = lib.mkIf cfg.enable {
--
--    environment.systemPackages = [ cfg.package ]
--      ++ lib.optional cfg.dockerCompat dockerCompat;
--
--    environment.etc."cni/net.d/87-podman-bridge.conflist".source = utils.copyFile "${pkgs.podman-unwrapped.src}/cni/87-podman-bridge.conflist";
--
--    # Enable common /etc/containers configuration
--    virtualisation.containers.enable = true;
--
--    assertions = [{
--      assertion = cfg.dockerCompat -> !config.virtualisation.docker.enable;
--      message = "Option dockerCompat conflicts with docker";
--    }];
--
--  };
-+  config = lib.mkIf cfg.enable (lib.mkMerge [
-+    {
-+      environment.systemPackages = [ cfg.package ]
-+        ++ lib.optional cfg.dockerCompat dockerCompat;
+   meta = {
+diff --git a/pkgs/applications/virtualization/nvidia-docker/podman-config.toml b/pkgs/applications/virtualization/nvidia-docker/podman-config.toml
+new file mode 100644
+index 000000000000..eb39699b96b3
+--- /dev/null
++++ b/pkgs/applications/virtualization/nvidia-docker/podman-config.toml
+@@ -0,0 +1,13 @@
++disable-require = true
++#swarm-resource = "DOCKER_RESOURCE_GPU"
 +
-+      environment.etc."cni/net.d/87-podman-bridge.conflist".source = utils.copyFile "${pkgs.podman-unwrapped.src}/cni/87-podman-bridge.conflist";
-+
-+      virtualisation.containers = {
-+        enable = true; # Enable common /etc/containers configuration
-+        containersConf.extraConfig = lib.optionalString cfg.enableNvidia
-+          (builtins.readFile (toml.generate "podman.nvidia.containers.conf" {
-+            engine = {
-+              conmon_env_vars = [ "PATH=${lib.makeBinPath [ pkgs.nvidia-docker ]}" ];
-+              runtimes.nvidia = [ "${pkgs.nvidia-docker}/bin/nvidia-container-runtime" ];
-+            };
-+          }));
-+      };
- 
-+      assertions = [
-+        {
-+          assertion = cfg.dockerCompat -> !config.virtualisation.docker.enable;
-+          message = "Option dockerCompat conflicts with docker";
-+        }
-+        {
-+          assertion = cfg.enableNvidia -> !config.virtualisation.docker.enableNvidia;
-+          message = "Option enableNvidia conflicts with docker.enableNvidia";
-+        }
-+      ];
-+    }
-+    (lib.mkIf cfg.enableNvidia {
-+      environment.etc."nvidia-container-runtime/config.toml".source = "${pkgs.nvidia-docker}/etc/podman-config.toml";
-+    })
-+  ]);
- }
++[nvidia-container-cli]
++#root = "/run/nvidia/driver"
++#path = "/usr/bin/nvidia-container-cli"
++environment = []
++#debug = "/var/log/nvidia-container-runtime-hook.log"
++ldcache = "/tmp/ld.so.cache"
++load-kmods = true
++no-cgroups = true
++#user = "root:video"
++ldconfig = "@@glibcbin@/bin/ldconfig"
