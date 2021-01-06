@@ -1,17 +1,30 @@
-From: "nyanotech" <nyanotech@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.5 -> 1.1.6
-Date: Wed, 06 Jan 2021 19:26:20 +0000
-Message-ID: <106924.r562981904@nixpkgs.nixlore.dev>
-In-Reply-To: <106924@nixpkgs.nixlore.dev>
-References: <106924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.zigpy: 0.26.0 -> 0.28.2, python3Packages.aiosqlite: 0.12.0 -> 0.16.0, python3Packages.zha-quirks: 0.0.47 -> 0.0.48, fix tests
+Date: Wed, 06 Jan 2021 20:33:05 +0000
+Message-ID: <106778.c755650510@nixpkgs.nixlore.dev>
+In-Reply-To: <106778@nixpkgs.nixlore.dev>
+References: <106778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106924#pullrequestreview-562981904
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778#issuecomment-755650510
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Result of `nixpkgs-review pr 106778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 4 packages marked as broken and skipped:
+> 8 packages failed to build:
+> * python37Packages.databases
+> * python37Packages.fastapi
+> * python37Packages.orm
+> * python37Packages.starlette
+> * python38Packages.databases
+> * python38Packages.fastapi
+> * python38Packages.orm
+> * python38Packages.starlette
+> 
+> 24 packages built:
 
-Reviewed-by: nyanotech <nyanotech@users.noreply.github.com>
+The build failures should be fixed in one of my big python PRs.
