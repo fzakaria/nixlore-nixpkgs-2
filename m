@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtype: 2020-09-14 -> 0.3
-Date: Wed, 06 Jan 2021 13:14:48 +0000
-Message-ID: <108515.rc552597043@nixpkgs.nixlore.dev>
-In-Reply-To: <108515.patch.f782b23bbd45@nixpkgs.nixlore.dev>
-References: <108515@nixpkgs.nixlore.dev> <108515.patch.f782b23bbd45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport,teleport.client: 4.2.11 -> 5.1.2
+Date: Wed, 06 Jan 2021 13:16:00 +0000
+Message-ID: <108487.rc552598195@nixpkgs.nixlore.dev>
+In-Reply-To: <108487.patch.64d7dad3fa9c@nixpkgs.nixlore.dev>
+References: <108487@nixpkgs.nixlore.dev> <108487.patch.64d7dad3fa9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108515#discussion_r552597043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108487#discussion_r552598195
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
-> @@ -10,18 +11,18 @@
+> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+> @@ -19,26 +19,23 @@ buildGoPackage rec {
 > [...]
-> -    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
-> -    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
-> +    rev = "v${version}";
-> +    hash = "sha256-8q2PxI3ItR4tsP/KOiSlqnuK4ZSe7OdekheolEFVmys=";
->    };
+> +  buildTargets = [ "full" ];
+>    dontStrip = true;
 >  
-> -  nativeBuildInputs = [ meson ninja pkg-config wayland ];
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland git ];
+> -  meta = {
+> +  postInstall = ''
+> +    mkdir -p $client/bin
+> +    cp $out/bin/tsh $client/bin
+> +    strip $client/bin/tsh
 
-Why is it requiring git? We do not have any git directory in the source.
+```suggestion
+```
