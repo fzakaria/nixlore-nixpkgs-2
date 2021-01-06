@@ -1,27 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 10:56:37 +0000
-Message-ID: <108547.rc552506290@nixpkgs.nixlore.dev>
-In-Reply-To: <108547.rc552402068@nixpkgs.nixlore.dev>
-References: <108547@nixpkgs.nixlore.dev> <108547.rc552402068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python38Packages.cffi: fix tests
+Date: Wed, 06 Jan 2021 10:57:44 +0000
+Message-ID: <108531.c755232487@nixpkgs.nixlore.dev>
+In-Reply-To: <108531@nixpkgs.nixlore.dev>
+References: <108531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r552506290
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108531#issuecomment-755232487
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -74,25 +82,50 @@ in
-> [...]
-> +        {
-> +          assertion = cfg.enableNvidia -> !config.virtualisation.docker.enableNvidia;
-> +          message = "Option enableNvidia conflicts with docker.enableNvidia";
-> +        }
-> +      ];
-> +    }
-> +    (mkIf cfg.enableNvidia {
-> +      environment.etc."nvidia-container-runtime/config.toml".source =
+> Without this python2Packages.cffi and therefore nixops are both broken.
 
-Reusing the `@@glibcbin@` `substituteInPlace` should be fine.
+https://github.com/NixOS/nixpkgs/pull/108569
