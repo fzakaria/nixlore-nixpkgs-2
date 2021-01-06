@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: 0.9.2 -> 0.9.3
-Date: Wed, 06 Jan 2021 21:52:42 +0000
-Message-ID: <108463.rc552979092@nixpkgs.nixlore.dev>
-In-Reply-To: <108463.rc551885039@nixpkgs.nixlore.dev>
-References: <108463@nixpkgs.nixlore.dev> <108463.rc551885039@nixpkgs.nixlore.dev>
+Subject: Re: xen fails to build on unstable
+Date: Wed, 06 Jan 2021 21:57:58 +0000
+Message-ID: <108479.c755738388@nixpkgs.nixlore.dev>
+In-Reply-To: <108479@nixpkgs.nixlore.dev>
+References: <108479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#discussion_r552979092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-755738388
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
-> @@ -23,7 +30,6 @@ mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "A database modeling tool for PostgreSQL";
-> -    longDescription = ''pgModeler (PostgreSQL Database Modeler) is an open source database modeling tool designed for PostgreSQL.'';
-
-On a second look it is almost the same. keep it.
+@andersk  I found this patch https://lists.ipxe.org/pipermail/ipxe-devel/2020-May/007047.html
