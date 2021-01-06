@@ -1,26 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spamassassin: 3.4.3 -> 3.4.4
-Date: Wed, 06 Jan 2021 10:17:08 +0000
-Message-ID: <108559.r562514582@nixpkgs.nixlore.dev>
-In-Reply-To: <108559@nixpkgs.nixlore.dev>
-References: <108559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raspberrypi-armstubs: fix native compilation on armv7l
+Date: Wed, 06 Jan 2021 10:18:28 +0000
+Message-ID: <108573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108559#pullrequestreview-562514582
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108573
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. I couldn't test it as I've no setup using it and we are lacking a nixos test.
+###### Motivation for this change
 
-I'd appreciate if we could add references to the two CVEs fixed in the release:
+The armstubs would not build on armv7l native. See [Makefile](https://github.com/raspberrypi/tools/blob/master/armstubs/Makefile)
 
-```
-2020-01-28: Apache SpamAssassin 3.4.4 has been released! Apache SpamAssassin 3.4.4 is primarily a security release. In this release, there are bug fixes for two CVEs:
+###### Things done
 
-CVE-2020-1931 for Nefarious rule configuration (.cf) files can be configured to run system commands with warnings.
-CVE-2020-1930 for Nefarious rule configuration (.cf) files can be configured to run system commands with sa-compile.`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(might be worth backporting to 20.09 as well)
+@samueldr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108573
+base-commit: a9a348e8f5367c5d39fbd1963431136c7973c89d
