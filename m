@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastlane: 2.148.1 -> 2.171.0
-Date: Wed, 06 Jan 2021 12:39:32 +0000
-Message-ID: <108561.c755276588@nixpkgs.nixlore.dev>
-In-Reply-To: <108561@nixpkgs.nixlore.dev>
-References: <108561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubberband: 1.8.2 -> 1.9.0.
+Date: Wed, 06 Jan 2021 12:41:42 +0000
+Message-ID: <108576.rc552570001@nixpkgs.nixlore.dev>
+In-Reply-To: <108576.patch.5e726b8506d9@nixpkgs.nixlore.dev>
+References: <108576@nixpkgs.nixlore.dev> <108576.patch.5e726b8506d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108561#issuecomment-755276588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108576#discussion_r552570001
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/rubberband/default.nix b/pkgs/development/libraries/rubberband/default.nix
+> @@ -3,25 +3,16 @@
+> [...]
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [ libsamplerate libsndfile fftw vamp-plugin-sdk ladspaH ];
+>  
+> -  # https://github.com/breakfastquay/rubberband/issues/17
+> -  # In master, but there hasn't been an official release
+> -  patches = [
+> -    (fetchpatch {
 
-Result of `nixpkgs-review pr 108561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- fastlane
+Please remove fetchpatch from inputs.
