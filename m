@@ -1,80 +1,68 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/68] octave.pkgs.vibes: init at 0.2.0
-Date: Wed, 06 Jan 2021 07:57:21 +0000
-Message-ID: <108562.patch.2c9224cd8f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/68] octave.pkgs.video: init at 2.0.0
+Date: Wed, 06 Jan 2021 07:57:22 +0000
+Message-ID: <108562.patch.97ac699883f5@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/2c9224cd8f4a227936589508833ab4f5b0398151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/97ac699883f575385b086cf10c2584d92854b64a
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/vibes/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  6 +++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/octave-modules/vibes/default.nix
+ .../octave-modules/video/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/video/default.nix
 
-diff --git a/pkgs/development/octave-modules/vibes/default.nix b/pkgs/development/octave-modules/vibes/default.nix
+diff --git a/pkgs/development/octave-modules/video/default.nix b/pkgs/development/octave-modules/video/default.nix
 new file mode 100644
-index 000000000000..f60a5d7339a0
+index 000000000000..8467da98be99
 --- /dev/null
-+++ b/pkgs/development/octave-modules/vibes/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/octave-modules/video/default.nix
+@@ -0,0 +1,31 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, vibes
++, pkg-config
++, ffmpeg
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "vibes";
-+  version = "0.2.0";
++  pname = "video";
++  version = "2.0.0";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1zn86rcsjkqg67hphz5inxc5xkgr18sby8za68zhppc2z7pd91ng";
++    sha256 = "0s6j3c4dh5nsbh84s7vnd2ajcayy1gn07b4fcyrcynch3wl28mrv";
 +  };
 +
-+  buildInputs = [
-+    vibes
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  propagatedBuildInputs = [
++    ffmpeg
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/vibes/index.html";
-+    license = with licenses; [ gpl3Plus mit ];
++    homepage = "https://octave.sourceforge.io/video/index.html";
++    license = with licenses; [ gpl3Plus bsd3 ];
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Easily display results (boxes, pavings) from interval methods";
-+    longDescription = ''
-+      The VIBes API allows one to easily display results (boxes, pavings) from
-+      interval methods. VIBes consists in two parts: (1) the VIBes application
-+      that features viewing, annotating and exporting figures, and (2) the
-+      VIBes API that enables your program to communicate with the viewer in order
-+      to draw figures. This package integrates the VIBes API into Octave. The
-+      VIBes application is required for operation and must be installed
-+      seperately. Data types from third-party interval arithmetic libraries for
-+      Octave are also supported.
-+    '';
-+    # Marked this way until KarlJoad gets around to packaging the vibes program.
-+    # https://github.com/ENSTABretagneRobotics/VIBES
-+    broken = true;
++    description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index d6ffd7b37463..27db2aa5d2c8 100644
+index 27db2aa5d2c8..f8fc6151c828 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -203,4 +203,10 @@ makeScope newScope (self:
+@@ -209,4 +209,6 @@ makeScope newScope (self:
+       # https://github.com/ENSTABretagneRobotics/VIBES
+     };
  
-     tsa = callPackage ../development/octave-modules/tsa { };
- 
-+    vibes = callPackage ../development/octave-modules/vibes {
-+      vibes = null;
-+      # TODO: Need to package vibes:
-+      # https://github.com/ENSTABretagneRobotics/VIBES
-+    };
++    video = callPackage ../development/octave-modules/video { };
 +
    })
