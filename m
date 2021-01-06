@@ -1,65 +1,64 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/68] octave.pkgs.generate_html: init at 0.3.2
-Date: Wed, 06 Jan 2021 07:56:44 +0000
-Message-ID: <108562.patch.099a55dc0a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/68] octave.pkgs.geometry: init at 4.0.0
+Date: Wed, 06 Jan 2021 07:56:45 +0000
+Message-ID: <108562.patch.33cc927ed786@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/099a55dc0a3bccea9fb006a6e60ea06c87695887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/33cc927ed786c7d4213f31320399c86033ed19d5
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/generate_html/default.nix  | 27 +++++++++++++++++++
+ .../octave-modules/geometry/default.nix       | 26 +++++++++++++++++++
  pkgs/top-level/octave-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/octave-modules/generate_html/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/geometry/default.nix
 
-diff --git a/pkgs/development/octave-modules/generate_html/default.nix b/pkgs/development/octave-modules/generate_html/default.nix
+diff --git a/pkgs/development/octave-modules/geometry/default.nix b/pkgs/development/octave-modules/geometry/default.nix
 new file mode 100644
-index 000000000000..83f3a65bedc2
+index 000000000000..b4bf57262fae
 --- /dev/null
-+++ b/pkgs/development/octave-modules/generate_html/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/octave-modules/geometry/default.nix
+@@ -0,0 +1,26 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
++, matgeom
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "generate_html";
-+  version = "0.3.2";
++  pname = "geometry";
++  version = "4.0.0";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1ai4h7jf9fqi7w565iprzylsh94pg4rhyf51hfj9kfdgdpb1abfs";
++    sha256 = "1zmd97xir62fr5v57xifh2cvna5fg67h9yb7bp2vm3ll04y41lhs";
 +  };
 +
++  requiredOctavePackages = [
++    matgeom
++  ];
++
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/generate_html/index.html";
-+    license = licenses.gpl3Plus;
++    homepage = "https://octave.sourceforge.io/geometry/index.html";
++    license = with licenses; [ gpl3Plus boost ];
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Provides functions for generating HTML pages that contain the help texts for a set of functions";
-+    longDescription = ''
-+      This package provides functions for generating HTML pages that contain
-+      the help texts for a set of functions. The package is designed to be as
-+      general as possible, but also contains convenience functions for generating
-+      a set of pages for entire packages.
-+    '';
++    description = "Library for extending MatGeom functionality";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 6c7b263789bb..af9dd4ab8491 100644
+index af9dd4ab8491..ba6e1550b414 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -103,6 +103,8 @@ makeScope newScope (self:
-       nettle = pkgs.nettle;
-     };
+@@ -105,6 +105,8 @@ makeScope newScope (self:
  
-+    generate_html = callPackage ../development/octave-modules/generate_html { };
+     generate_html = callPackage ../development/octave-modules/generate_html { };
+ 
++    geometry = callPackage ../development/octave-modules/geometry { };
 +
      io = callPackage ../development/octave-modules/io {
        inherit (octave) enableJava;
