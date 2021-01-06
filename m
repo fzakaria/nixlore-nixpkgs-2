@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Tue, 05 Jan 2021 23:39:55 +0000
-Message-ID: <92708.rc552263466@nixpkgs.nixlore.dev>
-In-Reply-To: <92708.rc551939885@nixpkgs.nixlore.dev>
-References: <92708@nixpkgs.nixlore.dev> <92708.rc551939885@nixpkgs.nixlore.dev>
+Subject: Re: firefox: Mozilla Location Service Key is missing
+Date: Wed, 06 Jan 2021 05:02:55 +0000
+Message-ID: <92825.c755079840@nixpkgs.nixlore.dev>
+In-Reply-To: <92825@nixpkgs.nixlore.dev>
+References: <92825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#discussion_r552263466
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92825#issuecomment-755079840
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freeimage/unbundle.diff b/pkgs/development/libraries/freeimage/unbundle.diff
-> @@ -0,0 +1,611 @@
-> [...]
-> + include fipMakefile.srcs
-> + 
-> + # General configuration variables:
-> +-DESTDIR ?= /
-> +-INCDIR ?= $(DESTDIR)/usr/include
-> +-INSTALLDIR ?= $(DESTDIR)/usr/lib
-> ++INCDIR ?= $(out)/include
-> ++INSTALLDIR ?= $(out)/lib
-
-@L-as Yes, I saw that too. IIRC it also overrides `=` (but not `:=`).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
