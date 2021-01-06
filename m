@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
-Date: Wed, 06 Jan 2021 20:42:55 +0000
-Message-ID: <108402.rc552951780@nixpkgs.nixlore.dev>
-In-Reply-To: <108402.rc552934151@nixpkgs.nixlore.dev>
-References: <108402@nixpkgs.nixlore.dev> <108402.rc552934151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/69] pythonPackages.google*: Cleanups, updates, fix dependencies
+Date: Wed, 06 Jan 2021 20:56:09 +0000
+Message-ID: <108536.c755682745@nixpkgs.nixlore.dev>
+In-Reply-To: <108536@nixpkgs.nixlore.dev>
+References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552951780
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536#issuecomment-755682745
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/appgate-sdp.nix b/nixos/modules/programs/appgate-sdp.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf config.programs.appgate-sdp.enable {
-> +    boot.kernelModules = [ "tun" ];
-> +    environment.systemPackages = [ pkgs.appgate-sdp ];
-> +    services.dbus.packages = [ pkgs.appgate-sdp ];
-> +    systemd.packages = [ pkgs.appgate-sdp ];
-
-Ah ok. This module looks great!
+Going to merge this soon if there are no build failures for currently building packages so that the PR does not totally get out of hand.
