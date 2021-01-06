@@ -1,80 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3Packages.pyarlo: init at 0.2.4
-Date: Wed, 06 Jan 2021 18:46:06 +0000
-Message-ID: <108602.patch.afae42d2547b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3Packages.voluptuous: 0.12.0 -> 0.12.1
+Date: Wed, 06 Jan 2021 18:46:07 +0000
+Message-ID: <108602.patch.625c8560219c@nixpkgs.nixlore.dev>
 In-Reply-To: <108602@nixpkgs.nixlore.dev>
 References: <108602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602/commits/afae42d2547b354a6045aa9bae51a0e08de25121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602/commits/625c8560219c38e2226f65939ead41a5b1880333
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyarlo/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyarlo/default.nix
+ pkgs/development/python-modules/voluptuous/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyarlo/default.nix b/pkgs/development/python-modules/pyarlo/default.nix
-new file mode 100644
-index 000000000000..76fe9bc0a108
---- /dev/null
-+++ b/pkgs/development/python-modules/pyarlo/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, pytestCheckHook
-+, requests
-+, requests-mock
-+, sseclient-py
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyarlo";
-+  version = "0.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "tchellomello";
-+    repo = "python-arlo";
-+    rev = version;
-+    sha256 = "0pp7y2llk4xnf6zh57j5xas0gw5zqm42qaqssd8p4qa3g5rds8k3";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    sseclient-py
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    mock
-+    requests-mock
-+  ];
-+
-+  pythonImportsCheck = [ "pyarlo" ];
-+
-+  meta = with lib; {
-+    description = "Python library to work with Netgear Arlo cameras";
-+    homepage = "https://github.com/tchellomello/python-arlo";
-+    license = with licenses; [ lgpl3Plus ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 469f027270f1..70b2cbdf0e1a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5024,6 +5024,8 @@ in {
+diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
+index 4d5b5d48fda5..7c5c99a0bec4 100644
+--- a/pkgs/development/python-modules/voluptuous/default.nix
++++ b/pkgs/development/python-modules/voluptuous/default.nix
+@@ -2,11 +2,11 @@
  
-   pyannotate = callPackage ../development/python-modules/pyannotate { };
+ buildPythonPackage rec {
+   pname = "voluptuous";
+-  version = "0.12.0";
++  version = "0.12.1";
  
-+  pyarlo = callPackage ../development/python-modules/pyarlo { };
-+
-   pyarrow = callPackage ../development/python-modules/pyarrow { inherit (pkgs) arrow-cpp cmake pkgconfig; };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1p5j3fgbpqj31fajkaisdrz10ah9667sijz4kp3m0sbgw6ag4kis";
++    sha256 = "0js4avmhmmys78z376xk1w9305hq5nad8zqrnksgmpc1j90p4db6";
+   };
  
-   pyasn1 = callPackage ../development/python-modules/pyasn1 { };
+   checkInputs = [ nose ];
