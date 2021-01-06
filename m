@@ -1,28 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohomekit: init at 0.2.60
-Date: Wed, 06 Jan 2021 18:59:13 +0000
-Message-ID: <108505.rc552904671@nixpkgs.nixlore.dev>
-In-Reply-To: <108505.patch.08bda74d2a5a@nixpkgs.nixlore.dev>
-References: <108505@nixpkgs.nixlore.dev> <108505.patch.08bda74d2a5a@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio-dlna: build failure: needs python >=3.6
+Date: Wed, 06 Jan 2021 19:14:56 +0000
+Message-ID: <108394.c755542716@nixpkgs.nixlore.dev>
+In-Reply-To: <108394@nixpkgs.nixlore.dev>
+References: <108394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108505#discussion_r552904671
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394#issuecomment-755542716
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-> @@ -0,0 +1,48 @@
-> +{ lib
-> +, buildPythonPackage
-> +, cryptography
-> +, fetchFromGitHub
-> +, poetry
-> +, pytest-aiohttp
-> +, pytestCheckHook
-
-```suggestion
-, pytestCheckHook
-, pythonAtLeast
-```
+archlinux for example is using that python3 branch: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pulseaudio-dlna
