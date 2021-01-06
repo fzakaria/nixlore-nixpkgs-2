@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimlsp: init at 0.2.6
-Date: Wed, 06 Jan 2021 12:52:41 +0000
-Message-ID: <108557.c755282295@nixpkgs.nixlore.dev>
-In-Reply-To: <108557@nixpkgs.nixlore.dev>
-References: <108557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.asyncwhois: 0.2.0 -> 0.2.2
+Date: Wed, 06 Jan 2021 12:52:49 +0000
+Message-ID: <108558.merged.1609937569@nixpkgs.nixlore.dev>
+In-Reply-To: <108558@nixpkgs.nixlore.dev>
+References: <108558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108557#issuecomment-755282295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108558
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108557` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- nimlsp
+Merged into master as fb1ec77bfeb1fd159dbf360372322cbbc9eab154.
