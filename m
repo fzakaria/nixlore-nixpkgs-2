@@ -1,40 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python3Packages.zigpy-zigate: 0.7.3 -> 0.7.4
-Date: Wed, 06 Jan 2021 18:46:01 +0000
-Message-ID: <108602.patch.a2e75b86f048@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python3Packages.h11: 0.9.0 -> 0.12.0
+Date: Wed, 06 Jan 2021 18:46:02 +0000
+Message-ID: <108602.patch.122e741b0cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <108602@nixpkgs.nixlore.dev>
 References: <108602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602/commits/a2e75b86f0489c36d223d511d3f1ac18cd3bd33e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602/commits/122e741b0cc9448d6f5b4feeaa32f7391cc3132a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-zigate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/h11/default.nix            | 25 +++++++------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
-index 018017c89a4c..5ebb17dd498b 100644
---- a/pkgs/development/python-modules/zigpy-zigate/default.nix
-+++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/h11/default.nix b/pkgs/development/python-modules/h11/default.nix
+index 28461311021f..f3d37dacfa3c 100644
+--- a/pkgs/development/python-modules/h11/default.nix
++++ b/pkgs/development/python-modules/h11/default.nix
+@@ -1,33 +1,26 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, fetchpatch }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-   pname = "zigpy-zigate";
--  version = "0.7.3";
-+  version = "0.7.4";
-   # https://github.com/Martiusweb/asynctest/issues/152
-   # broken by upstream python bug with asynctest and
-   # is used exclusively by home-assistant with python 3.8
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy-zigate";
-     rev = version;
--    sha256 = "068v8n8yimmpnwqcdz5m9g35z1x0dir478cbc1s1nyhw1xn50vg1";
-+    sha256 = "0xl8qgljvmypi602f52m89iv9pcrzsdal3jw619vrcavp40rc04d";
+   pname = "h11";
+-  version = "0.9.0";
++  version = "0.12.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1qfad70h59hya21vrzz8dqyyaiqhac0anl2dx3s3k80gpskvrm1k";
++    sha256 = "0hk0nll6qazsambp3kl8cxxsbl4gv5y9252qadyk0jky0sv2q8j7";
    };
  
-   propagatedBuildInputs = [
+-  patches = [
+-    # pytest5 compatability
+-    (fetchpatch {
+-      url = "https://github.com/python-hyper/h11/commit/241e220493a511a5f5a5d472cb88d72661a92ab1.patch";
+-      sha256 = "1s3ipf9s41m1lksws3xv3j133q7jnjdqvmgk4sfnm8q7li2dww39";
+-    })
+-  ];
+-
+-  checkInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    py.test
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
+     description = "Pure-Python, bring-your-own-I/O implementation of HTTP/1.1";
++    homepage = "https://github.com/python-hyper/h11";
+     license = licenses.mit;
+   };
+ }
