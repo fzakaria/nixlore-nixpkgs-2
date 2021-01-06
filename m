@@ -1,19 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: 0.3 -> 0.3.1
-Date: Wed, 06 Jan 2021 14:04:52 +0000
-Message-ID: <108508.c755316861@nixpkgs.nixlore.dev>
-In-Reply-To: <108508@nixpkgs.nixlore.dev>
-References: <108508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.pillow: Add libxcb support, convert to generic; pythonPackages.pillow-simd: Init at 7.0.0.post3
+Date: Wed, 06 Jan 2021 14:26:18 +0000
+Message-ID: <108098.c755328789@nixpkgs.nixlore.dev>
+In-Reply-To: <108098@nixpkgs.nixlore.dev>
+References: <108098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108508#issuecomment-755316861
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108098#issuecomment-755328789
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Well, there is already @r-ryantm bot for this, wouldn't they possible conflict thinking ?
-> 
-> Well this one I would only put in my nix-update ci. it won't update other packages but nix-update.
+@Mic92 I was referring to this manual rebase https://github.com/NixOS/nixpkgs/pull/108098#event-4174211571
 
-Huh, makes sense.
+> automated via github actions.
+
+Judging by the timeline here and the workflow definition, I don't see a reason why it wouldn't suffer from the same problem, though I'll give it the benefit of the doubt until I see it happen again. The spam issue didn't occur with all rebases after all.
