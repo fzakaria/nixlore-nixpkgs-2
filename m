@@ -1,79 +1,103 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/69] pythonPackages.google_cloud_tasks: 2.0.0 -> 2.1.0
-Date: Wed, 06 Jan 2021 00:45:18 +0000
-Message-ID: <108536.patch.f262a964295a@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/69] pythonPackages:google_cloud_storage: 1.33.0 -> 1.35.0
+Date: Wed, 06 Jan 2021 00:45:19 +0000
+Message-ID: <108536.patch.f92290880731@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/f262a964295a8a60b45e394857b4f80bc74a642c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/f922908807318122ddb3e7263cd725cdccb98bda
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_tasks/default.nix            | 35 ++++++++++++-------
- 1 file changed, 23 insertions(+), 12 deletions(-)
+ .../google_cloud_storage/default.nix          | 48 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_tasks/default.nix b/pkgs/development/python-modules/google_cloud_tasks/default.nix
-index ca252b2c5edb..28aa98c94915 100644
---- a/pkgs/development/python-modules/google_cloud_tasks/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_tasks/default.nix
-@@ -1,33 +1,44 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, enum34
--, grpc_google_iam_v1
- , google_api_core
--, pytest
-+, grpc_google_iam_v1
-+, libcst
- , mock
-+, proto-plus
+diff --git a/pkgs/development/python-modules/google_cloud_storage/default.nix b/pkgs/development/python-modules/google_cloud_storage/default.nix
+index a1b572db11e5..6bb734c98762 100644
+--- a/pkgs/development/python-modules/google_cloud_storage/default.nix
++++ b/pkgs/development/python-modules/google_cloud_storage/default.nix
+@@ -1,48 +1,64 @@
+-{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pythonOlder
+-, google_api_core, google_auth, google-cloud-iam, google_cloud_core
+-, google_cloud_kms, google_cloud_testutils, google_resumable_media, mock
+-, requests }:
++{ lib
++, buildPythonPackage
++, fetchPypi
 +, pytestCheckHook
-+, pytest-asyncio
- }:
++, google_auth
++, google_cloud_iam
++, google_cloud_core
++, google_cloud_kms
++, google_cloud_testutils
++, google_resumable_media
++, mock
++}:
  
  buildPythonPackage rec {
-   pname = "google-cloud-tasks";
--  version = "2.0.0";
-+  version = "2.1.0";
+   pname = "google-cloud-storage";
+-  version = "1.33.0";
++  version = "1.35.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a9dd004057fc441eee8c18bb2dc3bb20ba7b85f353d66894c61e42aeb8764e76";
-+    sha256 = "1jsf7y88lvln9r08pmx673ibmgw397qmir5drrcfvlmgqvszp7qx";
+-    sha256 = "900ba027bdee6b97f21cd22d1db3d1a6233ede5de2db4754db860438bdad72d2";
++    sha256 = "17kal75wmyjpva7g04cb9yg7qbyrgwfn575z4gqijd4gz2r0sp2m";
    };
  
--  checkInputs = [ pytest mock ];
--  propagatedBuildInputs = [ enum34 grpc_google_iam_v1 google_api_core ];
-+  propagatedBuildInputs = [ google_api_core grpc_google_iam_v1 libcst proto-plus ];
+-  disabled = pythonOlder "3.5";
+-
+   propagatedBuildInputs = [
+-    google_api_core
+     google_auth
+     google_cloud_core
+     google_resumable_media
+-    requests
+   ];
 +
-+  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
-+
+   checkInputs = [
+-    google-cloud-iam
++    google_cloud_iam
+     google_cloud_kms
+     google_cloud_testutils
+     mock
+     pytestCheckHook
+   ];
+ 
+-  # disable tests which require credentials
+-  disabledTests = [ "create" "get" "post" "test_build_api_url" ];
++  # disable tests which require credentials and network access
 +  disabledTests = [
-+    # requires credentials
-+    "test_list_queues"
++    "create"
++    "download"
++    "get"
++    "post"
++    "test_build_api_url"
++  ];
++
++  pytestFlagsArray = [
++    "--ignore=tests/unit/test_bucket.py"
++    "--ignore=tests/system/test_system.py"
 +  ];
  
--  checkPhase = ''
--    pytest tests/unit
--  '';
-+  pythonImportsCheck = [
-+    "google.cloud.tasks"
-+    "google.cloud.tasks_v2"
-+    "google.cloud.tasks_v2beta2"
-+    "google.cloud.tasks_v2beta3"
-+  ];
+   # prevent google directory from shadowing google imports
+-  # remove tests which require credentials
+   preCheck = ''
+     rm -r google
+-    rm tests/system/test_system.py tests/unit/test_client.py
+   '';
  
-   meta = with stdenv.lib; {
-     description = "Cloud Tasks API API client library";
--    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    homepage = "https://github.com/googleapis/python-tasks";
++  pythonImportsCheck = [ "google.cloud.storage" ];
++
+   meta = with lib; {
+     description = "Google Cloud Storage API client library";
+     homepage = "https://github.com/googleapis/python-storage";
      license = licenses.asl20;
--    maintainers = [ maintainers.costrouc ];
+-    maintainers = with maintainers; [ costrouc ];
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
