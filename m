@@ -1,20 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.24 -> 1.0.0-alpha.31
-Date: Wed, 06 Jan 2021 19:22:44 +0000
-Message-ID: <108506.rc552916098@nixpkgs.nixlore.dev>
-In-Reply-To: <108506.rc552600066@nixpkgs.nixlore.dev>
-References: <108506@nixpkgs.nixlore.dev> <108506.rc552600066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiosqlite: 0.12.0 -> 0.16.0
+Date: Wed, 06 Jan 2021 19:29:51 +0000
+Message-ID: <108308.c755563125@nixpkgs.nixlore.dev>
+In-Reply-To: <108308@nixpkgs.nixlore.dev>
+References: <108308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108506#discussion_r552916098
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108308#issuecomment-755563125
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-> @@ -1,26 +1,28 @@
->  { stdenv
-> +, darwin
-
-The alternative from greping nixpkgs seems to be to import `pkgs` and substitute `darwin` for `pkgs.darwin`.
+Closing this PR as #108602 also contains the update to 0.16.0.
