@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.6.0 -> 1.6.1
-Date: Wed, 06 Jan 2021 02:38:56 +0000
-Message-ID: <108535.c755038845@nixpkgs.nixlore.dev>
-In-Reply-To: <108535@nixpkgs.nixlore.dev>
-References: <108535@nixpkgs.nixlore.dev>
+Subject: Re: Improve assertion messages in pipewire
+Date: Wed, 06 Jan 2021 02:40:11 +0000
+Message-ID: <108528.c755039242@nixpkgs.nixlore.dev>
+In-Reply-To: <108528@nixpkgs.nixlore.dev>
+References: <108528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108535#issuecomment-755038845
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108528#issuecomment-755039242
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing in favor of existing PR
+@worldofpeace I wasn't sure if someone else was already taking care of this, but it's a simple fix, so I submitted a PR for it.
