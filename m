@@ -1,27 +1,19 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Wed, 06 Jan 2021 06:58:50 +0000
-Message-ID: <108063.rc552402334@nixpkgs.nixlore.dev>
-In-Reply-To: <108063.rc552394084@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev> <108063.rc552394084@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2021 07:01:44 +0000
+Message-ID: <108063.c755124169@nixpkgs.nixlore.dev>
+In-Reply-To: <108063@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r552402334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-755124169
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mmdoc/default.nix b/pkgs/tools/text/mmdoc/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    mkdir -p "$out/bin"
-> +    mkdir -p "$out/lib/mmdoc"
-> +    install "$src/bin/mmdoc" "$out/bin"
-> +    install "$src/lib/mmdoc/fuse.basic.min.js" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/highlight.pack.js" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/minimal.css" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/mono-blue.css" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/search.js" "$out/lib/mmdoc"
+> As this would be a critical part of nixpkgs/NixOS it might make sense to move it over to the nix-community or NixOS org later.
 
-I should probably move this to some Makefile in the project once I learn how.
+Sounds fine. I extracted it when I realized it might be generally useful for other projects. I'm experimenting with using it for my personal website. 
+
+It may make sense to vendor it into nixpkgs like we do with highlight.js so people can build the manual offline more reliably. I'm assuming that's why we vendor it that way.
