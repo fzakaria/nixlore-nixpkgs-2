@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonobuoy: 0.19.0 -> 0.20.0
-Date: Tue, 05 Jan 2021 20:38:27 +0000
-Message-ID: <106928.c754885162@nixpkgs.nixlore.dev>
-In-Reply-To: <106928@nixpkgs.nixlore.dev>
-References: <106928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.5 -> 1.1.6
+Date: Wed, 06 Jan 2021 19:26:20 +0000
+Message-ID: <106924.r562981904@nixpkgs.nixlore.dev>
+In-Reply-To: <106924@nixpkgs.nixlore.dev>
+References: <106924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106928#issuecomment-754885162
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106924#pullrequestreview-562981904
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Reviewed-by: nyanotech <nyanotech@users.noreply.github.com>
