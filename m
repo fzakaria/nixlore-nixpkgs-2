@@ -1,72 +1,80 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/68] octave.pkgs.arduino: init at 0.6.0
-Date: Wed, 06 Jan 2021 07:56:24 +0000
-Message-ID: <108562.patch.88f20f352a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/68] octave.pkgs.audio: init at 2.0.2
+Date: Wed, 06 Jan 2021 07:56:25 +0000
+Message-ID: <108562.patch.035879d9a59d@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/88f20f352a0e95edc61089438df41842a60c9955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/035879d9a59d13ff331888aa85309416a351fc7e
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+http://www.music.mcgill.ca/~gary/rtmidi/index.html#compiling contains
+instructions for Mac OSX. The dependencies for Mac are: CoreMIDI,
+CoreAudio, CoreFoundation
 ---
- .../octave-modules/arduino/default.nix        | 33 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  2 --
- 2 files changed, 33 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/octave-modules/arduino/default.nix
+ .../octave-modules/audio/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  4 +--
+ 2 files changed, 37 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/audio/default.nix
 
-diff --git a/pkgs/development/octave-modules/arduino/default.nix b/pkgs/development/octave-modules/arduino/default.nix
+diff --git a/pkgs/development/octave-modules/audio/default.nix b/pkgs/development/octave-modules/audio/default.nix
 new file mode 100644
-index 000000000000..f6536108e6cc
+index 000000000000..4fafefd6f75d
 --- /dev/null
-+++ b/pkgs/development/octave-modules/arduino/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/octave-modules/audio/default.nix
+@@ -0,0 +1,36 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, instrument-control
-+, arduino
++, jack2
++, alsaLib
++, rtmidi
++, pkg-config
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "arduino";
-+  version = "0.6.0";
++  pname = "audio";
++  version = "2.0.2";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "0fnfk206n31s7diijaylmqhxnr88z6l3l3vsxq4z8gcp9ylm9nkj";
++    sha256 = "18lyvwmdy4b9pcv5sm7g17n3is32q23daw8fcsalkf4rj6cc6qdk";
 +  };
 +
-+  requiredOctavePackages = [
-+    instrument-control
++  nativeBuildInputs = [
++    pkg-config
 +  ];
 +
-+  # Might be able to use pkgs.arduino-core
 +  propagatedBuildInputs = [
-+    arduino
++    jack2
++    alsaLib
++    rtmidi
 +  ];
 +
 +  meta = with lib; {
-+    name = "Octave Arduino Toolkit";
-+    homepage = "https://octave.sourceforge.io/arduino/index.html";
++    homepage = "https://octave.sourceforge.io/audio/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Basic Octave implementation of the matlab arduino extension, allowing communication to a programmed arduino board to control its hardware";
++    description = "Audio and MIDI Toolbox for GNU Octave";
++    platforms = platforms.linux; # Because of run-time dependency on jack2 and alsaLib
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 05d8637b0277..0790e6cc0b5a 100644
+index 0790e6cc0b5a..d289877b487e 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -55,8 +55,6 @@ makeScope newScope (self:
- 
-     arduino = callPackage ../development/octave-modules/arduino {
+@@ -57,9 +57,7 @@ makeScope newScope (self:
        inherit (pkgs) arduino;
--      # Full arduino right now. Might be able to use pkgs.arduino-core
--      # Needs arduinoIDE as a runtime dependency.
      };
  
-     audio = callPackage ../development/octave-modules/audio {
+-    audio = callPackage ../development/octave-modules/audio {
+-      rtmidi = pkgs.rtmidi;
+-    };
++    audio = callPackage ../development/octave-modules/audio { };
+ 
+     bim = callPackage ../development/octave-modules/bim { };
+ 
