@@ -1,17 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskwarrior-tui: init at 0.9.5
-Date: Wed, 06 Jan 2021 18:50:56 +0000
-Message-ID: <108592.c755509807@nixpkgs.nixlore.dev>
-In-Reply-To: <108592@nixpkgs.nixlore.dev>
-References: <108592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
+Date: Wed, 06 Jan 2021 18:53:30 +0000
+Message-ID: <108602.c755513546@nixpkgs.nixlore.dev>
+In-Reply-To: <108602@nixpkgs.nixlore.dev>
+References: <108602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108592#issuecomment-755509807
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755513546
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR was brought to you by someone who has no push rights to nixos/nixpkgs, and thus you can trust that this PR did not delete anything in nixos/nixpkgs when it was created.
+I've prepared these updates during the home-assistant beta release cycle and therefore missed a few independent library updates, like:
 
-I think this was unnecessary.
+- <s>#106778</s>
+- <s>#108308</s>
+
+This also supersedes
+- <s>#104006 (I'll pick up the darwin test fixes)</s>
