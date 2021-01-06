@@ -1,68 +1,80 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/68] octave.pkgs.video: init at 2.0.0
-Date: Wed, 06 Jan 2021 07:57:22 +0000
-Message-ID: <108562.patch.97ac699883f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/68] octave.pkgs.vrml: init at 1.0.13
+Date: Wed, 06 Jan 2021 07:57:23 +0000
+Message-ID: <108562.patch.487f5ba20d27@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/97ac699883f575385b086cf10c2584d92854b64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/487f5ba20d275a10fe707605916dc3e1bd410201
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/video/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/octave-modules/video/default.nix
+ .../octave-modules/vrml/default.nix           | 41 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  4 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/vrml/default.nix
 
-diff --git a/pkgs/development/octave-modules/video/default.nix b/pkgs/development/octave-modules/video/default.nix
+diff --git a/pkgs/development/octave-modules/vrml/default.nix b/pkgs/development/octave-modules/vrml/default.nix
 new file mode 100644
-index 000000000000..8467da98be99
+index 000000000000..e46e621b80d9
 --- /dev/null
-+++ b/pkgs/development/octave-modules/video/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/octave-modules/vrml/default.nix
+@@ -0,0 +1,41 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, pkg-config
-+, ffmpeg
++# Octave dependencies
++, linear-algebra
++, miscellaneous
++, struct
++, statistics
++# Runtime dependencies
++, freewrl
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "video";
-+  version = "2.0.0";
++  pname = "vrml";
++  version = "1.0.13";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "0s6j3c4dh5nsbh84s7vnd2ajcayy1gn07b4fcyrcynch3wl28mrv";
++    sha256 = "1mx93k150agd27mbzvds13v9z0x36j68hwpdvlvjmcl2fga5fly4";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
++  propagatedBuildInputs = [
++    freewrl
 +  ];
 +
-+  propagatedBuildInputs = [
-+    ffmpeg
++  requiredOctavePackages = [
++    linear-algebra
++    miscellaneous
++    struct
++    statistics
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/video/index.html";
-+    license = with licenses; [ gpl3Plus bsd3 ];
++    homepage = "https://octave.sourceforge.io/vrml/index.html";
++    license = with licenses; [ gpl3Plus fdl12Plus ];
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
++    description = "3D graphics using VRML";
++    # Marked this way until KarlJoad gets freewrl as a runtime dependency.
++    broken = true;
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 27db2aa5d2c8..f8fc6151c828 100644
+index f8fc6151c828..253f081318c5 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -209,4 +209,6 @@ makeScope newScope (self:
-       # https://github.com/ENSTABretagneRobotics/VIBES
-     };
+@@ -211,4 +211,8 @@ makeScope newScope (self:
  
-+    video = callPackage ../development/octave-modules/video { };
+     video = callPackage ../development/octave-modules/video { };
+ 
++    vrml = callPackage ../development/octave-modules/vrml {
++      freewrl = null;
++    };
 +
    })
