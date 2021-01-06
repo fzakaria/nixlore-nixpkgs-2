@@ -1,35 +1,55 @@
-From: "ctem" <ctem@users.noreply.github.com>
+From: "Ctem" <c@ctem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/chrony: add support for Network Time Security (NTS) authentication
-Date: Wed, 06 Jan 2021 11:34:44 +0000
-Message-ID: <108578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/chrony: add option to enable NTS authentication
+Date: Wed, 06 Jan 2021 11:34:45 +0000
+Message-ID: <108578.patch.9550d865e9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <108578@nixpkgs.nixlore.dev>
+References: <108578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108578/commits/9550d865e9ecf2d3e0767231a68548865da34f87
 X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-NTS authentication support was the headline enhancement of the chrony-4.0 release. This PR adds the `enableNTS` option to enable use of this support.
-
-To make this module a bit more convenient to use, this PR also adds the following options: `serverOption`, `directory`, and `package`. Defaults remain unchanged.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108578
-base-commit: f41f0643f851ce2454958802a21bc48fdd463012
+ nixos/modules/services/networking/ntp/chrony.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index e6fa48daf46c..5842761ba7e2 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -10,7 +10,7 @@ let
+   keyFile = "${stateDir}/chrony.keys";
+ 
+   configFile = pkgs.writeText "chrony.conf" ''
+-    ${concatMapStringsSep "\n" (server: "server " + server + " iburst") cfg.servers}
++    ${concatMapStringsSep "\n" (server: "server " + server + " iburst" + optionalString (cfg.enableNTS) " nts") cfg.servers}
+ 
+     ${optionalString
+       (cfg.initstepslew.enabled && (cfg.servers != []))
+@@ -19,6 +19,7 @@ let
+ 
+     driftfile ${driftFile}
+     keyfile ${keyFile}
++    ${optionalString (cfg.enableNTS) "ntsdumpdir ${stateDir}"}
+ 
+     ${optionalString (!config.time.hardwareClockInLocalTime) "rtconutc"}
+ 
+@@ -46,6 +47,15 @@ in
+         '';
+       };
+ 
++      enableNTS = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to enable Network Time Security authentication.
++          Make sure it is supported by your selected NTP server(s).
++        '';
++      };
++
+       initstepslew = mkOption {
+         default = {
+           enabled = true;
