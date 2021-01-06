@@ -1,65 +1,34 @@
-From: "Karl Hallsby" <karl@hallsby.com>
+From: "mkuettel" <mkuettel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/68] octave.pkgs.zeromq: init at 1.5.2
-Date: Wed, 06 Jan 2021 07:57:25 +0000
-Message-ID: <108562.patch.64bacd1be6e9@nixpkgs.nixlore.dev>
-In-Reply-To: <108562@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plantuml: 1.2020.19 -> 1.2020.26
+Date: Wed, 06 Jan 2021 08:10:21 +0000
+Message-ID: <108563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/64bacd1be6e9d0ac4b027287e8a06319b6da4879
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108563
+X-GitHub-Login: mkuettel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../octave-modules/zeromq/default.nix         | 26 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/octave-modules/zeromq/default.nix
+Plantuml complains that it's too old when a diagram is generated to PNG an
+error occurs.
 
-diff --git a/pkgs/development/octave-modules/zeromq/default.nix b/pkgs/development/octave-modules/zeromq/default.nix
-new file mode 100644
-index 000000000000..7a8f7f6d16a1
---- /dev/null
-+++ b/pkgs/development/octave-modules/zeromq/default.nix
-@@ -0,0 +1,26 @@
-+{ buildOctavePackage
-+, lib
-+, fetchurl
-+, zeromq
-+}:
-+
-+buildOctavePackage rec {
-+  pname = "zeromq";
-+  version = "1.5.2";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "18h1039ri7dr37jv20cvj5vhw7b57frrda0hhbvlgixinbqmn9j7";
-+  };
-+
-+  propagatedBuildInputs = [
-+    zeromq
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/zeromq/index.html";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ KarlJoad ];
-+    description = "ZeroMQ bindings for GNU Octave";
-+  };
-+}
-diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 895b7bd75e52..6278a7042e1b 100644
---- a/pkgs/top-level/octave-packages.nix
-+++ b/pkgs/top-level/octave-packages.nix
-@@ -217,4 +217,8 @@ makeScope newScope (self:
- 
-     windows = callPackage ../development/octave-modules/windows { };
- 
-+    zeromq = callPackage ../development/octave-modules/zeromq {
-+      inherit (pkgs) zeromq;
-+    };
-+
-   })
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108563
+base-commit: 9e2880e5fa0cda607ad670cde12dc93735d2f97a
