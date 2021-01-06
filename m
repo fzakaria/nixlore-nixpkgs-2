@@ -1,26 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pillow: Add libxcb support, convert to generic; pythonPackages.pillow-simd: Init at 7.0.0.post3
-Date: Wed, 06 Jan 2021 09:33:58 +0000
-Message-ID: <108098.rc552463927@nixpkgs.nixlore.dev>
-In-Reply-To: <108098.rc552459523@nixpkgs.nixlore.dev>
-References: <108098@nixpkgs.nixlore.dev> <108098.rc552459523@nixpkgs.nixlore.dev>
+Subject: Re: soundmodem
+Date: Wed, 06 Jan 2021 09:36:29 +0000
+Message-ID: <108545.c755191617@nixpkgs.nixlore.dev>
+In-Reply-To: <108545@nixpkgs.nixlore.dev>
+References: <108545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108098#discussion_r552463927
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108545#issuecomment-755191617
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4688,9 +4688,14 @@ in {
->    else
->      callPackage ../development/python-modules/pillow {
->        inherit (pkgs) freetype libjpeg zlib libtiff libwebp tcl lcms2 tk;
-> -      inherit (pkgs.xorg) libX11;
-> +      inherit (pkgs.xorg) libX11 libxcb;
->      };
->  
-> +  pillow-simd = callPackage ../development/python-modules/pillow-simd {
-
-They might be propagated into the same PYTHONPATH and one would shadow the other. I think we also have build time checks to detect this. However we have something similar for tensorflow afaik.
+~~Ok, looks like I've managed to fix that but there's more errors popping up. I'm sorry, but I don't have time and the knowledge to fix a package that also has issues on the [ArchLinux AUR](https://aur.archlinux.org/packages/soundmodem) according to the last comment there from 2015. 
+If you have the time and knowledge of C++, please fix it and I'll be happy to continue with the package. I won't close the issue for now, but I won't continue working on it until these issues are fixed.~~
+Found a 0.20 version by looking at the PKGBUILD and it seems to build now. The binary runs but complains about a missing config file, so this will still need a module.
