@@ -1,15 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.5.0 -> 0.5.1
-Date: Wed, 06 Jan 2021 02:17:32 +0000
-Message-ID: <108509.merged.1609899452@nixpkgs.nixlore.dev>
-In-Reply-To: <108509@nixpkgs.nixlore.dev>
-References: <108509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/69] pythonPackages.google*: Cleanups, updates, fix dependencies
+Date: Wed, 06 Jan 2021 02:34:20 +0000
+Message-ID: <108536.rc552330928@nixpkgs.nixlore.dev>
+In-Reply-To: <108536.patch.ac391fdc0bad@nixpkgs.nixlore.dev>
+References: <108536@nixpkgs.nixlore.dev> <108536.patch.ac391fdc0bad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108509
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536#discussion_r552330928
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ab47ec9067b5f9fccda506fc8641484c3d8e73.
+> diff --git a/pkgs/development/python-modules/google_cloud_dns/default.nix b/pkgs/development/python-modules/google_cloud_dns/default.nix
+> @@ -13,21 +13,29 @@ buildPythonPackage rec {
+> [...]
+> +
+>    meta = with stdenv.lib; {
+>      description = "Google Cloud DNS API client library";
+> -    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+> +    homepage = "https://github.com/googleapis/python-dns";
+>      license = licenses.asl20;
+> -    maintainers = [ maintainers.costrouc ];
+> +    maintainers = with SuperSandro2000; [ SuperSandro2000 ];
+
+```suggestion
+    maintainers = with maintainers; [ SuperSandro2000 ];
+```
