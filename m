@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfpm: 1.10.2 -> 2.2.2
-Date: Wed, 06 Jan 2021 20:31:17 +0000
-Message-ID: <108552.c755648023@nixpkgs.nixlore.dev>
-In-Reply-To: <108552@nixpkgs.nixlore.dev>
-References: <108552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
+Date: Wed, 06 Jan 2021 20:32:16 +0000
+Message-ID: <108547.c755649422@nixpkgs.nixlore.dev>
+In-Reply-To: <108547@nixpkgs.nixlore.dev>
+References: <108547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108552#issuecomment-755648023
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#issuecomment-755649422
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> I am using `nixpkgs-fmt` actually, I suppose the default config is aggressive/unstable?
 
-Result of `nixpkgs-review pr 108552` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- nfpm
+It is. Especially nixpkgs is not aligned with it. Maybe this change in future.
