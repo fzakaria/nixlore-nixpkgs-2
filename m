@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyppeteer: 0.2.2 -> 0.2.4
-Date: Wed, 06 Jan 2021 12:55:11 +0000
-Message-ID: <108556.merged.1609937711@nixpkgs.nixlore.dev>
-In-Reply-To: <108556@nixpkgs.nixlore.dev>
-References: <108556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundmodem: init at 0.20
+Date: Wed, 06 Jan 2021 13:10:01 +0000
+Message-ID: <108570.c755290134@nixpkgs.nixlore.dev>
+In-Reply-To: <108570@nixpkgs.nixlore.dev>
+References: <108570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108570#issuecomment-755290134
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73af642ababbb005a165018c2fe4733a8f7576eb.
+Thanks for the input. I've changed the two occurrences. 
+Do you mind explaining what the difference is, please? It builds with both so they must be basically the same, no?
