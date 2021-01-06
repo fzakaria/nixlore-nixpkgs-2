@@ -1,80 +1,53 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/68] octave.pkgs.audio: init at 2.0.2
-Date: Wed, 06 Jan 2021 07:56:25 +0000
-Message-ID: <108562.patch.035879d9a59d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/68] octave.pkgs.bim: init at 1.1.5
+Date: Wed, 06 Jan 2021 07:56:26 +0000
+Message-ID: <108562.patch.3cf6bd0e7011@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/035879d9a59d13ff331888aa85309416a351fc7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/3cf6bd0e7011fafa0068be9e30f350298521f367
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.music.mcgill.ca/~gary/rtmidi/index.html#compiling contains
-instructions for Mac OSX. The dependencies for Mac are: CoreMIDI,
-CoreAudio, CoreFoundation
 ---
- .../octave-modules/audio/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  4 +--
- 2 files changed, 37 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/octave-modules/audio/default.nix
+ .../octave-modules/bim/default.nix            | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/bim/default.nix
 
-diff --git a/pkgs/development/octave-modules/audio/default.nix b/pkgs/development/octave-modules/audio/default.nix
+diff --git a/pkgs/development/octave-modules/bim/default.nix b/pkgs/development/octave-modules/bim/default.nix
 new file mode 100644
-index 000000000000..4fafefd6f75d
+index 000000000000..5dc8ca88710d
 --- /dev/null
-+++ b/pkgs/development/octave-modules/audio/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/octave-modules/bim/default.nix
+@@ -0,0 +1,28 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, jack2
-+, alsaLib
-+, rtmidi
-+, pkg-config
++, fpl
++, msh
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "audio";
-+  version = "2.0.2";
++  pname = "bim";
++  version = "1.1.5";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "18lyvwmdy4b9pcv5sm7g17n3is32q23daw8fcsalkf4rj6cc6qdk";
++    sha256 = "0y70w8mj80c5yns1j7nwngwwrxp1pa87kyz2n2yvmc3zdigcd6g8";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  propagatedBuildInputs = [
-+    jack2
-+    alsaLib
-+    rtmidi
++  requiredOctavePackages = [
++    fpl
++    msh
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/audio/index.html";
-+    license = licenses.gpl3Plus;
++    homepage = "https://octave.sourceforge.io/bim/index.html";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Audio and MIDI Toolbox for GNU Octave";
-+    platforms = platforms.linux; # Because of run-time dependency on jack2 and alsaLib
++    description = "Package for solving Diffusion Advection Reaction (DAR) Partial Differential Equations";
 +  };
 +}
-diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 0790e6cc0b5a..d289877b487e 100644
---- a/pkgs/top-level/octave-packages.nix
-+++ b/pkgs/top-level/octave-packages.nix
-@@ -57,9 +57,7 @@ makeScope newScope (self:
-       inherit (pkgs) arduino;
-     };
- 
--    audio = callPackage ../development/octave-modules/audio {
--      rtmidi = pkgs.rtmidi;
--    };
-+    audio = callPackage ../development/octave-modules/audio { };
- 
-     bim = callPackage ../development/octave-modules/bim { };
- 
