@@ -1,74 +1,66 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/69] pythonPackages.lmdb: Fix build
-Date: Wed, 06 Jan 2021 00:44:47 +0000
-Message-ID: <108536.patch.65eccfad5d32@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/69] grab-site: Fix package
+Date: Wed, 06 Jan 2021 00:44:48 +0000
+Message-ID: <108536.patch.ffced65ceefb@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/65eccfad5d32328d12cf8b42d02560905a8c9bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/ffced65ceefb1a863db7f870d955ca7936c093d5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lmdb/default.nix | 16 ++++++++++------
- pkgs/top-level/python-packages.nix               |  4 +++-
- 2 files changed, 13 insertions(+), 7 deletions(-)
+ pkgs/tools/backup/grab-site/default.nix | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
-index 76cd2acd7435..3dc2fec4b744 100644
---- a/pkgs/development/python-modules/lmdb/default.nix
-+++ b/pkgs/development/python-modules/lmdb/default.nix
-@@ -1,8 +1,10 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, pytest
-+, pytestCheckHook
- , cffi
-+, lmdb
-+, ludios_wpull
- }:
- 
- buildPythonPackage rec {
-@@ -14,10 +16,13 @@ buildPythonPackage rec {
-     sha256 = "4136ffdf0aad61da86d1402808029d002a771b2a9ccc9b39c6bcafa7847c21b6";
-   };
- 
--  checkInputs = [ pytest cffi ];
--  checkPhase = ''
--    py.test
--  '';
-+  buildInputs = [ lmdb ];
-+
-+  propogatedBuildInputs = [ ludios_wpull ];
-+
-+  checkInputs = [ cffi pytestCheckHook ];
-+
-+  LMDB_FORCE_SYSTEM=1;
- 
-   meta = with stdenv.lib; {
-     description = "Universal Python binding for the LMDB 'Lightning' Database";
-@@ -25,5 +30,4 @@ buildPythonPackage rec {
-     license = licenses.openldap;
-     maintainers = with maintainers; [ copumpkin ivan ];
-   };
+diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
+index e69823ab45d6..7ef1f110b696 100644
+--- a/pkgs/tools/backup/grab-site/default.nix
++++ b/pkgs/tools/backup/grab-site/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv, python37, fetchFromGitHub }:
 -
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d79240a46aaf..71fc72bbd5a9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3634,7 +3634,9 @@ in {
-     llvm = pkgs.llvm_9;
-   }; # llvmlite always requires a specific version of llvm.
+ let
+   python = python37.override {
+     self = python;
+@@ -8,19 +7,32 @@ let
+     };
+   };
  
--  lmdb = callPackage ../development/python-modules/lmdb { };
-+  lmdb = callPackage ../development/python-modules/lmdb {
-+    inherit (pkgs) lmdb;
-+  };
+-in with python.pkgs; buildPythonApplication rec {
+-  version = "2.1.19";
+-  name = "grab-site-${version}";
++in
++with python.pkgs; buildPythonApplication rec {
++  pname = "grab-site";
++  version = "2.2.0";
  
-   lml = callPackage ../development/python-modules/lml { };
+   src = fetchFromGitHub {
+     rev = version;
+     owner = "ArchiveTeam";
+     repo = "grab-site";
+-    sha256 = "1v1hnhv5knzdl0kj3574ccwlh171vcb7faddp095ycdmiiybalk4";
++    sha256 = "1jxcv9dral6h7vfpfqkp1yif6plj0vspzakymkj8hfl75nh0wpv8";
+   };
  
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"wpull @ https://github.com/ArchiveTeam/ludios_wpull/tarball/master#egg=wpull-3.0.7"' '"wpull"'
++  '';
++
+   propagatedBuildInputs = [
+-    click ludios_wpull manhole lmdb autobahn fb-re2 websockets cchardet
++    click
++    ludios_wpull
++    manhole
++    lmdb
++    autobahn
++    fb-re2
++    websockets
++    cchardet
+   ];
+ 
+   checkPhase = ''
