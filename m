@@ -1,63 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.xlib: 0.28 -> 0.29
-Date: Wed, 06 Jan 2021 22:35:44 +0000
-Message-ID: <108619.c755759354@nixpkgs.nixlore.dev>
-In-Reply-To: <108619@nixpkgs.nixlore.dev>
-References: <108619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/chrony: add support for Network Time Security (NTS) authentication
+Date: Wed, 06 Jan 2021 22:36:43 +0000
+Message-ID: <108578.rc552999441@nixpkgs.nixlore.dev>
+In-Reply-To: <108578.rc552955414@nixpkgs.nixlore.dev>
+References: <108578@nixpkgs.nixlore.dev> <108578.rc552955414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108619#issuecomment-755759354
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108578#discussion_r552999441
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+> @@ -39,13 +41,45 @@ in
+>          '';
+>        };
+>  
+> +      package = mkOption {
 
-  1 package failed to build:
+Thank you for your reviews!
 
-- python39Packages.powerline
+@aanderse Because chrony-4.0 is currently only available on unstable, having a `package` option offers a quick way to get it on a system that otherwise follows a stable channel (without having to wait for a backport, etc.). It’s certainly a workaround but might be appreciated by those interested in securing their time server connections ASAP:wink:
 
-  41 packages built:
-
-- autokey
-- autotiling
-- caffeine-ng
-- dockbarx
-- flashfocus
-- gnome3.accerciser
-- i3-balance-workspace
-- i3-resurrect
-- i3-wk-switch
-- i3altlayout
-- jellyfin-mpv-shim
-- neap
-- plover.dev
-- plover.stable
-- powerline (python38Packages.powerline)
-- python37Packages.ewmh
-- python37Packages.i3ipc
-- python37Packages.powerline
-- python37Packages.py3status
-- python37Packages.pynput
-- python37Packages.pystray
-- python37Packages.ueberzug
-- python37Packages.xlib
-- python38Packages.ewmh
-- python38Packages.i3ipc
-- python38Packages.py3status
-- python38Packages.pynput
-- python38Packages.pystray
-- ueberzug (python38Packages.ueberzug)
-- python38Packages.xlib
-- python39Packages.ewmh
-- python39Packages.i3ipc
-- python39Packages.py3status
-- python39Packages.pystray
-- python39Packages.ueberzug
-- python39Packages.xlib
-- raiseorlaunch
-- remarkable-mouse
-- safeeyes
-- sway-contrib.inactive-windows-transparency
-- xfce.xfce4-dockbarx-plugin
+Edit: Then again, if overlays are the recommended standard for this level of granularity moving forward, perhaps adding a `package` option is undesirable...
