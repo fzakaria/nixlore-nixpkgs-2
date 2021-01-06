@@ -1,66 +1,59 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/68] octave.pkgs.mapping: init at 1.4.1
-Date: Wed, 06 Jan 2021 07:56:54 +0000
-Message-ID: <108562.patch.c45836b1bb33@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/68] octave.pkgs.matgeom: init at 1.2.2
+Date: Wed, 06 Jan 2021 07:56:55 +0000
+Message-ID: <108562.patch.a6314f43965e@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/c45836b1bb3346c814cb4d9804bca48305a8a332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/a6314f43965e63b6e9590bc6fddaf1aeffb8b5e9
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/mapping/default.nix        | 28 +++++++++++++++++++
+ .../octave-modules/matgeom/default.nix        | 21 +++++++++++++++++++
  pkgs/top-level/octave-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/octave-modules/mapping/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/matgeom/default.nix
 
-diff --git a/pkgs/development/octave-modules/mapping/default.nix b/pkgs/development/octave-modules/mapping/default.nix
+diff --git a/pkgs/development/octave-modules/matgeom/default.nix b/pkgs/development/octave-modules/matgeom/default.nix
 new file mode 100644
-index 000000000000..26cea27a7253
+index 000000000000..b8607cf5dff9
 --- /dev/null
-+++ b/pkgs/development/octave-modules/mapping/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/octave-modules/matgeom/default.nix
+@@ -0,0 +1,21 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, io # >= 2.2.7
-+, geometry # >= 4.0.0
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "mapping";
-+  version = "1.4.1";
++  pname = "matgeom";
++  version = "1.2.2";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "0wj0q1rkrqs4qgpjh4vn9kcpdh94pzr6v4jc1vcrjwkp87yjv8c0";
++    sha256 = "05xfmlh1k3mhq8yag7gr8q1ysl1s43vm46fr1i3gcg9b1kkwi8by";
 +  };
 +
-+  requiredOctavePackages = [
-+    io
-+    geometry
-+  ];
-+
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/mapping/index.html";
-+    license = licenses.gpl3Plus;
++    homepage = "https://octave.sourceforge.io/matgeom/index.html";
++    license = with licenses; [ bsd2 gpl3Plus ];
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Simple mapping and GIS .shp .dxf and raster file functions";
++    description = "Geometry toolbox for 2D/3D geometric computing";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index a021f4f1a44d..8c1bbb76ee32 100644
+index 8c1bbb76ee32..119fe9420230 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -134,6 +134,8 @@ makeScope newScope (self:
-       inherit (pkgs) fftwFloat fftwLongDouble;
-     };
+@@ -136,6 +136,8 @@ makeScope newScope (self:
  
-+    mapping = callPackage ../development/octave-modules/mapping { };
+     mapping = callPackage ../development/octave-modules/mapping { };
+ 
++    matgeom = callPackage ../development/octave-modules/matgeom { };
 +
      signal = callPackage ../development/octave-modules/signal { };
  
