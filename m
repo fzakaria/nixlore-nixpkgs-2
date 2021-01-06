@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python38Packages.cffi: fix tests
-Date: Wed, 06 Jan 2021 10:57:44 +0000
-Message-ID: <108531.c755232487@nixpkgs.nixlore.dev>
-In-Reply-To: <108531@nixpkgs.nixlore.dev>
-References: <108531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmake/setup-hook.sh: Don't skip build-RPATH
+Date: Wed, 06 Jan 2021 11:01:29 +0000
+Message-ID: <108496.r562575341@nixpkgs.nixlore.dev>
+In-Reply-To: <108496@nixpkgs.nixlore.dev>
+References: <108496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108531#issuecomment-755232487
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496#pullrequestreview-562575341
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Without this python2Packages.cffi and therefore nixops are both broken.
+Changes requested.
 
-https://github.com/NixOS/nixpkgs/pull/108569
+This needs to go through staging.
