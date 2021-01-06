@@ -1,17 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python38Packages.cffi: fix tests
-Date: Wed, 06 Jan 2021 12:57:07 +0000
-Message-ID: <108531.r562688060@nixpkgs.nixlore.dev>
-In-Reply-To: <108531@nixpkgs.nixlore.dev>
-References: <108531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtype: 2020-09-14 -> 0.3
+Date: Wed, 06 Jan 2021 13:14:48 +0000
+Message-ID: <108515.rc552597043@nixpkgs.nixlore.dev>
+In-Reply-To: <108515.patch.f782b23bbd45@nixpkgs.nixlore.dev>
+References: <108515@nixpkgs.nixlore.dev> <108515.patch.f782b23bbd45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108531#pullrequestreview-562688060
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108515#discussion_r552597043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
+> @@ -10,18 +11,18 @@
+> [...]
+> -    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
+> -    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
+> +    rev = "v${version}";
+> +    hash = "sha256-8q2PxI3ItR4tsP/KOiSlqnuK4ZSe7OdekheolEFVmys=";
+>    };
+>  
+> -  nativeBuildInputs = [ meson ninja pkg-config wayland ];
+> +  nativeBuildInputs = [ meson ninja pkg-config wayland git ];
 
-python38Packages.cffi tests became broken on staging when #108430 (commited to staging) met with e1ed9b3b0851b95d3e82fb1085a121531c32a42a (commited to staging-next) in 2f7fa4bb8887cc90f72a2b9173b603c9af9d62ea. The right fix is to restore the patch for 3.8.6 and remove when updating to 3.8.7.
+Why is it requiring git? We do not have any git directory in the source.
