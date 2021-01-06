@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.zigpy: 0.26.0 -> 0.28.2, python3Packages.aiosqlite: 0.12.0 -> 0.16.0, python3Packages.zha-quirks: 0.0.47 -> 0.0.48, fix tests
-Date: Wed, 06 Jan 2021 20:43:47 +0000
-Message-ID: <106778.closed.1609965827@nixpkgs.nixlore.dev>
-In-Reply-To: <106778@nixpkgs.nixlore.dev>
-References: <106778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-when-merged: init at 1.2.0
+Date: Wed, 06 Jan 2021 22:30:35 +0000
+Message-ID: <107012.rc552997220@nixpkgs.nixlore.dev>
+In-Reply-To: <107012.rc544353184@nixpkgs.nixlore.dev>
+References: <107012@nixpkgs.nixlore.dev> <107012.rc544353184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106778
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107012#discussion_r552997220
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-when-merged/default.nix b/pkgs/applications/version-management/git-and-tools/git-when-merged/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "git-when-merged";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mhagger";
+> +    repo = pname;
+> +    rev = version;
+
+>Is it because it uses the same /nix/store to build the PR several times?
+
+yes, that is what probably happened. Ofborg used the same runner for the build, hence reusing the cached output
