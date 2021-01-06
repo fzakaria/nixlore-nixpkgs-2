@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskwarrior-tui: init at 0.9.5
-Date: Wed, 06 Jan 2021 20:17:11 +0000
-Message-ID: <108592.rc552941382@nixpkgs.nixlore.dev>
-In-Reply-To: <108592.rc552900049@nixpkgs.nixlore.dev>
-References: <108592@nixpkgs.nixlore.dev> <108592.rc552900049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.slither-analyzer: 0.6.14 -> 0.7.0
+Date: Wed, 06 Jan 2021 20:17:42 +0000
+Message-ID: <108610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108592#discussion_r552941382
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108610
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "kdheepak";
-> +    repo = "taskwarrior-tui";
-> +    rev = "v${version}";
-> +    sha256 = "1348ypjphm5f46civbrcxbbahwwl2j47z1hg8ndq1cg2bh5wb8kg";
-> +  };
-> +
-> +  # Because there's a test that requires terminal access
+###### Motivation for this change
+Bump of `slither-analyzer` version. This required bumping `crytic-compile` and patching it due to old version in `setup.py`. Added a way to opt-out from wrapping `solc` since often another/specific version of `solc` is needed. Also, the current `solc` fails to build on macOS which makes `slither-analyzer` fail as well.
 
-I think it is fine here to disable tests.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108610
+base-commit: 5c7a370a208d93d458193fc05ed84ced0ba7f387
