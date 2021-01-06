@@ -1,76 +1,70 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/68] octave.pkgs.strings: init at 1.2.0
-Date: Wed, 06 Jan 2021 07:57:18 +0000
-Message-ID: <108562.patch.49d3aacfee83@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/68] octave.pkgs.tisean: init at 0.2.3
+Date: Wed, 06 Jan 2021 07:57:19 +0000
+Message-ID: <108562.patch.609223ec63f1@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/49d3aacfee83ea51b772ab9a8f3a97e7accbee5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/609223ec63f1b07f3b1bd0561dad4b7b8e1b55fa
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/strings/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/octave-modules/strings/default.nix
+ .../octave-modules/tisean/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/tisean/default.nix
 
-diff --git a/pkgs/development/octave-modules/strings/default.nix b/pkgs/development/octave-modules/strings/default.nix
+diff --git a/pkgs/development/octave-modules/tisean/default.nix b/pkgs/development/octave-modules/tisean/default.nix
 new file mode 100644
-index 000000000000..7b556272f5da
+index 000000000000..b21ef0a5f56a
 --- /dev/null
-+++ b/pkgs/development/octave-modules/strings/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/octave-modules/tisean/default.nix
+@@ -0,0 +1,33 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, pcre
++# Octave dependencies
++, signal # >= 1.3.0
++# Build dependencies
++, gfortran
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "strings";
-+  version = "1.2.0";
++  pname = "tisean";
++  version = "0.2.3";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1b0ravfvq3bxd0w3axjfsx13mmmkifmqz6pfdgyf2s8vkqnp1qng";
++    sha256 = "0nc2d9h91glxzmpizxdrc2dablw4bqhqhzs37a394c36myk4xjdv";
 +  };
 +
-+  buildInputs = [
-+    pcre
++  nativeBuildInputs = [
++    gfortran
 +  ];
 +
-+  # The gripes library no longer exists.
-+  # https://build.opensuse.org/package/view_file/openSUSE:Backports:SLE-15-SP3/octave-forge-strings/octave-forge-strings.spec
-+  # toascii is a deprecated function. Has been fixed in recent commits, but has
-+  # not been released yet.
-+  # https://sourceforge.net/p/octave/strings/ci/2db1dbb75557eef94605cb4ac682783ab78ac8d8/
-+  patchPhase = ''
-+    sed -i -s -e 's/gripes.h/errwarn.h/' -e 's/gripe_/err_/g' src/*.cc
-+    sed -i s/toascii/double/g inst/*.m
-+  '';
++  requiredOctavePackages = [
++    signal
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/strings/index.html";
++    homepage = "https://octave.sourceforge.io/tisean/index.html";
 +    license = licenses.gpl3Plus;
-+    # Claims to have a freebsd license, but I found none.
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Additional functions for manipulation and analysis of strings";
++    description = "Port of TISEAN 3.0.1";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index d346a7d1e757..dd7f1879871e 100644
+index dd7f1879871e..ad81a48e6808 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -191,6 +191,8 @@ makeScope newScope (self:
+@@ -199,4 +199,6 @@ makeScope newScope (self:
+       inherit (octave) python;
+     };
  
-     statistics = callPackage ../development/octave-modules/statistics { };
- 
-+    strings = callPackage ../development/octave-modules/strings { };
++    tisean = callPackage ../development/octave-modules/tisean { };
 +
-     struct = callPackage ../development/octave-modules/struct { };
- 
-     symbolic = callPackage ../development/octave-modules/symbolic {
+   })
