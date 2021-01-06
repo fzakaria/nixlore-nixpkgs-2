@@ -1,98 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pymodbus: init at 2.4.0
-Date: Wed, 06 Jan 2021 21:02:02 +0000
-Message-ID: <108613.patch.a75ba0dbbe94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Wed, 06 Jan 2021 21:02:03 +0000
+Message-ID: <108613.patch.58c606a204aa@nixpkgs.nixlore.dev>
 In-Reply-To: <108613@nixpkgs.nixlore.dev>
 References: <108613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108613/commits/a75ba0dbbe9455043418e59dffed20551118f722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108613/commits/58c606a204aacb105018ef425d7416de97ee2d2a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymodbus/default.nix       | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymodbus/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-new file mode 100644
-index 000000000000..76f2e9a9338b
---- /dev/null
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, asynctest
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, pyserial
-+, pyserial-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+, redis
-+, sqlalchemy
-+, tornado
-+, twisted
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymodbus";
-+  version = "2.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "riptideio";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0x0dv02shcc2yxxm9kvcbhip111sna74dvcfssxdzzy967vnq76v";
-+  };
-+
-+  # Twisted asynchronous version is not supported due to a missing dependency
-+  propagatedBuildInputs = [
-+    pyserial
-+    pyserial-asyncio
-+    tornado
-+  ];
-+
-+  checkInputs = [
-+    asynctest
-+    mock
-+    pyserial-asyncio
-+    pytestCheckHook
-+    redis
-+    sqlalchemy
-+    tornado
-+    twisted
-+  ];
-+
-+  pythonImportsCheck = [ "pymodbus" ];
-+
-+  meta = with lib; {
-+    description = "Python implementation of the Modbus protocol";
-+    longDescription = ''
-+      Pymodbus is a full Modbus protocol implementation using twisted,
-+      torndo or asyncio for its asynchronous communications core. It can
-+      also be used without any third party dependencies if a more
-+      lightweight project is needed.
-+    '';
-+    homepage = "https://github.com/riptideio/pymodbus";
-+    license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad775f0712b3..4fa41036f7ae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5419,6 +5419,8 @@ in {
- 
-   pymetno = callPackage ../development/python-modules/pymetno { };
- 
-+  pymodbus = callPackage ../development/python-modules/pymodbus { };
-+
-   pymongo = callPackage ../development/python-modules/pymongo { };
- 
-   pympler = callPackage ../development/python-modules/pympler { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 6df1239537eb..1c83ec9a6899 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -258,7 +258,7 @@
+     "fitbit" = ps: with ps; [ aiohttp-cors fitbit ];
+     "fixer" = ps: with ps; [ ]; # missing inputs: fixerio
+     "fleetgo" = ps: with ps; [ ]; # missing inputs: ritassist
+-    "flexit" = ps: with ps; [ ]; # missing inputs: pyflexit pymodbus
++    "flexit" = ps: with ps; [ pymodbus ]; # missing inputs: pyflexit
+     "flic" = ps: with ps; [ ]; # missing inputs: pyflic-homeassistant
+     "flick_electric" = ps: with ps; [ ]; # missing inputs: PyFlick
+     "flo" = ps: with ps; [ ]; # missing inputs: aioflo
+@@ -503,7 +503,7 @@
+     "mjpeg" = ps: with ps; [ ];
+     "mobile_app" = ps: with ps; [ pynacl aiohttp-cors emoji hass-nabucasa pillow ];
+     "mochad" = ps: with ps; [ ]; # missing inputs: pymochad
+-    "modbus" = ps: with ps; [ ]; # missing inputs: pymodbus
++    "modbus" = ps: with ps; [ pymodbus ];
+     "modem_callerid" = ps: with ps; [ ]; # missing inputs: basicmodem
+     "mold_indicator" = ps: with ps; [ ];
+     "monoprice" = ps: with ps; [ ]; # missing inputs: pymonoprice
+@@ -785,7 +785,7 @@
+     "statistics" = ps: with ps; [ sqlalchemy ];
+     "statsd" = ps: with ps; [ statsd ];
+     "steam_online" = ps: with ps; [ ]; # missing inputs: steamodd
+-    "stiebel_eltron" = ps: with ps; [ ]; # missing inputs: pymodbus pystiebeleltron
++    "stiebel_eltron" = ps: with ps; [ pymodbus ]; # missing inputs: pystiebeleltron
+     "stookalert" = ps: with ps; [ ]; # missing inputs: stookalert
+     "stream" = ps: with ps; [ aiohttp-cors av ];
+     "streamlabswater" = ps: with ps; [ ]; # missing inputs: streamlabswater
