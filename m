@@ -1,28 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] home-assistant: fix packagen name in update.sh
-Date: Wed, 06 Jan 2021 18:46:11 +0000
-Message-ID: <108602.patch.1f7f70ecf6b2@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior-tui: init at 0.9.5
+Date: Wed, 06 Jan 2021 18:50:16 +0000
+Message-ID: <108592.rc552900049@nixpkgs.nixlore.dev>
+In-Reply-To: <108592.patch.bfb239d3b3bf@nixpkgs.nixlore.dev>
+References: <108592@nixpkgs.nixlore.dev> <108592.patch.bfb239d3b3bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602/commits/1f7f70ecf6b2910729c258733371df0681886b8f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108592#discussion_r552900049
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "kdheepak";
+> +    repo = "taskwarrior-tui";
+> +    rev = "v${version}";
+> +    sha256 = "1348ypjphm5f46civbrcxbbahwwl2j47z1hg8ndq1cg2bh5wb8kg";
+> +  };
+> +
+> +  # Because there's a test that requires terminal access
 
-diff --git a/pkgs/servers/home-assistant/update.sh b/pkgs/servers/home-assistant/update.sh
-index 11189cf3577a..e80b7acbed0f 100755
---- a/pkgs/servers/home-assistant/update.sh
-+++ b/pkgs/servers/home-assistant/update.sh
-@@ -31,4 +31,4 @@ sed -i -e "s/hassVersion =.*/hassVersion = \"${TARGET_VERSION}\";/" \
- )
- 
- git add ./component-packages.nix ./default.nix ./frontend.nix
--git commit -m "homeassistant: ${CURRENT_VERSION} -> ${TARGET_VERSION}"
-+git commit -m "home-assistant: ${CURRENT_VERSION} -> ${TARGET_VERSION}"
+if this is only one test among many, please disable it with a patch or sed.
