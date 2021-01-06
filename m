@@ -1,67 +1,71 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/69] pythonPackages.googel_cloud_bigcherry_datatransfer: 2.1.0 -> 3.0.0
-Date: Wed, 06 Jan 2021 00:44:57 +0000
-Message-ID: <108536.patch.74ad2527e9ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/69] pythonPackages.google_cloud_core: 1.4.3 -> 1.5.0
+Date: Wed, 06 Jan 2021 00:44:58 +0000
+Message-ID: <108536.patch.4fde918f220d@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/74ad2527e9acc751bb4dab5456e7c06a287b5a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/4fde918f220d851130762fc5b5c7e5234662e25d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../google_cloud_core/default.nix             | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_bigquery_datatransfer/default.nix b/pkgs/development/python-modules/google_cloud_bigquery_datatransfer/default.nix
-index 8c71ac92c994..704ef499d74b 100644
---- a/pkgs/development/python-modules/google_cloud_bigquery_datatransfer/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_bigquery_datatransfer/default.nix
-@@ -2,30 +2,34 @@
- , buildPythonPackage
- , fetchPypi
- , google_api_core
--, pytest
-+, libcst
-+, proto-plus
+diff --git a/pkgs/development/python-modules/google_cloud_core/default.nix b/pkgs/development/python-modules/google_cloud_core/default.nix
+index 1ad08ea05af4..bcb9504cb919 100644
+--- a/pkgs/development/python-modules/google_cloud_core/default.nix
++++ b/pkgs/development/python-modules/google_cloud_core/default.nix
+@@ -1,31 +1,38 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytestCheckHook, python
+-, google_api_core, grpcio, mock }:
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
 +, pytestCheckHook
-+, pytest-asyncio
- , mock
- }:
++, python
++, google_api_core
++, grpcio
++, mock
++}:
  
  buildPythonPackage rec {
-   pname = "google-cloud-bigquery-datatransfer";
--  version = "2.1.0";
-+  version = "3.0.0";
+   pname = "google-cloud-core";
+-  version = "1.4.3";
++  version = "1.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0cca79f6ee312159ec3f3b7fea218c3dd51408d39c429ecbea037982e91cc827";
-+    sha256 = "0hmsqvs2srmqcwmli48vd5vw829zax3pwj63fsxig6sdhjlf6j7j";
+-    sha256 = "21afb70c1b0bce8eeb8abb5dca63c5fd37fc8aea18f4b6d60e803bd3d27e6b80";
++    sha256 = "01liq4nrd2g3ingg8v0ly4c86db8agnr9h1fiz219c7fz0as0xqj";
    };
  
--  checkInputs = [ pytest mock ];
--  propagatedBuildInputs = [ google_api_core ];
-+  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
-+  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
+-  disabled = pythonOlder "3.5";
++  propagatedBuildInputs = [ google_api_core ];
  
--  checkPhase = ''
--    pytest tests/unit
--  '';
-+  pythonImportsCheck = [
-+    "google.cloud.bigquery_datatransfer"
-+    "google.cloud.bigquery_datatransfer_v1"
-+  ];
+-  propagatedBuildInputs = [ google_api_core grpcio ];
+-  checkInputs = [ google_api_core mock pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "google.cloud" ];
++  checkInputs = [ mock pytestCheckHook ];
  
+   # prevent google directory from shadowing google imports
+   preCheck = ''
+     rm -r google
+   '';
+ 
++  pythonImportsCheck = [ "google.cloud" ];
++
    meta = with stdenv.lib; {
-     description = "BigQuery Data Transfer API client library";
--    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    homepage = "https://github.com/googleapis/python-bigquery-datatransfer";
+     description = "API Client library for Google Cloud: Core Helpers";
+     homepage = "https://github.com/googleapis/python-cloud-core";
      license = licenses.asl20;
--    maintainers = [ maintainers.costrouc ];
+-    maintainers = with maintainers; [ ];
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
