@@ -1,22 +1,22 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: 0.9.2 -> 0.9.3
-Date: Wed, 06 Jan 2021 15:51:29 +0000
-Message-ID: <108463.rc552735376@nixpkgs.nixlore.dev>
-In-Reply-To: <108463.rc551885039@nixpkgs.nixlore.dev>
-References: <108463@nixpkgs.nixlore.dev> <108463.rc551885039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest: remove security.rngd setting
+Date: Wed, 06 Jan 2021 16:31:21 +0000
+Message-ID: <108544.rc552782253@nixpkgs.nixlore.dev>
+In-Reply-To: <108544.patch.93d629665371@nixpkgs.nixlore.dev>
+References: <108544@nixpkgs.nixlore.dev> <108544.patch.93d629665371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#discussion_r552735376
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108544#discussion_r552782253
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
-> @@ -23,7 +30,6 @@ mkDerivation rec {
+> diff --git a/nixos/modules/profiles/qemu-guest.nix b/nixos/modules/profiles/qemu-guest.nix
+> @@ -15,5 +15,5 @@
+>        hwclock -s
+>      '';
 >  
->    meta = with stdenv.lib; {
->      description = "A database modeling tool for PostgreSQL";
-> -    longDescription = ''pgModeler (PostgreSQL Database Modeler) is an open source database modeling tool designed for PostgreSQL.'';
+> -  security.rngd.enable = lib.mkDefault false;
 
-I've reverted it, let me know if you changed your mind.
+why not just drop this setting?
