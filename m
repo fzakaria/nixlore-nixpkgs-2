@@ -1,59 +1,65 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/69] pythonPackages.proto-plus: 0.11.0 -> 0.13.0
-Date: Wed, 06 Jan 2021 00:45:11 +0000
-Message-ID: <108536.patch.807e972ad41b@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/69] pythonPackages.google_cloud_websecurityscanner: Cleanups
+Date: Wed, 06 Jan 2021 00:45:12 +0000
+Message-ID: <108536.patch.6d3fb2bff861@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/807e972ad41b9df69b749d1a82b20ff0acdc0de2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/6d3fb2bff861f1c71e363adb7e4200baeb4f6a0c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/proto-plus/default.nix           | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../default.nix                               | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proto-plus/default.nix b/pkgs/development/python-modules/proto-plus/default.nix
-index 4a36b625298d..71949d0d4e09 100644
---- a/pkgs/development/python-modules/proto-plus/default.nix
-+++ b/pkgs/development/python-modules/proto-plus/default.nix
-@@ -3,28 +3,31 @@
- , fetchPypi
- , isPy3k
- , protobuf
--, google_api_core
-+, googleapis_common_protos
- , pytestCheckHook
-+, pytz
- }:
+diff --git a/pkgs/development/python-modules/google_cloud_websecurityscanner/default.nix b/pkgs/development/python-modules/google_cloud_websecurityscanner/default.nix
+index 356759f9bcb5..a8f2741d07de 100644
+--- a/pkgs/development/python-modules/google_cloud_websecurityscanner/default.nix
++++ b/pkgs/development/python-modules/google_cloud_websecurityscanner/default.nix
+@@ -1,5 +1,13 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytestCheckHook, pythonOlder
+-, google_api_core, libcst, mock, proto-plus, pytest-asyncio }:
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, google_api_core
++, libcst
++, mock
++, proto-plus
++, pytest-asyncio
++}:
  
  buildPythonPackage rec {
-   pname = "proto-plus";
--  version = "1.11.0";
-+  version = "1.13.0";
-   disabled = !isPy3k;
+   pname = "google-cloud-websecurityscanner";
+@@ -7,18 +15,22 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "416a0f13987789333cd8760a0ee998f8eccd6d7165ee9f283d64ca2de3e8774d";
-+    sha256 = "1i5jjnwpd288378h37zads08h695iwmhxm0sxbr3ln6aax97rdb1";
+-    sha256 = "1de60f880487b898b499345f46f7acf38651f5356ebca8673116003a57f25393";
++    sha256 = "14sky9bkl00n65ksig3f6psm31pkmkvlcprlk6s9if470j40zrhx";
    };
  
-   propagatedBuildInputs = [ protobuf ];
+-  disabled = pythonOlder "3.6";
++  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
  
--  checkInputs = [ pytestCheckHook google_api_core ];
-+  checkInputs = [ pytestCheckHook pytz googleapis_common_protos ];
+   checkInputs = [ mock pytest-asyncio pytestCheckHook ];
+-  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
 +
-+  pythonImportsCheck = [ "proto" ];
++  pythonImportsCheck = [
++    "google.cloud.websecurityscanner_v1alpha"
++    "google.cloud.websecurityscanner_v1beta"
++  ];
  
    meta = with stdenv.lib; {
-     description = "Beautiful, idiomatic protocol buffers in Python";
-     homepage = "https://github.com/googleapis/proto-plus-python";
+     description = "Google Cloud Web Security Scanner API client library";
+     homepage = "https://github.com/googleapis/python-websecurityscanner";
      license = licenses.asl20;
--    maintainers = [ maintainers.ruuda ];
-+    maintainers = with maintainers; [ ruuda SuperSandro2000 ];
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
