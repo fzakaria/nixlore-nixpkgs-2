@@ -1,19 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Wed, 06 Jan 2021 23:50:57 +0000
-Message-ID: <108602.c755784118@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabnine: 3.1.1 -> 3.2.63
+Date: Wed, 06 Jan 2021 23:51:17 +0000
+Message-ID: <108621.c755784220@nixpkgs.nixlore.dev>
+In-Reply-To: <108621@nixpkgs.nixlore.dev>
+References: <108621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755784118
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108621#issuecomment-755784220
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > * Disabled stripping, its not useful on the 6600+ python files and takes >2 minutes on my 6C/12T desktop.
-> 
-> Please revert that. The terminal spam is fixed by #108081 which I am now merging.
+Result of `nixpkgs-review pr 108621` [1](https://github.com/Mic92/nixpkgs-review)
 
-It still iterates over the whole package, which is part of the issue. Not sure why we should keep stripping enabled.
+  2 packages built:
+
+- tabnine
+- vimPlugins.completion-tabnine
