@@ -1,17 +1,34 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs 20.09 release is gone
-Date: Wed, 06 Jan 2021 14:51:42 +0000
-Message-ID: <108568.c755343696@nixpkgs.nixlore.dev>
-In-Reply-To: <108568@nixpkgs.nixlore.dev>
-References: <108568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.elementpath: 2.0.4 -> 2.1.0
+Date: Wed, 06 Jan 2021 14:53:52 +0000
+Message-ID: <108567.r562770878@nixpkgs.nixlore.dev>
+In-Reply-To: <108567@nixpkgs.nixlore.dev>
+References: <108567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108568#issuecomment-755343696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108567#pullrequestreview-562770878
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what happened, interesting that the tags disappeared though.
+Approved.
 
-In general though, you'll want to avoid using the tags, as they are fixed in time. The release branch will receive some updates for security.
+LGTM
+
+Result of nixpkgs-review pr 108567 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
+
+- python37Packages.elementpath
+- python37Packages.fints
+- python37Packages.sepaxml
+- python37Packages.xmlschema
+- python38Packages.elementpath
+- python38Packages.fints
+- python38Packages.sepaxml
+- python38Packages.xmlschema
+- python39Packages.elementpath
+- python39Packages.fints
+- python39Packages.sepaxml
+- python39Packages.xmlschema
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
