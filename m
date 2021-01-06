@@ -1,24 +1,22 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Raspberry Pi Imager
-Date: Wed, 06 Jan 2021 01:21:24 +0000
-Message-ID: <108538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: flatbuffers: fix compilation errors by upgrading to latest master
+Date: Wed, 06 Jan 2021 01:21:31 +0000
+Message-ID: <108502.c755014747@nixpkgs.nixlore.dev>
+In-Reply-To: <108502@nixpkgs.nixlore.dev>
+References: <108502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108538
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108502#issuecomment-755014747
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Flash various images to SD cards
-
-**Metadata**
-
-* homepage URL: https://www.raspberrypi.org/software/
-* source URL: https://downloads.raspberrypi.org/imager/imager_1.5_amd64.deb
-* license: Unknown
-* platforms: unix, linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108538
+Should be instead adding
+```nix
+patches = [
+  (fetchpatch {
+    url = "https://github.com/google/flatbuffers/commit/988164f6e1675bbea9c852e2d6001baf4d1fcf59.diff";
+    sha256 = "08mmhf10schbcy82mn15srih47pf3pnkpbh92dyl8vhia8l0i0g5";
+  })
+];
