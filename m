@@ -1,69 +1,70 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/68] octave.pkgs.data-smoothing: init at 1.3.0
-Date: Wed, 06 Jan 2021 07:56:31 +0000
-Message-ID: <108562.patch.f4298212c059@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/68] octave.pkgs.database: init at 2.4.4
+Date: Wed, 06 Jan 2021 07:56:32 +0000
+Message-ID: <108562.patch.abd0c2290a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <108562@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/f4298212c05910655d57a64277f45afa708126b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562/commits/abd0c2290a3defe14957cb4347430275604e2898
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/data-smoothing/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  6 +++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/octave-modules/data-smoothing/default.nix
+ .../octave-modules/database/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/octave-modules/database/default.nix
 
-diff --git a/pkgs/development/octave-modules/data-smoothing/default.nix b/pkgs/development/octave-modules/data-smoothing/default.nix
+diff --git a/pkgs/development/octave-modules/database/default.nix b/pkgs/development/octave-modules/database/default.nix
 new file mode 100644
-index 000000000000..551582a77703
+index 000000000000..3e1fe863276c
 --- /dev/null
-+++ b/pkgs/development/octave-modules/data-smoothing/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/octave-modules/database/default.nix
+@@ -0,0 +1,31 @@
 +{ buildOctavePackage
 +, lib
 +, fetchurl
-+, optim
++, struct
++, postgresql
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "data-smoothing";
-+  version = "1.3.0";
++  pname = "database";
++  version = "2.4.4";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "0q0vqdmp8ygyfhk296xbxcpsh5wvpa2kfgv4v0rys68nd2lxfaq1";
++    sha256 = "1c0n76adi0jw6bx62s04vjyda6kb6ca8lzz2vam43vdy10prcq9p";
 +  };
 +
++  propagatedBuildInputs = [
++    postgresql
++  ];
++
 +  requiredOctavePackages = [
-+    optim
++    struct
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://octave.sourceforge.io/data-smoothing/index.html";
++    homepage = "https://octave.sourceforge.io/database/index.html";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ KarlJoad ];
-+    description = "Algorithms for smoothing noisy data";
++    description = "Interface to SQL databases, currently only postgresql using libpq";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index a6d3844fd25a..ccbc3ad78fe2 100644
+index ccbc3ad78fe2..d5b4e450e31d 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -69,6 +69,12 @@ makeScope newScope (self:
+@@ -71,6 +71,8 @@ makeScope newScope (self:
  
-     control = callPackage ../development/octave-modules/control { };
+     data-smoothing = callPackage ../development/octave-modules/data-smoothing { };
  
-+    data-smoothing = callPackage ../development/octave-modules/data-smoothing { };
++    database = callPackage ../development/octave-modules/database { };
 +
-+    general = callPackage ../development/octave-modules/general {
-+      nettle = pkgs.nettle;
-+    };
-+
-     io = callPackage ../development/octave-modules/io {
-       inherit (octave) enableJava;
+     general = callPackage ../development/octave-modules/general {
+       nettle = pkgs.nettle;
      };
