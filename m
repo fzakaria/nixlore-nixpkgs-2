@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not wrap "luajithbtex" in a TeX project that does not use luatex
-Date: Wed, 06 Jan 2021 01:37:47 +0000
-Message-ID: <107721.c755019922@nixpkgs.nixlore.dev>
-In-Reply-To: <107721@nixpkgs.nixlore.dev>
-References: <107721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvmaf: 1.5.3 -> 2.1.0
+Date: Wed, 06 Jan 2021 04:32:09 +0000
+Message-ID: <108002.rc552363266@nixpkgs.nixlore.dev>
+In-Reply-To: <108002.rc550370781@nixpkgs.nixlore.dev>
+References: <108002@nixpkgs.nixlore.dev> <108002.rc550370781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107721#issuecomment-755019922
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108002#discussion_r552363266
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce this on macOS. The `(texlive.combine { inherit (texlive) scheme-basic latexmk cm-super; })` builds just fine.
+> diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
+> @@ -2,24 +2,27 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "0x3l3g0hgrrjh3ygmxr1pd3rd5589s07c7id35nvj76ch5b7gy63";
+> +    sha256 = "0gh4zwz975x9kvqdmzs45f96rk99apay57jc68rc8c2xm7gfis58";
+>    };
+>  
+>    sourceRoot = "source/libvmaf";
+>  
+>    nativeBuildInputs = [ meson ninja nasm ];
+
+Done :) Sorry for the delay
