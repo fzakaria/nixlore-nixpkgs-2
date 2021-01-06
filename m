@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.xlib: 0.28 -> 0.29
-Date: Wed, 06 Jan 2021 23:50:54 +0000
-Message-ID: <108619.c755784100@nixpkgs.nixlore.dev>
-In-Reply-To: <108619@nixpkgs.nixlore.dev>
-References: <108619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
+Date: Wed, 06 Jan 2021 23:50:57 +0000
+Message-ID: <108602.c755784118@nixpkgs.nixlore.dev>
+In-Reply-To: <108602@nixpkgs.nixlore.dev>
+References: <108602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108619#issuecomment-755784100
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755784118
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> > * Disabled stripping, its not useful on the 6600+ python files and takes >2 minutes on my 6C/12T desktop.
+> 
+> Please revert that. The terminal spam is fixed by #108081 which I am now merging.
 
-Result of `nixpkgs-review pr 108619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- python38Packages.xlib
+It still iterates over the whole package, which is part of the issue. Not sure why we should keep stripping enabled.
