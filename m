@@ -1,39 +1,33 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer: desktop file not working
-Date: Tue, 05 Jan 2021 03:25:45 +0000
-Message-ID: <105094.c754365887@nixpkgs.nixlore.dev>
-In-Reply-To: <105094@nixpkgs.nixlore.dev>
-References: <105094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: Add update script; update versions
+Date: Wed, 06 Jan 2021 21:12:47 +0000
+Message-ID: <105311.rc552963572@nixpkgs.nixlore.dev>
+In-Reply-To: <105311.rc532130039@nixpkgs.nixlore.dev>
+References: <105311@nixpkgs.nixlore.dev> <105311.rc532130039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105094#issuecomment-754365887
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105311#discussion_r552963572
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way I got this to run is by wrapping the script that TeamViewer calls with the desktop file.
+> diff --git a/pkgs/development/interpreters/dart/update.sh b/pkgs/development/interpreters/dart/update.sh
+> @@ -0,0 +1,35 @@
+> [...]
+> +    [linux-x64]=x86_64-linux
+> +    [linux-arm]=armv7l-linux
+> +    [linux-arm64]=aarch64-linux
+> +)
+> +BASE="https://storage.googleapis.com/dart-archive/channels"
+> +
+> +TMP=sources.tmp.json
+> +echo '' > $TMP
 
-```bash
-$ cat /nix/store/i2xadrc8bzdyi6csnwrpwhxv7x3xa0lx-teamviewer-15.8.3/share/applications/com.teamviewer.TeamViewer.desktop
-[Desktop Entry]
-Version=1.0
-Encoding=UTF-8
-Type=Application
-Categories=Network;
+I think a better solution would be to use `mktemp` instead.
 
-Name=TeamViewer
-Comment=Remote control and meeting solution.
-Exec=/nix/store/i2xadrc8bzdyi6csnwrpwhxv7x3xa0lx-teamviewer-15.8.3/share/teamviewer/tv_bin/script/teamviewer
+```
+TMP=$(mktemp --suffix .tmp.json)
 ```
 
-So I've created an overlay that fixes that till the PR is approved.
-
-```nix
-{ teamviewer }:
-teamviewer.overrideAttrs (oldAttrs: {
-  installPhase = oldAttrs.installPhase + ''
-    wrapQtApp $out/share/teamviewer/tv_bin/script/teamviewer
-  '';
-})
-```
+This will generate a file with a unique name.
