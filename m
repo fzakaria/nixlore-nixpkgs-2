@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulseaudio-dlna: build failure: needs python >=3.6
-Date: Wed, 06 Jan 2021 15:50:35 +0000
-Message-ID: <108394.c755380515@nixpkgs.nixlore.dev>
-In-Reply-To: <108394@nixpkgs.nixlore.dev>
-References: <108394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmodeler: 0.9.2 -> 0.9.3
+Date: Wed, 06 Jan 2021 15:51:29 +0000
+Message-ID: <108463.rc552735376@nixpkgs.nixlore.dev>
+In-Reply-To: <108463.rc551885039@nixpkgs.nixlore.dev>
+References: <108463@nixpkgs.nixlore.dev> <108463.rc551885039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394#issuecomment-755380515
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108463#discussion_r552735376
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the project still has no maintainer (and you're not volunteering either :-P ), I'd rather not ship an entirely unmaintained branch, but remove it for now.
+> diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
+> @@ -23,7 +30,6 @@ mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      description = "A database modeling tool for PostgreSQL";
+> -    longDescription = ''pgModeler (PostgreSQL Database Modeler) is an open source database modeling tool designed for PostgreSQL.'';
+
+I've reverted it, let me know if you changed your mind.
