@@ -1,52 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python3Packages.python-socketio: use GitHub source
-Date: Wed, 06 Jan 2021 08:23:30 +0000
-Message-ID: <108566.patch.9630d39b883a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python3Packages.python-socketio: enable tests
+Date: Wed, 06 Jan 2021 08:23:31 +0000
+Message-ID: <108566.patch.8e586c90a84b@nixpkgs.nixlore.dev>
 In-Reply-To: <108566@nixpkgs.nixlore.dev>
 References: <108566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108566/commits/9630d39b883af93c7f6283f2bc5ae510667dff22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108566/commits/8e586c90a84b26d0f0c3178753b1ed1a7d9074b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-socketio/default.nix     | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../python-modules/python-socketio/default.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index fc6d67fec97e..3ab8a8923dcc 100644
+index 3ab8a8923dcc..c46b02c16b9c 100644
 --- a/pkgs/development/python-modules/python-socketio/default.nix
 +++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -1,7 +1,7 @@
+@@ -1,9 +1,10 @@
  { lib
- , buildPythonPackage
--, fetchPypi
--, six
-+, fetchFromGitHub
 +, bidict
- , python-engineio
+ , buildPythonPackage
+ , fetchFromGitHub
+-, bidict
+-, python-engineio
  , mock
++, pytestCheckHook
++, python-engineio
  }:
-@@ -10,13 +10,15 @@ buildPythonPackage rec {
-   pname = "python-socketio";
-   version = "5.0.4";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0gl9ja1lcppj83bj9452cx6x7das37k4lbq6j82afxczppax0gzm";
-+  src = fetchFromGitHub {
-+    owner = "miguelgrinberg";
-+    repo = "python-socketio";
-+    rev = "v${version}";
-+    sha256 = "0mpqr53mrdzk9ki24y1inpsfvjlvm7pvxf8q4d52m80i5pcd5v5q";
-   };
- 
-   propagatedBuildInputs = [
--    six
-+    bidict
+ buildPythonPackage rec {
+@@ -22,9 +23,10 @@ buildPythonPackage rec {
      python-engineio
    ];
  
+-  checkInputs = [ mock ];
+-  # tests only on github, but latest github release not tagged
+-  doCheck = false;
++  checkInputs = [
++    mock
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     description = "Socket.IO server";
