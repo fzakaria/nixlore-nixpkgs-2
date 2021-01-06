@@ -1,29 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport,teleport.client: 4.2.11 -> 5.1.2
-Date: Wed, 06 Jan 2021 13:16:23 +0000
-Message-ID: <108487.rc552598488@nixpkgs.nixlore.dev>
-In-Reply-To: <108487.patch.64d7dad3fa9c@nixpkgs.nixlore.dev>
-References: <108487@nixpkgs.nixlore.dev> <108487.patch.64d7dad3fa9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.24 -> 1.0.0-alpha.31
+Date: Wed, 06 Jan 2021 13:18:09 +0000
+Message-ID: <108506.rc552600066@nixpkgs.nixlore.dev>
+In-Reply-To: <108506.patch.e5b7330471da@nixpkgs.nixlore.dev>
+References: <108506@nixpkgs.nixlore.dev> <108506.patch.e5b7330471da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108487#discussion_r552598488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108506#discussion_r552600066
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-> @@ -19,26 +19,23 @@ buildGoPackage rec {
-> [...]
->  
-> +  buildTargets = [ "full" ];
->    dontStrip = true;
->  
-> -  meta = {
-> +  postInstall = ''
-> +    mkdir -p $client/bin
-> +    cp $out/bin/tsh $client/bin
+> diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+> @@ -1,26 +1,28 @@
+>  { stdenv
+> +, darwin
 
-```suggestion
-    install -Dm755 -t tsh $client/bin
-```
+Please do not use darwin as an input directly.
