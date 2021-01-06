@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmh: fix static build
-Date: Tue, 05 Jan 2021 20:29:26 +0000
-Message-ID: <105923.merged.1609878566@nixpkgs.nixlore.dev>
-In-Reply-To: <105923@nixpkgs.nixlore.dev>
-References: <105923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: refactor
+Date: Wed, 06 Jan 2021 07:39:47 +0000
+Message-ID: <105877.c755139135@nixpkgs.nixlore.dev>
+In-Reply-To: <105877@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105923
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#issuecomment-755139135
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7abb5bd5efb8a5e51f6b1301bff594e27243ed50.
+Maybe by changing the license of `compcert` to `unfreeRedistributable` if you believe it’s accurate.
