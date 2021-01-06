@@ -1,78 +1,101 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/69] treewide: inherit format = "wheel"
-Date: Wed, 06 Jan 2021 00:44:50 +0000
-Message-ID: <108536.patch.f34f2f0b904c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/69] pythonPackages.google_cloud_access_context_manager: Rename to fit other packages, cleanup
+Date: Wed, 06 Jan 2021 00:44:51 +0000
+Message-ID: <108536.patch.9711439698f4@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/f34f2f0b904cf3ad84a1f1b1f1352d0b850e2626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/9711439698f4be3ec4cf03cc93e2aa577285d7d1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marionette-harness/mozdevice.nix            | 3 +--
- pkgs/development/python-modules/poster3/default.nix            | 3 +--
- .../python-modules/tensorflow-tensorboard/1/default.nix        | 3 +--
- .../python-modules/tensorflow-tensorboard/2/default.nix        | 3 +--
- 4 files changed, 4 insertions(+), 8 deletions(-)
+ .../default.nix                               | 27 -------------------
+ .../default.nix                               | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 28 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
+ create mode 100644 pkgs/development/python-modules/google_cloud_access_context_manager/default.nix
 
-diff --git a/pkgs/development/python-modules/marionette-harness/mozdevice.nix b/pkgs/development/python-modules/marionette-harness/mozdevice.nix
-index 03187c00bef9..56c8fc5254d2 100644
---- a/pkgs/development/python-modules/marionette-harness/mozdevice.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozdevice.nix
-@@ -12,9 +12,8 @@ buildPythonPackage rec {
-   format = "wheel";
- 
-   src = fetchPypi {
+diff --git a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
+deleted file mode 100644
+index 01f7bc9ce33e..000000000000
+--- a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, google_api_core }:
+-
+-buildPythonPackage rec {
+-  pname = "google-cloud-access-context-manager";
+-  version = "0.1.2";
+-
+-  src = fetchPypi {
 -    inherit pname version;
-+    inherit pname version format;
-     sha256 = "1n7l3drdh3rm3320v98c9hhh37ljk9l861hyw18psca7jdd717n5";
--    format = "wheel";
-   };
+-    sha256 = "1qy7wv1xn7g3x5z0vvv0pwmxhin4hw2m9fs9iklnghy00vg37v0b";
+-  };
+-
+-  disabled = pythonOlder "3.5";
+-
+-  propagatedBuildInputs = [ google_api_core ];
+-
+-  # No tests in repo
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "google.identity.accesscontextmanager" ];
+-
+-  meta = with lib; {
+-    description = "Protobufs for Google Access Context Manager.";
+-    homepage = "https://github.com/googleapis/python-access-context-manager";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ austinbutler ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/google_cloud_access_context_manager/default.nix b/pkgs/development/python-modules/google_cloud_access_context_manager/default.nix
+new file mode 100644
+index 000000000000..82ba8a7fdcb4
+--- /dev/null
++++ b/pkgs/development/python-modules/google_cloud_access_context_manager/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder, google_api_core }:
++
++buildPythonPackage rec {
++  pname = "google-cloud-access-context-manager";
++  version = "0.1.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1qy7wv1xn7g3x5z0vvv0pwmxhin4hw2m9fs9iklnghy00vg37v0b";
++  };
++
++  propagatedBuildInputs = [ google_api_core ];
++
++  # No tests in repo
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "google.identity.accesscontextmanager"
++  ];
++
++  meta = with lib; {
++    description = "Protobufs for Google Access Context Manager.";
++    homepage = "https://github.com/googleapis/python-access-context-manager";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ austinbutler SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71fc72bbd5a9..fe0a1555036d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2525,7 +2525,7 @@ in {
  
-   propagatedBuildInputs = [ mozlog moznetwork mozprocess ];
-diff --git a/pkgs/development/python-modules/poster3/default.nix b/pkgs/development/python-modules/poster3/default.nix
-index 269995717aa4..09e8055bdd91 100644
---- a/pkgs/development/python-modules/poster3/default.nix
-+++ b/pkgs/development/python-modules/poster3/default.nix
-@@ -15,8 +15,7 @@ buildPythonPackage rec {
-   disabled = !isPy3k;
+   google-auth-oauthlib = callPackage ../development/python-modules/google-auth-oauthlib { };
  
-   src = fetchPypi {
--    inherit pname version;
--    format = "wheel";
-+    inherit pname version format;
-     python = "py3";
-     sha256 = "1b27d7d63e3191e5d7238631fc828e4493590e94dcea034e386c079d853cce14";
-   };
-diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/1/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/1/default.nix
-index 6cc3636b7f30..f58b1a207719 100644
---- a/pkgs/development/python-modules/tensorflow-tensorboard/1/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-tensorboard/1/default.nix
-@@ -20,8 +20,7 @@ buildPythonPackage rec {
+-  google-cloud-access-context-manager = callPackage ../development/python-modules/google-cloud-access-context-manager { };
++  google_cloud_access_context_manager = callPackage ../development/python-modules/google_cloud_access_context_manager { };
  
-   src = fetchPypi ({
-     pname = "tensorboard";
--    inherit version;
--    format = "wheel";
-+    inherit version format;
-   } // (if isPy3k then {
-     python = "py3";
-     sha256 = "1g62i3nrgp8q9wfsyqqjkkfnsz7x2k018c26kdh527h1yrjjrbac";
-diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix
-index 945896dda018..d0cf7f28f4d6 100644
---- a/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix
-@@ -21,8 +21,7 @@ buildPythonPackage rec {
+   google_cloud_asset = callPackage ../development/python-modules/google_cloud_asset { };
  
-   src = fetchPypi ({
-     pname = "tensorboard";
--    inherit version;
--    format = "wheel";
-+    inherit version format;
-   } // (if isPy3k then {
-     python = "py3";
-     sha256 = "1wpjdzhjpcdkyaahzd4bl71k4l30z5c55280ndiwj32hw70lxrp6";
