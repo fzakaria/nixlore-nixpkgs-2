@@ -1,76 +1,89 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/69] pythonPackages.google_cloud_dlp: 2.0.0 -> 3.0.0
-Date: Wed, 06 Jan 2021 00:45:00 +0000
-Message-ID: <108536.patch.b2fb89e560a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/69] pythonPackages.google_auth: 1.23.0 -> 1.24.0
+Date: Wed, 06 Jan 2021 00:45:01 +0000
+Message-ID: <108536.patch.2c1b526fadef@nixpkgs.nixlore.dev>
 In-Reply-To: <108536@nixpkgs.nixlore.dev>
 References: <108536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/b2fb89e560a5991bff15b68f9daa406692c65a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108536/commits/2c1b526fadefadd4b6791a2260774a386f32b2df
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_dlp/default.nix              | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ .../python-modules/google_auth/default.nix    | 40 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_dlp/default.nix b/pkgs/development/python-modules/google_cloud_dlp/default.nix
-index a5a602dbeadb..1e89a60a6502 100644
---- a/pkgs/development/python-modules/google_cloud_dlp/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_dlp/default.nix
-@@ -1,32 +1,42 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, enum34
- , google_api_core
--, pytest
-+, google_cloud_testutils
-+, libcst
-+, proto-plus
+diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
+index 3f47a366fba8..abfe3754ccef 100644
+--- a/pkgs/development/python-modules/google_auth/default.nix
++++ b/pkgs/development/python-modules/google_auth/default.nix
+@@ -1,20 +1,29 @@
+-{ stdenv, buildPythonPackage, fetchpatch, fetchPypi, pythonOlder
+-, pytestCheckHook, cachetools, flask, freezegun, mock, oauth2client
+-, pyasn1-modules, pytest, pytest-localserver, requests, responses, rsa
+-, setuptools, six, urllib3 }:
++{ stdenv
++, buildPythonPackage
++, fetchpatch
++, fetchPypi
 +, pytestCheckHook
-+, pytest-asyncio
- , mock
- }:
++, cachetools
++, flask
++, freezegun
++, mock
++, oauth2client
++, pyasn1-modules
++, pytest-localserver
++, responses
++, rsa
++}:
  
  buildPythonPackage rec {
-   pname = "google-cloud-dlp";
--  version = "2.0.0";
-+  version = "3.0.0";
+   pname = "google-auth";
+-  version = "1.23.0";
++  version = "1.24.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "112c8a46979eebd60c3651037e62572fed413977ff2811901aa925c7b7ab9a5a";
-+    sha256 = "09rnzpdlycr1wv8agcfx05v1prn35ylphsbr07486zqdkh5wjk8p";
+-    sha256 = "5176db85f1e7e837a646cd9cede72c3c404ccf2e3373d9ee14b2db88febad440";
++    sha256 = "0bmdqkyv8k8n6s8dss4zpbcq1cdxwicpb42kwybd02ia85mh43hb";
    };
  
--  checkInputs = [ pytest mock ];
--  propagatedBuildInputs = [ enum34 google_api_core ];
-+  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
+-  disabled = pythonOlder "3.5";
+-
+-  propagatedBuildInputs = [ six pyasn1-modules cachetools rsa setuptools ];
++  propagatedBuildInputs = [ pyasn1-modules cachetools rsa ];
  
--  checkPhase = ''
--    pytest tests/unit
--  '';
-+  checkInputs = [ google_cloud_testutils mock pytestCheckHook pytest-asyncio ];
-+
-+  disabledTests = [
-+    # requires credentials
-+    "test_inspect_content"
+   checkInputs = [
+     flask
+@@ -23,9 +32,12 @@ buildPythonPackage rec {
+     oauth2client
+     pytestCheckHook
+     pytest-localserver
+-    requests
+     responses
+-    urllib3
 +  ];
 +
 +  pythonImportsCheck = [
-+    "google.cloud.dlp"
-+    "google.cloud.dlp_v2"
-+  ];
++    "google.auth"
++    "google.oauth2"
+   ];
  
    meta = with stdenv.lib; {
-     description = "Cloud Data Loss Prevention (DLP) API API client library";
--    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    homepage = "https://github.com/googleapis/python-dlp";
+@@ -35,10 +47,8 @@ buildPythonPackage rec {
+       authentication mechanisms to access Google APIs.
+     '';
+     homepage = "https://github.com/googleapis/google-auth-library-python";
+-    changelog =
+-      "https://github.com/googleapis/google-auth-library-python/blob/v${version}/CHANGELOG.md";
+-    # Documentation: https://googleapis.dev/python/google-auth/latest/index.html
++    changelog = "https://github.com/googleapis/google-auth-library-python/blob/v${version}/CHANGELOG.md";
      license = licenses.asl20;
--    maintainers = [ maintainers.costrouc ];
+-    maintainers = with maintainers; [ ];
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
