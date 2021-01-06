@@ -1,21 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python38Packages.cffi: fix tests
-Date: Wed, 06 Jan 2021 01:18:21 +0000
-Message-ID: <108531.c755013781@nixpkgs.nixlore.dev>
-In-Reply-To: <108531@nixpkgs.nixlore.dev>
-References: <108531@nixpkgs.nixlore.dev>
+Subject: Raspberry Pi Imager
+Date: Wed, 06 Jan 2021 01:21:24 +0000
+Message-ID: <108538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108531#issuecomment-755013781
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108538
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build `python3Packages.pandas` locally
-```
-[16:26:29] jon@nixos ~/projects/nixpkgs (fix-py38-cffi)
-$ nix build -f . python3Packages.pandas
-warning: SQLite database '/nix/var/nix/db/db.sqlite' is busy
-[13 built]
-```
+**Project description**
+Flash various images to SD cards
+
+**Metadata**
+
+* homepage URL: https://www.raspberrypi.org/software/
+* source URL: https://downloads.raspberrypi.org/imager/imager_1.5_amd64.deb
+* license: Unknown
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108538
