@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteor: enable on darwin
-Date: Tue, 05 Jan 2021 17:18:37 +0000
-Message-ID: <93615.r561979256@nixpkgs.nixlore.dev>
-In-Reply-To: <93615@nixpkgs.nixlore.dev>
-References: <93615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openzone: init at 1.2.9
+Date: Wed, 06 Jan 2021 13:35:05 +0000
+Message-ID: <93917.c755301683@nixpkgs.nixlore.dev>
+In-Reply-To: <93917@nixpkgs.nixlore.dev>
+References: <93917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93615#pullrequestreview-561979256
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917#issuecomment-755301683
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@SuperSandro2000 sorry for the extra delay. I applied all the code suggestions you had and rebased. This should be now good to go.
