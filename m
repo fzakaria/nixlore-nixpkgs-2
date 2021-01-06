@@ -1,22 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Wed, 06 Jan 2021 23:06:00 +0000
-Message-ID: <108602.c755769758@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform: 0.12.29 -> 0.12.30, 0.13.5 -> 0.13.6, 0.14.3 -> 0.14.4
+Date: Wed, 06 Jan 2021 23:15:33 +0000
+Message-ID: <108604.c755772954@nixpkgs.nixlore.dev>
+In-Reply-To: <108604@nixpkgs.nixlore.dev>
+References: <108604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755769758
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108604#issuecomment-755772954
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is wrong.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```
-❯ ./result/bin/hass --version
-2020.12.1
-```
+Result of `nixpkgs-review pr 108604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Update script didn't update the hash. Where are those input-aware fetchers, when you need them. :smile:
+5 packages built:
+
+- terraform (terraform_0_12)
+- terraform-full
+- terraform_0_13
+- terraform_0_14
+- terraform_plugins_test
