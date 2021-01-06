@@ -1,31 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Wed, 06 Jan 2021 11:18:45 +0000
-Message-ID: <108547.rc552515926@nixpkgs.nixlore.dev>
-In-Reply-To: <108547.patch.890a298409c4@nixpkgs.nixlore.dev>
-References: <108547@nixpkgs.nixlore.dev> <108547.patch.890a298409c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] postgresql: 9.5.23 -> 9.5.24, 9.6.19 -> 9.6.20, 10.14 -> 10.15, 11.9 -> 11.10, 12.4 -> 12.5
+Date: Wed, 06 Jan 2021 11:24:35 +0000
+Message-ID: <108495.c755244575@nixpkgs.nixlore.dev>
+In-Reply-To: <108495@nixpkgs.nixlore.dev>
+References: <108495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r552515926
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108495#issuecomment-755244575
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -120,16 +120,11 @@ in
-> [...]
-> -            ldconfig = "@${lib.getBin glibc}/bin/ldconfig";
-> -            no-cgroups = true;
-> -          };
-> -        };
-> +        pkgs.runCommandNoCC "" { } ''
-> +          cp ${../../../pkgs/applications/virtualization/nvidia-docker/podman-config.toml} \
-> +            $out/config.toml
-> +          substituteInPlace $out/config.toml --subst-by-var glibcbin ${lib.getBin pkgs.glibc}
+@GrahamcOfBorg eval
 
-Move this to `nvidia-docker` with the docker `cp` and `substituteInPlace` then we should only need to source it here like the docker module does.
+it got stuck somehow
 
-https://github.com/NixOS/nixpkgs/blob/e7fe577d9803885d1191c6612b95c246cb605dde/pkgs/applications/virtualization/nvidia-docker/default.nix#L62-L63
-
-https://github.com/NixOS/nixpkgs/blob/9a63b3d3d61ca822aceeb4a994e8ef21a7593cc7/nixos/modules/virtualisation/docker.nix#L218-L220
+UPDATE: tests have succeeded, if you scroll down and see the succeeding ones, ignore the pendig ones.
