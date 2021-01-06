@@ -1,52 +1,44 @@
 From: "Ctem" <c@ctem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/chrony: add option to choose between two commonly used server directive options
-Date: Wed, 06 Jan 2021 11:34:46 +0000
-Message-ID: <108578.patch.2e131e1f45dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/chrony: add option to change state directory
+Date: Wed, 06 Jan 2021 11:34:47 +0000
+Message-ID: <108578.patch.2aec205bd2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <108578@nixpkgs.nixlore.dev>
 References: <108578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108578/commits/2e131e1f45dd01bef5231744745931afadccdf90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108578/commits/2aec205bd2bb23d0b1230e7639d9ff4134a2f656
 X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ntp/chrony.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/ntp/chrony.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-index 5842761ba7e2..42dbc5c5612b 100644
+index 42dbc5c5612b..d568a7aed88d 100644
 --- a/nixos/modules/services/networking/ntp/chrony.nix
 +++ b/nixos/modules/services/networking/ntp/chrony.nix
-@@ -10,7 +10,7 @@ let
+@@ -5,7 +5,7 @@ with lib;
+ let
+   cfg = config.services.chrony;
+ 
+-  stateDir = "/var/lib/chrony";
++  stateDir = cfg.directory;
+   driftFile = "${stateDir}/chrony.drift";
    keyFile = "${stateDir}/chrony.keys";
  
-   configFile = pkgs.writeText "chrony.conf" ''
--    ${concatMapStringsSep "\n" (server: "server " + server + " iburst" + optionalString (cfg.enableNTS) " nts") cfg.servers}
-+    ${concatMapStringsSep "\n" (server: "server " + server + " " + cfg.serverOption + optionalString (cfg.enableNTS) " nts") cfg.servers}
- 
-     ${optionalString
-       (cfg.initstepslew.enabled && (cfg.servers != []))
-@@ -47,6 +47,20 @@ in
+@@ -82,6 +82,12 @@ in
          '';
        };
  
-+      serverOption = mkOption {
-+        default = "iburst";
-+        type = types.enum [ "iburst" "offline" ];
-+        description = ''
-+          Set option for server directives.
-+
-+          Use "iburst" to rapidly poll on startup. Recommended if your machine
-+          is consistently online.
-+
-+          Use "offline" to prevent polling on startup. Recommended if your
-+          machine boots offline or is otherwise frequently offline.
-+        '';
++      directory = mkOption {
++        type = types.str;
++        default = "/var/lib/chrony";
++        description = "Directory where chrony state is stored.";
 +      };
 +
-       enableNTS = mkOption {
-         type = types.bool;
-         default = false;
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
