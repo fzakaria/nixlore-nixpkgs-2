@@ -1,37 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: fix build on darwin
-Date: Wed, 06 Jan 2021 22:25:59 +0000
-Message-ID: <108618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: fix build on darwin
+Date: Wed, 06 Jan 2021 22:26:00 +0000
+Message-ID: <108618.patch.3235f451dbb4@nixpkgs.nixlore.dev>
+In-Reply-To: <108618@nixpkgs.nixlore.dev>
+References: <108618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108618/commits/3235f451dbb4b4b7475f197849e2a9d4a20c4ad4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regression introduced by https://github.com/NixOS/nixpkgs/pull/108341
-cc: @cpcloud
-
-Fixes https://github.com/NixOS/nixpkgs/issues/108603
-cc: @sirn
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108618
-base-commit: 544d4f3a91fc55ddb475bbc8adc31f9e783c2881
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 100a2aea8530..f979f56083f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6140,17 +6140,17 @@ in
+   nomad_0_11 = callPackage ../applications/networking/cluster/nomad/0.11.nix {
+     buildGoPackage = buildGo114Package;
+     inherit (linuxPackages) nvidia_x11;
+-    nvidiaGpuSupport = config.cudaSupport or (!stdenv.isLinux);
++    nvidiaGpuSupport = config.cudaSupport or false;
+   };
+   nomad_0_12 = callPackage ../applications/networking/cluster/nomad/0.12.nix {
+     buildGoPackage = buildGo114Package;
+     inherit (linuxPackages) nvidia_x11;
+-    nvidiaGpuSupport = config.cudaSupport or (!stdenv.isLinux);
++    nvidiaGpuSupport = config.cudaSupport or false;
+   };
+   nomad_1_0 = callPackage ../applications/networking/cluster/nomad/1.0.nix {
+     buildGoPackage = buildGo115Package;
+     inherit (linuxPackages) nvidia_x11;
+-    nvidiaGpuSupport = config.cudaSupport or (!stdenv.isLinux);
++    nvidiaGpuSupport = config.cudaSupport or false;
+   };
+ 
+   notable = callPackage ../applications/misc/notable { };
