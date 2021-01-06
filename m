@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Wed, 06 Jan 2021 18:53:30 +0000
-Message-ID: <108602.c755513546@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsniff: unbreak the build
+Date: Wed, 06 Jan 2021 18:58:06 +0000
+Message-ID: <108591.c755519289@nixpkgs.nixlore.dev>
+In-Reply-To: <108591@nixpkgs.nixlore.dev>
+References: <108591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755513546
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108591#issuecomment-755519289
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've prepared these updates during the home-assistant beta release cycle and therefore missed a few independent library updates, like:
-
-- <s>#106778</s>
-- <s>#108308</s>
-
-This also supersedes
-- <s>#104006 (I'll pick up the darwin test fixes)</s>
+Using -O1 disables fortify so I'd rather build with an older gcc. Does overriding stdenv with gcc9Stdenv work?
