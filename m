@@ -1,31 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 06 Jan 2021 21:36:13 +0000
-Message-ID: <108616.patch.5648777206c2@nixpkgs.nixlore.dev>
-In-Reply-To: <108616@nixpkgs.nixlore.dev>
-References: <108616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Wed, 06 Jan 2021 21:39:12 +0000
+Message-ID: <108562.rc552973954@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.rc552658038@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.rc552658038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108616/commits/5648777206c27a81e83528e9caa6852be4d70025
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r552973954
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +            version = pkgs.python2Packages.sympy.version;
+> +            src = pkgs.python2Packages.sympy.src;
+> +          });
+> +        };
+> +      in python3.override {inherit packageOverrides; self = overridenPython; };
+> +    in overridenPython.withPackages (ps: [
+> +      ps.sympy
+> +      ps.mpmath
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 6df1239537eb..bde51a7f18e0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -137,7 +137,7 @@
-     "control4" = ps: with ps; [ ]; # missing inputs: pyControl4
-     "conversation" = ps: with ps; [ aiohttp-cors ];
-     "coolmaster" = ps: with ps; [ ]; # missing inputs: pycoolmasternet-async
--    "coronavirus" = ps: with ps; [ ]; # missing inputs: coronavirus
-+    "coronavirus" = ps: with ps; [ coronavirus ];
-     "counter" = ps: with ps; [ ];
-     "cover" = ps: with ps; [ ];
-     "cppm_tracker" = ps: with ps; [ ]; # missing inputs: clearpasspy
+Sorry. Doing that rebase, and just figured out what you meant by `octave.passthru.python`. Working on it.
+
+However, I'm not sure what you mean by "compose this inside the expression". Can you explain further?
