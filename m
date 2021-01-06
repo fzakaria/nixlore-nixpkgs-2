@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Wed, 06 Jan 2021 23:33:31 +0000
-Message-ID: <108602.c755778856@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.slither-analyzer: 0.6.14 -> 0.7.0
+Date: Wed, 06 Jan 2021 23:36:16 +0000
+Message-ID: <108610.rc553018706@nixpkgs.nixlore.dev>
+In-Reply-To: <108610.rc552992351@nixpkgs.nixlore.dev>
+References: <108610@nixpkgs.nixlore.dev> <108610.rc552992351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755778856
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108610#discussion_r553018706
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test home-assistant
+> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
+> @@ -2,10 +2,14 @@
+> [...]
+>    pname = "crytic-compile";
+> -  version = "0.1.9";
+> +  version = "0.1.12";
+>  
+>    disabled = pythonOlder "3.6";
+>  
+> +  patchPhase = ''
+> +    substituteInPlace setup.py --replace "0.1.9" "0.1.12"
+
+sure, forgot to change that after testing
