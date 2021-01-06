@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Wed, 06 Jan 2021 06:37:02 +0000
-Message-ID: <108063.c755114127@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: fix client.dns.automapHostsSuffixes renaming
+Date: Wed, 06 Jan 2021 06:52:06 +0000
+Message-ID: <108524.merged.1609915926@nixpkgs.nixlore.dev>
+In-Reply-To: <108524@nixpkgs.nixlore.dev>
+References: <108524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-755114127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108524
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this would be a critical part of nixpkgs/NixOS it might make sense to move it over to the nix-community or NixOS org later.
+Merged into master as 4dc8d7c9c11a6ebb25cb2a115fb3b84e18e5bdf8.
