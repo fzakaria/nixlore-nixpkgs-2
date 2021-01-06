@@ -1,35 +1,83 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] pythonPackages: cleanups, test disabled if there are not tests, dependency fixes, add aliases for pytest packages with _
-Date: Wed, 06 Jan 2021 00:26:04 +0000
-Message-ID: <108378.rc552285856@nixpkgs.nixlore.dev>
-In-Reply-To: <108378.patch.57e428016008@nixpkgs.nixlore.dev>
-References: <108378@nixpkgs.nixlore.dev> <108378.patch.57e428016008@nixpkgs.nixlore.dev>
+Subject: Re: Xenia(Xbox 360 emulator)
+Date: Wed, 06 Jan 2021 00:26:25 +0000
+Message-ID: <108212.c754983206@nixpkgs.nixlore.dev>
+In-Reply-To: <108212@nixpkgs.nixlore.dev>
+References: <108212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378#discussion_r552285856
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108212#issuecomment-754983206
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rfc3986/default.nix b/pkgs/development/python-modules/rfc3986/default.nix
-> @@ -10,14 +9,14 @@ buildPythonPackage rec {
-> [...]
-> +  checkInputs = [ pytestCheckHook ];
->  
->    meta = with stdenv.lib; {
-> +    description = "Validating URI References per RFC 3986";
->      homepage = "https://rfc3986.readthedocs.org";
->      license = licenses.asl20;
-> -    description = "Validating URI References per RFC 3986";
-> +    maintainer = with maintainers; [ SuperSandro2000 ];
+Here's my current progress, building fails with `error: implicit instantiation of undefined template 'std::__1::ctype<char16_t>'` unfortunately ([full log](https://gist.github.com/samuelgrf/2dc9eb7853589aa6b474433c9fa9bf2b)).
+```nix
+{ fetchFromGitHub
+, gtk3
+, llvmPackages_9
+, lz4
+, pkg-config
+, python3
+, SDL2
+, vulkan-headers
+, vulkan-loader
+}:
 
-```suggestion
-    maintainers = with maintainers; [ SuperSandro2000 ];
-```
+let
+  stdenv = llvmPackages_9.libcxxStdenv;
+in
 
-```
-evaluation aborted with the following error message: 'Failed to evaluate python3.7-rfc3986-1.4.0: «unknown-meta»: has an invalid meta attrset:
-     - key 'maintainer' is unrecognized; expected one of: 
-       ['available', 'badPlatforms', 'branch', 'broken', 'changelog', 'description', 'downloadPage', 'downloadURLRegexp', 'executables', 'homepage', 'hydraPlatforms', 'insecure', 'isBuildPythonPackage', 'isFcitxEngine', 'isGutenprint', 'isIbusEngine', 'knownVulnerabilities', 'license', 'longDescription', 'maintainers', 'name', 'outputsToInstall', 'platforms', 'position', 'priority', 'repositories', 'schedulingPriority', 'tag', 'tests', 'timeout', 'unfree', 'unsupported', 'updateWalker', 'version']'
+stdenv.mkDerivation {
+  pname = "xenia";
+  version = "unstable-2021-01-04";
+
+  src = fetchFromGitHub {
+    owner = "xenia-project";
+    repo = "xenia";
+    rev = "9a74df491ffd0189ddd26bc2030e0eae6a775f4e";
+    sha256 = "106dkcnsc7ibx0c8fa8csp49dz59s9d4k6hxm4lybf3lybq0l491";
+    fetchSubmodules = true;
+  };
+
+  nativeBuildInputs = [
+    llvmPackages_9.bintools
+    pkg-config
+    python3
+  ];
+
+  buildInputs = [
+    gtk3
+    lz4
+    SDL2
+    vulkan-headers
+    vulkan-loader
+  ];
+
+  patchPhase = ''
+    runHook prePatch
+
+    # Fixes "fatal error: 'sys/sysctl.h' file not found"
+    substituteInPlace third_party/libav/config_lin.h \
+      --replace "#define HAVE_SYSCTL 1" "#define HAVE_SYSCTL 0"
+
+    runHook postPatch
+  '';
+
+  dontConfigure = true;
+
+  buildPhase = ''
+    runHook preBuild
+
+    # TODO Look into using 'setup' argument
+    python3 xenia-build build --config release -j $NIX_BUILD_CORES
+
+    runHook postBuild
+  '';
+
+  NIX_CFLAGS_COMPILE = "-Wno-error-unused-result";
+
+  enableParallelBuilding = true;
+}
 ```
