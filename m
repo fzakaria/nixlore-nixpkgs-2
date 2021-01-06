@@ -1,25 +1,15 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: init at 0.6.1
-Date: Wed, 06 Jan 2021 21:14:04 +0000
-Message-ID: <108605.r563040715@nixpkgs.nixlore.dev>
-In-Reply-To: <108605@nixpkgs.nixlore.dev>
-References: <108605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: reduce derivation size and refactor
+Date: Wed, 06 Jan 2021 21:15:13 +0000
+Message-ID: <108611.c755708780@nixpkgs.nixlore.dev>
+In-Reply-To: <108611@nixpkgs.nixlore.dev>
+References: <108611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108605#pullrequestreview-563040715
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108611#issuecomment-755708780
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 108605`
-```
-1 package built:
-grype
-```
-
-LGTM
-
-Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>
+Opening this PR for review. I will try to bump flutter again after this PR is merged on master: https://github.com/NixOS/nixpkgs/pull/105311
