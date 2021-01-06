@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfpm: 1.10.2 -> 2.2.2
-Date: Wed, 06 Jan 2021 20:02:16 +0000
-Message-ID: <108552.c755607561@nixpkgs.nixlore.dev>
-In-Reply-To: <108552@nixpkgs.nixlore.dev>
-References: <108552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
+Date: Wed, 06 Jan 2021 20:08:28 +0000
+Message-ID: <108547.c755616988@nixpkgs.nixlore.dev>
+In-Reply-To: <108547@nixpkgs.nixlore.dev>
+References: <108547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108552#issuecomment-755607561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#issuecomment-755616988
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- nfpm
+Alright I will try to get my editor set up to use the right tool to auto format
