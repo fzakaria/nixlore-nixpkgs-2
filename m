@@ -1,36 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appgate-sdp: init at 5.1.2
-Date: Wed, 06 Jan 2021 19:59:34 +0000
-Message-ID: <108402.rc552934151@nixpkgs.nixlore.dev>
-In-Reply-To: <108402.patch.239fa096b47e@nixpkgs.nixlore.dev>
-References: <108402@nixpkgs.nixlore.dev> <108402.patch.239fa096b47e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clinfo: make it build again
+Date: Wed, 06 Jan 2021 20:02:05 +0000
+Message-ID: <108546.c755607420@nixpkgs.nixlore.dev>
+In-Reply-To: <108546@nixpkgs.nixlore.dev>
+References: <108546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108402#discussion_r552934151
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108546#issuecomment-755607420
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/appgate-sdp.nix b/nixos/modules/programs/appgate-sdp.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf config.programs.appgate-sdp.enable {
-> +    boot.kernelModules = [ "tun" ];
-> +    environment.systemPackages = [ pkgs.appgate-sdp ];
-> +    services.dbus.packages = [ pkgs.appgate-sdp ];
-> +    systemd.packages = [ pkgs.appgate-sdp ];
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Awesome! :tada: 
+Result of `nixpkgs-review pr 108546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unfortunately there is [bug](https://github.com/NixOS/nixpkgs/issues/81138) in NixOS... so additional to this you should add something like this:
+1 package built:
 
-```
-systemd.services.appgate-dumb-resolver.wantedBy =  [ "multi-user.target" ];
-systemd.services.appgatedriver.wantedBy =  [ "multi-user.target" ];
-systemd.services.appgate-dumb-resolver.wantedBy =  [ "multi-user.target" ];
-systemd.services.appgate-resolver.wantedBy =  [ "multi-user.target" ];
-```
+- clinfo
