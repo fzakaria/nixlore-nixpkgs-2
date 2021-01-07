@@ -1,34 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php73: 7.3.25 -> 7.3.26
-Date: Thu, 07 Jan 2021 12:57:34 +0000
-Message-ID: <108666.patch.c4f306e6f652@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] php74: 7.4.13 -> 7.4.14
+Date: Thu, 07 Jan 2021 12:57:35 +0000
+Message-ID: <108666.patch.42ea21782152@nixpkgs.nixlore.dev>
 In-Reply-To: <108666@nixpkgs.nixlore.dev>
 References: <108666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108666/commits/c4f306e6f6526a9ae3e7c8e19fcfd1f324287423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108666/commits/42ea217821521605c62e9b5b528ee914f88b189c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.php.net/ChangeLog-7.php#7.3.26
+https://www.php.net/ChangeLog-7.php#7.4.14
 ---
- pkgs/development/interpreters/php/7.3.nix | 4 ++--
+ pkgs/development/interpreters/php/7.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/7.3.nix b/pkgs/development/interpreters/php/7.3.nix
-index 30e26bf87a1b..13b64e8cb6e2 100644
---- a/pkgs/development/interpreters/php/7.3.nix
-+++ b/pkgs/development/interpreters/php/7.3.nix
+diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
+index b45da1fb86cb..9ee0c9c9e7cc 100644
+--- a/pkgs/development/interpreters/php/7.4.nix
++++ b/pkgs/development/interpreters/php/7.4.nix
 @@ -4,8 +4,8 @@ let
    generic = (import ./generic.nix) _args;
  
    base = callPackage generic (_args // {
--    version = "7.3.25";
--    sha256 = "1yq2fwpg9jgcafcrq4ffqm52r0f80pi6zy7fj1yb1qwim96mlcb9";
-+    version = "7.3.26";
-+    sha256 = "0klxnf6nhsib9b2mdls1x2wbpi04gmgwxajbn593rzalh5y5l7ip";
+-    version = "7.4.13";
+-    sha256 = "1nhzldjp8jfd1hivfyn5wydim5daibz0vkfxgys2xj8igs2kk8qm";
++    version = "7.4.14";
++    sha256 = "1xm1s2w9fsd8q7kjbpqw8s4bs7ggziwws23m0ykkmvmd0l3cm2b8";
+   });
  
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = lib.optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
+ in base.withExtensions ({ all, ... }: with all; ([
