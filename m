@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] [WIP] Lomiri DE
-Date: Thu, 07 Jan 2021 16:29:54 +0000
-Message-ID: <108366.rc553438323@nixpkgs.nixlore.dev>
-In-Reply-To: <108366.rc551142269@nixpkgs.nixlore.dev>
-References: <108366@nixpkgs.nixlore.dev> <108366.rc551142269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: improve assertion messages
+Date: Thu, 07 Jan 2021 16:33:49 +0000
+Message-ID: <108541.rc553440641@nixpkgs.nixlore.dev>
+In-Reply-To: <108541.rc552425770@nixpkgs.nixlore.dev>
+References: <108541@nixpkgs.nixlore.dev> <108541.rc552425770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108366#discussion_r553438323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108541#discussion_r553440641
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/click/default.nix b/pkgs/desktops/lomiri/click/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    pname = "click-unstable";
-> +    inherit version src;
-> +
-> +    nativeBuildInputs = [ perl wrapGAppsHook ];
-> +
-> +    propagatedBuildInputs = [ click-c ] ++ (with python3.pkgs; [ chardet pygobject3 ]);
-> +
-> +    configurePhase = ''
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -93,11 +93,11 @@ in {
+>      assertions = [
+>        {
+>          assertion = cfg.pulse.enable -> !config.hardware.pulseaudio.enable;
+> -        message = "PipeWire based PulseAudio server emulation replaces PulseAudio";
+> +        message = "PipeWire based PulseAudio server emulation replaces PulseAudio. Disable `hardware.pulseaudio.enable`";
 
-Hooks and setup scripts might expect the phase to exist and do something. Generally use pre and post and as a last resort overwrite something with adding runHook preConfigure and runHook postConfigure.
+Yep, thank you. I was also thinking of changing it to something like that to make it clearer. The only possible confusion is that in some cases you don't have to explicitly set `hardware.pulseaudio.enable` to false because in some environments it defaults to false, but this is clearer than the original message.
