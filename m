@@ -1,38 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.subarulink: init at 0.3.11
-Date: Thu, 07 Jan 2021 21:55:36 +0000
-Message-ID: <108724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.stdiomask: init at 0.0.6
+Date: Thu, 07 Jan 2021 21:55:37 +0000
+Message-ID: <108724.patch.12a7ca1e39eb@nixpkgs.nixlore.dev>
+In-Reply-To: <108724@nixpkgs.nixlore.dev>
+References: <108724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108724/commits/12a7ca1e39eb1dbc421ad5cdaf24c4f0684dc854
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for interacting with STARLINK-enabled vehicle.
-
-https://github.com/G-Two/subarulink
-
-This is a Home Assistant (HACS) dependency.
-
-This add in addition [`stdiomask`](https://github.com/asweigart/stdiomask).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108724
-base-commit: a306b088f6f1f2f66bdb01de654e6e2f51b3b937
+ .../python-modules/stdiomask/default.nix      | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stdiomask/default.nix
+
+diff --git a/pkgs/development/python-modules/stdiomask/default.nix b/pkgs/development/python-modules/stdiomask/default.nix
+new file mode 100644
+index 000000000000..8ef59074fc00
+--- /dev/null
++++ b/pkgs/development/python-modules/stdiomask/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "stdiomask";
++  version = "0.0.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "19m3p6i7fj7nmkbsjhiha3f2l7d05j9gf9ha2pd0pqfrx9lp1r61";
++  };
++
++  # tests are not published: https://github.com/asweigart/stdiomask/issues/5
++  doCheck = false;
++  pythonImportsCheck = [ "stdiomask" ];
++
++  meta = with lib; {
++    description = "Python module for masking passwords";
++    homepage = "https://github.com/asweigart/stdiomask";
++    license = with licenses; [ gpl3Plus ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
