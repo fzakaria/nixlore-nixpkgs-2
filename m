@@ -1,33 +1,27 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.formulahendry.auto-rename-tag: 0.1.5 -> 0.1.6
-Date: Thu, 07 Jan 2021 23:47:04 +0000
-Message-ID: <108733.patch.623bc4704d63@nixpkgs.nixlore.dev>
-In-Reply-To: <108733@nixpkgs.nixlore.dev>
-References: <108733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernelPatches: ath driver: allow setting regulatory domain
+Date: Thu, 07 Jan 2021 23:50:03 +0000
+Message-ID: <108725.rc553659701@nixpkgs.nixlore.dev>
+In-Reply-To: <108725.patch.af8abf141d84@nixpkgs.nixlore.dev>
+References: <108725@nixpkgs.nixlore.dev> <108725.patch.af8abf141d84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108733/commits/623bc4704d6397e3d2ed0367559c9b1af9adb98c
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108725#discussion_r553659701
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/hardware/network/ath-user-regd.nix b/nixos/modules/hardware/network/ath-user-regd.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +with lib;
+> +let
+> +  kernelVersion = config.boot.kernelPackages.kernel.version;
+> +  linuxKernelMinVersion = "5.8";
+> +  kernelPatch = pkgs.kernelPatches.ath_regd_optional // {
+> +    extraConfig = ''
+> +      ATH_USER_REGD y
+> +    '';
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 07963f17cb22..627ca436ec1d 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -111,8 +111,8 @@ let
-         mktplcRef = {
-           name = "auto-rename-tag";
-           publisher = "formulahendry";
--          version = "0.1.5";
--          sha256 = "1ic3nxpcan8wwwzwm099plkn7fdy0zz2575rh4znc4sqgcqywh2i";
-+          version = "0.1.6";
-+          sha256 = "0cqg9mxkyf41brjq2c764w42lzyn6ffphw6ciw7xnqk1h1x8wwbs";
-         };
-         meta = {
-           license = stdenv.lib.licenses.mit;
+Can you use `structuredExtraConfig` instead? Like this: https://github.com/NixOS/nixpkgs/blob/bf0589a3c5f049c2aafafcc0bd5d32119d00ddc2/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix#L28-L36
