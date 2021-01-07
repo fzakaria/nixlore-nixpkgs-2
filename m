@@ -1,29 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Thu, 07 Jan 2021 05:20:07 +0000
-Message-ID: <108562.rc553114554@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.patch.77fdefa2a8a5@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.patch.77fdefa2a8a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
+Date: Thu, 07 Jan 2021 05:27:30 +0000
+Message-ID: <108602.c755893341@nixpkgs.nixlore.dev>
+In-Reply-To: <108602@nixpkgs.nixlore.dev>
+References: <108602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r553114554
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-755893341
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/octave-modules/linear-algebra/default.nix b/pkgs/development/octave-modules/linear-algebra/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +, octave
-> +}:
-> +
-> +buildOctaveLibrary rec {
-> +  pname = "linear-algebra";
-> +  version = "2.2.3";
-> +
-> +  src = builtins.fetchurl {
-
-```suggestion
-  src = fetchurl {
+@mweinelt https://github.com/zigpy/zigpy-znp/commit/628d4a4235e9375b12221a6ef416ae11e367e527
+I can't figure out how to make pytest skip that test though.
+I tried either of
+```nix
+pytestFlags = [
+  "--deselect=tests/application/test_requests.py::test_force_remove"
+  "-k 'not test_force_remove'"
+];
 ```
