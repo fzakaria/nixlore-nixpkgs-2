@@ -1,27 +1,27 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Thu, 07 Jan 2021 18:39:16 +0000
-Message-ID: <108562.rc553511567@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.rc552655272@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.rc552655272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 0.22.1 -> 0.22.2
+Date: Thu, 07 Jan 2021 18:39:31 +0000
+Message-ID: <108694.rc553511677@nixpkgs.nixlore.dev>
+In-Reply-To: <108694.patch.70e72558318b@nixpkgs.nixlore.dev>
+References: <108694@nixpkgs.nixlore.dev> <108694.patch.70e72558318b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r553511567
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108694#discussion_r553511677
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
+> @@ -11,19 +11,19 @@
 > [...]
-> +
-> +in rec {
-> +
-> +  control = callPackage ../development/octave-modules/control {
-> +    gfortran = gfortran;
-> +    autoreconfHook = autoreconfHook;
-> +    lapack = lapack;
-> +    blas = blas;
+> +    hash = "sha256-i36MYTMkbSuWxxlWUDsyYMay/4Mg7M5jEFhHM60UrkM=";
+>    };
+>  
+>    nativeBuildInputs = [ pkgconfig asciidoctor installShellFiles ];
+>    buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin Security;
+>  
+> -  cargoSha256 = "sha256-LoNm2/6/FgTKp95ETODY39D8Ou+9X+IXIy625YW9AFI=";
+> +  cargoSha256 = "sha256-mnDUIJhEGNoh3eq2Vhww1T/tpZh9RP+RxbRsBNrpOzw=";
 
-See https://github.com/NixOS/nixpkgs/pull/108562/commits/a9597730631bb5f8b0086a273811a930cbb7b6a0 and https://github.com/NixOS/nixpkgs/pull/108562/commits/c84fc2e6beb428e549f966e2acfe4c5406f65e08
+Just a note (perhaps for future updates): if a SRI hash is used, you can also use `cargoHash`.
