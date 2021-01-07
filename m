@@ -1,72 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.geopy: update test part and meta
-Date: Thu, 07 Jan 2021 12:35:35 +0000
-Message-ID: <108663.patch.6faf1402f31d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: update component-packages
+Date: Thu, 07 Jan 2021 12:35:36 +0000
+Message-ID: <108663.patch.6026f1cdeb85@nixpkgs.nixlore.dev>
 In-Reply-To: <108663@nixpkgs.nixlore.dev>
 References: <108663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108663/commits/6faf1402f31d0655290caf566aa2917f7eb3c6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108663/commits/6026f1cdeb855d7e229a0fda10d3d791bf8f5da5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/geopy/default.nix          | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
-index 6b8dedd04369..693a4221ee09 100644
---- a/pkgs/development/python-modules/geopy/default.nix
-+++ b/pkgs/development/python-modules/geopy/default.nix
-@@ -1,18 +1,16 @@
--{ lib, stdenv
-+{ lib
-+, async_generator
- , buildPythonPackage
- , fetchFromGitHub
--, isPy3k
- , geographiclib
-+, isPy3k
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "geopy";
-   version = "2.1.0";
--
-   disabled = !isPy3k; # only Python 3
--  doCheck = false; # Needs network access
--
--  propagatedBuildInputs = [ geographiclib ];
- 
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -21,10 +19,24 @@ buildPythonPackage rec {
-     sha256 = "0239a4achk49ngagb6aqy6cgzfwgbxir07vwi13ysbpx78y0l4g9";
-   };
- 
-+  propagatedBuildInputs = [ geographiclib ];
-+
-+  checkInputs = [
-+    async_generator
-+    pytestCheckHook
-+  ];
-+
-+  # Exclude tests which perform API calls
-+  pytestFlagsArray = [ "--ignore test/geocoders/" ];
-+  pythonImportsCheck = [ "geopy" ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     homepage = "https://github.com/geopy/geopy";
-     description = "Python Geocoding Toolbox";
--    license = licenses.mit;
--    maintainers = with maintainers; [GuillaumeDesforges];
-+    changelog = "https://github.com/geopy/geopy/releases/tag/${version}";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ GuillaumeDesforges ];
-   };
- }
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index dae44b9588e6..c7cb55f844ec 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -39,7 +39,7 @@
+     "apns" = ps: with ps; [ ]; # missing inputs: apns2
+     "apple_tv" = ps: with ps; [ aiohttp-cors netdisco pyatv zeroconf ];
+     "apprise" = ps: with ps; [ apprise ];
+-    "aprs" = ps: with ps; [ ]; # missing inputs: aprslib geopy
++    "aprs" = ps: with ps; [ geopy ]; # missing inputs: aprslib
+     "aqualogic" = ps: with ps; [ ]; # missing inputs: aqualogic
+     "aquostv" = ps: with ps; [ ]; # missing inputs: sharp_aquos_rc
+     "arcam_fmj" = ps: with ps; [ ]; # missing inputs: arcam-fmj
