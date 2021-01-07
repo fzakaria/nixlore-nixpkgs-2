@@ -1,21 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fanzeyi" <fanzeyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
-Date: Thu, 07 Jan 2021 04:34:54 +0000
-Message-ID: <108625.c755877570@nixpkgs.nixlore.dev>
-In-Reply-To: <108625@nixpkgs.nixlore.dev>
-References: <108625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: add darwin support
+Date: Thu, 07 Jan 2021 04:51:39 +0000
+Message-ID: <108632.c755882504@nixpkgs.nixlore.dev>
+In-Reply-To: <108632@nixpkgs.nixlore.dev>
+References: <108632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#issuecomment-755877570
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108632#issuecomment-755882504
+X-GitHub-Login: fanzeyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not quite sure what about the gamma configuration though, it looks like it needs an external dependency (gammastep) to work
+This should be ready to be reviewed. It will produce `WezTerm.app` at `~/.nix-profile/Applications` which aligns with what the package iTerm2.app does.
 
-`gamma-day` and `gamma-night` are available in `redshift`: https://github.com/jonls/redshift/blob/master/redshift.conf.sample#L39-L40.
-
-BTW, `gammastep` (https://gitlab.com/chinstrap/gammastep/) is a fork of `redshift` that supports Wayland, not a dependency of `redshift`. It supports pretty much the same settings. It is the recommended fork for `sway` (AFAIK) after `redshift-wlr` was abandoned.
-
-Edit: Looking at gamma, never knew it supported `gamma-{day,night}=0.8:0.7:0.8` format (that is, one for each RGB color, I always used the single float version). I will change this later to support `with types; (either float str)`, maybe someone will want to use it that way.
+I don't think I can test sandbox mode on macOS since after I turning it on nix panics with a loader error.
