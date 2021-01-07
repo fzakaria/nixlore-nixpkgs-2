@@ -1,76 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylacrosse: init at 0.4
-Date: Thu, 07 Jan 2021 16:17:35 +0000
-Message-ID: <108686.patch.3c21ca726640@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Thu, 07 Jan 2021 16:17:36 +0000
+Message-ID: <108686.patch.897815b331da@nixpkgs.nixlore.dev>
 In-Reply-To: <108686@nixpkgs.nixlore.dev>
 References: <108686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108686/commits/3c21ca726640a577deb66d4df0cc3b48938458b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108686/commits/897815b331da449f296917956e9f57fb0de2a7e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylacrosse/default.nix     | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylacrosse/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pylacrosse/default.nix b/pkgs/development/python-modules/pylacrosse/default.nix
-new file mode 100644
-index 000000000000..74b244f52965
---- /dev/null
-+++ b/pkgs/development/python-modules/pylacrosse/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, nose
-+, pyserial
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pylacrosse";
-+  version = "0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "hthiery";
-+    repo = "python-lacrosse";
-+    rev = version;
-+    sha256 = "0g5hqm8lq0gsnvhcydjk54rjf7lpxzph8k7w1nnvnqfbhf31xfcf";
-+  };
-+
-+  propagatedBuildInputs = [ pyserial ];
-+
-+  checkInputs = [
-+    mock
-+    nose
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pylacrosse" ];
-+
-+  meta = with lib; {
-+    description = "Python library for Jeelink LaCrosse";
-+    homepage = "https://github.com/hthiery/python-lacrosse";
-+    license = with licenses; [ lgpl2Plus ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad775f0712b3..86bac183f2d5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5341,6 +5341,8 @@ in {
- 
-   pykwalify = callPackage ../development/python-modules/pykwalify { };
- 
-+  pylacrosse = callPackage ../development/python-modules/pylacrosse { };
-+
-   pylama = callPackage ../development/python-modules/pylama { };
- 
-   pylast = callPackage ../development/python-modules/pylast { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 6df1239537eb..ea98b38500b4 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -424,7 +424,7 @@
+     "konnected" = ps: with ps; [ aiohttp-cors ]; # missing inputs: konnected
+     "kulersky" = ps: with ps; [ ]; # missing inputs: pykulersky
+     "kwb" = ps: with ps; [ ]; # missing inputs: pykwb
+-    "lacrosse" = ps: with ps; [ ]; # missing inputs: pylacrosse
++    "lacrosse" = ps: with ps; [ pylacrosse ];
+     "lametric" = ps: with ps; [ ]; # missing inputs: lmnotify
+     "lannouncer" = ps: with ps; [ ];
+     "lastfm" = ps: with ps; [ pylast ];
