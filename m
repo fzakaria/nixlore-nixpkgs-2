@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: grocy-2.7.1: 1 advisory [5.4]
-Date: Thu, 07 Jan 2021 12:08:15 +0000
-Message-ID: <106197.closed.1610021295@nixpkgs.nixlore.dev>
-In-Reply-To: <106197@nixpkgs.nixlore.dev>
-References: <106197@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: postgresql-10.14: 2 advisories [8.8]
+Date: Thu, 07 Jan 2021 12:15:37 +0000
+Message-ID: <106227.c756081273@nixpkgs.nixlore.dev>
+In-Reply-To: <106227@nixpkgs.nixlore.dev>
+References: <106227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106227#issuecomment-756081273
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can be closed as soon as #108495 is on 20.09.
