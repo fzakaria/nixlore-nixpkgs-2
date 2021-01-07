@@ -1,17 +1,22 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Thu, 07 Jan 2021 20:41:50 +0000
-Message-ID: <108041.c756371712@nixpkgs.nixlore.dev>
-In-Reply-To: <108041@nixpkgs.nixlore.dev>
-References: <108041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
+Date: Thu, 07 Jan 2021 20:46:29 +0000
+Message-ID: <107652.c756374211@nixpkgs.nixlore.dev>
+In-Reply-To: <107652@nixpkgs.nixlore.dev>
+References: <107652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#issuecomment-756371712
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-756374211
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> gnuradio: https://hastebin.com/raw/alabijapef
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Seems unrelated too (gtk dependency not detected)
+Result of `nixpkgs-review pr 107652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- mathics
