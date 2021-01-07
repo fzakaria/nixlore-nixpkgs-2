@@ -1,27 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texinfo: texinfoInteractive t/malformed-split.sh hangs
-Date: Thu, 07 Jan 2021 14:24:07 +0000
-Message-ID: <108675@nixpkgs.nixlore.dev>
+Subject: Re: webbrowser-29.0.0rc1 fails to build on master
+Date: Thu, 07 Jan 2021 14:25:53 +0000
+Message-ID: <108615.c756148446@nixpkgs.nixlore.dev>
+In-Reply-To: <108615@nixpkgs.nixlore.dev>
+References: <108615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108675
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108615#issuecomment-756148446
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Hello, I don't know why you mentioned the other person, since I'm the only maintainer, but know that I do not maintain this derivation anymore.
+And the version is outdated, there are now release versions out (https://git.nuegia.net/webbrowser.git/ version 29.1.1).
 
-When (re)building texinfoInteractive, all tests up until `t/split.sh` pass, but `t/malformed-split.sh` hangs.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
-`nix-build '<nixpkgs>' -A texinfoInteractive --check` (in my case on nixos-unstable, 1a57d96edd156958b12782e8c8b6a374142a7248 and d9dba88d08a9cdf483c3d45f0d7220cf97a4ce64)
-
-**Additional context**
-
-Interesting comment at https://www.mail-archive.com/cygwin-patches@cygwin.com/msg08053.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108675
+Someone should take maintainership and update it, or delete it.
