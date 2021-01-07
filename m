@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: add darwin support
-Date: Thu, 07 Jan 2021 18:52:30 +0000
-Message-ID: <108632.c756310071@nixpkgs.nixlore.dev>
-In-Reply-To: <108632@nixpkgs.nixlore.dev>
-References: <108632@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel 5.10.5 hardened: error build
+Date: Thu, 07 Jan 2021 18:52:46 +0000
+Message-ID: <108707.c756310246@nixpkgs.nixlore.dev>
+In-Reply-To: <108707@nixpkgs.nixlore.dev>
+References: <108707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108632#issuecomment-756310071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108707#issuecomment-756310246
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108632` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- wezterm
+I built this successfully last night... Let me check :D
