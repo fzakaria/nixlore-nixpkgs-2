@@ -1,20 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pyairvisual: 5.0.4 -> 5.0.5
-Date: Thu, 07 Jan 2021 16:06:35 +0000
-Message-ID: <108677.c756210530@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 16:06:38 +0000
+Message-ID: <108677.r563612949@nixpkgs.nixlore.dev>
 In-Reply-To: <108677@nixpkgs.nixlore.dev>
 References: <108677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108677#issuecomment-756210530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108677#pullrequestreview-563612949
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python37Packages.pyairvisual
-- python38Packages.pyairvisual
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
