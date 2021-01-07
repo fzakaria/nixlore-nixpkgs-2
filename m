@@ -1,10 +1,12 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernelPatches: ath driver: allow setting regulatory domain
-Date: Thu, 07 Jan 2021 22:07:32 +0000
-Message-ID: <108725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernelPatches: ath driver: allow setting regulatory domain
+Date: Thu, 07 Jan 2021 22:07:33 +0000
+Message-ID: <108725.patch.af8abf141d84@nixpkgs.nixlore.dev>
+In-Reply-To: <108725@nixpkgs.nixlore.dev>
+References: <108725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108725/commits/af8abf141d84d9b72199d0648248bd3c5f4f123e
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,26 +27,83 @@ networking.wireless.athUserRegulatoryDomain which, if enabled, applies
 the patch and sets the kernel config option ATH_USER_REGD.
 
 The original OpenWRT patch targets Linux 5.8.
-
-Tested with a Compex WLE900VX (Qualcomm Atheros QCA986x/988x 802.11ac)
-on NixOS master running Linux 5.10.5.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108725
-base-commit: 9414948a5a19463acce5a7f2b2206c39ecb6359f
+ .../hardware/network/ath-user-regd.nix        | 31 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ pkgs/os-specific/linux/kernel/patches.nix     | 13 ++++++++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 nixos/modules/hardware/network/ath-user-regd.nix
+
+diff --git a/nixos/modules/hardware/network/ath-user-regd.nix b/nixos/modules/hardware/network/ath-user-regd.nix
+new file mode 100644
+index 000000000000..b5ade5ed5010
+--- /dev/null
++++ b/nixos/modules/hardware/network/ath-user-regd.nix
+@@ -0,0 +1,31 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let
++  kernelVersion = config.boot.kernelPackages.kernel.version;
++  linuxKernelMinVersion = "5.8";
++  kernelPatch = pkgs.kernelPatches.ath_regd_optional // {
++    extraConfig = ''
++      ATH_USER_REGD y
++    '';
++  };
++in
++{
++  options.networking.wireless.athUserRegulatoryDomain = mkOption {
++    default = false;
++    type = types.bool;
++    description = ''
++      If enabled, sets the ATH_USER_REGD kernel config switch to true to
++      disable the enforcement of EEPROM regulatory restrictions for ath
++      drivers. Requires at least Linux ${linuxKernelMinVersion}.
++    '';
++  };
++
++  config = mkIf config.networking.wireless.athUserRegulatoryDomain {
++    assertions = singleton {
++      assertion = lessThan 0 (builtins.compareVersions kernelVersion linuxKernelMinVersion);
++      message = "ATH_USER_REGD patch for kernels older than ${linuxKernelMinVersion} not ported yet!";
++    };
++    boot.kernelPatches = [ kernelPatch ];
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8fd5d4519fdd..f5c4c0b67152 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -52,6 +52,7 @@
+   ./hardware/ledger.nix
+   ./hardware/logitech.nix
+   ./hardware/mcelog.nix
++  ./hardware/network/ath-user-regd.nix
+   ./hardware/network/b43.nix
+   ./hardware/network/intel-2200bg.nix
+   ./hardware/nitrokey.nix
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index b0eb2be2a4c9..45e21784c9bd 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -1,6 +1,19 @@
+ { lib, fetchpatch, fetchurl }:
+ 
+ {
++  ath_regd_optional = rec {
++    name = "ath_regd_optional";
++    patch = fetchpatch {
++      name = name + ".patch";
++      url = "https://github.com/openwrt/openwrt/raw/ed2015c38617ed6624471e77f27fbb0c58c8c660/package/kernel/mac80211/patches/ath/402-ath_regd_optional.patch";
++      sha256 = "1ssDXSweHhF+pMZyd6kSrzeW60eb6MO6tlf0il17RC0=";
++      postFetch = ''
++        sed -i 's/CPTCFG_/CONFIG_/g' $out
++        sed -i '/--- a\/local-symbols/,$d' $out
++      '';
++    };
++  };
++
+   bridge_stp_helper =
+     { name = "bridge-stp-helper";
+       patch = ./bridge-stp-helper.patch;
