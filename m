@@ -1,18 +1,32 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webbrowser-29.0.0rc1 fails to build on master
-Date: Thu, 07 Jan 2021 14:25:53 +0000
-Message-ID: <108615.c756148446@nixpkgs.nixlore.dev>
-In-Reply-To: <108615@nixpkgs.nixlore.dev>
-References: <108615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: make more secrets persistent
+Date: Thu, 07 Jan 2021 14:26:43 +0000
+Message-ID: <108676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108615#issuecomment-756148446
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108676
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I don't know why you mentioned the other person, since I'm the only maintainer, but know that I do not maintain this derivation anymore.
-And the version is outdated, there are now release versions out (https://git.nuegia.net/webbrowser.git/ version 29.1.1).
+###### Motivation for this change
+Added JWT_SECRET and INTERNAL_TOKEN to be persistent, like SECRET_KEY and LFS_JWT_SECRET do. Also renamed some vars belonging to SECRET_KEY and LFS_JWT_SECRET to get a consistent naming scheme over all secrets.
 
-Someone should take maintainership and update it, or delete it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108676
+base-commit: 65aca46e9e300b7f8d4451926449283b82330b41
