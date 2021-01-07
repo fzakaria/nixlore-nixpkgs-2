@@ -1,12 +1,12 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Thu, 07 Jan 2021 18:06:53 +0000
-Message-ID: <105877.rc553495409@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 18:23:45 +0000
+Message-ID: <105877.rc553503752@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc553443150@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc553443150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553495409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553503752
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    '' else "";
 > +  ocamlPackages = if isNull (args.ocamlPackages or null) then args.ocamlPackages else
 
-I fixed my mistake and documented the new instructions... which are using an attribute `customOcamlPackages`.
+https://github.com/NixOS/nixpkgs/blob/14ee56c849763beafce003258fa7ce2ba9512599/doc/languages-frameworks/coq.section.md
