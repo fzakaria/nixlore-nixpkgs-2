@@ -1,23 +1,23 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
-Date: Thu, 07 Jan 2021 04:14:59 +0000
-Message-ID: <108625.r563199738@nixpkgs.nixlore.dev>
-In-Reply-To: <108625@nixpkgs.nixlore.dev>
-References: <108625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.48.0 -> 1.49.0
+Date: Thu, 07 Jan 2021 04:30:30 +0000
+Message-ID: <108635.rc553103097@nixpkgs.nixlore.dev>
+In-Reply-To: <108635.rc553089629@nixpkgs.nixlore.dev>
+References: <108635@nixpkgs.nixlore.dev> <108635.rc553089629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#pullrequestreview-563199738
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108635#discussion_r553103097
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10207,14 +10207,14 @@ in
+>    rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+>    };
+> -  rust_1_48 = callPackage ../development/compilers/rust/1_48.nix {
 
-Looks fine to me. Not quite sure what about the gamma configuration though, it looks like it needs an external dependency (`gammastep`) to work, though if it doesn't break the configuration parsing it's probably fine (though it will probably fall under unexpected behavior).
-
-Nothing else for me to note except nitpicks which probably don't matter. Doesn't break system evaluation on my end.
-
-You can probably put the entire configuration inside `extraConfig` but I don't think it would provide any extra benefit unless you are using `nixos-option` to view the attribute set.
-
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+We don't have this for rust 1.47 or 1.46 or 1.44 or any version before that. The error someone will get when trying to use rust_1_48 is good enough.
+With a few exceptions there is no reason to refer to a specific Rust version, because the Rust team does a great job with their stability promises. They build _all_ crates in the crates.io registry and individually address anything that starts failing with a new Rust version with the authors.
