@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyairvisual: 5.0.4 -> 5.0.5
-Date: Thu, 07 Jan 2021 14:31:00 +0000
-Message-ID: <108677.c756151400@nixpkgs.nixlore.dev>
-In-Reply-To: <108677@nixpkgs.nixlore.dev>
-References: <108677@nixpkgs.nixlore.dev>
+Subject: Re: webbrowser-29.0.0rc1 fails to build on master
+Date: Thu, 07 Jan 2021 14:32:09 +0000
+Message-ID: <108615.c756152056@nixpkgs.nixlore.dev>
+In-Reply-To: <108615@nixpkgs.nixlore.dev>
+References: <108615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108677#issuecomment-756151400
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108615#issuecomment-756152056
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  python3Packages.pyairvisual: update attributes 
-
-This would be the meta attribute set, so `update meta` would be more fitting.
+I submitted a change that removes ccache as a build dependency, but I'm not a maintainer.
