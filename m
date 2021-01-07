@@ -1,15 +1,19 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-pam:_Drop_musl_patch_that=E2=80=99s_appli?= =?utf-8?q?ed_upstream?=
-Date: Thu, 07 Jan 2021 16:54:42 +0000
-Message-ID: <108693.c756239722@nixpkgs.nixlore.dev>
-In-Reply-To: <108693@nixpkgs.nixlore.dev>
-References: <108693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt512: 5.12.9 -> 5.12.10
+Date: Thu, 07 Jan 2021 17:06:43 +0000
+Message-ID: <108687.r563662602@nixpkgs.nixlore.dev>
+In-Reply-To: <108687@nixpkgs.nixlore.dev>
+References: <108687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108693#issuecomment-756239722
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108687#pullrequestreview-563662602
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobim, since you look at the previous musl related fix, maybe you can check this one too?
+Approved.
+
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
