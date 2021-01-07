@@ -1,75 +1,33 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZTS: ZFS Test Suite
-Date: Thu, 07 Jan 2021 23:38:29 +0000
-Message-ID: <108649.c756452465@nixpkgs.nixlore.dev>
-In-Reply-To: <108649@nixpkgs.nixlore.dev>
-References: <108649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.formulahendry.auto-rename-tag: init at 0.1.5
+Date: Thu, 07 Jan 2021 23:47:02 +0000
+Message-ID: <108733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108649#issuecomment-756452465
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108733
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A first attempt at getting this to work. It appears that the ZTS test assume a FHS at first glance, that might either require some patching or running in a FHS env (don't know if we can do that though?).
+###### Motivation for this change
 
-Current output is:
+Add support for [Visual Studio Code extension Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
 
-`zfs-tests.sh: /sbin/losetup utility must be installed`
+###### Things done
 
-After that some other tools might need replacing and then we'll have to see what breaks. It doesn't seem like this is as easy as I hoped, but maybe it's okay.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```nix
-# nixpkgs/nixos/tests/zfs-tests.nix
-import ./make-test-python.nix ({ pkgs, ... } : {
-  name = "zfs-tests";
-  meta = with pkgs.stdenv.lib.maintainers; {
-    maintainers = [ mindavi ];
-  };
-
-  machine =
-    { lib, pkgs, config, ... }:
-    with lib;
-    { users.users.alice = { isNormalUser = true; group = "wheel"; };
-      imports = [ ./common/user-account.nix ];
-      nixpkgs.overlays = [
-        (self: super: {
-          zfs = super.zfs.overrideAttrs (oldAttrs: {
-            postPatch = (oldAttrs.postPatch or "") + ''
-              substituteInPlace scripts/zfs-tests.sh \
-                --replace \$STF_PATH/ksh ${pkgs.ksh}/bin/ksh
-              # Patching probably required for more binaries
-              # Maybe FHS environment would be better?
-              echo Patched ksh to ${pkgs.ksh}/bin/ksh
-              grep "This test suite requires ksh" scripts/zfs-tests.sh
-            '';
-          });
-        })
-      ];
-      virtualisation.emptyDiskImages = [ 4096 ];
-      security.sudo.wheelNeedsPassword = false;
-      boot.kernelModules = [ "zfs" ];
-      boot.supportedFilesystems = [ "zfs" ];
-      environment.systemPackages = [
-        pkgs.gcc
-        pkgs.zfs
-        pkgs.ksh
-        #pkgs.gzip
-        #pkgs.gunzip
-      ];
-      networking.hostId = "abcdef01";
-      # virtualisation.writableStore = true; # may be needed for the zfs tests
-    };
-
-  testScript = ''
-      start_all()
-      machine.succeed("modprobe zfs", "zfs version", "id")
-      machine.succeed(
-          "su - alice ${pkgs.zfs}/share/zfs/zfs-tests.sh"
-      )
-    '';
-})
-```
-
-Note that this requires that the line in the zfs package `pkgs/os-specific/linux/zfs/default.nix` that removes the tests is removed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108733
+base-commit: 9414948a5a19463acce5a7f2b2206c39ecb6359f
