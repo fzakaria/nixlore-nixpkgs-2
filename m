@@ -1,23 +1,28 @@
-From: "stevana" <stevana@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
-Date: Thu, 07 Jan 2021 10:13:04 +0000
-Message-ID: <105815.rc553233041@nixpkgs.nixlore.dev>
-In-Reply-To: <105815.rc550913281@nixpkgs.nixlore.dev>
-References: <105815@nixpkgs.nixlore.dev> <105815.rc550913281@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 12:12:32 +0000
+Message-ID: <105815.c756079796@nixpkgs.nixlore.dev>
+In-Reply-To: <105815@nixpkgs.nixlore.dev>
+References: <105815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#discussion_r553233041
-X-GitHub-Login: stevana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-756079796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
-> @@ -1,48 +1,60 @@
-> -{ stdenv, fetchurl, perl, unzip, glibc, zlib, setJavaClassPath }:
-> +{ stdenv, fetchurl, perl, unzip, glibc, zlib, setJavaClassPath, lib, darwin, openssl }:
->  
->  let
-> +  platform = if stdenv.isDarwin then "darwin-amd64" else "linux-amd64";
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I'm sorry, but I don't get what that means. Could you give/point me to an example?
+Result of `nixpkgs-review pr 105815` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- clj-kondo: log https://hastebin.com/sifotaqeza.csharp <https://hastebin.com/sifotaqeza.csharp>
+
+3 packages built:
+
+- babashka
+- graalvm11-ce
+- graalvm8-ce
