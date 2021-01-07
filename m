@@ -1,28 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Thu, 07 Jan 2021 07:04:00 +0000
-Message-ID: <108602.rc553143772@nixpkgs.nixlore.dev>
-In-Reply-To: <108602.patch.8cb55de7dc8b@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev> <108602.patch.8cb55de7dc8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coronavirus: init at 1.1.1
+Date: Thu, 07 Jan 2021 07:05:02 +0000
+Message-ID: <108616.merged.1610003102@nixpkgs.nixlore.dev>
+In-Reply-To: <108616@nixpkgs.nixlore.dev>
+References: <108616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#discussion_r553143772
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108616
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -176,6 +179,8 @@ in with py.pkgs; buildPythonApplication rec {
->      "test_cached_event_message"
->      # ValueError: count must be a positive integer (got 0)
->      "test_media_view"
-> +    # AssertionError: len(events) == 1
-> +    "test_error_posted_as_event"
-
-```suggestion
-    "test_error_posted_as_event"
-    # No keyring backends are available
-    "test_secrets_from_unrelated_fails"
-    "test_secrets_credstash"
-```
+Merged into master as e65e269b5e2b2e06400d1be26ba3c8e6cc6b0abc.
