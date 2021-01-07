@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: add darwin support
-Date: Thu, 07 Jan 2021 20:41:58 +0000
-Message-ID: <108632.merged.1610052118@nixpkgs.nixlore.dev>
-In-Reply-To: <108632@nixpkgs.nixlore.dev>
-References: <108632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-ust: python2 => python3
+Date: Thu, 07 Jan 2021 20:45:50 +0000
+Message-ID: <108682.r563813694@nixpkgs.nixlore.dev>
+In-Reply-To: <108682@nixpkgs.nixlore.dev>
+References: <108682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108682#pullrequestreview-563813694
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b139de1c5c93a632f22ee816dc23b4fa1befacaf.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
