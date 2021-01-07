@@ -1,32 +1,38 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doctest: 2.4.1 -> 2.4.4
-Date: Thu, 07 Jan 2021 17:24:57 +0000
-Message-ID: <108698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doctest: 2.4.1 -> 2.4.4
+Date: Thu, 07 Jan 2021 17:24:58 +0000
+Message-ID: <108698.patch.e2945ada1388@nixpkgs.nixlore.dev>
+In-Reply-To: <108698@nixpkgs.nixlore.dev>
+References: <108698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108698/commits/e2945ada1388c9322017ded9d95465640e2cd1ee
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update doctest to 2.4.4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108698
-base-commit: cc8db6e19b876e0ee484d8e186fc689ce1e18f6b
+ pkgs/development/libraries/doctest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/doctest/default.nix b/pkgs/development/libraries/doctest/default.nix
+index d647d5f38880..43ca46ce5517 100644
+--- a/pkgs/development/libraries/doctest/default.nix
++++ b/pkgs/development/libraries/doctest/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "doctest";
+-  version = "2.4.1";
++  version = "2.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "onqtam";
+     repo = "doctest";
+     rev = version;
+-    sha256 = "17g7n6rjs90i0b231x5s934qnr8m80ga2yg1z344bnsdiqcjd63w";
++    hash = "sha256-NqXC5948prTCi4gsaR8bJPBTrmH+rJbHsGvwkJlpjXY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
