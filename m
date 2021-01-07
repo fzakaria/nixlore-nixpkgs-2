@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Thu, 07 Jan 2021 11:29:05 +0000
-Message-ID: <102341.rc553271677@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 14:58:15 +0000
+Message-ID: <102341.rc553379690@nixpkgs.nixlore.dev>
 In-Reply-To: <102341.rc553223903@nixpkgs.nixlore.dev>
 References: <102341@nixpkgs.nixlore.dev> <102341.rc553223903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#discussion_r553271677
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#discussion_r553379690
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +      ANDROID_BINDER_IPC =     { optional = true; tristate = whenAtLeast "5.0" "y";};
 > +      ANDROID_BINDERFS =       { optional = true; tristate = whenAtLeast "5.0" "y";};
 
-@spinus this PR already adds a NixOS test
+@Mic92 Zen kernel has patches that enable building as module.
+https://github.com/zen-kernel/zen-kernel/commit/a628884e152edd7dd987eb989ddc107a2e8af713
+https://github.com/zen-kernel/zen-kernel/commit/eda591e5a88289287362cadefda66f68c580800f
