@@ -1,31 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Thu, 07 Jan 2021 16:17:36 +0000
-Message-ID: <108686.patch.897815b331da@nixpkgs.nixlore.dev>
-In-Reply-To: <108686@nixpkgs.nixlore.dev>
-References: <108686@nixpkgs.nixlore.dev>
+Subject: Re: texinfo: texinfoInteractive t/malformed-split.sh hangs
+Date: Thu, 07 Jan 2021 16:19:00 +0000
+Message-ID: <108675.c756218315@nixpkgs.nixlore.dev>
+In-Reply-To: <108675@nixpkgs.nixlore.dev>
+References: <108675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108686/commits/897815b331da449f296917956e9f57fb0de2a7e2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108675#issuecomment-756218315
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 6df1239537eb..ea98b38500b4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -424,7 +424,7 @@
-     "konnected" = ps: with ps; [ aiohttp-cors ]; # missing inputs: konnected
-     "kulersky" = ps: with ps; [ ]; # missing inputs: pykulersky
-     "kwb" = ps: with ps; [ ]; # missing inputs: pykwb
--    "lacrosse" = ps: with ps; [ ]; # missing inputs: pylacrosse
-+    "lacrosse" = ps: with ps; [ pylacrosse ];
-     "lametric" = ps: with ps; [ ]; # missing inputs: lmnotify
-     "lannouncer" = ps: with ps; [ ];
-     "lastfm" = ps: with ps; [ pylast ];
+What revision was this on? I've just tried to reproduce this but the package did build just fine on 1a57d96edd156958b12782e8c8b6a374142a7248.
