@@ -1,15 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: build with multipath tcp support
-Date: Thu, 07 Jan 2021 13:06:08 +0000
-Message-ID: <108627.c756104930@nixpkgs.nixlore.dev>
-In-Reply-To: <108627@nixpkgs.nixlore.dev>
-References: <108627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-docker: 2.0.3 -> 2.5.0
+Date: Thu, 07 Jan 2021 13:18:51 +0000
+Message-ID: <108607.c756111194@nixpkgs.nixlore.dev>
+In-Reply-To: <108607@nixpkgs.nixlore.dev>
+References: <108607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108627#issuecomment-756104930
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108607#issuecomment-756111194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MPTCP is an extension of TCP, it does add some new code even when disabled at runtime. I would be very happy to enable it as I've worked quite a bit on MPTCP (and still am) but I prefer to warn of the risk first.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- nvidia-docker
