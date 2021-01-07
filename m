@@ -1,38 +1,66 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.idna: 2.10 -> 3.1
-Date: Thu, 07 Jan 2021 12:47:44 +0000
-Message-ID: <108664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.idna: freeze at 2.10, enable tests
+Date: Thu, 07 Jan 2021 12:47:45 +0000
+Message-ID: <108664.patch.8a312e40dffb@nixpkgs.nixlore.dev>
+In-Reply-To: <108664@nixpkgs.nixlore.dev>
+References: <108664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108664/commits/8a312e40dffb0d5947b742abcab49ecf9a1d2355
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Freeze python2Packages.idna at 2.10.
-
-###### Motivation for this change
-
-https://github.com/kjd/idna/releases/tag/v3.0
-https://github.com/kjd/idna/releases/tag/v3.1
-
-Enable tests using pytestCheckHook.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108664
-base-commit: 46149d0fe8747b1118535b3070bc33675810183b
+ pkgs/development/python-modules/idna/2.10.nix | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 +++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/idna/2.10.nix
+
+diff --git a/pkgs/development/python-modules/idna/2.10.nix b/pkgs/development/python-modules/idna/2.10.nix
+new file mode 100644
+index 000000000000..d59e55bd8d7a
+--- /dev/null
++++ b/pkgs/development/python-modules/idna/2.10.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, isPy27
++}:
++
++buildPythonPackage rec {
++  pname = "idna";
++  version = "2.10";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1xmk3s92d2vq42684p61wixfmh3qpr2mw762w0n6662vhlpqf1xk";
++  };
++
++  checkInput = [ pytestCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/kjd/idna/";
++    description = "Internationalized Domain Names in Applications (IDNA)";
++    license = lib.licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 469f027270f1..a31cdd2a7892 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2962,7 +2962,10 @@ in {
+ 
+   identify = callPackage ../development/python-modules/identify { };
+ 
+-  idna = callPackage ../development/python-modules/idna { };
++  idna = if isPy27 then
++    callPackage ../development/python-modules/idna/2.10.nix { }
++  else
++    callPackage ../development/python-modules/idna { };
+ 
+   idna-ssl = callPackage ../development/python-modules/idna-ssl { };
+ 
