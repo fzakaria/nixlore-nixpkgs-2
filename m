@@ -1,22 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: fix build
-Date: Thu, 07 Jan 2021 17:28:13 +0000
-Message-ID: <108696.rc553473956@nixpkgs.nixlore.dev>
-In-Reply-To: <108696.patch.370ffaaca722@nixpkgs.nixlore.dev>
-References: <108696@nixpkgs.nixlore.dev> <108696.patch.370ffaaca722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] computecpp: 2.2.1 -> 2.3.0
+Date: Thu, 07 Jan 2021 17:28:23 +0000
+Message-ID: <108699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108696#discussion_r553473956
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108699
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7352,62 +7352,39 @@ in {
->  
->    tensorboardx = callPackage ../development/python-modules/tensorboardx { };
->  
-> -  tensorflow-bin_1 = callPackage ../development/python-modules/tensorflow/1/bin.nix {
+###### Motivation for this change
+Update ComputeCpp to 2.3.0.
 
-Please add an alias with a throw for tensorflow-bin_1.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108699
+base-commit: cc8db6e19b876e0ee484d8e186fc689ce1e18f6b
