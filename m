@@ -1,26 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyairvisual: 5.0.4 -> 5.0.5
-Date: Thu, 07 Jan 2021 16:05:39 +0000
-Message-ID: <108677.rc553423450@nixpkgs.nixlore.dev>
-In-Reply-To: <108677.patch.718840435968@nixpkgs.nixlore.dev>
-References: <108677@nixpkgs.nixlore.dev> <108677.patch.718840435968@nixpkgs.nixlore.dev>
+Subject: Re: nix-build -A pkgsMusl.coreutils fails (syntax error in configure)
+Date: Thu, 07 Jan 2021 16:05:41 +0000
+Message-ID: <108661.c756209968@nixpkgs.nixlore.dev>
+In-Reply-To: <108661@nixpkgs.nixlore.dev>
+References: <108661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108677#discussion_r553423450
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108661#issuecomment-756209968
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyairvisual/default.nix b/pkgs/development/python-modules/pyairvisual/default.nix
-> @@ -24,7 +24,7 @@ buildPythonPackage rec {
->      owner = "bachya";
->      repo = pname;
->      rev = version;
-> -    sha256 = "0z769xrb6w6bhqcq02sjryl1qyvk9dc1xfn06fc3mdqnrbr0xxj3";
-> +    sha256 = "0jjvng3py5g97gvx6rdbk5zxbn5rw8gq1ki4qi4vfsypchxbpz2q";
->    };
->  
->    nativeBuildInputs = [ poetry ];
-
-Please create an upstream issue to migrate the build-backend to `poetry-core`. See https://github.com/NixOS/nixpkgs/issues/103325.
+Indeed, with
+```diff
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index d0e032b7c10..1a0c9b2e10c 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -76,8 +76,7 @@ stdenv.mkDerivation (rec {
+   outputs = [ "out" "info" ];
+ 
+   nativeBuildInputs = [ perl xz.bin ]
+-    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ]   # due to patch
+-    ++ optionals stdenv.hostPlatform.isMusl [ autoreconfHook bison ];   # due to patch
++    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ];  # due to patch
+   configureFlags = [ "--with-packager=https://NixOS.org" ]
+     ++ optional (singleBinary != false)
+       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")
+```
+builds. I have no idea if that is a good thing, or just hiding problems, though :-)
