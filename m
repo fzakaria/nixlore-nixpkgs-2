@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.advantage_air: init at 0.2.1
-Date: Thu, 07 Jan 2021 20:35:58 +0000
-Message-ID: <107894.merged.1610051758@nixpkgs.nixlore.dev>
-In-Reply-To: <107894@nixpkgs.nixlore.dev>
-References: <107894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
+Date: Thu, 07 Jan 2021 20:41:50 +0000
+Message-ID: <108041.c756371712@nixpkgs.nixlore.dev>
+In-Reply-To: <108041@nixpkgs.nixlore.dev>
+References: <108041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#issuecomment-756371712
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0f22de78a6c0a5ec3582211b05fb2b6512d4e77.
+> gnuradio: https://hastebin.com/raw/alabijapef
+
+Seems unrelated too (gtk dependency not detected)
