@@ -1,33 +1,57 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libplacebo: fixup glslang headers path
-Date: Thu, 07 Jan 2021 22:28:48 +0000
-Message-ID: <108727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libplacebo: fixup glslang headers path
+Date: Thu, 07 Jan 2021 22:28:49 +0000
+Message-ID: <108727.patch.f44ed8abd41d@nixpkgs.nixlore.dev>
+In-Reply-To: <108727@nixpkgs.nixlore.dev>
+References: <108727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108727/commits/f44ed8abd41d7fcd86a632ffb9c800f4665decbe
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 See: https://github.com/NixOS/nixpkgs/issues/108723
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108727
-base-commit: 372806018c8086c8e86d192da0e0e34899632c30
+ pkgs/development/libraries/libplacebo/default.nix   |  4 ++++
+ .../libraries/libplacebo/glsl-import.patch          | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/libplacebo/glsl-import.patch
+
+diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
+index ac8552fa9ef4..7d120f604d8d 100644
+--- a/pkgs/development/libraries/libplacebo/default.nix
++++ b/pkgs/development/libraries/libplacebo/default.nix
+@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
+   pname = "libplacebo";
+   version = "2.72.2";
+ 
++  patches = [
++    ./glsl-import.patch
++  ];
++
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+diff --git a/pkgs/development/libraries/libplacebo/glsl-import.patch b/pkgs/development/libraries/libplacebo/glsl-import.patch
+new file mode 100644
+index 000000000000..f2ef362c65b1
+--- /dev/null
++++ b/pkgs/development/libraries/libplacebo/glsl-import.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/glsl/glslang.cc b/src/glsl/glslang.cc
++index f701acc..c64cbf5 100644
++--- a/src/glsl/glslang.cc
+++++ b/src/glsl/glslang.cc
++@@ -26,7 +26,7 @@ extern "C" {
++ 
++ #include <glslang/Include/ResourceLimits.h>
++ #include <glslang/Public/ShaderLang.h>
++-#include <SPIRV/GlslangToSpv.h>
+++#include <glslang/SPIRV/GlslangToSpv.h>
++ 
++ #include "glslang.h"
++ 
