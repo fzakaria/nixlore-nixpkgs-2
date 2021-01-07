@@ -1,24 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
-Date: Thu, 07 Jan 2021 16:38:33 +0000
-Message-ID: <101471.rc553443633@nixpkgs.nixlore.dev>
-In-Reply-To: <101471.patch.d274ef1aa4d5@nixpkgs.nixlore.dev>
-References: <101471@nixpkgs.nixlore.dev> <101471.patch.d274ef1aa4d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+Date: Thu, 07 Jan 2021 19:44:39 +0000
+Message-ID: <101510.rc553548839@nixpkgs.nixlore.dev>
+In-Reply-To: <101510.rc513734827@nixpkgs.nixlore.dev>
+References: <101510@nixpkgs.nixlore.dev> <101510.rc513734827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#discussion_r553443633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#discussion_r553548839
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/redshift-plasma-applet/default.nix b/pkgs/applications/misc/redshift-plasma-applet/default.nix
-> @@ -13,6 +13,13 @@ stdenv.mkDerivation {
->      sha256 = "122nnbafa596rxdxlfshxk45lzch8c9342bzj7kzrsjkjg0xr9pq";
->    };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14793,11 +14793,11 @@ in
 >  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://invent.kde.org/plasma/plasma-redshift-control/-/commit/898c3a4cfc6c317915f1e664078d8606497c4049.patch";
+>    inherit (callPackages ../development/libraries/libressl { })
+>      libressl_3_0
+> -    libressl_3_1;
 
-Please add a comment why we need this.
+Done.
