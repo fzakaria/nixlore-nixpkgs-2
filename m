@@ -1,24 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-pam:_Drop_musl_patch_that=E2=80=99s_appli?= =?utf-8?q?ed_upstream?=
-Date: Thu, 07 Jan 2021 17:19:23 +0000
-Message-ID: <108693.rc553467959@nixpkgs.nixlore.dev>
-In-Reply-To: <108693.rc553462281@nixpkgs.nixlore.dev>
-References: <108693@nixpkgs.nixlore.dev> <108693.rc553462281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openshot-qt: unbreak
+Date: Thu, 07 Jan 2021 17:19:45 +0000
+Message-ID: <108689.rc553468171@nixpkgs.nixlore.dev>
+In-Reply-To: <108689.rc553461438@nixpkgs.nixlore.dev>
+References: <108689@nixpkgs.nixlore.dev> <108689.rc553461438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108693#discussion_r553467959
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108689#discussion_r553468171
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -76,8 +76,7 @@ stdenv.mkDerivation (rec {
->    outputs = [ "out" "info" ];
->  
->    nativeBuildInputs = [ perl xz.bin ]
-> -    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ]   # due to patch
-> -    ++ optionals stdenv.hostPlatform.isMusl [ autoreconfHook bison ];   # due to patch
-> +    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ];  # due to patch
+> diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
+> @@ -19,7 +19,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-build-with-gcc-10.patch";
+> +      url = "https://github.com/OpenShot/libopenshot/commit/13290364e7bea54164ab83d973951f2898ad9e23.diff";
+> +      sha256 = "0i7rpdsr8y9dphil8yq75qbh20vfqjc2hp5ahv0ws58z9wj6ngnz";
+> +    })
+> +  ];
+> +  postPatch = ''
 
-I didn't see that it is in its own commit. It should work then.
+Applied
