@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nufraw: init at 0.43-3
-Date: Thu, 07 Jan 2021 00:40:16 +0000
-Message-ID: <108626.r563138363@nixpkgs.nixlore.dev>
-In-Reply-To: <108626@nixpkgs.nixlore.dev>
-References: <108626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
+Date: Thu, 07 Jan 2021 00:40:59 +0000
+Message-ID: <108625.rc553045084@nixpkgs.nixlore.dev>
+In-Reply-To: <108625.rc553032296@nixpkgs.nixlore.dev>
+References: <108625@nixpkgs.nixlore.dev> <108625.rc553032296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108626#pullrequestreview-563138363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#discussion_r553045084
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -113,22 +148,42 @@ in {
+> [...]
+> +        brightness-day=${toString cfg.brightness.day}
+> +        brightness-night=${toString cfg.brightness.night}
+> +        gamma-day=${toString cfg.gamma.day}
+> +        gamma-night=${toString cfg.gamma.night}
+> +
+> +        ${cfg.extraOptions}
+> +
+> +        ${locationString}
+
+This is solved if you use the `toINI` generator.
