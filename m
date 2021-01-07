@@ -1,92 +1,112 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.0.0 -> 2.0.1
-Date: Thu, 07 Jan 2021 10:58:14 +0000
-Message-ID: <108646.c756044982@nixpkgs.nixlore.dev>
-In-Reply-To: <108646@nixpkgs.nixlore.dev>
-References: <108646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_lqx: 5.9.16 -> 5.10.5
+Date: Thu, 07 Jan 2021 10:59:24 +0000
+Message-ID: <108647.c756045561@nixpkgs.nixlore.dev>
+In-Reply-To: <108647@nixpkgs.nixlore.dev>
+References: <108647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108646#issuecomment-756044982
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108647#issuecomment-756045561
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  1 package marked as broken and skipped:
+Result of `nixpkgs-review pr 108647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- bareos
+8 packages marked as broken and skipped:
 
-  13 packages failed to build:
+- linuxPackages_lqx.ixgbevf
+- linuxPackages_lqx.lttng-modules
+- linuxPackages_lqx.ndiswrapper
+- linuxPackages_lqx.nvidia_x11_legacy304
+- linuxPackages_lqx.phc-intel
+- linuxPackages_lqx.rtl8723bs
+- linuxPackages_lqx.sch_cake
+- linuxPackages_lqx.tbs
 
-- gnome3.gnome-boxes
-- libguestfs
-- libguestfs-with-appliance
-- libvmi
-- linuxPackages-libre.zfs (linuxPackages-libre.zfsUnstable)
-- nixops
-- nixopsUnstable
-- nixops_1_6_1
-- python37Packages.guestfs
-- python38Packages.guestfs
-- python39Packages.guestfs
-- samba4Full
-- vagrant
+  73 packages failed to build and are new build failures:
 
-  54 packages built:
+- linuxPackages_lqx.acpi_call: log was empty
+- linuxPackages_lqx.akvcam: log was empty
+- linuxPackages_lqx.amdgpu-pro: log was empty
+- linuxPackages_lqx.anbox: log was empty
+- linuxPackages_lqx.asus-wmi-sensors: log was empty
+- linuxPackages_lqx.batman_adv: log was empty
+- linuxPackages_lqx.bbswitch: log was empty
+- linuxPackages_lqx.bcc: log was empty
+- linuxPackages_lqx.bpftrace: log was empty
+- linuxPackages_lqx.broadcom_sta: log was empty
+- linuxPackages_lqx.can-isotp: log was empty
+- linuxPackages_lqx.chipsec: log was empty
+- linuxPackages_lqx.cryptodev: log was empty
+- linuxPackages_lqx.ddcci-driver: log was empty
+- linuxPackages_lqx.digimend: log was empty
+- linuxPackages_lqx.dpdk: log was empty
+- linuxPackages_lqx.ena: log was empty
+- linuxPackages_lqx.evdi: log was empty
+- linuxPackages_lqx.facetimehd: log was empty
+- linuxPackages_lqx.fwts-efi-runtime: log was empty
+- linuxPackages_lqx.gcadapter-oc-kmod: log was empty
+- linuxPackages_lqx.it87: log was empty
+- linuxPackages_lqx.jool: log was empty
+- linux_lqx: log was empty
+- (linuxPackages_lqx.kernel): log was empty
+- linuxPackages_lqx.mba6x_bl: log was empty
+- linuxPackages_lqx.mwprocapture: log was empty
+- linuxPackages_lqx.mxu11x0: log was empty
+- linuxPackages_lqx.netatop: log was empty
+- linuxPackages_lqx.nvidia_x11: log was empty
+- linuxPackages_lqx.nvidia_x11_beta: log was empty
+- linuxPackages_lqx.nvidia_x11_legacy340: log was empty
+- linuxPackages_lqx.nvidia_x11_legacy390: log was empty
+- linuxPackages_lqx.nvidia_x11_vulkan_beta: log was empty
+- linuxPackages_lqx.nvidiabl: log was empty
+- linuxPackages_lqx.oci-seccomp-bpf-hook: log was empty
+- linuxPackages_lqx.openafs: log was empty
+- (linuxPackages_lqx.openafs_1_8): log was empty
+- linuxPackages_lqx.openafs_1_9: log was empty
+- linuxPackages_lqx.openrazer: log was empty
+- linuxPackages_lqx.perf: log https://hastebin.com/raw/esaduwuhud <https://hastebin.com/raw/esaduwuhud>
+- linuxPackages_lqx.r8125: log was empty
+- linuxPackages_lqx.r8168: log was empty
+- linuxPackages_lqx.rtl8192eu: log was empty
+- linuxPackages_lqx.rtl8812au: log was empty
+- linuxPackages_lqx.rtl8814au: log was empty
+- linuxPackages_lqx.rtl8821au: log was empty
+- linuxPackages_lqx.rtl8821ce: log was empty
+- linuxPackages_lqx.rtl8821cu: log was empty
+- linuxPackages_lqx.rtl88x2bu: log was empty
+- linuxPackages_lqx.rtl88xxau-aircrack: log was empty
+- linuxPackages_lqx.rtlwifi_new: log was empty
+- linuxPackages_lqx.sysdig: log was empty
+- linuxPackages_lqx.system76: log was empty
+- linuxPackages_lqx.system76-acpi: log was empty
+- linuxPackages_lqx.system76-io: log was empty
+- linuxPackages_lqx.systemtap: log was empty
+- linuxPackages_lqx.tmon: log was empty
+- linuxPackages_lqx.tp_smapi: log was empty
+- linuxPackages_lqx.turbostat: log was empty
+- linuxPackages_lqx.tuxedo-keyboard: log was empty
+- linuxPackages_lqx.usbip: log was empty
+- linuxPackages_lqx.v4l2loopback: log was empty
+- linuxPackages_lqx.v86d: log was empty
+- linuxPackages_lqx.vhba: log was empty
+- linuxPackages_lqx.virtualbox: log was empty
+- linuxPackages_lqx.virtualboxGuestAdditions: log was empty
+- linuxPackages_lqx.x86_energy_perf_policy: log was empty
+- linuxPackages_lqx.xpadneo: log was empty
+- linuxPackages_lqx.zenpower: log was empty
+- linuxPackages_lqx.zfs: log was empty
+- (linuxPackages_lqx.zfsStable: log was empty
+- ,linuxPackages_lqx.zfsUnstable): log was empty
 
-- ceph
-- ceph-client
-- collectd
-- collectd-data
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- grub2
-- grub2_efi
-- grub2_pvgrub_image
-- grub2_xen
-- libceph
-- libvirt
-- libvirt-glib
-- libvirt_5_9_0
-- linuxPackages.zfs (linuxPackages.zfsUnstable)
-- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsUnstable)
-- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsUnstable)
-- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsUnstable)
-- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsUnstable)
-- linuxPackages_5_10.zfs (linuxPackages_5_10.zfsUnstable)
-- linuxPackages_5_9.zfs (linuxPackages_5_9.zfsUnstable)
-- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsUnstable)
-- linuxPackages_latest-libre.zfs (linuxPackages_latest-libre.zfsUnstable)
-- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsUnstable)
-- linuxPackages_latest_xen_dom0.zfs (linuxPackages_latest_xen_dom0.zfsUnstable)
-- linuxPackages_latest_xen_dom0_hardened.zfs (linuxPackages_latest_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
-- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsUnstable)
-- linuxPackages_xen_dom0.zfs (linuxPackages_xen_dom0.zfsUnstable)
-- linuxPackages_xen_dom0_hardened.zfs (linuxPackages_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_zen.zfs (linuxPackages_zen.zfsUnstable)
-- minikube
-- minishift
-- ocamlPackages.ocaml_libvirt
-- os-prober
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- python37Packages.libvirt
-- python38Packages.libvirt
-- python39Packages.libvirt
-- rubyPackages.ruby-libvirt
-- rubyPackages_2_5.ruby-libvirt
-- rubyPackages_2_7.ruby-libvirt
-- sanoid
-- terraform-full
-- terraform-provider-libvirt (terraform-providers.libvirt)
-- virtmanager (virt-manager)
-- virtmanager-qt (virt-manager-qt)
-- virt-top
-- virtviewer (virt-viewer)
-- virtlyst
-- zfs (zfsUnstable)
-- zfstools
+4 packages built:
+
+- linuxPackages_lqx.cpupower
+- linuxPackages_lqx.hyperv-daemons
+- linuxPackages_lqx.intel-speed-select
+- linuxPackages_lqx.ply
