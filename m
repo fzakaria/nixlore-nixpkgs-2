@@ -1,32 +1,45 @@
-From: "Dyazz" <Dyazz@users.noreply.github.com>
+From: "Dyazz" <git@sylnex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libqalculate: 3.14.0 -> 3.16.0
-Date: Thu, 07 Jan 2021 20:52:11 +0000
-Message-ID: <108717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libqalculate: 3.14.0 -> 3.16.0
+Date: Thu, 07 Jan 2021 20:52:12 +0000
+Message-ID: <108717.patch.97e59eff83e8@nixpkgs.nixlore.dev>
+In-Reply-To: <108717@nixpkgs.nixlore.dev>
+References: <108717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108717/commits/97e59eff83e848f11e7f6b5990c98cae9bb5b584
 X-GitHub-Login: Dyazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Keep package up-to-date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108717
-base-commit: 7ae17783a7f72aa8768f253eccb467739c11cc59
+ pkgs/development/libraries/libqalculate/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index bc142b0a57c2..b61bcd030270 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -3,19 +3,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libqalculate";
+-  version = "3.14.0";
++  version = "3.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "libqalculate";
+     rev = "v${version}";
+-    sha256 = "1j4sr9s7152xmci677pnz64spv8s3ia26fbp5cqx8ydv7swlivh2";
++    sha256 = "0nrf03q3qrsvxf6kjpv69l49yfal79834a3jv75mzi6y674ach9g";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
+ 
+   nativeBuildInputs = [ intltool pkgconfig autoreconfHook doxygen ];
+   buildInputs = [ curl gettext libiconv readline ];
++  configureFlags = ["--with-readline=${readline.dev}"];
+   propagatedBuildInputs = [ libxml2 mpfr icu ];
+   enableParallelBuilding = true;
+ 
