@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: fix unknown extra-sandbox-paths warnings
-Date: Thu, 07 Jan 2021 09:47:54 +0000
-Message-ID: <108640.c756007828@nixpkgs.nixlore.dev>
-In-Reply-To: <108640@nixpkgs.nixlore.dev>
-References: <108640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.10.1 -> 0.10.6
+Date: Thu, 07 Jan 2021 09:50:25 +0000
+Message-ID: <108644.r563348222@nixpkgs.nixlore.dev>
+In-Reply-To: <108644@nixpkgs.nixlore.dev>
+References: <108644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108640#issuecomment-756007828
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108644#pullrequestreview-563348222
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe, was this resolved?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
