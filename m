@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] caddy: 2.2.1 -> 2.3.0
-Date: Thu, 07 Jan 2021 10:17:29 +0000
-Message-ID: <108551.c756023738@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 10:17:45 +0000
+Message-ID: <108551.merged.1610014665@nixpkgs.nixlore.dev>
 In-Reply-To: <108551@nixpkgs.nixlore.dev>
 References: <108551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108551#issuecomment-756023738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108551
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108551` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- caddy
-- styx
+Merged into master as 12a8a5316e70584222be2749bc4f71014bca29ba.
