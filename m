@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andyrichardson" <andyrichardson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.idna: 2.10 -> 3.1
-Date: Thu, 07 Jan 2021 15:22:29 +0000
-Message-ID: <108664.r563574536@nixpkgs.nixlore.dev>
-In-Reply-To: <108664@nixpkgs.nixlore.dev>
-References: <108664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.mikestead.dotenv: Add dotenv extension
+Date: Thu, 07 Jan 2021 15:29:10 +0000
+Message-ID: <108679.c756186639@nixpkgs.nixlore.dev>
+In-Reply-To: <108679@nixpkgs.nixlore.dev>
+References: <108679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108664#pullrequestreview-563574536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108679#issuecomment-756186639
+X-GitHub-Login: andyrichardson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please change the commit message
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Oh jesus not again 😅 
+
+Okay I'll see what I can do - I've got [a bunch of these](https://github.com/andyrichardson/dotfiles/pull/2/files#diff-33728d24bddf4b4ba5b0f220c65e2b6623dbbc51a5f54a664b666133fe7360d9R31-R184) I'd like to contribute (most with at least 1m downloads).
+
+What is the criteria for a valid commit message? No chance of squashing and setting a preferred message on merge?
