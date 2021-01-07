@@ -1,38 +1,27 @@
-From: "David Wood" <david@davidtw.co>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctest: 2.4.1 -> 2.4.4
-Date: Thu, 07 Jan 2021 17:24:58 +0000
-Message-ID: <108698.patch.e2945ada1388@nixpkgs.nixlore.dev>
-In-Reply-To: <108698@nixpkgs.nixlore.dev>
-References: <108698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tensorflow: fix build
+Date: Thu, 07 Jan 2021 17:27:41 +0000
+Message-ID: <108696.rc553473632@nixpkgs.nixlore.dev>
+In-Reply-To: <108696.patch.370ffaaca722@nixpkgs.nixlore.dev>
+References: <108696@nixpkgs.nixlore.dev> <108696.patch.370ffaaca722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108698/commits/e2945ada1388c9322017ded9d95465640e2cd1ee
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108696#discussion_r553473632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/doctest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7352,62 +7352,39 @@ in {
+> [...]
+> +  tensorflow-estimator_2 = callPackage ../development/python-modules/tensorflow-estimator { };
+>  
+>    tensorflow-estimator = self.tensorflow-estimator_1;
+>  
+>    tensorflow-probability = callPackage ../development/python-modules/tensorflow-probability { };
+>  
+> -  tensorflow = self.tensorflow_1;
+> -  tensorflow_1 = self.tensorflow-build_1;
 
-diff --git a/pkgs/development/libraries/doctest/default.nix b/pkgs/development/libraries/doctest/default.nix
-index d647d5f38880..43ca46ce5517 100644
---- a/pkgs/development/libraries/doctest/default.nix
-+++ b/pkgs/development/libraries/doctest/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "doctest";
--  version = "2.4.1";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "onqtam";
-     repo = "doctest";
-     rev = version;
--    sha256 = "17g7n6rjs90i0b231x5s934qnr8m80ga2yg1z344bnsdiqcjd63w";
-+    hash = "sha256-NqXC5948prTCi4gsaR8bJPBTrmH+rJbHsGvwkJlpjXY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Please add an alias with a throw for tensorflow_1.
