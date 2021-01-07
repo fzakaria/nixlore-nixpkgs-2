@@ -1,34 +1,22 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rls: set RUST_SRC_PATH to rustLibSrc
-Date: Thu, 07 Jan 2021 10:35:14 +0000
-Message-ID: <108652.patch.1f3cc427dc65@nixpkgs.nixlore.dev>
-In-Reply-To: <108652@nixpkgs.nixlore.dev>
-References: <108652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 1.9.5d -> 1.9.6c
+Date: Thu, 07 Jan 2021 10:38:32 +0000
+Message-ID: <108634.c756034642@nixpkgs.nixlore.dev>
+In-Reply-To: <108634@nixpkgs.nixlore.dev>
+References: <108634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108652/commits/1f3cc427dc65040f8c4ed025bfabcc62020c28ac
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108634#issuecomment-756034642
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/rls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
-index 06b1b9b1e648..7534a52fe0f0 100644
---- a/pkgs/development/compilers/rust/rls/default.nix
-+++ b/pkgs/development/compilers/rust/rls/default.nix
-@@ -39,9 +39,9 @@ rustPlatform.buildRustPackage {
-     $out/bin/rls --version
-   '';
- 
--  RUST_SRC_PATH = rustPlatform.rustcSrc;
-+  RUST_SRC_PATH = rustPlatform.rustLibSrc;
-   postInstall = ''
--    wrapProgram $out/bin/rls --set-default RUST_SRC_PATH ${rustPlatform.rustcSrc}
-+    wrapProgram $out/bin/rls --set-default RUST_SRC_PATH ${rustPlatform.rustLibSrc}
-   '';
- 
-   meta = with stdenv.lib; {
+Result of `nixpkgs-review pr 108634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- sunvox
