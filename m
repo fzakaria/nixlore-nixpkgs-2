@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotify-server: 2.0.20 -> 2.0.21
-Date: Thu, 07 Jan 2021 11:18:47 +0000
-Message-ID: <108642.merged.1610018327@nixpkgs.nixlore.dev>
-In-Reply-To: <108642@nixpkgs.nixlore.dev>
-References: <108642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foma: init at 0.9.18alpha
+Date: Thu, 07 Jan 2021 11:18:57 +0000
+Message-ID: <108633.c756055062@nixpkgs.nixlore.dev>
+In-Reply-To: <108633@nixpkgs.nixlore.dev>
+References: <108633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108633#issuecomment-756055062
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2cba228faa78bbc303a2a630221d207a7999eae.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108633` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- foma: log https://hastebin.com/raw/lezifoyoyo <https://hastebin.com/raw/lezifoyoyo>
