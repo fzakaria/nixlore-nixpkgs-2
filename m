@@ -1,15 +1,29 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Wed, 06 Jan 2021 17:50:41 +0000
-Message-ID: <105910.c755456197@nixpkgs.nixlore.dev>
-In-Reply-To: <105910@nixpkgs.nixlore.dev>
-References: <105910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
+Date: Thu, 07 Jan 2021 01:39:43 +0000
+Message-ID: <105815.rc553061277@nixpkgs.nixlore.dev>
+In-Reply-To: <105815.rc550913632@nixpkgs.nixlore.dev>
+References: <105815@nixpkgs.nixlore.dev> <105815.rc550913632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-755456197
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#discussion_r553061277
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prepared a [branch with two clean commits](https://github.com/miallo/nixpkgs/tree/nixos-rebuild/clean-commits) instead of this mess and I could use those instead. I guess it would be easier to read that way
+> diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+> @@ -60,40 +72,57 @@ let
+> [...]
+> +           #
+> +           #   graalvm-ce-java11-20.3.0/*
+> +           #
+> +           # while on Darwin it looks like this:
+> +           #
+> +           #   graalvm-ce-java11-20.3.0/Contents/Home/*
+> +           #
+> +           # We therefor use --strip-components=1 vs 3 depending on the platform.
+
+yeah, my worry is that the unpackPhase would *work*, but produce incorrect results without the build failing. I was thinking about adding some `test -d` checks to make sure the directory structure is what we expect it to.
+
+If my worries about the build not failing are unfounded, feel free to disregard.
