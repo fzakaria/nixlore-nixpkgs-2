@@ -1,30 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukasz-m-maciejewski" <lukasz-m-maciejewski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tab-rs: init at 0.5.5
-Date: Thu, 07 Jan 2021 00:00:27 +0000
-Message-ID: <108622.rc553025455@nixpkgs.nixlore.dev>
-In-Reply-To: <108622.patch.4d76eb1621cd@nixpkgs.nixlore.dev>
-References: <108622@nixpkgs.nixlore.dev> <108622.patch.4d76eb1621cd@nixpkgs.nixlore.dev>
+Subject: [20.09] Network manager crash in i3gaps
+Date: Thu, 07 Jan 2021 00:04:04 +0000
+Message-ID: <108624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108622#discussion_r553025455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108624
+X-GitHub-Login: lukasz-m-maciejewski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tab-rs/default.nix b/pkgs/tools/misc/tab-rs/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "06nip7g5y7jslqj8anvn2z7w1c8yr0gl32bpnzv26xschan4gc2h";
-> +  };
-> +
-> +  cargoSha256 = "1clpl9fi07lms0din8f9m4y6br5jg8k5xsklsqmvgdwf83wyn321";
-> +
-> +  doCheck = false;
+**Describe the bug**
+Duplicate of  [#99197](https://github.com/NixOS/nixpkgs/issues/99197), but on the i3gaps fork of the i3 WM.
 
-```suggestion
-  # many tests are failing
-  doCheck = false;
+Any tray app ( Network Manager applet in particular) crashes after an in-place restart of i3 or e.g. after resume from suspend.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1.
 ```
+programs.nm-applet.enable = true
+services.xserver.windowManager.i3.enable = true;
+services.xserver.windowManager.i3.package = pkgs.i3-gaps 
+```
+2. Log in to the session and restart i3 in place.
+
+
+**Expected behavior**
+Tray applications persist after restart.
+
+**Metadata**
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.4.86, NixOS, 20.09.2497.4a75ca4a4e7 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2497.4a75ca4a4e7"`
+ - channels(lukaszm): `"home-manager-20.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+@fmthoma 
+```yaml
+# a list of nixos modules affected by the problem
+module: i3-gaps
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108624
