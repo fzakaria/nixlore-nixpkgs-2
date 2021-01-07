@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: build with multipath tcp support
-Date: Thu, 07 Jan 2021 16:11:51 +0000
-Message-ID: <108627.c756213789@nixpkgs.nixlore.dev>
-In-Reply-To: <108627@nixpkgs.nixlore.dev>
-References: <108627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreutils: Do not autoreconfHook on Musl
+Date: Thu, 07 Jan 2021 16:13:24 +0000
+Message-ID: <108685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108627#issuecomment-756213789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108685
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven't seen any crashes
+as suggested by @tobim, fixes #108661
 
-I would wish my servers would run like this and not leak memory like crazy with or without this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108685
+base-commit: 2b88da34e451d0b21fcba72f88d132e9e0d3d895
