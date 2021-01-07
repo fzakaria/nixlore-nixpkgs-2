@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
-Date: Thu, 07 Jan 2021 20:46:29 +0000
-Message-ID: <107652.c756374211@nixpkgs.nixlore.dev>
-In-Reply-To: <107652@nixpkgs.nixlore.dev>
-References: <107652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hackagePackages: dontCheck cryptohash-sha512, dontCheck hnix-store-remote
+Date: Thu, 07 Jan 2021 20:49:04 +0000
+Message-ID: <108010.c756375483@nixpkgs.nixlore.dev>
+In-Reply-To: <108010@nixpkgs.nixlore.dev>
+References: <108010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-756374211
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108010#issuecomment-756375483
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Used `hnix-store-core 0_4_0_0` around until Stackage unpin would happen.
 
-Result of `nixpkgs-review pr 107652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`sorki` said the `hnix-store-remote` can run the test suite, so with `hnix-store-core 0_4_0_0` supplied after the expression regeneration the `hnix-store-remote` should build fine.
 
-1 package built:
-
-- mathics
+Current patch state addresses the current situation in projects.
