@@ -1,40 +1,26 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibtex2html: add perl dependency
-Date: Thu, 07 Jan 2021 17:58:45 +0000
-Message-ID: <108704.patch.d620de4a69a0@nixpkgs.nixlore.dev>
-In-Reply-To: <108704@nixpkgs.nixlore.dev>
-References: <108704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyiqvia: init 0.3.1
+Date: Thu, 07 Jan 2021 18:07:04 +0000
+Message-ID: <108680.c756284217@nixpkgs.nixlore.dev>
+In-Reply-To: <108680@nixpkgs.nixlore.dev>
+References: <108680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108704/commits/d620de4a69a0e83b537ca3f982cc7ae43bb2ac32
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108680#issuecomment-756284217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `aux2bib` tool that is part of the bibtex2html package requires
-perl. Without this dependency, the `aux2bib` script is installed with
-a shebang pointing to `/usr/bin/perl`.
----
- pkgs/tools/misc/bibtex2html/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/misc/bibtex2html/default.nix b/pkgs/tools/misc/bibtex2html/default.nix
-index ddda4ef4445a..6ca528e2b1a2 100644
---- a/pkgs/tools/misc/bibtex2html/default.nix
-+++ b/pkgs/tools/misc/bibtex2html/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ocaml }:
-+{ stdenv, fetchurl, ocaml, perl }:
- 
- stdenv.mkDerivation {
-   pname = "bibtex2html";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-     sha256 = "07gzrs4lfrkvbn48cgn2gn6c7cx3jsanakkrb2irj0gmjzfxl96j";
-   };
- 
--  buildInputs = [ ocaml ];
-+  buildInputs = [ ocaml perl ];
- 
-   meta = with stdenv.lib; {
-     description = "A collection of tools for translating from BibTeX to HTML";
+Result of `nixpkgs-review pr 108680` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build and are new build failures:
+
+- python37Packages.pyiqvia: log https://hastebin.com/raw/ixucozigon <https://hastebin.com/raw/ixucozigon>
+- python38Packages.pyiqvia: log https://hastebin.com/raw/himihejiza <https://hastebin.com/raw/himihejiza>
+- python39Packages.pyiqvia: log https://hastebin.com/raw/ubegosalib <https://hastebin.com/raw/ubegosalib>
+
+Probably needs a  ``__darwinAllowLocalNetworking = true;``
