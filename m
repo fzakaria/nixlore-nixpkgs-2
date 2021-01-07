@@ -1,12 +1,12 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] podman: add nvidia runtime support
-Date: Thu, 07 Jan 2021 22:21:34 +0000
-Message-ID: <108547.rc553624772@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 22:39:36 +0000
+Message-ID: <108547.rc553634674@nixpkgs.nixlore.dev>
 In-Reply-To: <108547.rc553574793@nixpkgs.nixlore.dev>
 References: <108547@nixpkgs.nixlore.dev> <108547.rc553574793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r553624772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108547#discussion_r553634674
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +#user = "root:video"
 > +ldconfig = "@@glibcbin@/bin/ldconfig"
 
-It is. Let me dig around for reference material.
+The `@glibcbin@` is used for templating in that value using `substituteInPlace` while the first `@` indicates to `libnvidia-container` that the path to `ldconfig` is relative to the host (https://github.com/NVIDIA/libnvidia-container/blob/ac02636a318fe7dcc71eaeb3cc55d0c8541c1072/src/nvc_ldcache.c#L350-L359).
