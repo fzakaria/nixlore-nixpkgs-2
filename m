@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: don't use sysconfigdataHook on darwin
-Date: Thu, 07 Jan 2021 13:41:26 +0000
-Message-ID: <108670.c756123112@nixpkgs.nixlore.dev>
-In-Reply-To: <108670@nixpkgs.nixlore.dev>
-References: <108670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appeditor: 1.1.0 -> 1.1.1
+Date: Thu, 07 Jan 2021 13:46:18 +0000
+Message-ID: <108669.r563495654@nixpkgs.nixlore.dev>
+In-Reply-To: <108669@nixpkgs.nixlore.dev>
+References: <108669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108670#issuecomment-756123112
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108669#pullrequestreview-563495654
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.pip-tools
+Approved.
+
+Reviewed-by: xiorcale <xiorcale@users.noreply.github.com>
