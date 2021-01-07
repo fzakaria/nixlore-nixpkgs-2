@@ -1,38 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thonny: 3.3.1 -> 3.3.2
-Date: Thu, 07 Jan 2021 01:01:22 +0000
-Message-ID: <108628.patch.a6f27eb1fe1a@nixpkgs.nixlore.dev>
-In-Reply-To: <108628@nixpkgs.nixlore.dev>
-References: <108628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
+Date: Thu, 07 Jan 2021 01:13:18 +0000
+Message-ID: <108625.rc553053977@nixpkgs.nixlore.dev>
+In-Reply-To: <108625.rc553031974@nixpkgs.nixlore.dev>
+References: <108625@nixpkgs.nixlore.dev> <108625.rc553031974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108628/commits/a6f27eb1fe1a654f91bb86d2cfad898b0b828efd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#discussion_r553053977
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/thonny/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -92,12 +119,20 @@ in {
+> [...]
+> +        ; Will be applied in "[redshift]" section
+> +        elevation-high=3
+> +        elevation-low=-6
+> +
+> +        ; Using another section
+> +        [randr]
+> +        screen=0
+> +      '';
 
-diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
-index 0f05bf23c071..0808bf82390e 100644
---- a/pkgs/applications/editors/thonny/default.nix
-+++ b/pkgs/applications/editors/thonny/default.nix
-@@ -4,13 +4,13 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "thonny";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0nk4kx6apmnd6fyd9zw77yprjzgjf7micvcws2i2sci0d9fff34c";
-+    sha256 = "1pzy7v48x4ip8v6aqm8hl5ywx7xiqbsfypxxifih8gnlangp1n8y";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+I think that the Nix `//` operator should do that... Like:
+```
+{
+  foo =  {
+    bar = "1";
+    qux = "1";
+  };
+} // {
+  foo = {
+    baz = "2";
+    qux = "3";
+  };
+}
+```
+
+then you can just write that using the `toINI` function. Not at my Nix computer (on my work computer right now), but I think that something like that should work.
