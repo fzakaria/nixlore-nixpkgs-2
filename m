@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix build error on nix-darwin
-Date: Thu, 07 Jan 2021 03:58:04 +0000
-Message-ID: <108637.c755867696@nixpkgs.nixlore.dev>
-In-Reply-To: <108637@nixpkgs.nixlore.dev>
-References: <108637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
+Date: Thu, 07 Jan 2021 03:59:02 +0000
+Message-ID: <108625.rc553096123@nixpkgs.nixlore.dev>
+In-Reply-To: <108625.patch.36156bab1230@nixpkgs.nixlore.dev>
+References: <108625@nixpkgs.nixlore.dev> <108625.patch.36156bab1230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108637#issuecomment-755867696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#discussion_r553096123
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is needed. The inputs where set correctly when installManPage was added https://github.com/qmx/nixpkgs/commit/ad77631a6a14c23d393b42e26f06c81623d8b7ee.
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -106,31 +150,51 @@ in {
+> [...]
+> -            -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
+> -            -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
+> -            ${lib.strings.concatStringsSep " " cfg.extraOptions}
+> -        '';
+> +        ExecStart = "${cfg.package}${cfg.executable} -c ${configFile}";
+>          RestartSec = 3;
+> -        Restart = "always";
+> +        Restart = "on-failure";
+
+This avoids the service to keep restarting in case of an error in config (that may happen for example when setting a wrong `extraConfig` value).
