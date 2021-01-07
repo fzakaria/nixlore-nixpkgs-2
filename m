@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/46] pythonPackages: cleanups, test disabled if there are not tests, dependency fixes, add aliases for pytest packages with _
-Date: Thu, 07 Jan 2021 08:51:52 +0000
-Message-ID: <108378.c755976921@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 09:23:54 +0000
+Message-ID: <108378.c755994028@nixpkgs.nixlore.dev>
 In-Reply-To: <108378@nixpkgs.nixlore.dev>
 References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378#issuecomment-755976921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378#issuecomment-755994028
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,19 @@ If you find some bugs or got suggestions for further things to search or run ple
 
 Result of `nixpkgs-review pr 108378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-6 packages marked as broken and skipped:
+5 packages marked as broken and skipped:
 
 - python37Packages.pytest-quickcheck
 - python38Packages.pytest-quickcheck
 - python39Packages.databases
 - python39Packages.orm
 - python39Packages.pytest-quickcheck
-- python39Packages.starlette
 
-  11 packages failed to build and are new build failures:
+  3 packages failed to build and are new build failures:
 
 - google-music-scripts: log was empty
-- python37Packages.fastapi: log was empty
-- python37Packages.fastdiff: log https://hastebin.com/raw/tasesugobu <https://hastebin.com/raw/tasesugobu>
-- python37Packages.google-music: log https://hastebin.com/raw/tasesugobu <https://hastebin.com/raw/tasesugobu>
-- python37Packages.graphene: log https://hastebin.com/raw/tasesugobu <https://hastebin.com/raw/tasesugobu>
-- python37Packages.snapshottest: log https://hastebin.com/raw/tasesugobu <https://hastebin.com/raw/tasesugobu>
-- python37Packages.starlette: log https://hastebin.com/raw/tasesugobu <https://hastebin.com/raw/tasesugobu>
-- python38Packages.google-music: log https://hastebin.com/raw/tasesugobu <https://hastebin.com/raw/tasesugobu>
-- python39Packages.fastdiff: log https://hastebin.com/raw/vanulociqu <https://hastebin.com/raw/vanulociqu>
-- python39Packages.graphene: log https://hastebin.com/raw/vanulociqu <https://hastebin.com/raw/vanulociqu>
-- python39Packages.snapshottest: log https://hastebin.com/raw/vanulociqu <https://hastebin.com/raw/vanulociqu>
+- python37Packages.google-music: log was empty
+- python38Packages.google-music: log was empty
 
 144 packages built:
 
@@ -105,7 +96,6 @@ Result of `nixpkgs-review pr 108378` run on x86_64-linux [1](https://github.com/
 - python37Packages.trezor_agent
 - python37Packages.twine
 - python37Packages.typesystem
-- python37Packages.wasmer (python38Packages.wasmer ,python39Packages.wasmer)
 - python38Packages.PyRMVtransport
 - python38Packages.aiosqlite
 - python38Packages.alerta-server
@@ -152,6 +142,7 @@ Result of `nixpkgs-review pr 108378` run on x86_64-linux [1](https://github.com/
 - trezor_agent (python38Packages.trezor_agent)
 - python38Packages.twine
 - python38Packages.typesystem
+- python38Packages.wasmer
 - python39Packages.aiosqlite
 - python39Packages.alerta-server
 - python39Packages.backports-datetime-fromisoformat
