@@ -1,33 +1,41 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.vincaslt.highlight-matching-tag: init at 0.10.0
-Date: Thu, 07 Jan 2021 23:32:09 +0000
-Message-ID: <108732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.vincaslt.highlight-matching-tag: init at 0.10.0
+Date: Thu, 07 Jan 2021 23:32:10 +0000
+Message-ID: <108732.patch.c745b25bd946@nixpkgs.nixlore.dev>
+In-Reply-To: <108732@nixpkgs.nixlore.dev>
+References: <108732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108732/commits/c745b25bd9467ac98bc6226ed0be44c766ecdc40
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add support for [Visual Studio Code extension Highlight Matching Tag](https://marketplace.visualstudio.com/items?itemName=vincaslt.highlight-matching-tag)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108732
-base-commit: 610ec6fe8fb9fcc287a0c49b3ea1942df40ca7e0
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 4c6446436585..2bf0346c67e0 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -301,6 +301,18 @@ let
+         lldb = llvmPackages_latest.lldb;
+       };
+ 
++      vincaslt.highlight-matching-tag = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "highlight-matching-tag";
++          publisher = "vincaslt";
++          version = "0.10.0";
++          sha256 = "1albwz3lc9i20if77inm1ipwws8apigvx24rbag3d1h3p4vwda49";
++        };
++        meta = {
++          license = stdenv.lib.licenses.mit;
++        };
++      };
++
+       ms-vsliveshare.vsliveshare = callPackage ./ms-vsliveshare-vsliveshare {};
+ 
+       vscodevim.vim = buildVscodeMarketplaceExtension {
