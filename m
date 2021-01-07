@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Thu, 07 Jan 2021 23:17:25 +0000
-Message-ID: <104658.rc553648740@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 23:17:40 +0000
+Message-ID: <104658.rc553648810@nixpkgs.nixlore.dev>
 In-Reply-To: <104658.patch.85a30b1fd8b8@nixpkgs.nixlore.dev>
 References: <104658@nixpkgs.nixlore.dev> <104658.patch.85a30b1fd8b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r553648740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r553648810
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
 > @@ -0,0 +1,99 @@
-> +{ stdenv
-> +, fetchurl
-> +, fetchFromGitHub
-> +, pkgconfig
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    extra-cmake-modules
+> +    pkgconfig
+> +  ];
+> +
+> +  propagatedBuildInputs = [
 
 ```suggestion
-, pkg-config
+  buildInputs = [
 ```
