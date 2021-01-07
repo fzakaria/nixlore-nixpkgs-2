@@ -1,27 +1,39 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Thu, 07 Jan 2021 18:46:23 +0000
-Message-ID: <108562.rc553515011@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.rc553389761@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.rc553389761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.geopy: unstable-2019-11-10 -> 2.1.0
+Date: Thu, 07 Jan 2021 18:48:05 +0000
+Message-ID: <108663.c756307720@nixpkgs.nixlore.dev>
+In-Reply-To: <108663@nixpkgs.nixlore.dev>
+References: <108663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r553515011
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108663#issuecomment-756307720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +, gnuplot
-> +, texinfo
-> +, nettle
-> +}:
-> +
-> +let
-> +
-> +  isOctaveFull = octave.enableQt;
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-See https://github.com/NixOS/nixpkgs/pull/108562/commits/a9597730631bb5f8b0086a273811a930cbb7b6a0
+Result of `nixpkgs-review pr 108663` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build and are new build failures:
+
+- python37Packages.geopy
+- python38Packages.geopy
+- python39Packages.geopy
+```
+diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
+index 6976b080390..9c4e9c03d57 100644
+--- a/pkgs/development/python-modules/geopy/default.nix
++++ b/pkgs/development/python-modules/geopy/default.nix
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
+   pytestFlagsArray = [ "--ignore test/geocoders/" ];
+   pythonImportsCheck = [ "geopy" ];
+
++  __darwinAllowLocalNetworking = true;
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/geopy/geopy";
+     description = "Python Geocoding Toolbox";
+```
