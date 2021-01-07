@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subjs: init at 1.0.1
-Date: Thu, 07 Jan 2021 13:01:49 +0000
-Message-ID: <108660.rc553313285@nixpkgs.nixlore.dev>
-In-Reply-To: <108660.rc553282061@nixpkgs.nixlore.dev>
-References: <108660@nixpkgs.nixlore.dev> <108660.rc553282061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: build with multipath tcp support
+Date: Thu, 07 Jan 2021 13:02:46 +0000
+Message-ID: <108627.c756103282@nixpkgs.nixlore.dev>
+In-Reply-To: <108627@nixpkgs.nixlore.dev>
+References: <108627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108660#discussion_r553313285
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108627#issuecomment-756103282
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/subjs/default.nix b/pkgs/tools/security/subjs/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "1y01k8pvv7y9zb15wbk068cvkx0g83484jak2dvcvghqcf5j1fr1";
-> +
-> +  buildFlagsArray = [ "-ldflags=-s -w -X main.AppVersion=${version}" ];
-> +
-> +  # tests require internet access and API keys
-> +  doCheck = true;
+>it increases the chance of a kernel crash
 
-There is no longer a need to disable the tests. They are passing.
+only if the code is being used.
+
+I'm guessing the mptcp support itself can't be compiled as a module?
