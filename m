@@ -1,25 +1,24 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbladeRF: unbreak the build
-Date: Thu, 07 Jan 2021 20:27:09 +0000
-Message-ID: <108595.rc553569889@nixpkgs.nixlore.dev>
-In-Reply-To: <108595.rc552943630@nixpkgs.nixlore.dev>
-References: <108595@nixpkgs.nixlore.dev> <108595.rc552943630@nixpkgs.nixlore.dev>
+Subject: Re: dhall-json fails to build
+Date: Thu, 07 Jan 2021 20:30:41 +0000
+Message-ID: <108597.c756365775@nixpkgs.nixlore.dev>
+In-Reply-To: <108597@nixpkgs.nixlore.dev>
+References: <108597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108595#discussion_r553569889
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108597#issuecomment-756365775
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-> @@ -50,6 +59,11 @@ in stdenv.mkDerivation {
->      "-DBLADERF_GROUP=bladerf"
->    ];
->  
-> +  # The default of libbladeRF, -Werror, is meant for development where there is
-> +  # control over the compiler, but in nixpkgs we want to update gcc without
-> +  # breaking half the packages due to warnings.
-> +  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
+@cideM thanks, that seems like a good direction. I tried your patch on NixOS and get the same error that you did above, but it looks to me like the cause is this:
+```
+Warning:
+    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
+      package tasty-hunit (tasty-hunit-0.10.0.3-4wguvogZyNxJRAz5uO7ZGq) requires tasty-1.2.3-XeiaYFZWJEFahNZ6NTbQD
+      package tasty-silver (tasty-silver-3.2.1) requires tasty-1.4.0.2-FNAwtiP3bq72h444LA9ZHW
+      package tasty-silver (tasty-silver-3.2.1) requires tasty-1.4.0.2-FNAwtiP3bq72h444LA9ZHW
+```
 
-Okay, thanks, I'll force-push accordingly in a second. :-)
+Overriding `tasty-hunit` as you did for `tasty-silver` then results in a cascade of similar warnings for other dependencies, so I'm not sure of the best way to approach this.
