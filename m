@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-qt: 1.1.4 -> 1.2.0
-Date: Thu, 07 Jan 2021 15:00:45 +0000
-Message-ID: <108674.r563556164@nixpkgs.nixlore.dev>
-In-Reply-To: <108674@nixpkgs.nixlore.dev>
-References: <108674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: fix accidental double wrapper (Darwin)
+Date: Thu, 07 Jan 2021 15:03:14 +0000
+Message-ID: <108681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108674#pullrequestreview-563556164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108681
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This was already fixed on non-Darwin, but the fix missed that it was
+also reintroduced for the Darwin code path at the same time.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Fixes: dd5d2482c9d ("emacs: Fix accidental double wrapping")
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108681
+base-commit: e44a4abdbeb479a6cff041a80be9ec9e2cfa78ce
