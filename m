@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplacebo: use upstreamed patch
-Date: Thu, 07 Jan 2021 23:22:20 +0000
-Message-ID: <108730.c756446325@nixpkgs.nixlore.dev>
-In-Reply-To: <108730@nixpkgs.nixlore.dev>
-References: <108730@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel 5.10.5 hardened: error build
+Date: Thu, 07 Jan 2021 23:23:58 +0000
+Message-ID: <108707.closed.1610061838@nixpkgs.nixlore.dev>
+In-Reply-To: <108707@nixpkgs.nixlore.dev>
+References: <108707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108730#issuecomment-756446325
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108707
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc  @primeos
+Closed.
