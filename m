@@ -1,27 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zynaddsubfx: use zyn-fusion as default gui module
-Date: Thu, 07 Jan 2021 18:34:55 +0000
-Message-ID: <91674.rc553509357@nixpkgs.nixlore.dev>
-In-Reply-To: <91674.rc553339247@nixpkgs.nixlore.dev>
-References: <91674@nixpkgs.nixlore.dev> <91674.rc553339247@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 19:50:08 +0000
+Message-ID: <91674.rc553552301@nixpkgs.nixlore.dev>
+In-Reply-To: <91674.rc553337095@nixpkgs.nixlore.dev>
+References: <91674@nixpkgs.nixlore.dev> <91674.rc553337095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#discussion_r553509357
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#discussion_r553552301
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/zynaddsubfx/mruby-zest.nix b/pkgs/applications/audio/zynaddsubfx/mruby-zest.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+> @@ -1,30 +1,118 @@
 > [...]
-> +    ln -s ${mruby-errno} mruby/build/mrbgems/mruby-errno
-> +    ln -s ${mruby-file-stat} mruby/build/mrbgems/mruby-file-stat
-> +    ln -s ${mruby-process} mruby/build/mrbgems/mruby-process
-> +    ln -s ${mruby-pack} mruby/build/mrbgems/mruby-pack
-> +  '';
+>  
+> -stdenv.mkDerivation  rec {
+> +assert alsaSupport -> alsaLib != null;
+> +assert dssiSupport -> dssi != null && ladspaH != null;
+> +assert jackSupport -> libjack2 != null;
+> +assert lashSupport -> lash != null;
+> +assert portaudioSupport -> portaudio != null;
 > +
-> +  # Necessary so mruby uses `gcc` instead of `ld` for linking.
-> +  # https://github.com/mruby/mruby/blob/e5b61d34f65cabfbe88f3f1709a1f9cff86585de/tasks/toolchains/gcc.rake#L25
 
-Sorry, I forgot mruby was bundled as a submodule, I will update this to use a patch instead. Thanks!
+This is not required and makes no difference in the end.
