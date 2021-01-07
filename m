@@ -1,26 +1,36 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccacheStdenv: prefer default extraConfig from ccacheWrapper
-Date: Thu, 07 Jan 2021 14:05:43 +0000
-Message-ID: <108594.rc553347134@nixpkgs.nixlore.dev>
-In-Reply-To: <108594.rc553225550@nixpkgs.nixlore.dev>
-References: <108594@nixpkgs.nixlore.dev> <108594.rc553225550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aioguardian: init at 1.0.4
+Date: Thu, 07 Jan 2021 14:08:28 +0000
+Message-ID: <108673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108594#discussion_r553347134
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11364,10 +11364,11 @@ in
->  
->    ccacheStdenv = lowPrio (makeOverridable ({ extraConfig, stdenv }:
->      overrideCC stdenv (buildPackages.ccacheWrapper.override {
-> -      inherit extraConfig;
->        inherit (stdenv) cc;
-> +    } // lib.optionalAttrs (extraConfig != null) {
+###### Motivation for this change
+aioguardian is a Python3, asyncio-focused library for interacting with the Guardian line of water valves and sensors from Elexa.
 
-I changed the default value of `extraConfig` for `ccacheStdenv` from an empty string to null to use as a marker to indicate that the field hasn't been overwritten, so there shouldn't be any problem with this check.
+https://github.com/bachya/aioguardian
 
-Although, this means that if `extraConfig` is explicitly overridden with null, the default `extraConfig` will still be used from `ccacheWrapper` which may be confusing. I will try to make this work without a null marker.
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108673
+base-commit: e44a4abdbeb479a6cff041a80be9ec9e2cfa78ce
