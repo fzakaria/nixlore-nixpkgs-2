@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-docker: 2.0.3 -> 2.5.0
-Date: Thu, 07 Jan 2021 13:18:51 +0000
-Message-ID: <108607.c756111194@nixpkgs.nixlore.dev>
-In-Reply-To: <108607@nixpkgs.nixlore.dev>
-References: <108607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
+Date: Thu, 07 Jan 2021 13:19:28 +0000
+Message-ID: <108625.c756111509@nixpkgs.nixlore.dev>
+In-Reply-To: <108625@nixpkgs.nixlore.dev>
+References: <108625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108607#issuecomment-756111194
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#issuecomment-756111509
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+@aanderse Didn't know we had a RFC for this (it is not merged and I didn't find it in https://github.com/NixOS/rfcs/, had to look on the open PRs). TIL.
 
-Result of `nixpkgs-review pr 108607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I was trying to keep this module was similar as the current module breaking as little as possible, but I think this RFC points is fair. Following it would mean probably a completely different module as the current one, and I think this is kinda what #50979 is.
 
-1 package built:
-
-- nvidia-docker
+Well, will follow the #50979 PR for now and if the author doesn't answer in one or two weeks, I can probably try to open another PR following more closely RFC 42.
