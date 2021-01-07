@@ -1,15 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Thu, 07 Jan 2021 04:42:42 +0000
-Message-ID: <102341.c755879928@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 04:43:52 +0000
+Message-ID: <102341.c755880266@nixpkgs.nixlore.dev>
 In-Reply-To: <102341@nixpkgs.nixlore.dev>
 References: <102341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-755879928
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-755880266
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, accidentally re based on wrong branch. @bqv hello.
+@SuperSandro2000 pong
