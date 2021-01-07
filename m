@@ -1,17 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytestCheckHook: Add disabledTestFiles option
-Date: Thu, 07 Jan 2021 08:03:31 +0000
-Message-ID: <108529.r563277500@nixpkgs.nixlore.dev>
-In-Reply-To: <108529@nixpkgs.nixlore.dev>
-References: <108529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] pythonPackages: cleanups, test disabled if there are not tests, dependency fixes, add aliases for pytest packages with _
+Date: Thu, 07 Jan 2021 08:09:05 +0000
+Message-ID: <108378.c755956986@nixpkgs.nixlore.dev>
+In-Reply-To: <108378@nixpkgs.nixlore.dev>
+References: <108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108529#pullrequestreview-563277500
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108378#issuecomment-755956986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On darwin:
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+```
+42 packages marked as broken and skipped:
+gnomecast jellyfin-mpv-shim liquidctl pepper python37Packages.fastapi python37Packages.fastdiff python37Packages.graphene python37Packages.labelbox python37Packages.liquidctl python37Packages.pytest-quickcheck python37Packages.snapshottest python37Packages.starlette python37Packages.toggl-cli python38Packages.fastapi python38Packages.fastdiff python38Packages.graphene python38Packages.labelbox python38Packages.liquidctl python38Packages.pytest-quickcheck python38Packages.snapshottest python38Packages.starlette python38Packages.toggl-cli python39Packages.PyRMVtransport python39Packages.databases python39Packages.datasette python39Packages.entrance python39Packages.entrance-with-router-features python39Packages.fastapi python39Packages.fastdiff python39Packages.google-music python39Packages.graphene python39Packages.httpx python39Packages.labelbox python39Packages.liquidctl python39Packages.orm python39Packages.pytest-quickcheck python39Packages.sanic python39Packages.sanic-auth python39Packages.snapshottest python39Packages.starlette python39Packages.toggl-cli sublime-music
+
+10 packages failed to build:
+apache-airflow datasette google-music-scripts mnemosyne python37Packages.google-music python37Packages.salmon-mail python38Packages.google-music python38Packages.salmon-mail python39Packages.salmon-mail tts
+
+173 packages built:
+catt flexget home-assistant home-assistant-cli hwi keepkey_agent ledger_agent luigi mkchromecast octoprint plex-mpv-shim python37Packages.HAP-python python37Packages.PyChromecast python37Packages.PyRMVtransport python37Packages.WSME python37Packages.aioesphomeapi python37Packages.aiosqlite python37Packages.alerta-server python37Packages.ansible-kernel python37Packages.ansible-runner python37Packages.backports-datetime-fromisoformat python37Packages.bitbox02 python37Packages.cherrypy python37Packages.clldutils python37Packages.csvw python37Packages.databases python37Packages.datasette python37Packages.entrance python37Packages.entrance-with-router-features python37Packages.graphql-relay python37Packages.gtts python37Packages.httpx python37Packages.hwi python37Packages.keepkey_agent python37Packages.ledger_agent python37Packages.libagent python37Packages.nagiosplugin python37Packages.ndjson python37Packages.netdisco python37Packages.noiseprotocol python37Packages.openwebifpy python37Packages.orm python37Packages.pgpy python37Packages.phonemizer python37Packages.pyalgotrade python37Packages.pyatv python37Packages.pytest-cache python37Packages.pytest-cov python37Packages.pytest-runner python37Packages.pytest-snapshot python37Packages.pytest-xdist python37Packages.python-daemon python37Packages.python-miio python37Packages.rfc3986 python37Packages.rpy2 python37Packages.sanic python37Packages.sanic-auth python37Packages.segments python37Packages.sentry-sdk python37Packages.setuptools-scm python37Packages.trezor_agent python37Packages.twine python37Packages.typesystem python37Packages.webthing python37Packages.ws4py python37Packages.zerobin python37Packages.zeroconf python38Packages.HAP-python python38Packages.PyChromecast python38Packages.PyRMVtransport python38Packages.WSME python38Packages.aioesphomeapi python38Packages.aiosqlite python38Packages.alerta-server python38Packages.ansible-kernel python38Packages.ansible-runner python38Packages.backports-datetime-fromisoformat python38Packages.bitbox02 python38Packages.cherrypy python38Packages.clldutils python38Packages.csvw python38Packages.databases python38Packages.entrance python38Packages.entrance-with-router-features python38Packages.graphql-relay python38Packages.gtts python38Packages.httpx python38Packages.libagent python38Packages.nagiosplugin python38Packages.ndjson python38Packages.netdisco python38Packages.noiseprotocol python38Packages.openwebifpy python38Packages.orm python38Packages.pgpy python38Packages.phonemizer python38Packages.pyalgotrade python38Packages.pyatv python38Packages.pytest-cache python38Packages.pytest-cov python38Packages.pytest-runner python38Packages.pytest-snapshot python38Packages.pytest-xdist python38Packages.python-daemon python38Packages.python-miio python38Packages.rfc3986 python38Packages.rpy2 python38Packages.sanic python38Packages.sanic-auth python38Packages.segments python38Packages.sentry-sdk python38Packages.setuptools-scm trezor_agent python38Packages.twine python38Packages.typesystem python38Packages.webthing python38Packages.ws4py python38Packages.zerobin python38Packages.zeroconf python39Packages.HAP-python python39Packages.PyChromecast python39Packages.aioesphomeapi python39Packages.aiosqlite python39Packages.alerta-server python39Packages.ansible-kernel python39Packages.ansible-runner python39Packages.backports-datetime-fromisoformat python39Packages.bitbox02 python39Packages.cherrypy python39Packages.clldutils python39Packages.csvw python39Packages.graphql-relay python39Packages.gtts python39Packages.keepkey_agent python39Packages.ledger_agent python39Packages.libagent python39Packages.nagiosplugin python39Packages.ndjson python39Packages.netdisco python39Packages.noiseprotocol python39Packages.openwebifpy python39Packages.pgpy python39Packages.phonemizer python39Packages.pyalgotrade python39Packages.pyatv python39Packages.pytest-cache python39Packages.pytest-cov python39Packages.pytest-runner python39Packages.pytest-snapshot python39Packages.pytest-xdist python39Packages.python-daemon python39Packages.python-miio python39Packages.rfc3986 python39Packages.segments python39Packages.sentry-sdk python39Packages.setuptools-scm python39Packages.trezor_agent python39Packages.twine python39Packages.typesystem python39Packages.webthing python39Packages.ws4py python39Packages.zerobin python39Packages.zeroconf sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.hubsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht
+```
+
+Going to take a look at the failing packages for darwin in the next PR.
