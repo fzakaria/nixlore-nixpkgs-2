@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] postgresql: 9.5.23 -> 9.5.24, 9.6.19 -> 9.6.20, 10.14 -> 10.15, 11.9 -> 11.10, 12.4 -> 12.5
-Date: Thu, 07 Jan 2021 10:53:51 +0000
-Message-ID: <108495.merged.1610016831@nixpkgs.nixlore.dev>
-In-Reply-To: <108495@nixpkgs.nixlore.dev>
-References: <108495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: 8.13.3743 -> 11.1.0
+Date: Thu, 07 Jan 2021 10:55:35 +0000
+Message-ID: <108526.c756043583@nixpkgs.nixlore.dev>
+In-Reply-To: <108526@nixpkgs.nixlore.dev>
+References: <108526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108495
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108526#issuecomment-756043583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as 9a779cac1e2592c3e5cfb3a7cdf3527f69609af7.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108526` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- libplacebo
+
+1 package built:
+
+- glslang
