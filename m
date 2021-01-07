@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bupstash: init at 0.6.4
-Date: Thu, 07 Jan 2021 11:30:55 +0000
-Message-ID: <108638.rc553272593@nixpkgs.nixlore.dev>
-In-Reply-To: <108638.patch.0380ee437b95@nixpkgs.nixlore.dev>
-References: <108638@nixpkgs.nixlore.dev> <108638.patch.0380ee437b95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.8.0 -> 0.8.1
+Date: Thu, 07 Jan 2021 11:31:07 +0000
+Message-ID: <108655.c756060902@nixpkgs.nixlore.dev>
+In-Reply-To: <108655@nixpkgs.nixlore.dev>
+References: <108655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108638#discussion_r553272593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108655#issuecomment-756060902
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/bupstash/default.nix b/pkgs/tools/backup/bupstash/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  cargoSha256 = "17cdi93q71wsqqfkpz6mxcaqqhqclsbns0g1r9mni39nikw7amv1";
-> +
-> +  nativeBuildInputs = [ ronn pkg-config installShellFiles];
-> +  buildInputs = [ libsodium ];
-> +
-> +  postBuild = ''
-> +    export RUBYOPT="-KU -E utf-8:utf-8"
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Is this used by ronn?
+Result of `nixpkgs-review pr 108655` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- buildkit
