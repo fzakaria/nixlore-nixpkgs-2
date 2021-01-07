@@ -1,33 +1,29 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: Do not autoreconfHook on Musl
-Date: Thu, 07 Jan 2021 16:13:25 +0000
-Message-ID: <108685.patch.2c1eac53c785@nixpkgs.nixlore.dev>
-In-Reply-To: <108685@nixpkgs.nixlore.dev>
-References: <108685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.mikestead.dotenv: Add dotenv extension
+Date: Thu, 07 Jan 2021 16:14:01 +0000
+Message-ID: <108679.c756215137@nixpkgs.nixlore.dev>
+In-Reply-To: <108679@nixpkgs.nixlore.dev>
+References: <108679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108685/commits/2c1eac53c785eb0229289a5f3d5df05050819e24
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108679#issuecomment-756215137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as suggested by @tobim, fixes #108661
----
- pkgs/tools/misc/coreutils/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> Oh jesus not again 😅
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index d0e032b7c10e..1a0c9b2e10c8 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -76,8 +76,7 @@ stdenv.mkDerivation (rec {
-   outputs = [ "out" "info" ];
- 
-   nativeBuildInputs = [ perl xz.bin ]
--    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ]   # due to patch
--    ++ optionals stdenv.hostPlatform.isMusl [ autoreconfHook bison ];   # due to patch
-+    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ];  # due to patch
-   configureFlags = [ "--with-packager=https://NixOS.org" ]
-     ++ optional (singleBinary != false)
-       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")
+It is required for ofborg to work correctly.
+
+> Okay I'll see what I can do - I've got a bunch of these I'd like to contribute (most with at least 1m downloads).
+
+It would be fine for me if they would be part of one big PR.
+
+> What is the criteria for a valid commit message?
+
+packageName: message
+
+``python3Packages.python-gitlab: Fixed X``
+
+also see https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
