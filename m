@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] chromium: 87.0.4280.88 -> 87.0.4280.141
-Date: Thu, 07 Jan 2021 11:00:56 +0000
-Message-ID: <108657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 87.0.4280.88 -> 87.0.4280.141
+Date: Thu, 07 Jan 2021 11:00:57 +0000
+Message-ID: <108657.patch.1da37fe16f53@nixpkgs.nixlore.dev>
+In-Reply-To: <108657@nixpkgs.nixlore.dev>
+References: <108657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108657/commits/1da37fe16f5364e5a263bd19af8a87abf26f7acf
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,27 +23,32 @@ CVE-2020-16043 CVE-2021-21114 CVE-2020-15995 CVE-2021-21115
 CVE-2021-21116
 
 (cherry picked from commit ba0068cf9eaba332665d7a9518f6959f0765467e)
-
-###### Motivation for this change
-
-Backport of #108631.
-
-cc @Frostman for testing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108657
-base-commit: e12d6af863bfb6aa2d68321fd8cd6c08f8f240e6
+ .../networking/browsers/chromium/upstream-info.json       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 5be89852b389..f4387ebe640d 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "87.0.4280.88",
+-    "sha256": "1h09g9b2zxad85vd146ymvg3w2kpngpi78yig3dn1vrmhwr4aiiy",
+-    "sha256bin64": "0n3fm6wf8zfkv135d50xl8xxrnng3q55vyxkck1da8jyvh18bijb",
++    "version": "87.0.4280.141",
++    "sha256": "0x9k809m36pfirnw2vnr9pk93nxdbgrvna0xf1rs3q91zkbr2x8l",
++    "sha256bin64": "0wq3yi0qyxzcid390w5rh4xjq92fjajvlifjl70g6sqnbk6vgvdp",
+     "deps": {
+       "gn": {
+         "version": "2020-09-09",
+@@ -13,7 +13,7 @@
+     },
+     "chromedriver": {
+       "version": "87.0.4280.88",
+-      "sha256_linux": "11plh2hs2zpa14ymlbnj92pa58krl28yw4c0s55wk8qsxvzvl02m",
++      "sha256_linux": "1insh1imi25sj4hdkbll5rzwnag8wvfxv4ckshpq8akl8r13p6lj",
+       "sha256_darwin": "048hsqp6575r980m769lzznvxypmfcwn89f1d3ik751ymzmb5r78"
+     }
+   },
