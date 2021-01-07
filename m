@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.airly: init at 1.0.0
-Date: Thu, 07 Jan 2021 20:01:43 +0000
-Message-ID: <108712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.airly: init at 1.0.0
+Date: Thu, 07 Jan 2021 20:01:44 +0000
+Message-ID: <108712.patch.a7764796a622@nixpkgs.nixlore.dev>
+In-Reply-To: <108712@nixpkgs.nixlore.dev>
+References: <108712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108712/commits/a7764796a62236e936cdf018a4a737fccc134ec5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for getting air quality data from Airly sensors
-
-https://github.com/ak-ambi/python-airly
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108712
-base-commit: 29edcc57f2c28f5423958de08d2c7e7d6c010d82
+ .../python-modules/airly/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/airly/default.nix
+
+diff --git a/pkgs/development/python-modules/airly/default.nix b/pkgs/development/python-modules/airly/default.nix
+new file mode 100644
+index 000000000000..e75653fb684a
+--- /dev/null
++++ b/pkgs/development/python-modules/airly/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, aiohttp
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "airly";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "ak-ambi";
++    repo = "python-airly";
++    rev = "v${version}";
++    sha256 = "0an6nbl0i5pahxm6x4z03s9apzgqrw9zf7srjcs0r3y1ppicb4s6";
++  };
++
++  propagatedBuildInputs = [ aiohttp ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    "InstallationsLoaderTestCase"
++    "MeasurementsSessionTestCase"
++  ];
++  pythonImportsCheck = [ "airly" ];
++
++  meta = with lib; {
++    description = "Python module for getting air quality data from Airly sensors";
++    homepage = "https://github.com/ak-ambi/python-airly";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad775f0712b3..97b2116fff6a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -269,6 +269,8 @@ in {
+ 
+   aiozeroconf = callPackage ../development/python-modules/aiozeroconf { };
+ 
++  airly = callPackage ../development/python-modules/airly { };
++
+   ajpy = callPackage ../development/python-modules/ajpy { };
+ 
+   alabaster = callPackage ../development/python-modules/alabaster { };
