@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapFish: add fish shell wrapper package
-Date: Thu, 07 Jan 2021 07:38:43 +0000
-Message-ID: <108491.c755943663@nixpkgs.nixlore.dev>
-In-Reply-To: <108491@nixpkgs.nixlore.dev>
-References: <108491@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt=5Fppx:_2.0.1_=E2=86=92_2.0.2?=
+Date: Thu, 07 Jan 2021 07:40:21 +0000
+Message-ID: <108373.c755944339@nixpkgs.nixlore.dev>
+In-Reply-To: <108373@nixpkgs.nixlore.dev>
+References: <108373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491#issuecomment-755943663
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108373#issuecomment-755944339
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, thank you. Can you write a small chapter in the Nixpkgs manual that documents how to add and use plugins? Something along the line of [weechat](https://nixos.org/manual/nixpkgs/stable/#sec-weechat) or [urxvt](https://nixos.org/manual/nixpkgs/stable/#sec-urxvt).
+Indeed. Upstream seems a bit pessimistic by requiring `ppxlib` 0.16. It looks like it works as well with 0.15.
