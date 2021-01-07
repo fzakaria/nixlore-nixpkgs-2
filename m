@@ -1,15 +1,17 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 2019-05-29 -> 2020-08-29
-Date: Mon, 04 Jan 2021 12:36:20 +0000
-Message-ID: <96935.c753951161@nixpkgs.nixlore.dev>
-In-Reply-To: <96935@nixpkgs.nixlore.dev>
-References: <96935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gospider: init at 1.1.2
+Date: Thu, 07 Jan 2021 10:49:29 +0000
+Message-ID: <96634.c756040448@nixpkgs.nixlore.dev>
+In-Reply-To: <96634@nixpkgs.nixlore.dev>
+References: <96634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96935#issuecomment-753951161
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96634#issuecomment-756040448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ioquake3
+Sorry, my bad. I didn't check if there is already an open PR for `gospider`.
+
+This PR was superseded by #107726.
