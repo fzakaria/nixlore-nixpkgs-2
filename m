@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oven-media-engine: 0.10.8 -> 0.10.9-hotfix
-Date: Thu, 07 Jan 2021 11:03:54 +0000
-Message-ID: <108653.rc553259744@nixpkgs.nixlore.dev>
-In-Reply-To: <108653.patch.c5f894866541@nixpkgs.nixlore.dev>
-References: <108653@nixpkgs.nixlore.dev> <108653.patch.c5f894866541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.48.0 -> 1.49.0
+Date: Thu, 07 Jan 2021 11:04:06 +0000
+Message-ID: <108635.c756047832@nixpkgs.nixlore.dev>
+In-Reply-To: <108635@nixpkgs.nixlore.dev>
+References: <108635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108653#discussion_r553259744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108635#issuecomment-756047832
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/oven-media-engine/default.nix b/pkgs/servers/misc/oven-media-engine/default.nix
-> @@ -27,21 +29,29 @@ let
-> [...]
->      rev = "v${version}";
-> -    sha256 = "ec4yvS+4/rTBHGEx2OP0yoNGDtzPucFOcZJ0o0cCAHg=";
-> +    sha256 = "1fhria0vwqsgmsglv5gn858li33vfy2dwy1f1qdd2jwikskb53am";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/AirenSoft/OvenMediaEngine/commit/ad83e1d2226445d649e4b7e0c75106e31af4940d.patch";
+> makes sense.
 
-Can you add a comment why we need this?
+Bootstrapping just one arch from different version than the others will introduce lots of complexity.
+
+What's the reason to bootstrap from one version prior? It's not documented in the comment, it's just said it must be done:
+
+https://github.com/NixOS/nixpkgs/blob/dde8ad8d125a7d428c2f549ffeda7ea6fbb4828c/pkgs/development/compilers/rust/1_49.nix#L34-L36
