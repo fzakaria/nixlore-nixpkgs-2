@@ -1,36 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fixerio: init at 0.1.1
-Date: Thu, 07 Jan 2021 09:40:14 +0000
-Message-ID: <108645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fixerio: init at 0.1.1
+Date: Thu, 07 Jan 2021 09:40:15 +0000
+Message-ID: <108645.patch.337b3f232a95@nixpkgs.nixlore.dev>
+In-Reply-To: <108645@nixpkgs.nixlore.dev>
+References: <108645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108645/commits/337b3f232a95e6104e65cdd2874698d68571c4ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for Fixer.io.
-
-https://github.com/amatellanes/fixerio
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108645
-base-commit: 3f132c79acc12133589cafacad28ad8d7baccf3e
+ .../python-modules/fixerio/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fixerio/default.nix
+
+diff --git a/pkgs/development/python-modules/fixerio/default.nix b/pkgs/development/python-modules/fixerio/default.nix
+new file mode 100644
+index 000000000000..786681df1c83
+--- /dev/null
++++ b/pkgs/development/python-modules/fixerio/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, pytestCheckHook
++, httpretty
++}:
++
++buildPythonPackage rec {
++  pname = "fixerio";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "amatellanes";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1k9ss5jc7sbpkjd2774vbmvljny0wm2lrc8155ha8yk2048jsaxk";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace "requests==2.10.0" "requests"
++  '';
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    httpretty
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "fixerio" ];
++
++  meta = with lib; {
++    description = "Python client for Fixer.io";
++    longDescription = ''
++      Fixer.io is a free JSON API for current and historical foreign
++      exchange rates published by the European Central Bank.
++    '';
++    homepage = "https://github.com/amatellanes/fixerio";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad775f0712b3..da8835672230 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2149,6 +2149,8 @@ in {
+ 
+   fitbit = callPackage ../development/python-modules/fitbit { };
+ 
++  fixerio = callPackage ../development/python-modules/fixerio { };
++
+   fixtures = callPackage ../development/python-modules/fixtures { };
+ 
+   flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
