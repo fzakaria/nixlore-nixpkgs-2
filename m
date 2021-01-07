@@ -1,30 +1,19 @@
-From: "Andy Richardson" <andy.john.richardson@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.onedark-theme: fix entrypoint
-Date: Thu, 07 Jan 2021 10:44:25 +0000
-Message-ID: <108654.patch.117a65773734@nixpkgs.nixlore.dev>
-In-Reply-To: <108654@nixpkgs.nixlore.dev>
-References: <108654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.5 -> 1.1.7
+Date: Thu, 07 Jan 2021 10:45:08 +0000
+Message-ID: <108650.r563386138@nixpkgs.nixlore.dev>
+In-Reply-To: <108650@nixpkgs.nixlore.dev>
+References: <108650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108654/commits/117a657737345d1dda0d6f1f493fef5fc1f29857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108650#pullrequestreview-563386138
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index f10a2846de05..c843bbf7fba5 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -290,6 +290,7 @@ in rec {
- 
-   onedark-theme = mkDerivation {
-     pluginName = "onedark-theme";
-+    rtpFilePath = "tmux-onedark-theme.tmux";
-     version = "unstable-2020-06-07";
-     src = fetchFromGitHub {
-       owner = "odedlaz";
+The factory must grow! ⚙️
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
