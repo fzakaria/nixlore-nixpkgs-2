@@ -1,12 +1,12 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Thu, 07 Jan 2021 17:15:51 +0000
-Message-ID: <105877.rc553465667@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 17:41:01 +0000
+Message-ID: <105877.rc553481096@nixpkgs.nixlore.dev>
 In-Reply-To: <105877.rc553443150@nixpkgs.nixlore.dev>
 References: <105877@nixpkgs.nixlore.dev> <105877.rc553443150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553465667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553481096
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 >    '' else "";
 > +  ocamlPackages = if isNull (args.ocamlPackages or null) then args.ocamlPackages else
 
-The `mkCoq` function makes a call to `callPackage ../applications/science/logic/coq` which leaves out `coqPackages` indeed, but `callPackage` provides the ability to override the arguments and hence one can write `coq.override {ocamlPackages = whatever;}` to change the version of ocaml used by Coq.
+oh, I did two mistakes that cancel each other, sorry! And well spot!
+I'll push a fix asap.
