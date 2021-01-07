@@ -1,38 +1,54 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networking: make /etc/netgroup by default
-Date: Thu, 07 Jan 2021 22:28:10 +0000
-Message-ID: <108726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networking: make /etc/netgroup by default
+Date: Thu, 07 Jan 2021 22:28:11 +0000
+Message-ID: <108726.patch.d1d6403cb502@nixpkgs.nixlore.dev>
+In-Reply-To: <108726@nixpkgs.nixlore.dev>
+References: <108726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108726/commits/d1d6403cb5023490ac629ef7a3f65796f6b2e789
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This will prevent nscd from complaining /etc/netgroup being absent.
 
-**I had removed the PR branch for https://github.com/NixOS/nixpkgs/pull/102870 by mistake so the PR was closed and unable to be reopened. Thus I restart a PR here. This is my fault, sorry.**
-
-NixOS now generates an empty file `/etc/netgroup` by default. It will suppress the "`/etc/netgroup`: No such file or directory" messages from nscd.
-Inspired by https://github.com/NixOS/nixpkgs/pull/68671 but I changed `config/networking.nix` instead of `services/networking/nscd.nix` since the file is not specific to glibc.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/68603
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108726
-base-commit: 2032339e5bbce8a57655b8742190ecb32b7af863
+ nixos/doc/manual/release-notes/rl-2103.xml | 6 ++++++
+ nixos/modules/config/networking.nix        | 4 ++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index 9070957aee4a..d08f81eaf701 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -509,6 +509,12 @@ http://some.json-exporter.host:7979/probe?target=https://example.com/some/json/e
+        The GNOME desktop manager once again installs <package>gnome3.epiphany</package> by default.
+      </para>
+    </listitem>
++   <listitem>
++    <para>
++     NixOS now generates empty <literal>/etc/netgroup</literal>.
++     <literal>/etc/netgroup</literal> defines network-wide groups and may affect to setups using NIS.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index 4cb7d81c9972..c09588834cf1 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -193,6 +193,10 @@ in
+           cat ${escapeShellArgs cfg.hostFiles} > $out
+         '';
+ 
++        # /etc/netgroup: Network-wide groups.
++        netgroup.text = mkDefault ''
++        '';
++
+         # /etc/host.conf: resolver configuration file
+         "host.conf".text = ''
+           multi on
