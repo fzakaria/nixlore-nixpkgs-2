@@ -1,28 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Thu, 07 Jan 2021 14:58:15 +0000
-Message-ID: <102341.rc553379690@nixpkgs.nixlore.dev>
-In-Reply-To: <102341.rc553223903@nixpkgs.nixlore.dev>
-References: <102341@nixpkgs.nixlore.dev> <102341.rc553223903@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Thu, 07 Jan 2021 22:41:46 +0000
+Message-ID: <102547.c756431738@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#discussion_r553379690
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-756431738
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -454,6 +454,12 @@ let
->        BLK_DEV_THROTTLING        = yes;
->        CFQ_GROUP_IOSCHED         = whenOlder "5.0" yes; # Removed in 5.0-RC1
->        CGROUP_PIDS               = whenAtLeast "4.3" yes;
-> +
-> +      ASHMEM =                 { optional = true; tristate = whenAtLeast "5.0" "y";};
-> +      ANDROID =                { optional = true; tristate = whenAtLeast "5.0" "y";};
-> +      ANDROID_BINDER_IPC =     { optional = true; tristate = whenAtLeast "5.0" "y";};
-> +      ANDROID_BINDERFS =       { optional = true; tristate = whenAtLeast "5.0" "y";};
-
-@Mic92 Zen kernel has patches that enable building as module.
-https://github.com/zen-kernel/zen-kernel/commit/a628884e152edd7dd987eb989ddc107a2e8af713
-https://github.com/zen-kernel/zen-kernel/commit/eda591e5a88289287362cadefda66f68c580800f
+Pipewire 0.3.19 was recently released. The bad news is that the configuration format changed, which will require some packaging changes. The good news is that mSBC (improved microphone quality) is working wonderfully if you're on kernel 5.10.X for X >= 18 or 5.11.Y for Y >= 1. If you need support on the 5.8/5.9 series, there's a patch you can apply (see previous version of this message). If you're on 5.4, you might be out of luck.
