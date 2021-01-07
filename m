@@ -1,33 +1,99 @@
-From: "fanzeyi" <fanzeyi@users.noreply.github.com>
+From: "Zeyi Fan" <zeyi@fb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wezterm: add darwin support
-Date: Thu, 07 Jan 2021 02:50:47 +0000
-Message-ID: <108632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wezterm: add macOS support
+Date: Thu, 07 Jan 2021 02:50:48 +0000
+Message-ID: <108632.patch.ab64e82e3262@nixpkgs.nixlore.dev>
+In-Reply-To: <108632@nixpkgs.nixlore.dev>
+References: <108632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108632/commits/ab64e82e32626f6c8d484a123428f8d5f7e65fee
 X-GitHub-Login: fanzeyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add macOS support for wezterm pkg
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108632
-base-commit: 6e57c2b876582ac3aeeab32d9927dbe6b623e6ec
+ .../terminal-emulators/wezterm/default.nix    | 23 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index 35b2500c7c97..8f0c6777e375 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -1,4 +1,5 @@
+-{ rustPlatform
++{ stdenv
++, rustPlatform
+ , lib
+ , fetchFromGitHub
+ 
+@@ -8,6 +9,11 @@
+ , openssl
+ , perl
+ 
++# Apple frameworks
++, CoreGraphics
++, Cocoa
++, Foundation
++
+ , dbus
+ , libX11
+ , xcbutil
+@@ -24,7 +30,12 @@
+ , zlib
+ }:
+ let
+-  runtimeDeps = [
++  commonRuntimeDeps = [
++    zlib
++    fontconfig
++    freetype
++  ];
++  linuxRuntimeDeps = [
+     libX11
+     xcbutil
+     libxcb
+@@ -33,14 +44,14 @@ let
+     libxkbcommon
+     dbus
+     libglvnd
+-    zlib
+     egl-wayland
+     wayland
+     libGLU
+     libGL
+-    fontconfig
+-    freetype
+   ];
++  runtimeDeps = commonRuntimeDeps
++    ++ stdenv.lib.optionals (!stdenv.isDarwin) linuxRuntimeDeps
++    ++ stdenv.lib.optionals (stdenv.isDarwin) [ Foundation CoreGraphics Cocoa ];
+   pname = "wezterm";
+ in
+ 
+@@ -68,7 +79,9 @@ rustPlatform.buildRustPackage {
+ 
+   installPhase = ''
+     for artifact in wezterm wezterm-gui wezterm-mux-server strip-ansi-escapes; do
++  '' + stdenv.lib.optionalString stdenv.isLinux ''
+       patchelf --set-rpath "${lib.makeLibraryPath runtimeDeps}" $releaseDir/$artifact
++  '' + ''
+       install -D $releaseDir/$artifact -t $out/bin
+     done
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f008ac7b1026..eef014864f28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -811,7 +811,9 @@ in
+ 
+   wayst = callPackage ../applications/terminal-emulators/wayst { };
+ 
+-  wezterm = callPackage ../applications/terminal-emulators/wezterm { };
++  wezterm = callPackage ../applications/terminal-emulators/wezterm {
++    inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics Foundation;
++  };
+ 
+   x3270 = callPackage ../applications/terminal-emulators/x3270 { };
+ 
