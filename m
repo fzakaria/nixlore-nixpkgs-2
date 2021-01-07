@@ -1,31 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmltermwidget: fix build with gcc10
-Date: Thu, 07 Jan 2021 17:09:17 +0000
-Message-ID: <108691.rc553461907@nixpkgs.nixlore.dev>
-In-Reply-To: <108691.patch.d8306e18eaa8@nixpkgs.nixlore.dev>
-References: <108691@nixpkgs.nixlore.dev> <108691.patch.d8306e18eaa8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-pam:_Drop_musl_patch_that=E2=80=99s_appli?= =?utf-8?q?ed_upstream?=
+Date: Thu, 07 Jan 2021 17:09:58 +0000
+Message-ID: <108693.rc553462281@nixpkgs.nixlore.dev>
+In-Reply-To: <108693.r563665146@nixpkgs.nixlore.dev>
+References: <108693@nixpkgs.nixlore.dev> <108693.r563665146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108691#discussion_r553461907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108693#discussion_r553462281
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qmltermwidget/default.nix b/pkgs/development/libraries/qmltermwidget/default.nix
-> @@ -15,7 +15,14 @@ stdenv.mkDerivation {
-> [...]
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-missing-includes.patch";
-> +      url = "https://github.com/Swordfish90/qmltermwidget/pull/27/commits/485f8d6d841b607ba49e55a791f7f587e4e193bc.diff";
-> +      sha256 = "186s8pv3642vr4lxsds919h0y2vrkl61r7wqq9mc4a5zk5vprinj";
-> +    })
-> +  ];
-> +  postPatch = ''
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -76,8 +76,7 @@ stdenv.mkDerivation (rec {
+>    outputs = [ "out" "info" ];
+>  
+>    nativeBuildInputs = [ perl xz.bin ]
+> -    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ]   # due to patch
+> -    ++ optionals stdenv.hostPlatform.isMusl [ autoreconfHook bison ];   # due to patch
+> +    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ];  # due to patch
 
-```suggestion
-  ];
-
-  postPatch = ''
-```
+This is already done in your other PR. Added by mistake?
