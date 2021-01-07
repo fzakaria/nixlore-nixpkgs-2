@@ -1,38 +1,23 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timescaledb-tune: 0.9.0 -> 0.10.0
-Date: Thu, 07 Jan 2021 11:08:17 +0000
-Message-ID: <108658.patch.24b589bbcd60@nixpkgs.nixlore.dev>
-In-Reply-To: <108658@nixpkgs.nixlore.dev>
-References: <108658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.8.0 -> 0.8.1
+Date: Thu, 07 Jan 2021 11:09:42 +0000
+Message-ID: <108655.c756050557@nixpkgs.nixlore.dev>
+In-Reply-To: <108655@nixpkgs.nixlore.dev>
+References: <108655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108658/commits/24b589bbcd60c9a54c33219a24bfb165068deeac
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108655#issuecomment-756050557
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/timescaledb-tune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/tools/database/timescaledb-tune/default.nix b/pkgs/development/tools/database/timescaledb-tune/default.nix
-index 2079925049dd..787c7c3131b2 100644
---- a/pkgs/development/tools/database/timescaledb-tune/default.nix
-+++ b/pkgs/development/tools/database/timescaledb-tune/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "timescaledb-tune";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vncwwvw7y6g3crd4n5vvd6jwdsa8vsvsmfwy5mad4j6lix09ajx";
-+    sha256 = "0vrbbswmg6z3n012mqd1jasqk01navypzv5m00r6c9bxj72hgcxl";
-   };
- 
-   vendorSha256 = "0hbpprbxs19fcar7xcy42kn9yfzhal2zsv5pml9ghiv2s61yns4z";
+Result of `nixpkgs-review pr 108655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- buildkit
+- nerdctl
