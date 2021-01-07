@@ -1,21 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.geopy: unstable-2019-11-10 -> 2.1.0
-Date: Thu, 07 Jan 2021 13:25:29 +0000
-Message-ID: <108663.r563481456@nixpkgs.nixlore.dev>
-In-Reply-To: <108663@nixpkgs.nixlore.dev>
-References: <108663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
+Date: Thu, 07 Jan 2021 13:25:30 +0000
+Message-ID: <108625.c756114891@nixpkgs.nixlore.dev>
+In-Reply-To: <108625@nixpkgs.nixlore.dev>
+References: <108625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108663#pullrequestreview-563481456
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#issuecomment-756114891
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the update
-
-LGTM :)
-
-Reviewed-by: GuillaumeDesforges <GuillaumeDesforges@users.noreply.github.com>
+Please **never** mistake my opinions for a "must" :laughing:
