@@ -1,15 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texinfo: texinfoInteractive t/malformed-split.sh hangs
-Date: Thu, 07 Jan 2021 16:20:50 +0000
-Message-ID: <108675.c756219444@nixpkgs.nixlore.dev>
-In-Reply-To: <108675@nixpkgs.nixlore.dev>
-References: <108675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 0.8.4 -> 0.8.5
+Date: Thu, 07 Jan 2021 16:21:44 +0000
+Message-ID: <108667.c756220008@nixpkgs.nixlore.dev>
+In-Reply-To: <108667@nixpkgs.nixlore.dev>
+References: <108667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108675#issuecomment-756219444
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108667#issuecomment-756220008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also works for me on the current master branch: c1891ad2e0f6e280b862cfcd16f528639fba21d7
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- strawberry
