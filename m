@@ -1,32 +1,39 @@
-From: "ruler501" <ruler501@users.noreply.github.com>
+From: "Devon Richards" <ruler501@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lean: 3.23.0 -> 3.24.0
-Date: Thu, 07 Jan 2021 03:38:59 +0000
-Message-ID: <108636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lean: 3.23.0 -> 3.24.0
+Date: Thu, 07 Jan 2021 03:39:00 +0000
+Message-ID: <108636.patch.7a16349789ad@nixpkgs.nixlore.dev>
+In-Reply-To: <108636@nixpkgs.nixlore.dev>
+References: <108636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108636/commits/7a16349789adda186828a4c1b0d7c05aa034a3da
 X-GitHub-Login: ruler501
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mathlib has updated to use the new version of lean so to stay up to date we have to update lean as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We have to update to be able to use the current version of mathlib.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108636
-base-commit: 6e57c2b876582ac3aeeab32d9927dbe6b623e6ec
+ pkgs/applications/science/logic/lean/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
+index 88e1b4fbc0e1..0684abd5ab31 100644
+--- a/pkgs/applications/science/logic/lean/default.nix
++++ b/pkgs/applications/science/logic/lean/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lean";
+-  version = "3.23.0";
++  version = "3.24.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "leanprover-community";
+     repo   = "lean";
+     rev    = "v${version}";
+-    sha256 = "09mklc1p6ms1jayg2f89hqfmhca3h5744lli936l38ypn1d00sxx";
++    sha256 = "npzBuZ37KrUYwC0TglryVTqui/3/t1ma1Zjpnty0d7c=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
