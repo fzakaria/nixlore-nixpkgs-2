@@ -1,66 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python2Packages.idna: freeze at 2.10, enable tests
-Date: Thu, 07 Jan 2021 12:47:45 +0000
-Message-ID: <108664.patch.8a312e40dffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.idna: 2.10 -> 3.1
+Date: Thu, 07 Jan 2021 12:47:46 +0000
+Message-ID: <108664.patch.5beffbd8e8de@nixpkgs.nixlore.dev>
 In-Reply-To: <108664@nixpkgs.nixlore.dev>
 References: <108664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108664/commits/8a312e40dffb0d5947b742abcab49ecf9a1d2355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108664/commits/5beffbd8e8de9dc2683320175819d4360599de5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/idna/2.10.nix | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 +++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/idna/2.10.nix
+ pkgs/development/python-modules/idna/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/idna/2.10.nix b/pkgs/development/python-modules/idna/2.10.nix
-new file mode 100644
-index 000000000000..d59e55bd8d7a
---- /dev/null
-+++ b/pkgs/development/python-modules/idna/2.10.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
+diff --git a/pkgs/development/python-modules/idna/default.nix b/pkgs/development/python-modules/idna/default.nix
+index 613fde773a71..1932389db5f1 100644
+--- a/pkgs/development/python-modules/idna/default.nix
++++ b/pkgs/development/python-modules/idna/default.nix
+@@ -1,17 +1,20 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
 +, pytestCheckHook
-+, isPy27
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "idna";
-+  version = "2.10";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1xmk3s92d2vq42684p61wixfmh3qpr2mw762w0n6662vhlpqf1xk";
-+  };
-+
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "idna";
+-  version = "2.10";
++  version = "3.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b307872f855b18632ce0c21c5e45be78c0ea7ae4c15c828c20788b26921eb3f6";
++    sha256 = "1qal827pcllmqjk3gj4jfm82sq9kp1xiygqadc795a8yw13j3c65";
+   };
+ 
 +  checkInput = [ pytestCheckHook ];
 +
-+  meta = {
-+    homepage = "https://github.com/kjd/idna/";
-+    description = "Internationalized Domain Names in Applications (IDNA)";
-+    license = lib.licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 469f027270f1..a31cdd2a7892 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2962,7 +2962,10 @@ in {
- 
-   identify = callPackage ../development/python-modules/identify { };
- 
--  idna = callPackage ../development/python-modules/idna { };
-+  idna = if isPy27 then
-+    callPackage ../development/python-modules/idna/2.10.nix { }
-+  else
-+    callPackage ../development/python-modules/idna { };
- 
-   idna-ssl = callPackage ../development/python-modules/idna-ssl { };
- 
+   meta = {
+     homepage = "https://github.com/kjd/idna/";
+     description = "Internationalized Domain Names in Applications (IDNA)";
