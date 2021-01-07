@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thonny: 3.3.1 -> 3.3.2
-Date: Thu, 07 Jan 2021 01:52:14 +0000
-Message-ID: <108628.merged.1609984334@nixpkgs.nixlore.dev>
-In-Reply-To: <108628@nixpkgs.nixlore.dev>
-References: <108628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tab-rs: init at 0.5.5
+Date: Thu, 07 Jan 2021 01:53:36 +0000
+Message-ID: <108622.c755832309@nixpkgs.nixlore.dev>
+In-Reply-To: <108622@nixpkgs.nixlore.dev>
+References: <108622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108622#issuecomment-755832309
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 861a56141907a72a28449bdba56dbe5d04259340.
+Please squash the commits together.
