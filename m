@@ -1,15 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostwriter: 1.0.1 -> 2.0.0-rc3, build with newest libsForQt5
-Date: Thu, 07 Jan 2021 12:41:35 +0000
-Message-ID: <108474.c756093225@nixpkgs.nixlore.dev>
-In-Reply-To: <108474@nixpkgs.nixlore.dev>
-References: <108474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastp: init 0.20.1
+Date: Thu, 07 Jan 2021 13:24:08 +0000
+Message-ID: <108432.c756114127@nixpkgs.nixlore.dev>
+In-Reply-To: <108432@nixpkgs.nixlore.dev>
+References: <108432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108474#issuecomment-756093225
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108432#issuecomment-756114127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems to support it, at least there are issues about macOS. Marked as broken on darwin. @SuperSandro2000
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- fastp
