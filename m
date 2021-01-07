@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-docker: 2.0.3 -> 2.5.0
-Date: Thu, 07 Jan 2021 12:12:49 +0000
-Message-ID: <108607.r563438078@nixpkgs.nixlore.dev>
-In-Reply-To: <108607@nixpkgs.nixlore.dev>
-References: <108607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: explicitly mark broken for failed building apple packages
+Date: Thu, 07 Jan 2021 12:14:16 +0000
+Message-ID: <108651.c756080610@nixpkgs.nixlore.dev>
+In-Reply-To: <108651@nixpkgs.nixlore.dev>
+References: <108651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108607#pullrequestreview-563438078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108651#issuecomment-756080610
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@holymonson please resolve the eval error.
