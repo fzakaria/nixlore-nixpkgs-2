@@ -1,27 +1,15 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Thu, 07 Jan 2021 18:23:45 +0000
-Message-ID: <105877.rc553503752@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc553443150@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc553443150@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 18:24:08 +0000
+Message-ID: <105877.c756294006@nixpkgs.nixlore.dev>
+In-Reply-To: <105877@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553503752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#issuecomment-756294006
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -5,57 +5,76 @@
-> [...]
-> +  versionAtLeast = v: (version == "dev") || (stdenv.lib.versionAtLeast coq-version v);
-> +  ideFlags = optionalString (buildIde && !versionAtLeast "8.10")
->      "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt";
->    csdpPatch = if csdp != null then ''
->      substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
->      substituteInPlace plugins/micromega/coq_micromega.ml --replace "System.is_in_system_path \"csdp\"" "true"
->    '' else "";
-> +  ocamlPackages = if isNull (args.ocamlPackages or null) then args.ocamlPackages else
-
-https://github.com/NixOS/nixpkgs/blob/14ee56c849763beafce003258fa7ce2ba9512599/doc/languages-frameworks/coq.section.md
+@GrahamcOfBorg build coqPackages.Cheerios coqPackages.CoLoR coqPackages.InfSeqExt coqPackages.QuickChick coqPackages.StructTact coqPackages.Verdi coqPackages.bignums coqPackages.contribs coqPackages.coq coqPackages.coq-bits coqPackages.coq-elpi coqPackages.coq-ext-lib coqPackages.coqeal coqPackages.coqhammer coqPackages.coqprime coqPackages.coquelicot coqPackages.dpdgraph coqPackages.equations coqPackages.flocq coqPackages.gappalib coqPackages.hierarchy-builder coqPackages.interval coqPackages.iris coqPackages.math-classes coqPackages.mathcomp coqPackages.mathcomp-algebra coqPackages.mathcomp-analysis coqPackages.mathcomp-bigenough coqPackages.mathcomp-character coqPackages.mathcomp-field coqPackages.mathcomp-fingroup coqPackages.mathcomp-finmap coqPackages.mathcomp-real-closed coqPackages.mathcomp-solvable coqPackages.mathcomp-ssreflect coqPackages.metalib coqPackages.multinomials coqPackages.paco coqPackages.paramcoq coqPackages.simple-io coqPackages.ssreflect coqPackages.stdpp coqPackages.tlc
