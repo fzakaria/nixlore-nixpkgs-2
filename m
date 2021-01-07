@@ -1,34 +1,42 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopls: 0.5.3 -> 0.6.2
-Date: Thu, 07 Jan 2021 17:41:42 +0000
-Message-ID: <108702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopls: 0.5.3 -> 0.6.2
+Date: Thu, 07 Jan 2021 17:41:43 +0000
+Message-ID: <108702.patch.09f855d6601e@nixpkgs.nixlore.dev>
+In-Reply-To: <108702@nixpkgs.nixlore.dev>
+References: <108702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108702/commits/09f855d6601e6caec4a7e01ca031e24bea241fac
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-[Changelog](https://github.com/golang/tools/releases/tag/gopls%2Fv0.6.2).
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108702
-base-commit: cc8db6e19b876e0ee484d8e186fc689ce1e18f6b
+ pkgs/development/tools/gopls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
+index 49b8c8a3306f..983b36feb240 100644
+--- a/pkgs/development/tools/gopls/default.nix
++++ b/pkgs/development/tools/gopls/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gopls";
+-  version = "0.5.3";
++  version = "0.6.2";
+ 
+   src = fetchgit {
+     rev = "gopls/v${version}";
+     url = "https://go.googlesource.com/tools";
+-    sha256 = "04dkrvk5190kyfa9swxpl0m3xq9g90qp8j7yxhi87wyb8giqbll2";
++    sha256 = "0hbfxdsbfz044vw8zp223ni6m7gcwqpff4xpjiqmihhgga5849lf";
+   };
+ 
+   modRoot = "gopls";
+-  vendorSha256 = "0ml8n6qnq9nprn7kv138qy0i2q8qawzd0lhh3v2qw39j0aj5fb7z";
++  vendorSha256 = "0r9bffgi9ainqrl4kraqy71rgwdfcbqmv3srs12h3xvj0w5ya5rz";
+ 
+   doCheck = false;
+ 
