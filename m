@@ -1,15 +1,16 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ccache: 3.7.12 -> 4.0
-Date: Wed, 06 Jan 2021 16:40:44 +0000
-Message-ID: <104425.c755415438@nixpkgs.nixlore.dev>
-In-Reply-To: <104425@nixpkgs.nixlore.dev>
-References: <104425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svt-av1: init at 0.8.6 // ffmpeg-full: enable svt-av1
+Date: Thu, 07 Jan 2021 00:02:10 +0000
+Message-ID: <104195.c755787150@nixpkgs.nixlore.dev>
+In-Reply-To: <104195@nixpkgs.nixlore.dev>
+References: <104195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104425#issuecomment-755415438
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104195#issuecomment-755787150
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElXreno Thanks for reporting this! I intended to make `ccacheStdenv` configurable with that change, but I didn't notice I was breaking the use case you described. I will submit a fix shortly.
+@GrahamcOfBorg build svt-av1
+@GrahamcOfBorg build ffmpeg-full
