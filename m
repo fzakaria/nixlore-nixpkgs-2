@@ -1,101 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.xlib: 0.28 -> 0.29
-Date: Thu, 07 Jan 2021 10:33:52 +0000
-Message-ID: <108619.c756032377@nixpkgs.nixlore.dev>
-In-Reply-To: <108619@nixpkgs.nixlore.dev>
-References: <108619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darwin: explicitly mark broken for failed building apple packages
+Date: Thu, 07 Jan 2021 10:34:36 +0000
+Message-ID: <108651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108619#issuecomment-756032377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108651
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+We are trying to update and clean apple packages, so we explicitly mark broken for those mean to fail building.
 
-Result of `nixpkgs-review pr 108619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
+Mark `hfs` and `libauto` broken.
 
-  1 package failed to build and are new build failure:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python39Packages.powerline: log was empty
-
-41 packages built:
-
-- autokey
-- autotiling
-- caffeine-ng
-- dockbarx
-- flashfocus
-- gnome3.accerciser
-- i3-balance-workspace
-- i3-resurrect
-- i3-wk-switch
-- i3altlayout
-- jellyfin-mpv-shim
-- neap
-- plover.dev
-- plover.stable
-- powerline (python38Packages.powerline)
-- python37Packages.ewmh
-- python37Packages.i3ipc
-- python37Packages.powerline
-- python37Packages.py3status
-- python37Packages.pynput
-- python37Packages.pystray
-- python37Packages.ueberzug
-- python37Packages.xlib
-- python38Packages.ewmh
-- python38Packages.i3ipc
-- python38Packages.py3status
-- python38Packages.pynput
-- python38Packages.pystray
-- ueberzug (python38Packages.ueberzug)
-- python38Packages.xlib
-- python39Packages.ewmh
-- python39Packages.i3ipc
-- python39Packages.py3status
-- python39Packages.pystray
-- python39Packages.ueberzug
-- python39Packages.xlib
-- raiseorlaunch
-- remarkable-mouse
-- safeeyes
-- sway-contrib.inactive-windows-transparency
-- xfce.xfce4-dockbarx-plugin (xfce.xfce4_dockbarx_plugin)
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-dockbarx:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-i3altlayout:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-raiseorlaunch:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-remarkable-mouse:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108651
+base-commit: c8d8d172933526d3a0fcf54dff9522dd00818363
