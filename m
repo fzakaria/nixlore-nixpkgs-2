@@ -1,36 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pylacrosse: init at 0.4
-Date: Thu, 07 Jan 2021 16:17:34 +0000
-Message-ID: <108686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pylacrosse: init at 0.4
+Date: Thu, 07 Jan 2021 16:17:35 +0000
+Message-ID: <108686.patch.3c21ca726640@nixpkgs.nixlore.dev>
+In-Reply-To: <108686@nixpkgs.nixlore.dev>
+References: <108686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108686/commits/3c21ca726640a577deb66d4df0cc3b48938458b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for Jeelink LaCrosse.
-
-https://github.com/hthiery/python-lacrosse
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108686
-base-commit: 2b88da34e451d0b21fcba72f88d132e9e0d3d895
+ .../python-modules/pylacrosse/default.nix     | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylacrosse/default.nix
+
+diff --git a/pkgs/development/python-modules/pylacrosse/default.nix b/pkgs/development/python-modules/pylacrosse/default.nix
+new file mode 100644
+index 000000000000..74b244f52965
+--- /dev/null
++++ b/pkgs/development/python-modules/pylacrosse/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, mock
++, nose
++, pyserial
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pylacrosse";
++  version = "0.4";
++
++  src = fetchFromGitHub {
++    owner = "hthiery";
++    repo = "python-lacrosse";
++    rev = version;
++    sha256 = "0g5hqm8lq0gsnvhcydjk54rjf7lpxzph8k7w1nnvnqfbhf31xfcf";
++  };
++
++  propagatedBuildInputs = [ pyserial ];
++
++  checkInputs = [
++    mock
++    nose
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pylacrosse" ];
++
++  meta = with lib; {
++    description = "Python library for Jeelink LaCrosse";
++    homepage = "https://github.com/hthiery/python-lacrosse";
++    license = with licenses; [ lgpl2Plus ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad775f0712b3..86bac183f2d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5341,6 +5341,8 @@ in {
+ 
+   pykwalify = callPackage ../development/python-modules/pykwalify { };
+ 
++  pylacrosse = callPackage ../development/python-modules/pylacrosse { };
++
+   pylama = callPackage ../development/python-modules/pylama { };
+ 
+   pylast = callPackage ../development/python-modules/pylast { };
