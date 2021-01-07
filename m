@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pydexcom: init at 0.2.0
-Date: Thu, 07 Jan 2021 18:08:40 +0000
-Message-ID: <108705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydexcom: init at 0.2.0
+Date: Thu, 07 Jan 2021 18:08:41 +0000
+Message-ID: <108705.patch.5907a0015e83@nixpkgs.nixlore.dev>
+In-Reply-To: <108705@nixpkgs.nixlore.dev>
+References: <108705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108705/commits/5907a0015e8307b4d9769e37b60c42dfd259a1ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python API to interact with Dexcom Share service.
-
-https://github.com/gagebenne/pydexcom
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108705
-base-commit: f211631c1cb3e94828c7650b5d12c1e5a89e0e16
+ .../python-modules/pydexcom/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydexcom/default.nix
+
+diff --git a/pkgs/development/python-modules/pydexcom/default.nix b/pkgs/development/python-modules/pydexcom/default.nix
+new file mode 100644
+index 000000000000..f83d3cbf1102
+--- /dev/null
++++ b/pkgs/development/python-modules/pydexcom/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pydexcom";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "gagebenne";
++    repo = pname;
++    rev = version;
++    sha256 = "19h7r0qbsqd6k6g4nz6z3k9kdmk0sx5zpsrgxwnhsff5fqi0y2ls";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # tests are interacting with the Dexcom API
++  doCheck = false;
++  pythonImportsCheck = [ "pydexcom" ];
++
++  meta = with lib; {
++    description = "Python API to interact with Dexcom Share service";
++    homepage = "https://github.com/gagebenne/pydexcom";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad775f0712b3..4986de54b105 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5133,6 +5133,8 @@ in {
+ 
+   pydenticon = callPackage ../development/python-modules/pydenticon { };
+ 
++  pydexcom = callPackage ../development/python-modules/pydexcom { };
++
+   pydicom = callPackage ../development/python-modules/pydicom { };
+ 
+   pydispatcher = callPackage ../development/python-modules/pydispatcher { };
