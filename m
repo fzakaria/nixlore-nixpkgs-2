@@ -1,27 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Thu, 07 Jan 2021 02:45:05 +0000
-Message-ID: <108063.rc553078629@nixpkgs.nixlore.dev>
-In-Reply-To: <108063.rc552394211@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev> <108063.rc552394211@nixpkgs.nixlore.dev>
+Subject: Re: xen fails to build on unstable
+Date: Thu, 07 Jan 2021 03:37:07 +0000
+Message-ID: <108479.c755861973@nixpkgs.nixlore.dev>
+In-Reply-To: <108479@nixpkgs.nixlore.dev>
+References: <108479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r553078629
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-755861973
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mmdoc/default.nix b/pkgs/tools/text/mmdoc/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    mkdir -p "$out/lib/mmdoc"
-> +    install "$src/bin/mmdoc" "$out/bin"
-> +    install "$src/lib/mmdoc/fuse.basic.min.js" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/highlight.pack.js" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/minimal.css" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/mono-blue.css" "$out/lib/mmdoc"
-> +    install "$src/lib/mmdoc/search.js" "$out/lib/mmdoc"
-> +    patchShebangs $out/bin
+> Also, it seems to me that `Xen` is not needed in gnome-boxes. I created an overlay removing xen from buildInputs and it builds without a problem. Also I saw that there is no Xen as dependency in Gnome-boxes [Flatpak](https://gitlab.gnome.org/GNOME/gnome-boxes/-/blob/master/build-aux/flatpak/org.gnome.Boxes.json) neither in its [Debian Package](https://salsa.debian.org/gnome-team/gnome-boxes/-/blob/debian/master/debian/control).
 
-Fixed all nixpkgs-hammering issues!
+Can confirm here, also I am bit confused too, in my case xen is failing to build for libguestfs which in turn is needed for vagrant, and I did not understand why, from a quick search Debian neither Arch uses xen as a dep in neither of this packages.
+
+> @andersk I found this patch https://lists.ipxe.org/pipermail/ipxe-devel/2020-May/007047.html
+
+Will try.
+
+EDIT: For ref, Gentoo team bug report: https://bugs.gentoo.org/722930 (Already solved)
