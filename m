@@ -1,26 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "qmx" <qmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redshift: use config file instead of passing parameters
-Date: Thu, 07 Jan 2021 03:45:57 +0000
-Message-ID: <108625.rc553093239@nixpkgs.nixlore.dev>
-In-Reply-To: <108625.patch.36156bab1230@nixpkgs.nixlore.dev>
-References: <108625@nixpkgs.nixlore.dev> <108625.patch.36156bab1230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix build error on nix-darwin
+Date: Thu, 07 Jan 2021 03:47:19 +0000
+Message-ID: <108637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108625#discussion_r553093239
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108637
+X-GitHub-Login: qmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-> @@ -91,13 +121,27 @@ in {
->        '';
->      };
->  
-> -    extraOptions = mkOption {
-> -      type = types.listOf types.str;
-> -      default = [];
-> -      example = [ "-v" "-m randr" ];
-> +    extraConfig = mkOption {
+this derivation fails on nix-darwin with a missing 'installManPage'
 
-Renamed because this is technically not an option anymore, and `extraConfig` seems to be the more standard name for this.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108637
+base-commit: 6e57c2b876582ac3aeeab32d9927dbe6b623e6ec
