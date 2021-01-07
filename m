@@ -1,19 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard: 0.7.1 -> 0.8.0
-Date: Thu, 07 Jan 2021 19:17:02 +0000
-Message-ID: <108710.c756323503@nixpkgs.nixlore.dev>
-In-Reply-To: <108710@nixpkgs.nixlore.dev>
-References: <108710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydexcom: init at 0.2.0
+Date: Thu, 07 Jan 2021 19:18:48 +0000
+Message-ID: <108705.c756324429@nixpkgs.nixlore.dev>
+In-Reply-To: <108705@nixpkgs.nixlore.dev>
+References: <108705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108710#issuecomment-756323503
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108705#issuecomment-756324429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  1 package built:
+Result of `nixpkgs-review pr 108705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- starboard
+3 packages built:
+
+- python37Packages.pydexcom
+- python38Packages.pydexcom
+- python39Packages.pydexcom
