@@ -1,18 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] solanum: use older autoreconfHook & support parallel building
-Date: Thu, 07 Jan 2021 08:10:28 +0000
-Message-ID: <108330.c755957658@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 08:11:16 +0000
+Message-ID: <108330.r563281473@nixpkgs.nixlore.dev>
 In-Reply-To: <108330@nixpkgs.nixlore.dev>
 References: <108330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330#issuecomment-755957658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330#pullrequestreview-563281473
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On 09:04 03.01.21, Frederik Rietdijk wrote: @FRidh commented on this pull request. > @@ -7562,7 +7562,9 @@ in solaar = callPackage ../applications/misc/solaar {}; - solanum = callPackage ../servers/irc/solanum {}; + solanum = callPackage ../servers/irc/solanum { + autoreconfHook = autoreconfHook269; buildPackages.autoreconfHook269 for cross
-> In this case it probably makes more sense to just explicitly "import" it in the derivation as that will handle the buildPackages stuff automatically?
-
-^ @FRidh
+LGTM, waiting for a response to the autoreconfHook import.
