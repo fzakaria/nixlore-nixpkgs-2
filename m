@@ -1,15 +1,15 @@
-From: "qmx" <qmx@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix build error on nix-darwin
-Date: Thu, 07 Jan 2021 03:51:09 +0000
-Message-ID: <108637.c755865908@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 03:54:06 +0000
+Message-ID: <108637.c755866738@nixpkgs.nixlore.dev>
 In-Reply-To: <108637@nixpkgs.nixlore.dev>
 References: <108637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108637#issuecomment-755865908
-X-GitHub-Login: qmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108637#issuecomment-755866738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've applied the fix locally on my home-manager configs https://github.com/qmx/dotfiles/blob/master/home.nix#L6-L8
+``installShellFiles`` is already part of nativeBuildInputs where it belongs. Maybe this is not the case on stable but most definitely on master. closing.
