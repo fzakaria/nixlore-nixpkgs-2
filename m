@@ -1,17 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.10.1 -> 0.10.6
-Date: Thu, 07 Jan 2021 16:45:49 +0000
-Message-ID: <108644.r563645650@nixpkgs.nixlore.dev>
-In-Reply-To: <108644@nixpkgs.nixlore.dev>
-References: <108644@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.linux-pam fails to build: patch musl-fix-pam_exec.patch out of date
+Date: Thu, 07 Jan 2021 16:46:45 +0000
+Message-ID: <108692.c756235015@nixpkgs.nixlore.dev>
+In-Reply-To: <108692@nixpkgs.nixlore.dev>
+References: <108692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108644#pullrequestreview-563645650
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108692#issuecomment-756235015
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Ok, looking at the file, it seems simply to be applied upstream alreay in https://github.com/linux-pam/linux-pam/commit/91d4678388b2a7d768ee2ec8cc569e11fc223ffd
