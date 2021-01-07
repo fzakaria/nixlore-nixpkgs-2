@@ -1,24 +1,32 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-pam:_Drop_musl_patch_that=E2=80=99s_appli?= =?utf-8?q?ed_upstream?=
-Date: Thu, 07 Jan 2021 17:16:36 +0000
-Message-ID: <108693.rc553466101@nixpkgs.nixlore.dev>
-In-Reply-To: <108693.rc553462281@nixpkgs.nixlore.dev>
-References: <108693@nixpkgs.nixlore.dev> <108693.rc553462281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jirafeau: 4.1.1 -> 4.3.0
+Date: Thu, 07 Jan 2021 17:17:08 +0000
+Message-ID: <108695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108693#discussion_r553466101
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108695
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -76,8 +76,7 @@ stdenv.mkDerivation (rec {
->    outputs = [ "out" "info" ];
->  
->    nativeBuildInputs = [ perl xz.bin ]
-> -    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ]   # due to patch
-> -    ++ optionals stdenv.hostPlatform.isMusl [ autoreconfHook bison ];   # due to patch
-> +    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ];  # due to patch
+###### Motivation for this change
+Update Jirafeau to 4.3.0.
 
-No, I plan to merge this after the other has gone in (I believe that this depends on the other to even get far enough)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108695
+base-commit: cc8db6e19b876e0ee484d8e186fc689ce1e18f6b
