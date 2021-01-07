@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshot-qt: unbreak
-Date: Thu, 07 Jan 2021 18:49:11 +0000
-Message-ID: <108689.r563736053@nixpkgs.nixlore.dev>
-In-Reply-To: <108689@nixpkgs.nixlore.dev>
-References: <108689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-ust: python2 => python3
+Date: Thu, 07 Jan 2021 18:49:18 +0000
+Message-ID: <108682.r563736131@nixpkgs.nixlore.dev>
+In-Reply-To: <108682@nixpkgs.nixlore.dev>
+References: <108682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108689#pullrequestreview-563736053
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108682#pullrequestreview-563736131
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Squash the commits.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
