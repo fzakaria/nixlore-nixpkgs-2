@@ -1,34 +1,35 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treesitter grammars: look for scanner.c
-Date: Thu, 07 Jan 2021 05:18:17 +0000
-Message-ID: <108639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treesitter grammars: look for scanner.c
+Date: Thu, 07 Jan 2021 05:18:18 +0000
+Message-ID: <108639.patch.e02a1b0bffbf@nixpkgs.nixlore.dev>
+In-Reply-To: <108639@nixpkgs.nixlore.dev>
+References: <108639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108639/commits/e02a1b0bffbf977c99d29c9ca515cda0c6db0299
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Fixes rust parser, and perhaps other
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108639
-base-commit: 6e57c2b876582ac3aeeab32d9927dbe6b623e6ec
+ pkgs/development/tools/parsing/tree-sitter/grammar.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammar.nix b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
+index f92e0d79426c..d9ad21dea613 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammar.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
+@@ -30,7 +30,11 @@ stdenv.mkDerivation {
+     if [ ! -f "$scanner_cc" ]; then
+       scanner_cc=""
+     fi
+-    $CC -I$src/src/ -shared -o parser -Os $src/src/parser.c $scanner_cc -lstdc++
++    scanner_c="$src/src/scanner.c"
++    if [ ! -f "$scanner_c" ]; then
++      scanner_c=""
++    fi
++    $CC -I$src/src/ -shared -o parser -Os $src/src/parser.c $scanner_cc $scanner_c -lstdc++
+     runHook postBuild
+   '';
+   installPhase = ''
