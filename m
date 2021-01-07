@@ -1,27 +1,25 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Thu, 07 Jan 2021 20:32:34 +0000
-Message-ID: <105877.rc553572280@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
+Date: Thu, 07 Jan 2021 21:15:58 +0000
+Message-ID: <105815.c756389132@nixpkgs.nixlore.dev>
+In-Reply-To: <105815@nixpkgs.nixlore.dev>
+References: <105815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553572280
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-756389132
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
-> @@ -1,40 +1,78 @@
-> [...]
-> -  src = fetchFromGitHub {
-> -    owner = "math-comp";
-> -    repo = "multinomials";
-> -    rev = version;
-> -    sha256 = "1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
-> -  };
-> +{ coq, mkCoqDerivation, mathcomp, mathcomp-finmap, mathcomp-bigenough,
-> +  lib, fetchFromGitHub, version ? null }:
+Result of `nixpkgs-review pr 105815` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Why is there a `fetchFromGitHub` argument? It's not used, right?
+  3 packages failed to build:
+
+- babashka
+- clj-kondo
+- graalvm11-ce
+
+  1 package built:
+
+- graalvm8-ce
