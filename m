@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zynaddsubfx: use zyn-fusion as default gui module
-Date: Thu, 07 Jan 2021 19:50:08 +0000
-Message-ID: <91674.rc553552301@nixpkgs.nixlore.dev>
-In-Reply-To: <91674.rc553337095@nixpkgs.nixlore.dev>
-References: <91674@nixpkgs.nixlore.dev> <91674.rc553337095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mariadb: 10.4.15 -> 10.5.8
+Date: Thu, 07 Jan 2021 19:54:26 +0000
+Message-ID: <91944.rc553554313@nixpkgs.nixlore.dev>
+In-Reply-To: <91944.patch.91e580397ee2@nixpkgs.nixlore.dev>
+References: <91944@nixpkgs.nixlore.dev> <91944.patch.91e580397ee2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#discussion_r553552301
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91944#discussion_r553554313
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
-> @@ -1,30 +1,118 @@
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -215,6 +215,22 @@
 > [...]
->  
-> -stdenv.mkDerivation  rec {
-> +assert alsaSupport -> alsaLib != null;
-> +assert dssiSupport -> dssi != null && ladspaH != null;
-> +assert jackSupport -> libjack2 != null;
-> +assert lashSupport -> lash != null;
-> +assert portaudioSupport -> portaudio != null;
-> +
+> +     <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-104-to-mariadb-105/#incompatible-changes-between-104-and-105">
+> +     Incompatible Changes Between 10.4 and 10.5</link>.
+> +     After the upgrade you will need to run <literal>mysql_upgrade</literal>.
+> +    </para>
+> +   </listitem>
+> +   <listitem>
+> +    <para>
+> +     The TokuDB storage engine dropped in <package>mariadb</package> 10.5 and removed in <package>mariadb</package> 10.6.
 
-This is not required and makes no difference in the end.
+```suggestion
+     The TokuDB storage engine deprecated in <package>mariadb</package> 10.5 and removed in <package>mariadb</package> 10.6.
+```
