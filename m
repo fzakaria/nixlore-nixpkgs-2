@@ -1,54 +1,55 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "jboyens" <jboyens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-capslock: init at 2021-01-07
-Date: Thu, 07 Jan 2021 21:38:46 +0000
-Message-ID: <108722.patch.2252558551cf@nixpkgs.nixlore.dev>
-In-Reply-To: <108722@nixpkgs.nixlore.dev>
-References: <108722@nixpkgs.nixlore.dev>
+Subject: libplacebo-2.72.2 fails to build due to glslang / path issue
+Date: Thu, 07 Jan 2021 21:39:55 +0000
+Message-ID: <108723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108722/commits/2252558551cf8451077b77fdb69d96767f4e05da
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108723
+X-GitHub-Login: jboyens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+**Describe the bug**
+libplacebo-2.72.2 fails to build due to missing glslang header file
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 6e2d0be5a5a9..cae16b15377f 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4429,6 +4429,18 @@ let
-     meta.homepage = "https://github.com/qpkorr/vim-bufkill/";
-   };
- 
-+  vim-capslock = buildVimPluginFrom2Nix {
-+    pname = "vim-capslock";
-+    version = "2021-01-07";
-+    src = fetchFromGitHub {
-+      owner = "tpope";
-+      repo = "vim-capslock";
-+      rev = "84c9e467a7b8e5aabf33674ed17c6356cf98777c";
-+      sha256 = "1c2fr8s9im3vxrszsrzm6wvad6disbdslmq6lqdp4603ialy4kja";
-+    };
-+    meta.homepage = "https://github.com/tpope/vim-capslock/";
-+  };
-+
-   vim-carbon-now-sh = buildVimPluginFrom2Nix {
-     pname = "vim-carbon-now-sh";
-     version = "2020-10-28";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 35ee65fb2f13..855e45b84aee 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -547,6 +547,7 @@ tommcdo/vim-ninja-feet
- tomtom/tcomment_vim
- tomtom/tlib_vim
- tpope/vim-abolish
-+tpope/vim-capslock
- tpope/vim-commentary
- tpope/vim-dadbod
- tpope/vim-dispatch
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Check out rev `f6f4e1f7be19dab2700385fe7b4f3d20a95a55bd`
+2. Attempt to build libplacebo (dep. of mpv / mpv-with-scripts)
+3. Recieve the below error message
+```
+builder for '/nix/store/169s5i8v24bmi25dpg7wkd2v3yxdkdcn-libplacebo-2.72.2.drv' failed with exit code 1; last 10 log lines:
+  build flags: -j12 -l12
+  [23/44] Compiling C++ object src/libplacebo.so.72.p/glsl_glslang.cc.ols_gen.c.o
+  FAILED: src/libplacebo.so.72.p/glsl_glslang.cc.o
+  g++ -Isrc/libplacebo.so.72.p -Isrc -I../src -I../src/include -I../src/include/dummy -I../subprojects/xtalloc/include -I../subprojects/bstr/include -I/nix/store/zdw72aaz9zf2q4rqg3qdrha320mnddz5-lcms2-2.11-dev/include -I/nix/store/n3d8q3h7qdmx2zy2yxwn8zxjx6l9rsh0-vulkan-loader-1.2.162.0-dev/include -I/nix/store/azwvk8yg6n4pwjbhfgajfywrmj4vhx8f-epoxy-1.5.4-dev/include -I/usr/include/glslang -I/nix/store/50fq4bhc10fxsy5h47d908rr0yi1yyz5-libplacebo-2.72.2/include/glslang -fdiagnostics-color=always -pipe -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wnon-virtual-dtor -Wextra -std=c++11 -Wundef -Wshadow -Wparentheses -Wpointer-arith -fvisibility=hidden -fPIC -pthread -MD -MQ src/libplacebo.so.72.p/glsl_glslang.cc.o -MF src/libplacebo.so.72.p/glsl_glslang.cc.o.d -o src/libplacebo.so.72.p/glsl_glslang.cc.o -c ../src/glsl/glslang.cc
+  ../src/glsl/glslang.cc:29:10: fatal error: SPIRV/GlslangToSpv.h: No such file or directory
+     29 | #include <SPIRV/GlslangToSpv.h>
+        |          ^~~~~~~~~~~~~~~~~~~~~~
+  compilation terminated.
+  [34/44] Compiling C object src/libplacebo.so.72.p/vulkan_context.c.o[K
+  ninja: build stopped: subcommand failed.
+```
+**Notify maintainers**
+@primeos @tadeokondrak
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.4, NixOS, 21.03.20210104.4a55ebe (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201201_5a6ddb3`
+ - nixpkgs: `/nix/store/j0mfic9x0i9pyhdixag6885wigky0dzx-source`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108723
