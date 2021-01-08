@@ -1,21 +1,244 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.7 -> 1.1.8
-Date: Fri, 08 Jan 2021 08:30:45 +0000
-Message-ID: <108736.c756622884@nixpkgs.nixlore.dev>
-In-Reply-To: <108736@nixpkgs.nixlore.dev>
-References: <108736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] php: 7.3.25 -> 7.3.26, 7.4.13 -> 7.4.14, 8.0.0 -> 8.0.1
+Date: Fri, 08 Jan 2021 08:32:50 +0000
+Message-ID: <108666.c756623805@nixpkgs.nixlore.dev>
+In-Reply-To: <108666@nixpkgs.nixlore.dev>
+References: <108666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108736#issuecomment-756622884
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108666#issuecomment-756623805
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Two PRs for updating Factorio in one day.
-> 
-> _sigh_
-> 
-> :P
+Result of `nixpkgs-review pr 108666` [1](https://github.com/Mic92/nixpkgs-review)
 
-Like in the good old 0.17.X days.
+  16 packages marked as broken and skipped:
+
+- hhvm
+- php73Extensions.pcs
+- php73Extensions.v8
+- php73Extensions.v8js
+- php73Extensions.zmq
+- php73Packages.phpmd
+- php74Extensions.pcs
+- php74Extensions.pthreads
+- php74Extensions.v8
+- php74Extensions.v8js
+- php74Extensions.zmq
+- phpExtensions.pcs
+- phpExtensions.pthreads
+- phpExtensions.v8
+- phpExtensions.v8js
+- phpExtensions.zmq
+
+  207 packages built:
+
+- adminer
+- arcanist
+- drush
+- engelsystem
+- icingaweb2
+- libsForQt5.kcachegrind (kdeApplications.kcachegrind ,libsForQt515.kcachegrind)
+- libsForQt512.kcachegrind
+- libsForQt514.kcachegrind
+- lsp-plugins
+- matomo
+- matomo-beta
+- nagios
+- nextcloud-news-updater
+- phoronix-test-suite
+- php (php74)
+- php73
+- php73Extensions.apcu
+- php73Extensions.apcu_bc
+- php73Extensions.ast
+- php73Extensions.bcmath
+- php73Extensions.bz2
+- php73Extensions.calendar
+- php73Extensions.couchbase
+- php73Extensions.ctype
+- php73Extensions.curl
+- php73Extensions.dba
+- php73Extensions.dom
+- php73Extensions.enchant
+- php73Extensions.event
+- php73Extensions.exif
+- php73Extensions.fileinfo
+- php73Extensions.filter
+- php73Extensions.ftp
+- php73Extensions.gd
+- php73Extensions.gettext
+- php73Extensions.gmp
+- php73Extensions.hash
+- php73Extensions.iconv
+- php73Extensions.igbinary
+- php73Extensions.imagick
+- php73Extensions.imap
+- php73Extensions.intl
+- php73Extensions.json
+- php73Extensions.ldap
+- php73Extensions.mailparse
+- php73Extensions.maxminddb
+- php73Extensions.mbstring
+- php73Extensions.memcached
+- php73Extensions.mongodb
+- php73Extensions.mysqli
+- php73Extensions.mysqlnd
+- php73Extensions.oci8
+- php73Extensions.opcache
+- php73Extensions.openssl
+- php73Extensions.pcntl
+- php73Extensions.pcov
+- php73Extensions.pdo
+- php73Extensions.pdo_dblib
+- php73Extensions.pdo_mysql
+- php73Extensions.pdo_oci
+- php73Extensions.pdo_odbc
+- php73Extensions.pdo_pgsql
+- php73Extensions.pdo_sqlite
+- php73Extensions.pdo_sqlsrv
+- php73Extensions.pgsql
+- php73Extensions.php_excel
+- php73Extensions.pinba
+- php73Extensions.posix
+- php73Extensions.protobuf
+- php73Extensions.pspell
+- php73Extensions.pthreads
+- php73Extensions.rdkafka
+- php73Extensions.readline
+- php73Extensions.redis
+- php73Extensions.session
+- php73Extensions.shmop
+- php73Extensions.simplexml
+- php73Extensions.snmp
+- php73Extensions.soap
+- php73Extensions.sockets
+- php73Extensions.sodium
+- php73Extensions.sqlite3
+- php73Extensions.sqlsrv
+- php73Extensions.sysvmsg
+- php73Extensions.sysvsem
+- php73Extensions.sysvshm
+- php73Extensions.tidy
+- php73Extensions.tokenizer
+- php73Extensions.wddx
+- php73Extensions.xdebug
+- php73Extensions.xml
+- php73Extensions.xmlreader
+- php73Extensions.xmlrpc
+- php73Extensions.xmlwriter
+- php73Extensions.xsl
+- php73Extensions.yaml
+- php73Extensions.zend_test
+- php73Extensions.zip
+- php73Extensions.zlib
+- php73Packages.box
+- php73Packages.composer
+- php73Packages.composer2
+- php73Packages.php-cs-fixer
+- php73Packages.php-parallel-lint
+- php73Packages.phpcbf
+- php73Packages.phpcs
+- php73Packages.phpstan
+- php73Packages.psalm
+- php73Packages.psysh
+- phpExtensions.apcu (php74Extensions.apcu)
+- phpExtensions.apcu_bc (php74Extensions.apcu_bc)
+- phpExtensions.ast (php74Extensions.ast)
+- phpExtensions.bcmath (php74Extensions.bcmath)
+- phpExtensions.bz2 (php74Extensions.bz2)
+- phpExtensions.calendar (php74Extensions.calendar)
+- phpExtensions.couchbase (php74Extensions.couchbase)
+- phpExtensions.ctype (php74Extensions.ctype)
+- phpExtensions.curl (php74Extensions.curl)
+- phpExtensions.dba (php74Extensions.dba)
+- phpExtensions.dom (php74Extensions.dom)
+- phpExtensions.enchant (php74Extensions.enchant)
+- phpExtensions.event (php74Extensions.event)
+- phpExtensions.exif (php74Extensions.exif)
+- phpExtensions.ffi (php74Extensions.ffi)
+- phpExtensions.fileinfo (php74Extensions.fileinfo)
+- phpExtensions.filter (php74Extensions.filter)
+- phpExtensions.ftp (php74Extensions.ftp)
+- phpExtensions.gd (php74Extensions.gd)
+- phpExtensions.gettext (php74Extensions.gettext)
+- phpExtensions.gmp (php74Extensions.gmp)
+- phpExtensions.iconv (php74Extensions.iconv)
+- phpExtensions.igbinary (php74Extensions.igbinary)
+- phpExtensions.imagick (php74Extensions.imagick)
+- phpExtensions.imap (php74Extensions.imap)
+- phpExtensions.intl (php74Extensions.intl)
+- phpExtensions.json (php74Extensions.json)
+- phpExtensions.ldap (php74Extensions.ldap)
+- phpExtensions.mailparse (php74Extensions.mailparse)
+- phpExtensions.maxminddb (php74Extensions.maxminddb)
+- phpExtensions.mbstring (php74Extensions.mbstring)
+- phpExtensions.memcached (php74Extensions.memcached)
+- phpExtensions.mongodb (php74Extensions.mongodb)
+- phpExtensions.mysqli (php74Extensions.mysqli)
+- phpExtensions.mysqlnd (php74Extensions.mysqlnd)
+- phpExtensions.oci8 (php74Extensions.oci8)
+- phpExtensions.opcache (php74Extensions.opcache)
+- phpExtensions.openssl (php74Extensions.openssl)
+- phpExtensions.pcntl (php74Extensions.pcntl)
+- phpExtensions.pcov (php74Extensions.pcov)
+- phpExtensions.pdo (php74Extensions.pdo)
+- phpExtensions.pdo_dblib (php74Extensions.pdo_dblib)
+- phpExtensions.pdo_mysql (php74Extensions.pdo_mysql)
+- phpExtensions.pdo_oci (php74Extensions.pdo_oci)
+- phpExtensions.pdo_odbc (php74Extensions.pdo_odbc)
+- phpExtensions.pdo_pgsql (php74Extensions.pdo_pgsql)
+- phpExtensions.pdo_sqlite (php74Extensions.pdo_sqlite)
+- phpExtensions.pdo_sqlsrv (php74Extensions.pdo_sqlsrv)
+- phpExtensions.pgsql (php74Extensions.pgsql)
+- phpExtensions.php_excel (php74Extensions.php_excel)
+- phpExtensions.pinba (php74Extensions.pinba)
+- phpExtensions.posix (php74Extensions.posix)
+- phpExtensions.protobuf (php74Extensions.protobuf)
+- phpExtensions.pspell (php74Extensions.pspell)
+- phpExtensions.rdkafka (php74Extensions.rdkafka)
+- phpExtensions.readline (php74Extensions.readline)
+- phpExtensions.redis (php74Extensions.redis)
+- phpExtensions.session (php74Extensions.session)
+- phpExtensions.shmop (php74Extensions.shmop)
+- phpExtensions.simplexml (php74Extensions.simplexml)
+- phpExtensions.snmp (php74Extensions.snmp)
+- phpExtensions.soap (php74Extensions.soap)
+- phpExtensions.sockets (php74Extensions.sockets)
+- phpExtensions.sodium (php74Extensions.sodium)
+- phpExtensions.sqlite3 (php74Extensions.sqlite3)
+- phpExtensions.sqlsrv (php74Extensions.sqlsrv)
+- phpExtensions.sysvmsg (php74Extensions.sysvmsg)
+- phpExtensions.sysvsem (php74Extensions.sysvsem)
+- phpExtensions.sysvshm (php74Extensions.sysvshm)
+- phpExtensions.tidy (php74Extensions.tidy)
+- phpExtensions.tokenizer (php74Extensions.tokenizer)
+- phpExtensions.xdebug (php74Extensions.xdebug)
+- phpExtensions.xml (php74Extensions.xml)
+- phpExtensions.xmlreader (php74Extensions.xmlreader)
+- phpExtensions.xmlrpc (php74Extensions.xmlrpc)
+- phpExtensions.xmlwriter (php74Extensions.xmlwriter)
+- phpExtensions.xsl (php74Extensions.xsl)
+- phpExtensions.yaml (php74Extensions.yaml)
+- phpExtensions.zend_test (php74Extensions.zend_test)
+- phpExtensions.zip (php74Extensions.zip)
+- phpExtensions.zlib (php74Extensions.zlib)
+- phpPackages.box (php74Packages.box)
+- phpPackages.composer (php74Packages.composer)
+- phpPackages.composer2 (php74Packages.composer2)
+- phpPackages.php-cs-fixer (php74Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php74Packages.php-parallel-lint)
+- phpPackages.phpcbf (php74Packages.phpcbf)
+- phpPackages.phpcs (php74Packages.phpcs)
+- phpPackages.phpmd (php74Packages.phpmd)
+- phpPackages.phpstan (php74Packages.phpstan)
+- phpPackages.psalm (php74Packages.psalm)
+- phpPackages.psysh (php74Packages.psysh)
+- pulseeffects
+- qcachegrind
+- rss-bridge-cli
+- unit
+- wp-cli
+- yle-dl
