@@ -1,37 +1,34 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhall-json: skip tests to skip tasty 1.4 dependency
-Date: Fri, 08 Jan 2021 11:20:41 +0000
-Message-ID: <108765.patch.5ab7854fbdfc@nixpkgs.nixlore.dev>
-In-Reply-To: <108765@nixpkgs.nixlore.dev>
-References: <108765@nixpkgs.nixlore.dev>
+Subject: vulkan-loader: pkgconfig description's include path points to missing directory
+Date: Fri, 08 Jan 2021 11:32:25 +0000
+Message-ID: <108766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765/commits/5ab7854fbdfc04a04d084de6828559e019a73329
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108766
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dhall-json has a dependency on tasty-silver and this in turn only
-compiles if we supply a newer version of tasty. We can get around this
-issue until stackage has caught up to tasty 1.4 by skipping tests
----
- pkgs/development/haskell-modules/configuration-common.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+in `vulkan-loader.dev` there is a file `lib/pkgconfig/vulkan.pc` which has the following contents:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ce48c3578039..399b9cb6d512 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -937,7 +937,10 @@ self: super: {
- 
-   # Generate cli completions for dhall.
-   dhall = generateOptparseApplicativeCompletion "dhall" super.dhall;
--  dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] super.dhall-json;
-+  # For reasons that are not quire clear 'dhall-json' won't compile without 'tasty 1.4' due to its tests
-+  # https://github.com/commercialhaskell/stackage/issues/5795
-+  # This issue can be mitigated with 'dontCheck' which skips the tests and their compilation.
-+  dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (dontCheck super.dhall-json);
-   dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" super.dhall-nix;
- 
-   # https://github.com/haskell-hvr/netrc/pull/2#issuecomment-469526558
+```pkgconfig
+prefix=/nix/store/xz0p14g63sahdk8bfqsyk8qvahp49my3-vulkan-loader-1.2.162.0
+exec_prefix=/nix/store/xz0p14g63sahdk8bfqsyk8qvahp49my3-vulkan-loader-1.2.162.0
+libdir=/nix/store/xz0p14g63sahdk8bfqsyk8qvahp49my3-vulkan-loader-1.2.162.0/lib
+includedir=/nix/store/n3d8q3h7qdmx2zy2yxwn8zxjx6l9rsh0-vulkan-loader-1.2.162.0-dev/include
+
+Name: Vulkan-Loader
+Description: Vulkan Loader
+Version: 1.2.162
+Libs: -L${libdir} -lvulkan
+Libs.private:  -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc
+Cflags: -I${includedir}
+```
+
+The `includedir` field points to `${vulkan-loader.dev}/include` but it should probably point to `${vulkan-headers}/include`
+
+@Ralith
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108766
