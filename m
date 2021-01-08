@@ -1,20 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monado: init at 0.4.1
-Date: Fri, 08 Jan 2021 17:43:10 +0000
-Message-ID: <108577.c756901697@nixpkgs.nixlore.dev>
-In-Reply-To: <108577@nixpkgs.nixlore.dev>
-References: <108577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: use upstreamed patch
+Date: Fri, 08 Jan 2021 17:43:26 +0000
+Message-ID: <108730.c756901795@nixpkgs.nixlore.dev>
+In-Reply-To: <108730@nixpkgs.nixlore.dev>
+References: <108730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108577#issuecomment-756901697
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108730#issuecomment-756901795
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did you mean for me to rebase as well as resolving the (logical) conflicts?
+> I don't see the advantage here tbh. Currently the commit is not yet merged into the upstream repository and that commit is likely GCed when/if you delete your branch (for the upstream MR).
+> 
+> In case upstream requests any changes (e.g. to make it work with older glslang versions as well) we could switch to the newer upstreamed patch but else this only documents it a bit better until the next release (but I guess we can also merge it for that reason if you want - should wait until the MR is merged though).
 
-Yes. Pull in the latest master (your master is 29 commits behind) and rebase on top of it resolving all the conflicts.
-You can force push to the `joe-xr` branch - it will update the PR https://github.com/NixOS/nixpkgs/pull/107001 automatically. We'll review the changes afterwards.
-
-Sorry for causing this mess, but rebasing should not be that big issue.
+I understood the policy was to upstream patches and not have them live in nixpkgs tree as much as possible. But I could be wrong :)
