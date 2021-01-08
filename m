@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_gitlab-runner_module:_the_`dockerImage`_is_also_mandatory_f?= =?utf-8?q?or_the_=E2=80=9Cdocker+machine=E2=80=9D_executor?=
-Date: Fri, 08 Jan 2021 10:53:44 +0000
-Message-ID: <108759.c756691112@nixpkgs.nixlore.dev>
-In-Reply-To: <108759@nixpkgs.nixlore.dev>
-References: <108759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: make check for docker-image option with machine too
+Date: Fri, 08 Jan 2021 11:00:06 +0000
+Message-ID: <108762.rc553878761@nixpkgs.nixlore.dev>
+In-Reply-To: <108762.patch.b043bfbbc0b4@nixpkgs.nixlore.dev>
+References: <108762@nixpkgs.nixlore.dev> <108762.patch.b043bfbbc0b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108759#issuecomment-756691112
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108762#discussion_r553878761
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MartinPotier please [test](https://discourse.nixos.org/t/call-for-testing-gitlab-runner-module/6765) this pull-request: #108763
+> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+> @@ -66,6 +66,12 @@ let
+> [...]
+>              "--debug-trace-disabled"
+>              ++ map (e: "--env ${escapeShellArg e}") (mapAttrsToList (name: value: "${name}=${value}") service.environmentVariables)
+> +            ++ optionals (service.executor == "docker+machine") (
+> +              assert (
+> +                assertMsg (service.dockerImage != null)
+> +                  "dockerImage option is required for docker+machine executor (${name})");
+> +              [ "--docker-image ${service.dockerImage}" ]
+> +            )
 
-Sorry, I'm testing mine right now :) Could you review it?
+Are other `--docker-` options not used with `docker+machine`? What about `docker-ssh+machine`?
