@@ -1,29 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Fri, 08 Jan 2021 07:37:12 +0000
-Message-ID: <105877.rc553785697@nixpkgs.nixlore.dev>
-In-Reply-To: <105877.rc553443150@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev> <105877.rc553443150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce-20.2.0 -> 20.3.0 + darwin support.
+Date: Fri, 08 Jan 2021 08:07:34 +0000
+Message-ID: <105815.c756613122@nixpkgs.nixlore.dev>
+In-Reply-To: <105815@nixpkgs.nixlore.dev>
+References: <105815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553785697
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105815#issuecomment-756613122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -5,57 +5,76 @@
-> [...]
-> +  versionAtLeast = v: (version == "dev") || (stdenv.lib.versionAtLeast coq-version v);
-> +  ideFlags = optionalString (buildIde && !versionAtLeast "8.10")
->      "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt";
->    csdpPatch = if csdp != null then ''
->      substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
->      substituteInPlace plugins/micromega/coq_micromega.ml --replace "System.is_in_system_path \"csdp\"" "true"
->    '' else "";
-> +  ocamlPackages = if isNull (args.ocamlPackages or null) then args.ocamlPackages else
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I feel like you are inventing yet an other overriding mechanism. I’m glad you did not duplicate all parameters (`make` & `customMake`, etc.). But I won’t argue against it.
+Result of `nixpkgs-review pr 105815` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the fix nonetheless.
+4 packages built:
+
+- babashka
+- clj-kondo
+- graalvm11-ce
+- graalvm8-ce
