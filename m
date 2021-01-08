@@ -1,24 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Fri, 08 Jan 2021 01:38:00 +0000
-Message-ID: <108739.c756492268@nixpkgs.nixlore.dev>
-In-Reply-To: <108739@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] envoy: init at 1.16.2
+Date: Fri, 08 Jan 2021 01:38:38 +0000
+Message-ID: <108741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-756492268
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, using the first `/etc/nixos/configuration.nix` from here https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-756484898:
+###### Motivation for this change
 
-```
-[general]
-fade=1
-gamma=0.800000
-location-provider=geoclue2
-temp-day=5500
-temp-night=3700
-```
+Add [Envoy](https://github.com/envoyproxy/envoy), a cloud-native proxy.
+
+I'm adding this because I want to add [Pomerium](https://www.pomerium.io/), and Envoy is a dependency (it's the data-plane proxy that Pomerium uses).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108741
+base-commit: cbb6eaa886b75807ec355d6f4c0051c9ecb97cf4
