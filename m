@@ -1,41 +1,21 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tyriar.sort-lines: init at 1.9.0
-Date: Thu, 07 Jan 2021 23:53:39 +0000
-Message-ID: <108734.patch.a8a46f821566@nixpkgs.nixlore.dev>
-In-Reply-To: <108734@nixpkgs.nixlore.dev>
-References: <108734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-boxes: remove xen as dependency
+Date: Fri, 08 Jan 2021 00:02:47 +0000
+Message-ID: <108716.c756460681@nixpkgs.nixlore.dev>
+In-Reply-To: <108716@nixpkgs.nixlore.dev>
+References: <108716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108734/commits/a8a46f821566e9712a18a4613320c4bac4a7b1b9
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108716#issuecomment-756460681
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Result of `nixpkgs-review pr 108716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 4c6446436585..b16faf4b5d8f 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -297,6 +297,18 @@ let
-         };
-       };
- 
-+      tyriar.sort-lines = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "sort-lines";
-+          publisher = "Tyriar";
-+          version = "1.9.0";
-+          sha256 = "0l4wibsjnlbzbrl1wcj18vnm1q4ygvxmh347jvzziv8f1l790qjl";
-+        };
-+        meta = {
-+          license = stdenv.lib.licenses.mit;
-+        };
-+      };
-+
-       vadimcn.vscode-lldb = callPackage ./vscode-lldb {
-         lldb = llvmPackages_latest.lldb;
-       };
+  1 package built:
+
+- gnome3.gnome-boxes
+
+I couldn't create a VM in UI but I think this is mostly the fault of `nixpkgs-review` maybe?
