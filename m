@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Fri, 08 Jan 2021 01:25:33 +0000
-Message-ID: <108739.rc553688099@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 01:27:19 +0000
+Message-ID: <108739.rc553688631@nixpkgs.nixlore.dev>
 In-Reply-To: <108739.rc553686425@nixpkgs.nixlore.dev>
 References: <108739@nixpkgs.nixlore.dev> <108739.rc553686425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r553688099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r553688631
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.submodule {
 > +        freeformType = with types; (attrsOf (attrsOf (oneOf [str int float])));
 
-Maybe `settingsFormat.types` already does this conversion :thinking: ?
+But `settingsFormat.types` seems to support `null` too, that I don't think it is desirable here.
