@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gauche:_0.9.9_=E2=86=92_0.9.10?=
-Date: Thu, 07 Jan 2021 20:48:00 +0000
-Message-ID: <106679.c756374960@nixpkgs.nixlore.dev>
-In-Reply-To: <106679@nixpkgs.nixlore.dev>
-References: <106679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gnuradio.pkgs: init + 3.8 -> 3.9
+Date: Fri, 08 Jan 2021 08:48:03 +0000
+Message-ID: <106599.rc553813527@nixpkgs.nixlore.dev>
+In-Reply-To: <106599.rc550907386@nixpkgs.nixlore.dev>
+References: <106599@nixpkgs.nixlore.dev> <106599.rc550907386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106679#issuecomment-756374960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599#discussion_r553813527
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/gnuradio-modules/mkDerivation.nix b/pkgs/development/gnuradio-modules/mkDerivation.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +let
+> +  args_ = {
+> +    enableParallelBuilding = args.enableParallelBuilding or true;
+> +    nativeBuildInputs = (args.nativeBuildInputs or []) ++ unwrapped.nativeBuildInputs;
+> +    buildInputs = (args.buildInputs or []) ++ unwrapped.buildInputs ++ [ unwrapped ];
+> +  };
+> +in mkDerivation (args // args_)
 
-Result of `nixpkgs-review pr 106679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- gauche: log was empty
-
-1 package built:
-
-- gaucheBootstrap
-```
-hash mismatch in fixed-output derivation '/nix/store/jhknprva2hmv0svdvnzrz4hgi4k6xm75-source':
-  wanted: sha256:1lnfhywj3p3708qxsjqr6qp0dw68fx5lvj1djbsrd213w59p1v51
-    got:    sha256:0ki1w7sa10ivmg51sqjskby0gsznb0d3738nz80x589033km5hmb
-```
+indeed, adding all the inputs of gnuradio to all its packages (essentially a limited form of propagation) seems a bit far. Maybe if there are documented packages that are always required, then they can be explicitly added here in `args`, but just taking in all `(native)buildInputs` is I think not OK. I typically prefer to be correct over pragmatic though.
