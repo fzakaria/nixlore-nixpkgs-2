@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 1.7.4 -> 2.0.0
-Date: Fri, 08 Jan 2021 17:48:51 +0000
-Message-ID: <108784.merged.1610128131@nixpkgs.nixlore.dev>
-In-Reply-To: <108784@nixpkgs.nixlore.dev>
-References: <108784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.33.0 -> 1.35.0
+Date: Fri, 08 Jan 2021 17:50:08 +0000
+Message-ID: <108757.c756904868@nixpkgs.nixlore.dev>
+In-Reply-To: <108757@nixpkgs.nixlore.dev>
+References: <108757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108784
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108757#issuecomment-756904868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40842049e8b883b5c218fb3a813d6a6b85dc3615.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- golangci-lint
+- vimPlugins.vim-go
