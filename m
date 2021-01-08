@@ -1,15 +1,32 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [20.09] Switch latest kernel to 5.10
-Date: Fri, 08 Jan 2021 14:35:29 +0000
-Message-ID: <108609.c756786905@nixpkgs.nixlore.dev>
-In-Reply-To: <108609@nixpkgs.nixlore.dev>
-References: <108609@nixpkgs.nixlore.dev>
+Subject: Signal Desktop faulty version potentially causing data loss
+Date: Fri, 08 Jan 2021 14:36:02 +0000
+Message-ID: <108772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108609#issuecomment-756786905
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108772
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot figure out why ofborg fails building 5.10.5.a for the test on x64... I am posting this from 5.10.5.a on an x64 :)
+**Describe the bug**
+Just lost on two different NixOS machine my Signal Desktop history because of this faulty update...
+I don't know, probably doesn't make sense for people to downgrade who are already upgraded but for others it dataloss
+
+https://github.com/signalapp/Signal-Desktop/issues/4513
+
+**To Reproduce**
+
+Steps to reproduce the behavior:
+1. Upgrade Signal Desktop
+2. Restart Signal Desktop
+3. Asks you to delete db, if you interact in a wrong way it will delete your data
+
+
+**Notify maintainers**
+
+@primeos (@ixmatus and @equirosa)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108772
