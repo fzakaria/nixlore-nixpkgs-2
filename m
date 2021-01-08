@@ -1,38 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] vtk_7, vtk_8: Fix building
-Date: Fri, 08 Jan 2021 18:02:52 +0000
-Message-ID: <108799.patch.694a3766d6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <108799@nixpkgs.nixlore.dev>
-References: <108799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monado: init at 0.4.1
+Date: Fri, 08 Jan 2021 18:06:06 +0000
+Message-ID: <108577.c756912802@nixpkgs.nixlore.dev>
+In-Reply-To: <108577@nixpkgs.nixlore.dev>
+References: <108577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108799/commits/694a3766d6ffcb6150b780ffc86d3c5343d08b1a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108577#issuecomment-756912802
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+That's very kind of you, thank you.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42b6c9d60268..7e0754a41a05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16673,6 +16673,7 @@ in
-   vte_290 = callPackage ../development/libraries/vte/2.90.nix { };
- 
-   vtk_7 = libsForQt515.callPackage ../development/libraries/vtk/7.x.nix {
-+    stdenv = gcc9Stdenv;
-     inherit (darwin) libobjc;
-     inherit (darwin.apple_sdk.libs) xpc;
-     inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices DiskArbitration
-@@ -16680,6 +16681,7 @@ in
-                                           CoreText IOSurface ImageIO OpenGL GLUT;
-   };
-   vtk_8 = libsForQt515.callPackage ../development/libraries/vtk/8.x.nix {
-+    stdenv = gcc9Stdenv;
-     inherit (darwin) libobjc;
-     inherit (darwin.apple_sdk.libs) xpc;
-     inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices DiskArbitration
+On Sat, Jan 9, 2021, 2:01 AM Pavol Rusnak <notifications@github.com> wrote:
+
+> @expipiplus1 <https://github.com/expipiplus1> OK, I'll take your PR
+> changes and rework in on top of my changes. Will then close your PR and
+> open a new one from my branch. I'll ping you once it's done, so you can
+> help with the review.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/108577#issuecomment-756910014>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXGM5DDPSCG2HUCP6RTSY5B45ANCNFSM4VXMRKTA>
+> .
+>
