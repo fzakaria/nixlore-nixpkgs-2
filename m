@@ -1,15 +1,27 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: refactor
-Date: Fri, 08 Jan 2021 01:57:40 +0000
-Message-ID: <105877.c756497757@nixpkgs.nixlore.dev>
-In-Reply-To: <105877@nixpkgs.nixlore.dev>
-References: <105877@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 01:59:06 +0000
+Message-ID: <105877.rc553697613@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc553572280@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc553572280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#issuecomment-756497757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553697613
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_10 coqPackages_8_12 coqPackages_8_13
+> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+> @@ -1,40 +1,78 @@
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "math-comp";
+> -    repo = "multinomials";
+> -    rev = version;
+> -    sha256 = "1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
+> -  };
+> +{ coq, mkCoqDerivation, mathcomp, mathcomp-finmap, mathcomp-bigenough,
+> +  lib, fetchFromGitHub, version ? null }:
+
+Thanks to your comment I spotted several other simplifications, thanks
