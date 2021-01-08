@@ -1,33 +1,71 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gensio: 2.1.7 -> 2.2.1, ser2net: 4.2.1 -> 4.3.0
-Date: Fri, 08 Jan 2021 20:01:50 +0000
-Message-ID: <108808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gensio: 2.1.7 -> 2.2.1
+Date: Fri, 08 Jan 2021 20:01:51 +0000
+Message-ID: <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
+In-Reply-To: <108808@nixpkgs.nixlore.dev>
+References: <108808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808/commits/78dd741ec77cc698596d3520a306fe99cf137420
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Version bumps, organize imports, add `passthru.updateScript`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Version bump, add passthru.updateScript, pkg-config and an upstream
+patch required for the build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108808
-base-commit: a67cfc0cdc10f218f2b9e0b153d1c31d5e96dded
+ pkgs/development/libraries/gensio/default.nix | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+index b3bf33f0e881..a568078f9911 100644
+--- a/pkgs/development/libraries/gensio/default.nix
++++ b/pkgs/development/libraries/gensio/default.nix
+@@ -1,21 +1,42 @@
+-{ stdenv, lib, fetchFromGitHub, autoreconfHook }:
++{ autoreconfHook
++, fetchFromGitHub
++, fetchpatch
++, lib
++, nix-update-script
++, pkg-config
++, stdenv
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gensio";
+-  version = "2.1.7";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cminyard";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07m8rbdk05biarc9xskwcx9lghj0dff1msxasfc6hi3jywc3xaih";
++    sha256 = "083khzvyvcgi9j99hbaswglivm9s6dly6spjvisvyacavaybgwgb";
++  };
++
++  patches =  [
++    # Fix compilation without openipmi, can be dropped for the next release.
++    (fetchpatch {
++      url = "https://github.com/cminyard/gensio/commit/12f6203e6f7aa42172177d7b0870777b605af8d9.patch";
++      sha256 = "19dr4iacccc4il3asdxkag6cj2yc4bxd8p451syfxdm6289rwxic";
++    })
++  ];
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
+   };
+ 
+   configureFlags = [
+     "--with-python=no"
+   ];
+ 
+-  buildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   meta = with lib; {
+     description = "General Stream I/O";
