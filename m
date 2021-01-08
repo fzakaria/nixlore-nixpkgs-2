@@ -1,32 +1,41 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] 0ad: Do an extra s/pkgconfig/pkg-config to fix build
-Date: Fri, 08 Jan 2021 10:49:36 +0000
-Message-ID: <108761.patch.2ce4aa86d976@nixpkgs.nixlore.dev>
-In-Reply-To: <108761@nixpkgs.nixlore.dev>
-References: <108761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: make check for docker-image option with machine too
+Date: Fri, 08 Jan 2021 10:50:59 +0000
+Message-ID: <108762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108761/commits/2ce4aa86d976719749baa63e402af77b718bbb8d
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108762
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-9bb3fcc missed one important rename of pkgconfig, breaking the build.
----
- pkgs/games/0ad/game.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+closes: #108759
 
-diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
-index ae0b2180a80f..1ba975aa8854 100644
---- a/pkgs/games/0ad/game.nix
-+++ b/pkgs/games/0ad/game.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     # Workaround invalid pkg-config name for mozjs
-     mkdir pkg-config
-     ln -s ${spidermonkey_38}/lib/pkgconfig/* pkg-config/mozjs-38.pc
--    PKG_CONFIG_PATH="$PWD/pkgconfig:$PKG_CONFIG_PATH"
-+    PKG_CONFIG_PATH="$PWD/pkg-config:$PKG_CONFIG_PATH"
- 
-     # Update Makefiles
-     pushd build/workspaces
+###### Motivation for this change
+
+The "docker+machine" executor requires setting docker-image too. If not,
+it will fail with:
+
+  PANIC: The docker-image needs to be entered
+
+Since the docker-image argument was tied with the docker executor, this
+would fail every time when attempting to use docker+machine.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108762
+base-commit: 5000e5707bcd9010669e2ad7da8042dbf68f85c7
