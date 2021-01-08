@@ -1,22 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: init at 0.1.7
-Date: Fri, 08 Jan 2021 12:42:32 +0000
-Message-ID: <108715.c756736343@nixpkgs.nixlore.dev>
-In-Reply-To: <108715@nixpkgs.nixlore.dev>
-References: <108715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
+Date: Fri, 08 Jan 2021 12:45:19 +0000
+Message-ID: <108745.rc553923190@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.patch.309e836c3348@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.patch.309e836c3348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108715#issuecomment-756736343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r553923190
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
+> @@ -0,0 +1,665 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = let
+> +    cfg = config.services.pomerium;
+> +    cfgFile = if cfg.configFile != null then cfg.configFile else (pkgs.writeText "pomerium.yaml" (generators.toYAML {} cfg.config));
+> +  in mkIf cfg.enable {
+> +    systemd.services.pomerium = {
 
-Result of `nixpkgs-review pr 108715` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+With the current state of the [systemd unit provided by upstream](https://github.com/pomerium/pomerium/blob/master/ospkg/pomerium.service) I think they could **really** use your help. Maybe you could write a PR to improve their unit.
 
-1 package built:
-
-- vscode-extensions.jnoortheen.nix-ide
+Aside from helping out upstream, this would provide peer review from actual `pomerium` developers on your `systemd` hardening. Presumably no one knows this software better than the upstream developers.
