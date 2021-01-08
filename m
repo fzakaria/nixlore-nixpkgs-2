@@ -1,35 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] envoy: init at 1.16.2
-Date: Fri, 08 Jan 2021 01:38:38 +0000
-Message-ID: <108741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildBazelPackage: only rewrite relevant symlinks
+Date: Fri, 08 Jan 2021 01:38:39 +0000
+Message-ID: <108741.patch.c7102b26ce83@nixpkgs.nixlore.dev>
+In-Reply-To: <108741@nixpkgs.nixlore.dev>
+References: <108741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741/commits/c7102b26ce83c675b67c7a0fca24f4c275435473
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [Envoy](https://github.com/envoyproxy/envoy), a cloud-native proxy.
-
-I'm adding this because I want to add [Pomerium](https://www.pomerium.io/), and Envoy is a dependency (it's the data-plane proxy that Pomerium uses).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108741
-base-commit: cbb6eaa886b75807ec355d6f4c0051c9ecb97cf4
+ pkgs/build-support/build-bazel-package/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index 10a331bcc9e7..3be72bd22c3f 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -172,7 +172,9 @@ in stdenv.mkDerivation (fBuildAttrs // {
+ 
+     chmod -R +w $bazelOut
+     find $bazelOut -type l | while read symlink; do
+-      ln -sf $(readlink "$symlink" | sed "s,NIX_BUILD_TOP,$NIX_BUILD_TOP,") "$symlink"
++      if [[ $(readlink "$symlink") == *NIX_BUILD_TOP* ]]; then
++        ln -sf $(readlink "$symlink" | sed "s,NIX_BUILD_TOP,$NIX_BUILD_TOP,") "$symlink"
++      fi
+     done
+   '' + fBuildAttrs.preConfigure or "";
+ 
