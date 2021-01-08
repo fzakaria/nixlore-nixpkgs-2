@@ -1,27 +1,56 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio.pkgs: init + 3.8 -> 3.9
-Date: Fri, 08 Jan 2021 08:49:17 +0000
-Message-ID: <106599.rc553814090@nixpkgs.nixlore.dev>
-In-Reply-To: <106599.rc550907716@nixpkgs.nixlore.dev>
-References: <106599@nixpkgs.nixlore.dev> <106599.rc550907716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Telescope fzy native
+Date: Fri, 08 Jan 2021 12:21:14 +0000
+Message-ID: <106592.c756727837@nixpkgs.nixlore.dev>
+In-Reply-To: <106592@nixpkgs.nixlore.dev>
+References: <106592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106599#discussion_r553814090
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106592#issuecomment-756727837
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/gnuradio-modules/nacl/default.nix b/pkgs/development/gnuradio-modules/nacl/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  version = "2017-04-10";
-> +  src = fetchFromGitHub {
-> +    owner = "stwunsch";
-> +    repo = "gr-nacl";
-> +    rev = "15276bb0fcabf5fe4de4e58df3d579b5be0e9765";
-> +    sha256 = "018np0qlk61l7mlv3xxx5cj1rax8f1vqrsrch3higsl25yydbv7v";
-> +  };
-> +  disabled = ["3.8"];
+Result of `nixpkgs-review pr 106592` [1](https://github.com/Mic92/nixpkgs-review)
 
-Why not using boolean logic as is done with Python?
+  38 packages built:
+
+- spacevim
+- vimPlugins.Tagbar (vimPlugins.tagbar)
+- vimPlugins.ale
+- vimPlugins.barbar-nvim
+- vimPlugins.brainfuck-vim
+- vimPlugins.coc-nvim
+- vimPlugins.defx-nvim
+- vimPlugins.denite (vimPlugins.denite-nvim)
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.fern-vim
+- vimPlugins.fzf-vim
+- vimPlugins.julia-vim
+- vimPlugins.lh-brackets
+- vimPlugins.lh-vim-lib
+- vimPlugins.nlua-nvim
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-lsputils
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-refactor
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.popfix
+- vimPlugins.snipmate (vimPlugins.vim-snipmate)
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.unite (vimPlugins.unite-vim)
+- vimPlugins.vim-clap
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp
+- vimPlugins.vim-snippets
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-vsnip
+- vimPlugins.vimspector
+- vimPlugins.vimtex
