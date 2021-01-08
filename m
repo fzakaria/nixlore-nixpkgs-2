@@ -1,36 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.winacl: init at 0.1.0
-Date: Fri, 08 Jan 2021 21:59:07 +0000
-Message-ID: <108816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.winacl: init at 0.1.0
+Date: Fri, 08 Jan 2021 21:59:08 +0000
+Message-ID: <108816.patch.e4201344aafc@nixpkgs.nixlore.dev>
+In-Reply-To: <108816@nixpkgs.nixlore.dev>
+References: <108816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108816/commits/e4201344aafcca622123eb4e0c3916dee283f89a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Platform independent library for interfacing windows security descriptors.
-
-https://github.com/skelsec/winacl
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108816
-base-commit: b9b97efe174bd496ff8c808a5afa31689092d346
+ .../python-modules/winacl/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/winacl/default.nix
+
+diff --git a/pkgs/development/python-modules/winacl/default.nix b/pkgs/development/python-modules/winacl/default.nix
+new file mode 100644
+index 000000000000..c08c5541a61a
+--- /dev/null
++++ b/pkgs/development/python-modules/winacl/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "winacl";
++  version = "0.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "05xhdhbvzs1hcd8lxmdr9mpr6ifx5flhlvk6jr0qi6h25imhqclp";
++  };
++
++  # Project doesn't have tests
++  doCheck = false;
++  pythonImportsCheck = [ "winacl" ];
++
++  meta = with lib; {
++    description = "Python module for ACL/ACE/Security descriptor manipulation";
++    homepage = "https://github.com/skelsec/winacl";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad775f0712b3..8f6ebe4c4531 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7943,6 +7943,8 @@ in {
+ 
+   willow = callPackage ../development/python-modules/willow { };
+ 
++  winacl = callPackage ../development/python-modules/winacl { };
++
+   wled = callPackage ../development/python-modules/wled { };
+ 
+   word2vec = callPackage ../development/python-modules/word2vec { };
