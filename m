@@ -1,36 +1,103 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] defaultCrateOverrides: override crates necessary for building sequoia
-Date: Fri, 08 Jan 2021 16:06:08 +0000
-Message-ID: <108782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] defaultCrateOverrides: pkgconfig -> pkg-config
+Date: Fri, 08 Jan 2021 16:06:09 +0000
+Message-ID: <108782.patch.9df8a98fac7f@nixpkgs.nixlore.dev>
+In-Reply-To: <108782@nixpkgs.nixlore.dev>
+References: <108782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108782/commits/9df8a98fac7f5dd360bf1fb47bc8b9ad27852f8c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Add some overrides. E.g. I'm maintaining a flake for [Sequoia]() and it allows me [to remove a bunch of manual overrides](https://git.sr.ht/~erictapen/sequoia/commit/50d5feedfdd431b1bc0d50cc4f95783eb5603852#flake.nix). Also every other person using the Sequoia library in a nix-built Rust crate would profit from this.
-
-Con: These are overrides that aren't ever used in Nixpkgs itself, so it might happen that they bitrot and there is no way to know this without building a project that utilizes those crate.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108782
-base-commit: c7e546aea1b1fd23fe6acbbeee293f312a98c3be
+ .../rust/default-crate-overrides.nix          | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index d0e69ad698a8..5365b15d8c6e 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, pkgconfig, curl, darwin, libiconv, libgit2, libssh2,
++{ stdenv, pkg-config, curl, darwin, libiconv, libgit2, libssh2,
+   openssl, sqlite, zlib, dbus, dbus-glib, gdk-pixbuf, cairo, python3,
+   libsodium, postgresql, gmp, foundationdb, ... }:
+ 
+@@ -16,20 +16,20 @@ in
+   };
+ 
+   libz-sys = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ zlib ];
+     extraLinkFlags = ["-L${zlib.out}/lib"];
+   };
+ 
+   curl-sys = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ zlib curl ];
+     propagatedBuildInputs = [ curl zlib ];
+     extraLinkFlags = ["-L${zlib.out}/lib"];
+   };
+ 
+   dbus = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ dbus ];
+   };
+ 
+@@ -65,22 +65,22 @@ in
+ 
+   libgit2-sys = attrs: {
+     LIBGIT2_SYS_USE_PKG_CONFIG = true;
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ openssl zlib libgit2 ];
+   };
+ 
+   libsqlite3-sys = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ sqlite ];
+   };
+ 
+   libssh2-sys = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ openssl zlib libssh2 ];
+   };
+ 
+   libdbus-sys = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ dbus ];
+   };
+ 
+@@ -89,12 +89,12 @@ in
+   };
+ 
+   openssl-sys = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ openssl ];
+   };
+ 
+   pq-sys = attr: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ postgresql ];
+   };
+ 
+@@ -112,7 +112,7 @@ in
+   };
+ 
+   thrussh-libsodium = attrs: {
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ libsodium ];
+   };
+ 
