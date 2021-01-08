@@ -1,17 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen fails to build on unstable
-Date: Fri, 08 Jan 2021 06:50:12 +0000
-Message-ID: <108479.c756583966@nixpkgs.nixlore.dev>
-In-Reply-To: <108479@nixpkgs.nixlore.dev>
-References: <108479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems (v2)
+Date: Fri, 08 Jan 2021 06:58:45 +0000
+Message-ID: <108504.c756587134@nixpkgs.nixlore.dev>
+In-Reply-To: <108504@nixpkgs.nixlore.dev>
+References: <108504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-756583966
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108504#issuecomment-756587134
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If version bumping Xen fixes this, I can’t imagine a reason that wouldn’t be our first choice—we should do it.
+> Please also add this fix to the flake.nix:
 
-It will help, but we will still need patches for GCC10 until we have a release to address that (from upstream). At least that's what I understood by reading the issues and PR from the Gentoo team.
+Done.
