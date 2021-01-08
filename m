@@ -1,33 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] picom: 8 -> 8.2, backport fixes
-Date: Fri, 08 Jan 2021 03:05:29 +0000
-Message-ID: <108744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] picom: 8 -> 8.1
+Date: Fri, 08 Jan 2021 03:05:30 +0000
+Message-ID: <108744.patch.ffaab772f98a@nixpkgs.nixlore.dev>
+In-Reply-To: <108744@nixpkgs.nixlore.dev>
+References: <108744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108744/commits/ffaab772f98aa459856359e7637d558e7e484468
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The main reason is because of the manpage fixes, but since I am already backporting I decided to get the newer minor version release too that should fix some crashes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c25930ea6baea767f8d92ce35679c383e805e580)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108744
-base-commit: e12d6af863bfb6aa2d68321fd8cd6c08f8f240e6
+ pkgs/applications/window-managers/picom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
+index 8ea724aa694a..9a00b3a2efaa 100644
+--- a/pkgs/applications/window-managers/picom/default.nix
++++ b/pkgs/applications/window-managers/picom/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "picom";
+-  version = "8";
++  version = "8.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "yshui";
+     repo   = "picom";
+     rev    = "v${version}";
+-    sha256 = "04svbv7v73q8yn9la69451rda6l2pgxcphv2zlkdqaxxdbp69195";
++    sha256 = "0iwixf3gaichmpvhczxdg5srkb72yh61i5wh7m3fab657h3r7di6";
+     fetchSubmodules = true;
+   };
+ 
