@@ -1,31 +1,23 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dhall-json: fix to work with newer tasty
-Date: Fri, 08 Jan 2021 13:10:11 +0000
-Message-ID: <108765.rc553934239@nixpkgs.nixlore.dev>
-In-Reply-To: <108765.patch.5ab7854fbdfc@nixpkgs.nixlore.dev>
-References: <108765@nixpkgs.nixlore.dev> <108765.patch.5ab7854fbdfc@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 13:12:39 +0000
+Message-ID: <108765.c756748871@nixpkgs.nixlore.dev>
+In-Reply-To: <108765@nixpkgs.nixlore.dev>
+References: <108765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765#discussion_r553934239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765#issuecomment-756748871
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -937,7 +937,20 @@ self: super: {
-> [...]
-> +        tasty = pkgs.haskellPackages.tasty_1_4_0_2;
-> +      };
-> +
-> +      dhallJsonWithOverrides = super.dhall-json.override {
-> +        tasty-hunit = tastyHunitWithOverrides;
-> +        tasty-silver = self.tasty-silver.override {
-> +          tasty-hunit = tastyHunitWithOverrides;
-> +        };
+Here's the issue about updating to tasty-1.4 in stackage: https://github.com/commercialhaskell/stackage/issues/5795
 
-@cideM I'm not really sure what to do here.
+Looks like a lot of packages haven't updated yet :-\
 
-Maybe you could move this `tasty-silver` override to the top-level in this file?  I don't think it makes sense to have `tasty-silver` _only_ working for `dhall-json`.
+-----------------------------
 
-Alternatively, you could use `overrideScope` on `dhall-json` so all you have to do is override the `tasty` version, and that gets automatically propogated to `tasty-silver` and `tasty-hunit`. (grep through this file for other examples of `overrideScope`)
+Hmm, I don't really understand what is going on here, since `dhall-json` appears to be in the list of packages that haven't updated yet.  However, I don't understand how `dhall-json` could even be in `stackage` if it has a dependency that is not in stackage: `tasty-silver`.
+
+@cideM Do you know what is going on here?
