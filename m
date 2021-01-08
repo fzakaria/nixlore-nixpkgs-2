@@ -1,26 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.formulahendry.auto-rename-tag: init at 0.1.5
-Date: Fri, 08 Jan 2021 08:38:30 +0000
-Message-ID: <108733.rc553809061@nixpkgs.nixlore.dev>
-In-Reply-To: <108733.rc553790509@nixpkgs.nixlore.dev>
-References: <108733@nixpkgs.nixlore.dev> <108733.rc553790509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibtex2html: add perl dependency
+Date: Fri, 08 Jan 2021 08:38:32 +0000
+Message-ID: <108704.c756626251@nixpkgs.nixlore.dev>
+In-Reply-To: <108704@nixpkgs.nixlore.dev>
+References: <108704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108733#discussion_r553809061
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108704#issuecomment-756626251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -107,6 +107,18 @@ let
->          };
->        };
->  
-> +      formulahendry.auto-rename-tag = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "auto-rename-tag";
-> +          publisher = "formulahendry";
-> +          version = "0.1.5";
+Result of `nixpkgs-review pr 108704` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-My bad came out 2 days ago and VSCode hasn't given me the update yet. Should be fine now.
+  1 package built:
+
+- bibtex2html
