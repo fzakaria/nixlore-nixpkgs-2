@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 6.6.0 -> 6.8.0
-Date: Fri, 08 Jan 2021 16:11:48 +0000
-Message-ID: <103309.c756843544@nixpkgs.nixlore.dev>
-In-Reply-To: <103309@nixpkgs.nixlore.dev>
-References: <103309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use wrapQtApp in puddletag
+Date: Fri, 08 Jan 2021 21:01:01 +0000
+Message-ID: <103093.rc554188897@nixpkgs.nixlore.dev>
+In-Reply-To: <103093.rc552045453@nixpkgs.nixlore.dev>
+References: <103093@nixpkgs.nixlore.dev> <103093.rc552045453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103309#issuecomment-756843544
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093#discussion_r554188897
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be relevant for [CVE-2020-25637](https://nvd.nist.gov/vuln/detail/CVE-2020-25637). (see #100306, #100308)
+> diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
+> @@ -24,6 +27,11 @@ python3Packages.buildPythonApplication rec {
+>  
+>    dontStrip = true;  # we are not generating any binaries
+>  
+> +  postFixup = ''
+> +    wrapPythonPrograms
+> +    wrapQtApp $out/bin/puddletag
+
+fixed. I consider myself a novice in writing nix expressions.
