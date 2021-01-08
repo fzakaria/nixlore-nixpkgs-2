@@ -1,21 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.discordpy: 1.5.1 -> 1.6.0
-Date: Fri, 08 Jan 2021 08:11:42 +0000
-Message-ID: <108751.c756614844@nixpkgs.nixlore.dev>
-In-Reply-To: <108751@nixpkgs.nixlore.dev>
-References: <108751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-ust: python2 => python3
+Date: Fri, 08 Jan 2021 08:12:49 +0000
+Message-ID: <108682.c756615296@nixpkgs.nixlore.dev>
+In-Reply-To: <108682@nixpkgs.nixlore.dev>
+References: <108682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108751#issuecomment-756614844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108682#issuecomment-756615296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  3 packages built:
+Result of `nixpkgs-review pr 108682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python37Packages.discordpy
-- python38Packages.discordpy
-- python39Packages.discordpy
+  1 package failed to build and are new build failure:
+
+- coreclr: log https://termbin.com/copv <https://termbin.com/copv>
+
+8 packages built:
+
+- codeql
+- lttng-tools
+- lttng-ust
+- osu-lazer
+- powershell
+- vscode-extensions.ms-python.python
+- vscode-extensions.ms-vsliveshare.vsliveshare
+- zoxide
