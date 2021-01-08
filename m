@@ -1,34 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.discordpy: 1.5.1 -> 1.6.0
-Date: Fri, 08 Jan 2021 08:09:01 +0000
-Message-ID: <108751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.discordpy: 1.5.1 -> 1.6.0
+Date: Fri, 08 Jan 2021 08:09:02 +0000
+Message-ID: <108751.patch.6f3ff8f0fe6c@nixpkgs.nixlore.dev>
+In-Reply-To: <108751@nixpkgs.nixlore.dev>
+References: <108751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108751/commits/6f3ff8f0fe6c3314b42f036339c1a8fd09791b2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.6.0
-
-Change log: https://discordpy.readthedocs.io/en/latest/whats_new.html#v1-6-0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108751
-base-commit: 4786388803d0a44c53749163550857eab26a92cd
+ pkgs/development/python-modules/discordpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index 4f784642537f..9c30606f75d9 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "discord.py";
+-  version = "1.5.1";
++  version = "1.6.0";
+   disabled = pythonOlder "3.5.3";
+ 
+   # only distributes wheels on pypi now
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "Rapptz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1bidyclwv20p1kfphj21r5gm3kr2vxx0zd151wg7fcngbbx7gmza";
++    sha256 = "036prc4iw91qx31zz48hy3b30kn2qnlg68lgrvv2mcvsjxf2gd1l";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp websockets ];
