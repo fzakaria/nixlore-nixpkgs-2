@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Fri, 08 Jan 2021 23:36:30 +0000
-Message-ID: <108745.rc554247669@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.rc553924355@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.rc553924355@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 23:37:56 +0000
+Message-ID: <108745.rc554248030@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc553930151@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc553930151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554247669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554248030
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
 > @@ -0,0 +1,665 @@
 > [...]
-> +      };
-> +    };
+> +    inherit (types.str) merge;
+> +  };
+> +in
+> +{
+> +  options.services.pomerium = {
+> +    enable = mkEnableOption "the Pomerium authenticating reverse proxy";
 > +
-> +    # postRun hooks on cert renew can't be used to restart Nginx since renewal
-> +    # runs as the unprivileged acme user. sslTargets are added to wantedBy + before
-> +    # which allows the acme-finished-$cert.target to signify the successful updating
-> +    # of certs end-to-end.
-> +    systemd.services.pomerium-config-reload = mkIf (cfg.useACMEHost != null) {
+> +    bindLowPort = mkOption {
 
-This was a mistake. @m1cr0man had added this before the `postRun` hook was configured to run with root privileges (again).
-
-It appears both the `httpd` and `nginx` modules should be corrected to use `postRun`.
+Unfortunate. Maybe you can add a `port` like option which sets the ports, configured capabilities, optionally opens firewall, etc...
