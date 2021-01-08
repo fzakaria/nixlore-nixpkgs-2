@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wargus: init at 2.4.3
-Date: Fri, 08 Jan 2021 09:52:54 +0000
-Message-ID: <98665.r564132257@nixpkgs.nixlore.dev>
-In-Reply-To: <98665@nixpkgs.nixlore.dev>
-References: <98665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: onehalf - fix path
+Date: Fri, 08 Jan 2021 12:15:51 +0000
+Message-ID: <98597.c756725735@nixpkgs.nixlore.dev>
+In-Reply-To: <98597@nixpkgs.nixlore.dev>
+References: <98597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98665#pullrequestreview-564132257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98597#issuecomment-756725735
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-other than that LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/434
