@@ -1,54 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.fennel-vim: init at 2021-01-08
-Date: Fri, 08 Jan 2021 21:00:16 +0000
-Message-ID: <108812.patch.f4cd1414ceb0@nixpkgs.nixlore.dev>
-In-Reply-To: <108812@nixpkgs.nixlore.dev>
-References: <108812@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium:_2.?= =?utf-8?q?15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
+Date: Fri, 08 Jan 2021 21:08:50 +0000
+Message-ID: <108813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108812/commits/f4cd1414ceb0aea8fa83b2a08c17db94fbb7829d
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+* osmium-tool: [1.13.0 changelog](https://github.com/osmcode/osmium-tool/releases/tag/v1.13.0)
+  * > Now depends on **libosmium 2.16.0** or greater
+  * > Has support for PBF **lz4** compression which is enabled by default if the library is found
+* libosmium: [2.16.0 changelog](https://github.com/osmcode/libosmium/releases/tag/v2.16.0)
+  * Add `-DINSTALL_GDALCPP:BOOL=ON` cmake flag to install `gdalcpp.hpp`
+* pyosmium: [3.1.0 changelog](https://github.com/osmcode/pyosmium/releases/tag/v3.1.0)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 19122a150d1f..57b95bb74d54 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1304,6 +1304,18 @@ let
-     meta.homepage = "https://github.com/lambdalisue/fern.vim/";
-   };
- 
-+  fennel-vim = buildVimPluginFrom2Nix {
-+    pname = "fennel.vim";
-+    version = "2021-01-08";
-+    src = fetchFromGitHub {
-+      owner = "bakpakin";
-+      repo = "fennel.vim";
-+      rev = "30b9beabad2c4f09b9b284caf5cd5666b6b4dc89";
-+      sha256 = "1fvcn4q87d594nzxlj1597bmrixzlfqnl7k8f547skvvywx09kii";
-+    };
-+    meta.homepage = "https://github.com/bakpakin/fennel.vim/";
-+  };
-+
-   ferret = buildVimPluginFrom2Nix {
-     pname = "ferret";
-     version = "2020-12-08";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b1d8b4c1b6ab..b68fd808c71b 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -23,6 +23,7 @@ arcticicestudio/nord-vim
- artur-shaik/vim-javacomplete2
- autozimu/LanguageClient-neovim
- ayu-theme/ayu-vim
-+bakpakin/fennel.vim
- bazelbuild/vim-bazel
- bbchung/clighter8
- benizi/vim-automkdir
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+  - osm2pgsql
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108813
+base-commit: a091507c9808c43e584f800f33738967fe6089fc
