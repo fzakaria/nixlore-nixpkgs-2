@@ -1,183 +1,61 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Fri, 08 Jan 2021 08:16:55 +0000
-Message-ID: <108041.c756617025@nixpkgs.nixlore.dev>
-In-Reply-To: <108041@nixpkgs.nixlore.dev>
-References: <108041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
+Date: Fri, 08 Jan 2021 08:41:47 +0000
+Message-ID: <107652.c756627585@nixpkgs.nixlore.dev>
+In-Reply-To: <107652@nixpkgs.nixlore.dev>
+References: <107652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#issuecomment-756617025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-756627585
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 107652` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages marked as broken and skipped:
+  1 package failed to build:
 
-- ihaskell
-- openshot-qt
-- python37Packages.skein
-- python38Packages.skein
-- python39Packages.skein
+- mathics
+```
+/nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/multiprocessing/context.py:224: in _Popen
+    return _default_context.get_context().Process._Popen(process_obj)
+/nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/multiprocessing/context.py:284: in _Popen
+    return Popen(process_obj)
+/nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/multiprocessing/popen_spawn_posix.py:32: in __init__
+    super().__init__(process_obj)
+/nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/multiprocessing/popen_fork.py:19: in __init__
+    self._launch(process_obj)
+/nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/multiprocessing/popen_spawn_posix.py:47: in _launch
+    reduction.dump(process_obj, fp)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-  16 packages failed to build:
+obj = <Process name='Process-1' parent=27042 initial>
+file = <_io.BytesIO object at 0x111f9adb0>, protocol = None
 
-- cq-editor
-- gitAndTools.git-annex-metadata-gui
-- inkcut
-- inkscape-extensions.inkcut
-- koboredux
-- nagstamon
-- python37Packages.enamlx
-- python37Packages.mayavi
-- python37Packages.spyder
-- python38Packages.enamlx
-- python38Packages.mayavi
-- spyder (python38Packages.spyder)
-- python38Packages.stytra
-- python39Packages.enamlx
-- retext
-- webbrowser
+    def dump(obj, file, protocol=None):
+        '''Replacement for pickle.dump() using ForkingPickler.'''
+>       ForkingPickler(file, protocol).dump(obj)
+E       AttributeError: Can't pickle local object 'test_multiprocessing.<locals>.sync_process'
 
-  136 packages built:
+/nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/multiprocessing/reduction.py:60: AttributeError
+=============================== warnings summary ===============================
+tests/test_sync.py::test_sync_to_async
+  /private/tmp/nix-build-python3.8-asgiref-3.3.1.drv-0/source/tests/test_sync.py:45: DeprecationWarning: Using the default executor that is not an instance of ThreadPoolExecutor is deprecated and will be prohibited in Python 3.9
+    loop.set_default_executor(old_executor)
 
-- aj-snapshot
-- anki
-- ankisyncd
-- asymptote
-- audiality2
-- backintime (backintime-qt)
-- cadence
-- calibre (calibre-py3)
-- carla
-- convertall
-- cura
-- curaLulzbot
-- dupeguru
-- electron-cash
-- electrum
-- electrum-ltc
-- faust2jack
-- faust2jaqt
-- ffado (libffado)
-- flent
-- frescobaldi
-- friture
-- giada
-- git-cola (gitAndTools.git-cola)
-- gmic-qt-krita
-- gns3-gui
-- gnuradio
-- gnuradio-unwrapped
-- hplip
-- hplipWithPlugin
-- jack1
-- jack2 (jack2Full)
-- jackmix_jack1
-- kcc
-- kmymoney
-- koboredux-free
-- krita
-- krop
-- labelImg
-- leo-editor
-- littlegptracker
-- lsp-plugins
-- ltc-tools
-- luppp
-- maestral-gui
-- manuskript
-- mkchromecast
-- mnemosyne
-- mooSpace
-- multibootusb
-- nanovna-saver
-- onionshare
-- onionshare-gui
-- persepolis
-- picard
-- plover.dev
-- puddletag
-- pulseeffects
-- python37Packages.ansible-kernel
-- python37Packages.binwalk-full
-- python37Packages.jupyter
-- python37Packages.lightparam
-- python37Packages.poppler-qt5
-- python37Packages.pyqt5
-- python37Packages.pyqt5_with_qtmultimedia
-- python37Packages.pyqt5_with_qtwebkit
-- python37Packages.pyqtgraph
-- python37Packages.pyqtwebengine
-- python37Packages.qimage2ndarray
-- python37Packages.qreactor
-- python37Packages.qscintilla-qt5
-- python37Packages.qtconsole
-- python37Packages.quamash
-- python37Packages.sip5
-- python37Packages.spyder_3
-- python37Packages.stytra
-- python37Packages.uranium
-- python37Packages.vega
-- python37Packages.weboob
-- python38Packages.ansible-kernel
-- python38Packages.binwalk-full
-- python38Packages.jupyter
-- python38Packages.lightparam
-- python38Packages.poppler-qt5
-- python38Packages.pyqt5
-- python38Packages.pyqt5_with_qtmultimedia
-- python38Packages.pyqt5_with_qtwebkit
-- python38Packages.pyqtgraph
-- python38Packages.pyqtwebengine
-- python38Packages.qimage2ndarray
-- python38Packages.qreactor
-- python38Packages.qscintilla-qt5
-- python38Packages.qtconsole
-- python38Packages.quamash
-- python38Packages.sip5
-- python38Packages.spyder_3
-- python38Packages.uranium
-- python38Packages.vega
-- python38Packages.weboob
-- python39Packages.binwalk-full
-- python39Packages.jupyter
-- python39Packages.lightparam
-- python39Packages.poppler-qt5
-- python39Packages.pyqt5
-- python39Packages.pyqt5_with_qtmultimedia
-- python39Packages.pyqt5_with_qtwebkit
-- python39Packages.pyqtgraph
-- python39Packages.pyqtwebengine
-- python39Packages.qimage2ndarray
-- python39Packages.qreactor
-- python39Packages.qscintilla-qt5
-- python39Packages.qtconsole
-- python39Packages.quamash
-- python39Packages.sip5
-- python39Packages.uranium
-- python39Packages.weboob
-- qarte
-- qnotero
-- qpaeq
-- qutebrowser
-- rapid-photo-downloader
-- scudcloud
-- shotcut
-- sonic-pi
-- soundtracker
-- sumorobot-manager
-- tambura
-- tetraproc
-- tortoisehg
-- tribler
-- tuxguitar
-- urh
-- virtscreen
-- vorta
-- webcamoid
-- webmacs
+tests/test_sync.py::test_sync_to_async_method_decorator
+  /nix/store/cf88yvm21kwal2bvgk8pgyjsbw3v0ixj-python3-3.8.6/lib/python3.8/socket.py:573: RuntimeWarning: coroutine 'test_stateless_server.<locals>.app' was never awaited
+    b = socket(family, type, proto, b.detach())
 
-VTK is already broken on master.
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sync.py::test_multiprocessing - AttributeError: Can't pickl...
+=================== 1 failed, 45 passed, 2 warnings in 7.97s ===================
+builder for '/nix/store/w205iyhh4zgrchzq6xcihkgakf67cgd9-python3.8-asgiref-3.3.1.drv' failed with exit code 1
+cannot build derivation '/nix/store/rnajanby6yib8j04ryhrnrjbbpk1399i-python3-3.8.6-env.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/apsjmgss9hhx4pdqkj12n5kgh2nwrk25-python3.8-Django-3.1.5.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vdni85y07sl4cym5bsp0p323dgspilyd-mathics-1.1.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/vdni85y07sl4cym5bsp0p323dgspilyd-mathics-1.1.1.drv' failed
+```
+Can you disable that test for darwin?
