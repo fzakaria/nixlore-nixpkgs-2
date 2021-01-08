@@ -1,32 +1,42 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golangci-lint: 1.33.0 -> 1.35.0
-Date: Fri, 08 Jan 2021 10:13:40 +0000
-Message-ID: <108757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golangci-lint: 1.33.0 -> 1.35.0
+Date: Fri, 08 Jan 2021 10:13:41 +0000
+Message-ID: <108757.patch.757889019b1f@nixpkgs.nixlore.dev>
+In-Reply-To: <108757@nixpkgs.nixlore.dev>
+References: <108757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108757/commits/757889019b1f23430c88ac45a376a7030449c41f
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump golangci-lint's version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108757
-base-commit: 0946f962f4f5c1d409a7822487bb9761a10d3517
+ pkgs/development/tools/golangci-lint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+index ddcbbb127585..e91f8cfeb769 100644
+--- a/pkgs/development/tools/golangci-lint/default.nix
++++ b/pkgs/development/tools/golangci-lint/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "golangci-lint";
+-  version = "1.33.0";
++  version = "1.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     rev = "v${version}";
+-    sha256 = "1yqq5jai0npkjzfk2h121nv3pgqfqi5c3vs22wyv6qwnlia97yin";
++    sha256 = "03pg8qfysjdbpxzdcs4y5cn0gshr5k53p7rjqak7q8vdykva60s1";
+   };
+ 
+-  vendorSha256 = "1kmsfsa5z41mjxi15a4zra1qhskm5pjcfbk09c99xbv27pin5yrj";
++  vendorSha256 = "18dgx087jixwcfcab546qhy5qq1n1ahrsr7i7d7d3v9vklslics8";
+ 
+   doCheck = false;
+ 
