@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Fri, 08 Jan 2021 01:21:42 +0000
-Message-ID: <108739.rc553686965@nixpkgs.nixlore.dev>
-In-Reply-To: <108739.patch.8e5f670aa2d7@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev> <108739.patch.8e5f670aa2d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernelPatches: ath driver: allow setting regulatory domain
+Date: Fri, 08 Jan 2021 01:22:49 +0000
+Message-ID: <108725.rc553687278@nixpkgs.nixlore.dev>
+In-Reply-To: <108725.rc553659701@nixpkgs.nixlore.dev>
+References: <108725@nixpkgs.nixlore.dev> <108725.rc553659701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r553686965
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108725#discussion_r553687278
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-> @@ -91,48 +63,77 @@ in {
+> diff --git a/nixos/modules/hardware/network/ath-user-regd.nix b/nixos/modules/hardware/network/ath-user-regd.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> -            -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
-> -            -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
-> -            ${lib.strings.concatStringsSep " " cfg.extraOptions}
-> +          ${cfg.package}${cfg.executable} -c ${configFile}
->          '';
->          RestartSec = 3;
-> -        Restart = "always";
-> +        Restart = "on-failure";
+> +with lib;
+> +let
+> +  kernelVersion = config.boot.kernelPackages.kernel.version;
+> +  linuxKernelMinVersion = "5.8";
+> +  kernelPatch = pkgs.kernelPatches.ath_regd_optional // {
+> +    extraConfig = ''
+> +      ATH_USER_REGD y
+> +    '';
 
-Avoid restart loop in case of configuration failure.
+Thanks for your comment! Your example, however, refers to a derivation of an entire kernel rather than an implementation of a mere patch. Therefore, I'm not sure how to adopt this approach. At least, [according to the documentation](https://github.com/NixOS/nixpkgs/blob/bf0589a3c5f049c2aafafcc0bd5d32119d00ddc2/doc/builders/packages/linux.section.md), a `kernelPatch` doesn't have an attribute `structuredExtraConfig`. Could you elaborate please?
