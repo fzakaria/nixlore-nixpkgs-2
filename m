@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Fri, 08 Jan 2021 23:37:56 +0000
-Message-ID: <108745.rc554248030@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.rc553930151@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.rc553930151@nixpkgs.nixlore.dev>
+Subject: Re: systemd crashed: unable to suspend/shutdown
+Date: Fri, 08 Jan 2021 23:38:14 +0000
+Message-ID: <108746.c757049489@nixpkgs.nixlore.dev>
+In-Reply-To: <108746@nixpkgs.nixlore.dev>
+References: <108746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554248030
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108746#issuecomment-757049489
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
-> @@ -0,0 +1,665 @@
-> [...]
-> +    inherit (types.str) merge;
-> +  };
-> +in
-> +{
-> +  options.services.pomerium = {
-> +    enable = mkEnableOption "the Pomerium authenticating reverse proxy";
-> +
-> +    bindLowPort = mkOption {
-
-Unfortunate. Maybe you can add a `port` like option which sets the ports, configured capabilities, optionally opens firewall, etc...
+I'm having issues with suspend on my desktop machine for about a week or two as well. I wasn't able to dig anything meaningful from logs yet so I did not open issue myself but I'll try to look again over the weekend. I don't have any menu for this and am used to simply calling `systemctl suspend` directly.
