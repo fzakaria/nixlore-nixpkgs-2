@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3x vs Python3xFull # pkgs broken and overlay without effect
-Date: Fri, 08 Jan 2021 14:46:14 +0000
-Message-ID: <108773.c756792480@nixpkgs.nixlore.dev>
-In-Reply-To: <108773@nixpkgs.nixlore.dev>
-References: <108773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhall-json: fix to work with newer tasty
+Date: Fri, 08 Jan 2021 14:46:19 +0000
+Message-ID: <108765.c756792524@nixpkgs.nixlore.dev>
+In-Reply-To: <108765@nixpkgs.nixlore.dev>
+References: <108765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108773#issuecomment-756792480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765#issuecomment-756792524
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@cideM Hmm, yeah that is quite annoying.
 
-https://discourse.nixos.org/t/understand-nixpkgs-structure-semantic/10813/6
+Why don't you just update this PR to mark `dhall-json` as `dontCheck`?  That is probably the easiest thing to do to get it built here in nixpkgs.
