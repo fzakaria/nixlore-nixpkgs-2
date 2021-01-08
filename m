@@ -1,29 +1,22 @@
-From: "expelledboy" <expelledboy@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BUG: Linking issue in qrupdate, used by octave, on darwin
-Date: Fri, 08 Jan 2021 11:34:42 +0000
-Message-ID: <107747.c756709099@nixpkgs.nixlore.dev>
-In-Reply-To: <107747@nixpkgs.nixlore.dev>
-References: <107747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
+Date: Fri, 08 Jan 2021 11:34:56 +0000
+Message-ID: <108041.rc553894004@nixpkgs.nixlore.dev>
+In-Reply-To: <108041.rc553857279@nixpkgs.nixlore.dev>
+References: <108041@nixpkgs.nixlore.dev> <108041.rc553857279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107747#issuecomment-756709099
-X-GitHub-Login: expelledboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#discussion_r553894004
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~/.config/nixpkgs/overlays/octave.nix
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6933,6 +6933,8 @@ in {
+>  
+>    sip = callPackage ../development/python-modules/sip { };
+>  
+> +  sip5 = callPackage ../development/python-modules/sip5 { };
 
-```nix
-self: super:
-let
-  inherit (super) lib;
-in
-{
-  octave = super.octave.overrideAttrs (o: {
-    buildInputs = (lib.remove self.darwin.apple_sdk.frameworks.Accelerate o.buildInputs);
-  });
-}
-```
-
-Okay I cant actually tell if this was applied, but it re-build everything so I am assuming. The problem still persists. Do I not need to change the lib path during build?
+Done
