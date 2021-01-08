@@ -1,16 +1,17 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
-Date: Fri, 08 Jan 2021 03:42:10 +0000
-Message-ID: <98009.c756527579@nixpkgs.nixlore.dev>
-In-Reply-To: <98009@nixpkgs.nixlore.dev>
-References: <98009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
+Date: Fri, 08 Jan 2021 13:51:40 +0000
+Message-ID: <97883.c756765682@nixpkgs.nixlore.dev>
+In-Reply-To: <97883@nixpkgs.nixlore.dev>
+References: <97883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-756527579
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-756765682
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now in the `nixos-20.09` release branch `vlc`, `smplayer`, `audacious`, `audacity` are all using dark theme now.
-But only `psi-plus` for me is still not using dark theme. I’m not sure why but #102594 somehow fixes it.
+> @misuzu have you tried **up**grading u-boot too?
+
+`2021.01-rc5` is working, but it still hangs on "Starting kernel ..." without that kernel cmdline from https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-756059726 even with `total_mem=4096` in `config.txt`.
