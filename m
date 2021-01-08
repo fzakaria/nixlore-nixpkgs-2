@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
-Date: Thu, 07 Jan 2021 22:47:09 +0000
-Message-ID: <95901.c756433623@nixpkgs.nixlore.dev>
-In-Reply-To: <95901@nixpkgs.nixlore.dev>
-References: <95901@nixpkgs.nixlore.dev>
+Subject: Re: Support for Apple Silicon (aarch64-darwin)
+Date: Fri, 08 Jan 2021 08:26:06 +0000
+Message-ID: <95903.c756620876@nixpkgs.nixlore.dev>
+In-Reply-To: <95903@nixpkgs.nixlore.dev>
+References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-756433623
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-756620876
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, It doesn't look like there is a consensus on whether perl, python or neither should be used instead.
+I was *finally* able to bootstrap the new mac mini's properly and finished the last one yesterday evening. :tada: They will be hooked up to hydra.nixos.org in the next hour.
 
-I agree it's not ideal to have the booloader code written in two different languages, but I wouldn't stall changes on this because I don't think the conflict will be resolved anytime soon. Morover both systemd-boot-builder.py and install-grub.pl are complex and rewriting or unifying them is already a huge task.
+Also, all mac minis from hydra.nixos.org have been moved into a new home (please don't judge me for my poor cable management ;-)
+
+![image](https://user-images.githubusercontent.com/353885/103991955-bb56c380-5193-11eb-9ddb-d773fd8001be.png)
