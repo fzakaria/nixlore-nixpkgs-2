@@ -1,19 +1,27 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] pythonPackages.*: Disable various checkPhases with zero tests run, libgda: Fix building with newest mysql, vtk_{7,8}: Fix compiling
-Date: Fri, 08 Jan 2021 19:11:20 +0000
-Message-ID: <108799.r564511927@nixpkgs.nixlore.dev>
-In-Reply-To: <108799@nixpkgs.nixlore.dev>
-References: <108799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: pass data via json to the build to avoid whitespace issues
+Date: Fri, 08 Jan 2021 19:16:50 +0000
+Message-ID: <108779.rc554141408@nixpkgs.nixlore.dev>
+In-Reply-To: <108779.patch.db0248c47bc9@nixpkgs.nixlore.dev>
+References: <108779@nixpkgs.nixlore.dev> <108779.patch.db0248c47bc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108799#pullrequestreview-564511927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108779#discussion_r554141408
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+> @@ -6,22 +6,19 @@ with lib;
+>  
+>  let
+>  
+> -  etc' = filter (f: f.enable) (attrValues config.environment.etc);
+> +  etc' = lib.filter (f: f.enable) (lib.attrValues config.environment.etc);
 
-Even if there are no tests at this point in time, I don't think the `checkPhase` should be disabled. If upstream ever adds tests, we now have to remove the `doCheck = false;` line, rather than just bumping the version (and maybe disabling certain tests that don't work).
+The `lib.` is an unnecessary addition, since this file uses `with lib;` at the very top already (line 5).
 
-It takes an extra bit of time to figure out it has no tests and just move on to the next phase. Maybe it's just me, but I don't think the disabling of the `checkPhase` is necessary or desired.
+```suggestion
+  etc' = filter (f: f.enable) (attrValues config.environment.etc);
+```
