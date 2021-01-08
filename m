@@ -1,29 +1,25 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/applications/misc/remarkable/rmview/default.nix
-Date: Fri, 08 Jan 2021 17:28:52 +0000
-Message-ID: <108798.patch.3b03c18dc8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <108798@nixpkgs.nixlore.dev>
-References: <108798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sentencepiece: 0.1.94 -> 0.1.95
+Date: Fri, 08 Jan 2021 17:34:31 +0000
+Message-ID: <108756.c756897601@nixpkgs.nixlore.dev>
+In-Reply-To: <108756@nixpkgs.nixlore.dev>
+References: <108756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108798/commits/3b03c18dc8c95f0c31dec07ad7c73a77dfba652e
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108756#issuecomment-756897601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ben Siraphob <bensiraphob@gmail.com>
----
- pkgs/applications/misc/remarkable/rmview/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
-index cf6aebeba963..3148bf0ccf39 100644
---- a/pkgs/applications/misc/remarkable/rmview/default.nix
-+++ b/pkgs/applications/misc/remarkable/rmview/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, python3Packages, wrapQtAppsHook }:
-+{ stdenv, lib, fetchFromGitHub, python3Packages, wrapQtAppsHook }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "rmview";
+Result of `nixpkgs-review pr 108756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- python37Packages.sentencepiece
+- python38Packages.sentencepiece
+- python39Packages.sentencepiece
+- sentencepiece
