@@ -1,27 +1,36 @@
-From: "tbidne" <tbidne@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mechatroner.rainbow-csv: init at 1.7.1
-Date: Fri, 08 Jan 2021 18:11:35 +0000
-Message-ID: <108783.rc554109456@nixpkgs.nixlore.dev>
-In-Reply-To: <108783.rc554103240@nixpkgs.nixlore.dev>
-References: <108783@nixpkgs.nixlore.dev> <108783.rc554103240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.minikerberos: init at 0.2.7
+Date: Fri, 08 Jan 2021 18:22:54 +0000
+Message-ID: <108800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108783#discussion_r554109456
-X-GitHub-Login: tbidne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108800
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -167,6 +167,16 @@ let
-> [...]
-> +      mechatroner.rainbow-csv = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "rainbow-csv";
-> +          publisher = "mechatroner";
-> +          version = "1.7.1";
-> +          sha256 = "0w5mijs4ll5qjkpyw7qpn1k40pq8spm0b3q72x150ydbcini5hxw";
-> +        };
-> +        meta = { license = stdenv.lib.licenses.mit; };
+###### Motivation for this change
+Kerberos manipulation library in pure Python.
 
-Done, thanks!
+https://github.com/skelsec/minikerberos
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108800
+base-commit: 66b66b9ecbbcc937a1dfafc9f744dca019b86d7d
