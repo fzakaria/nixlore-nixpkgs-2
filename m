@@ -1,27 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Thu, 07 Jan 2021 23:20:15 +0000
-Message-ID: <104658.rc553649681@nixpkgs.nixlore.dev>
-In-Reply-To: <104658.patch.1b06ca4b0d74@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev> <104658.patch.1b06ca4b0d74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.drivelib: init at 0.3.0, python3Packages.expiringdict: init at 1.2.1, git-annex-remote-googledrive: init at 1.3.0
+Date: Fri, 08 Jan 2021 05:17:39 +0000
+Message-ID: <104919.rc553746681@nixpkgs.nixlore.dev>
+In-Reply-To: <104919.rc530598521@nixpkgs.nixlore.dev>
+References: <104919@nixpkgs.nixlore.dev> <104919.rc530598521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r553649681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919#discussion_r553746681
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -0,0 +1,16 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-annex-remote-googledrive/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex-remote-googledrive/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  buildInputs = [ makeWrapper ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1031scjwd5mc2igayg4rbmvb89xdxf1fwkw2101kq3p0grvikp0c";
+> +  };
 > +
-> +  postBuild = ''
-> +    wrapProgram $out/bin/fcitx5 \
-> +      --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
-> +      --suffix XDG_DATA_DIRS : "$out/share" \
-> +      --suffix PATH : "$out/bin"
-> +  '';
+> +  propagatedBuildInputs = [ annexremote drivelib GitPython tenacity humanfriendly ];
+> +
+> +  # no tests
 
-Missing meta.
+Changed it to the most common form:
+```
+$ rg 'doCheck = false' -C1 | rg '#.*$' | sed 's/.*\(#.*$\)/\1/' | sort | uniq -c | sort -h | tail
+     11 # no tests implemented
+     12 # tests not included with pypi release
+     13 # no tests are present
+     15 # error: invalid command 'test'
+     18 # no tests included
+     21 # No tests included
+     25 # no tests
+     30 # No tests
+     46 # No tests in archive
+     80 # has no tests
+```
