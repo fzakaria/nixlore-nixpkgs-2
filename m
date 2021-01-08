@@ -1,25 +1,24 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mtPaint:_3.49.12_=E2=86=92_3.50.01?=
-Date: Fri, 08 Jan 2021 12:27:37 +0000
-Message-ID: <108729.r564223121@nixpkgs.nixlore.dev>
-In-Reply-To: <108729@nixpkgs.nixlore.dev>
-References: <108729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: 1.5.1 -> 1.6.0
+Date: Fri, 08 Jan 2021 12:41:18 +0000
+Message-ID: <108751.c756735862@nixpkgs.nixlore.dev>
+In-Reply-To: <108751@nixpkgs.nixlore.dev>
+References: <108751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108729#pullrequestreview-564223121
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108751#issuecomment-756735862
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-##### Reviewed points
+Result of `nixpkgs-review pr 108751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] all depending packages build
+3 packages built:
 
-Reviewed-by: ymarkus <ymarkus@users.noreply.github.com>
+- python37Packages.discordpy
+- python38Packages.discordpy
+- python39Packages.discordpy
