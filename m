@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-cpufreq: init at 1.5.1
-Date: Thu, 07 Jan 2021 18:57:32 +0000
-Message-ID: <106985.c756312860@nixpkgs.nixlore.dev>
-In-Reply-To: <106985@nixpkgs.nixlore.dev>
-References: <106985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
+Date: Fri, 08 Jan 2021 15:03:06 +0000
+Message-ID: <106830.rc553995143@nixpkgs.nixlore.dev>
+In-Reply-To: <106830.patch.e815bf181117@nixpkgs.nixlore.dev>
+References: <106830@nixpkgs.nixlore.dev> <106830.patch.e815bf181117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106985#issuecomment-756312860
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830#discussion_r553995143
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -1,3 +1,5 @@
+> +#!/usr/bin/env bash
+> +
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/329
+What's the reason for this? The file is not executable.
