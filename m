@@ -1,22 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: use system png on aarch
-Date: Fri, 08 Jan 2021 15:36:41 +0000
-Message-ID: <108748.rc554015849@nixpkgs.nixlore.dev>
-In-Reply-To: <108748.rc553741056@nixpkgs.nixlore.dev>
-References: <108748@nixpkgs.nixlore.dev> <108748.rc553741056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.7 -> 1.1.8
+Date: Fri, 08 Jan 2021 15:38:22 +0000
+Message-ID: <108736.merged.1610120302@nixpkgs.nixlore.dev>
+In-Reply-To: <108736@nixpkgs.nixlore.dev>
+References: <108736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108748#discussion_r554015849
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -71,6 +74,7 @@ in stdenv.mkDerivation rec {
->      "-DCMAKE_INSTALL_INCLUDEDIR=include"
->      "-DCMAKE_INSTALL_BINDIR=bin"
->    ]
-> +    ++ optionals isAarch [ "-DVTK_USE_SYSTEM_PNG=ON" ]
-
-@SuperSandro2000 Done!
+Merged into master as 8459558130d92905df5af4b2757b6d3afac9285a.
