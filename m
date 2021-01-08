@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rmview: init at 2.1
-Date: Fri, 08 Jan 2021 17:56:13 +0000
-Message-ID: <108798.rc554101783@nixpkgs.nixlore.dev>
-In-Reply-To: <108798.patch.3b03c18dc8c9@nixpkgs.nixlore.dev>
-References: <108798@nixpkgs.nixlore.dev> <108798.patch.3b03c18dc8c9@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 17:56:21 +0000
+Message-ID: <108798.r564465495@nixpkgs.nixlore.dev>
+In-Reply-To: <108798@nixpkgs.nixlore.dev>
+References: <108798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108798#discussion_r554101783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108798#pullrequestreview-564465495
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  '';
-> +
-> +  preFixup = ''
-> +    wrapQtApp "$out/bin/rmview"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A fast live viewer for reMarkable 1 and 2";
-
-```suggestion
-    description = "Fast live viewer for reMarkable 1 and 2";
-```
+Changes requested.
