@@ -1,16 +1,15 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3x vs Python3xFull # pkgs broken and overlay without effect
-Date: Fri, 08 Jan 2021 15:22:52 +0000
-Message-ID: <108773.c756813138@nixpkgs.nixlore.dev>
-In-Reply-To: <108773@nixpkgs.nixlore.dev>
-References: <108773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.formulahendry.auto-rename-tag: init at 0.1.5
+Date: Fri, 08 Jan 2021 15:29:17 +0000
+Message-ID: <108733.merged.1610119757@nixpkgs.nixlore.dev>
+In-Reply-To: <108733@nixpkgs.nixlore.dev>
+References: <108733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108773#issuecomment-756813138
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is the issue not occurred in both python variants (IF the pkgs are the same)?
-- this shouldn't be the reason for the overlay to not take effect
+Merged into master as b9cee566c4a1a55543f2c89bcf05809dfb975fef.
