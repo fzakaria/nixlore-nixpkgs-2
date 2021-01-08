@@ -1,17 +1,21 @@
 From: "hypersw" <hypersw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
-Date: Fri, 08 Jan 2021 08:55:03 +0000
-Message-ID: <108750.c756634028@nixpkgs.nixlore.dev>
-In-Reply-To: <108750@nixpkgs.nixlore.dev>
-References: <108750@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 08:56:12 +0000
+Message-ID: <108750.rc553817384@nixpkgs.nixlore.dev>
+In-Reply-To: <108750.rc553807360@nixpkgs.nixlore.dev>
+References: <108750@nixpkgs.nixlore.dev> <108750.rc553807360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#issuecomment-756634028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#discussion_r553817384
 X-GitHub-Login: hypersw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash the commits.
+> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+> @@ -1,29 +1,22 @@
+>  { stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, pkgconfig, wxGTK30, glib, pcre, m4, bash,
+> -  xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin }:
+> +  xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin, libuchardet, spdlog, xercesc, fmt, openssl, libssh, samba, neon, libnfs, libarchive }:
 
-I've squashed work in progress as much as I thought reasonable. The remaining commits are independent changes I'd rather see individually in the history if this were on my project; might not be the same reasoning for nixos, please advise. They're not about the update as it is but the small off-things I noticed during the update.
+Wrapping I will do, just want to see the oborg checks complete before resetting by push.
