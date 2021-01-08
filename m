@@ -1,17 +1,15 @@
-From: "titanous" <titanous@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.15.3 -> 1.15.4
-Date: Fri, 08 Jan 2021 19:59:19 +0000
-Message-ID: <108806.r564542612@nixpkgs.nixlore.dev>
-In-Reply-To: <108806@nixpkgs.nixlore.dev>
-References: <108806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskelPackages.haskell-language-server: 0.7.1 -> 0.8.0
+Date: Fri, 08 Jan 2021 20:00:37 +0000
+Message-ID: <108807.merged.1610136037@nixpkgs.nixlore.dev>
+In-Reply-To: <108807@nixpkgs.nixlore.dev>
+References: <108807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108806#pullrequestreview-564542612
-X-GitHub-Login: titanous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108807
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: titanous <titanous@users.noreply.github.com>
+Merged into haskell-updates as 063a71690d1582471d9578a357258df8d05fd252.
