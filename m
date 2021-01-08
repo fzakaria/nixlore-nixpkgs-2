@@ -1,15 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Fri, 08 Jan 2021 00:35:06 +0000
-Message-ID: <102341.c756472206@nixpkgs.nixlore.dev>
-In-Reply-To: <102341@nixpkgs.nixlore.dev>
-References: <102341@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Fri, 08 Jan 2021 03:45:24 +0000
+Message-ID: <102547.c756528405@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-756472206
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-756528405
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am looking into building the drivers as modules using the patches from linux-zen. Should I add it to a reasonable few kernels in `pkgs/top-level/all-packages.nix` or have it conditionally include the patch based on the NixOS module being enabled?
+I asked it at https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/548. It's a peculiar configuration format: you declare "bundles" in /etc/pipewire/media-session.d/media-session.conf, but a given bundle is only enabled if a file with the same name as the bundle exists in /etc/pipewire/media-session.d/
