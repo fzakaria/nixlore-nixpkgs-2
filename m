@@ -1,22 +1,25 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sd-image-*: Use F2FS instead of ext4 for root FS
-Date: Fri, 08 Jan 2021 06:53:57 +0000
-Message-ID: <106031.rc553772323@nixpkgs.nixlore.dev>
-In-Reply-To: <106031.patch.e95eefb7fde6@nixpkgs.nixlore.dev>
-References: <106031@nixpkgs.nixlore.dev> <106031.patch.e95eefb7fde6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: refactor
+Date: Fri, 08 Jan 2021 07:29:28 +0000
+Message-ID: <105877.rc553783015@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.patch.90b7ca268557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031#discussion_r553772323
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553783015
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -107,6 +107,17 @@ let
->          '';
->        };
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -5,57 +5,77 @@
+>  # - The exact version can be specified through the `version` argument to
+>  #   the derivation; it defaults to the latest stable version.
 >  
-> +      autoExpand = mkOption {
+> -{ stdenv, fetchFromGitHub, writeText, pkgconfig, gnumake42
+> -, ocamlPackages, ncurses
+> +{ stdenv, fetchzip, writeText, pkgconfig, gnumake42
+> +, customOcamlPackages ? null
 
-This looks like a new feature. It would be easier to review this PR and move it forward if you isolated this feature and opened a separate PR for it.
+OCaml is usually spelt with a capital ‘C’.
