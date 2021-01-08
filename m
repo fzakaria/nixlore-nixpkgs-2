@@ -1,82 +1,60 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
-Date: Fri, 08 Jan 2021 20:06:39 +0000
-Message-ID: <108602.c756967897@nixpkgs.nixlore.dev>
-In-Reply-To: <108602@nixpkgs.nixlore.dev>
-References: <108602@nixpkgs.nixlore.dev>
+Subject: Re: Python3x vs Python3xFull # pkgs broken and overlay without effect
+Date: Fri, 08 Jan 2021 20:20:07 +0000
+Message-ID: <108773.c756979569@nixpkgs.nixlore.dev>
+In-Reply-To: <108773@nixpkgs.nixlore.dev>
+References: <108773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-756967897
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108773#issuecomment-756979569
+X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108602` [1](https://github.com/Mic92/nixpkgs-review
-)
+Why is the issue closed?
 
-  3 package marked as broken and skipped:
-- python39Packages.httpcore
-  - python39Packages.pyarlo
-  - python39Packages.uvicorn
+----
 
-  1 package failed to build:
-- google-music-scripts
+Could you show me your working example of the overlay (I cannot get the point/cannot get it running)?
+- `self = python38Full;` would mean that `[pkgs.]python38Full `be not defined if `pkgs` will be defined after the `overlay` // but the overlay has to be defined before the pkgs import?
 
-  81 package built:
-- appdaemon
-  - datasette (python38Packages.datasette)
-  - elasticsearch-curator
-  - esphome
-  - home-assistant
-  - mirage-im
-  - mitmproxy (python38Packages.mitmproxy)
-  - pantalaimon
-  - python37Packages.PyRMVtransport
-  - python37Packages.async-upnp-client
-  - python37Packages.bellows
-  - python37Packages.datasette
-  - python37Packages.entrance
-  - python37Packages.entrance-with-router-features
-  - python37Packages.google-music
-  - python37Packages.h11
-  - python37Packages.httpcore
-  - python37Packages.httpx
-  - python37Packages.matrix-nio
-  - python37Packages.mitmproxy
-  - python37Packages.nestedtext
-  - python37Packages.openwebifpy
-  - python37Packages.pyarlo
-  - python37Packages.pyhs100
-  - python37Packages.sanic
-  - python37Packages.sanic-auth
-  - python37Packages.uvicorn
-  - python37Packages.voluptuous
-  - python37Packages.voluptuous-serialize
-  - python37Packages.wsproto
-  - python37Packages.zha-quirks
-  - python37Packages.zigpy
-  - python38Packages.zigpy-cc
-  - python38Packages.zigpy-deconz
-  - python38Packages.zigpy-xbee
-  - python38Packages.zigpy-zigate
-  - python38Packages.zigpy-znp
-  - python39Packages.async-upnp-client
-  - python39Packages.bellows
-  - python39Packages.h11
-  - python39Packages.matrix-nio
-  - python39Packages.mitmproxy
-  - python39Packages.nestedtext
-  - python39Packages.openwebifpy
-  - python39Packages.pyhs100
-  - python39Packages.voluptuous
-  - python39Packages.voluptuous-serialize
-  - python39Packages.wsproto
-  - python39Packages.zha-quirks
-  - python39Packages.zigpy
-  - python39Packages.zigpy-cc
-  - python39Packages.zigpy-deconz
-  - python39Packages.zigpy-xbee
-  - python39Packages.zigpy-zigate
-  - python39Packages.zigpy-znp
-  - weechatScripts.weechat-matrix
+----
+
+Could you tell me, why pandas is not working `python38Full` but for `python38` if it would be the **same** pkg?
+- I would expect both to fail and not only one (openblas is a fact for both pkgs, no?)
+
+----
+
+ Why will any py-pkgs in extraLibs not be recognized for `python38Full` but for `python38` (fails for `python38Full` independent of the `nixpkgs` channel [with openblas-0.3.12, too])
+
+- here NO self is explicitly used, is it?
+```
+{ pkgs ? import (fetchTarball https://github.com/nixos/nixpkgs/archive/nixpkgs-unstable.tar.gz) {} }:
+#{ pkgs ? import <nixpkgs> {} }:
+let
+  #python3 = pkgs.python38.buildEnv.override {
+  python3 = pkgs.python38Full.buildEnv.override {
+    extraLibs = [ 
+        pkgs.python38Packages.pandas 
+        #pkgs.python38Full.pkgs.pandas 
+        ];
+  };
+in let
+envPy =  pkgs.mkShell {
+    name = "shellPy";
+    buildInputs = [ python3 ];
+    shellHook = ''
+                echo ""
+                ${python3}/bin/python -c "import pandas as pd; print(pd.__version__) "
+                '';
+} ;
+in 
+envPy
+```
+results in:
+```
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pandas'
+```
