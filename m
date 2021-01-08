@@ -1,24 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minidump: init at 0.0.13
-Date: Fri, 08 Jan 2021 21:34:34 +0000
-Message-ID: <108793.c757008801@nixpkgs.nixlore.dev>
-In-Reply-To: <108793@nixpkgs.nixlore.dev>
-References: <108793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 0ad: fix build by using gcc9Stdenv
+Date: Fri, 08 Jan 2021 21:34:35 +0000
+Message-ID: <108761.c757008804@nixpkgs.nixlore.dev>
+In-Reply-To: <108761@nixpkgs.nixlore.dev>
+References: <108761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108793#issuecomment-757008801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108761#issuecomment-757008804
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 108761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 108793` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+  1 package marked as broken and skipped:
 
-3 packages built:
-
-- python37Packages.minidump
-- python38Packages.minidump
-- python39Packages.minidump
+- zeroad
