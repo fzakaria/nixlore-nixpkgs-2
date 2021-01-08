@@ -1,30 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Update Haskell package set to Stackage Nightly 2021-01-02 (plus other fixes)
-Date: Fri, 08 Jan 2021 14:37:16 +0000
-Message-ID: <108252.c756787832@nixpkgs.nixlore.dev>
-In-Reply-To: <108252@nixpkgs.nixlore.dev>
-References: <108252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: Inline static overlay
+Date: Fri, 08 Jan 2021 15:06:32 +0000
+Message-ID: <108450.rc553997188@nixpkgs.nixlore.dev>
+In-Reply-To: <108450.rc551729020@nixpkgs.nixlore.dev>
+References: <108450@nixpkgs.nixlore.dev> <108450.rc551729020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252#issuecomment-756787832
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108450#discussion_r553997188
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn, it appears that `hls-explicit-imports-plugin` won't compile:
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -33,9 +33,9 @@ in
+>  , profilingDetail ? "exported-functions"
+>  # TODO enable shared libs for cross-compiling
+>  , enableSharedExecutables ? false
+> -, enableSharedLibraries ? (ghc.enableShared or false)
+> +, enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false)
+>  , enableDeadCodeElimination ? (!stdenv.isDarwin)  # TODO: use -dead_strip for darwin
+> -, enableStaticLibraries ? !(stdenv.hostPlatform.isWindows or stdenv.hostPlatform.isWasm)
 
-~~~
-Preprocessing library for hls-explicit-imports-plugin-0.1.0.0..
-Building library for hls-explicit-imports-plugin-0.1.0.0..
-[1 of 1] Compiling Ide.Plugin.ExplicitImports ( src/Ide/Plugin/ExplicitImports.hs, dist/build/Ide/Plugin/ExplicitImports.o, dist/build/Ide/Plugin/ExplicitImports.dyn_o )
-
-src/Ide/Plugin/ExplicitImports.hs:32:1: error:
-    Could not find module ‘Ide.Plugin’
-    Use -v (or `:set -v` in ghci) to see a list of the files searched for.
-   |
-32 | import Ide.Plugin
-   | ^^^^^^^^^^^^^^^^^
-~~~
-
-If you have the chance to take a look, then that would be very much appreciated. If all else fails, I'll try to fix the error later tonight during the livestream.
+Yes I thought i was going to change it more but then I didn't. I'll put back.
