@@ -1,35 +1,37 @@
-From: "ajs124" <git@ajs124.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] php74: 7.4.13 -> 7.4.14
-Date: Fri, 08 Jan 2021 00:38:35 +0000
-Message-ID: <108737.patch.eceade8dfdba@nixpkgs.nixlore.dev>
-In-Reply-To: <108737@nixpkgs.nixlore.dev>
-References: <108737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ajour: init at 0.6.3
+Date: Fri, 08 Jan 2021 00:42:30 +0000
+Message-ID: <108738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108737/commits/eceade8dfdbacd270999323e67c4d63269fe31dc
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108738
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.php.net/ChangeLog-7.php#7.4.14
-(cherry picked from commit 42ea217821521605c62e9b5b528ee914f88b189c)
----
- pkgs/development/interpreters/php/7.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
-index b45da1fb86cb..9ee0c9c9e7cc 100644
---- a/pkgs/development/interpreters/php/7.4.nix
-+++ b/pkgs/development/interpreters/php/7.4.nix
-@@ -4,8 +4,8 @@ let
-   generic = (import ./generic.nix) _args;
- 
-   base = callPackage generic (_args // {
--    version = "7.4.13";
--    sha256 = "1nhzldjp8jfd1hivfyn5wydim5daibz0vkfxgys2xj8igs2kk8qm";
-+    version = "7.4.14";
-+    sha256 = "1xm1s2w9fsd8q7kjbpqw8s4bs7ggziwws23m0ykkmvmd0l3cm2b8";
-   });
- 
- in base.withExtensions ({ all, ... }: with all; ([
+A cross-plattform addon manager for World of Warcraft.
+
+https://github.com/casperstorm/ajour
+
+cc @MetaDark @cawilliamson
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108738
+base-commit: ff8311492284626bdf788944f7760194b7dae457
