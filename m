@@ -1,15 +1,24 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 2.15.0 -> 2.17.0
-Date: Fri, 08 Jan 2021 22:45:17 +0000
-Message-ID: <108814.merged.1610145917@nixpkgs.nixlore.dev>
-In-Reply-To: <108814@nixpkgs.nixlore.dev>
-References: <108814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
+Date: Fri, 08 Jan 2021 23:15:27 +0000
+Message-ID: <108813.c757043525@nixpkgs.nixlore.dev>
+In-Reply-To: <108813@nixpkgs.nixlore.dev>
+References: <108813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108814
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813#issuecomment-757043525
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ddc2e93cd0096da823db141eccf9d3d89630b2c.
+Result of `nixpkgs-review pr 108813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- libosmium
+- osm2pgsql
+- osmium-tool
+- python37Packages.pyosmium
+- python38Packages.pyosmium
+- python39Packages.pyosmium
