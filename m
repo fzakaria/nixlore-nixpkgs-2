@@ -1,31 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/apache-httpd: Suggest directory used security.acme.certs.<name>.webroot
-Date: Fri, 08 Jan 2021 23:34:56 +0000
-Message-ID: <108819.patch.7856011a30ac@nixpkgs.nixlore.dev>
-In-Reply-To: <108819@nixpkgs.nixlore.dev>
-References: <108819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
+Date: Fri, 08 Jan 2021 23:36:30 +0000
+Message-ID: <108745.rc554247669@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc553924355@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc553924355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108819/commits/7856011a30ac1f91d5b807d95004ea06f55f464b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554247669
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/web-servers/apache-httpd/vhost-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
+> @@ -0,0 +1,665 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    # postRun hooks on cert renew can't be used to restart Nginx since renewal
+> +    # runs as the unprivileged acme user. sslTargets are added to wantedBy + before
+> +    # which allows the acme-finished-$cert.target to signify the successful updating
+> +    # of certs end-to-end.
+> +    systemd.services.pomerium-config-reload = mkIf (cfg.useACMEHost != null) {
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix b/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
-index 173c0f8561c0..394f9a305546 100644
---- a/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
-@@ -112,7 +112,7 @@ in
- 
-     acmeRoot = mkOption {
-       type = types.str;
--      default = "/var/lib/acme/acme-challenges";
-+      default = "/var/lib/acme/acme-challenge";
-       description = "Directory for the acme challenge which is PUBLIC, don't put certs or keys in here";
-     };
- 
+This was a mistake. @m1cr0man had added this before the `postRun` hook was configured to run with root privileges (again).
+
+It appears both the `httpd` and `nginx` modules should be corrected to use `postRun`.
