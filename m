@@ -1,16 +1,26 @@
-From: "hypersw" <hypersw@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
-Date: Fri, 08 Jan 2021 08:28:28 +0000
-Message-ID: <108750.c756621910@nixpkgs.nixlore.dev>
-In-Reply-To: <108750@nixpkgs.nixlore.dev>
-References: <108750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: use upstreamed patch
+Date: Fri, 08 Jan 2021 08:29:10 +0000
+Message-ID: <108730.rc553805165@nixpkgs.nixlore.dev>
+In-Reply-To: <108730.patch.95b754cf4228@nixpkgs.nixlore.dev>
+References: <108730@nixpkgs.nixlore.dev> <108730.patch.95b754cf4228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#issuecomment-756621910
-X-GitHub-Login: hypersw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108730#discussion_r553805165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-3/pkgs/applications/misc/far2l/default.nix:1:1 called without required argument 'smbclient', at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-3/lib/customisation.nix:69:16`
-Means it's using a package alias, and should reference it by the canonical name instead? Like, `smbclient = samba; # added 2018-04-25` in `pkgs/top-level/aliases.nix:574` ?
+> diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
+> @@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
+>    version = "2.72.2";
+>  
+>    patches = [
+> -    ./glsl-import.patch
+> +    (fetchpatch {
+> +      # Upstream MR: https://code.videolan.org/videolan/libplacebo/-/merge_requests/131
+
+```suggestion
+      # support glslang>=11.0.0; Upstream MR: https://code.videolan.org/videolan/libplacebo/-/merge_requests/131
+```
