@@ -1,29 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gensio: 2.1.7 -> 2.2.1, ser2net: 4.2.1 -> 4.3.0
-Date: Fri, 08 Jan 2021 21:40:11 +0000
-Message-ID: <108808.rc554204660@nixpkgs.nixlore.dev>
-In-Reply-To: <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
-References: <108808@nixpkgs.nixlore.dev> <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fennel-vim: init at 2021-01-08
+Date: Fri, 08 Jan 2021 21:41:19 +0000
+Message-ID: <108812.rc554205113@nixpkgs.nixlore.dev>
+In-Reply-To: <108812.patch.f4cd1414ceb0@nixpkgs.nixlore.dev>
+References: <108812@nixpkgs.nixlore.dev> <108812.patch.f4cd1414ceb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808#discussion_r554204660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108812#discussion_r554205113
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-> @@ -1,21 +1,41 @@
-> [...]
->    };
->  
->    configureFlags = [
->      "--with-python=no"
->    ];
->  
-> -  buildInputs = [ autoreconfHook ];
-> +  buildInputs = [ autoreconfHook pkg-config ];
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -1302,6 +1302,18 @@ let
+>        sha256 = "141bifgf06bi43blw6wz7bdsb9l52iqxm9v7b609y49cz71z7n2c";
+>      };
+>      meta.homepage = "https://github.com/lambdalisue/fern.vim/";
+> +
 
 ```suggestion
-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+    meta.homepage = "https://github.com/lambdalisue/fern.vim/";
+  };
+
 ```
