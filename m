@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: build Arc from source
-Date: Fri, 08 Jan 2021 04:35:55 +0000
-Message-ID: <108274.c756540861@nixpkgs.nixlore.dev>
-In-Reply-To: <108274@nixpkgs.nixlore.dev>
-References: <108274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems (v2)
+Date: Fri, 08 Jan 2021 05:37:24 +0000
+Message-ID: <108504.r564013675@nixpkgs.nixlore.dev>
+In-Reply-To: <108504@nixpkgs.nixlore.dev>
+References: <108504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274#issuecomment-756540861
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108504#pullrequestreview-564013675
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![screenshot](https://user-images.githubusercontent.com/3250809/103975000-5ee3ac00-5173-11eb-9f66-79a6bebd59b1.png)
+Changes requested.
+
+Please also add this fix to the `flake.nix`: https://github.com/NixOS/nixpkgs/blob/ba410c2647f71089c23fddf86b5c9a47628e0b3a/flake.nix#L41
