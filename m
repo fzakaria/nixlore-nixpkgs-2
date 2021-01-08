@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.archinfo: init at 9.0.5327
-Date: Fri, 08 Jan 2021 21:39:23 +0000
-Message-ID: <108786.c757010556@nixpkgs.nixlore.dev>
-In-Reply-To: <108786@nixpkgs.nixlore.dev>
-References: <108786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gensio: 2.1.7 -> 2.2.1, ser2net: 4.2.1 -> 4.3.0
+Date: Fri, 08 Jan 2021 21:39:45 +0000
+Message-ID: <108808.rc554204490@nixpkgs.nixlore.dev>
+In-Reply-To: <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
+References: <108808@nixpkgs.nixlore.dev> <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108786#issuecomment-757010556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808#discussion_r554204490
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+> @@ -1,21 +1,41 @@
+> [...]
+> +      url = "https://github.com/cminyard/gensio/commit/12f6203e6f7aa42172177d7b0870777b605af8d9.patch";
+> +      sha256 = "19dr4iacccc4il3asdxkag6cj2yc4bxd8p451syfxdm6289rwxic";
+> +    })
+> +  ];
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = pname;
 
-Result of `nixpkgs-review pr 108786` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.archinfo
-- python38Packages.archinfo
-- python39Packages.archinfo
+I am not a fan of adding this everywhere. nix-update does this without it.
