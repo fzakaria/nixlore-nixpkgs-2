@@ -1,20 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
-Date: Fri, 08 Jan 2021 15:03:06 +0000
-Message-ID: <106830.rc553995143@nixpkgs.nixlore.dev>
-In-Reply-To: <106830.patch.e815bf181117@nixpkgs.nixlore.dev>
-References: <106830@nixpkgs.nixlore.dev> <106830.patch.e815bf181117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-cpufreq: init at 1.5.1
+Date: Fri, 08 Jan 2021 19:16:46 +0000
+Message-ID: <106985.merged.1610133406@nixpkgs.nixlore.dev>
+In-Reply-To: <106985@nixpkgs.nixlore.dev>
+References: <106985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830#discussion_r553995143
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106985
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -1,3 +1,5 @@
-> +#!/usr/bin/env bash
-> +
-
-What's the reason for this? The file is not executable.
+Merged into master as 69534f39a75f437e6b311bd30ab10e58e37893c8.
