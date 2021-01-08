@@ -1,24 +1,27 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
-Date: Fri, 08 Jan 2021 23:15:27 +0000
-Message-ID: <108813.c757043525@nixpkgs.nixlore.dev>
-In-Reply-To: <108813@nixpkgs.nixlore.dev>
-References: <108813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
+Date: Fri, 08 Jan 2021 23:34:23 +0000
+Message-ID: <108745.rc554247093@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc553921617@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc553921617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813#issuecomment-757043525
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554247093
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
+> @@ -0,0 +1,665 @@
+> [...]
+> +        the challenge response.
+> +
+> +        If you're using an HTTP-based challenge, you probably want to use the
+> +        Pomerium-native autocert option instead.
+> +      '';
+> +    };
+> +
+> +    config = mkOption {
 
-  6 packages built:
-
-- libosmium
-- osm2pgsql
-- osmium-tool
-- python37Packages.pyosmium
-- python38Packages.pyosmium
-- python39Packages.pyosmium
+RFC42 is in its final stages so that should be any day now :+1:
