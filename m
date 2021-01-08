@@ -1,31 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mechatroner.rainbow-csv: init at 1.7.1
-Date: Fri, 08 Jan 2021 17:58:56 +0000
-Message-ID: <108783.rc554103240@nixpkgs.nixlore.dev>
-In-Reply-To: <108783.patch.678602ae7edc@nixpkgs.nixlore.dev>
-References: <108783@nixpkgs.nixlore.dev> <108783.patch.678602ae7edc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lieer: 1.2 -> 1.3
+Date: Fri, 08 Jan 2021 17:59:09 +0000
+Message-ID: <108764.c756909303@nixpkgs.nixlore.dev>
+In-Reply-To: <108764@nixpkgs.nixlore.dev>
+References: <108764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108783#discussion_r554103240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108764#issuecomment-756909303
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -167,6 +167,16 @@ let
-> [...]
-> +      mechatroner.rainbow-csv = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "rainbow-csv";
-> +          publisher = "mechatroner";
-> +          version = "1.7.1";
-> +          sha256 = "0w5mijs4ll5qjkpyw7qpn1k40pq8spm0b3q72x150ydbcini5hxw";
-> +        };
-> +        meta = { license = stdenv.lib.licenses.mit; };
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-        meta = {
-          license = stdenv.lib.licenses.mit;
-        };
-```
+Result of `nixpkgs-review pr 108764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- lieer
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+lieer:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
