@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Fri, 08 Jan 2021 12:58:41 +0000
-Message-ID: <108745.rc553929050@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.patch.309e836c3348@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.patch.309e836c3348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: Don't apologize
+Date: Fri, 08 Jan 2021 12:58:47 +0000
+Message-ID: <108581.merged.1610110727@nixpkgs.nixlore.dev>
+In-Reply-To: <108581@nixpkgs.nixlore.dev>
+References: <108581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r553929050
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108581
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
-> @@ -0,0 +1,665 @@
-> [...]
-> +      after = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
-> +      wantedBy = [ "multi-user.target" ];
-> +      script = ''
-> +        mkdir -p "/var/lib/pomerium/autocert"
-> +        if [[ -v CREDENTIALS_DIRECTORY ]]; then
-> +          cd "$CREDENTIALS_DIRECTORY"
-> +        fi
-> +        exec ${pkgs.pomerium}/bin/pomerium -config ${cfgFile}
-
-With the above changes this can be replaced with `ExecStart = "${pkgs.pomerium}/bin/pomerium -config ${cfgFile}";`.
+Merged into master as 464633d5f741c53db3d219a98b221d168fe1e656.
