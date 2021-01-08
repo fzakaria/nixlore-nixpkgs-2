@@ -1,26 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.formulahendry.auto-rename-tag: init at 0.1.5
-Date: Fri, 08 Jan 2021 07:50:59 +0000
-Message-ID: <108733.rc553790509@nixpkgs.nixlore.dev>
-In-Reply-To: <108733.patch.623bc4704d63@nixpkgs.nixlore.dev>
-References: <108733@nixpkgs.nixlore.dev> <108733.patch.623bc4704d63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vincaslt.highlight-matching-tag: init at 0.10.0
+Date: Fri, 08 Jan 2021 07:51:58 +0000
+Message-ID: <108732.r564060839@nixpkgs.nixlore.dev>
+In-Reply-To: <108732@nixpkgs.nixlore.dev>
+References: <108732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108733#discussion_r553790509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108732#pullrequestreview-564060839
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -107,6 +107,18 @@ let
->          };
->        };
->  
-> +      formulahendry.auto-rename-tag = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "auto-rename-tag";
-> +          publisher = "formulahendry";
-> +          version = "0.1.5";
+Approved.
 
-The latest release seems to be [0.1.6](https://github.com/formulahendry/vscode-auto-rename-tag/blob/master/CHANGELOG.md#016-2021-01-06).
+Looks good to me
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
