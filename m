@@ -1,37 +1,59 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "Florian Beeres" <yuuki@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] co-log, chronos: unmarkBroken by disabling tests for chronos
-Date: Fri, 08 Jan 2021 15:59:01 +0000
-Message-ID: <108780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] co-log, chronos: unmarkBroken
+Date: Fri, 08 Jan 2021 15:59:02 +0000
+Message-ID: <108780.patch.39476955ed9f@nixpkgs.nixlore.dev>
+In-Reply-To: <108780@nixpkgs.nixlore.dev>
+References: <108780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108780/commits/39476955ed9f25219fcd6a3c218ccaa6b730d0b2
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+co-log fails to compile due to its dependency on chronos, which fails to
+compile because the doctests fail with newer GHC versions. So we just
+disable the doctests and thus unbreak both.
 
-The only reason `co-log` is broken because one of its dependencies `chronos` fails the doctests on GHC 8.10. I created an issue in the `chronos` repo but I think we can unbreak both packages until that is resolved
-
-~Will run nix review once PR is up~
-
-Strangely `nix review` says nothing to be built
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/andrewthad/chronos/issues/62
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108780
-base-commit: cd4e0674e2b09183f2abe7aea6f7657df7dc557b
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix.yaml            | 2 --
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ce48c3578039..38ed6fcf3e61 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -928,6 +928,10 @@ self: super: {
+   # Work around overspecified constraint on github ==0.18.
+   github-backup = doJailbreak super.github-backup;
+ 
++  # https://github.com/andrewthad/chronos/issues/62
++  # doctests are failing on newer GHC versions
++  chronos = dontCheck super.chronos;
++
+   # Test suite depends on cabal-install
+   doctest = dontCheck super.doctest;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index e95cbec143f4..e0ddb5f03db9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3950,7 +3950,6 @@ broken-packages:
+   - ChristmasTree
+   - chromatin
+   - chronograph
+-  - chronos
+   - chronos-bench
+   - chu2
+   - chunks
+@@ -4061,7 +4060,6 @@ broken-packages:
+   - cmt
+   - cmv
+   - cnc-spec-compiler
+-  - co-log
+   - co-log-polysemy
+   - co-log-polysemy-formatting
+   - co-log-sys
