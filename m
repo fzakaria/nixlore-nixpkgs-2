@@ -1,21 +1,22 @@
-From: "hypersw" <hypersw@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
-Date: Fri, 08 Jan 2021 08:56:12 +0000
-Message-ID: <108750.rc553817384@nixpkgs.nixlore.dev>
-In-Reply-To: <108750.rc553807360@nixpkgs.nixlore.dev>
-References: <108750@nixpkgs.nixlore.dev> <108750.rc553807360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] expenses: init at 0.2.1
+Date: Fri, 08 Jan 2021 09:00:14 +0000
+Message-ID: <108753.rc553819417@nixpkgs.nixlore.dev>
+In-Reply-To: <108753.patch.0a71bc054e51@nixpkgs.nixlore.dev>
+References: <108753@nixpkgs.nixlore.dev> <108753.patch.0a71bc054e51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#discussion_r553817384
-X-GitHub-Login: hypersw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108753#discussion_r553819417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-> @@ -1,29 +1,22 @@
->  { stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, pkgconfig, wxGTK30, glib, pcre, m4, bash,
-> -  xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin }:
-> +  xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin, libuchardet, spdlog, xercesc, fmt, openssl, libssh, samba, neon, libnfs, libarchive }:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5484,6 +5484,12 @@
+>      githubId = 346094;
+>      name = "Michael Alyn Miller";
+>    };
+> +  manojkarthick = {
 
-Wrapping I will do, just want to see the oborg checks complete before resetting by push.
+Please put this into a separate commit with the message ``maintainers: add manojkarthick``.
