@@ -1,54 +1,47 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.apprise: 0.8.9 -> 0.9.0
-Date: Fri, 08 Jan 2021 10:31:01 +0000
-Message-ID: <108758.patch.2f640f61988a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.apprise: install manpage
+Date: Fri, 08 Jan 2021 10:31:02 +0000
+Message-ID: <108758.patch.b947b8e89a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <108758@nixpkgs.nixlore.dev>
 References: <108758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108758/commits/2f640f61988a38f885718ac11def87091c618ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108758/commits/b947b8e89a0ab66244a471a3a46f8ba433020c19
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/caronc/apprise/releases/tag/v0.9.0
 ---
- pkgs/development/python-modules/apprise/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/apprise/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 5c260692887a..b635138ea9bf 100644
+index b635138ea9bf..c3f318503884 100644
 --- a/pkgs/development/python-modules/apprise/default.nix
 +++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -1,15 +1,15 @@
- { lib, buildPythonPackage, fetchPypi
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi
++{ lib, buildPythonPackage, fetchPypi, installShellFiles
  , Babel, requests, requests_oauthlib, six, click, markdown, pyyaml
--, pytestrunner, coverage, flake8, mock, pytest, pytestcov, tox, gntp, sleekxmpp
-+, pytestrunner, coverage, flake8, mock, pytestCheckHook, pytestcov, tox, gntp, sleekxmpp
+ , pytestrunner, coverage, flake8, mock, pytestCheckHook, pytestcov, tox, gntp, sleekxmpp
  }:
- 
- buildPythonPackage rec {
-   pname = "apprise";
--  version = "0.8.9";
-+  version = "0.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "024db00c6a80dbc8c9038b2de211c9fd32963046612882f3f54ad78930f3e0f7";
-+    sha256 = "bab3563bc1e0c64938c4c7700112797bd99f20eb5d4a3e6038338bc8f060e153";
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     sha256 = "bab3563bc1e0c64938c4c7700112797bd99f20eb5d4a3e6038338bc8f060e153";
    };
  
-   nativeBuildInputs = [ Babel ];
-@@ -19,9 +19,11 @@ buildPythonPackage rec {
-   ];
+-  nativeBuildInputs = [ Babel ];
++  nativeBuildInputs = [ Babel installShellFiles ];
  
-   checkInputs = [
--    pytestrunner coverage flake8 mock pytest pytestcov tox gntp sleekxmpp
-+    pytestrunner coverage flake8 mock pytestCheckHook pytestcov tox gntp sleekxmpp
-   ];
+   propagatedBuildInputs = [
+     requests requests_oauthlib six click markdown pyyaml
+@@ -24,6 +24,10 @@ buildPythonPackage rec {
  
-+  disabledTests = [ "test_apprise_cli_nux_env"  ];
+   disabledTests = [ "test_apprise_cli_nux_env"  ];
+ 
++  postInstall = ''
++    installManPage packaging/man/apprise.1
++  '';
 +
    meta = with lib; {
      homepage = "https://github.com/caronc/apprise";
