@@ -1,29 +1,23 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gensio: 2.1.7 -> 2.2.1, ser2net: 4.2.1 -> 4.3.0
-Date: Fri, 08 Jan 2021 21:50:07 +0000
-Message-ID: <108808.rc554209604@nixpkgs.nixlore.dev>
-In-Reply-To: <108808.rc554204490@nixpkgs.nixlore.dev>
-References: <108808@nixpkgs.nixlore.dev> <108808.rc554204490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pythonPackages.*: Disable various checkPhases with zero tests run, libgda: Fix building with newest mysql, vtk_{7,8}: Fix compiling
+Date: Fri, 08 Jan 2021 21:51:08 +0000
+Message-ID: <108799.c757014624@nixpkgs.nixlore.dev>
+In-Reply-To: <108799@nixpkgs.nixlore.dev>
+References: <108799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808#discussion_r554209604
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108799#issuecomment-757014624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-> @@ -1,21 +1,41 @@
-> [...]
-> +      url = "https://github.com/cminyard/gensio/commit/12f6203e6f7aa42172177d7b0870777b605af8d9.patch";
-> +      sha256 = "19dr4iacccc4il3asdxkag6cj2yc4bxd8p451syfxdm6289rwxic";
-> +    })
-> +  ];
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script {
-> +      attrPath = pname;
+> Even if there are no tests at this point in time, I don't think the `checkPhase` should be disabled. If upstream ever adds tests, we now have to remove the `doCheck = false;` line, rather than just bumping the version (and maybe disabling certain tests that don't work).
 
-Yes, but `nix-update` is not contained within nixpkgs and the manual references this as a valid update script choice [here](https://nixos.org/manual/nixpkgs/unstable/#ssec-stdenv-attributes).
+It is a maintainers duty to keep up with this. Also most of the time we would need to add ``pytestCheckHook`` anyway because ``python setup.py test`` is going away and planned to be disabled by default in the future because many pythonApplications who do not have any tests also execute it.
 
-Edit: Looking further into this, this conveniently wraps `nix-update` to allow things like `nix-shell maintainers/scripts/update.nix --argstr maintainer emantor` which will automatically update all packages I maintain. AFAICS this functionality is not available with nix-update as a standalone.
+Also a maintainers duty is it to check if all dependencies are still required and the package works correctly. Also python is the only place where we execute those tests by default which most of the time do not reveal bugs in our packaging but code bugs. If we are doing pythomImportsCheck everywhere it is enough for the simpler packages. Complicated things like tensorflow or pandas require tests.
+
+> It takes an extra bit of time to figure out it has no tests and just move on to the next phase. Maybe it's just me, but I don't think the disabling of the checkPhase is necessary or desired.
+
+I didn't come up with it but jonringer and I think he knows what he is doing. If we update something I don't want to deal with failing tests which where not there before.
