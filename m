@@ -1,25 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Fri, 08 Jan 2021 10:53:56 +0000
-Message-ID: <95903.c756691213@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
+Date: Fri, 08 Jan 2021 11:19:38 +0000
+Message-ID: <95901.c756702696@nixpkgs.nixlore.dev>
+In-Reply-To: <95901@nixpkgs.nixlore.dev>
+References: <95901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-756691213
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-756702696
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I could easily make the [trunk jobset](https://hydra.nixos.org/jobset/nixpkgs/trunk) include this platform, but it probably doesn't make much sense until someone says that the builds aren't _completely_ broken (I don't know and can't test except through Hydra.nixos.org).  EDIT: I see it won't even evaluate ATM due to missing `stdenv` definition.
+> If `install-grub.pl` were to be rewritten in python
 
-I expect we eventually aim simply for
-```diff
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -14 +14 @@
--, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
-+, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-```
-(without need to change this jobset's configuration)
+That would be amazing. The bootloader script has the potential to brick everyone's system, yet with the Perl stuff it is extremely easy to make mistakes in there.
+
+In the PR I contributed to `install-grub.pl` recently, I spent multiple hours testing and consulted somebody who actually knew some Perl to get it right, and I still broke something and had to make a followup PR.
+
+Similarly, I don't feel equipped to review this PR.
+
+As a desktop user, and owner of important server infrastructure that needs to boot reliably, I'd accept a slightly larger system any day if in turn that Perl script dissapears from my "stuff that has a high potential to screw us" risk list.
+
+If consensus can be reached for `install-grub.pl` to be rewritten in Python, I'm happy to spend some hours to implement it (I think I know quite well what that script does, I just can't modify it with confidence in Perl), or to sponsor e.g. 300 EUR to help fund the move.
