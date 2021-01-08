@@ -1,153 +1,176 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/pomerium: init
-Date: Fri, 08 Jan 2021 03:06:09 +0000
-Message-ID: <108745.patch.cb2f1df03482@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/tests/pomerium: init
+Date: Fri, 08 Jan 2021 03:06:10 +0000
+Message-ID: <108745.patch.309e836c3348@nixpkgs.nixlore.dev>
 In-Reply-To: <108745@nixpkgs.nixlore.dev>
 References: <108745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745/commits/cb2f1df0348268ed5b7bec54becb6a010be33e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745/commits/309e836c3348debeef30463543b1a6830415db6b
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/web-servers/pomerium.nix | 115 ++++++++++++++++++
- 2 files changed, 116 insertions(+)
- create mode 100644 nixos/modules/services/web-servers/pomerium.nix
+ .../modules/services/web-servers/pomerium.nix |  24 ++++-
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/pomerium.nix                      | 102 ++++++++++++++++++
+ 3 files changed, 123 insertions(+), 4 deletions(-)
+ create mode 100644 nixos/tests/pomerium.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ca7898687b8b..e91336fe98b2 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -948,6 +948,7 @@
-   ./services/web-servers/nginx/default.nix
-   ./services/web-servers/nginx/gitweb.nix
-   ./services/web-servers/phpfpm/default.nix
-+  ./services/web-servers/pomerium.nix
-   ./services/web-servers/unit/default.nix
-   ./services/web-servers/shellinabox.nix
-   ./services/web-servers/tomcat.nix
 diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
-new file mode 100644
-index 000000000000..ae249d803aa2
---- /dev/null
+index ae249d803aa2..a96df1dbf6de 100644
+--- a/nixos/modules/services/web-servers/pomerium.nix
 +++ b/nixos/modules/services/web-servers/pomerium.nix
-@@ -0,0 +1,115 @@
-+{ config, lib, pkgs, ... }:
+@@ -106,10 +106,26 @@ in
+         ];
+       };
+     };
+-    security.acme.certs = mkIf (cfg.useACMEHost != null) {
+-      ${cfg.useACMEHost}.postRun = mkAfter ''
+-        /run/current-system/systemd/bin/systemctl -q is-active pomerium.service && /run/current-system/systemd/bin/systemctl restart pomerium.service
+-      '';
 +
-+with lib;
++    # postRun hooks on cert renew can't be used to restart Nginx since renewal
++    # runs as the unprivileged acme user. sslTargets are added to wantedBy + before
++    # which allows the acme-finished-$cert.target to signify the successful updating
++    # of certs end-to-end.
++    systemd.services.pomerium-config-reload = mkIf (cfg.useACMEHost != null) {
++      # TODO(lukegb): figure out how to make config reloading work with credentials.
 +
-+let
-+  format = pkgs.formats.yaml {};
-+in
-+{
-+  options.services.pomerium = {
-+    enable = mkEnableOption "the Pomerium authenticating reverse proxy";
++      wantedBy = [ "acme-finished-${cfg.useACMEHost}.target" "multi-user.target" ];
++      # Before the finished targets, after the renew services.
++      before = [ "acme-finished-${cfg.useACMEHost}.target" ];
++      after = [ "acme-${cfg.useACMEHost}.service" ];
++      # Block reloading if not all certs exist yet.
++      unitConfig.ConditionPathExists = [ "${certs.${cfg.useACMEHost}.directory}/fullchain.pem" ];
++      serviceConfig = {
++        Type = "oneshot";
++        TimeoutSec = 60;
++        ExecCondition = "/run/current-system/systemd/bin/systemctl -q is-active pomerium.service";
++        ExecStart = "/run/current-system/systemd/bin/systemctl restart pomerium.service";
++      };
+     };
+   });
+ }
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 65c7d84ee644..6cef215b1335 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -318,6 +318,7 @@ in
+   plikd = handleTest ./plikd.nix {};
+   plotinus = handleTest ./plotinus.nix {};
+   podman = handleTestOn ["x86_64-linux"] ./podman.nix {};
++  pomerium = handleTestOn ["x86_64-linux"] ./pomerium.nix {};
+   postfix = handleTest ./postfix.nix {};
+   postfix-raise-smtpd-tls-security-level = handleTest ./postfix-raise-smtpd-tls-security-level.nix {};
+   postgis = handleTest ./postgis.nix {};
+diff --git a/nixos/tests/pomerium.nix b/nixos/tests/pomerium.nix
+new file mode 100644
+index 000000000000..933614bb7d8a
+--- /dev/null
++++ b/nixos/tests/pomerium.nix
+@@ -0,0 +1,102 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "pomerium";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ lukegb ];
++  };
 +
-+    configFile = mkOption {
-+      type = with types; nullOr path;
-+      default = null;
-+      description = "Path to Pomerium config YAML. If set, overrides services.pomerium.settings.";
++  nodes = let base = myIP: { pkgs, lib, ... }: {
++    virtualisation.vlans = [ 1 ];
++    networking = {
++      dhcpcd.enable = false;
++      firewall.allowedTCPPorts = [ 80 443 ];
++      hosts = {
++        "192.168.1.1" = [ "pomerium" "pom-auth" ];
++        "192.168.1.2" = [ "backend" "dummy-oidc" ];
++      };
++      interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
++        { address = myIP; prefixLength = 24; }
++      ];
 +    };
++  }; in {
++    pomerium = { pkgs, lib, ... }: {
++      imports = [ (base "192.168.1.1") ];
++      services.pomerium = {
++        enable = true;
++        settings = {
++          address = ":80";
++          insecure_server = true;
++          authenticate_service_url = "http://pom-auth";
 +
-+    useACMEHost = mkOption {
-+      type = with types; nullOr str;
-+      default = null;
-+      description = ''
-+        If set, use a NixOS-generated ACME certificate with the specified name.
++          idp_provider = "oidc";
++          idp_scopes = [ "oidc" ];
++          idp_client_id = "dummy";
++          idp_provider_url = "http://dummy-oidc";
 +
-+        Note that this will require you to use a non-HTTP-based challenge, or
-+        disable Pomerium's in-built HTTP redirect server by setting
-+        http_redirect_addr to null and use a different HTTP server for serving
-+        the challenge response.
-+
-+        If you're using an HTTP-based challenge, you should use the
-+        Pomerium-native autocert option instead.
-+      '';
++          policy = [{
++            from = "https://my.website";
++            to = "http://192.168.1.2";
++            allow_public_unauthenticated_access = true;
++            preserve_host_header = true;
++          } {
++            from = "https://login.required";
++            to = "http://192.168.1.2";
++            allowed_domains = [ "my.domain" ];
++            preserve_host_header = true;
++          }];
++        };
++        secretsFile = pkgs.writeText "pomerium-secrets" ''
++          # 12345678901234567890123456789012 in base64
++          COOKIE_SECRET=MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI=
++          IDP_CLIENT_SECRET=dummy
++        '';
++      };
 +    };
-+
-+    settings = mkOption {
-+      description = ''
-+        The contents of Pomerium's config.yaml, in Nix expressions.
-+
-+        Specifying configFile will override this in its entirety.
-+
-+        See <link xlink:href="https://pomerium.io/reference/">the Pomerium
-+        configuration reference</link> for more information about what to put
-+        here.
-+      '';
-+      default = {};
-+      type = format.type;
-+    };
-+
-+    secretsFile = mkOption {
-+      type = with types; nullOr path;
-+      default = null;
-+      description = ''
-+        Path to file containing secrets for Pomerium, in systemd
-+        EnvironmentFile format. See the systemd.exec(5) man page.
-+      '';
++    backend = { pkgs, lib, ... }: {
++      imports = [ (base "192.168.1.2") ];
++      services.nginx.enable = true;
++      services.nginx.virtualHosts."my.website" = {
++        root = pkgs.runCommand "testdir" {} ''
++          mkdir "$out"
++          echo hello world > "$out/index.html"
++        '';
++      };
++      services.nginx.virtualHosts."dummy-oidc" = {
++        root = pkgs.runCommand "testdir" {} ''
++          mkdir -p "$out/.well-known"
++          cat <<EOF >"$out/.well-known/openid-configuration"
++            {
++              "issuer": "http://dummy-oidc",
++              "authorization_endpoint": "http://dummy-oidc/auth.txt",
++              "token_endpoint": "http://dummy-oidc/token",
++              "jwks_uri": "http://dummy-oidc/jwks.json",
++              "userinfo_endpoint": "http://dummy-oidc/userinfo",
++              "id_token_signing_alg_values_supported": ["RS256"]
++            }
++          EOF
++          echo hello I am login page >"$out/auth.txt"
++        '';
++      };
 +    };
 +  };
 +
-+  config = let
-+    cfg = config.services.pomerium;
-+    cfgFile = if cfg.configFile != null then cfg.configFile else (format.generate "pomerium.yaml" cfg.settings);
-+  in mkIf cfg.enable ({
-+    systemd.services.pomerium = {
-+      description = "Pomerium authenticating reverse proxy";
-+      wants = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
-+      after = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
-+      wantedBy = [ "multi-user.target" ];
-+      environment = optionalAttrs (cfg.useACMEHost != null) {
-+        CERTIFICATE_FILE = "fullchain.pem";
-+        CERTIFICATE_KEY_FILE = "key.pem";
-+      };
-+      startLimitIntervalSec = 60;
++  testScript = { ... }: ''
++    backend.wait_for_unit("nginx")
++    backend.wait_for_open_port(80)
 +
-+      serviceConfig = {
-+        DynamicUser = true;
-+        StateDirectory = [ "pomerium" ];
-+        ExecStart = "${pkgs.pomerium}/bin/pomerium -config ${cfgFile}";
++    pomerium.wait_for_unit("pomerium")
++    pomerium.wait_for_open_port(80)
 +
-+        PrivateUsers = false;  # breaks CAP_NET_BIND_SERVICE
-+        MemoryDenyWriteExecute = false;  # breaks LuaJIT
++    with subtest("no authentication required"):
++        pomerium.succeed(
++            "curl --resolve my.website:80:127.0.0.1 http://my.website | grep -q 'hello world'"
++        )
 +
-+        NoNewPrivileges = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        DevicePolicy = "closed";
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        ProtectControlGroups = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelLogs = true;
-+        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        LockPersonality = true;
-+        SystemCallArchitectures = "native";
-+
-+        EnvironmentFile = cfg.secretsFile;
-+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+
-+        WorkingDirectory = mkIf (cfg.useACMEHost != null) "$CREDENTIALS_DIRECTORY";
-+        LoadCredential = optionals (cfg.useACMEHost != null) [
-+          "fullchain.pem:/var/lib/acme/${cfg.useACMEHost}/fullchain.pem"
-+          "key.pem:/var/lib/acme/${cfg.useACMEHost}/key.pem"
-+        ];
-+      };
-+    };
-+    security.acme.certs = mkIf (cfg.useACMEHost != null) {
-+      ${cfg.useACMEHost}.postRun = mkAfter ''
-+        /run/current-system/systemd/bin/systemctl -q is-active pomerium.service && /run/current-system/systemd/bin/systemctl restart pomerium.service
-+      '';
-+    };
-+  });
-+}
++    with subtest("login required"):
++        pomerium.succeed(
++            "curl -I --resolve login.required:80:127.0.0.1 http://login.required | grep -q pom-auth"
++        )
++        pomerium.succeed(
++            "curl -L --resolve login.required:80:127.0.0.1 http://login.required | grep -q 'hello I am login page'"
++        )
++  '';
++})
