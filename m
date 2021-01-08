@@ -1,12 +1,12 @@
 From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/68] Octave modules
-Date: Fri, 08 Jan 2021 05:32:42 +0000
-Message-ID: <108562.rc553750450@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 05:33:53 +0000
+Message-ID: <108562.rc553750766@nixpkgs.nixlore.dev>
 In-Reply-To: <108562.rc553388400@nixpkgs.nixlore.dev>
 References: <108562@nixpkgs.nixlore.dev> <108562.rc553388400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r553750450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r553750766
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +}).overrideAttrs (oldAttrs: rec {
 
-I needed the override because `symbolic` depends on being able to call `python3` from the environment (defined in `private/defaultpython.m`). Right now, I am using `substituteInPlace` to replace that reference. To do that:
-1. I need to unpack the tarball (`dontUnpack = false`)
-2. Perform the substitution (`buildPhase`)
-3. Rebuild the tarball (`installPhase`)
+Something that I thought of while I was working on the octave's arduino package was that `propagatedBuildInputs` doesn't actually get used in any meaningful way. See [here](https://github.com/NixOS/nixpkgs/pull/108562#issuecomment-756554745) for a further discussion of the solution I would *like* to use.
+
+If I can get `wrap.sh` to work correctly and add `propagatedBuildInputs` to the `PATH`, then I can completely remove the override. Because, if I have `propagatedBuildInputs = [ pythonEnv ];`, then the python interpreter for that environment will be added to `PATH`, and that interpreter has all the correct wrapping needed to find its declared libraries. This removes the need for me to mess around with the tarball at all.
