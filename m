@@ -1,61 +1,82 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ser2net: 4.2.1 -> 4.3.0
-Date: Fri, 08 Jan 2021 20:01:52 +0000
-Message-ID: <108808.patch.2faf844d8386@nixpkgs.nixlore.dev>
-In-Reply-To: <108808@nixpkgs.nixlore.dev>
-References: <108808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] home-assistant: 2020.12.2 -> 2021.1.0 (+entourage)
+Date: Fri, 08 Jan 2021 20:06:39 +0000
+Message-ID: <108602.c756967897@nixpkgs.nixlore.dev>
+In-Reply-To: <108602@nixpkgs.nixlore.dev>
+References: <108602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808/commits/2faf844d8386e837b2bb41fd83368b45fdd8d26f
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108602#issuecomment-756967897
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump, organize inputs and add passthru.updateScript.
----
- pkgs/servers/ser2net/default.nix | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 108602` [1](https://github.com/Mic92/nixpkgs-review
+)
 
-diff --git a/pkgs/servers/ser2net/default.nix b/pkgs/servers/ser2net/default.nix
-index 466f07052b8c..bbb40844ae51 100644
---- a/pkgs/servers/ser2net/default.nix
-+++ b/pkgs/servers/ser2net/default.nix
-@@ -1,17 +1,33 @@
--{ stdenv, lib, fetchFromGitHub, gensio, libyaml, autoreconfHook, pkgconfig }:
-+{ autoreconfHook
-+, fetchFromGitHub
-+, gensio
-+, lib
-+, libyaml
-+, nix-update-script
-+, pkg-config
-+, stdenv
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "ser2net";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cminyard";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "01w82nrgffsfz2c80p4cyppg3bz56d90jm6i6356j0nva3784haw";
-+    sha256 = "13zhds3zav03f1snc4bb1j07i2x606bmnqm17yx37frib2hjs4nx";
-   };
- 
--  buildInputs = [ pkgconfig autoreconfHook gensio libyaml ];
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-+  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+
-+  buildInputs = [ gensio libyaml ];
- 
-   meta = with lib; {
-     description = "Serial to network connection server";
+  3 package marked as broken and skipped:
+- python39Packages.httpcore
+  - python39Packages.pyarlo
+  - python39Packages.uvicorn
+
+  1 package failed to build:
+- google-music-scripts
+
+  81 package built:
+- appdaemon
+  - datasette (python38Packages.datasette)
+  - elasticsearch-curator
+  - esphome
+  - home-assistant
+  - mirage-im
+  - mitmproxy (python38Packages.mitmproxy)
+  - pantalaimon
+  - python37Packages.PyRMVtransport
+  - python37Packages.async-upnp-client
+  - python37Packages.bellows
+  - python37Packages.datasette
+  - python37Packages.entrance
+  - python37Packages.entrance-with-router-features
+  - python37Packages.google-music
+  - python37Packages.h11
+  - python37Packages.httpcore
+  - python37Packages.httpx
+  - python37Packages.matrix-nio
+  - python37Packages.mitmproxy
+  - python37Packages.nestedtext
+  - python37Packages.openwebifpy
+  - python37Packages.pyarlo
+  - python37Packages.pyhs100
+  - python37Packages.sanic
+  - python37Packages.sanic-auth
+  - python37Packages.uvicorn
+  - python37Packages.voluptuous
+  - python37Packages.voluptuous-serialize
+  - python37Packages.wsproto
+  - python37Packages.zha-quirks
+  - python37Packages.zigpy
+  - python38Packages.zigpy-cc
+  - python38Packages.zigpy-deconz
+  - python38Packages.zigpy-xbee
+  - python38Packages.zigpy-zigate
+  - python38Packages.zigpy-znp
+  - python39Packages.async-upnp-client
+  - python39Packages.bellows
+  - python39Packages.h11
+  - python39Packages.matrix-nio
+  - python39Packages.mitmproxy
+  - python39Packages.nestedtext
+  - python39Packages.openwebifpy
+  - python39Packages.pyhs100
+  - python39Packages.voluptuous
+  - python39Packages.voluptuous-serialize
+  - python39Packages.wsproto
+  - python39Packages.zha-quirks
+  - python39Packages.zigpy
+  - python39Packages.zigpy-cc
+  - python39Packages.zigpy-deconz
+  - python39Packages.zigpy-xbee
+  - python39Packages.zigpy-zigate
+  - python39Packages.zigpy-znp
+  - weechatScripts.weechat-matrix
