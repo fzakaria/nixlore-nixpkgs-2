@@ -1,28 +1,28 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
-Date: Fri, 08 Jan 2021 14:37:11 +0000
-Message-ID: <106008.rc553979434@nixpkgs.nixlore.dev>
-In-Reply-To: <106008.rc537966794@nixpkgs.nixlore.dev>
-References: <106008@nixpkgs.nixlore.dev> <106008.rc537966794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: refactor
+Date: Fri, 08 Jan 2021 14:58:42 +0000
+Message-ID: <105877.rc553992448@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc553783402@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc553783402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#discussion_r553979434
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r553992448
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -5,57 +5,77 @@
 > [...]
-> +        StateDirectory = "navidrome";
-> +        RuntimeDirectory = "navidrome";
-> +        RootDirectory = "/run/navidrome";
-> +        ReadWritePaths = "";
-> +        BindReadOnlyPaths = [
-> +          builtins.storeDir
-> +        ] ++ lib.optional (cfg.settings ? MusicFolder) cfg.settings.MusicFolder;
-> +        CapabilityBoundingSet = "";
+> +  versionAtLeast = v: (version == "dev") || (stdenv.lib.versionAtLeast coq-version v);
+> +  ideFlags = optionalString (buildIde && !versionAtLeast "8.10")
+>      "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt";
+>    csdpPatch = if csdp != null then ''
+>      substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
+>      substituteInPlace plugins/micromega/coq_micromega.ml --replace "System.is_in_system_path \"csdp\"" "true"
+>    '' else "";
+> +  ocamlPackages = if !isNull (args.customOcamlPackages or null)
 
-Upstream does indeed not have this yet.
-And the mentioned PR which adds it (https://github.com/deluan/navidrome/pull/677) has not been merged yet.
+No, since it is `args.customOcamlPackages` it is not set if it is not passed, only `customOcamlPackages` is always set.
+Now I use `customOcamlPackages` instead of directly `ocamlPackages` I can simplify this code anyway and remove both `args` and `or null`, thanks for attracting my attention to this piece of code.
