@@ -1,15 +1,15 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall-json: fix to work with newer tasty
-Date: Fri, 08 Jan 2021 15:09:23 +0000
-Message-ID: <108765.c756805084@nixpkgs.nixlore.dev>
-In-Reply-To: <108765@nixpkgs.nixlore.dev>
-References: <108765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mtPaint:_3.49.12_=E2=86=92_3.50.01?=
+Date: Fri, 08 Jan 2021 15:19:00 +0000
+Message-ID: <108729.merged.1610119140@nixpkgs.nixlore.dev>
+In-Reply-To: <108729@nixpkgs.nixlore.dev>
+References: <108729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765#issuecomment-756805084
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done @cdepillabout thanks for the tip about just using `dontCheck` here. Is this generally recommended for cases like this? I was a bit torn between just disabling tests and keeping the change small.
+Merged into master as e90b05bfd83af2bf7f5f35fce308533651e3cf60.
