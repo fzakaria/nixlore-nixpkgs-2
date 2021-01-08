@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.dulwich: 0.20.14 -> 0.20.15
-Date: Thu, 07 Jan 2021 23:30:49 +0000
-Message-ID: <107452.r563903683@nixpkgs.nixlore.dev>
-In-Reply-To: <107452@nixpkgs.nixlore.dev>
-References: <107452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
+Date: Fri, 08 Jan 2021 02:25:08 +0000
+Message-ID: <107440.c756505484@nixpkgs.nixlore.dev>
+In-Reply-To: <107440@nixpkgs.nixlore.dev>
+References: <107440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107452#pullrequestreview-563903683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#issuecomment-756505484
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@ankhers I think this is ready to merge. Have a look when you have some time.
