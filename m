@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.awkward: 1.0.1 -> 1.0.2
-Date: Fri, 08 Jan 2021 21:33:38 +0000
-Message-ID: <108771.c757008446@nixpkgs.nixlore.dev>
-In-Reply-To: <108771@nixpkgs.nixlore.dev>
-References: <108771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.PyGithub: 1.51 -> 1.54.1
+Date: Fri, 08 Jan 2021 21:34:08 +0000
+Message-ID: <108792.c757008627@nixpkgs.nixlore.dev>
+In-Reply-To: <108792@nixpkgs.nixlore.dev>
+References: <108792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108771#issuecomment-757008446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108792#issuecomment-757008627
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,48 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108792` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build and are new build failure:
+14 packages built:
 
-- python39Packages.awkward: log https://termbin.com/ma7d3 <https://termbin.com/ma7d3>
+- cligh
+- mathlibtools (python38Packages.mathlibtools)
+- python37Packages.PyGithub
+- python37Packages.howdoi
+- python37Packages.keep
+- python37Packages.mathlibtools
+- python38Packages.PyGithub
+- python38Packages.howdoi
+- python38Packages.keep
+- python39Packages.PyGithub
+- python39Packages.howdoi
+- python39Packages.keep
+- python39Packages.mathlibtools
+- sourcehut.dispatchsrht
 
-2 packages built:
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
 
-- python37Packages.awkward
-- python38Packages.awkward
+python37Packages.keep:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+
+python38Packages.keep:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+
+python39Packages.keep:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
