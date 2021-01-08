@@ -1,22 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: use system png on aarch
-Date: Fri, 08 Jan 2021 08:33:31 +0000
-Message-ID: <108748.rc553806958@nixpkgs.nixlore.dev>
-In-Reply-To: <108748.rc553741056@nixpkgs.nixlore.dev>
-References: <108748@nixpkgs.nixlore.dev> <108748.rc553741056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
+Date: Fri, 08 Jan 2021 08:34:26 +0000
+Message-ID: <108750.rc553807360@nixpkgs.nixlore.dev>
+In-Reply-To: <108750.patch.b65937c8c492@nixpkgs.nixlore.dev>
+References: <108750@nixpkgs.nixlore.dev> <108750.patch.b65937c8c492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108748#discussion_r553806958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#discussion_r553807360
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -71,6 +74,7 @@ in stdenv.mkDerivation rec {
->      "-DCMAKE_INSTALL_INCLUDEDIR=include"
->      "-DCMAKE_INSTALL_BINDIR=bin"
->    ]
-> +    ++ optionals isAarch [ "-DVTK_USE_SYSTEM_PNG=ON" ]
+> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+> @@ -1,29 +1,22 @@
+>  { stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, pkgconfig, wxGTK30, glib, pcre, m4, bash,
+> -  xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin }:
+> +  xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin, libuchardet, spdlog, xercesc, fmt, openssl, libssh, samba, neon, libnfs, libarchive }:
 
-I think that would be better because Arch is not that well tested in PRs and it would avoid bit rott.
+```suggestion
+, xdg_utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin, libuchardet
+, spdlog, xercesc, fmt, openssl, libssh, samba, neon, libnfs, libarchive }:
+```
+
+Also please do not unput darwin directly.
