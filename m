@@ -1,59 +1,33 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] co-log, chronos: unmarkBroken
-Date: Fri, 08 Jan 2021 15:59:02 +0000
-Message-ID: <108780.patch.39476955ed9f@nixpkgs.nixlore.dev>
-In-Reply-To: <108780@nixpkgs.nixlore.dev>
-References: <108780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starboard-octant-plugin: 0.7.1 -> 0.8.0
+Date: Fri, 08 Jan 2021 16:04:30 +0000
+Message-ID: <108781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108780/commits/39476955ed9f25219fcd6a3c218ccaa6b730d0b2
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108781
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-co-log fails to compile due to its dependency on chronos, which fails to
-compile because the doctests fail with newer GHC versions. So we just
-disable the doctests and thus unbreak both.
+###### Motivation for this change
 
-https://github.com/andrewthad/chronos/issues/62
+Bump starboard-octant-plugin to `0.8.0`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix.yaml            | 2 --
- 2 files changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ce48c3578039..38ed6fcf3e61 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -928,6 +928,10 @@ self: super: {
-   # Work around overspecified constraint on github ==0.18.
-   github-backup = doJailbreak super.github-backup;
- 
-+  # https://github.com/andrewthad/chronos/issues/62
-+  # doctests are failing on newer GHC versions
-+  chronos = dontCheck super.chronos;
-+
-   # Test suite depends on cabal-install
-   doctest = dontCheck super.doctest;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index e95cbec143f4..e0ddb5f03db9 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3950,7 +3950,6 @@ broken-packages:
-   - ChristmasTree
-   - chromatin
-   - chronograph
--  - chronos
-   - chronos-bench
-   - chu2
-   - chunks
-@@ -4061,7 +4060,6 @@ broken-packages:
-   - cmt
-   - cmv
-   - cnc-spec-compiler
--  - co-log
-   - co-log-polysemy
-   - co-log-polysemy-formatting
-   - co-log-sys
+GitHub: https://github.com/NixOS/nixpkgs/pull/108781
+base-commit: 71e0289f370bfaee1310133019622b9f020617e5
