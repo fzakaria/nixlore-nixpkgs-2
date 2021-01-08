@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 2019-05-29 -> 2020-08-29
-Date: Fri, 08 Jan 2021 12:00:43 +0000
-Message-ID: <96935.c756719515@nixpkgs.nixlore.dev>
-In-Reply-To: <96935@nixpkgs.nixlore.dev>
-References: <96935@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: postgresql-10.13: 2 advisories [8.8]
+Date: Fri, 08 Jan 2021 16:00:04 +0000
+Message-ID: <96811.c756834630@nixpkgs.nixlore.dev>
+In-Reply-To: <96811@nixpkgs.nixlore.dev>
+References: <96811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96935#issuecomment-756719515
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96811#issuecomment-756834630
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ioquake3
+Fixed in 10.14, 10.15 is on 20.09 and master.
