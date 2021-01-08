@@ -1,33 +1,32 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sentencepiece: move gperftools from nativeBuildInputs to buildInputs
-Date: Fri, 08 Jan 2021 10:06:07 +0000
-Message-ID: <108756.patch.d2e4f3c6d9ac@nixpkgs.nixlore.dev>
-In-Reply-To: <108756@nixpkgs.nixlore.dev>
-References: <108756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.33.0 -> 1.35.0
+Date: Fri, 08 Jan 2021 10:13:40 +0000
+Message-ID: <108757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108756/commits/d2e4f3c6d9ac2337c0b0f06847ee089d8930b457
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108757
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sentencepiece/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Bump golangci-lint's version.
 
-diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
-index 03b7da63fa78..7aeb77a1ece8 100644
---- a/pkgs/development/libraries/sentencepiece/default.nix
-+++ b/pkgs/development/libraries/sentencepiece/default.nix
-@@ -18,7 +18,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-xpVihdSpjO/mJWM5nzVg9CND3oAEdfCwXQW0jqLVDBA=";
-   };
- 
--  nativeBuildInputs = [ cmake ] ++ lib.optional withGPerfTools gperftools;
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = lib.optionals withGPerfTools [ gperftools ];
- 
-   outputs = [ "bin" "dev" "out" ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108757
+base-commit: 0946f962f4f5c1d409a7822487bb9761a10d3517
