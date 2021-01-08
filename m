@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab-runner: make check for docker-image option with machine too
-Date: Fri, 08 Jan 2021 11:01:56 +0000
-Message-ID: <108762.rc553879544@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jan 2021 11:03:03 +0000
+Message-ID: <108762.rc553880066@nixpkgs.nixlore.dev>
 In-Reply-To: <108762.rc553878761@nixpkgs.nixlore.dev>
 References: <108762@nixpkgs.nixlore.dev> <108762.rc553878761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108762#discussion_r553879544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108762#discussion_r553880066
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              [ "--docker-image ${service.dockerImage}" ]
 > +            )
 
-Hmm, that is a good point. I actually do not know, since I am not (currently) using them.
-
-I was surprised by the runtime error (PANIC: …), so I wanted to add the assert for docker+machine at least.
+How is `gitlab-runner register` reacting to extraneous args? Maybe the `--docker-*` options do not need to be under the check?
