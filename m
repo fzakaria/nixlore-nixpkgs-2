@@ -1,41 +1,35 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.bracket-pair-colorizer-2: init at 0.2.0
-Date: Fri, 08 Jan 2021 09:55:39 +0000
-Message-ID: <108755.patch.2839e588d8ee@nixpkgs.nixlore.dev>
-In-Reply-To: <108755@nixpkgs.nixlore.dev>
-References: <108755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sentencepiece: 0.1.94 -> 0.1.95
+Date: Fri, 08 Jan 2021 10:06:05 +0000
+Message-ID: <108756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108755/commits/2839e588d8ee4d02f914405cd412166023368e22
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108756
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 4c6446436585..58206a9f9169 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -75,6 +75,18 @@ let
-         };
-       };
- 
-+      coenraads.bracket-pair-colorizer-2 = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "bracket-pair-colorizer-2";
-+          publisher = "CoenraadS";
-+          version = "0.2.0";
-+          sha256 = "0nppgfbmw0d089rka9cqs3sbd5260dhhiipmjfga3nar9vp87slh";
-+        };
-+        meta = with stdenv.lib; {
-+          license = licenses.mit;
-+        };
-+      };
-+
-       dhall.dhall-lang = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "dhall-lang";
+Changelog:
+
+https://github.com/google/sentencepiece/releases/tag/v0.1.95
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108756
+base-commit: 70d194c818fea9bc77d50f13f431f45cbcda7602
