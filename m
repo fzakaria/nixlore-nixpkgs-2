@@ -1,53 +1,63 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.criticality-score: init at 1.0.7
-Date: Fri, 08 Jan 2021 17:12:14 +0000
-Message-ID: <108794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.criticality_score: init at 1.0.7
+Date: Fri, 08 Jan 2021 17:12:15 +0000
+Message-ID: <108794.patch.26573de80c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <108794@nixpkgs.nixlore.dev>
+References: <108794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108794/commits/26573de80c5b0c4c53b9acb7fd309ebf32759276
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compute the [criticality score](https://github.com/ossf/criticality_score) of https://github.com/NixOS/nixpkgs.
-
-Result:
-```
-criticality_score --repo github.com/NixOS/nixpkgs
-name: nixpkgs
-url: https://github.com/NixOS/nixpkgs
-language: Nix
-created_since: 217
-updated_since: 0
-contributor_count: 4790
-org_count: 9
-commit_frequency: 703.1
-recent_releases_count: 6
-updated_issues_count: 13120
-closed_issues_count: 9727
-comment_frequency: 2.0
-dependents_count: 33204
-criticality_score: 0.96204
-```
-Seems like nixpkgs is pretty important.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 108794"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108794
-base-commit: 65211f5afcc3637c55423b327157a5eae05dff67
+ .../criticality-score/default.nix             | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/criticality-score/default.nix
+
+diff --git a/pkgs/development/python-modules/criticality-score/default.nix b/pkgs/development/python-modules/criticality-score/default.nix
+new file mode 100644
+index 000000000000..6b3348472a42
+--- /dev/null
++++ b/pkgs/development/python-modules/criticality-score/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, PyGithub, python-gitlab }:
++
++buildPythonPackage rec {
++  pname = "criticality_score";
++  version = "1.0.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0i811a27i87z3j1rw0dwrnw8v0ckbd918ms6shjawhs4cnb1c6x8";
++  };
++
++  propagatedBuildInputs = [ PyGithub python-gitlab ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "criticality_score" ];
++
++  meta = with lib; {
++    description = "Python tool for computing the Open Source Project Criticality Score.";
++    homepage = "https://github.com/ossf/criticality_score";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ wamserma ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5ae237047c96..fb04fe33df10 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1426,6 +1426,8 @@ in {
+ 
+   credstash = callPackage ../development/python-modules/credstash { };
+ 
++  criticality-score = callPackage ../development/python-modules/criticality-score { };
++
+   croniter = callPackage ../development/python-modules/croniter { };
+ 
+   cryptacular = callPackage ../development/python-modules/cryptacular { };
