@@ -1,15 +1,29 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.telescope-fzy-native-nvim: init at 2021-01-02
-Date: Fri, 08 Jan 2021 15:08:55 +0000
-Message-ID: <108264.c756804792@nixpkgs.nixlore.dev>
-In-Reply-To: <108264@nixpkgs.nixlore.dev>
-References: <108264@nixpkgs.nixlore.dev>
+Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
+Date: Fri, 08 Jan 2021 16:23:56 +0000
+Message-ID: <108228.c756850831@nixpkgs.nixlore.dev>
+In-Reply-To: <108228@nixpkgs.nixlore.dev>
+References: <108228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108264#issuecomment-756804792
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-756850831
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for reviewing. Is it ready to be merged as is it?
+Problem with `libcap` version `2.44`.
+
+**Step to reproduce**
+Add to configuration:
+```
+    security.wrappers.cat = {
+      source = "${pkgs.coreutils}/bin/cat";
+      capabilities = "cap_dac_override=ep";
+    };
+```
+and running from user:
+```
+cat /proc/slabinfo
+```
+In version 20.09 correct work, in master - bad work - `Permission denied`.
