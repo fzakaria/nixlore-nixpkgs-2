@@ -1,15 +1,23 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envoy: init at 1.16.2
-Date: Fri, 08 Jan 2021 03:38:52 +0000
-Message-ID: <108741.c756526773@nixpkgs.nixlore.dev>
-In-Reply-To: <108741@nixpkgs.nixlore.dev>
-References: <108741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: make /etc/netgroup by default
+Date: Fri, 08 Jan 2021 03:43:28 +0000
+Message-ID: <108726.rc553724751@nixpkgs.nixlore.dev>
+In-Reply-To: <108726.rc553654567@nixpkgs.nixlore.dev>
+References: <108726@nixpkgs.nixlore.dev> <108726.rc553654567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741#issuecomment-756526773
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108726#discussion_r553724751
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build envoy
+> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+> @@ -193,6 +193,10 @@ in
+>            cat ${escapeShellArgs cfg.hostFiles} > $out
+>          '';
+>  
+> +        # /etc/netgroup: Network-wide groups.
+> +        netgroup.text = ''
+
+It makes sense, I will do so. Thank you for reviewing!
