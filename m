@@ -1,26 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "manojkarthick" <manojkarthick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplacebo: use upstreamed patch
-Date: Fri, 08 Jan 2021 08:29:10 +0000
-Message-ID: <108730.rc553805165@nixpkgs.nixlore.dev>
-In-Reply-To: <108730.patch.95b754cf4228@nixpkgs.nixlore.dev>
-References: <108730@nixpkgs.nixlore.dev> <108730.patch.95b754cf4228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] expenses: init at 0.2.1
+Date: Fri, 08 Jan 2021 08:29:43 +0000
+Message-ID: <108753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108730#discussion_r553805165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108753
+X-GitHub-Login: manojkarthick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
-> @@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
->    version = "2.72.2";
->  
->    patches = [
-> -    ./glsl-import.patch
-> +    (fetchpatch {
-> +      # Upstream MR: https://code.videolan.org/videolan/libplacebo/-/merge_requests/131
+###### Motivation for this change
 
-```suggestion
-      # support glslang>=11.0.0; Upstream MR: https://code.videolan.org/videolan/libplacebo/-/merge_requests/131
-```
+An interactive command line expense logger
+GitHub: https://github.com/manojkarthick/expenses
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108753
+base-commit: 163cda6c0b9098b56b8fd43c4fab35932ba7192c
