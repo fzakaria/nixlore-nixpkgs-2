@@ -1,15 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
-Date: Fri, 08 Jan 2021 09:11:01 +0000
-Message-ID: <107652.c756641527@nixpkgs.nixlore.dev>
-In-Reply-To: <107652@nixpkgs.nixlore.dev>
-References: <107652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
+Date: Fri, 08 Jan 2021 10:13:57 +0000
+Message-ID: <108041.r564146428@nixpkgs.nixlore.dev>
+In-Reply-To: <108041@nixpkgs.nixlore.dev>
+References: <108041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-756641527
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#pullrequestreview-564146428
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `platforms = platforms.linux`.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
