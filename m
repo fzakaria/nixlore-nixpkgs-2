@@ -1,31 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/acme: Suggest directory used security.acme.certs.<name>.webroot
-Date: Fri, 08 Jan 2021 23:34:54 +0000
-Message-ID: <108819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/acme: Suggest directory used security.acme.certs.<name>.webroot
+Date: Fri, 08 Jan 2021 23:34:55 +0000
+Message-ID: <108819.patch.a7e31c64d9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <108819@nixpkgs.nixlore.dev>
+References: <108819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108819/commits/a7e31c64d9a5aa4583c838589b10513522b996e2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108819
-base-commit: 9ff1aa8d2ce70fa2c4417eab055d182623f98429
+ nixos/modules/security/acme.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 8e646ae1567e..9de590d9c71c 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -317,7 +317,7 @@ let
+       webroot = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        example = "/var/lib/acme/acme-challenges";
++        example = "/var/lib/acme/acme-challenge";
+         description = ''
+           Where the webroot of the HTTP vhost is located.
+           <filename>.well-known/acme-challenge/</filename> directory
+@@ -550,12 +550,12 @@ in {
+         example = literalExample ''
+           {
+             "example.com" = {
+-              webroot = "/var/www/challenges/";
++              webroot = "/var/lib/acme/acme-challenge/";
+               email = "foo@example.com";
+               extraDomainNames = [ "www.example.com" "foo.example.com" ];
+             };
+             "bar.example.com" = {
+-              webroot = "/var/www/challenges/";
++              webroot = "/var/lib/acme/acme-challenge/";
+               email = "bar@example.com";
+             };
+           }
