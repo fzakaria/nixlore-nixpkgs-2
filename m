@@ -1,17 +1,27 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems (v2)
-Date: Fri, 08 Jan 2021 05:37:24 +0000
-Message-ID: <108504.r564013675@nixpkgs.nixlore.dev>
-In-Reply-To: <108504@nixpkgs.nixlore.dev>
-References: <108504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/getty: add services.getty.loginOptions
+Date: Fri, 08 Jan 2021 05:42:24 +0000
+Message-ID: <108497.rc553752878@nixpkgs.nixlore.dev>
+In-Reply-To: <108497.patch.b49bbb133d57@nixpkgs.nixlore.dev>
+References: <108497@nixpkgs.nixlore.dev> <108497.patch.b49bbb133d57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108504#pullrequestreview-564013675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108497#discussion_r553752878
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+> @@ -3,9 +3,19 @@
+> [...]
+> +    "--login-options" cfg.loginOptions
+> +  ];
+>  
+> -  autologinArg = optionalString (config.services.getty.autologinUser != null) "--autologin ${config.services.getty.autologinUser}";
+> -  gettyCmd = extraArgs: "@${pkgs.util-linux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login ${autologinArg} ${extraArgs}";
+> +  gettyCmd = extraArgs:
+> +    "@${pkgs.util-linux}/sbin/agetty agetty ${escapeShellArgs loginArgs} "
+> +      + extraArgs;
 
-Please also add this fix to the `flake.nix`: https://github.com/NixOS/nixpkgs/blob/ba410c2647f71089c23fddf86b5c9a47628e0b3a/flake.nix#L41
+A little curious why you opted for `+ extraArgs` instead of `${extraArgs}"` here.
