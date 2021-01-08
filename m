@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
-Date: Fri, 08 Jan 2021 12:42:25 +0000
-Message-ID: <108714.c756736297@nixpkgs.nixlore.dev>
-In-Reply-To: <108714@nixpkgs.nixlore.dev>
-References: <108714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: init at 0.1.7
+Date: Fri, 08 Jan 2021 12:42:32 +0000
+Message-ID: <108715.c756736343@nixpkgs.nixlore.dev>
+In-Reply-To: <108715@nixpkgs.nixlore.dev>
+References: <108715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#issuecomment-756736297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108715#issuecomment-756736343
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  1 package marked as broken and skipped:
+Result of `nixpkgs-review pr 108715` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- gnomeExtensions.unite-shell
+1 package built:
+
+- vscode-extensions.jnoortheen.nix-ide
