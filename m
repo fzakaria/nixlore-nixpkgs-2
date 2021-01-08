@@ -1,23 +1,79 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ajour: init at 0.6.3
-Date: Fri, 08 Jan 2021 01:13:46 +0000
-Message-ID: <108738.c756484343@nixpkgs.nixlore.dev>
-In-Reply-To: <108738@nixpkgs.nixlore.dev>
-References: <108738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Fri, 08 Jan 2021 01:15:39 +0000
+Message-ID: <108739.c756484898@nixpkgs.nixlore.dev>
+In-Reply-To: <108739@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108738#issuecomment-756484343
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-756484898
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: Gah. You've got draft PRs all over the place. 😝
+Some tests:
 
-Off-topic: You may already know this, but I guess it's a recent-ish addition that I only noticed this fall myself, and the peace-of-mind it brings is nice.
+From this config
+```nix
+{
+    location.provider = "geoclue2";
+    services.redshift = {
+      enable = true;
+      settings = {
+        general = {
+          temp-day = 5500;
+          temp-night = 3700;
+          gamma = 0.8;
+          fade = 1;
+        };
+      };
+      package = pkgs.unstable.gammastep;
+      executable = "/bin/gammastep-indicator";
+    };
+}
+```
+Result `redshift.conf` file:
+```
+[general]
+gamma=0.800000
+temp-day=5500
+temp-night=3700
+```
 
-There's an option hiding in a dropdown to the right of the Create pull request button--and then hidden away under the reviewers section of the PR info--for marking it as draft:
+Backwards compatibility:
 
-https://user-images.githubusercontent.com/2548365/103962294-41cfbe80-511c-11eb-810a-4fd0f23abc57.png
+```nix
+{
+    location = {
+      provider = "manual";
+      latitude = -23.3;
+      longitude = -46.6;
+    };
 
-https://user-images.githubusercontent.com/2548365/103962050-8f97f700-511b-11eb-8a6d-20dbd5e776be.png
+    redshift = {
+      enable = true;
+      temperature = {
+        day = 5500;
+        night = 3700;
+      };
+      brightness = {
+        day = 1;
+        night = 0.8;
+      };
+    };
+}
+```
+
+Result `redshift.conf` file:
+```
+[manual]
+lat=-23.300000
+lon=-46.600000
+
+[redshift]
+brightness-day=1
+brightness-night=0.800000
+temp-day=5500
+temp-night=3700
+```
