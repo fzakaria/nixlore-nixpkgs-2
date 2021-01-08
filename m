@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Staging 20.09
-Date: Fri, 08 Jan 2021 07:58:20 +0000
-Message-ID: <108659.merged.1610092700@nixpkgs.nixlore.dev>
-In-Reply-To: <108659@nixpkgs.nixlore.dev>
-References: <108659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oven-media-engine: 0.10.8 -> 0.10.9-hotfix
+Date: Fri, 08 Jan 2021 08:06:28 +0000
+Message-ID: <108653.c756612723@nixpkgs.nixlore.dev>
+In-Reply-To: <108653@nixpkgs.nixlore.dev>
+References: <108653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108659
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108653#issuecomment-756612723
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as c30ad096b2cd5f64d479a70e656b315ea5e96ae9.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- oven-media-engine
