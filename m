@@ -1,31 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hypersw" <hypersw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.PyChromecast: disable checks
-Date: Fri, 08 Jan 2021 08:41:22 +0000
-Message-ID: <108754.patch.a614fba930ca@nixpkgs.nixlore.dev>
-In-Reply-To: <108754@nixpkgs.nixlore.dev>
-References: <108754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
+Date: Fri, 08 Jan 2021 08:44:14 +0000
+Message-ID: <108750.rc553811552@nixpkgs.nixlore.dev>
+In-Reply-To: <108750.rc553807708@nixpkgs.nixlore.dev>
+References: <108750@nixpkgs.nixlore.dev> <108750.rc553807708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108754/commits/a614fba930caea7715d0e6eea4d52e215d4e20df
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#discussion_r553811552
+X-GitHub-Login: hypersw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pychromecast/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+> @@ -79,7 +68,7 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    meta = with stdenv.lib; {
+> -    description = "An orthodox file manager";
+> +    description = "Linux port of FAR Manager v2 (http://farmanager.com/)";
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 83a9c95bf634..fecf3f09ca7c 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -13,6 +13,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ requests zeroconf protobuf casttube ];
- 
-+  # no tests available
-+  doCheck = false;
-   pythonImportsCheck = [ "pychromecast" ];
- 
-   meta = with lib; {
+Homepage is the upstream project, which is a Linux port of the original Windows product. This link is to the original product which might be better recognized. Can we keep it?
