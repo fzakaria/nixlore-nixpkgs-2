@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envoy: init at 1.16.2
-Date: Fri, 08 Jan 2021 12:45:30 +0000
-Message-ID: <108741.c756737541@nixpkgs.nixlore.dev>
-In-Reply-To: <108741@nixpkgs.nixlore.dev>
-References: <108741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libqalculate: 3.14.0 -> 3.16.0
+Date: Fri, 08 Jan 2021 12:45:39 +0000
+Message-ID: <108717.c756737614@nixpkgs.nixlore.dev>
+In-Reply-To: <108717@nixpkgs.nixlore.dev>
+References: <108717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741#issuecomment-756737541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108717#issuecomment-756737614
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,52 +15,52 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108741` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-13 packages marked as broken and skipped:
+22 packages marked as broken and skipped:
 
-- bazel-watcher
-- python37Packages.baselines
-- python37Packages.graph_nets
-- python37Packages.mask-rcnn
-- python37Packages.optuna
-- python37Packages.rl-coach
-- python38Packages.baselines
-- python38Packages.graph_nets
-- python38Packages.mask-rcnn
-- python38Packages.optuna
-- python38Packages.rl-coach
-- python39Packages.baselines
-- python39Packages.graph_nets
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdeplasma-addons
+- libsForQt512.khotkeys
+- libsForQt512.kmenuedit
+- libsForQt512.krohnkite
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdeplasma-addons
+- libsForQt514.khotkeys
+- libsForQt514.kmenuedit
+- libsForQt514.krohnkite
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
 
-  29 packages failed to build and are new build failures:
+20 packages built:
 
-- bazel-remote: log https://termbin.com/kzun <https://termbin.com/kzun>
-- python37Packages.arviz: log was empty
-- python37Packages.edward: log was empty
-- python37Packages.pymc3: log was empty
-- python37Packages.tensorflow: log was empty
-- (python37Packages.tensorflow-build: log was empty
-- ,python37Packages.tensorflow-build_2: log was empty
-- ,python37Packages.tensorflowWithoutCuda: log was empty
-- ,python37Packages.tensorflow_2): log was empty
-- python37Packages.tensorflow-probability: log was empty
-- python37Packages.tflearn: log was empty
-- python38Packages.arviz: log was empty
-- python38Packages.edward: log was empty
-- python38Packages.pymc3: log was empty
-- python38Packages.tensorflow: log was empty
-- (python38Packages.tensorflow-build: log was empty
-- ,python38Packages.tensorflow-build_2: log was empty
-- ,python38Packages.tensorflowWithoutCuda: log was empty
-- ,python38Packages.tensorflow_2): log was empty
-- python38Packages.tensorflow-probability: log was empty
-- python38Packages.tflearn: log was empty
-- python39Packages.edward: log was empty
-- python39Packages.tensorflow: log was empty
-- (python39Packages.tensorflow-build: log was empty
-- ,python39Packages.tensorflow-build_2: log was empty
-- ,python39Packages.tensorflowWithoutCuda: log was empty
-- ,python39Packages.tensorflow_2): log was empty
-- python39Packages.tensorflow-probability: log was empty
-- python39Packages.tflearn: log was empty
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- libqalculate
+- plasma5.kde-cli-tools (libsForQt5.kde-cli-tools)
+- plasma5.kdeplasma-addons (libsForQt5.kdeplasma-addons)
+- plasma5.khotkeys (libsForQt5.khotkeys)
+- plasma5.kmenuedit (libsForQt5.kmenuedit)
+- libsForQt5.krohnkite (libsForQt515.krohnkite)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling)
+- plasma5.plasma-desktop (libsForQt5.plasma-desktop)
+- plasma5.plasma-workspace (libsForQt5.plasma-workspace)
+- plasma5.powerdevil (libsForQt5.powerdevil)
+- plasma5.systemsettings (libsForQt5.systemsettings)
+- plasma5.plasma-disks
+- qalculate-gtk
+- rofi-calc
+- wacomtablet
