@@ -1,31 +1,33 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] pythonPackages.python-engineio: Disable tests on darwin
-Date: Fri, 08 Jan 2021 18:02:42 +0000
-Message-ID: <108799.patch.075da3928b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] pythonPackages.nixpkgs: Disable tests
+Date: Fri, 08 Jan 2021 18:02:43 +0000
+Message-ID: <108799.patch.7923272cd537@nixpkgs.nixlore.dev>
 In-Reply-To: <108799@nixpkgs.nixlore.dev>
 References: <108799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108799/commits/075da3928b5eee0c672c60e9e5ba81d3a3c90766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108799/commits/7923272cd537c0cc6805d11e1732f93a27a3a73c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-engineio/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/nixpkgs/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
-index ecbdb73abc06..37d1e362ac11 100644
---- a/pkgs/development/python-modules/python-engineio/default.nix
-+++ b/pkgs/development/python-modules/python-engineio/default.nix
-@@ -36,6 +36,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+diff --git a/pkgs/development/python-modules/nixpkgs/default.nix b/pkgs/development/python-modules/nixpkgs/default.nix
+index 7df6d72c55c4..b43c5ab192cb 100644
+--- a/pkgs/development/python-modules/nixpkgs/default.nix
++++ b/pkgs/development/python-modules/nixpkgs/default.nix
+@@ -19,6 +19,10 @@ buildPythonPackage rec {
+   buildInputs = [ pbr ];
+   propagatedBuildInputs = [ pythonix ];
  
-+  doCheck = !stdenv.isDarwin;
++  # does not have any tests
++  doCheck = false;
++  pythonImportsCheck = [ "nixpkgs" ];
 +
-   preCheck = stdenv.lib.optionalString stdenv.isLinux ''
-     echo "nameserver 127.0.0.1" > resolv.conf
-     export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
+   meta = with stdenv.lib; {
+     description = "Allows to `from nixpkgs import` stuff in interactive Python sessions";
+     homepage = "https://github.com/t184256/nixpkgs-python-importer";
