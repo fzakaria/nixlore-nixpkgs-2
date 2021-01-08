@@ -1,45 +1,37 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "Florian Beeres" <yuuki@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhall-json: fix to work with newer tasty
-Date: Fri, 08 Jan 2021 11:20:40 +0000
-Message-ID: <108765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhall-json: skip tests to skip tasty 1.4 dependency
+Date: Fri, 08 Jan 2021 11:20:41 +0000
+Message-ID: <108765.patch.5ab7854fbdfc@nixpkgs.nixlore.dev>
+In-Reply-To: <108765@nixpkgs.nixlore.dev>
+References: <108765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765/commits/5ab7854fbdfc04a04d084de6828559e019a73329
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`dhall-json` does not compile on `haskell-updates` right now. It has a dependency on tasty-silver and this in turn only
-compiles if we supply a newer version of tasty. This PR therefore overrides `tasty-hunit` to use `tasty_1_4_0_2`.
-
-**Disclaimer:** I'm super new to the Haskell part of Nixpkgs so apologies if I missed something really obvious in retrospect ^_^
-
-Tested it with `nix-build -A dhall-json` on MacOS and NixOS and a quick `dhall-to-json --version` which is now at `1.7.4`
-
-~~Will run `nixpkgs-review` now.~~
-```
-2 packages updated:
-dhall-json dhall-lsp-server
-```
-no apparent problems
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+dhall-json has a dependency on tasty-silver and this in turn only
+compiles if we supply a newer version of tasty. We can get around this
+issue until stackage has caught up to tasty 1.4 by skipping tests
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108765
-base-commit: 3cb97685577782c49f91d85f7312da80dcd4df18
+ pkgs/development/haskell-modules/configuration-common.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ce48c3578039..399b9cb6d512 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -937,7 +937,10 @@ self: super: {
+ 
+   # Generate cli completions for dhall.
+   dhall = generateOptparseApplicativeCompletion "dhall" super.dhall;
+-  dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] super.dhall-json;
++  # For reasons that are not quire clear 'dhall-json' won't compile without 'tasty 1.4' due to its tests
++  # https://github.com/commercialhaskell/stackage/issues/5795
++  # This issue can be mitigated with 'dontCheck' which skips the tests and their compilation.
++  dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (dontCheck super.dhall-json);
+   dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" super.dhall-nix;
+ 
+   # https://github.com/haskell-hvr/netrc/pull/2#issuecomment-469526558
