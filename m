@@ -1,56 +1,41 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] nixpkgs: use symlinkJoin to share container runtime config for runtimes that support nvidia GPUs
-Date: Sat, 09 Jan 2021 15:05:13 +0000
-Message-ID: <108862.patch.ca2aa77d7bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] nixos/podman: use shared config drvs to populate podman module
+Date: Sat, 09 Jan 2021 15:05:14 +0000
+Message-ID: <108862.patch.a873cbc21818@nixpkgs.nixlore.dev>
 In-Reply-To: <108862@nixpkgs.nixlore.dev>
 References: <108862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/ca2aa77d7bd8695d3bd3b763d354b5c1ca5dcc36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/a873cbc218187f5b6e0f6c6a6111927f6c327f17
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/podman.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42b6c9d60268..d90cabd1f037 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15415,7 +15415,32 @@ in
+diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+index e1ccc8c34cec..98da5a096d91 100644
+--- a/nixos/modules/virtualisation/podman.nix
++++ b/nixos/modules/virtualisation/podman.nix
+@@ -2,7 +2,6 @@
+ let
+   cfg = config.virtualisation.podman;
+   toml = pkgs.formats.toml { };
+-  nvidia-docker = pkgs.nvidia-docker.override { containerRuntimePath = "${pkgs.runc}/bin/runc"; };
  
-   nv-codec-headers = callPackage ../development/libraries/nv-codec-headers { };
+   inherit (lib) mkOption types;
  
--  nvidia-docker = callPackage ../applications/virtualization/nvidia-docker { };
-+  mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
-+    symlinkJoin {
-+      name = "nvidia-containers-${name}";
-+      paths = [
-+        (callPackage ../applications/virtualization/libnvidia-container { })
-+        (callPackage ../applications/virtualization/nvidia-container-runtime {
-+          inherit containerRuntimePath configTemplate;
-+        })
-+        (callPackage ../applications/virtualization/nvidia-container-toolkit {
-+          inherit containerRuntimePath configTemplate;
-+        })
-+      ] ++ additionalPaths;
-+    };
-+
-+  nvidia-docker = mkNvidiaContainerPkg {
-+    name = "docker";
-+    containerRuntimePath = "${docker}/libexec/docker/runc";
-+    configTemplate = ../applications/virtualization/nvidia-docker/config.toml;
-+    additionalPaths = [ (callPackage ../applications/virtualization/nvidia-docker { }) ];
-+  };
-+
-+  nvidia-podman = mkNvidiaContainerPkg {
-+    name = "podman";
-+    containerRuntimePath = "${runc}/bin/runc";
-+    configTemplate = ../applications/virtualization/nvidia-podman/config.toml;
-+  };
- 
-   nvidia-texture-tools = callPackage ../development/libraries/nvidia-texture-tools { };
- 
+@@ -100,8 +99,8 @@ in
+         containersConf.extraConfig = lib.optionalString cfg.enableNvidia
+           (builtins.readFile (toml.generate "podman.nvidia.containers.conf" {
+             engine = {
+-              conmon_env_vars = [ "PATH=${lib.makeBinPath [ nvidia-docker ]}" ];
+-              runtimes.nvidia = [ "${nvidia-docker}/bin/nvidia-container-runtime" ];
++              conmon_env_vars = [ "PATH=${lib.makeBinPath [ pkgs.nvidia-podman ]}" ];
++              runtimes.nvidia = [ "${pkgs.nvidia-podman}/bin/nvidia-container-runtime" ];
+             };
+           }));
+       };
