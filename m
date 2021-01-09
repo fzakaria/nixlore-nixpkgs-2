@@ -1,32 +1,67 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spacenavd: init at 0.8
-Date: Sat, 09 Jan 2021 09:22:32 +0000
-Message-ID: <108838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spacenavd: init at 0.8
+Date: Sat, 09 Jan 2021 09:22:33 +0000
+Message-ID: <108838.patch.78b9bceed668@nixpkgs.nixlore.dev>
+In-Reply-To: <108838@nixpkgs.nixlore.dev>
+References: <108838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108838/commits/78b9bceed668275ff5e27c6a317d04cf23a0246b
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add support for space mice, to be used with 3D applications like Blender.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108838
-base-commit: 81b0104d8512c7a4dfda701aaa613e4db064752a
+ pkgs/misc/drivers/spacenavd/default.nix | 28 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/misc/drivers/spacenavd/default.nix
+
+diff --git a/pkgs/misc/drivers/spacenavd/default.nix b/pkgs/misc/drivers/spacenavd/default.nix
+new file mode 100644
+index 000000000000..76bc8269fd99
+--- /dev/null
++++ b/pkgs/misc/drivers/spacenavd/default.nix
+@@ -0,0 +1,28 @@
++{ fetchFromGitHub, stdenv, libX11, libXi }:
++
++with stdenv.lib;
++
++let
++  pname = "spacenavd";
++  version = "0.8";
++in
++
++stdenv.mkDerivation {
++  name = "${pname}-${version}";
++  src = fetchFromGitHub {
++    owner = "FreeSpacenav";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-jkkmHd5Vk6Pyd6otEgTXh4WwMqJ6fkts0enux0pl4P8=";
++  };
++
++  buildInputs = [ libX11 libXi ];
++
++  meta = {
++    description = "Free user-space driver for 6-dof space-mice. ";
++    maintainers = [ maintainers.leenaars ];
++    platforms = platforms.unix;
++    license = licenses.gpl3;
++    homepage = "http://spacenav.sourceforge.net/";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 620a4bbba432..820d6b36ba18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7568,6 +7568,8 @@ in
+ 
+   sozu = callPackage ../servers/sozu { };
+ 
++  spacenavd = callPackage ../misc/drivers/spacenavd { };
++
+   sparsehash = callPackage ../development/libraries/sparsehash { };
+ 
+   spectre-meltdown-checker = callPackage ../tools/security/spectre-meltdown-checker { };
