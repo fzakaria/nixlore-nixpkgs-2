@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: gnuplot-5.4.0: 1 advisory [9.8]
-Date: Fri, 08 Jan 2021 16:50:04 +0000
-Message-ID: <99774.closed.1610124604@nixpkgs.nixlore.dev>
-In-Reply-To: <99774@nixpkgs.nixlore.dev>
-References: <99774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
+Date: Sat, 09 Jan 2021 17:17:32 +0000
+Message-ID: <99559.c757337722@nixpkgs.nixlore.dev>
+In-Reply-To: <99559@nixpkgs.nixlore.dev>
+References: <99559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99774
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#issuecomment-757337722
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@aanderse It appears there are no concerns?
