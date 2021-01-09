@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
-Date: Fri, 08 Jan 2021 23:11:30 +0000
-Message-ID: <105010.c757042491@nixpkgs.nixlore.dev>
-In-Reply-To: <105010@nixpkgs.nixlore.dev>
-References: <105010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: rename to util-linux
+Date: Sat, 09 Jan 2021 00:29:01 +0000
+Message-ID: <104776.c757061264@nixpkgs.nixlore.dev>
+In-Reply-To: <104776@nixpkgs.nixlore.dev>
+References: <104776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-757042491
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104776#issuecomment-757061264
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mudrii this can be closed in light of https://github.com/NixOS/nixpkgs/pull/108814
+Hm. Wish this would have included aliases for the other utillinux variants e.g. utillinuxMinimal.
