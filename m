@@ -1,35 +1,41 @@
-From: "rubas" <rubas@users.noreply.github.com>
+From: "Dominic Rubas" <rubas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabai: 3.3.4 -> 3.3.6
-Date: Sat, 09 Jan 2021 14:47:24 +0000
-Message-ID: <108861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabai: 3.3.4 -> 3.3.6
+Date: Sat, 09 Jan 2021 14:47:25 +0000
+Message-ID: <108861.patch.dcb5ce6317c3@nixpkgs.nixlore.dev>
+In-Reply-To: <108861@nixpkgs.nixlore.dev>
+References: <108861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108861/commits/dcb5ce6317c3447141c0b0e3cfca9c3fab024259
 X-GitHub-Login: rubas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release, needed for MacOS 11.1.
+Update is needed for MacOS 11.1
 
-@cmacrae 
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/koekeishiya/yabai/blob/master/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108861
-base-commit: 9622a8981bc71964b6364bbf3115c65b2352875c
+ pkgs/os-specific/darwin/yabai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+index d4471da4781f..50967a0d4e25 100644
+--- a/pkgs/os-specific/darwin/yabai/default.nix
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yabai";
+-  version = "3.3.4";
++  version = "3.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "koekeishiya";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1pvyjdxgy7yxxz4x87f8an0dlxvxbnmv5kya8hkzw2na453ihvab";
++    sha256 = "0319k35c2rm0hsf0s5qdx4510g2n3nzg42cw1mhxcqrpi63604gg";
+   };
+ 
+   buildInputs = [ Carbon Cocoa ScriptingBridge xxd ];
