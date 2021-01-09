@@ -1,80 +1,32 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "aquarial" <aquarial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME fails with JWS verification error
-Date: Sat, 09 Jan 2021 19:04:34 +0000
-Message-ID: <101445.c757352452@nixpkgs.nixlore.dev>
-In-Reply-To: <101445@nixpkgs.nixlore.dev>
-References: <101445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
+Date: Sat, 09 Jan 2021 23:41:03 +0000
+Message-ID: <101471.rc554486658@nixpkgs.nixlore.dev>
+In-Reply-To: <101471.rc553443633@nixpkgs.nixlore.dev>
+References: <101471@nixpkgs.nixlore.dev> <101471.rc553443633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-757352452
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#discussion_r554486658
+X-GitHub-Login: aquarial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On another server than the one from [#107769 (review)](https://github.com/NixOS/nixpkgs/pull/107769#pullrequestreview-558967458), I still get:
+> diff --git a/pkgs/applications/misc/redshift-plasma-applet/default.nix b/pkgs/applications/misc/redshift-plasma-applet/default.nix
+> @@ -13,6 +13,13 @@ stdenv.mkDerivation {
+>      sha256 = "122nnbafa596rxdxlfshxk45lzch8c9342bzj7kzrsjkjg0xr9pq";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://invent.kde.org/plasma/plasma-redshift-control/-/commit/898c3a4cfc6c317915f1e664078d8606497c4049.patch";
 
-@m1cr0man and I debugged in a screenshare; writeup so far:
+Added the following. Included what the patch does, and when it can be removed. 
 
----
+```bash
 
-We searched for the `acme: error: ` error message in [`lego`](https://github.com/go-acme/lego/). From a quick grep, it could only be this one:
-
-https://github.com/go-acme/lego/blob/4d4061ff4084b35eef68d22985f05e1986346f4b/acme/errors.go#L37
-
-```go
-func (p ProblemDetails) Error() string {
-  msg := fmt.Sprintf("acme: error: %d", p.HTTPStatus)
+    # This patch fetches from out-of-source repo because the GitHub copy is frozen,
+    #     the active fork is now on invent.kde.org. Remove this patch when a new version is released and src is updated
+    # Redshift version >= 1.12 requires the -P option to clear the existing effects before applying shading.
+    #     Without it scrolling makes the screen gets darker and darker until it is impossible to see anything. 
 ```
-
-Further down we found:
-
-```go
-  if len(p.Instance) == 0 {
-    msg += ", url: " + p.Instance
-  }
-```
-
-This looks wrong; why would you append a string if you know it has length 0?
-Probably a typo for `!=`.
-
-So we planned to reproduce it with a patched version of lego.
-
-
-We moved the problematic account back into place:
-
-```sh
-cd /var/lib/acme/.lego/accounts
-mv 69ee2edeb33d810e73af 69ee2edeb33d810e73af.working
-rsync -av 69ee2edeb33d810e73af.bak/ 69ee2edeb33d810e73af/
-```
-
-`systemctl restart acme-nh2.me.service` did not renew because the cert was too new.
-
-To force certifical renewal, we did:
-
-```sh
-cd /var/lib/acme/.lego/nh2.me/549839e4ae8616de7ad5
-mv nh2.me.crt nh2.me.crt.moved
-```
-
-and `systemctl restart acme-nh2.me.service` again. That reproduced the error successfully:
-
-```sh
-acme: error: 400 :: POST :: https://acme-v02.api.letsencrypt.org/acme/new-order :: urn:ietf:params:acme:error:malformed :: JWS verification error, url:
-```
-
-
-Fixing the `!=` bug above just showed that `p.Instance` was indeed the empty string, so no further info from that.
-
-The Response body was:
-
-```
-{
-  "type": "urn:ietf:params:acme:error:malformed",
-  "detail": "JWS verification error",
-  "status": 400
-}
-```
-
-So while the fixed bug is nice (upstream PR https://github.com/go-acme/lego/pull/1327), it doesn't tell us anything new, we have to debug further why LetsEncrypt gives a verification error.
