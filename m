@@ -1,135 +1,77 @@
 From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kmail: nixpkgs-fmt + sort items
-Date: Sat, 09 Jan 2021 01:47:33 +0000
-Message-ID: <108824.patch.ba3bd223295c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kmail: fix calling ext. applications
+Date: Sat, 09 Jan 2021 01:47:34 +0000
+Message-ID: <108824.patch.a7d4733b7516@nixpkgs.nixlore.dev>
 In-Reply-To: <108824@nixpkgs.nixlore.dev>
 References: <108824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824/commits/ba3bd223295c987b346970d738d267370186f945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824/commits/a7d4733b751667306e310c7e86f5a41225f04b29
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+KMail relies on quite a few external applications, such as:
+- kaddressbook
+- akonadiimportwizard
+- accountwizard
+- akonadiselftest
+
+Without those, quite a few core functionalities of KMail aren't available, such as:
+- adding a new account to KMail
+- using the addressbook for sending a mail
+- importing existing PIM data
+- analyzing Akonadi issues
+
+Fixed by adding those components to kmail's wrapper's PATH.
 ---
- pkgs/applications/kde/kmail.nix | 102 ++++++++++++++++++++++++++------
- 1 file changed, 84 insertions(+), 18 deletions(-)
+ pkgs/applications/kde/kmail.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
-index d5d61694e632..3f1b9f8f3c22 100644
+index 3f1b9f8f3c22..ed051d631b3c 100644
 --- a/pkgs/applications/kde/kmail.nix
 +++ b/pkgs/applications/kde/kmail.nix
-@@ -1,14 +1,49 @@
--{
--  mkDerivation, lib, kdepimTeam,
--  extra-cmake-modules, kdoctools,
--  akonadi-search, kbookmarks, kcalutils, kcmutils, kcompletion, kconfig,
--  kconfigwidgets, kcoreaddons, libkdepim,
--  kdepim-runtime, kguiaddons, ki18n, kiconthemes, kinit, kio, kldap,
--  kmail-account-wizard, kmailtransport, knotifications, knotifyconfig,
--  kontactinterface, kparts, kpty, kservice, ktextwidgets, ktnef, kwallet,
--  kwidgetsaddons, kwindowsystem, kxmlgui, libgravatar, libksieve, mailcommon,
--  messagelib, pim-sieve-editor, qtscript, qtwebengine, akonadi, kdepim-addons,
--  qtkeychain, libsecret
-+{ mkDerivation
-+, lib
-+, akonadi
-+, akonadi-search
-+, extra-cmake-modules
-+, kbookmarks
-+, kcalutils
-+, kcmutils
-+, kcompletion
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kdepim-addons
-+, kdepim-runtime
-+, kdepimTeam
-+, kdoctools
-+, kguiaddons
-+, ki18n
-+, kiconthemes
-+, kinit
-+, kio
-+, kldap
-+, kmail-account-wizard
-+, kmailtransport
-+, knotifications
-+, knotifyconfig
-+, kontactinterface
-+, kparts
-+, kpty
-+, kservice
-+, ktextwidgets
-+, ktnef
-+, kwallet
-+, kwidgetsaddons
-+, kwindowsystem
-+, kxmlgui
-+, libgravatar
-+, libkdepim
-+, libksieve
-+, libsecret
-+, mailcommon
-+, messagelib
-+, pim-sieve-editor
-+, qtkeychain
-+, qtscript
-+, qtwebengine
- }:
- 
- mkDerivation {
-@@ -19,13 +54,44 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    akonadi-search kbookmarks kcalutils kcmutils kcompletion kconfig
--    kconfigwidgets kcoreaddons kguiaddons ki18n
--    kiconthemes kinit kio kldap kmail-account-wizard kmailtransport libkdepim
--    knotifications knotifyconfig kontactinterface kparts kpty kservice
--    ktextwidgets ktnef kwidgetsaddons kwindowsystem kxmlgui libgravatar
--    libksieve mailcommon messagelib pim-sieve-editor qtscript qtwebengine
--    kdepim-addons qtkeychain libsecret
-+    akonadi-search
-+    kbookmarks
-+    kcalutils
-+    kcmutils
-+    kcompletion
-+    kconfig
-+    kconfigwidgets
-+    kcoreaddons
-+    kdepim-addons
-+    kguiaddons
-+    ki18n
-+    kiconthemes
-+    kinit
-+    kio
-+    kldap
-+    kmail-account-wizard
-+    kmailtransport
-+    knotifications
-+    knotifyconfig
-+    kontactinterface
-+    kparts
-+    kpty
-+    kservice
-+    ktextwidgets
-+    ktnef
-+    kwidgetsaddons
-+    kwindowsystem
-+    kxmlgui
-+    libgravatar
-+    libkdepim
-+    libksieve
-+    libsecret
-+    mailcommon
-+    messagelib
-+    pim-sieve-editor
-+    qtkeychain
-+    qtscript
-+    qtwebengine
+@@ -1,8 +1,10 @@
+ { mkDerivation
+ , lib
+ , akonadi
++, akonadi-import-wizard
+ , akonadi-search
+ , extra-cmake-modules
++, kaddressbook
+ , kbookmarks
+ , kcalutils
+ , kcmutils
+@@ -20,6 +22,7 @@
+ , kinit
+ , kio
+ , kldap
++, kleopatra
+ , kmail-account-wizard
+ , kmailtransport
+ , knotifications
+@@ -40,6 +43,7 @@
+ , libsecret
+ , mailcommon
+ , messagelib
++, pim-data-exporter
+ , pim-sieve-editor
+ , qtkeychain
+ , qtscript
+@@ -92,6 +96,14 @@ mkDerivation {
+     qtkeychain
+     qtscript
+     qtwebengine
++    akonadi-import-wizard
++    kaddressbook
++    kleopatra
++    pim-data-exporter
    ];
    propagatedUserEnvPkgs = [ kdepim-runtime kwallet akonadi ];
++  postFixup = ''
++    wrapProgram "$out/bin/kmail" \
++      --prefix PATH : "${lib.makeBinPath [ akonadi akonadi-import-wizard kaddressbook kleopatra kmail-account-wizard pim-data-exporter ]}"
++  '';
  }
