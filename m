@@ -1,22 +1,31 @@
-From: "manojkarthick" <manojkarthick@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] expenses: init at 0.2.1
-Date: Sat, 09 Jan 2021 05:56:46 +0000
-Message-ID: <108753.rc554296773@nixpkgs.nixlore.dev>
-In-Reply-To: <108753.rc554295946@nixpkgs.nixlore.dev>
-References: <108753@nixpkgs.nixlore.dev> <108753.rc554295946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] solargraph: 0.39.17 -> 0.40.1
+Date: Sat, 09 Jan 2021 06:04:36 +0000
+Message-ID: <108831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108753#discussion_r554296773
-X-GitHub-Login: manojkarthick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108831
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21430,6 +21430,8 @@ in
->  
->    exercism = callPackage ../applications/misc/exercism { };
->  
-> +  expenses = callPackage ../applications/misc/expenses {} ;
+###### Motivation for this change
 
-@SuperSandro2000 Updated
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108831
+base-commit: 8ec9d0c1b6d868d83f6379be09c51d1d6b4f96ad
