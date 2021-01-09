@@ -1,42 +1,17 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: 0.22.0 -> 0.23.0
-Date: Sat, 09 Jan 2021 10:50:38 +0000
-Message-ID: <108845.patch.473ead7488a1@nixpkgs.nixlore.dev>
-In-Reply-To: <108845@nixpkgs.nixlore.dev>
-References: <108845@nixpkgs.nixlore.dev>
+Subject: Re: Python3x vs Python3xFull # package name change in 2016 vs standardized semantic - adopt to standard python semantic
+Date: Sat, 09 Jan 2021 10:51:09 +0000
+Message-ID: <108842.c757131472@nixpkgs.nixlore.dev>
+In-Reply-To: <108842@nixpkgs.nixlore.dev>
+References: <108842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108845/commits/473ead7488a114ad0ad705d2215e78700b91c2e2
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108842#issuecomment-757131472
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index 1f12afe3f748..7f2e65fd9918 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "conftest";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
-     rev = "v${version}";
--    sha256 = "1mjfb39h6z8dbrqxlvrvnzid7la6wj709kx7dva4126i84cmpyf1";
-+    sha256 = "sha256-mSiZjpsFZfkM522f1WcJgBexiBS0o3uf1g94pjhgGVU=";
-   };
- 
--  vendorSha256 = "08c4brwvjp9f7cpzywxns6dkhl3jzq9ckyvphm2jnm2kxmkawbbn";
-+  vendorSha256 = "sha256-iCIuEvwkbfBZ858yZZyVf5om6YLsGKRvzFmYzJBrRf4=";
- 
-   doCheck = false;
- 
+https://discourse.nixos.org/t/python3x-vs-python3xfull-package-name-change-in-2016-vs-standardized-semantic-adopt-to-standard-python-semantic/10896/1
