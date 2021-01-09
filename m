@@ -1,41 +1,53 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-ls: 0.11.0 -> 0.12.0
-Date: Sat, 09 Jan 2021 23:53:35 +0000
-Message-ID: <108896.patch.823848a6d6de@nixpkgs.nixlore.dev>
-In-Reply-To: <108896@nixpkgs.nixlore.dev>
-References: <108896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vim: add lsp-status-nvim and lualine-nvim
+Date: Sat, 09 Jan 2021 23:55:04 +0000
+Message-ID: <108891.r564818502@nixpkgs.nixlore.dev>
+In-Reply-To: <108891@nixpkgs.nixlore.dev>
+References: <108891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108896/commits/823848a6d6dec613bce875da07cd78c4287c73ce
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108891#pullrequestreview-564818502
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/terraform-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
-index 220042079fd4..498508d091fc 100644
---- a/pkgs/development/tools/misc/terraform-ls/default.nix
-+++ b/pkgs/development/tools/misc/terraform-ls/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "terraform-ls";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "XOKaNpYR31lKpA33+7WU2KYjgEx4g6gpp3IAjWtb3Zk=";
-+    sha256 = "w9PLKLFjKehtub1LbVX9TbvKkj/S1t0MwZIZurF2x18=";
-   };
--  vendorSha256 = "8NdeCD558r0tV+ZR4MvLl5CzeNj8cUGtqwvJ2ZhS7mI=";
-+  vendorSha256 = "J8ovcUeQsb58Bq/EM9mvYqtuDY1bXTEVCC9/AH+UttU=";
- 
-   # tests fail in sandbox mode because of trying to download stuff from releases.hashicorp.com
-   doCheck = false;
+LGTM
+
+Result of nixpkgs-review pr 108891 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  31 packages built:
+
+- spacevim
+- vimPlugins.ale
+- vimPlugins.aniseed
+- vimPlugins.brainfuck-vim
+- vimPlugins.completion-nvim
+- vimPlugins.defx-nvim
+- vimPlugins.denite-nvim
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.fern-vim
+- vimPlugins.lsp-status-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-lsputils
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-treesitter
+- vimPlugins.telescope-nvim
+- vimPlugins.unite-vim
+- vimPlugins.vim-airline
+- vimPlugins.vim-capslock
+- vimPlugins.vim-clap
+- vimPlugins.vim-elm-syntax
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-go
+- vimPlugins.vim-lsp
+- vimPlugins.vim-puppet
+- vimPlugins.vim-slime
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
