@@ -1,12 +1,12 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.lsp-status-nvim: init at 2021-01-05
-Date: Sat, 09 Jan 2021 23:02:28 +0000
-Message-ID: <108891.patch.0638651c4f8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.lualine-nvim: init at 2021-01-09
+Date: Sat, 09 Jan 2021 23:02:29 +0000
+Message-ID: <108891.patch.7e3888caf16c@nixpkgs.nixlore.dev>
 In-Reply-To: <108891@nixpkgs.nixlore.dev>
 References: <108891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108891/commits/0638651c4f8bdaaf529c1453dcf6dffb3cc20586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108891/commits/7e3888caf16c4aadaaeb786acfef008e21fa2802
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 85213ce88cc6..5df49fff63ea 100644
+index 5df49fff63ea..3b2223f8d9c8 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2110,6 +2110,18 @@ let
-     meta.homepage = "https://github.com/junegunn/limelight.vim/";
+@@ -2134,6 +2134,18 @@ let
+     meta.homepage = "https://github.com/nvim-lua/lsp_extensions.nvim/";
    };
  
-+  lsp-status-nvim = buildVimPluginFrom2Nix {
-+    pname = "lsp-status-nvim";
-+    version = "2021-01-05";
++  lualine-nvim = buildVimPluginFrom2Nix {
++    pname = "lualine-nvim";
++    version = "2021-01-09";
 +    src = fetchFromGitHub {
-+      owner = "nvim-lua";
-+      repo = "lsp-status.nvim";
-+      rev = "5215ea78a5949b42b86bf474d33608de6b7594a3";
-+      sha256 = "05h8n0ggi55g4ri9jsa4210knds0rxp8ym2knlq3njy40q0jjaxd";
++      owner = "hoob3rt";
++      repo = "lualine.nvim";
++      rev = "8742b6e466dff01657b1cd4187f2f25aa57d2916";
++      sha256 = "00i0mx18apx48lhzmc4fik0mbqm3vsfdp4pbl2z8d0fnmldhqx75";
 +    };
-+    meta.homepage = "https://github.com/nvim-lua/lsp-status.nvim/";
++    meta.homepage = "https://github.com/hoob3rt/lualine.nvim/";
 +  };
 +
-   lsp_extensions-nvim = buildVimPluginFrom2Nix {
-     pname = "lsp_extensions-nvim";
-     version = "2020-11-30";
+   lushtags = buildVimPluginFrom2Nix {
+     pname = "lushtags";
+     version = "2017-04-19";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 0a29eb32f240..a3587fadcd5a 100644
+index a3587fadcd5a..638420340599 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -393,6 +393,7 @@ numirias/semshi
- nvie/vim-flake8
- nvim-lua/completion-nvim
- nvim-lua/diagnostic-nvim
-+nvim-lua/lsp-status.nvim
- nvim-lua/lsp_extensions.nvim
- nvim-lua/plenary.nvim
- nvim-lua/popup.nvim
+@@ -158,6 +158,7 @@ hecal3/vim-leader-guide
+ henrik/vim-indexed-search
+ HerringtonDarkholme/yats.vim
+ honza/vim-snippets
++hoob3rt/lualine.nvim
+ hotwatermorning/auto-git-diff
+ hrsh7th/vim-vsnip
+ hrsh7th/vim-vsnip-integ
