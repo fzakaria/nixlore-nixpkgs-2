@@ -1,17 +1,21 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Sat, 09 Jan 2021 00:48:19 +0000
-Message-ID: <108745.c757065245@nixpkgs.nixlore.dev>
-In-Reply-To: <108745@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
+Date: Sat, 09 Jan 2021 01:03:32 +0000
+Message-ID: <108813.r564667090@nixpkgs.nixlore.dev>
+In-Reply-To: <108813@nixpkgs.nixlore.dev>
+References: <108813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#issuecomment-757065245
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813#pullrequestreview-564667090
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg test pomerium
-@ofborg build pomerium
+> - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Does it?
+
+While unicode arrows (`→`) might look nicer, [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/9ff1aa8d2ce70fa2c4417eab055d182623f98429/.github/CONTRIBUTING.md#submitting-changes) seems to mandate `->` in commit messages for version changes.
+
+https://github.com/NixOS/nixpkgs/blob/9ff1aa8d2ce70fa2c4417eab055d182623f98429/.github/CONTRIBUTING.md#L14-L20
