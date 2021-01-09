@@ -1,28 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyhaversion: 3.4.2 -> 20.12.1
-Date: Sat, 09 Jan 2021 22:15:38 +0000
-Message-ID: <108777.c757375426@nixpkgs.nixlore.dev>
-In-Reply-To: <108777@nixpkgs.nixlore.dev>
-References: <108777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyairvisual: 5.0.4 -> 5.0.5
+Date: Sat, 09 Jan 2021 22:19:37 +0000
+Message-ID: <108677.rc554479688@nixpkgs.nixlore.dev>
+In-Reply-To: <108677.rc553423450@nixpkgs.nixlore.dev>
+References: <108677@nixpkgs.nixlore.dev> <108677.rc553423450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108777#issuecomment-757375426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108677#discussion_r554479688
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/pyairvisual/default.nix b/pkgs/development/python-modules/pyairvisual/default.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>      owner = "bachya";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "0z769xrb6w6bhqcq02sjryl1qyvk9dc1xfn06fc3mdqnrbr0xxj3";
+> +    sha256 = "0jjvng3py5g97gvx6rdbk5zxbn5rw8gq1ki4qi4vfsypchxbpz2q";
+>    };
+>  
+>    nativeBuildInputs = [ poetry ];
 
-Result of `nixpkgs-review pr 108777` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Done
 
-  1 package failed to build and are new build failure:
-
-- python37Packages.pyhaversion: log https://termbin.com/mzt3 <https://termbin.com/mzt3>
-
-3 packages built:
-
-- python37Packages.awesomeversion
-- python38Packages.awesomeversion
-- python39Packages.awesomeversion
+https://github.com/bachya/pyairvisual/issues/69
