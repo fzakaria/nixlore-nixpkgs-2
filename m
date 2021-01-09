@@ -1,13 +1,13 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Sat, 09 Jan 2021 16:56:17 +0000
-Message-ID: <105709.rc554447885@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2021 17:16:27 +0000
+Message-ID: <105709.rc554449902@nixpkgs.nixlore.dev>
 In-Reply-To: <105709.rc554436701@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev> <105709.rc554436701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r554447885
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r554449902
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 
-We'd have to override, besides src: makeFlags, postInstall and preBuild.
+Would that not be better than separately maintain `symbiflow-yosys` and `yosys`?
