@@ -1,32 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openiscsi: 2.1.2 -> 2.1.3
-Date: Sat, 09 Jan 2021 00:12:50 +0000
-Message-ID: <108821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openiscsi: 2.1.2 -> 2.1.3
+Date: Sat, 09 Jan 2021 00:12:51 +0000
+Message-ID: <108821.patch.f1d3c4ce45eb@nixpkgs.nixlore.dev>
+In-Reply-To: <108821@nixpkgs.nixlore.dev>
+References: <108821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108821/commits/f1d3c4ce45eb7153bf6bc3df0066b15d722df676
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/open-iscsi/open-iscsi/releases/tag/2.1.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108821
-base-commit: 9ff1aa8d2ce70fa2c4417eab055d182623f98429
+ pkgs/os-specific/linux/open-iscsi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
+index b8aa251489dc..842160324fc6 100644
+--- a/pkgs/os-specific/linux/open-iscsi/default.nix
++++ b/pkgs/os-specific/linux/open-iscsi/default.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "open-iscsi";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   nativeBuildInputs = [ autoconf automake gettext libtool perl pkgconf ];
+   buildInputs = [ kmod openisns.lib openssl systemd util-linux ];
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     owner = "open-iscsi";
+     repo = "open-iscsi";
+     rev = version;
+-    sha256 = "0fazf2ighj0akrvcj3jm3kd6wl9lgznvr38g6icwfkqk7bykjkam";
++    sha256 = "14rcf4xmrmz522z57sm8bb3mn79dqsdwz84rl6id84fgjbwbsp6b";
+   };
+ 
+   DESTDIR = "$(out)";
