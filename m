@@ -1,32 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-ozone: init at 3.22a
-Date: Sat, 09 Jan 2021 16:44:35 +0000
-Message-ID: <108868.rc554446636@nixpkgs.nixlore.dev>
-In-Reply-To: <108868.patch.b457c022536b@nixpkgs.nixlore.dev>
-References: <108868@nixpkgs.nixlore.dev> <108868.patch.b457c022536b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
+Date: Sat, 09 Jan 2021 16:46:23 +0000
+Message-ID: <108813.c757333312@nixpkgs.nixlore.dev>
+In-Reply-To: <108813@nixpkgs.nixlore.dev>
+References: <108813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108868#discussion_r554446636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813#issuecomment-757333312
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/segger-ozone/default.nix b/pkgs/development/tools/misc/segger-ozone/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +
-> +    mkdir $out/bin
-> +    ln -s $out/Ozone $out/bin
-> +  '';
-> +
-> +  postFixup = ''
-> +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$out/Ozone"
-> +    patchelf --set-rpath ${rpath}:$out/lib "$out/Ozone"
-
-```suggestion
-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$out/Ozone" \
-      --set-rpath ${rpath}:$out/lib "$out/Ozone"
-```
-
-This should work. Did not test it.
+Ofborg picked the updates up correctly.
