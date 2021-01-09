@@ -1,62 +1,43 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/tests: Add submodule file propagation test
-Date: Sat, 09 Jan 2021 06:55:53 +0000
-Message-ID: <108833.patch.63908e733fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/types: Simplify submoduleWith shorthandOnlyDefinesConfig handling
+Date: Sat, 09 Jan 2021 06:55:54 +0000
+Message-ID: <108833.patch.e1aa9a8ab5e3@nixpkgs.nixlore.dev>
 In-Reply-To: <108833@nixpkgs.nixlore.dev>
 References: <108833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108833/commits/63908e733fcf3f20ce961f868d58b06b35bc1a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108833/commits/e1aa9a8ab5e39838dc110b663e89658ca1e83c37
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The module system already uses the parent modules _type as a fallback,
+so we don't need to inject the file in a weird way
 ---
- lib/tests/modules.sh                 |  4 ++++
- lib/tests/modules/submoduleFiles.nix | 21 +++++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100644 lib/tests/modules/submoduleFiles.nix
+ lib/types.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 309c5311361c..176c20a28419 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -179,6 +179,10 @@ checkConfigOutput "true" config.submodule.outer ./declare-submoduleWith-modules.
- ## Paths should be allowed as values and work as expected
- checkConfigOutput "true" config.submodule.enable ./declare-submoduleWith-path.nix
+diff --git a/lib/types.nix b/lib/types.nix
+index ee891f8231b6..cbf82a3760ed 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -467,15 +467,10 @@ rec {
+       let
+         inherit (lib.modules) evalModules;
  
-+# Check the file location information is propagated into submodules
-+checkConfigOutput the-file.nix config.submodule.internalFiles.0 ./submoduleFiles.nix
-+
-+
- # Check that disabledModules works recursively and correctly
- checkConfigOutput "true" config.enable ./disable-recursive/main.nix
- checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-foo.nix}
-diff --git a/lib/tests/modules/submoduleFiles.nix b/lib/tests/modules/submoduleFiles.nix
-new file mode 100644
-index 000000000000..c0d9b2cef3e8
---- /dev/null
-+++ b/lib/tests/modules/submoduleFiles.nix
-@@ -0,0 +1,21 @@
-+{ lib, ... }: {
-+  options.submodule = lib.mkOption {
-+    default = {};
-+    type = lib.types.submoduleWith {
-+      modules = [ ({ options, ... }: {
-+        options.value = lib.mkOption {};
-+
-+        options.internalFiles = lib.mkOption {
-+          default = options.value.files;
-+        };
-+      })];
-+    };
-+  };
-+
-+  imports = [
-+    {
-+      _file = "the-file.nix";
-+      submodule.value = 10;
-+    }
-+  ];
-+}
+-        coerce = unify: value: if isFunction value
+-          then setFunctionArgs (args: unify (value args)) (functionArgs value)
+-          else unify (if shorthandOnlyDefinesConfig then { config = value; } else value);
+-
+         allModules = defs: modules ++ imap1 (n: { value, file }:
+-          if isAttrs value || isFunction value then
+-            # Annotate the value with the location of its definition for better error messages
+-            coerce (lib.modules.unifyModuleSyntax file "${toString file}-${toString n}") value
+-          else value
++          if isAttrs value && shorthandOnlyDefinesConfig
++          then { _file = file; config = value; }
++          else { _file = file; imports = [ value ]; }
+         ) defs;
+ 
+         freeformType = (evalModules {
