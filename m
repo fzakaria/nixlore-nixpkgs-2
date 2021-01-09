@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.6.0 -> 0.7.1
-Date: Sat, 09 Jan 2021 17:58:33 +0000
-Message-ID: <108802.c757343277@nixpkgs.nixlore.dev>
-In-Reply-To: <108802@nixpkgs.nixlore.dev>
-References: <108802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Many updates
+Date: Sat, 09 Jan 2021 17:59:43 +0000
+Message-ID: <108801.c757343591@nixpkgs.nixlore.dev>
+In-Reply-To: <108801@nixpkgs.nixlore.dev>
+References: <108801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108802#issuecomment-757343277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801#issuecomment-757343591
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,10 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108802` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108801` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package built:
+3 packages built:
 
-- alacritty
+- argtable
+- clustal-omega
+- libmicrohttpd_0_9_72
