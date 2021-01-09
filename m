@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.demjson: fix tests, enable on Python 3.x
-Date: Sat, 09 Jan 2021 21:17:58 +0000
-Message-ID: <107718.merged.1610227078@nixpkgs.nixlore.dev>
-In-Reply-To: <107718@nixpkgs.nixlore.dev>
-References: <107718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] Fix webkitgtk and reintroduce epiphany
+Date: Sat, 09 Jan 2021 21:45:49 +0000
+Message-ID: <107981.merged.1610228749@nixpkgs.nixlore.dev>
+In-Reply-To: <107981@nixpkgs.nixlore.dev>
+References: <107981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107718
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107981
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1d53b04eacf1447bb44013832b608b7e9348fa6.
+Merged into release-20.09 as 14acb54a8209b4d7a0e6272f2b9eeb2f426336f1.
