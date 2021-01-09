@@ -1,17 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccacheStdenv: prefer default extraConfig from ccacheWrapper
-Date: Sat, 09 Jan 2021 21:04:52 +0000
-Message-ID: <108594.r564810659@nixpkgs.nixlore.dev>
-In-Reply-To: <108594@nixpkgs.nixlore.dev>
-References: <108594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepsea: init at 0.9
+Date: Sat, 09 Jan 2021 21:08:50 +0000
+Message-ID: <108874.c757367461@nixpkgs.nixlore.dev>
+In-Reply-To: <108874@nixpkgs.nixlore.dev>
+References: <108874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108594#pullrequestreview-564810659
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108874#issuecomment-757367461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Result of `nixpkgs-review pr 108874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- deepsea
