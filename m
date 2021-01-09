@@ -1,27 +1,34 @@
-From: "robbert-vdh" <robbert-vdh@users.noreply.github.com>
+From: "dbueno" <dbueno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yabridge,yabridgectl: init at 3.0.0
-Date: Sat, 09 Jan 2021 21:57:16 +0000
-Message-ID: <108835.rc554477764@nixpkgs.nixlore.dev>
-In-Reply-To: <108835.rc554444123@nixpkgs.nixlore.dev>
-References: <108835@nixpkgs.nixlore.dev> <108835.rc554444123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchzip: fix commands following extraPostFetch
+Date: Sat, 09 Jan 2021 22:01:17 +0000
+Message-ID: <108887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108835#discussion_r554477764
-X-GitHub-Login: robbert-vdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108887
+X-GitHub-Login: dbueno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +, wine
-> +, boost
-> +, libxcb
-> +}:
-> +
-> +let
-> +  # Derived from subprojects/bitsery.wrap
-> +  bitsery = rec {
+If extraPostFetch contains a command without a trailing newline, the command will be concatenated with chmod. fetchFromBitbucket does this and it leads to the $out directory being removed by the source unpacking phase.
 
-For context, those patches are for providing Meson build definitions for those libraries since they don't come with them out of the box. I don't know how those situations are normally handled in Nix. For yabridge 3.0/the current master branch yabridge also has to patch a copy of the VST3 SDK during the build process so it can be built with winegcc. That may be a bit more difficult to package (but that's a future concern).
+###### Motivation for this change
+I want fetchFromBitbucket to not erase the $out directory.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108887
+base-commit: 97028f053c08fea03a64da70d6ae95199d1c7983
