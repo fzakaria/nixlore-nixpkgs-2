@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 0.13.0 -> unstable-2020-10
-Date: Sat, 09 Jan 2021 21:08:53 +0000
-Message-ID: <108822.c757367469@nixpkgs.nixlore.dev>
-In-Reply-To: <108822@nixpkgs.nixlore.dev>
-References: <108822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Many updates
+Date: Sat, 09 Jan 2021 21:09:23 +0000
+Message-ID: <108801.c757367535@nixpkgs.nixlore.dev>
+In-Reply-To: <108801@nixpkgs.nixlore.dev>
+References: <108801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108822#issuecomment-757367469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801#issuecomment-757367535
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108822` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- ipfs-cluster: log https://termbin.com/oqw2 <https://termbin.com/oqw2>
+I will erase the latest upload. It causes a massive rebuild.
