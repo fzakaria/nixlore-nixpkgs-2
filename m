@@ -1,36 +1,27 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 3.3.4 -> 3.3.6
-Date: Sat, 09 Jan 2021 17:06:27 +0000
-Message-ID: <108861.c757336198@nixpkgs.nixlore.dev>
-In-Reply-To: <108861@nixpkgs.nixlore.dev>
-References: <108861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clpm: init at 0.3.5
+Date: Sat, 09 Jan 2021 17:13:24 +0000
+Message-ID: <108849.rc554449539@nixpkgs.nixlore.dev>
+In-Reply-To: <108849.rc554445261@nixpkgs.nixlore.dev>
+References: <108849@nixpkgs.nixlore.dev> <108849.rc554445261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108861#issuecomment-757336198
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108849#discussion_r554449539
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha, it's all good! At least you know now 👍   
-That's very kind of you, but not to worry, I'm a heavy user of yabai and only manage my systems with Nix. So, rest assured I'll get around to it soon :)
+> diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  ];
+> +
+> +  libssl = openssl.out;
+> +
+> +  buildPhase = ''
+> +    # Libs are copied working directory to avoid error when build script tries to deploy them
+> +    cp $libssl/lib/libcrypto.so.* .
+> +    cp $libssl/lib/libssl.so.* .
 
-In the time being, you can use [an overlay](https://nixos.org/nixpkgs/manual/#chap-overlays) that simply grabs the latest binary from the yabai releases:
-```nix
-self: super: {
-  yabai = super.yabai.overrideAttrs (o: rec {
-    version = "3.3.6";
-    src = builtins.fetchTarball {
-      url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
-      sha256 = "00iblhdx89wyvasl3hm95w91z4mrwb7pbfdvg9cmpcnqphbfs5ld";
-    };
-
-    installPhase = ''
-      mkdir -p $out/bin
-      mkdir -p $out/share/man/man1/
-      cp ./archive/bin/yabai $out/bin/yabai
-      cp ./archive/doc/yabai.1 $out/share/man/man1/yabai.1
-    '';
-  });
-}
-```
+I can confirm that it's working with symlink too. However I still have to set `libssl = openssl.out` as `$openssl` points to `openssl-1.1.1i-bin/` and libraries are present in `openssl-1.1.1i/`. Openssl is a "multi output package" it seems. Is it ok to replace `cp` with `ln` but keep `libssl`?
