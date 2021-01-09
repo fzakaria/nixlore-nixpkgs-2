@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayvnc: 0.3.1 -> 0.4.0
-Date: Sat, 09 Jan 2021 20:52:27 +0000
-Message-ID: <108226.merged.1610225547@nixpkgs.nixlore.dev>
-In-Reply-To: <108226@nixpkgs.nixlore.dev>
-References: <108226@nixpkgs.nixlore.dev>
+Subject: Re: Xenia(Xbox 360 emulator)
+Date: Sat, 09 Jan 2021 21:12:21 +0000
+Message-ID: <108212.c757367959@nixpkgs.nixlore.dev>
+In-Reply-To: <108212@nixpkgs.nixlore.dev>
+References: <108212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108226
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108212#issuecomment-757367959
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cb1535bba5c4b12e2c8ba26e4c44cdbf4716077b.
+Fun to know. Can it be built and run on an AMD Ryzen 5?
