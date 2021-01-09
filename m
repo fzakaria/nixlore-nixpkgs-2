@@ -1,37 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] qt.section.md: use new syntax for admonitions
-Date: Sat, 09 Jan 2021 22:15:28 +0000
-Message-ID: <108888.patch.e605824a9215@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] qt5.mkDerivation: enableParallelBuilding is default
+Date: Sat, 09 Jan 2021 22:15:29 +0000
+Message-ID: <108888.patch.3320cdf9f1d9@nixpkgs.nixlore.dev>
 In-Reply-To: <108888@nixpkgs.nixlore.dev>
 References: <108888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888/commits/e605824a9215f41c20e97c84ce3cf68dc3e589e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888/commits/3320cdf9f1d90dbffdfba440e0bab2dc9778156b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/qt.section.md | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/qt-5/mkDerivation.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-index a35dbc56c1c1..966af3b2925f 100644
---- a/doc/languages-frameworks/qt.section.md
-+++ b/doc/languages-frameworks/qt.section.md
-@@ -80,9 +80,11 @@ stdenv.mkDerivation {
- }
- ```
+diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
+index ba66dc89edee..98f9a05fac7c 100644
+--- a/pkgs/development/libraries/qt-5/mkDerivation.nix
++++ b/pkgs/development/libraries/qt-5/mkDerivation.nix
+@@ -9,8 +9,6 @@ args:
+ let
+   args_ = {
  
--> Note: `wrapQtAppsHook` ignores files that are non-ELF executables.
--> This means that scripts won't be automatically wrapped so you'll need to manually wrap them as previously mentioned.
--> An example of when you'd always need to do this is with Python applications that use PyQT.
-+::: note
-+`wrapQtAppsHook` ignores files that are non-ELF executables.
-+This means that scripts won't be automatically wrapped so you'll need to manually wrap them as previously mentioned.
-+An example of when you'd always need to do this is with Python applications that use PyQt.
-+:::
+-    enableParallelBuilding = args.enableParallelBuilding or true;
+-
+     nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ wrapQtAppsHook ];
  
- ## Adding a library to Nixpkgs
- Add Qt libraries to `qt5-packages.nix` to make them available for every
+   };
