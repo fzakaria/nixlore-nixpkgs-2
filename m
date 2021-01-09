@@ -1,25 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
-Date: Sat, 09 Jan 2021 04:48:59 +0000
-Message-ID: <108338.rc554290972@nixpkgs.nixlore.dev>
-In-Reply-To: <108338.rc551178695@nixpkgs.nixlore.dev>
-References: <108338@nixpkgs.nixlore.dev> <108338.rc551178695@nixpkgs.nixlore.dev>
+Subject: Re: xen fails to build on unstable
+Date: Sat, 09 Jan 2021 05:17:12 +0000
+Message-ID: <108479.c757098806@nixpkgs.nixlore.dev>
+In-Reply-To: <108479@nixpkgs.nixlore.dev>
+References: <108479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#discussion_r554290972
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-757098806
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -42,24 +49,26 @@ def system_dir(profile, generation):
->  efi /efi/memtest86/BOOTX64.efi
->  """
->  
-> -def write_loader_conf(profile, generation):
-> +def generation_conf_filename(profile, generation, specialisation):
-> +    profile_part = f"-{profile}" if profile else ""
-> +    specialisation_part = f"-specialisation-{specialisation}" if specialisation else ""
+Quick update, libguestfs doesn't need xen as a dependency, I'm trying to compile it without xen to allow vagrant and friends to build it again.
 
-I kept the `-`, but did a join instead, which I think is a bit clearer.
+EDIT: Reference https://libguestfs.org/guestfs-building.1.html
