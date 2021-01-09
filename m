@@ -1,30 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.crytic-compile: 0.1.9 -> 0.1.12
-Date: Sat, 09 Jan 2021 22:49:44 +0000
-Message-ID: <108851.r564815915@nixpkgs.nixlore.dev>
-In-Reply-To: <108851@nixpkgs.nixlore.dev>
-References: <108851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhaversion: 3.4.2 -> 20.12.1
+Date: Sat, 09 Jan 2021 22:50:16 +0000
+Message-ID: <108777.rc554482479@nixpkgs.nixlore.dev>
+In-Reply-To: <108777.patch.717020f3f6f2@nixpkgs.nixlore.dev>
+References: <108777@nixpkgs.nixlore.dev> <108777.patch.717020f3f6f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108851#pullrequestreview-564815915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108777#discussion_r554482479
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/awesomeversion/default.nix b/pkgs/development/python-modules/awesomeversion/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, fetchFromGitHub
+> +, pytestCheckHook
+> +, requests
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "awesomeversion";
+> +  version = "20.12.5";
 
-LGTM
-
-failling builds require this version, they just need to be updated
+```suggestion
+  version = "20.12.5";
+  disabled = pythonOlder "3.8";
 ```
-https://github.com/NixOS/nixpkgs/pull/108851
-
-3 packages failed to build:
-python37Packages.slither-analyzer slither-analyzer python39Packages.slither-analyzer
-
-3 packages built:
-python37Packages.crytic-compile python38Packages.crytic-compile python39Packages.crytic-compile
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
