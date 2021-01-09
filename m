@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monado: Add serviceSupport option
-Date: Sat, 09 Jan 2021 16:55:25 +0000
-Message-ID: <108820.r564795828@nixpkgs.nixlore.dev>
-In-Reply-To: <108820@nixpkgs.nixlore.dev>
-References: <108820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernelPatches: ath driver: allow setting regulatory domain
+Date: Sat, 09 Jan 2021 16:57:08 +0000
+Message-ID: <108725.c757334972@nixpkgs.nixlore.dev>
+In-Reply-To: <108725@nixpkgs.nixlore.dev>
+References: <108725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108820#pullrequestreview-564795828
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108725#issuecomment-757334972
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+In fact, the patch of this PR is already added to the `kernelPatches` attribute. I'm happy to adapt this PR to expose those kernel patches in the package search, if this is what the community wants.
