@@ -1,27 +1,31 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobwars: init at 2.00
-Date: Sat, 09 Jan 2021 23:51:58 +0000
-Message-ID: <108884.rc554487510@nixpkgs.nixlore.dev>
-In-Reply-To: <108884.rc554471416@nixpkgs.nixlore.dev>
-References: <108884@nixpkgs.nixlore.dev> <108884.rc554471416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-ls: 0.11.0 -> 0.12.0
+Date: Sat, 09 Jan 2021 23:53:34 +0000
+Message-ID: <108896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108884#discussion_r554487510
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108896
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/blobwars/default.nix b/pkgs/games/blobwars/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pname = "blobwars";
-> +  version = "2.00";
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
-> +    sha256 = "c406279f6cdf2aed3c6edb8d8be16efeda0217494acd525f39ee2bd3e77e4a99";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgconfig gettext ];
+###### Motivation for this change
 
-Thanks, I didn't realize that `pkgconfig` was an older alias. Fixed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108896
+base-commit: 94793d3fab54fac9b1003ec622cf4e1863d31ada
