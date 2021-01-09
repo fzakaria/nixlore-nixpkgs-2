@@ -1,24 +1,31 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yabridge,yabridgectl: init at 3.0.0
-Date: Sat, 09 Jan 2021 23:51:09 +0000
-Message-ID: <108835.rc554487482@nixpkgs.nixlore.dev>
-In-Reply-To: <108835.rc554444362@nixpkgs.nixlore.dev>
-References: <108835@nixpkgs.nixlore.dev> <108835.rc554444362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clpm: init at 0.3.5
+Date: Sat, 09 Jan 2021 23:51:14 +0000
+Message-ID: <108849.rc554487485@nixpkgs.nixlore.dev>
+In-Reply-To: <108849.rc554445261@nixpkgs.nixlore.dev>
+References: <108849@nixpkgs.nixlore.dev> <108849.rc554445261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108835#discussion_r554487482
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108849#discussion_r554487485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/yabridgectl/libyabridge-from-nix-profiles.patch b/pkgs/tools/audio/yabridgectl/libyabridge-from-nix-profiles.patch
-> @@ -0,0 +1,68 @@
-> +diff --git a/tools/yabridgectl/src/config.rs b/tools/yabridgectl/src/config.rs
-> +index fbb6b97..1f48797 100644
-> +--- a/tools/yabridgectl/src/config.rs
-> ++++ b/tools/yabridgectl/src/config.rs
+> diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  ];
+> +
+> +  libssl = openssl.out;
+> +
+> +  buildPhase = ''
+> +    # Libs are copied working directory to avoid error when build script tries to deploy them
+> +    cp $libssl/lib/libcrypto.so.* .
+> +    cp $libssl/lib/libssl.so.* .
 
-Yeah :confused:, but without the patch `yabridgectl` won't be able to find `libyabridge.so`. I'm okay with maintaining this patch, I have a pretty good workflow setup for it.
+```
+ln -s ${openssl.out}/lib/libssl.so.* .
+```
 
-I'll try to see if I can refactor it into something that can be upstreamed, but it would be more complicated than this patch, so it would probably be better to keep this for now.
+Does that work?
