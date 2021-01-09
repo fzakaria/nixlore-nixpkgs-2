@@ -1,61 +1,22 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perl5.32.0-Glib-Object-Introspection-0.048 marked as broken
-Date: Sat, 09 Jan 2021 14:11:28 +0000
-Message-ID: <108857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Sat, 09 Jan 2021 14:15:06 +0000
+Message-ID: <108562.rc554431910@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108857
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r554431910
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On current Nixos Unstable perl5.32.0-Glib-Object-Introspection-0.048 is marked as broken, which causes me not to be able to rebuild.
-```
-unpacking channels...
-created 1 symlinks in user environment
-building Nix...
-building the system configuration...
-trace: warning: The option `services.tor.controlPort' defined in `/etc/nixos/configuration.nix' has been renamed to `services.tor.settings.ControlPort'.
-error: Package ‘perl5.32.0-Glib-Object-Introspection-0.048’ in /nix/store/bx8vdln5jadhjm518i3n6mrqj2jblvnw-nixos-21.03pre262020.f211631c1cb/nixos/lib/attrsets.nix:344 is marked as broken, refusing to evaluate.
+> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
+> @@ -1,4 +1,6 @@
+> -{ stdenv
+> +{ pkgs
 
-a) To temporarily allow broken packages, you can use an environment variable
-   for a single invocation of the nix tools.
+In general, using `pkgs` like that inside expressions increases eval time. See: https://github.com/NixOS/nixpkgs/issues/38635#issuecomment-379678500
 
-     $ export NIXPKGS_ALLOW_BROKEN=1
-
-b) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-(use '--show-trace' to show detailed location information)
-```
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.85, NixOS, 21.03pre259556.e7659b6288d (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(hyper): `"nixos-20.09pre242769.61525137fd1"`
- - channels(root): `"nixos-21.03pre262020.f211631c1cb"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108857
+But if you wish to design `octave-packages.nix` in a way that will not put into scope all packages from `top-level.nix` (differently than what I did in https://github.com/NixOS/nixpkgs/pull/106599 ), than that's justified.
