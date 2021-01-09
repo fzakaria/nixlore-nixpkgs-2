@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.archinfo: init at 9.0.5327
-Date: Sat, 09 Jan 2021 02:19:17 +0000
-Message-ID: <108786.merged.1610158757@nixpkgs.nixlore.dev>
-In-Reply-To: <108786@nixpkgs.nixlore.dev>
-References: <108786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpromhttp: 0.1.1 -> 0.1.3
+Date: Sat, 09 Jan 2021 02:23:09 +0000
+Message-ID: <108823.c757080177@nixpkgs.nixlore.dev>
+In-Reply-To: <108823@nixpkgs.nixlore.dev>
+References: <108823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108786
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108823#issuecomment-757080177
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 822b0c9430dcff124ab1ae79b4f62d58d321d6c9.
+What's your take on the failures due to warnings that are promoted to errors? Is that something else that needs an upstream fix?
