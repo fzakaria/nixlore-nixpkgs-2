@@ -1,49 +1,41 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] nvidia-container-runtime: format
-Date: Sat, 09 Jan 2021 15:05:17 +0000
-Message-ID: <108862.patch.bc43141b48a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] nvidia-container-toolkit: format
+Date: Sat, 09 Jan 2021 15:05:18 +0000
+Message-ID: <108862.patch.f91f9eacd676@nixpkgs.nixlore.dev>
 In-Reply-To: <108862@nixpkgs.nixlore.dev>
 References: <108862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/bc43141b48a9b1fa9ade937a6d557c94ed24c244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/f91f9eacd676ac5b54e8e2858bcbc0e3c39be9f4
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/nvidia-container-runtime/default.nix       | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../virtualization/nvidia-container-toolkit/default.nix        | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
-index 66d133db63a5..9fe1920789a0 100644
---- a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
-+++ b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
-@@ -26,15 +26,18 @@ in
- buildGoPackage rec {
-   pname = "nvidia-container-runtime";
-   version = "3.4.0";
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+index cb5629935657..fd6edc64a0f6 100644
+--- a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
++++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+@@ -14,15 +14,18 @@ in
+ buildGoModule rec {
+   pname = "nvidia-container-toolkit";
+   version = "1.3.0";
 +
    src = fetchFromGitHub {
      owner = "NVIDIA";
      repo = pname;
      rev = "v${version}";
-     sha256 = "095mks0r4079vawi50pk4zb5jk0g6s9idg2s1w55a0d27jkknldr";
+     sha256 = "04284bhgx4j55vg9ifvbji2bvmfjfy3h1lq7q356ffgw3yr9n0hn";
    };
 +
-   goPackagePath = "github.com/${pname}/src";
+   vendorSha256 = "17zpiyvf22skfcisflsp6pn56y6a793jcx89kw976fq2x5br1bz7";
    buildFlagsArray = [ "-ldflags=" "-s -w" ];
    nativeBuildInputs = [ makeWrapper ];
 +
    postInstall = ''
-     mv $out/bin/{src,nvidia-container-runtime}
-     mkdir -p $out/etc/nvidia-container-runtime
-@@ -58,6 +61,7 @@ buildGoPackage rec {
-     substituteInPlace $out/etc/nvidia-container-runtime/config.toml \
-       --subst-var-by glibcbin ${lib.getBin glibc}
-   '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/NVIDIA/nvidia-container-runtime";
-     description = "NVIDIA container runtime";
+     mv $out/bin/{pkg,${pname}}
+     ln -s $out/bin/nvidia-container-{toolkit,runtime-hook}
