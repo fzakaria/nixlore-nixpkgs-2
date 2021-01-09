@@ -1,15 +1,27 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen fails to build on unstable
-Date: Sat, 09 Jan 2021 19:31:43 +0000
-Message-ID: <108479.c757355681@nixpkgs.nixlore.dev>
-In-Reply-To: <108479@nixpkgs.nixlore.dev>
-References: <108479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.ppx_deriving: 4.5 -> 5.1 and related changes
+Date: Sat, 09 Jan 2021 19:42:14 +0000
+Message-ID: <108137.rc554464611@nixpkgs.nixlore.dev>
+In-Reply-To: <108137.rc554341535@nixpkgs.nixlore.dev>
+References: <108137@nixpkgs.nixlore.dev> <108137.rc554341535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-757355681
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108137#discussion_r554464611
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryanasdev000 I saw that autoconf needs this patch https://git.savannah.gnu.org/cgit/autoconf.git/commit/?h=branch-2.70&id=35b1708c3961dce31e4ce43014e71d77aa4b5e31
+> diff --git a/pkgs/development/ocaml-modules/ppx_deriving/default.nix b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
+> @@ -1,20 +1,26 @@
+> [...]
+>  buildDunePackage rec {
+>    pname = "ppx_deriving";
+> -  version = "4.5";
+> +  version = "5.1";
+> +
+> +  useDune2 = true;
+> +
+> +  minimumOCamlVersion = "4.05";
+
+Done in 716d5f84d7861d21382a34946697861c9a786b9c, but haven't tested any 4.04 packages that depend on it yet.
