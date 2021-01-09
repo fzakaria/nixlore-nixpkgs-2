@@ -1,52 +1,31 @@
 From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixos/gitea: enable local redis if configured
-Date: Sat, 09 Jan 2021 11:34:07 +0000
-Message-ID: <108848.patch.24ea889176e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] nixos/gitea: fix cache.memcached.enable
+Date: Sat, 09 Jan 2021 11:34:08 +0000
+Message-ID: <108848.patch.841159f7071a@nixpkgs.nixlore.dev>
 In-Reply-To: <108848@nixpkgs.nixlore.dev>
 References: <108848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848/commits/24ea889176e112d2652f1bb35c242dfffeae6482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848/commits/841159f7071a30378413515663757ca91d2a92de
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gitea.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 9ea1de9c8eac..9508bcf662c0 100644
+index 9508bcf662c0..1cf67a9bb39e 100644
 --- a/nixos/modules/services/misc/gitea.nix
 +++ b/nixos/modules/services/misc/gitea.nix
-@@ -12,6 +12,7 @@ let
-   usePostgresql = cfg.database.type == "postgres";
-   useRedisUnixSocket = with cfg.cache.redis; enable && network == "unix";
-   useLocalMemcached = with cfg.cache.memcached; enable && cfg.cache.memcached.caches == { host = memcached.listen; port = memcached.port; };
-+  useLocalRedis = with cfg.cache.redis; enable && host == redis.bind;
-   useSqlite = cfg.database.type == "sqlite3";
-   configFile = pkgs.writeText "app.ini" ''
-     APP_NAME = ${cfg.appName}
-@@ -711,11 +712,16 @@ in
-       };
-     };
- 
--    services.redis = mkIf (useRedisUnixSocket) {
--      enable = true;
--      settings.unixsocketperm = "770";
--      unixSocket = mkDefault "/run/redis/redis.sock";
--    };
-+    services.redis = mkMerge [
-+      (mkIf (useRedisUnixSocket) {
-+        enable = true;
-+        settings.unixsocketperm = "770";
-+        unixSocket = mkDefault "/run/redis/redis.sock";
-+      })
-+      (mkIf (useLocalRedis) {
-+        enable = true;
-+      })
-+    ];
- 
-     services.memcached = mkIf (useLocalMemcached) {
-       enable = true;
+@@ -432,7 +432,7 @@ in
+         else if cfg.cache.memcached.enable then {
+           ENABLE = true;
+           ADAPTER = "memcache";
+-          HOST = concatStringSep ";" (foreach cfg.memcached.caches (c: "${c.host}:${c.port}"));
++          HOST = builtins.concatStringsSep ";" (lists.forEach cfg.cache.memcached.caches (c: "${c.host}:${toString c.port}"));
+         } else {
+           ENABLE = true;
+           ADAPTER = "memory";
