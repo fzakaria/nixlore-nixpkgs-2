@@ -1,17 +1,21 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
-Date: Fri, 08 Jan 2021 22:30:43 +0000
-Message-ID: <97883.c757030809@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2021 00:27:29 +0000
+Message-ID: <97883.c757060911@nixpkgs.nixlore.dev>
 In-Reply-To: <97883@nixpkgs.nixlore.dev>
 References: <97883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-757030809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-757060911
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that 2021.01-rc5 works with the cmdline, [and they're most probably releasing next week](https://lists.denx.de/pipermail/u-boot/2021-January/436635.html), we'll sit on that until next week, where we'll be able to update u-boot and fix part of the issue.
+Testing a bit more, with the same build, headless, *actually headless*, HDMI ports both unpopulated, I can say that `8250.nr_uarts=1` makes the serial work, otherwise it "hangs" at "Starting kernel ...".
 
-Do you know *which* command-line parameter is required? Or is it a combination of some? All? Sorry again for the harsh interrogation. I'd like to say it didn't work on mine either.
+Looks like this is approx. equivalent to using [uart1-overlay](https://github.com/raspberrypi/linux/blob/31d364af258ff9754a1a9c7d8ea532da962797bd/arch/arm/boot/dts/overlays/uart1-overlay.dts#L27-L32).
+
+Added it to the raspberry pi 4 nixos on arm wiki page.
+
+So I figure that the "no serial console" issue is solved via the command-line parameter, but we still have that odd U-Boot failing to boot. (Until the next stable release, soon enough.)
