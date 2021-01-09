@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rubas" <rubas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
-Date: Sat, 09 Jan 2021 16:46:27 +0000
-Message-ID: <108813.merged.1610210787@nixpkgs.nixlore.dev>
-In-Reply-To: <108813@nixpkgs.nixlore.dev>
-References: <108813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 3.3.4 -> 3.3.6
+Date: Sat, 09 Jan 2021 16:46:56 +0000
+Message-ID: <108861.c757333410@nixpkgs.nixlore.dev>
+In-Reply-To: <108861@nixpkgs.nixlore.dev>
+References: <108861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108861#issuecomment-757333410
+X-GitHub-Login: rubas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ec6c8e71813deb2c79dd88c8346c74c96f75679.
+@cmacrae 
+Thank you! You re correct. It's no building.  I had it installed earlier via brew without any issues. 
+
+First time I hear about `darwin-stubs` ... sadly I'm of no help. 
+
+Is @koekeishiya already aware of this?
+
+~~~
+clang src/manifest.m src/osax/sa_loader.c src/osax/sa_payload.c src/osax/sa_mach_bootstrap.c -std=c99 -Wall -g -O0 -fvisibility=hidden -mmacosx-version-min=10.13 -F/System/Library/PrivateFrameworks -framework Carbon -framework Cocoa -framework CoreServices -framework SkyLight -framework ScriptingBridge -o bin/yabai
+ld: framework not found SkyLight
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [makefile:59: bin/yabai] Error 1
+~~~
