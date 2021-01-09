@@ -1,21 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
-Date: Sat, 09 Jan 2021 01:03:32 +0000
-Message-ID: <108813.r564667090@nixpkgs.nixlore.dev>
-In-Reply-To: <108813@nixpkgs.nixlore.dev>
-References: <108813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Many updates
+Date: Sat, 09 Jan 2021 01:07:48 +0000
+Message-ID: <108801.c757068822@nixpkgs.nixlore.dev>
+In-Reply-To: <108801@nixpkgs.nixlore.dev>
+References: <108801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813#pullrequestreview-564667090
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801#issuecomment-757068822
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+> I don't know what other maintainers would prefer, but I would prefer this to be split in multiple commits. At least, one for the bump and other for the refactors (migrating to cmake, moving to libraries).
 
-Does it?
-
-While unicode arrows (`→`) might look nicer, [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/9ff1aa8d2ce70fa2c4417eab055d182623f98429/.github/CONTRIBUTING.md#submitting-changes) seems to mandate `->` in commit messages for version changes.
-
-https://github.com/NixOS/nixpkgs/blob/9ff1aa8d2ce70fa2c4417eab055d182623f98429/.github/CONTRIBUTING.md#L14-L20
+Moving files to more meaningful locations doesn't change the outputs. After all, if someone was crazy enough, all the packages could be put in a same directory...
