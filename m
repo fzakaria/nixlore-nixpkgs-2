@@ -1,29 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobwars: init at 2.00
-Date: Sat, 09 Jan 2021 22:43:06 +0000
-Message-ID: <108884.rc554481776@nixpkgs.nixlore.dev>
-In-Reply-To: <108884.patch.56a83d03bf06@nixpkgs.nixlore.dev>
-References: <108884@nixpkgs.nixlore.dev> <108884.patch.56a83d03bf06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ldappool: fix build
+Date: Sat, 09 Jan 2021 22:43:58 +0000
+Message-ID: <108847.r564815652@nixpkgs.nixlore.dev>
+In-Reply-To: <108847@nixpkgs.nixlore.dev>
+References: <108847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108884#discussion_r554481776
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108847#pullrequestreview-564815652
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/blobwars/default.nix b/pkgs/games/blobwars/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf zlib ];
-> +  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
-> +
-> +  makeFlags = [ "PREFIX=$(out)" "RELEASE=1" ];
-> +
-> +  postInstall = ''
-> +    mkdir $out/bin
-> +    mv $out/games/blobwars $out/bin
+Approved.
 
-```suggestion
-    install -Dm755 $out/games/blobwars -t $out/bin
-```
+LGTM
+
+Result of nixpkgs-review pr 108847 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+
+- python39Packages.ldappool    2 packages built:
+
+- python37Packages.ldappool
+- python38Packages.ldappool
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
