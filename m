@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cfsmp3" <cfsmp3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello-wayland: init at 2020-07-27
-Date: Sat, 09 Jan 2021 16:16:50 +0000
-Message-ID: <108832.c757329127@nixpkgs.nixlore.dev>
-In-Reply-To: <108832@nixpkgs.nixlore.dev>
-References: <108832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpromhttp: 0.1.1 -> 0.1.3
+Date: Sat, 09 Jan 2021 16:17:41 +0000
+Message-ID: <108823.c757329249@nixpkgs.nixlore.dev>
+In-Reply-To: <108823@nixpkgs.nixlore.dev>
+References: <108823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108832#issuecomment-757329127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108823#issuecomment-757329249
+X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Big +1 for using both `stdenv` and `lib`, and not just `stdenv.lib`.
+Well, those incompatible types the compiler is complaining about are
+actually pointers to equivalent (*) types. Can we let warnings be warnings?
+:-)
 
-It does not matter if you use the first or the second. It makes literally no difference and is just bike shedding.
+(*) On most archs.
+
+On Fri, Jan 8, 2021 at 6:23 PM Steve Purcell <notifications@github.com>
+wrote:
+
+> What's your take on the failures due to warnings that are promoted to
+> errors? Is that something else that needs an upstream fix?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/108823#issuecomment-757080177>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABNMTWPW7TKBGLG5QPD44QDSY64ZTANCNFSM4V3EWRCQ>
+> .
+>
