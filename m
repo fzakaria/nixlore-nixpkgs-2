@@ -1,15 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauerbraten: 2020-12-04 -> 2020-12-27
-Date: Sat, 09 Jan 2021 17:52:14 +0000
-Message-ID: <108865.merged.1610214734@nixpkgs.nixlore.dev>
-In-Reply-To: <108865@nixpkgs.nixlore.dev>
-References: <108865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.0.12 -> 6.0.25
+Date: Sat, 09 Jan 2021 17:53:06 +0000
+Message-ID: <108878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108865
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108878
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49c525ee5cfe28c446183ec7864b69be01fc2d15.
+###### Motivation for this change
+Update to latest upstream release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108878
+base-commit: 6b0fe63bbcee4cf7dedbc5f33f2c0bc841f1873a
