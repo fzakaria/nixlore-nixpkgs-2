@@ -1,158 +1,104 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] nvidia-docker: split out nvidia-container-runtime into separate drv
-Date: Sat, 09 Jan 2021 15:05:05 +0000
-Message-ID: <108862.patch.610ec202dcea@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] nvidia-docker: split out nvidia-container-toolkit into separate drv
+Date: Sat, 09 Jan 2021 15:05:06 +0000
+Message-ID: <108862.patch.e67c679649a2@nixpkgs.nixlore.dev>
 In-Reply-To: <108862@nixpkgs.nixlore.dev>
 References: <108862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/610ec202dcea5a06baeec789ff625b20a663a114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/e67c679649a2f03baf161c3c89a01611045546ed
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nvidia-container-runtime/default.nix      | 68 +++++++++++++++++++
- .../virtualization/nvidia-docker/default.nix  | 30 --------
- 2 files changed, 68 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+ .../nvidia-container-toolkit/default.nix      | 41 +++++++++++++++++++
+ .../virtualization/nvidia-docker/default.nix  | 19 ---------
+ 2 files changed, 41 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
 
-diff --git a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
 new file mode 100644
-index 000000000000..66d133db63a5
+index 000000000000..cb5629935657
 --- /dev/null
-+++ b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, glibc
 +, fetchFromGitHub
++, buildGoModule
++, callPackage
 +, makeWrapper
-+, buildGoPackage
-+, linkFarm
-+, writeShellScript
 +, containerRuntimePath
 +, configTemplate
 +}:
 +let
-+  isolatedContainerRuntimePath = linkFarm "isolated_container_runtime_path" [
-+    {
-+      name = "runc";
-+      path = containerRuntimePath;
-+    }
-+  ];
-+  warnIfXdgConfigHomeIsSet = writeShellScript "warn_if_xdg_config_home_is_set" ''
-+    set -eo pipefail
-+
-+    if [ -n "$XDG_CONFIG_HOME" ]; then
-+      echo >&2 "$(tput setaf 3)warning: \$XDG_CONFIG_HOME=$XDG_CONFIG_HOME$(tput sgr 0)"
-+    fi
-+  '';
++  nvidia-container-runtime = callPackage ../nvidia-container-runtime {
++    inherit containerRuntimePath configTemplate;
++  };
 +in
-+buildGoPackage rec {
-+  pname = "nvidia-container-runtime";
-+  version = "3.4.0";
++buildGoModule rec {
++  pname = "nvidia-container-toolkit";
++  version = "1.3.0";
 +  src = fetchFromGitHub {
 +    owner = "NVIDIA";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "095mks0r4079vawi50pk4zb5jk0g6s9idg2s1w55a0d27jkknldr";
++    sha256 = "04284bhgx4j55vg9ifvbji2bvmfjfy3h1lq7q356ffgw3yr9n0hn";
 +  };
-+  goPackagePath = "github.com/${pname}/src";
++  vendorSha256 = "17zpiyvf22skfcisflsp6pn56y6a793jcx89kw976fq2x5br1bz7";
 +  buildFlagsArray = [ "-ldflags=" "-s -w" ];
 +  nativeBuildInputs = [ makeWrapper ];
 +  postInstall = ''
-+    mv $out/bin/{src,nvidia-container-runtime}
-+    mkdir -p $out/etc/nvidia-container-runtime
++    mv $out/bin/{pkg,${pname}}
++    ln -s $out/bin/nvidia-container-{toolkit,runtime-hook}
 +
-+    # nvidia-container-runtime invokes docker-runc or runc if that isn't
-+    # available on PATH.
-+    #
-+    # Also set XDG_CONFIG_HOME if it isn't already to allow overriding
-+    # configuration. This in turn allows users to have the nvidia container
-+    # runtime enabled for any number of higher level runtimes like docker and
-+    # podman, i.e., there's no need to have mutually exclusivity on what high
-+    # level runtime can enable the nvidia runtime because each high level
-+    # runtime has its own config.toml file.
-+    wrapProgram $out/bin/nvidia-container-runtime \
-+      --run "${warnIfXdgConfigHomeIsSet}" \
-+      --prefix PATH : ${isolatedContainerRuntimePath} \
-+      --set-default XDG_CONFIG_HOME $out/etc
-+
-+    cp ${configTemplate} $out/etc/nvidia-container-runtime/config.toml
-+
-+    substituteInPlace $out/etc/nvidia-container-runtime/config.toml \
-+      --subst-var-by glibcbin ${lib.getBin glibc}
++    wrapProgram $out/bin/nvidia-container-toolkit \
++      --add-flags "-config ${nvidia-container-runtime}/etc/nvidia-container-runtime/config.toml"
 +  '';
++
 +  meta = with lib; {
-+    homepage = "https://github.com/NVIDIA/nvidia-container-runtime";
-+    description = "NVIDIA container runtime";
++    homepage = "https://github.com/NVIDIA/nvidia-container-toolkit";
++    description = "NVIDIA container runtime hook";
 +    license = licenses.bsd3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ cpcloud ];
 +  };
 +}
 diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
-index c8c085906227..2a4d8db7e4ba 100644
+index 2a4d8db7e4ba..e0425ec32a26 100644
 --- a/pkgs/applications/virtualization/nvidia-docker/default.nix
 +++ b/pkgs/applications/virtualization/nvidia-docker/default.nix
-@@ -9,33 +9,9 @@
- , glibc
- , docker
- , linkFarm
--, containerRuntimePath ? "${docker}/libexec/docker/runc"
+@@ -12,23 +12,6 @@
  }:
  
  with lib; let
--  isolatedContainerRuntimePath = linkFarm "isolated_container_runtime_path" [
--    {
--      name = "runc";
--      path = containerRuntimePath;
--    }
--  ];
--
--  nvidia-container-runtime = buildGoPackage rec {
--    pname = "nvidia-container-runtime";
--    version = "3.4.0";
+-  nvidia-container-toolkit = buildGoModule rec {
+-    pname = "nvidia-container-toolkit";
+-    version = "1.3.0";
 -    src = fetchFromGitHub {
 -      owner = "NVIDIA";
--      repo = "nvidia-container-runtime";
+-      repo = "nvidia-container-toolkit";
 -      rev = "v${version}";
--      sha256 = "095mks0r4079vawi50pk4zb5jk0g6s9idg2s1w55a0d27jkknldr";
+-      sha256 = "04284bhgx4j55vg9ifvbji2bvmfjfy3h1lq7q356ffgw3yr9n0hn";
 -    };
--    goPackagePath = "github.com/nvidia-container-runtime/src";
+-    vendorSha256 = "17zpiyvf22skfcisflsp6pn56y6a793jcx89kw976fq2x5br1bz7";
 -    buildFlagsArray = [ "-ldflags=" "-s -w" ];
 -    postInstall = ''
--      mv $out/bin/{src,nvidia-container-runtime}
+-      mv $out/bin/{pkg,${pname}}
+-      cp $out/bin/{${pname},nvidia-container-runtime-hook}
 -    '';
 -  };
 -
-   nvidia-container-toolkit = buildGoModule rec {
-     pname = "nvidia-container-toolkit";
-     version = "1.3.0";
-@@ -65,8 +41,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1n1k7fnimky67s12p2ycaq9mgk245fchq62vgd7bl3bzfcbg0z4h";
-   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "nvidia-docker";
+@@ -46,8 +29,6 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ makeWrapper ];
--
-   buildPhase = ''
-     mkdir bin
- 
-@@ -74,16 +48,12 @@ stdenv.mkDerivation rec {
+     cp nvidia-docker bin
      substituteInPlace bin/nvidia-docker --subst-var-by VERSION ${version}
- 
-     cp ${nvidia-container-toolkit}/bin/nvidia-container-{toolkit,runtime-hook} bin
--    cp ${nvidia-container-runtime}/bin/nvidia-container-runtime bin
+-
+-    cp ${nvidia-container-toolkit}/bin/nvidia-container-{toolkit,runtime-hook} bin
    '';
  
    installPhase = ''
-     mkdir -p $out/{bin,etc}
-     cp -r bin $out
- 
--    # nvidia-container-runtime invokes docker-runc or runc if that isn't available on PATH
--    wrapProgram $out/bin/nvidia-container-runtime --prefix PATH : ${isolatedContainerRuntimePath}
--
-     cp ${./config.toml} $out/etc/config.toml
-     substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc}
- 
