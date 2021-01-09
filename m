@@ -1,31 +1,68 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] go, buildGo{Module,Package}: remove branch, disabled
-Date: Sat, 09 Jan 2021 23:14:03 +0000
-Message-ID: <108893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildGo{Module,Package}: remove disabled
+Date: Sat, 09 Jan 2021 23:14:04 +0000
+Message-ID: <108893.patch.c6faa61fbb3d@nixpkgs.nixlore.dev>
+In-Reply-To: <108893@nixpkgs.nixlore.dev>
+References: <108893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108893/commits/c6faa61fbb3d7c2ab473aa71d4af7d5cc04c08ba
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This doesn't seem to have been used since pkgs/top-level/go-packages.nix was split up.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108893
-base-commit: db1dd04c9f49d6cfb1d22977a9b8f88e72e3e41d
+ pkgs/development/go-modules/generic/default.nix  | 7 +------
+ pkgs/development/go-packages/generic/default.nix | 7 +------
+ 2 files changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 130387a97b0e..c0f10ab5d8f0 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -27,9 +27,6 @@
+ # We want parallel builds by default
+ , enableParallelBuilding ? true
+ 
+-# Disabled flag
+-, disabled ? false
+-
+ # Do not enable this without good reason
+ # IE: programs coupled with the compiler
+ , allowGoReference ? false
+@@ -243,9 +240,7 @@ let
+                     [ lib.maintainers.kalbasit ];
+     };
+   });
+-in if disabled then
+-  throw "${package.name} not supported for go ${go.meta.branch}"
+-else if (goPackagePath != null) then
++in if (goPackagePath != null) then
+   throw "`goPackagePath` not needed with `buildGoModule`"
+ else
+   package
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index ab8ee9166f98..3f85b6e0268f 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -10,9 +10,6 @@
+ # We want parallel builds by default
+ , enableParallelBuilding ? true
+ 
+-# Disabled flag
+-, disabled ? false
+-
+ # Go import path of the package
+ , goPackagePath
+ 
+@@ -249,7 +246,5 @@ let
+       platforms = go.meta.platforms or lib.platforms.all;
+     } // meta;
+   });
+-in if disabled then
+-  throw "${package.name} not supported for go ${go.meta.branch}"
+-else
++in
+   package
