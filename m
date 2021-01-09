@@ -1,15 +1,15 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redis: add test for unix socket access
-Date: Sat, 09 Jan 2021 10:42:20 +0000
-Message-ID: <108337.closed.1610188940@nixpkgs.nixlore.dev>
-In-Reply-To: <108337@nixpkgs.nixlore.dev>
-References: <108337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "nixos/gnome3: don't install epiphany default"
+Date: Sat, 09 Jan 2021 11:25:32 +0000
+Message-ID: <108107.c757135292@nixpkgs.nixlore.dev>
+In-Reply-To: <108107@nixpkgs.nixlore.dev>
+References: <108107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108337
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108107#issuecomment-757135292
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@worldofpeace Anything left to address here or can we merge? :)
