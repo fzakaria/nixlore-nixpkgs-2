@@ -1,53 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs: remove xen as dependency
-Date: Sat, 09 Jan 2021 23:23:01 +0000
-Message-ID: <108882.c757382980@nixpkgs.nixlore.dev>
-In-Reply-To: <108882@nixpkgs.nixlore.dev>
-References: <108882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.18.0 -> 1.19.0
+Date: Sat, 09 Jan 2021 23:24:36 +0000
+Message-ID: <108885.merged.1610234676@nixpkgs.nixlore.dev>
+In-Reply-To: <108885@nixpkgs.nixlore.dev>
+References: <108885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108882#issuecomment-757382980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108885
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-5 packages built:
-
-- libguestfs
-- python37Packages.guestfs
-- python38Packages.guestfs
-- python39Packages.guestfs
-- vagrant
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.guestfs:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-python38Packages.guestfs:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
-
-python39Packages.guestfs:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+Merged into master as b83d2a2297300f05c7330aa8b87520734dbb777d.
