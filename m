@@ -1,27 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
-Date: Sat, 09 Jan 2021 14:08:34 +0000
-Message-ID: <108714.rc554431289@nixpkgs.nixlore.dev>
-In-Reply-To: <108714.rc554195484@nixpkgs.nixlore.dev>
-References: <108714@nixpkgs.nixlore.dev> <108714.rc554195484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Sat, 09 Jan 2021 14:09:10 +0000
+Message-ID: <108562.rc554431357@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.patch.64bacd1be6e9@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.patch.64bacd1be6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#discussion_r554431289
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r554431357
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix b/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    mkdir -p $out/share/gnome-shell/extensions
-> +    cp -r ${uuid} $out/share/gnome-shell/extensions
-> +    runHook postInstall
-> +  '';
+> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
+> @@ -0,0 +1,58 @@
+> +# This file contains the GNU Octave add-on packages set.
+> +# Each attribute is an Octave library.
+> +# Expressions for the Octave libraries are supposed to be in `pkgs/development/octave-modules/<name>/default.nix`.
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Unite is a GNOME Shell extension which makes a few layout tweaks to the top panel and removes window decorations to make it look like Ubuntu Unity Shell.";
-> +    license = licenses.gpl3;
+> +{ pkgs
 
-Sure, it's not about changing the license, it's just about clarification. See https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206 for more details.
+```suggestion
+# Like python-packages.nix, top-level packages are not in the scope of the `callPackage` 
+# used for packages here, so when we do need packages from outside, we can inherit them
+# from `pkgs`. 
+{ pkgs
+```
