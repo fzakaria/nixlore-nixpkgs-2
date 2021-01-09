@@ -1,42 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sn0int: 0.19.1 -> 0.20.0
-Date: Sat, 09 Jan 2021 22:23:25 +0000
-Message-ID: <108889.patch.c26ae5ead818@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sn0int: specify license
+Date: Sat, 09 Jan 2021 22:23:26 +0000
+Message-ID: <108889.patch.a186a06922bd@nixpkgs.nixlore.dev>
 In-Reply-To: <108889@nixpkgs.nixlore.dev>
 References: <108889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108889/commits/c26ae5ead81857fec1c42cb07149ab58c6ef85db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108889/commits/a186a06922bdc014f94b93c3618aced9e2e0876e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sn0int/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/sn0int/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/sn0int/default.nix b/pkgs/tools/security/sn0int/default.nix
-index 8b99649e0c9f..669bda595dbd 100644
+index 669bda595dbd..ef2f97cfa111 100644
 --- a/pkgs/tools/security/sn0int/default.nix
 +++ b/pkgs/tools/security/sn0int/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sn0int";
--  version = "0.19.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10f1wblczxlww09f4dl8i9zzgpr14jj7s329wkvm7lafmwx3qrn5";
-+    sha256 = "1zjrbrkk7phv8s5qr0gj6fnssa31j3k3m8c55pdfmajh7ry7wwd1";
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Semi-automatic OSINT framework and package manager";
+     homepage = "https://github.com/kpcyrd/sn0int";
+-    license = licenses.gpl3;
++    license = with licenses; [ gpl3Plus ];
+     maintainers = with maintainers; [ xrelkd ];
+     platforms = platforms.linux;
    };
- 
--  cargoSha256 = "1v0q751ylsfpdjwsbl20pvn7g75w503jwjl5kn5kc8xq3g0lnp65";
-+  cargoSha256 = "1jvaavhjyalnh10vfhrdyqg1jnl8b4a3gnp8a31bgi3mb0v466k3";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
