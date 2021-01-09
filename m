@@ -1,15 +1,17 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clpm: init at 0.3.5
-Date: Sat, 09 Jan 2021 14:51:51 +0000
-Message-ID: <108849.reopened.1610203911@nixpkgs.nixlore.dev>
-In-Reply-To: <108849@nixpkgs.nixlore.dev>
-References: <108849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add "prefer lib over stdenv.lib" convention
+Date: Sat, 09 Jan 2021 14:59:32 +0000
+Message-ID: <108834.r564788865@nixpkgs.nixlore.dev>
+In-Reply-To: <108834@nixpkgs.nixlore.dev>
+References: <108834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108849
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108834#pullrequestreview-564788865
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
