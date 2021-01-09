@@ -1,19 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [20.09] Switch latest kernel to 5.10
-Date: Sat, 09 Jan 2021 10:59:37 +0000
-Message-ID: <108609.c757132269@nixpkgs.nixlore.dev>
-In-Reply-To: <108609@nixpkgs.nixlore.dev>
-References: <108609@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.python38Packages # Python3x.pkgs vs Python3xFull.pkgs - e.g. pandas
+Date: Sat, 09 Jan 2021 11:00:56 +0000
+Message-ID: <108837.c757132434@nixpkgs.nixlore.dev>
+In-Reply-To: <108837@nixpkgs.nixlore.dev>
+References: <108837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108609#issuecomment-757132269
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108837#issuecomment-757132434
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-chmod: missing operand after 'u-w'
-Try 'chmod --help' for more information.
-```
-Maybe you didn't backport the fix from 3088dcb148e8110aa6102e8c3a2c7ee5af1348f1 correctly?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/understand-nixpkgs-structure-semantic/10813/12
