@@ -1,26 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iwd: pull in upstream .link unit file
-Date: Sat, 09 Jan 2021 10:04:49 +0000
-Message-ID: <105775.c757126523@nixpkgs.nixlore.dev>
-In-Reply-To: <105775@nixpkgs.nixlore.dev>
-References: <105775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: refactor
+Date: Sat, 09 Jan 2021 10:39:10 +0000
+Message-ID: <105877.rc554362876@nixpkgs.nixlore.dev>
+In-Reply-To: <105877.rc553443150@nixpkgs.nixlore.dev>
+References: <105877@nixpkgs.nixlore.dev> <105877.rc553443150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105775#issuecomment-757126523
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105877#discussion_r554362876
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for the terrible delay of this.
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -5,57 +5,76 @@
+> [...]
+> +  versionAtLeast = v: (version == "dev") || (stdenv.lib.versionAtLeast coq-version v);
+> +  ideFlags = optionalString (buildIde && !versionAtLeast "8.10")
+>      "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt";
+>    csdpPatch = if csdp != null then ''
+>      substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
+>      substituteInPlace plugins/micromega/coq_micromega.ml --replace "System.is_in_system_path \"csdp\"" "true"
+>    '' else "";
+> +  ocamlPackages = if isNull (args.ocamlPackages or null) then args.ocamlPackages else
 
-no problem!
-> instead of referring to the file, we should probably "set the same contents by hand" via `systemd.network.links`, for visibility and overridability (and to match how we do this by zerotier). I doubt it'll change upstream that often.
-> 
-> See #82310 / #82941 for some background.
-> 
-> Can something like this be added to the 21.03 release notes file?
-> 
-> > The `iwd` module now installs the upstream-provided `80-iwd.link` file, which sets the `NamePolicy=` for all wlan devices to "keep kernel", to avoid race conditions between `iwd` and `networkd`. If you don't want this, set `systemd.network.links."80-iwd" = lib.mkForce {}`.
-
-done.
+What I meant about this overriding scheme being ad-hoc, is that there is an argument whose only purpose is overriding. Notice that now there are two ways to override the ocamlPackages set: either by setting `customOCamlPackages` or by overriding, say, `ocamlPackages_4_10`.
