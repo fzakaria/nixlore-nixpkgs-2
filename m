@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpromhttp: 0.1.1 -> 0.1.3
-Date: Sat, 09 Jan 2021 21:10:01 +0000
-Message-ID: <108823.c757367624@nixpkgs.nixlore.dev>
-In-Reply-To: <108823@nixpkgs.nixlore.dev>
-References: <108823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asgiref: disable test on Darwin
+Date: Sat, 09 Jan 2021 21:10:02 +0000
+Message-ID: <108876.c757367626@nixpkgs.nixlore.dev>
+In-Reply-To: <108876@nixpkgs.nixlore.dev>
+References: <108876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108823#issuecomment-757367624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108876#issuecomment-757367626
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,12 +15,27 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108823` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108876` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build and are new build failure:
+20 packages built:
 
-- libpromhttp: log https://termbin.com/cxcvh <https://termbin.com/cxcvh>
-
-1 package built:
-
-- libprom
+- datasette (python38Packages.datasette)
+- mitmproxy (python38Packages.mitmproxy)
+- python37Packages.asgiref
+- python37Packages.channels
+- python37Packages.channels-redis
+- python37Packages.daphne
+- python37Packages.datasette
+- python37Packages.django_3
+- python37Packages.mitmproxy
+- python38Packages.asgiref
+- python38Packages.channels
+- python38Packages.channels-redis
+- python38Packages.daphne
+- python38Packages.django_3
+- python39Packages.asgiref
+- python39Packages.channels
+- python39Packages.channels-redis
+- python39Packages.daphne
+- python39Packages.django_3
+- python39Packages.mitmproxy
