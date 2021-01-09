@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
-Date: Sat, 09 Jan 2021 23:55:26 +0000
-Message-ID: <105709.rc554487804@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2021 23:55:49 +0000
+Message-ID: <105709.rc554487853@nixpkgs.nixlore.dev>
 In-Reply-To: <105709.rc554481845@nixpkgs.nixlore.dev>
 References: <105709@nixpkgs.nixlore.dev> <105709.rc554481845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r554487804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#discussion_r554487853
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  enableParallelBuilding = true;
 > +  nativeBuildInputs = [ pkgconfig protobuf flex bison python3 ];
 
-I'm assuming it would be painful to remove all aliases of it
+actually, no, it wouldn't....
