@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/firejail: wrappedPackages
-Date: Sat, 09 Jan 2021 16:04:13 +0000
-Message-ID: <108204.c757327576@nixpkgs.nixlore.dev>
-In-Reply-To: <108204@nixpkgs.nixlore.dev>
-References: <108204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: 2.72.2 -> 3.104.0
+Date: Sat, 09 Jan 2021 17:28:42 +0000
+Message-ID: <108155.c757339422@nixpkgs.nixlore.dev>
+In-Reply-To: <108155@nixpkgs.nixlore.dev>
+References: <108155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108204#issuecomment-757327576
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108155#issuecomment-757339422
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you be interested in adding support for custom options (at least, a custom profile)?
+@ofborg build mpv
