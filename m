@@ -1,34 +1,27 @@
-From: "cfsmp3" <cfsmp3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpromhttp: 0.1.1 -> 0.1.3
-Date: Sat, 09 Jan 2021 16:17:41 +0000
-Message-ID: <108823.c757329249@nixpkgs.nixlore.dev>
-In-Reply-To: <108823@nixpkgs.nixlore.dev>
-References: <108823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Many updates
+Date: Sat, 09 Jan 2021 16:17:53 +0000
+Message-ID: <108801.c757329275@nixpkgs.nixlore.dev>
+In-Reply-To: <108801@nixpkgs.nixlore.dev>
+References: <108801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108823#issuecomment-757329249
-X-GitHub-Login: cfsmp3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801#issuecomment-757329275
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, those incompatible types the compiler is complaining about are
-actually pointers to equivalent (*) types. Can we let warnings be warnings?
-:-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-(*) On most archs.
+Result of `nixpkgs-review pr 108801` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-On Fri, Jan 8, 2021 at 6:23 PM Steve Purcell <notifications@github.com>
-wrote:
+  1 package failed to build and are new build failure:
 
-> What's your take on the failures due to warnings that are promoted to
-> errors? Is that something else that needs an upstream fix?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/108823#issuecomment-757080177>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABNMTWPW7TKBGLG5QPD44QDSY64ZTANCNFSM4V3EWRCQ>
-> .
->
+- libjson-rpc-cpp: log https://termbin.com/ku8l <https://termbin.com/ku8l>
+
+2 packages built:
+
+- argtable
+- clustal-omega
