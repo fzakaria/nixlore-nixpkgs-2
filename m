@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.python38Packages # Python3x.pkgs vs Python3xFull.pkgs - e.g. pandas
-Date: Sat, 09 Jan 2021 11:00:56 +0000
-Message-ID: <108837.c757132434@nixpkgs.nixlore.dev>
-In-Reply-To: <108837@nixpkgs.nixlore.dev>
-References: <108837@nixpkgs.nixlore.dev>
+Subject: Re: Python3x vs Python3xFull # interpreter does not know about replaced/stripped pacakges of minimal python called pkgs.python38
+Date: Sat, 09 Jan 2021 11:00:57 +0000
+Message-ID: <108840.c757132436@nixpkgs.nixlore.dev>
+In-Reply-To: <108840@nixpkgs.nixlore.dev>
+References: <108840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108837#issuecomment-757132434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108840#issuecomment-757132436
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
