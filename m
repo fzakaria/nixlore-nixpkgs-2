@@ -1,44 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Sat, 09 Jan 2021 14:17:38 +0000
-Message-ID: <108562.rc554432190@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] masscan: 1.0.5 -> 1.3.0
+Date: Sat, 09 Jan 2021 14:17:48 +0000
+Message-ID: <108858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r554432190
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108858
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-> @@ -59,6 +61,8 @@
->  }:
->  
->  let
-> +  self = pkgs.octave;
+###### Motivation for this change
+Update to latest upstream release 1.3.0.
 
-Although we wish to use `pkgs` which is usually discouraged, here I think you can use:
+Change log: https://github.com/robertdavidgraham/masscan/releases/tag/1.3.0
 
-```nix
-let
-  octavePackages = import ..../octave-packages.nix {
-    inherit self;
-    # OR:
-    octave = self;
-    # ...
-  };
-  self = stdenv.mkDerivation {
-    # ...
-    passthru = {
-      # ...
-      pkgs = octavePackages;
-      # ...
-    };
-    # ...
-  };
-in self
-```
+###### Things done
 
-And you'll use `pkgs` a bit less extensively. I don't know if it's that important, it's a matter of personal style I think, so you don't have to do this. FYI there's https://github.com/NixOS/rfcs/pull/83 were we discuss a bit how to compose packages sets in general in Nixpkgs.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108858
+base-commit: bfb53e26bb508f18f330bcafac3669665d8a3fcc
