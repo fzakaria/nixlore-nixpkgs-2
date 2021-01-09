@@ -1,12 +1,12 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Sat, 09 Jan 2021 00:42:03 +0000
-Message-ID: <108745.rc554262400@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.rc553928784@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.rc553928784@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2021 00:42:09 +0000
+Message-ID: <108745.rc554262426@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc553929050@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc553929050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554262400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554262426
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
 > @@ -0,0 +1,665 @@
 > [...]
-> +      wants = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
 > +      after = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
 > +      wantedBy = [ "multi-user.target" ];
 > +      script = ''
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        if [[ -v CREDENTIALS_DIRECTORY ]]; then
 > +          cd "$CREDENTIALS_DIRECTORY"
 > +        fi
+> +        exec ${pkgs.pomerium}/bin/pomerium -config ${cfgFile}
 
-I've set this, but haven't tested it.
+Nice! Done.
