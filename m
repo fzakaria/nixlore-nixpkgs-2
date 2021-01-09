@@ -1,26 +1,28 @@
-From: "servalcatty" <servalcatty@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 4.33.0 -> 4.34.0
-Date: Sat, 09 Jan 2021 12:41:29 +0000
-Message-ID: <108805.rc554423099@nixpkgs.nixlore.dev>
-In-Reply-To: <108805.rc554204307@nixpkgs.nixlore.dev>
-References: <108805@nixpkgs.nixlore.dev> <108805.rc554204307@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_osmium-tool:_1.12.1_=E2=86=92_1.13.0,_libosmium?= =?utf-8?q?:_2.15.6_=E2=86=92_2.16.0,_pyosmium:_3.0.1_=E2=86=92_3.1.0?=
+Date: Sat, 09 Jan 2021 12:42:57 +0000
+Message-ID: <108813.c757146861@nixpkgs.nixlore.dev>
+In-Reply-To: <108813@nixpkgs.nixlore.dev>
+References: <108813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108805#discussion_r554423099
-X-GitHub-Login: servalcatty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108813#issuecomment-757146861
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
-> @@ -50,8 +50,8 @@ let
->      buildPhase = ''
->        runHook preBuild
->  
-> -      go build -o v2ray v2ray.com/core/main
-> -      go build -o v2ctl v2ray.com/core/infra/control/main
-> +      go build -v -p $NIX_BUILD_CORES -o v2ray ./main
+> > * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+> 
+> Does it?
+> 
+> While unicode arrows (`→`) might look nicer, [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/9ff1aa8d2ce70fa2c4417eab055d182623f98429/.github/CONTRIBUTING.md#submitting-changes) seems to mandate `->` in commit messages for version changes.
+> 
+> https://github.com/NixOS/nixpkgs/blob/9ff1aa8d2ce70fa2c4417eab055d182623f98429/.github/CONTRIBUTING.md#L14-L20
 
-@SuperSandro2000 
-`-s` is for strip, but we already have default fixupPhase to strip all executables. 
-What's `-w`? `man ld` doesn't contain it.
+As far as I see, `→` is used quite often last time (among others by core committers):
+```sh
+$ git log --all --grep='→' | wc -l
+15228
+```
+So, I guess it's acceptable de facto. @FRidh, @jonringer, @jtojnar what do you think?
