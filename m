@@ -1,33 +1,39 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] nixos/podman: remove assertion that docker and podman nvidia runtimes cannot both be enabled
-Date: Sat, 09 Jan 2021 15:05:10 +0000
-Message-ID: <108862.patch.3e57cbdd3ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] nvidia-docker: no longer perform templating of container runtime config files
+Date: Sat, 09 Jan 2021 15:05:11 +0000
+Message-ID: <108862.patch.6b5b64173f2a@nixpkgs.nixlore.dev>
 In-Reply-To: <108862@nixpkgs.nixlore.dev>
 References: <108862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/3e57cbdd3ca2a9a0e6b23478bc90c2e6991f7011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/6b5b64173f2a40695ed1129f104b2a5e11ddd0f0
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/podman.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../virtualization/nvidia-docker/default.nix           | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-index b61b4197b8c5..e1ccc8c34cec 100644
---- a/nixos/modules/virtualisation/podman.nix
-+++ b/nixos/modules/virtualisation/podman.nix
-@@ -111,10 +111,6 @@ in
-           assertion = cfg.dockerCompat -> !config.virtualisation.docker.enable;
-           message = "Option dockerCompat conflicts with docker";
-         }
--        {
--          assertion = cfg.enableNvidia -> !config.virtualisation.docker.enableNvidia;
--          message = "Option enableNvidia conflicts with docker.enableNvidia";
--        }
-       ];
-     }
-   ]);
+diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
+index e0425ec32a26..50c864fdc47e 100644
+--- a/pkgs/applications/virtualization/nvidia-docker/default.nix
++++ b/pkgs/applications/virtualization/nvidia-docker/default.nix
+@@ -32,14 +32,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/{bin,etc}
+-    cp -r bin $out
+-
+-    cp ${./config.toml} $out/etc/config.toml
+-    substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc}
+-
+-    cp ${./podman-config.toml} $out/etc/podman-config.toml
+-    substituteInPlace $out/etc/podman-config.toml --subst-var-by glibcbin ${lib.getBin glibc}
++    mkdir -p $out/bin
++    cp bin/nvidia-docker $out/bin
+   '';
+ 
+   meta = {
