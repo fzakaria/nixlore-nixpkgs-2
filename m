@@ -1,24 +1,17 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom screen sharing on Gnome wayland
-Date: Sat, 09 Jan 2021 21:49:33 +0000
-Message-ID: <107233.c757372428@nixpkgs.nixlore.dev>
-In-Reply-To: <107233@nixpkgs.nixlore.dev>
-References: <107233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcft: 2.3.1 -> 2.3.2
+Date: Sat, 09 Jan 2021 21:59:31 +0000
+Message-ID: <107153.r564813480@nixpkgs.nixlore.dev>
+In-Reply-To: <107153@nixpkgs.nixlore.dev>
+References: <107153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-757372428
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107153#pullrequestreview-564813480
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @maralorn showed me that the following allows Zoom sharing on Gnome+Wayland to work:
-> 
-> ```nix
->     zoom = pkgs.zoom-us.overrideAttrs (old: {
->       postFixup = old.postFixup + ''
->         wrapProgram $out/bin/zoom-us --unset XDG_SESSION_TYPE
->       '';});
-> ```
+Approved.
 
-This gets around the error message but there doesn't appear to be a way to share the entire screen (only single applications).
+Reviewed-by: fionera <fionera@users.noreply.github.com>
