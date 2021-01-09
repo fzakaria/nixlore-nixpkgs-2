@@ -1,30 +1,27 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kmail: use multiple outputs
-Date: Sat, 09 Jan 2021 01:47:35 +0000
-Message-ID: <108824.patch.a0a30df0e6f7@nixpkgs.nixlore.dev>
-In-Reply-To: <108824@nixpkgs.nixlore.dev>
-References: <108824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
+Date: Sat, 09 Jan 2021 01:53:00 +0000
+Message-ID: <108745.rc554273648@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc553926216@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc553926216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824/commits/a0a30df0e6f7e8b8028e7e0a94ebdd4541169a95
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554273648
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kmail.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
+> @@ -0,0 +1,665 @@
+> [...]
+> +        };
+> +      };
+> +    };
+> +
+> +    secretsFile = mkOption {
+> +      type = with types; nullOr path;
+> +      default = null;
+> +      description = "Path to file containing secrets for Pomerium, in systemd EnvironmentFile format.";
 
-diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
-index ed051d631b3c..1a33eb2fe203 100644
---- a/pkgs/applications/kde/kmail.nix
-+++ b/pkgs/applications/kde/kmail.nix
-@@ -101,6 +101,7 @@ mkDerivation {
-     kleopatra
-     pim-data-exporter
-   ];
-+  outputs = [ "out" "doc" ];
-   propagatedUserEnvPkgs = [ kdepim-runtime kwallet akonadi ];
-   postFixup = ''
-     wrapProgram "$out/bin/kmail" \
+Perfect!
