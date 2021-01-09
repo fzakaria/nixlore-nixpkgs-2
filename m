@@ -1,27 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: Add myself to autoPatchelfHook
-Date: Sat, 09 Jan 2021 16:25:10 +0000
-Message-ID: <108839.rc554444625@nixpkgs.nixlore.dev>
-In-Reply-To: <108839.patch.47d1533036b0@nixpkgs.nixlore.dev>
-References: <108839@nixpkgs.nixlore.dev> <108839.patch.47d1533036b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmdstan: bump to 2.25.0
+Date: Sat, 09 Jan 2021 16:26:16 +0000
+Message-ID: <108843.rc554444768@nixpkgs.nixlore.dev>
+In-Reply-To: <108843.patch.f2749e0ad594@nixpkgs.nixlore.dev>
+References: <108843@nixpkgs.nixlore.dev> <108843.patch.f2749e0ad594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108839#discussion_r554444625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108843#discussion_r554444768
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -26,17 +26,18 @@
+> diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
+> @@ -1,16 +1,30 @@
 > [...]
-> -/pkgs/top-level/splice.nix            @Ericson2314 @matthewbauer
-> -/pkgs/top-level/release-cross.nix     @Ericson2314 @matthewbauer
-> -/pkgs/stdenv/generic                  @Ericson2314 @matthewbauer
-> -/pkgs/stdenv/cross                    @Ericson2314 @matthewbauer
-> -/pkgs/build-support/cc-wrapper        @Ericson2314 @orivej
-> -/pkgs/build-support/bintools-wrapper  @Ericson2314 @orivej
-> -/pkgs/build-support/setup-hooks       @Ericson2314
-> +/default.nix                                     @nbp
+>    };
+>  
+>    buildFlags = [ "build" ];
+>    enableParallelBuilding = true;
+>  
+> +  # Hack to avoid TMPDIR in RPATHs.
+> +  # Copied from https://github.com/NixOS/nixpkgs/commit/f5c568446a12dbf58836925c5487e5cdad1fa578
+> +  preFixup = ''rm -rf "$(pwd)" && mkdir "$(pwd)" '';
 
-I would prefer reverting this to make cherry-picking easier.
+```suggestion
+  preFixup = ''
+    rm -rf "$(pwd)"
+    mkdir "$(pwd)"
+  '';
+```
