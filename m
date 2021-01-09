@@ -1,15 +1,19 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/gitea: add cache option
-Date: Sat, 09 Jan 2021 14:43:29 +0000
-Message-ID: <108848.c757261194@nixpkgs.nixlore.dev>
-In-Reply-To: <108848@nixpkgs.nixlore.dev>
-References: <108848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/boot: Specify the type for tmpfs mounts
+Date: Sat, 09 Jan 2021 14:47:12 +0000
+Message-ID: <108860.r564788130@nixpkgs.nixlore.dev>
+In-Reply-To: <108860@nixpkgs.nixlore.dev>
+References: <108860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848#issuecomment-757261194
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108860#pullrequestreview-564788130
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.gitea.cache.<name>.enable` should always default to false, then we can leave out `services.gitea.cache.<name>.unixSocket` and just configure the unix socket as a sane default when `services.gitea.cache."redis.enable = true`. So either `gitea.cache.memcache.enable` or `gitea.cache.redis.enable` can be true.
+Approved.
+
+This LGTM. Thanks!
+
+Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
