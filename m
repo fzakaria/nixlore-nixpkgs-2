@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sn0int: specify license
-Date: Sat, 09 Jan 2021 22:23:26 +0000
-Message-ID: <108889.patch.a186a06922bd@nixpkgs.nixlore.dev>
-In-Reply-To: <108889@nixpkgs.nixlore.dev>
-References: <108889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.awkward: 1.0.1 -> 1.0.2
+Date: Sat, 09 Jan 2021 22:23:32 +0000
+Message-ID: <108771.c757376441@nixpkgs.nixlore.dev>
+In-Reply-To: <108771@nixpkgs.nixlore.dev>
+References: <108771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108889/commits/a186a06922bdc014f94b93c3618aced9e2e0876e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108771#issuecomment-757376441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sn0int/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/security/sn0int/default.nix b/pkgs/tools/security/sn0int/default.nix
-index 669bda595dbd..ef2f97cfa111 100644
---- a/pkgs/tools/security/sn0int/default.nix
-+++ b/pkgs/tools/security/sn0int/default.nix
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Semi-automatic OSINT framework and package manager";
-     homepage = "https://github.com/kpcyrd/sn0int";
--    license = licenses.gpl3;
-+    license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ xrelkd ];
-     platforms = platforms.linux;
-   };
+Result of `nixpkgs-review pr 108771` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- python39Packages.awkward: log https://termbin.com/2ixs <https://termbin.com/2ixs>
+
+2 packages built:
+
+- python37Packages.awkward
+- python38Packages.awkward
