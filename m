@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3x vs Python3xFull # interpreter does not know about replaced/stripped pacakges of minimal python called pkgs.python38
-Date: Sat, 09 Jan 2021 11:00:57 +0000
-Message-ID: <108840.c757132436@nixpkgs.nixlore.dev>
-In-Reply-To: <108840@nixpkgs.nixlore.dev>
-References: <108840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: fix hp-setup crash by adding proper NixOS PPD search path
+Date: Sat, 09 Jan 2021 11:02:45 +0000
+Message-ID: <108830.r564775753@nixpkgs.nixlore.dev>
+In-Reply-To: <108830@nixpkgs.nixlore.dev>
+References: <108830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108840#issuecomment-757132436
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108830#pullrequestreview-564775753
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/understand-nixpkgs-structure-semantic/10813/12
+This seems ok but in general I think our way of removing such FHS paths is bad and might not be reliable in future releases...
