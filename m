@@ -1,41 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/{networkd,dhcpcd}: remove udev-settle hack
-Date: Sat, 09 Jan 2021 13:38:02 +0000
-Message-ID: <107382.c757197988@nixpkgs.nixlore.dev>
-In-Reply-To: <107382@nixpkgs.nixlore.dev>
-References: <107382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmp: Make /tmp on ramdisk usable again
+Date: Sat, 09 Jan 2021 13:59:54 +0000
+Message-ID: <107497.c757219815@nixpkgs.nixlore.dev>
+In-Reply-To: <107497@nixpkgs.nixlore.dev>
+References: <107497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382#issuecomment-757197988
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107497#issuecomment-757219815
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli Thank you for the suggestion: there is indeed a problem here. I wrote this small test:
-```nix
- {
-   rename = {
-      name = "RenameInterface";
-      machine = { pkgs, ... }: {
-        virtualisation.vlans = [ 1 ];
-        networking = {
-          useNetworkd = networkd;
-          useDHCP = false;
-        };
-        services.udev.extraRules = ''
-          SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="52:54:00:12:01:01", KERNEL=="eth*", NAME="custom_name"
-        '';
-      };
-      testScript = ''
-        machine.succeed("udevadm settle")
-        print(machine.succeed("ip link show dev custom_name"))
-      '';
-    };
-}
-```
-The "scripted" variant works, but the renaming fails when netword is enabled:
- 
-    systemd-udevd[481]: eth1: Failed to rename network interface 3 from 'eth1' to 'custom_name': Device or resource busy
+After applying this change to one of my machines, the `tmp.mount` unit fails to start with:
 
-I'm not sure what this means...
+```
+Jan 09 08:44:30 albatross systemd[1]: Mounting /tmp...
+Jan 09 08:44:30 albatross mount[7403]: mount: /tmp: special device tmpfs does not exist.
+Jan 09 08:44:30 albatross systemd[1]: tmp.mount: Mount process exited, code=exited, status=32/n/a
+Jan 09 08:44:30 albatross systemd[1]: tmp.mount: Failed with result 'exit-code'.
+Jan 09 08:44:30 albatross systemd[1]: Failed to mount /tmp.
+```
+
+This documentation (https://www.freedesktop.org/software/systemd/man/systemd.mount.html) suggests that `Type` isn't necessary, but maybe for some reason it is here?
