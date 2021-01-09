@@ -1,26 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Sat, 09 Jan 2021 13:56:35 +0000
-Message-ID: <108562.rc554430141@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
+Subject: Re: systemd crashed: unable to suspend/shutdown
+Date: Sat, 09 Jan 2021 14:03:24 +0000
+Message-ID: <108746.c757221922@nixpkgs.nixlore.dev>
+In-Reply-To: <108746@nixpkgs.nixlore.dev>
+References: <108746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r554430141
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108746#issuecomment-757221922
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-> @@ -185,15 +196,25 @@ in mkDerivation rec {
->      cp test/fntests.log $out/share/octave/${pname}-${version}-fntests.log || true
->    '';
->  
-> -  passthru = {
-> +  passthru = rec {
-> +    octave = self;
->      sitePath = "share/octave/${version}/site";
-> +    sitePackages = "share/octave/octave_packages";
+@petabyteboy great to see that it is an actual reproducible bug and not just some fuckup on my system.
 
-Is it used anywhere? Seems like a superficial path to me..
+i noticed it while testing a PR, so i was not on a channel. in boot it said systemd 247
+
+i also have a admgpu
+
+now i'm back on stable since i need a stable system. 
+
+@turboMaCk you can see the current running version with `systemctl --version`
+
+when no one else on unstable runs into this since it's fixed, the issue can be closed
