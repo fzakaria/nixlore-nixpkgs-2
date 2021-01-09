@@ -1,27 +1,24 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
-Date: Sat, 09 Jan 2021 19:02:36 +0000
-Message-ID: <107652.rc554460729@nixpkgs.nixlore.dev>
-In-Reply-To: <107652.rc554459333@nixpkgs.nixlore.dev>
-References: <107652@nixpkgs.nixlore.dev> <107652.rc554459333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.demjson: fix tests, enable on Python 3.x
+Date: Sat, 09 Jan 2021 20:43:05 +0000
+Message-ID: <107718.c757364450@nixpkgs.nixlore.dev>
+In-Reply-To: <107718@nixpkgs.nixlore.dev>
+References: <107718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#discussion_r554460729
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107718#issuecomment-757364450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathics/default.nix b/pkgs/applications/science/math/mathics/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    '';
-> +
-> +    # We run tests at the `postInstall` stage. This also installs documentation.
-> +    doCheck = false;
-> +
-> +    postInstall = ''
-> +      rm $out/bin/dmathics*
-> +      SANDBOX=true python mathics/test.py --keep-going
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-The main purpose of this line is not to run tests, but to generate documentation.
+Result of `nixpkgs-review pr 107718` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.demjson
+- python38Packages.demjson
+- python39Packages.demjson
