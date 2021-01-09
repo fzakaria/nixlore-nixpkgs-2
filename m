@@ -1,15 +1,17 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libinput: Make every option optional
-Date: Sat, 09 Jan 2021 20:49:38 +0000
-Message-ID: <107676.c757365175@nixpkgs.nixlore.dev>
-In-Reply-To: <107676@nixpkgs.nixlore.dev>
-References: <107676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.demjson: fix tests, enable on Python 3.x
+Date: Sat, 09 Jan 2021 21:17:46 +0000
+Message-ID: <107718.r564811323@nixpkgs.nixlore.dev>
+In-Reply-To: <107718@nixpkgs.nixlore.dev>
+References: <107718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107676#issuecomment-757365175
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107718#pullrequestreview-564811323
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada I have a question! :sparkles: do you know how this could affect Wayland compositors using libinput, e.g. sway? Can you explain how can I maybe test it on my system, what settings could I try to tweak to see if there's a useful difference in behavior there, or maybe bugs?
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
