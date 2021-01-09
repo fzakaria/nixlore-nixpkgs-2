@@ -1,37 +1,31 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gotools: drop unnecessary optional excludedPackages
-Date: Sat, 09 Jan 2021 23:14:06 +0000
-Message-ID: <108893.patch.562db8b683a2@nixpkgs.nixlore.dev>
-In-Reply-To: <108893@nixpkgs.nixlore.dev>
-References: <108893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ds_store: init at 1.3.0
+Date: Sat, 09 Jan 2021 23:15:47 +0000
+Message-ID: <108894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108893/commits/562db8b683a26414db66a8bad572b57060cb0c40
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108894
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gotools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
-index 606092e8cdcb..2e13f67e9f77 100644
---- a/pkgs/development/tools/gotools/default.nix
-+++ b/pkgs/development/tools/gotools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, go, buildGoModule, fetchgit }:
-+{ stdenv, buildGoModule, fetchgit }:
- 
- buildGoModule rec {
-   pname = "gotools-unstable";
-@@ -40,7 +40,7 @@ buildGoModule rec {
-   '';
- 
-   excludedPackages = "\\("
--    + stdenv.lib.concatStringsSep "\\|" ([ "testdata" ] ++ stdenv.lib.optionals (stdenv.lib.versionAtLeast go.meta.branch "1.5") [ "vet" "cover" ])
-+    + stdenv.lib.concatStringsSep "\\|" ([ "testdata" "vet" "cover" ])
-     + "\\)";
- 
-   # Set GOTOOLDIR for derivations adding this to buildInputs
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108894
+base-commit: 82425ca793a5c9e78afaf6ae7eeda9b0f7f77018
