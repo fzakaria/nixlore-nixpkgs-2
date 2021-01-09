@@ -1,106 +1,161 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] qmake: Select debug or release build
-Date: Sat, 09 Jan 2021 22:15:25 +0000
-Message-ID: <108888.patch.b80ce0aecaa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] qtbase: Set cmakeFlags and NIX_CFLAGS_COMPILE in setupHook
+Date: Sat, 09 Jan 2021 22:15:26 +0000
+Message-ID: <108888.patch.7744998f04bc@nixpkgs.nixlore.dev>
 In-Reply-To: <108888@nixpkgs.nixlore.dev>
 References: <108888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888/commits/b80ce0aecaa1a233d69f3e169ad28c09146c2676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888/commits/7744998f04bc7b174baf80c7bd56917639bb169c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The qmake hook sets its own `CONFIG+=debug` or `CONFIG+=release` depending on
-how `qtbase` was built. We no longer rely on using the custom deriver for this
-feature.
 ---
- pkgs/development/libraries/qt-5/5.12/default.nix    |  1 +
- pkgs/development/libraries/qt-5/5.14/default.nix    |  1 +
- pkgs/development/libraries/qt-5/5.15/default.nix    |  1 +
- pkgs/development/libraries/qt-5/hooks/qmake-hook.sh | 12 +++++++++++-
- pkgs/development/libraries/qt-5/mkDerivation.nix    |  3 ---
- 5 files changed, 14 insertions(+), 4 deletions(-)
+ .../libraries/qt-5/5.12/default.nix           |  2 +-
+ .../libraries/qt-5/5.14/default.nix           |  2 +-
+ .../libraries/qt-5/hooks/qtbase-setup-hook.sh | 37 +++++++++++++++++++
+ .../libraries/qt-5/mkDerivation.nix           | 10 -----
+ .../libraries/qt-5/modules/qtbase.nix         |  2 +
+ 5 files changed, 41 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index cf5a0de11ad1..a092d7a78fb5 100644
+index a092d7a78fb5..e55b66d626a7 100644
 --- a/pkgs/development/libraries/qt-5/5.12/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -197,6 +197,7 @@ let
-       qmake = makeSetupHook {
-         deps = [ self.qtbase.dev ];
-         substitutions = {
-+          inherit debug;
-           fix_qmake_libtool = ../hooks/fix-qmake-libtool.sh;
-         };
-       } ../hooks/qmake-hook.sh;
+@@ -145,7 +145,7 @@ let
+         patches = patches.qtbase;
+         inherit bison cups harfbuzz libGL;
+         withGtk3 = true; inherit dconf gtk3;
+-        inherit developerBuild decryptSslTraffic;
++        inherit debug developerBuild decryptSslTraffic;
+       };
+ 
+       qtcharts = callPackage ../modules/qtcharts.nix {};
 diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-index 7139a3b73541..9c88a405d77c 100644
+index 9c88a405d77c..7be507992759 100644
 --- a/pkgs/development/libraries/qt-5/5.14/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.14/default.nix
-@@ -199,6 +199,7 @@ let
-       qmake = makeSetupHook {
-         deps = [ self.qtbase.dev ];
-         substitutions = {
-+          inherit debug;
-           fix_qmake_libtool = ../hooks/fix-qmake-libtool.sh;
-         };
-       } ../hooks/qmake-hook.sh;
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index a3a0496f160f..c3f6ab159c49 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -179,6 +179,7 @@ let
-       qmake = makeSetupHook {
-         deps = [ self.qtbase.dev ];
-         substitutions = {
-+          inherit debug;
-           fix_qmake_libtool = ../hooks/fix-qmake-libtool.sh;
-         };
-       } ../hooks/qmake-hook.sh;
-diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-index 7f6ddb76ad57..741225a5aa81 100644
---- a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-@@ -3,6 +3,9 @@
- qmakeFlags=( ${qmakeFlags-} )
+@@ -149,7 +149,7 @@ let
+         patches = patches.qtbase;
+         inherit bison cups harfbuzz libGL;
+         withGtk3 = true; inherit dconf gtk3;
+-        inherit developerBuild decryptSslTraffic;
++        inherit debug developerBuild decryptSslTraffic;
+       };
  
- qmakePrePhase() {
-+    qmakeFlags_orig=( "${qmakeFlags[@]}" )
-+
-+    # These flags must be added _before_ the flags specified in the derivation.
-     qmakeFlags=( \
-         "PREFIX=$out" \
-         "NIX_OUTPUT_OUT=$out" \
-@@ -11,8 +14,15 @@ qmakePrePhase() {
-         "NIX_OUTPUT_DOC=${!outputDev}/${qtDocPrefix:?}" \
-         "NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?}" \
-         "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}" \
--        "${qmakeFlags[@]}" \
-     )
-+
-+    if [ -n "@debug@" ]; then
-+        qmakeFlags+=( "CONFIG+=debug" )
-+    else
-+        qmakeFlags+=( "CONFIG+=release" )
+       qtcharts = callPackage ../modules/qtcharts.nix {};
+diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+index 9f2a9f06f1ab..6ea18426af3d 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+@@ -1,3 +1,14 @@
++if [[ -n "${__nix_qtbase-}" ]]; then
++    # Throw an error if a different version of Qt was already set up.
++    if [[ "$__nix_qtbase" != "@dev@" ]]; then
++        echo >&2 "Error: detected mismatched Qt dependencies:"
++        echo >&2 "    @dev@"
++        echo >&2 "    $__nix_qtbase"
++        exit 1
 +    fi
++else # Only set up Qt once.
++__nix_qtbase="@dev@"
 +
-+    qmakeFlags+=( "${qmakeFlags_orig[@]}" )
- }
- prePhases+=" qmakePrePhase"
+ qtPluginPrefix=@qtPluginPrefix@
+ qtQmlPrefix=@qtQmlPrefix@
+ qtDocPrefix=@qtDocPrefix@
+@@ -5,6 +16,20 @@ qtDocPrefix=@qtDocPrefix@
+ . @fix_qt_builtin_paths@
+ . @fix_qt_module_paths@
  
++# Disable debug symbols if qtbase was built without debugging.
++# This stops -dev paths from leaking into other outputs.
++if [ -z "@debug@" ]; then
++    NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE-}${NIX_CFLAGS_COMPILE:+ }-DQT_NO_DEBUG"
++fi
++
++# Integration with CMake:
++# Set the CMake build type corresponding to how qtbase was built.
++if [ -n "@debug@" ]; then
++    cmakeBuildType="Debug"
++else
++    cmakeBuildType="Release"
++fi
++
+ providesQtRuntime() {
+     [ -d "$1/$qtPluginPrefix" ] || [ -d "$1/$qtQmlPrefix" ]
+ }
+@@ -19,7 +44,12 @@ export QMAKEPATH
+ QMAKEMODULES=
+ export QMAKEMODULES
+ 
++declare -Ag qmakePathSeen=()
+ qmakePathHook() {
++    # Skip this path if we have seen it before.
++    # MUST use 'if' because 'qmakePathSeen[$]' may be unset.
++    if [ -n "${qmakePathSeen[$1]-}" ]; then return; fi
++    qmakePathSeen[$1]=1
+     if [ -d "$1/mkspecs" ]
+     then
+         QMAKEMODULES="${QMAKEMODULES}${QMAKEMODULES:+:}/mkspecs"
+@@ -34,7 +64,12 @@ envBuildHostHooks+=(qmakePathHook)
+ # package depending on the building package. (This is necessary in case
+ # the building package does not provide runtime dependencies itself and so
+ # would not be propagated to the user environment.)
++declare -Ag qtEnvHostTargetSeen=()
+ qtEnvHostTargetHook() {
++    # Skip this path if we have seen it before.
++    # MUST use 'if' because 'qmakePathSeen[$]' may be unset.
++    if [ -n "${qtEnvHostTargetSeen[$1]-}" ]; then return; fi
++    qtEnvHostTargetSeen[$1]=1
+     if providesQtRuntime "$1" && [ "z${!outputBin}" != "z${!outputDev}" ]
+     then
+         propagatedBuildInputs+=" $1"
+@@ -64,3 +99,5 @@ postPatchMkspecs() {
+ if [ -z "${dontPatchMkspecs-}" ]; then
+     postPhases="${postPhases-}${postPhases:+ }postPatchMkspecs"
+ fi
++
++fi
 diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
-index 2c6333cb0204..3d711e5033d4 100644
+index 3d711e5033d4..ba66dc89edee 100644
 --- a/pkgs/development/libraries/qt-5/mkDerivation.nix
 +++ b/pkgs/development/libraries/qt-5/mkDerivation.nix
-@@ -9,9 +9,6 @@ args:
+@@ -9,16 +9,6 @@ args:
  let
    args_ = {
  
--    qmakeFlags = [ ("CONFIG+=" + (if debug then "debug" else "release")) ]
--              ++ (args.qmakeFlags or []);
+-    NIX_CFLAGS_COMPILE = toString (
+-      optional (!debug) "-DQT_NO_DEBUG"
+-      ++ lib.toList (args.NIX_CFLAGS_COMPILE or []));
 -
-     NIX_CFLAGS_COMPILE = toString (
-       optional (!debug) "-DQT_NO_DEBUG"
-       ++ lib.toList (args.NIX_CFLAGS_COMPILE or []));
+-    cmakeFlags =
+-      (args.cmakeFlags or [])
+-      ++ [
+-        ("-DCMAKE_BUILD_TYPE=" + (if debug then "Debug" else "Release"))
+-      ];
+-
+     enableParallelBuilding = args.enableParallelBuilding or true;
+ 
+     nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ wrapQtAppsHook ];
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 24f1d6f81a24..e3dcc499a21d 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -22,6 +22,7 @@
+   libGL,
+   buildExamples ? false,
+   buildTests ? false,
++  debug ? false,
+   developerBuild ? false,
+   decryptSslTraffic ? false
+ }:
+@@ -39,6 +40,7 @@ stdenv.mkDerivation {
+ 
+   name = "qtbase-${version}";
+   inherit qtCompatVersion src version;
++  inherit debug;
+ 
+   propagatedBuildInputs =
+     [
