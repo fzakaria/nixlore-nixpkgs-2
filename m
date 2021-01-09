@@ -1,25 +1,28 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepsea: init at 0.9
-Date: Sat, 09 Jan 2021 20:49:16 +0000
-Message-ID: <108874.r564809806@nixpkgs.nixlore.dev>
-In-Reply-To: <108874@nixpkgs.nixlore.dev>
-References: <108874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blobwars: init at 2.00
+Date: Sat, 09 Jan 2021 20:50:26 +0000
+Message-ID: <108884.rc554471409@nixpkgs.nixlore.dev>
+In-Reply-To: <108884.patch.56a83d03bf06@nixpkgs.nixlore.dev>
+References: <108884@nixpkgs.nixlore.dev> <108884.patch.56a83d03bf06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108874#pullrequestreview-564809806
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108884#discussion_r554471409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/blobwars/default.nix b/pkgs/games/blobwars/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchurl, pkgconfig, gettext, SDL2, SDL2_image, SDL2_mixer, SDL2_net, SDL2_ttf, zlib }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "blobwars";
+> +  version = "2.00";
+> +  src = fetchurl {
 
-- [x] builds on NixOS unstable
-```
-1 package built:
-deepsea
-```
-- [x] binaries work in so far that `--help` section is output
-- [x] license correct
+```suggestion
+  version = "2.00";
 
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+  src = fetchurl {
+```
