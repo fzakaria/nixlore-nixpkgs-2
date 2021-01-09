@@ -1,27 +1,27 @@
-From: "adkabo" <adkabo@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmdstan: bump to 2.25.0
-Date: Sat, 09 Jan 2021 18:51:27 +0000
-Message-ID: <108843.rc554459625@nixpkgs.nixlore.dev>
-In-Reply-To: <108843.rc554444794@nixpkgs.nixlore.dev>
-References: <108843@nixpkgs.nixlore.dev> <108843.rc554444794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] target-isns: init at 0.6.8
+Date: Sat, 09 Jan 2021 18:52:34 +0000
+Message-ID: <108866.rc554459750@nixpkgs.nixlore.dev>
+In-Reply-To: <108866.rc554453833@nixpkgs.nixlore.dev>
+References: <108866@nixpkgs.nixlore.dev> <108866.rc554453833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108843#discussion_r554459625
-X-GitHub-Login: adkabo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108866#discussion_r554459750
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-> @@ -1,16 +1,30 @@
+> diff --git a/pkgs/os-specific/linux/targetisns/install_prefix_path.patch b/pkgs/os-specific/linux/targetisns/install_prefix_path.patch
+> @@ -0,0 +1,17 @@
 > [...]
-> +  # Copied from https://github.com/NixOS/nixpkgs/commit/f5c568446a12dbf58836925c5487e5cdad1fa578
-> +  preFixup = ''rm -rf "$(pwd)" && mkdir "$(pwd)" '';
-> +
-> +  patchPhase = ''
-> +    substituteInPlace stan/lib/stan_math/make/libraries --replace "/usr/bin/env bash" ${bash}/bin/bash
-> +
-> +    patchShebangs .
-> +      '';
+> + 
+> + add_subdirectory(src)
+> +-install(FILES target-isns.conf DESTINATION /etc/)
+> ++install(FILES target-isns.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/etc/)
+> + install(FILES target-isns.8 DESTINATION ${CMAKE_INSTALL_PREFIX}/share/man/man8/)
+> + if (SUPPORT_SYSTEMD)
+> +-  install(FILES target-isns.service DESTINATION /usr/lib/systemd/system/)
+> ++  install(FILES target-isns.service DESTINATION ${CMAKE_INSTALL_PREFIX}/usr/lib/systemd/system/)
 
-I can't find any documentation on `postPhase`. Is that a typo?
+Correct: https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html
