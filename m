@@ -1,31 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/gitea: add cache option
-Date: Sat, 09 Jan 2021 13:17:37 +0000
-Message-ID: <108848.c757178631@nixpkgs.nixlore.dev>
-In-Reply-To: <108848@nixpkgs.nixlore.dev>
-References: <108848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
+Date: Sat, 09 Jan 2021 13:18:02 +0000
+Message-ID: <108714.rc554426512@nixpkgs.nixlore.dev>
+In-Reply-To: <108714.rc554195484@nixpkgs.nixlore.dev>
+References: <108714@nixpkgs.nixlore.dev> <108714.rc554195484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848#issuecomment-757178631
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#discussion_r554426512
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I would either call this option `createRedisCacheLocally` or create a few options so the hard-coded values you set can be configured:
-```
-services.gitea.redis.createLocally = true;
-# something to configure db=0,pool_size=100,idle_timeout=180 like...
-services.gitea.redis.database = 0;
-services.gitea.redis.poolSize = 100;
-```
+> diff --git a/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix b/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    mkdir -p $out/share/gnome-shell/extensions
+> +    cp -r ${uuid} $out/share/gnome-shell/extensions
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Unite is a GNOME Shell extension which makes a few layout tweaks to the top panel and removes window decorations to make it look like Ubuntu Unity Shell.";
+> +    license = licenses.gpl3;
 
-I think my preference is to keep it simple with `createRedisCacheLocally` and let the user configure it themselves without this option if they need more customization (noting such in the `description`).
-
-Why do I care about the name? `useRedisCache` sounds like it should be flexible enough to use a remote host. I like using the word `Locally` to indicate this is not the case.
-
-Aside from that everything looks great. And keep in mind the naming is just my opinion. Maybe you disagree, in which case you can feel free to ignore me 😄 
-
-Aside from that everything looks fine from a quick glance.
-
-ping @Ma27 for review - aren't you the maintainer of this module too? 🤔  If you're not you really should be 😄
+I can't change the license.
