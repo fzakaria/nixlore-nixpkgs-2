@@ -1,81 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ugly font rendering in GTK apps when using xdg-desktop-portal
-Date: Sat, 09 Jan 2021 13:36:03 +0000
-Message-ID: <108855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jc: 1.14.0 -> 1.14.1
+Date: Sat, 09 Jan 2021 13:36:41 +0000
+Message-ID: <108856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108855
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108856
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After enabling xdg-desktop-portal, GTK apps don't have font anti-aliasing and it looks quite unbearable.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. build a vm with the following config:
-```
-{ pkgs, ... }:
+###### Motivation for this change
 
-{
-  users.users.pbb = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-  };
-  security.sudo.wheelNeedsPassword = false;
-  services.getty.autologinUser = "pbb";
-  programs.sway.enable = true;
-  systemd.user.services.xdg-desktop-portal.wantedBy = [ "default.target" ];
-  systemd.user.services.xdg-desktop-portal-wlr.wantedBy = [ "default.target" ];
-  xdg.portal.enable = true;
-  xdg.portal.gtkUsePortal = true;
-  xdg.portal.extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];
-  environment.variables.GTK_USE_PORTAL = "1";
-  environment.variables.GDK_BACKEND = "wayland";
-  environment.systemPackages = with pkgs; [
-    termite
-    dino
-    wofi
-  ];
-  programs.bash.loginShellInit = ''
-    if [ "$(tty)" == "/dev/tty1" ]; then
-      exec sway
-    fi
-  '';
-}
-```
+###### Things done
 
-2. Start a GTK application (Super+Enter for terminal -> dino)
-3. Observe the ugly font
-
-**Expected behavior**
-Fonts should look the same as before / good.
-
-**Screenshots**
-![screenshot](https://user-images.githubusercontent.com/3250809/104092899-4c5a9700-5287-11eb-94e8-5cfb2450ea63.png)
-
-
-**Additional context**
-I need the xdg-desktop-portal for desktop recording.
-
-**Notify maintainers**
-@jtojnar  @minijackson @worldofpeace 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- xdg-desktop-portal
-- gtk3
-# a list of nixos modules affected by the problem
-module:
-- xdg.portal
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/108855
+GitHub: https://github.com/NixOS/nixpkgs/pull/108856
+base-commit: b305e4dd7e6a68d06796594ce9a746c64d74c388
