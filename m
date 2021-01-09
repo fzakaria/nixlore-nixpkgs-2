@@ -1,27 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openiscsi: 2.1.2 -> 2.1.3
-Date: Sat, 09 Jan 2021 08:20:50 +0000
-Message-ID: <108821.r564693605@nixpkgs.nixlore.dev>
-In-Reply-To: <108821@nixpkgs.nixlore.dev>
-References: <108821@nixpkgs.nixlore.dev>
+Subject: Re: systemd crashed: unable to suspend/shutdown
+Date: Sat, 09 Jan 2021 08:47:56 +0000
+Message-ID: <108746.c757117854@nixpkgs.nixlore.dev>
+In-Reply-To: <108746@nixpkgs.nixlore.dev>
+References: <108746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108821#pullrequestreview-564693605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108746#issuecomment-757117854
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/108821#issuecomment-757114310)
-- [x] executables tested on x86_64
+Oh no I didn't see the error after the second `git checkout`!
 
-```bash
-$ ./openiscsi/bin/iscsiadm --help
-iscsiadm -m discoverydb [-hV] [-d debug_level] [-P printlevel] [-t type -p ip:port -I ifaceN ... [-Dl]] | [[-p ip:port -t type] [-o operation] [-n name] [-v value] [-lD]] 
-iscsiadm -m discovery [-hV] [-d debug_level] [-P printlevel] [-t type -p ip:port -I ifaceN ... [-l]] | [[-p ip:port] [-l | -D]] 
-[...]
+If you are running the commit https://github.com/NixOS/nixpkgs/pull/84158/commits/173696f216faa2d3b2504f527fd038c3668cb433, then you are using systemd 247.0:
+
+```
+[nix-shell:~/proj/nixpkgs]$ git checkout 173696f216f
+HEAD is now at 173696f216f nixos: misc plymouth support
+
+[nix-shell:~/proj/nixpkgs]$ nix-build -A systemd
+/nix/store/19b2j9a2k9plk17rqb92cvr5bkjsb011-systemd-247
+
+[nix-shell:~/proj/nixpkgs]$
 ```
 
-Please update `license = licenses.gpl2;` to `gpl2Plus`. `gpl2` is obsolete and upstream is mentioning [`or (at your option) any later version`](https://github.com/open-iscsi/open-iscsi/blob/a8fcb3737cabcf79a3a3663f43930a158d606782/usr/iser.c). Thanks.
-
-Otherwise, looks good to me.
+And I believe this is a duplicate of https://github.com/NixOS/nixpkgs/issues/106791 and is fixed by updating your system to some nixpkgs that includes systemd >=247.1.
+The corresponding upstream issue would be https://github.com/systemd/systemd/issues/17768
