@@ -1,59 +1,32 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] nvidia-docker: podman-config.toml -> nvidia-podman/config.toml
-Date: Sat, 09 Jan 2021 15:05:07 +0000
-Message-ID: <108862.patch.91b47ae43c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] nixos/docker: remove nvidia-container-runtime/config.toml creation from module
+Date: Sat, 09 Jan 2021 15:05:08 +0000
+Message-ID: <108862.patch.8f1a64953ebb@nixpkgs.nixlore.dev>
 In-Reply-To: <108862@nixpkgs.nixlore.dev>
 References: <108862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/91b47ae43c44138734b4ffacad6f9eb84506fe8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/8f1a64953ebb0d8cb53d20cc74bea2a894a98a2b
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/nvidia-docker/podman-config.toml | 13 -------------
- .../virtualization/nvidia-podman/config.toml        | 13 +++++++++++++
- 2 files changed, 13 insertions(+), 13 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/nvidia-docker/podman-config.toml
- create mode 100644 pkgs/applications/virtualization/nvidia-podman/config.toml
+ nixos/modules/virtualisation/docker.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/nvidia-docker/podman-config.toml b/pkgs/applications/virtualization/nvidia-docker/podman-config.toml
-deleted file mode 100644
-index eb39699b96b3..000000000000
---- a/pkgs/applications/virtualization/nvidia-docker/podman-config.toml
-+++ /dev/null
-@@ -1,13 +0,0 @@
--disable-require = true
--#swarm-resource = "DOCKER_RESOURCE_GPU"
--
--[nvidia-container-cli]
--#root = "/run/nvidia/driver"
--#path = "/usr/bin/nvidia-container-cli"
--environment = []
--#debug = "/var/log/nvidia-container-runtime-hook.log"
--ldcache = "/tmp/ld.so.cache"
--load-kmods = true
--no-cgroups = true
--#user = "root:video"
--ldconfig = "@@glibcbin@/bin/ldconfig"
-diff --git a/pkgs/applications/virtualization/nvidia-podman/config.toml b/pkgs/applications/virtualization/nvidia-podman/config.toml
-new file mode 100644
-index 000000000000..eb39699b96b3
---- /dev/null
-+++ b/pkgs/applications/virtualization/nvidia-podman/config.toml
-@@ -0,0 +1,13 @@
-+disable-require = true
-+#swarm-resource = "DOCKER_RESOURCE_GPU"
-+
-+[nvidia-container-cli]
-+#root = "/run/nvidia/driver"
-+#path = "/usr/bin/nvidia-container-cli"
-+environment = []
-+#debug = "/var/log/nvidia-container-runtime-hook.log"
-+ldcache = "/tmp/ld.so.cache"
-+load-kmods = true
-+no-cgroups = true
-+#user = "root:video"
-+ldconfig = "@@glibcbin@/bin/ldconfig"
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index ec257801b330..3efb13c2912d 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -215,9 +215,6 @@ in
+           message = "Option enableNvidia requires 32bit support libraries";
+         }];
+     }
+-    (mkIf cfg.enableNvidia {
+-      environment.etc."nvidia-container-runtime/config.toml".source = "${pkgs.nvidia-docker}/etc/config.toml";
+-    })
+   ]);
+ 
+   imports = [
