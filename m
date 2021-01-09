@@ -1,52 +1,52 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envoy: init at 1.16.2
-Date: Sat, 09 Jan 2021 05:07:40 +0000
-Message-ID: <108741.c757097848@nixpkgs.nixlore.dev>
-In-Reply-To: <108741@nixpkgs.nixlore.dev>
-References: <108741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiostream: init at 0.4.1
+Date: Sat, 09 Jan 2021 05:13:14 +0000
+Message-ID: <108829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741#issuecomment-757097848
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108829
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108741` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+url: https://github.com/vxgmichel/aiostream
+stars: 290
+test coverage: 100%
 
-  13 packages marked as broken and skipped:
+seems like a pretty good library, and i was surprised to see we didn't have it already
 
-- bazel-watcher
-- python37Packages.baselines
-- python37Packages.graph_nets
-- python37Packages.mask-rcnn
-- python37Packages.optuna
-- python37Packages.rl-coach
-- python38Packages.baselines
-- python38Packages.graph_nets
-- python38Packages.mask-rcnn
-- python38Packages.optuna
-- python38Packages.rl-coach
-- python39Packages.baselines
-- python39Packages.graph_nets
+###### Things done
 
-  18 packages failed to build:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+$ nixpkgs-review rev 0383c9c32dd --no-shell
 
-- bazel-remote
-- python37Packages.arviz
-- python37Packages.edward
-- python37Packages.pymc3
-- python37Packages.tensorflow (python37Packages.tensorflow-build ,python37Packages.tensorflow-build_2 ,python37Packages.tensorflowWithoutCuda ,python37Packages.tensorflow_2)
-- python37Packages.tensorflow-probability
-- python37Packages.tflearn
-- python38Packages.arviz
-- python38Packages.edward
-- python38Packages.pymc3
-- python38Packages.tensorflow (python38Packages.tensorflow-build ,python38Packages.tensorflow-build_2 ,python38Packages.tensorflowWithoutCuda ,python38Packages.tensorflow_2)
-- python38Packages.tensorflow-probability
-- python38Packages.tflearn
-- python39Packages.edward
-- python39Packages.tensorflow (python39Packages.tensorflow-build ,python39Packages.tensorflow-build_2 ,python39Packages.tensorflowWithoutCuda ,python39Packages.tensorflow_2)
-- python39Packages.tensorflow-probability
-- python39Packages.tflearn
-- tts
+Updating 99264011def..0383c9c32dd
+Fast-forward
+ pkgs/development/python-modules/aiostream/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix                    |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiostream/default.nix
+
+3 packages added:
+python37Packages.aiostream (init at 0.4.1) python38Packages.aiostream (init at 0.4.1) python39Packages.aiostream (init at 0.4.1)
+
+3 packages built:
+python37Packages.aiostream python38Packages.aiostream python39Packages.aiostream
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108829
+base-commit: 99264011def796166029ef3f69a2d355396fe67d
