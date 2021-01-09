@@ -1,21 +1,29 @@
 From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/amdgpu: add option for Display Core support
-Date: Sat, 09 Jan 2021 20:45:57 +0000
-Message-ID: <107400.r564809669@nixpkgs.nixlore.dev>
-In-Reply-To: <107400@nixpkgs.nixlore.dev>
-References: <107400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
+Date: Sat, 09 Jan 2021 20:52:10 +0000
+Message-ID: <107402.rc554471549@nixpkgs.nixlore.dev>
+In-Reply-To: <107402.patch.1c9b2f18ced6@nixpkgs.nixlore.dev>
+References: <107402@nixpkgs.nixlore.dev> <107402.patch.1c9b2f18ced6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107400#pullrequestreview-564809669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402#discussion_r554471549
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -254,8 +254,27 @@ let
+> [...]
+> +                    # Try reading it from /dev/console with a timeout
+> +                    IFS= read -t 1 -r k_user
+> +                    if [ -n "$k_user" ]; then
+> +                       ${if luks.reusePassphrases then ''
+> +                         # Remember it for the next device
+> +                         echo -n "$k_user" > /crypt-ramfs/k_user
+> +                       '' else ''
+> +                         # Don't save it to ramfs. We are very paranoid
 
-I dont know why I was tagged here. The code looks clean and understandable (except the kernel options themselves, they're like Latin to me - but it doesn't look like defaults are changing, so it's backwards compatible)
+(unrelated)
 
-I'll stamp an LGTM here but with a big caveat - I'm a noob when it comes to display drivers, I literally nuked my GPU driver on Windows last time I tried to make my discrete GPU work in my laptop. Also I don't have merge rights - and probably for a good reason for now :rofl:
-
-Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
+paranoid about someone dousing your computer in liquid nitrogen and taking out all the RAM? if an attacker has this much liquid nitrogen you got much bigger problems :laughing:
