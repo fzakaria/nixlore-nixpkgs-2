@@ -1,19 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/gitea: add cache option
-Date: Sat, 09 Jan 2021 20:41:23 +0000
-Message-ID: <108848.c757364231@nixpkgs.nixlore.dev>
-In-Reply-To: <108848@nixpkgs.nixlore.dev>
-References: <108848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] target-isns: init at 0.6.8
+Date: Sat, 09 Jan 2021 20:48:00 +0000
+Message-ID: <108866.rc554471153@nixpkgs.nixlore.dev>
+In-Reply-To: <108866.rc554454606@nixpkgs.nixlore.dev>
+References: <108866@nixpkgs.nixlore.dev> <108866.rc554454606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848#issuecomment-757364231
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108866#discussion_r554471153
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can leave a review later tonight or tomorrow @aanderse (this also applies to the other PRs where I got CCed :)).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7786,6 +7786,8 @@ in
+>  
+>    targetcli = callPackage ../os-specific/linux/targetcli { };
+>  
+> +  targetisns = callPackage ../os-specific/linux/targetisns { };
 
-> ping @Ma27 for review - aren't you the maintainer of this module too? thinking If you're not you really should be smile
-
-Since most of the modules don't have a meta.maintainers field (I don't really know about this guideline for modules tbh) I usually consider the package maintainers as responsible for the module as well unless stated otherwise... But yeah, guess I'll add myself there as well later :)
+`openiscsi` and `openisns` are then inconsistent in the same way: the package name is `open-iscsi` but directory and attribute are called `openiscsi`. I changed everything to `target-isns` to be consistent.
