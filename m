@@ -1,19 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
-Date: Sat, 09 Jan 2021 00:29:52 +0000
-Message-ID: <108750.c757061565@nixpkgs.nixlore.dev>
-In-Reply-To: <108750@nixpkgs.nixlore.dev>
-References: <108750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
+Date: Sat, 09 Jan 2021 00:29:58 +0000
+Message-ID: <108745.rc554260145@nixpkgs.nixlore.dev>
+In-Reply-To: <108745.rc553928102@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev> <108745.rc553928102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#issuecomment-757061565
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554260145
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108750` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
+> @@ -0,0 +1,665 @@
+> [...]
+> +  in mkIf cfg.enable {
+> +    systemd.services.pomerium = {
+> +      description = "Pomerium authenticating reverse proxy";
+> +      wants = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
+> +      after = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
+> +      wantedBy = [ "multi-user.target" ];
+> +      script = ''
+> +        mkdir -p "/var/lib/pomerium/autocert"
 
-  1 package built:
-
-- far2l
+In any case, it looks like Pomerium will just create the directory if it doesn't exist, so this line is superfluous.
