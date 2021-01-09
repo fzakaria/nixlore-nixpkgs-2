@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxefmsynth: init at 1.3.5
-Date: Sat, 09 Jan 2021 16:33:15 +0000
-Message-ID: <108859.rc554445418@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2021 16:33:25 +0000
+Message-ID: <108859.rc554445440@nixpkgs.nixlore.dev>
 In-Reply-To: <108859.patch.b052255e34da@nixpkgs.nixlore.dev>
 References: <108859@nixpkgs.nixlore.dev> <108859.patch.b052255e34da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108859#discussion_r554445418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108859#discussion_r554445440
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/oxefmsynth/default.nix b/pkgs/applications/audio/oxefmsynth/default.nix
 > @@ -0,0 +1,46 @@
-> +{ stdenv, fetchFromGitHub, unzip, requireFile, libX11}:
-> +
+> [...]
 > +stdenv.mkDerivation rec {
 > +  pname = "oxefmsynth";
 > +  version = "v1.3.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "oxesoft";
+> +    repo = pname;
+> +    rev = version;
 
 ```suggestion
-  version = "1.3.5";
+    rev = "v{version}";
 ```
