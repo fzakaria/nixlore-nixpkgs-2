@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Sat, 09 Jan 2021 13:50:50 +0000
-Message-ID: <108562.rc554429559@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.patch.64bacd1be6e9@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.patch.64bacd1be6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: 4.9 -> 4.10
+Date: Sat, 09 Jan 2021 13:51:11 +0000
+Message-ID: <108827.merged.1610200271@nixpkgs.nixlore.dev>
+In-Reply-To: <108827@nixpkgs.nixlore.dev>
+References: <108827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r554429559
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108827
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  let
-> +    inherit (octave) blas lapack gfortran python texinfo gnuplot;
-> +
-> +    callPackage = self.callPackage;
-> +
-> +    buildOctaveLibrary = callPackage ../development/interpreters/octave/mk-octave-derivation.nix {
-> +      inherit pkgs lib stdenv;
-> +      namePrefix = "${octave.pname}-${octave.version}";
-
-This can be defined inside `mk-octave-derivation.nix`.
+Merged into master as 805dbd3b4569da9270ea1b0f0b0e0b0d542b739f.
