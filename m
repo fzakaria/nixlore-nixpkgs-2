@@ -1,21 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver doesn't support multiple GPU setups
-Date: Sat, 09 Jan 2021 15:41:24 +0000
-Message-ID: <108018.c757324604@nixpkgs.nixlore.dev>
-In-Reply-To: <108018@nixpkgs.nixlore.dev>
-References: <108018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: 0.10.0 -> 1.0.3
+Date: Sat, 09 Jan 2021 18:29:45 +0000
+Message-ID: <108004.rc554457508@nixpkgs.nixlore.dev>
+In-Reply-To: <108004.patch.236384f0a16b@nixpkgs.nixlore.dev>
+References: <108004@nixpkgs.nixlore.dev> <108004.patch.236384f0a16b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108018#issuecomment-757324604
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108004#discussion_r554457508
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, special casing some keys does not sound unreasonable to me. It somewhat increases complexity however, that's the implementer's call to make I guess.
-I think `Option = [ "DPI" "96 x 96" ];` is not going to fly if it is expected that you can set option twice (no idea if it's really possible, just gessing)
-```
-Option "Foo" bar
-Option "Baz" bar2
-```
-does not easily map to an attrset, because you can't set the key "Option" twice in nix. That's the kind of gotchas you need to be careful of when designing RFC 42 `settings` options I think.
+> diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+> @@ -1,30 +1,47 @@
+> [...]
+> +  nativeBuildInputs = [ meson ninja pkg-config yacc doxygen ];
+> +  buildInputs = [ xkeyboard_config libxcb libxml2 ];
+> +  checkInputs = [ python3 ];
+>  
+>    mesonFlags = [
+> -    "-Denable-wayland=false"
+>      "-Dxkb-config-root=${xkeyboard_config}/etc/X11/xkb"
+> +    "-Dxkb-config-extra-path=/etc/xkb" # default=$sysconfdir/xkb ($out/etc)
+
+If this does not actually install any files to `sysconfdir`, `--sysconfdir=/etc` should be enough.
