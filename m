@@ -1,66 +1,31 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] nvidia-container-toolkit: pass nvidia-container-runtime into drv
-Date: Sat, 09 Jan 2021 15:05:19 +0000
-Message-ID: <108862.patch.8169d5c64451@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] libnvidia-container: fix license
+Date: Sat, 09 Jan 2021 15:05:20 +0000
+Message-ID: <108862.patch.7eed27754c27@nixpkgs.nixlore.dev>
 In-Reply-To: <108862@nixpkgs.nixlore.dev>
 References: <108862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/8169d5c64451122b4867b5457a1d628354162fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108862/commits/7eed27754c278d2f671fe6e41705780acdc959a5
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nvidia-container-toolkit/default.nix             |  8 +-------
- pkgs/top-level/all-packages.nix                      | 12 +++++++-----
- 2 files changed, 8 insertions(+), 12 deletions(-)
+ .../applications/virtualization/libnvidia-container/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
-index fd6edc64a0f6..1ef9603195d0 100644
---- a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
-+++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
-@@ -3,14 +3,8 @@
- , buildGoModule
- , callPackage
- , makeWrapper
--, containerRuntimePath
--, configTemplate
-+, nvidia-container-runtime
- }:
--let
--  nvidia-container-runtime = callPackage ../nvidia-container-runtime {
--    inherit containerRuntimePath configTemplate;
--  };
--in
- buildGoModule rec {
-   pname = "nvidia-container-toolkit";
-   version = "1.3.0";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d90cabd1f037..ff32fe785933 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15416,15 +15416,17 @@ in
-   nv-codec-headers = callPackage ../development/libraries/nv-codec-headers { };
- 
-   mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
--    symlinkJoin {
-+    let
-+      nvidia-container-runtime = callPackage ../applications/virtualization/nvidia-container-runtime {
-+        inherit containerRuntimePath configTemplate;
-+      };
-+    in symlinkJoin {
-       name = "nvidia-containers-${name}";
-       paths = [
-         (callPackage ../applications/virtualization/libnvidia-container { })
--        (callPackage ../applications/virtualization/nvidia-container-runtime {
--          inherit containerRuntimePath configTemplate;
--        })
-+        nvidia-container-runtime
-         (callPackage ../applications/virtualization/nvidia-container-toolkit {
--          inherit containerRuntimePath configTemplate;
-+          inherit nvidia-container-runtime;
-         })
-       ] ++ additionalPaths;
-     };
+diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
+index 15ded8b671d4..e7cfb3c7a587 100644
+--- a/pkgs/applications/virtualization/libnvidia-container/default.nix
++++ b/pkgs/applications/virtualization/libnvidia-container/default.nix
+@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://github.com/NVIDIA/libnvidia-container";
+     description = "NVIDIA container runtime library";
+-    license = licenses.bsd3;
++    license = licenses.asl20;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ cpcloud ];
+   };
