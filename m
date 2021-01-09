@@ -1,34 +1,70 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nextcloud: add phpPackage option
-Date: Sat, 09 Jan 2021 17:14:25 +0000
-Message-ID: <108872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nextcloud: add phpPackage option
+Date: Sat, 09 Jan 2021 17:14:26 +0000
+Message-ID: <108872.patch.e78f01ffd755@nixpkgs.nixlore.dev>
+In-Reply-To: <108872@nixpkgs.nixlore.dev>
+References: <108872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872/commits/e78f01ffd7557e30ea1956839562f281cd92a19e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/107875
-
-I don't use this module, so if @turion could provide testing it would be much appreciated.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108872
-base-commit: 5468a0563f0d0529a9728935896771c251d9d445
+ nixos/modules/services/web-apps/nextcloud.nix | 34 +++++++++++++------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index da019aa25079..6960f1ce8b8e 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -6,17 +6,10 @@ let
+   cfg = config.services.nextcloud;
+   fpm = config.services.phpfpm.pools.nextcloud;
+ 
+-  phpPackage =
+-    let
+-      base = pkgs.php74;
+-    in
+-      base.buildEnv {
+-        extensions = { enabled, all }: with all;
+-          enabled ++ [
+-            apcu redis memcached imagick
+-          ];
+-        extraConfig = phpOptionsStr;
+-      };
++  phpPackage = cfg.phpPackage.buildEnv {
++    extensions = { enabled, all }: enabled ++ (with all; [ apcu redis memcached imagick ]);
++    extraConfig = phpOptionsStr;
++  };
+ 
+   toKeyValue = generators.toKeyValue {
+     mkKeyValue = generators.mkKeyValueDefault {} " = ";
+@@ -116,6 +109,25 @@ in {
+       '';
+     };
+ 
++    phpPackage = mkOption {
++      type = types.package;
++      default = pkgs.php74;
++      defaultText = "pkgs.php74";
++      description = ''
++        The base PHP package to use for nextcloud.
++
++        <note><para>
++          Various modifications will automatically be applied to this package by the
++          Nextcloud module, such as setting <literal>upload_max_filesize</literal>,
++          including the <package>pkgs.php.extensions.imagick</package> extension,
++          etc...
++        </para></note>
++      '';
++      example = literalExample ''
++        pkgs.php74.withExtensions ({ enabled, all }: enabled ++ [ all.pdlib ])
++      '';
++    };
++
+     phpOptions = mkOption {
+       type = types.attrsOf types.str;
+       default = {
