@@ -1,23 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iwd: pull in upstream .link unit file
-Date: Sat, 09 Jan 2021 00:43:46 +0000
-Message-ID: <105775.c757064370@nixpkgs.nixlore.dev>
-In-Reply-To: <105775@nixpkgs.nixlore.dev>
-References: <105775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlclient: init at 4.12.0
+Date: Sat, 09 Jan 2021 00:49:41 +0000
+Message-ID: <106052.rc554263852@nixpkgs.nixlore.dev>
+In-Reply-To: <106052.patch.ca9c13d1bf9d@nixpkgs.nixlore.dev>
+References: <106052@nixpkgs.nixlore.dev> <106052.patch.ca9c13d1bf9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105775#issuecomment-757064370
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106052#discussion_r554263852
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the terrible delay of this.
+> diff --git a/pkgs/applications/networking/remote/tlclient/default.nix b/pkgs/applications/networking/remote/tlclient/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, libX11
+> +, pcsclite
+> +}:
+> +let
+> +  tlclient-desktop = fetchurl {
+> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/tlclient.desktop?h=tlclient";
+> +      sha256 = "1219pqcbzh38ffxlz26pmn2yq6d2r3s0bjn6yaz319gnl9zl39ya";
+> +  };
 
-instead of referring to the file, we should probably "set the same contents by hand" via `systemd.network.links`, for visibility and overridability (and to match how we do this by zerotier). I doubt it'll change upstream that often.
+I would prefer that you use `mkDesktopItem` instead and created a proper desktop item for NixOS. Using `copyDesktopItems` can also help adding the desktop item to your derivation without copying the generated desktop file manually. See here for details: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/X11/opentabletdriver/default.nix
 
-See https://github.com/NixOS/nixpkgs/pull/82310 / https://github.com/NixOS/nixpkgs/pull/82941 for some background.
-
-Can something like this be added to the 21.03 release notes file?
-
-> The `iwd` module now installs the upstream-provided `80-iwd.link` file, which sets the `NamePolicy=` for all wlan devices to "keep kernel", to avoid race conditions between `iwd` and `networkd`. If you don't want this, set `systemd.network.links."80-iwd" = lib.mkForce {}`.
+If you're going to use like this, at least pin to a commit so we avoid breakage if the desktop file in Arch changes: https://aur.archlinux.org/cgit/aur.git/plain/tlclient.desktop?h=tlclient&id=fd126edd54a012caa8c9ce47ab8d7fb25e982e74
