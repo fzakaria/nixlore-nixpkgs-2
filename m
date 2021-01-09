@@ -1,29 +1,22 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] target-isns: init at 0.6.8
-Date: Sat, 09 Jan 2021 17:56:06 +0000
-Message-ID: <108866.rc554453833@nixpkgs.nixlore.dev>
-In-Reply-To: <108866.r564799568@nixpkgs.nixlore.dev>
-References: <108866@nixpkgs.nixlore.dev> <108866.r564799568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: 0.6.0 -> 0.7.1
+Date: Sat, 09 Jan 2021 17:58:33 +0000
+Message-ID: <108802.c757343277@nixpkgs.nixlore.dev>
+In-Reply-To: <108802@nixpkgs.nixlore.dev>
+References: <108802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108866#discussion_r554453833
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108802#issuecomment-757343277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/targetisns/install_prefix_path.patch b/pkgs/os-specific/linux/targetisns/install_prefix_path.patch
-> @@ -0,0 +1,17 @@
-> [...]
-> + 
-> + add_subdirectory(src)
-> +-install(FILES target-isns.conf DESTINATION /etc/)
-> ++install(FILES target-isns.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/etc/)
-> + install(FILES target-isns.8 DESTINATION ${CMAKE_INSTALL_PREFIX}/share/man/man8/)
-> + if (SUPPORT_SYSTEMD)
-> +-  install(FILES target-isns.service DESTINATION /usr/lib/systemd/system/)
-> ++  install(FILES target-isns.service DESTINATION ${CMAKE_INSTALL_PREFIX}/usr/lib/systemd/system/)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I don't think this should include `/usr`.
+Result of `nixpkgs-review pr 108802` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If these are meant to be used with `systemd.packages`, I think that only works in `lib/systemd/system`. I might be wrong about that, though.
+1 package built:
+
+- alacritty
