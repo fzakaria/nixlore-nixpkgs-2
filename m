@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
-Date: Sat, 09 Jan 2021 01:53:00 +0000
-Message-ID: <108745.rc554273648@nixpkgs.nixlore.dev>
-In-Reply-To: <108745.rc553926216@nixpkgs.nixlore.dev>
-References: <108745@nixpkgs.nixlore.dev> <108745.rc553926216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Many updates
+Date: Sat, 09 Jan 2021 02:12:08 +0000
+Message-ID: <108801.c757078777@nixpkgs.nixlore.dev>
+In-Reply-To: <108801@nixpkgs.nixlore.dev>
+References: <108801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#discussion_r554273648
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801#issuecomment-757078777
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
-> @@ -0,0 +1,665 @@
-> [...]
-> +        };
-> +      };
-> +    };
-> +
-> +    secretsFile = mkOption {
-> +      type = with types; nullOr path;
-> +      default = null;
-> +      description = "Path to file containing secrets for Pomerium, in systemd EnvironmentFile format.";
+> Moving files to more meaningful locations doesn't change the outputs. After all, if someone was crazy enough, all the packages could be put in a same directory...
 
-Perfect!
+Yeah, I know, but the reason I am saying this is because this makes the review easier.
+
+For now, it is very difficult to understand what is changing because I can't really diff your changes thanks to the file you moved. If this was a separate commit I could look commit by commit to understand whats happening.
