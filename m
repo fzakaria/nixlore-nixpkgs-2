@@ -1,27 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-binutils: init at 0.3.3
-Date: Sat, 09 Jan 2021 19:18:43 +0000
-Message-ID: <108410.rc554462381@nixpkgs.nixlore.dev>
-In-Reply-To: <108410.patch.a299826a27d7@nixpkgs.nixlore.dev>
-References: <108410@nixpkgs.nixlore.dev> <108410.patch.a299826a27d7@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2021 19:18:57 +0000
+Message-ID: <108410.r564804718@nixpkgs.nixlore.dev>
+In-Reply-To: <108410@nixpkgs.nixlore.dev>
+References: <108410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108410#discussion_r554462381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108410#pullrequestreview-564804718
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-binutils/default.nix b/pkgs/development/tools/rust/cargo-binutils/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    repo = fetchFromGitHub {
-> +      owner = "rust-embedded";
-> +      repo = pname;
-> +      rev = "v${version}";
-> +      sha256 = "sha256-Dgn+f4aSsDSh+RC8yvt3ydkdtwib5jEVsnZkod5c7Vo=";
-> +    };
-> +  in runCommand "source" { } ''
-> +    cp -R ${repo} $out
+Changes requested.
 
-Can you try to contact upstream regarding them not committing `Cargo.lock`?
+your PR should have eventually two commits:
+```
+maintainers: add <me>
+<package-name>: init at <version>
+```
