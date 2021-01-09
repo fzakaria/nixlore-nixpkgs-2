@@ -1,27 +1,25 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 0.13.0 -> unstable-2020-10
-Date: Sat, 09 Jan 2021 19:46:38 +0000
-Message-ID: <108822.rc554465045@nixpkgs.nixlore.dev>
-In-Reply-To: <108822.rc554261888@nixpkgs.nixlore.dev>
-References: <108822@nixpkgs.nixlore.dev> <108822.rc554261888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: 0.12.2 -> 0.13.0
+Date: Sat, 09 Jan 2021 19:47:49 +0000
+Message-ID: <108870.r564806382@nixpkgs.nixlore.dev>
+In-Reply-To: <108870@nixpkgs.nixlore.dev>
+References: <108870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108822#discussion_r554465045
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108870#pullrequestreview-564806382
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipfs-cluster/test.patch b/pkgs/applications/networking/ipfs-cluster/test.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 521e754..cf0d777 100644
-> +--- a/peer_manager_test.go
-> ++++ b/peer_manager_test.go
-> +@@ -76,6 +76,7 @@ func clusterAddr(c *Cluster) ma.Multiaddr {
-> + }
-> + 
-> + func TestClustersPeerAdd(t *testing.T) {
-> ++	t.Skip("test is disabld by nixos")
+Approved.
 
-It failed on my machine - I expect it's a flaky test. If you feel super strongly I can reenable it, but I expect it'll fail at some point :)
+Result of `nixpkgs-review pr 108870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zola
+
+Binary works as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
