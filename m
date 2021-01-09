@@ -1,70 +1,47 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/nextcloud: add phpPackage option
-Date: Sat, 09 Jan 2021 17:14:26 +0000
-Message-ID: <108872.patch.e78f01ffd755@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nextcloud: remove duplicate php.ini entries
+Date: Sat, 09 Jan 2021 17:14:27 +0000
+Message-ID: <108872.patch.db195155faed@nixpkgs.nixlore.dev>
 In-Reply-To: <108872@nixpkgs.nixlore.dev>
 References: <108872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872/commits/e78f01ffd7557e30ea1956839562f281cd92a19e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872/commits/db195155faed908103175670febe891dd0091e36
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 34 +++++++++++++------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index da019aa25079..6960f1ce8b8e 100644
+index 6960f1ce8b8e..498570ca774b 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -6,17 +6,10 @@ let
-   cfg = config.services.nextcloud;
-   fpm = config.services.phpfpm.pools.nextcloud;
+@@ -8,7 +8,7 @@ let
  
--  phpPackage =
--    let
--      base = pkgs.php74;
--    in
--      base.buildEnv {
--        extensions = { enabled, all }: with all;
--          enabled ++ [
--            apcu redis memcached imagick
--          ];
--        extraConfig = phpOptionsStr;
--      };
-+  phpPackage = cfg.phpPackage.buildEnv {
-+    extensions = { enabled, all }: enabled ++ (with all; [ apcu redis memcached imagick ]);
-+    extraConfig = phpOptionsStr;
-+  };
+   phpPackage = cfg.phpPackage.buildEnv {
+     extensions = { enabled, all }: enabled ++ (with all; [ apcu redis memcached imagick ]);
+-    extraConfig = phpOptionsStr;
++    extraConfig = toKeyValue phpOptions;
+   };
  
    toKeyValue = generators.toKeyValue {
-     mkKeyValue = generators.mkKeyValueDefault {} " = ";
-@@ -116,6 +109,25 @@ in {
-       '';
-     };
+@@ -20,7 +20,6 @@ let
+     post_max_size = cfg.maxUploadSize;
+     memory_limit = cfg.maxUploadSize;
+   } // cfg.phpOptions;
+-  phpOptionsStr = toKeyValue phpOptions;
  
-+    phpPackage = mkOption {
-+      type = types.package;
-+      default = pkgs.php74;
-+      defaultText = "pkgs.php74";
-+      description = ''
-+        The base PHP package to use for nextcloud.
-+
-+        <note><para>
-+          Various modifications will automatically be applied to this package by the
-+          Nextcloud module, such as setting <literal>upload_max_filesize</literal>,
-+          including the <package>pkgs.php.extensions.imagick</package> extension,
-+          etc...
-+        </para></note>
-+      '';
-+      example = literalExample ''
-+        pkgs.php74.withExtensions ({ enabled, all }: enabled ++ [ all.pdlib ])
-+      '';
-+    };
-+
-     phpOptions = mkOption {
-       type = types.attrsOf types.str;
-       default = {
+   occ = pkgs.writeScriptBin "nextcloud-occ" ''
+     #! ${pkgs.runtimeShell}
+@@ -523,7 +522,6 @@ in {
+         pools.nextcloud = {
+           user = "nextcloud";
+           group = "nextcloud";
+-          phpOptions = phpOptionsStr;
+           phpPackage = phpPackage;
+           phpEnv = {
+             NEXTCLOUD_CONFIG_DIR = "${cfg.home}/config";
