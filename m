@@ -1,17 +1,28 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/boot: Specify the type for tmpfs mounts
-Date: Sat, 09 Jan 2021 23:19:46 +0000
-Message-ID: <108860.c757382582@nixpkgs.nixlore.dev>
-In-Reply-To: <108860@nixpkgs.nixlore.dev>
-References: <108860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhaversion: 3.4.2 -> 20.12.1
+Date: Sat, 09 Jan 2021 23:20:05 +0000
+Message-ID: <108777.c757382623@nixpkgs.nixlore.dev>
+In-Reply-To: <108777@nixpkgs.nixlore.dev>
+References: <108777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108860#issuecomment-757382582
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108777#issuecomment-757382623
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: https://logs.nix.samueldr.com/nixos/2021-01-10#1610240617-1610240313
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-(In summary: I don't have a preference for which PR is merged.)
+Result of `nixpkgs-review pr 108777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- python37Packages.pyhaversion: log https://termbin.com/d9fr <https://termbin.com/d9fr>
+
+3 packages built:
+
+- python37Packages.awesomeversion
+- python38Packages.awesomeversion
+- python39Packages.awesomeversion
