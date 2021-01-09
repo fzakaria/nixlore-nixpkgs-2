@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipyard: init at 0.1.17
-Date: Wed, 06 Jan 2021 14:08:14 +0000
-Message-ID: <94561.merged.1609942094@nixpkgs.nixlore.dev>
-In-Reply-To: <94561@nixpkgs.nixlore.dev>
-References: <94561@nixpkgs.nixlore.dev>
+Subject: Re: wireguard: service file naming breaks lookup via systemctl
+Date: Sat, 09 Jan 2021 18:47:54 +0000
+Message-ID: <94665.closed.1610218074@nixpkgs.nixlore.dev>
+In-Reply-To: <94665@nixpkgs.nixlore.dev>
+References: <94665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94561
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94665
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41d68e4e138eb599e04e871682eafe7af481417f.
+Closed.
