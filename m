@@ -1,36 +1,56 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-loader: fix pkg-config include directory
-Date: Sat, 09 Jan 2021 22:30:42 +0000
-Message-ID: <108890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-loader: fix pkg-config include directory
+Date: Sat, 09 Jan 2021 22:30:43 +0000
+Message-ID: <108890.patch.0fe70e7fd4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <108890@nixpkgs.nixlore.dev>
+References: <108890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108890/commits/0fe70e7fd4cf127299d63d43cf9cd996fbe6d778
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-With the last update the pkg-config file was changed to cmake variables, which made substituteInPlace ineffective.
+With the last update the pkg-config file was changed to cmake variables,
+which made substituteInPlace ineffective.
 
 Fixes #108766
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108890
-base-commit: ad87ca737de0b2b65427d87b9ebb7226fbdba3ab
+ .../libraries/vulkan-loader/default.nix          | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index c833d770aeaf..b3882a919421 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -15,19 +15,23 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config cmake ];
+   buildInputs = [ python3 xlibsWrapper libxcb libXrandr libXext wayland ];
+ 
+-  preConfigure = ''
+-    substituteInPlace loader/vulkan.pc.in \
+-      --replace 'includedir=''${prefix}/include' 'includedir=${vulkan-headers}/include' \
+-      --replace 'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' 'libdir=@CMAKE_INSTALL_LIBDIR@'
+-  '';
+-
+   cmakeFlags = [
+     "-DSYSCONFDIR=${addOpenGLRunpath.driverLink}/share"
+     "-DVULKAN_HEADERS_INSTALL_DIR=${vulkan-headers}"
++    "-DCMAKE_INSTALL_INCLUDEDIR=${vulkan-headers}/include"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+ 
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    grep -q "${vulkan-headers}/include" $dev/lib/pkgconfig/vulkan.pc || {
++      echo vulkan-headers include directory not found in pkg-config file
++      exit 1
++    }
++  '';
++
+   meta = with lib; {
+     description = "LunarG Vulkan loader";
+     homepage    = "https://www.lunarg.com";
