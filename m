@@ -1,36 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytile: init at 5.1.0
-Date: Sat, 09 Jan 2021 20:09:20 +0000
-Message-ID: <108883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytile: init at 5.1.0
+Date: Sat, 09 Jan 2021 20:09:21 +0000
+Message-ID: <108883.patch.2cd906608423@nixpkgs.nixlore.dev>
+In-Reply-To: <108883@nixpkgs.nixlore.dev>
+References: <108883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108883/commits/2cd90660842327b062c6f5216a7cc662842af67e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pytile is a simple Python library for retrieving information on Tile® Bluetooth trackers (including last location and more).
-
-https://github.com/bachya/pytile
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108883
-base-commit: e1af3f94f783e13a42235bbbe6b1ece79d971f0c
+ .../python-modules/pytile/default.nix         | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytile/default.nix
+
+diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
+new file mode 100644
+index 000000000000..d2fd99f6d166
+--- /dev/null
++++ b/pkgs/development/python-modules/pytile/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, aiohttp
++, async-timeout
++, aresponses
++, buildPythonPackage
++, fetchFromGitHub
++, poetry
++, pylint
++, pytest-aiohttp
++, pytest-asyncio
++, pytestCheckHook
++, pythonAtLeast
++}:
++buildPythonPackage rec {
++  pname = "pytile";
++  version = "5.1.0";
++  disabled = pythonAtLeast "3.9";
++
++  src = fetchFromGitHub {
++    owner = "bachya";
++    repo = pname;
++    rev = version;
++    sha256 = "0hdyb8ca4ihqf7yfkr3hbpkwz7g182ycra151y5dxn0319fillc3";
++  };
++
++  format = "pyproject";
++
++  nativeBuildInputs = [ poetry ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    pylint
++  ];
++
++  checkInputs = [
++    aresponses
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # Ignore the examples as they are prefixed with test_
++  pytestFlagsArray = [ "--ignore examples/" ];
++  pythonImportsCheck = [ "pytile" ];
++
++  meta = with lib; {
++    description = " Python API for Tile Bluetooth trackers";
++    longDescription = ''
++      pytile is a simple Python library for retrieving information on Tile
++      Bluetooth trackers (including last location and more).
++    '';
++    homepage = "https://github.com/bachya/pytile";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f38e64a29a87..779c30e8bb95 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6222,6 +6222,8 @@ in {
+ 
+   pyeverlights = callPackage ../development/python-modules/pyeverlights { };
+ 
++  pytile = callPackage ../development/python-modules/pytile { };
++
+   pytimeparse = callPackage ../development/python-modules/pytimeparse { };
+ 
+   pytmx = callPackage ../development/python-modules/pytmx { };
