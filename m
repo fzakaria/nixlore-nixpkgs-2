@@ -1,21 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobwars: init at 2.00
-Date: Sat, 09 Jan 2021 20:50:36 +0000
-Message-ID: <108884.rc554471421@nixpkgs.nixlore.dev>
-In-Reply-To: <108884.patch.56a83d03bf06@nixpkgs.nixlore.dev>
-References: <108884@nixpkgs.nixlore.dev> <108884.patch.56a83d03bf06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] target-isns: init at 0.6.8
+Date: Sat, 09 Jan 2021 20:53:00 +0000
+Message-ID: <108866.rc554471607@nixpkgs.nixlore.dev>
+In-Reply-To: <108866.rc554453833@nixpkgs.nixlore.dev>
+References: <108866@nixpkgs.nixlore.dev> <108866.rc554453833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108884#discussion_r554471421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108866#discussion_r554471607
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/blobwars/default.nix b/pkgs/games/blobwars/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchurl, pkgconfig, gettext, SDL2, SDL2_image, SDL2_mixer, SDL2_net, SDL2_ttf, zlib }:
+> diff --git a/pkgs/os-specific/linux/targetisns/install_prefix_path.patch b/pkgs/os-specific/linux/targetisns/install_prefix_path.patch
+> @@ -0,0 +1,17 @@
+> [...]
+> + 
+> + add_subdirectory(src)
+> +-install(FILES target-isns.conf DESTINATION /etc/)
+> ++install(FILES target-isns.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/etc/)
+> + install(FILES target-isns.8 DESTINATION ${CMAKE_INSTALL_PREFIX}/share/man/man8/)
+> + if (SUPPORT_SYSTEMD)
+> +-  install(FILES target-isns.service DESTINATION /usr/lib/systemd/system/)
+> ++  install(FILES target-isns.service DESTINATION ${CMAKE_INSTALL_PREFIX}/usr/lib/systemd/system/)
 
-```suggestion
-{ stdenv, fetchurl, pkg-config, gettext, SDL2, SDL2_image, SDL2_mixer, SDL2_net, SDL2_ttf, zlib }:
-```
+OK, now the systemd files get actually installed, and end up in `lib/systemd/system`. 
+I am a bit hesitant when comes to upstreaming such nix specific patches. It may take more time energy to explain the patch than just keeping in it nixpkgs.
