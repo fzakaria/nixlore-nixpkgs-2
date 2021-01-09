@@ -1,27 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
-Date: Sat, 09 Jan 2021 18:36:38 +0000
-Message-ID: <108714.rc554458202@nixpkgs.nixlore.dev>
-In-Reply-To: <108714.rc554195484@nixpkgs.nixlore.dev>
-References: <108714@nixpkgs.nixlore.dev> <108714.rc554195484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 0.3.1 -> 0.3.2
+Date: Sat, 09 Jan 2021 18:40:08 +0000
+Message-ID: <108867.merged.1610217608@nixpkgs.nixlore.dev>
+In-Reply-To: <108867@nixpkgs.nixlore.dev>
+References: <108867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#discussion_r554458202
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108867
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix b/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    mkdir -p $out/share/gnome-shell/extensions
-> +    cp -r ${uuid} $out/share/gnome-shell/extensions
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Unite is a GNOME Shell extension which makes a few layout tweaks to the top panel and removes window decorations to make it look like Ubuntu Unity Shell.";
-> +    license = licenses.gpl3;
-
-Thank you for clearing that up. I assumed that it is a different license. Which would have not reflected the correct license of the GitHub project.
+Merged into master as 9d358f1f7cb833d60dacf8b52a516ec2a753c533.
