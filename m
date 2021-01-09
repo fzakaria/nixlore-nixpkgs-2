@@ -1,23 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: pass data via json to the build to avoid whitespace issues
-Date: Sat, 09 Jan 2021 19:07:12 +0000
-Message-ID: <108779.rc554461199@nixpkgs.nixlore.dev>
-In-Reply-To: <108779.rc554141408@nixpkgs.nixlore.dev>
-References: <108779@nixpkgs.nixlore.dev> <108779.rc554141408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: fix hp-setup crash by adding proper NixOS PPD search path
+Date: Sat, 09 Jan 2021 19:08:02 +0000
+Message-ID: <108830.c757352985@nixpkgs.nixlore.dev>
+In-Reply-To: <108830@nixpkgs.nixlore.dev>
+References: <108830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108779#discussion_r554461199
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108830#issuecomment-757352985
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-> @@ -6,22 +6,19 @@ with lib;
->  
->  let
->  
-> -  etc' = filter (f: f.enable) (attrValues config.environment.etc);
-> +  etc' = lib.filter (f: f.enable) (lib.attrValues config.environment.etc);
-
-changed
+I can't comment on all the other `sed`ing, but this would be better as a patch.  I'll switch it over.  Regarding `substituteAll`, it looks like `/var/lib/cups/path` is hard coded in a handful of places in Nixpkgs rather than being accessible by any specific Nix binding or NixOS option.
