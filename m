@@ -1,16 +1,20 @@
-From: "Snoop05" <Snoop05@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Filesystems type exfat pull in the FUSE driver regardless of native support
-Date: Thu, 07 Jan 2021 23:29:06 +0000
-Message-ID: <104430.c756448786@nixpkgs.nixlore.dev>
-In-Reply-To: <104430@nixpkgs.nixlore.dev>
-References: <104430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] mariadb: 10.4.15 -> 10.4.17
+Date: Sat, 09 Jan 2021 23:30:22 +0000
+Message-ID: <104284.c757383650@nixpkgs.nixlore.dev>
+In-Reply-To: <104284@nixpkgs.nixlore.dev>
+References: <104284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104430#issuecomment-756448786
-X-GitHub-Login: Snoop05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104284#issuecomment-757383650
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/exfatprogs/exfatprogs
-should be added for proper userspace to go with the new in kernel driver
+This PR fixes the following CVEs:
+ * [CVE-2020-14812](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-14812)
+ * [CVE-2020-14765](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-14765)
+ * [CVE-2020-14776](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-14776)
+ * [CVE-2020-14789](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-14789)
+ * [CVE-2020-28912](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-28912)
