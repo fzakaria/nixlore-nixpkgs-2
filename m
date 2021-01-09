@@ -1,15 +1,17 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envoy: init at 1.16.2
-Date: Sat, 09 Jan 2021 00:48:03 +0000
-Message-ID: <108741.c757065207@nixpkgs.nixlore.dev>
-In-Reply-To: <108741@nixpkgs.nixlore.dev>
-References: <108741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pomerium: init at 0.13.3
+Date: Sat, 09 Jan 2021 00:48:19 +0000
+Message-ID: <108745.c757065245@nixpkgs.nixlore.dev>
+In-Reply-To: <108745@nixpkgs.nixlore.dev>
+References: <108745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741#issuecomment-757065207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108745#issuecomment-757065245
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 @ofborg eval
+@ofborg test pomerium
+@ofborg build pomerium
