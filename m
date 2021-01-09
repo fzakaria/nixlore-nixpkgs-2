@@ -1,31 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 09 Jan 2021 20:09:22 +0000
-Message-ID: <108883.patch.bd6bbfab13b4@nixpkgs.nixlore.dev>
-In-Reply-To: <108883@nixpkgs.nixlore.dev>
-References: <108883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy: init at 1.16.2
+Date: Sat, 09 Jan 2021 20:11:17 +0000
+Message-ID: <108741.c757360778@nixpkgs.nixlore.dev>
+In-Reply-To: <108741@nixpkgs.nixlore.dev>
+References: <108741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108883/commits/bd6bbfab13b489a88d691a11d27e62c980d95ca4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108741#issuecomment-757360778
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 108741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5429fa79925d..84596c68909d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -838,7 +838,7 @@
-     "threshold" = ps: with ps; [ ];
-     "tibber" = ps: with ps; [ ]; # missing inputs: pyTibber
-     "tikteck" = ps: with ps; [ ]; # missing inputs: tikteck
--    "tile" = ps: with ps; [ ]; # missing inputs: pytile
-+    "tile" = ps: with ps; [ pytile ];
-     "time_date" = ps: with ps; [ ];
-     "timer" = ps: with ps; [ ];
-     "tmb" = ps: with ps; [ ]; # missing inputs: tmb
+  2 packages marked as broken and skipped:
+
+- python37Packages.rl-coach
+- python38Packages.rl-coach
+
+  28 packages failed to build:
+
+- python37Packages.arviz
+- python37Packages.baselines
+- python37Packages.dm-sonnet
+- python37Packages.edward
+- python37Packages.graph_nets
+- python37Packages.mask-rcnn
+- python37Packages.optuna
+- python37Packages.pymc3
+- python37Packages.tensorflow (python37Packages.tensorflow-build ,python37Packages.tensorflow-build_2 ,python37Packages.tensorflowWithoutCuda ,python37Packages.tensorflow_2)
+- python37Packages.tensorflow-probability
+- python37Packages.tensorflowWithCuda
+- python37Packages.tflearn
+- python38Packages.arviz
+- python38Packages.baselines
+- python38Packages.dm-sonnet
+- python38Packages.edward
+- python38Packages.graph_nets
+- python38Packages.mask-rcnn
+- python38Packages.optuna
+- python38Packages.pymc3
+- python38Packages.tensorflow (python38Packages.tensorflow-build ,python38Packages.tensorflow-build_2 ,python38Packages.tensorflowWithoutCuda ,python38Packages.tensorflow_2)
+- python38Packages.tensorflow-probability
+- python38Packages.tflearn
+- python39Packages.dm-sonnet
+- python39Packages.graph_nets
+- python39Packages.tensorflow-probability
+- python39Packages.tensorflowWithCuda
+- tts
+
+  9 packages built:
+
+- bazel-remote
+- bazel-watcher
+- envoy
+- gvisor
+- python38Packages.tensorflowWithCuda
+- python39Packages.baselines
+- python39Packages.edward
+- python39Packages.tensorflow (python39Packages.tensorflow-build ,python39Packages.tensorflow-build_2 ,python39Packages.tensorflowWithoutCuda ,python39Packages.tensorflow_2)
+- python39Packages.tflearn
