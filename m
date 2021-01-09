@@ -1,21 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.10.1 -> 5.10.5
-Date: Sat, 09 Jan 2021 17:54:08 +0000
-Message-ID: <108688.c757342652@nixpkgs.nixlore.dev>
-In-Reply-To: <108688@nixpkgs.nixlore.dev>
-References: <108688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] target-isns: init at 0.6.8
+Date: Sat, 09 Jan 2021 17:56:06 +0000
+Message-ID: <108866.rc554453833@nixpkgs.nixlore.dev>
+In-Reply-To: <108866.r564799568@nixpkgs.nixlore.dev>
+References: <108866@nixpkgs.nixlore.dev> <108866.r564799568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108688#issuecomment-757342652
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108866#discussion_r554453833
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are proprietary modules and that's why they don't show up in the hydra build failures, it doesn't even attempt to build them.
+> diff --git a/pkgs/os-specific/linux/targetisns/install_prefix_path.patch b/pkgs/os-specific/linux/targetisns/install_prefix_path.patch
+> @@ -0,0 +1,17 @@
+> [...]
+> + 
+> + add_subdirectory(src)
+> +-install(FILES target-isns.conf DESTINATION /etc/)
+> ++install(FILES target-isns.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/etc/)
+> + install(FILES target-isns.8 DESTINATION ${CMAKE_INSTALL_PREFIX}/share/man/man8/)
+> + if (SUPPORT_SYSTEMD)
+> +-  install(FILES target-isns.service DESTINATION /usr/lib/systemd/system/)
+> ++  install(FILES target-isns.service DESTINATION ${CMAKE_INSTALL_PREFIX}/usr/lib/systemd/system/)
 
-amdgpu-pro is only compatible with one kernel version, the legacy nvidia drivers are even less compatible than their newest shiny BLOB of crap and the other two I wouldn't expect to be compatible with any reasonably up-to-date kernel. A quick check confirmed that just now.
+I don't think this should include `/usr`.
 
-Broken modules are simple not being marked as such when a new ABI-incompatible kernel version is added to Nixpkgs. We didn't even have the infrastructure to support doing that until very recently and I'm not sure whether that has been forward-ported from 20.09 yet.
-
-Most of these have been broken for as long as the zen kernel has been in Nixpkgs, that's why I didn't even bother investigating these "failures". The zen kernel is also fairly vanilla and, if anything, it'd support *more* modules than the mainline kernel.
+If these are meant to be used with `systemd.packages`, I think that only works in `lib/systemd/system`. I might be wrong about that, though.
