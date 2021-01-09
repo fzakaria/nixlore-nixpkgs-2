@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.folium: 0.11.0 -> 0.12.0
-Date: Sat, 09 Jan 2021 14:04:58 +0000
-Message-ID: <108790.merged.1610201098@nixpkgs.nixlore.dev>
-In-Reply-To: <108790@nixpkgs.nixlore.dev>
-References: <108790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.itemloaders: 1.0.3 -> 1.0.4
+Date: Sat, 09 Jan 2021 14:05:49 +0000
+Message-ID: <108760.merged.1610201149@nixpkgs.nixlore.dev>
+In-Reply-To: <108760@nixpkgs.nixlore.dev>
+References: <108760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108760
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcf0d7167a88ceb7687d07524d7c8588b2dceab6.
+Merged into master as a0a712c7c8908259868214f9239b1af17268bcc4.
