@@ -1,17 +1,23 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: add typechecking
-Date: Sun, 10 Jan 2021 15:36:20 +0000
-Message-ID: <108952.r564874836@nixpkgs.nixlore.dev>
-In-Reply-To: <108952@nixpkgs.nixlore.dev>
-References: <108952@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jan 2021 15:37:06 +0000
+Message-ID: <108952.rc554584096@nixpkgs.nixlore.dev>
+In-Reply-To: <108952.patch.ceda1a5eee7d@nixpkgs.nixlore.dev>
+References: <108952@nixpkgs.nixlore.dev> <108952.patch.ceda1a5eee7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108952#pullrequestreview-564874836
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108952#discussion_r554584096
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -182,7 +195,7 @@ def main():
+>          # be there on newly installed systems, so let's generate one so that
+>          # bootctl can find it and we can also pass it to write_entry() later.
+>          cmd = ["@systemd@/bin/systemd-machine-id-setup", "--print"]
+> -        machine_id = subprocess.check_output(cmd).rstrip()
+> +        machine_id = subprocess.run(cmd, text=True, capture_output=True).stdout.rstrip()
 
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Nice.
