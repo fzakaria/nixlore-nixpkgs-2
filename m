@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: build Arc from source
-Date: Sun, 10 Jan 2021 19:43:00 +0000
-Message-ID: <108274.rc554613294@nixpkgs.nixlore.dev>
-In-Reply-To: <108274.rc554598351@nixpkgs.nixlore.dev>
-References: <108274@nixpkgs.nixlore.dev> <108274.rc554598351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
+Date: Sun, 10 Jan 2021 19:46:41 +0000
+Message-ID: <108093.rc554613756@nixpkgs.nixlore.dev>
+In-Reply-To: <108093.rc554612006@nixpkgs.nixlore.dev>
+References: <108093@nixpkgs.nixlore.dev> <108093.rc554612006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274#discussion_r554613294
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#discussion_r554613756
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-> @@ -81,66 +120,76 @@ let
+> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> -  installClient = ''
+> +stdenv.mkDerivation rec {
+> +  pname = "sumneko-lua-language-server";
+> +  version = "1.10.0";
 > +
-> +  installPhase = with stdenv.lib; optionalString enableClient ''
->      install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
->      mkdir -p $out/bin
-> -    makeWrapper ${jre}/bin/java $out/bin/mindustry \
-> -      ${stdenv.lib.optionalString stdenv.isLinux "--prefix LD_LIBRARY_PATH : ${alsaLib}/lib"} \
-> +    makeWrapper ${jdk}/bin/java $out/bin/mindustry \
+> +  src = fetchFromGitHub {
+> +    owner = "sumneko";
+> +    repo = "lua-language-server";
+> +    rev = "${version}";
 
-If there was some specific reason for using `jre` with Java version 8, please unresolve this.
+fixed
