@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: build Arc from source
-Date: Sun, 10 Jan 2021 13:45:00 +0000
-Message-ID: <108274.c757478744@nixpkgs.nixlore.dev>
-In-Reply-To: <108274@nixpkgs.nixlore.dev>
-References: <108274@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_geogebra:_5-0-609-0_=E2=86=92_5-0-620-0,_geogeb?= =?utf-8?q?ra6:_6-0-609-0_=E2=86=92_6-0-620-0?=
+Date: Sun, 10 Jan 2021 13:54:01 +0000
+Message-ID: <108172.c757480074@nixpkgs.nixlore.dev>
+In-Reply-To: <108172@nixpkgs.nixlore.dev>
+References: <108172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274#issuecomment-757478744
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108172#issuecomment-757480074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's unfortunate.
-
-While you're at it then could you set meta.platforms to x86_64 and remove aarch64 from meta.broken, since it's unsupported upstream?
+@sikimir please fix the merge conflict.
