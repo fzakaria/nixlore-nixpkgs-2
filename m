@@ -1,13 +1,13 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: add typechecking
-Date: Sun, 10 Jan 2021 20:57:54 +0000
-Message-ID: <108952.rc554621860@nixpkgs.nixlore.dev>
-In-Reply-To: <108952.patch.ceda1a5eee7d@nixpkgs.nixlore.dev>
-References: <108952@nixpkgs.nixlore.dev> <108952.patch.ceda1a5eee7d@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jan 2021 21:02:47 +0000
+Message-ID: <108952.rc554622370@nixpkgs.nixlore.dev>
+In-Reply-To: <108952.rc554621860@nixpkgs.nixlore.dev>
+References: <108952@nixpkgs.nixlore.dev> <108952.rc554621860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108952#discussion_r554621860
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108952#discussion_r554622370
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +          cmd, text=True, check=True, stdout=subprocess.PIPE
 > +        ).stdout.rstrip()
 
-Why not the following (IMHO this is more readable)?
+Not really deprecated (they're not going to be removed), but `run` is the recommended way in almost all cases: https://docs.python.org/3.8/library/subprocess.html#using-the-subprocess-module
 
-```suggestion
-        machine_id = subprocess.check_output(cmd, text=True).rstrip()
-```
+BTW, the documentation of the older APIs are here: https://docs.python.org/3.8/library/subprocess.html#older-high-level-api
 
-So far I'm not aware that `check_output` is deprecated, did I miss something?
+I particularly find `run` much more readable. Instead of trying to remember what function to use in each case, now you simply need to enable/disable the flags until you have the desired behavior.
