@@ -1,47 +1,67 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] nasc: Fix compilation with gcc10
-Date: Sun, 10 Jan 2021 09:48:04 +0000
-Message-ID: <108925.patch.55444ed07f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] pythonPackages.cliff: Fix dependencies
+Date: Sun, 10 Jan 2021 09:48:05 +0000
+Message-ID: <108925.patch.aa3a78911af9@nixpkgs.nixlore.dev>
 In-Reply-To: <108925@nixpkgs.nixlore.dev>
 References: <108925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/55444ed07f9512cda681b6a0cc2cc7a6e5241c0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/aa3a78911af9645d5a292c3de568823b72edf39d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/nasc/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/cliff/default.nix          | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/math/nasc/default.nix b/pkgs/applications/science/math/nasc/default.nix
-index 40406cc45889..37173f819785 100644
---- a/pkgs/applications/science/math/nasc/default.nix
-+++ b/pkgs/applications/science/math/nasc/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , fetchFromGitHub
- , pkgconfig
-+, fetchpatch
- , python3
- , meson
- , ninja
-@@ -31,6 +32,16 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
+diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
+index f25170cc6ae7..1c551bfb0d90 100644
+--- a/pkgs/development/python-modules/cliff/default.nix
++++ b/pkgs/development/python-modules/cliff/default.nix
+@@ -7,12 +7,11 @@
+ , six
+ , stevedore
+ , pyyaml
+-, unicodecsv
+ , cmd2
+-, pytest
+-, mock
++, pytestCheckHook
+ , testtools
+ , fixtures
++, which
+ }:
  
-+  patches = [
-+    # fix compilation with gcc10
-+    (fetchpatch {
-+      url = "https://github.com/parnold-x/libqalculate/commit/4fa8f2cceada128ef19f82407226b2c230b780d5.patch";
-+      extraPrefix = "subprojects/libqalculate/";
-+      stripLen = "1";
-+      sha256 = "0kbff623zl0s6yx5avx068f2apwzxzvihjahja4qhlkqkhhzj9dm";
-+    })
+ buildPythonPackage rec {
+@@ -32,20 +31,21 @@ buildPythonPackage rec {
+     stevedore
+     pyyaml
+     cmd2
+-    unicodecsv
+   ];
+ 
+-  # remove version constraints
+   postPatch = ''
+-    sed -i '/cmd2/c\cmd2' requirements.txt
++    sed -i -e '/cmd2/c\cmd2' -e '/PrettyTable/c\PrettyTable' requirements.txt
+   '';
+ 
+-  checkInputs = [ fixtures mock pytest testtools ];
++  checkInputs = [ fixtures pytestCheckHook testtools which ];
+   # add some tests
+-  checkPhase = ''
+-    pytest cliff/tests/test_{utils,app,command,help,lister}.py \
+-      -k 'not interactive_mode'
+-  '';
++  pytestFlagsArray = [
++    "cliff/tests/test_utils.py"
++    "cliff/tests/test_app.py"
++    "cliff/tests/test_command.py"
++    "cliff/tests/test_help.py"
++    "cliff/tests/test_lister.py"
 +  ];
-+
-   nativeBuildInputs = [
-     glib # post_install.py
-     gtk3 # post_install.py
+ 
+   meta = with lib; {
+     description = "Command Line Interface Formulation Framework";
