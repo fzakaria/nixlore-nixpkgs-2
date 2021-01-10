@@ -1,17 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Sun, 10 Jan 2021 12:30:29 +0000
-Message-ID: <105153.c757468422@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: init at 2.6.2
+Date: Sun, 10 Jan 2021 19:54:23 +0000
+Message-ID: <105402.rc554614586@nixpkgs.nixlore.dev>
+In-Reply-To: <105402.rc532303222@nixpkgs.nixlore.dev>
+References: <105402@nixpkgs.nixlore.dev> <105402.rc532303222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-757468422
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105402#discussion_r554614586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~An automatic merge [failed](https://github.com/NixOS/nixpkgs/actions/runs/475584333).~~
+> diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "04bmdfcjnw0gm64r4fnqyvvsf1i9gl9212i80bvbn0d238bpyang";
+> +  };
+> +
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./dont-fetch-external-libs.patch;
+> +      inherit singleapplication qtaskbarcontrol qhotkey qonlinetranslator;
 
-Resolved in dd7235715565d6dde51b3cf5861d17484084b426
+> the upstream clearly pins those libraries to specific rev/tag.
+
+Generally we take this a bit relaxed.
