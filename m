@@ -1,38 +1,42 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/85] nixos/iwd: add release notes for changes to wireless interface renaming
-Date: Sun, 10 Jan 2021 14:46:07 +0000
-Message-ID: <108956.patch.86b3251c8024@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/85] conftest: 0.22.0 -> 0.23.0
+Date: Sun, 10 Jan 2021 14:46:08 +0000
+Message-ID: <108956.patch.473ead7488a1@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/86b3251c8024cc61cdc6f57cf0b3b60480358a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/473ead7488a114ad0ad705d2215e78700b91c2e2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2103.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/tools/conftest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index 3186eb7449fe..62cb1b3e039f 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -94,6 +94,15 @@
-      user D-Bus session available also for non-graphical logins.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <varname>networking.wireless.iwd</varname> module now installs
-+     the upstream-provided 80-iwd.link file, which sets the NamePolicy=
-+     for all wlan devices to "keep kernel", to avoid race conditions
-+     between iwd and networkd. If you don't want this, you can set
-+     <literal>systemd.network.links."80-iwd" = lib.mkForce {}</literal>.
-+    </para>
-+   </listitem>
-    <listitem>
-      <para>
-        <literal>rubyMinimal</literal> was removed due to being unused and
+diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+index 1f12afe3f748..7f2e65fd9918 100644
+--- a/pkgs/development/tools/conftest/default.nix
++++ b/pkgs/development/tools/conftest/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "conftest";
+-  version = "0.22.0";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-policy-agent";
+     repo = "conftest";
+     rev = "v${version}";
+-    sha256 = "1mjfb39h6z8dbrqxlvrvnzid7la6wj709kx7dva4126i84cmpyf1";
++    sha256 = "sha256-mSiZjpsFZfkM522f1WcJgBexiBS0o3uf1g94pjhgGVU=";
+   };
+ 
+-  vendorSha256 = "08c4brwvjp9f7cpzywxns6dkhl3jzq9ckyvphm2jnm2kxmkawbbn";
++  vendorSha256 = "sha256-iCIuEvwkbfBZ858yZZyVf5om6YLsGKRvzFmYzJBrRf4=";
+ 
+   doCheck = false;
+ 
