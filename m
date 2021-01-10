@@ -1,36 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.dnachisel: 3.2.5 -> 3.2.6
-Date: Sun, 10 Jan 2021 13:06:21 +0000
-Message-ID: <108943.patch.8dae4e7122b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.primer3: init at 0.6.1
+Date: Sun, 10 Jan 2021 13:06:22 +0000
+Message-ID: <108943.patch.0575e0d2c220@nixpkgs.nixlore.dev>
 In-Reply-To: <108943@nixpkgs.nixlore.dev>
 References: <108943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108943/commits/8dae4e7122b60d6c0d3453be1d41c855069dfc5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108943/commits/0575e0d2c220224361613c1a3491749632542930
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dnachisel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/primer3/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/primer3/default.nix
 
-diff --git a/pkgs/development/python-modules/dnachisel/default.nix b/pkgs/development/python-modules/dnachisel/default.nix
-index 465f1bb5b4d7..72d52d82c535 100644
---- a/pkgs/development/python-modules/dnachisel/default.nix
-+++ b/pkgs/development/python-modules/dnachisel/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/primer3/default.nix b/pkgs/development/python-modules/primer3/default.nix
+new file mode 100644
+index 000000000000..e8aa83ed94d9
+--- /dev/null
++++ b/pkgs/development/python-modules/primer3/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, cython
++, click
++}:
++
++buildPythonPackage rec {
++  pname = "primer3";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "libnano";
++    repo = "primer3-py";
++    rev = version;
++    sha256 = "1glybwp9w2m1ydvaphr41gj31d8fvlh40s35galfbjqa563si72g";
++  };
++
++  nativeBuildInputs = [ cython ];
++
++  # pytestCheckHook leads to a circular import issue
++  checkInputs = [ click ];
++
++  pythonImportsCheck = [ "primer3" ];
++
++  meta = with lib; {
++    description = "Oligo analysis and primer design";
++    homepage = "https://github.com/libnano/primer3-py";
++    license = with licenses; [ gpl2Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b5f6ec0d607..c7dfc66e87de 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4899,6 +4899,8 @@ in {
+   else
+     callPackage ../development/python-modules/prettytable/1.nix { };
  
- buildPythonPackage rec {
-   pname = "dnachisel";
--  version = "3.2.5";
-+  version = "3.2.6";
++  primer3 = callPackage ../development/python-modules/primer3 { };
++
+   priority = callPackage ../development/python-modules/priority { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "35301c5eda0baca5902403504e0b5a22eb65da92c2bbd23199d95c4a6bf0ef37";
-+    sha256 = "1i49cfpvjvf9610gg4jz06dl5clc8vmcpjmhnm2d1j7lhpp1ksbb";
-   };
- 
-   propagatedBuildInputs = [
+   prison = callPackage ../development/python-modules/prison { };
