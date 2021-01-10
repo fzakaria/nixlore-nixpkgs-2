@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyhaversion: 3.4.2 -> 20.12.1
-Date: Sun, 10 Jan 2021 10:02:56 +0000
-Message-ID: <108777.rc554543047@nixpkgs.nixlore.dev>
-In-Reply-To: <108777.rc554482479@nixpkgs.nixlore.dev>
-References: <108777@nixpkgs.nixlore.dev> <108777.rc554482479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] pythonPackages.*: Disable tests, nasc: Fix compilation with gcc10
+Date: Sun, 10 Jan 2021 10:03:53 +0000
+Message-ID: <108925.c757449153@nixpkgs.nixlore.dev>
+In-Reply-To: <108925@nixpkgs.nixlore.dev>
+References: <108925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108777#discussion_r554543047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925#issuecomment-757449153
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awesomeversion/default.nix b/pkgs/development/python-modules/awesomeversion/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, fetchFromGitHub
-> +, pytestCheckHook
-> +, requests
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "awesomeversion";
-> +  version = "20.12.5";
+> nasc: Fix compilation by using gcc9
 
-Added. Thanks for the input.
+This should be the last resort. Is it really not possible to stay with 10?
