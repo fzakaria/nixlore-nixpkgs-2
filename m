@@ -1,33 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rmview: init at 2.1
-Date: Sun, 10 Jan 2021 09:16:06 +0000
-Message-ID: <108798.rc554536320@nixpkgs.nixlore.dev>
-In-Reply-To: <108798.rc554101723@nixpkgs.nixlore.dev>
-References: <108798@nixpkgs.nixlore.dev> <108798.rc554101723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcem: init at 17
+Date: Sun, 10 Jan 2021 09:20:58 +0000
+Message-ID: <108907.rc554536838@nixpkgs.nixlore.dev>
+In-Reply-To: <108907.rc554520760@nixpkgs.nixlore.dev>
+References: <108907@nixpkgs.nixlore.dev> <108907.rc554520760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108798#discussion_r554536320
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108907#discussion_r554536838
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/misc/emulators/pcem/default.nix b/pkgs/misc/emulators/pcem/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  preFixup = ''
-> +    wrapQtApp "$out/bin/rmview"
-> +  '';
+> +  src = fetchzip {
+> +    url = "https://pcem-emulator.co.uk/files/PCemV${version}Linux.tar.gz";
+> +    stripRoot = false;
+> +    sha256 = "067pbnc15h6a4pnnym82klr1w8qwfm6p0pkx93gx06wvwqsxvbdv";
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "A fast live viewer for reMarkable 1 and 2";
-> +    homepage = "https://github.com/bordaigorl/rmview";
-> +    license = licenses.gpl3;
+> +  configureFlags = [ "--enable-release-build" ]
+> +    ++ optional withNetworking "--enable-networking"
 
-@thiagokokada I don't think that is true:
-
-> Each version is given a distinguishing version number. If the Program specifies that a certain numbered version of the GNU General Public License “or any later version” applies to it, you have the option of following the terms and conditions either of that numbered version or of any later version published by the Free Software Foundation. If the Program does not specify a version number of the GNU General Public License, you may choose any version ever published by the Free Software Foundation.
-
-So, it's only "or any later version" if: (1) the author explicitly specifies it's GPLv3 or later; or (2) if the author does not specify a version of the GPL at all.
-
-The README states at the end `GPLv3`, so that's a specific version and it's thus `gpl3Only`, unless somewhere else in the project (source headers, project metadata, etc.) it is specified that the 'or any later version' applies to it.
+This allows you to disable emulation of any network cards and the in-tree libslirp build. I know I wouldn't want to put any of these VMs on my network accidentally, and debated if this should be default true or default false.
