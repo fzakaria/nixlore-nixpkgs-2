@@ -1,54 +1,23 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.fzf-lsp-nvim: init at 2020-12-24
-Date: Sun, 10 Jan 2021 00:11:30 +0000
-Message-ID: <108898.patch.25452b627a60@nixpkgs.nixlore.dev>
-In-Reply-To: <108898@nixpkgs.nixlore.dev>
-References: <108898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: update 21.03 to 21.05
+Date: Sun, 10 Jan 2021 00:15:46 +0000
+Message-ID: <108899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108898/commits/25452b627a60ac8da5b3d3f057b77024b49110e4
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108899
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+The NixOS 21.03 release has been delayed to 21.05. See NixOS/rfcs#80.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 9fa6e88f88cf..2ca2da67596c 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1425,6 +1425,18 @@ let
-     meta.homepage = "https://github.com/shumphrey/fugitive-gitlab.vim/";
-   };
- 
-+  fzf-lsp-nvim = buildVimPluginFrom2Nix {
-+    pname = "fzf-lsp-nvim";
-+    version = "2020-12-24";
-+    src = fetchFromGitHub {
-+      owner = "gfanto";
-+      repo = "fzf-lsp.nvim";
-+      rev = "de69b03c9feaa4b574e4a3e053a9a33467848227";
-+      sha256 = "09kpcmnvzgsdbwd5nsnkm93khqhncb8bjl67519wjgx39g73pq50";
-+    };
-+    meta.homepage = "https://github.com/gfanto/fzf-lsp.nvim/";
-+  };
-+
-   fzf-vim = buildVimPluginFrom2Nix {
-     pname = "fzf-vim";
-     version = "2021-01-07";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 638420340599..5b5e13a362a8 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -129,6 +129,7 @@ fszymanski/deoplete-emoji
- garbas/vim-snipmate
- gentoo/gentoo-syntax
- GEverding/vim-hocon
-+gfanto/fzf-lsp.nvim@main
- gibiansky/vim-textobj-haskell
- glts/vim-textobj-comment
- godlygeek/csapprox
+There are two instances of 21.03 which have been left as is, since they
+are in stateVersion comparisons. This will ensure that existing user
+configurations which refer to 21.03 will continue to work.
+
+cc @jonringer @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108899
+base-commit: 42f23a740e980cdd33b85f83508c97092bbdea4a
