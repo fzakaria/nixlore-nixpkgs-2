@@ -1,54 +1,34 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squashfsTools: unconditionally build with lz4Support
-Date: Sun, 10 Jan 2021 11:18:49 +0000
-Message-ID: <108936.patch.579b25b5a82e@nixpkgs.nixlore.dev>
-In-Reply-To: <108936@nixpkgs.nixlore.dev>
-References: <108936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coqPackages: doc
+Date: Sun, 10 Jan 2021 11:19:27 +0000
+Message-ID: <108937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108936/commits/579b25b5a82ed6a0630c5e09d70284370e118ddc
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108937
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't think of a reason to not enable that.
----
- pkgs/tools/filesystems/squashfs/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/squashfs/default.nix b/pkgs/tools/filesystems/squashfs/default.nix
-index 645633a87e1e..16390cba238c 100644
---- a/pkgs/tools/filesystems/squashfs/default.nix
-+++ b/pkgs/tools/filesystems/squashfs/default.nix
-@@ -1,11 +1,8 @@
- { stdenv, fetchFromGitHub, zlib, xz
--, lz4 ? null
--, lz4Support ? false
-+, lz4
- , zstd
- }:
- 
--assert lz4Support -> (lz4 != null);
--
- stdenv.mkDerivation {
-   pname = "squashfs";
-   version = "4.4";
-@@ -24,15 +21,13 @@ stdenv.mkDerivation {
-     ./4k-align.patch
-   ] ++ stdenv.lib.optional stdenv.isDarwin ./darwin.patch;
- 
--  buildInputs = [ zlib xz zstd ]
--    ++ stdenv.lib.optional lz4Support lz4;
-+  buildInputs = [ zlib xz zstd lz4 ];
- 
-   preBuild = "cd squashfs-tools";
- 
-   installFlags = [ "INSTALL_DIR=\${out}/bin" ];
- 
--  makeFlags = [ "XZ_SUPPORT=1" "ZSTD_SUPPORT=1" ]
--    ++ stdenv.lib.optional lz4Support "LZ4_SUPPORT=1";
-+  makeFlags = [ "XZ_SUPPORT=1" "ZSTD_SUPPORT=1" "LZ4_SUPPORT=1" ];
- 
-   meta = {
-     homepage = "http://squashfs.sourceforge.net/";
+Changing bullet style to fix the rendering
+cf https://github.com/NixOS/nixpkgs/pull/105877#issuecomment-757434759
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108937
+base-commit: d25225b014a04031260d91a03329ea0bd73c2441
