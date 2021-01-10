@@ -1,15 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.10.1 -> 5.10.5
-Date: Sun, 10 Jan 2021 23:08:54 +0000
-Message-ID: <108688.closed.1610320134@nixpkgs.nixlore.dev>
-In-Reply-To: <108688@nixpkgs.nixlore.dev>
-References: <108688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add options for swap discarding (TRIM)
+Date: Sun, 10 Jan 2021 23:13:47 +0000
+Message-ID: <108948.rc554637941@nixpkgs.nixlore.dev>
+In-Reply-To: <108948.rc554627830@nixpkgs.nixlore.dev>
+References: <108948@nixpkgs.nixlore.dev> <108948.rc554627830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108688
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108948#discussion_r554637941
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
+> @@ -46,6 +46,12 @@ let
+>            so the keyfile path should usually start with "/mnt-root/".
+>          '';
+>        };
+> +
+> +      allowDiscards = mkOption {
+> +        default = false;
+> +        type = types.bool;
+> +        description = "cryptsetup argument --allow-discard on open";
+
+Now I copied the allowDiscards description from luksroot. Thank you!
