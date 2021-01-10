@@ -1,32 +1,34 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] Backport ZFS update in preparation for 5.10 bump
-Date: Sun, 10 Jan 2021 13:12:02 +0000
-Message-ID: <108944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests/zfs: test stable with stable linuxPackages
+Date: Sun, 10 Jan 2021 13:12:03 +0000
+Message-ID: <108944.patch.68ff9ff31b76@nixpkgs.nixlore.dev>
+In-Reply-To: <108944@nixpkgs.nixlore.dev>
+References: <108944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108944/commits/68ff9ff31b763533eceffc5af9eb74bb5cd0a2cc
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/108609#pullrequestreview-564855240
+Only unstable is supposed to be compatible with linuxPackages_latest
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 61c0e8e6570e32bb3fd6259359b39b4c9e7045b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108944
-base-commit: 724ab3a917a7c3bc27f8f917ba7b4dbd3046af35
+ nixos/tests/zfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 87e6c900c98e..756f70c7f7f2 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -8,7 +8,7 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
+ let
+ 
+   makeZfsTest = name:
+-    { kernelPackage ? pkgs.linuxPackages_latest
++    { kernelPackage ? if enableUnstable then pkgs.linuxPackages_latest else pkgs.linuxPackages
+     , enableUnstable ? false
+     , extraTest ? ""
+     }:
