@@ -1,43 +1,27 @@
-From: "midchildan" <git@midchildan.org>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fira-code: only extract the variable font
-Date: Sun, 10 Jan 2021 05:06:47 +0000
-Message-ID: <108913.patch.924fb92c5a37@nixpkgs.nixlore.dev>
-In-Reply-To: <108913@nixpkgs.nixlore.dev>
-References: <108913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clpm: init at 0.3.5
+Date: Sun, 10 Jan 2021 05:14:43 +0000
+Message-ID: <108849.rc554512817@nixpkgs.nixlore.dev>
+In-Reply-To: <108849.rc554445261@nixpkgs.nixlore.dev>
+References: <108849@nixpkgs.nixlore.dev> <108849.rc554445261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108913/commits/924fb92c5a37eb3b9515fc2a94b03f4bc484bcca
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108849#discussion_r554512817
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fira Code includes a variable font[1] file that packs all the variants
-in a single file. Including both variable and non-variable fonts would
-be redundant and cause the system to list the same font twice.
+> diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  ];
+> +
+> +  libssl = openssl.out;
+> +
+> +  buildPhase = ''
+> +    # Libs are copied working directory to avoid error when build script tries to deploy them
+> +    cp $libssl/lib/libcrypto.so.* .
+> +    cp $libssl/lib/libssl.so.* .
 
-[1]: https://en.wikipedia.org/wiki/Variable_fonts
----
- pkgs/data/fonts/fira-code/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
-index 4f0fb1e81c16..a3fac2d69d0b 100644
---- a/pkgs/data/fonts/fira-code/default.nix
-+++ b/pkgs/data/fonts/fira-code/default.nix
-@@ -7,12 +7,13 @@ in fetchzip {
- 
-   url = "https://github.com/tonsky/FiraCode/releases/download/${version}/Fira_Code_v${version}.zip";
- 
-+  # only extract the variable font because everything else is a duplicate
-   postFetch = ''
-     mkdir -p $out/share/fonts
--    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-+    unzip -j $downloadedFile '*-VF.ttf' -d $out/share/fonts/truetype
-   '';
- 
--  sha256 = "16v62wj872ba4w7qxn4l6zjgqh7lrpwh1xax1bp1x9dpz08mnq06";
-+  sha256 = "1wbfjgvr9m5azl5w49y0hpqzgcraw6spd1wnxgxlzfx57x6gcw0k";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/tonsky/FiraCode";
+Ahh, of course. Thanks for this!
