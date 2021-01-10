@@ -1,17 +1,15 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcft: 2.3.1 -> 2.3.2
-Date: Sat, 09 Jan 2021 21:59:31 +0000
-Message-ID: <107153.r564813480@nixpkgs.nixlore.dev>
-In-Reply-To: <107153@nixpkgs.nixlore.dev>
-References: <107153@nixpkgs.nixlore.dev>
+Subject: Re: zoom screen sharing on Gnome wayland
+Date: Sun, 10 Jan 2021 00:50:05 +0000
+Message-ID: <107233.c757391993@nixpkgs.nixlore.dev>
+In-Reply-To: <107233@nixpkgs.nixlore.dev>
+References: <107233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107153#pullrequestreview-564813480
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-757391993
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fionera <fionera@users.noreply.github.com>
+@davegallant Good point. I forgot to mention that.
