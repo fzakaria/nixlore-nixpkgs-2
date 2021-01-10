@@ -1,19 +1,29 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] mariadb: 10.4.15 -> 10.4.17
-Date: Sun, 10 Jan 2021 00:09:51 +0000
-Message-ID: <104284.r564819010@nixpkgs.nixlore.dev>
-In-Reply-To: <104284@nixpkgs.nixlore.dev>
-References: <104284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] staticjinja: enable tests; lift to top level
+Date: Sun, 10 Jan 2021 14:04:08 +0000
+Message-ID: <104401.rc554572191@nixpkgs.nixlore.dev>
+In-Reply-To: <104401.patch.47ae218d9e88@nixpkgs.nixlore.dev>
+References: <104401@nixpkgs.nixlore.dev> <104401.patch.47ae218d9e88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104284#pullrequestreview-564819010
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104401#discussion_r554572191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
+> @@ -1,24 +1,43 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    jinja2
+> +    docopt
+> +    easywatch
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
 
-No problems noticed by tests from nixos/tests/mysql/
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+```suggestion
+    pytestCheckHook
+```
