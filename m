@@ -1,15 +1,24 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
-Date: Sun, 10 Jan 2021 21:33:56 +0000
-Message-ID: <108938.c757547640@nixpkgs.nixlore.dev>
-In-Reply-To: <108938@nixpkgs.nixlore.dev>
-References: <108938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babelfish: init at 0.1.3
+Date: Sun, 10 Jan 2021 21:42:08 +0000
+Message-ID: <108946.rc554626890@nixpkgs.nixlore.dev>
+In-Reply-To: <108946@nixpkgs.nixlore.dev>
+References: <108946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-757547640
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108946#discussion_r554626890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doc changes in https://github.com/NixOS/nixpkgs/pull/108979
+> diff --git a/pkgs/shells/fish/plugins/babelfish.nix b/pkgs/shells/fish/plugins/babelfish.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, stdenv, buildGoModule, fetchFromGitHub }:
+> +buildGoModule rec {
+
+```suggestion
+{ lib, stdenv, buildGoModule, fetchFromGitHub }:
+
+buildGoModule rec {
+```
