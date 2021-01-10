@@ -1,21 +1,22 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen fails to build on unstable
-Date: Sun, 10 Jan 2021 01:54:34 +0000
-Message-ID: <108479.c757398745@nixpkgs.nixlore.dev>
-In-Reply-To: <108479@nixpkgs.nixlore.dev>
-References: <108479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
+Date: Sun, 10 Jan 2021 02:01:17 +0000
+Message-ID: <108512.rc554497442@nixpkgs.nixlore.dev>
+In-Reply-To: <108512.rc554319457@nixpkgs.nixlore.dev>
+References: <108512@nixpkgs.nixlore.dev> <108512.rc554319457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-757398745
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#discussion_r554497442
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bryanasdev000 I submitted a PR to remove Xen from libguestfs: #108882
-> 
-> I needed to change autoconf to version 2.64.
+> diff --git a/pkgs/applications/video/lossless-cut-bin/linuxbin.nix b/pkgs/applications/video/lossless-cut-bin/linuxbin.nix
+> @@ -0,0 +1,83 @@
+> +# Binary currently ususable (but is build successfully).
 
-I was just trying to force the build with an older version of autoconf, I tried to update libguestfs to version 1.44, it reduced the errors but it still did not build.
-
-Thanks! Excellent job!
+I tried but it still doesn't work.
+I'll remove it.
+It doesn't affect the current build result, though, as it's is in the `passthru`, and isn't used in the output.
+The working appimage build are currently used for platforms like linux and BSD.
