@@ -1,49 +1,33 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-generate-from-cpan: quote homepage, stdenv.lib -> lib
-Date: Sun, 10 Jan 2021 15:20:47 +0000
-Message-ID: <108957.patch.f12ad547600e@nixpkgs.nixlore.dev>
-In-Reply-To: <108957@nixpkgs.nixlore.dev>
-References: <108957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update zen kernels
+Date: Sun, 10 Jan 2021 15:26:57 +0000
+Message-ID: <108958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108957/commits/f12ad547600edc662ceeb9d6a4374e05ec2f014b
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108958
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/nix-generate-from-cpan.pl | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/pull/108688
 
-diff --git a/maintainers/scripts/nix-generate-from-cpan.pl b/maintainers/scripts/nix-generate-from-cpan.pl
-index f02af4ea6693..6494acb50da5 100755
---- a/maintainers/scripts/nix-generate-from-cpan.pl
-+++ b/maintainers/scripts/nix-generate-from-cpan.pl
-@@ -309,7 +309,7 @@ sub render_license {
-     # "GPL v2" or to "GPL v2 or later".
-     my $amb = 0;
- 
--    # Whether the license is available inside `stdenv.lib.licenses`.
-+    # Whether the license is available inside `lib.licenses`.
-     my $in_set = 1;
- 
-     my $nix_license = $LICENSE_MAP{$cpan_license};
-@@ -331,7 +331,7 @@ sub render_license {
-         # Avoid defining the license line.
-     }
-     elsif ($in_set) {
--        my $lic = 'stdenv.lib.licenses';
-+        my $lic = 'lib.licenses';
-         if ( @$licenses == 1 ) {
-             $license_line = "$lic.$licenses->[0]";
-         }
-@@ -449,7 +449,7 @@ print <<EOF;
-     meta = {
- EOF
- print <<EOF if defined $homepage;
--      homepage = $homepage;
-+      homepage = "$homepage";
- EOF
- print <<EOF if defined $description && $description ne "Unknown";
-       description = "$description";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108958
+base-commit: 51894963cbdc41f0cd8f571b7bcf79437d940355
