@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [20.09] Switch latest kernel to 5.10
-Date: Sun, 10 Jan 2021 11:39:55 +0000
-Message-ID: <108609.r564855240@nixpkgs.nixlore.dev>
-In-Reply-To: <108609@nixpkgs.nixlore.dev>
-References: <108609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: unconditionally build with lz4Support
+Date: Sun, 10 Jan 2021 11:40:49 +0000
+Message-ID: <108936.c757461798@nixpkgs.nixlore.dev>
+In-Reply-To: <108936@nixpkgs.nixlore.dev>
+References: <108936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108609#pullrequestreview-564855240
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108936#issuecomment-757461798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-20.09's ZFSs are not compatible with 5.10.
-
-We should at least backport https://github.com/NixOS/nixpkgs/pull/108646 to zfsUnstable before we bump _latest.
+I think so, too. https://github.com/NixOS/nixpkgs/pull/18628
