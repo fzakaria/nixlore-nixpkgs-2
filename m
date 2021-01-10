@@ -1,37 +1,31 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tensorflow-probability: mark as broken
-Date: Sun, 10 Jan 2021 21:03:46 +0000
-Message-ID: <108977.patch.4a9066586cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mxnet: switch to GCC 9
+Date: Sun, 10 Jan 2021 21:03:47 +0000
+Message-ID: <108977.patch.7d9d1c5f15f1@nixpkgs.nixlore.dev>
 In-Reply-To: <108977@nixpkgs.nixlore.dev>
 References: <108977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977/commits/4a9066586cfe215723ffb8e060d6095870f0e66b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977/commits/7d9d1c5f15f1e43b5f45c3e778f5b064209d28f1
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was broken by the Tensorflow version bump, and is non-trivial to
-correct - it now depends on dm-tree, which requires some work to build
-due to a C++ extension which appears to require Bazel to compile.
+mxnet currently doesn't compile under GCC 10 (linker failures).
 ---
- .../python-modules/tensorflow-probability/default.nix          | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-index a89c6fa307ea..91880562eb3a 100644
---- a/pkgs/development/python-modules/tensorflow-probability/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
-@@ -122,9 +122,10 @@ in buildPythonPackage {
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87a9cd51e7fd..61c1647b4ca0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27821,6 +27821,7 @@ in
  
-   meta = with lib; {
-+    broken = true;  # tf-probability 0.8.0 is not compatible with tensorflow 2.3.2
-     description = "Library for probabilistic reasoning and statistical analysis";
-     homepage = "https://www.tensorflow.org/probability/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ timokau ];
-+    maintainers = with maintainers; [];  # This package is maintainerless.
+   mxnet = callPackage ../applications/science/math/mxnet {
+     inherit (linuxPackages) nvidia_x11;
++    stdenv = gcc9Stdenv;
    };
- }
+ 
+   wxmaxima = callPackage ../applications/science/math/wxmaxima { wxGTK = wxGTK30; };
