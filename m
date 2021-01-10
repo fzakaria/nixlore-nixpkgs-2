@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox 84.0.2
-Date: Sun, 10 Jan 2021 01:29:11 +0000
-Message-ID: <108770.r564821711@nixpkgs.nixlore.dev>
-In-Reply-To: <108770@nixpkgs.nixlore.dev>
-References: <108770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sentencepiece: 0.1.94 -> 0.1.95
+Date: Sun, 10 Jan 2021 01:33:38 +0000
+Message-ID: <108756.merged.1610242418@nixpkgs.nixlore.dev>
+In-Reply-To: <108756@nixpkgs.nixlore.dev>
+References: <108756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108770#pullrequestreview-564821711
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108756
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-assuming tests pass
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 5b977aae1f10a91965cca0f12bd64c61dc367fe8.
