@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
-Date: Sun, 10 Jan 2021 16:45:29 +0000
-Message-ID: <108938.c757505954@nixpkgs.nixlore.dev>
-In-Reply-To: <108938@nixpkgs.nixlore.dev>
-References: <108938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11/xorg: stdenv.lib -> lib in meta generator
+Date: Sun, 10 Jan 2021 16:45:49 +0000
+Message-ID: <108935.merged.1610297149@nixpkgs.nixlore.dev>
+In-Reply-To: <108935@nixpkgs.nixlore.dev>
+References: <108935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-757505954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108935
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-toplevel is done https://github.com/NixOS/nixpkgs/pull/108934
+Merged into master as 66c01cf6f104997bfe25499ecc558f4dcc886a8b.
