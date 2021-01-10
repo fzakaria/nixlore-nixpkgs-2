@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
-Date: Sun, 10 Jan 2021 11:24:34 +0000
-Message-ID: <107730.rc554552731@nixpkgs.nixlore.dev>
-In-Reply-To: <107730.rc553431318@nixpkgs.nixlore.dev>
-References: <107730@nixpkgs.nixlore.dev> <107730.rc553431318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: fix build under go1.15
+Date: Sun, 10 Jan 2021 11:29:07 +0000
+Message-ID: <107940.c757460340@nixpkgs.nixlore.dev>
+In-Reply-To: <107940@nixpkgs.nixlore.dev>
+References: <107940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#discussion_r554552731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107940#issuecomment-757460340
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gl-gsync-demo/default.nix b/pkgs/games/gl-gsync-demo/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    repo = "gl-gsync-demo";
-> +    rev = "4fd963a8ad880dc2d846394c8c80b2091a119591";
-> +    sha256 = "1innsmpsd9n9ih80v16rhj2ijrl28jd7x6a4jmxdirba7mjibm8d";
-> +  };
-> +in
-> +
-> +stdenv.mkDerivation {
-> +  inherit pname version src;
+> rebased on master since it sounds like the macos failures are already fixed - I don't have (and likely never will have) a mac and thus cannot debug :|
 
-The guide you linked is not the official guide and this does not apply here. Please use rec like many other packages.
+Rebasing against master is usually not required.
