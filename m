@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: fix pkg-config include directory
-Date: Sun, 10 Jan 2021 01:35:32 +0000
-Message-ID: <108890.r564821908@nixpkgs.nixlore.dev>
-In-Reply-To: <108890@nixpkgs.nixlore.dev>
-References: <108890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php80.extensions.oci8: 2.2.0 -> 3.0.1
+Date: Sun, 10 Jan 2021 01:36:43 +0000
+Message-ID: <108904.c757397162@nixpkgs.nixlore.dev>
+In-Reply-To: <108904@nixpkgs.nixlore.dev>
+References: <108904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108890#pullrequestreview-564821908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108904#issuecomment-757397162
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Works for me as long as it builds or someone else is willing to fix it.
