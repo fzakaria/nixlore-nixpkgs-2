@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] x11/xorg: stdenv.lib -> lib in meta generator
-Date: Sun, 10 Jan 2021 11:12:33 +0000
-Message-ID: <108935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] x11/xorg: stdenv.lib -> lib in meta generator
+Date: Sun, 10 Jan 2021 11:12:34 +0000
+Message-ID: <108935.patch.e2bd9f5cfdf2@nixpkgs.nixlore.dev>
+In-Reply-To: <108935@nixpkgs.nixlore.dev>
+References: <108935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108935/commits/e2bd9f5cfdf29e214ed3077bb75d3d559af91066
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,20 @@ an artifact of the ancient origins of nixpkgs.
 
 I didn’t run the generator since it takes quite a while, but it should
 be automatically done the next time somebody updates a package.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108935
-base-commit: a905b18b46d2d1c7526a3c64caa1ca5d47997aae
+ pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index b0cab5fb88ee..a6cd8032ba70 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -311,7 +311,7 @@ foreach my $pkg (sort (keys %pkgURLs)) {
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkgconfig $nativeBuildInputsStr];
+     buildInputs = [ $buildInputsStr];$extraAttrsStr
+-    meta.platforms = stdenv.lib.platforms.unix;
++    meta.platforms = lib.platforms.unix;
+   }) {};
+ 
+ EOF
