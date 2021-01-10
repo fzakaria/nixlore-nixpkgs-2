@@ -1,15 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: add appgate-sdp to modules list
-Date: Sun, 10 Jan 2021 13:14:47 +0000
-Message-ID: <108929.merged.1610284487@nixpkgs.nixlore.dev>
-In-Reply-To: <108929@nixpkgs.nixlore.dev>
-References: <108929@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
+Date: Sun, 10 Jan 2021 13:16:42 +0000
+Message-ID: <108938.c757474684@nixpkgs.nixlore.dev>
+In-Reply-To: <108938@nixpkgs.nixlore.dev>
+References: <108938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108929
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-757474684
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cda06cb1c70312605186b84928921542a42f4a00.
+Ah. So 45K occurrences across 11.8K files.
+
+```ShellSession
+$ ag '[sS]tdenv.*\.lib' -l | wc -l
+11853
+```
