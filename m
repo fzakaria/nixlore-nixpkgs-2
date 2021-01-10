@@ -1,32 +1,73 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "Lucas Ransan" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deemix: init at 2.0.16
-Date: Sun, 10 Jan 2021 13:05:42 +0000
-Message-ID: <108942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deezer-py: init at 0.0.15
+Date: Sun, 10 Jan 2021 13:05:43 +0000
+Message-ID: <108942.patch.c6b1d8ad0381@nixpkgs.nixlore.dev>
+In-Reply-To: <108942@nixpkgs.nixlore.dev>
+References: <108942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108942/commits/c6b1d8ad03817408e3aabc6735a674e2d8dc6117
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I will package deemix-pyweb
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108942
-base-commit: c576998594b4b8790f291d17fa92d499d1dc5d42
+ .../python-modules/deezer-py/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deezer-py/default.nix
+
+diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
+new file mode 100644
+index 000000000000..824ad6f8015e
+--- /dev/null
++++ b/pkgs/development/python-modules/deezer-py/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++, eventlet
++}:
++
++buildPythonPackage rec {
++  pname = "deezer-py";
++  version = "0.0.15";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "2g/GbJ/XMzyT2SDGaBXkf0LZrebvqFzW8yGsEBzK5Gk=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    eventlet
++  ];
++
++  doCheck = false; # tcp: protocol not found
++
++  meta = with lib; {
++    description = "A wrapper for all Deezer's APIs";
++    homepage = "https://git.rip/RemixDev/deezer-py";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ luc65r ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cc390b22213f..9aed5c7d702b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1737,6 +1737,12 @@ in {
+ 
+   deeptoolsintervals = callPackage ../development/python-modules/deeptoolsintervals { };
+ 
++  deezer-py = callPackage ../development/python-modules/deezer-py {
++    eventlet = self.eventlet.override {
++      dnspython = self.dnspython_1;
++    };
++  };
++
+   deezer-python = callPackage ../development/python-modules/deezer-python { };
+ 
+   defcon = callPackage ../development/python-modules/defcon { };
