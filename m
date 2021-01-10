@@ -1,19 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfsTools: unconditionally build with lz4Support
-Date: Sun, 10 Jan 2021 15:19:48 +0000
-Message-ID: <108936.r564873384@nixpkgs.nixlore.dev>
-In-Reply-To: <108936@nixpkgs.nixlore.dev>
-References: <108936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/libinput: separate settings by mouse/touchpad
+Date: Sun, 10 Jan 2021 15:26:56 +0000
+Message-ID: <108909.c757494427@nixpkgs.nixlore.dev>
+In-Reply-To: <108909@nixpkgs.nixlore.dev>
+References: <108909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108936#pullrequestreview-564873384
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108909#issuecomment-757494427
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me!
-
-Reviewed-by: ruuda <ruuda@users.noreply.github.com>
+Rebased and tried to reduce the diff as maximum as possible to make the review easier.
