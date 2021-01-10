@@ -1,67 +1,55 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] pythonPackages.cliff: Fix dependencies
-Date: Sun, 10 Jan 2021 09:48:05 +0000
-Message-ID: <108925.patch.aa3a78911af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] pythonPackages.notmuch2: Disable tests
+Date: Sun, 10 Jan 2021 09:48:06 +0000
+Message-ID: <108925.patch.eea84e25e62d@nixpkgs.nixlore.dev>
 In-Reply-To: <108925@nixpkgs.nixlore.dev>
 References: <108925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/aa3a78911af9645d5a292c3de568823b72edf39d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/eea84e25e62d35ec0a3577900a0055b9849e53fc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cliff/default.nix          | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/notmuch/2.nix              | 7 ++++++-
+ .../python-modules/python-language-server/default.nix      | 6 +-----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-index f25170cc6ae7..1c551bfb0d90 100644
---- a/pkgs/development/python-modules/cliff/default.nix
-+++ b/pkgs/development/python-modules/cliff/default.nix
-@@ -7,12 +7,11 @@
- , six
- , stevedore
- , pyyaml
--, unicodecsv
- , cmd2
--, pytest
--, mock
-+, pytestCheckHook
- , testtools
- , fixtures
-+, which
- }:
+diff --git a/pkgs/development/python-modules/notmuch/2.nix b/pkgs/development/python-modules/notmuch/2.nix
+index 171b88108708..970928e03f40 100644
+--- a/pkgs/development/python-modules/notmuch/2.nix
++++ b/pkgs/development/python-modules/notmuch/2.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , buildPythonPackage
+ , notmuch
+ , python
+@@ -13,6 +14,10 @@ buildPythonPackage {
  
- buildPythonPackage rec {
-@@ -32,20 +31,21 @@ buildPythonPackage rec {
-     stevedore
-     pyyaml
-     cmd2
--    unicodecsv
-   ];
+   buildInputs = [ python notmuch cffi ];
  
--  # remove version constraints
-   postPatch = ''
--    sed -i '/cmd2/c\cmd2' requirements.txt
-+    sed -i -e '/cmd2/c\cmd2' -e '/PrettyTable/c\PrettyTable' requirements.txt
-   '';
- 
--  checkInputs = [ fixtures mock pytest testtools ];
-+  checkInputs = [ fixtures pytestCheckHook testtools which ];
-   # add some tests
--  checkPhase = ''
--    pytest cliff/tests/test_{utils,app,command,help,lister}.py \
--      -k 'not interactive_mode'
--  '';
-+  pytestFlagsArray = [
-+    "cliff/tests/test_utils.py"
-+    "cliff/tests/test_app.py"
-+    "cliff/tests/test_command.py"
-+    "cliff/tests/test_help.py"
-+    "cliff/tests/test_lister.py"
-+  ];
- 
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "notmuch2" ];
++
    meta = with lib; {
-     description = "Command Line Interface Formulation Framework";
+     description = "Pythonic bindings for the notmuch mail database using CFFI";
+     homepage = "https://notmuchmail.org/";
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index 85e55634806a..dc3b33a6f539 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -1,8 +1,4 @@
+-<<<<<<< HEAD
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, fetchpatch, pythonOlder, isPy27
+-=======
+-{ stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder, isPy27
+->>>>>>> 15db9043242... pythonPackages.python-language-server: 0.34.1 -> 0.36.2
++{ stdenv, lib, buildPythonPackage, fetchFromGitHub, pythonOlder, isPy27
+ , backports_functools_lru_cache, configparser, futures, future, jedi, pluggy, python-jsonrpc-server, flake8
+ , pytestCheckHook, mock, pytestcov, coverage, setuptools, ujson, flaky
+ , # Allow building a limited set of providers, e.g. ["pycodestyle"].
