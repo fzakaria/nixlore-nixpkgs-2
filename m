@@ -1,30 +1,15 @@
-From: "Timothy Stott" <stott.timothy@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/85] telegraf: add timstott as maintainer
-Date: Sun, 10 Jan 2021 14:47:01 +0000
-Message-ID: <108956.patch.db3b9282babf@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/85] Merge pull request #108889 from fabaff/bump-sn0int
+Date: Sun, 10 Jan 2021 14:47:02 +0000
+Message-ID: <108956.patch.e08f29f997b0@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/db3b9282babf8168bb2d90c46f348526851d3272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/e08f29f997b02095044e293ab739d84cb6aad557
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/telegraf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index a6a2e83cfbb6..76acc2822f40 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -27,6 +27,6 @@ buildGoModule rec {
-     description = "The plugin-driven server agent for collecting & reporting metrics";
-     license = licenses.mit;
-     homepage = "https://www.influxdata.com/time-series-platform/telegraf/";
--    maintainers = with maintainers; [ mic92 roblabla foxit64 ];
-+    maintainers = with maintainers; [ mic92 roblabla timstott foxit64 ];
-   };
- }
+[nixlore: commit e08f29f997b02095044e293ab739d84cb6aad557 is a merge and has no patch of its own.]
