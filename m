@@ -1,30 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gensio: 2.1.7 -> 2.2.1, ser2net: 4.2.1 -> 4.3.0
-Date: Sun, 10 Jan 2021 11:57:01 +0000
-Message-ID: <108808.rc554556715@nixpkgs.nixlore.dev>
-In-Reply-To: <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
-References: <108808@nixpkgs.nixlore.dev> <108808.patch.78dd741ec77c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool: 5.1 -> 5.2
+Date: Sun, 10 Jan 2021 12:01:06 +0000
+Message-ID: <108912.c757464677@nixpkgs.nixlore.dev>
+In-Reply-To: <108912@nixpkgs.nixlore.dev>
+References: <108912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808#discussion_r554556715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108912#issuecomment-757464677
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-> @@ -1,21 +1,41 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "07m8rbdk05biarc9xskwcx9lghj0dff1msxasfc6hi3jywc3xaih";
-> +    sha256 = "083khzvyvcgi9j99hbaswglivm9s6dly6spjvisvyacavaybgwgb";
-> +  };
-> +
-> +  patches =  [
-> +    (fetchpatch {
+> #105641
 
-```suggestion
-    # Fix compile error if openipmi isn't present
-    (fetchpatch {
-```
+That is for sh files which are often writte in sh. If we would add " to packages we would need to change all packages specifying any phase, pre or post.
+
+Please revert this. $out has predictable name which cannot contain spaces.
