@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hpack: add a statically built executable
-Date: Sun, 10 Jan 2021 10:55:56 +0000
-Message-ID: <108933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hpack: add a statically built executable
+Date: Sun, 10 Jan 2021 10:55:57 +0000
+Message-ID: <108933.patch.1d68a57f553b@nixpkgs.nixlore.dev>
+In-Reply-To: <108933@nixpkgs.nixlore.dev>
+References: <108933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108933/commits/1d68a57f553beb64e21aeb2b51973ee5881864d7
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 hpack is a little tool to convert a yaml spec to a cabal file, but its
 runtime closure depends on ghc if it’s not built statically.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108933
-base-commit: a5969bcd238cf8584512bb1e354172f75da375ca
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5cf5f776cad3..0944dc8c878e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22215,6 +22215,8 @@ in
+ 
+   hdl-dump = callPackage ../tools/misc/hdl-dump { };
+ 
++  hpack = haskell.lib.justStaticExecutables haskellPackages.hpack;
++
+   hpcg = callPackage ../tools/misc/hpcg/default.nix { };
+ 
+   hpl = callPackage ../tools/misc/hpl { mpi = openmpi; };
