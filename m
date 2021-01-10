@@ -1,37 +1,44 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "Timothy Stott" <stott.timothy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] telegraf: 1.16.3 -> 1.17.0
-Date: Sun, 10 Jan 2021 10:21:10 +0000
-Message-ID: <108930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegraf: 1.16.3 -> 1.17.0
+Date: Sun, 10 Jan 2021 10:21:11 +0000
+Message-ID: <108930.patch.f09a54a23f35@nixpkgs.nixlore.dev>
+In-Reply-To: <108930@nixpkgs.nixlore.dev>
+References: <108930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108930/commits/f09a54a23f35a50f5685f0b820b1c1f1d2546da4
 X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `telegraf` to latest version  v1.17.0. Release notes available [here](https://github.com/influxdata/telegraf/releases/tag/v1.17.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/cwsv4zwj0zbqsa34pn7lgvh4xqbbw1sp-telegraf-1.16.3      103.0M         
-/nix/store/11l2r06dm32hjykqy0ysgr6bd0g5apz4-telegraf-1.17.0      104.0M
-```
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108930
-base-commit: 0492b62baf62915ad19abd890dc25750a357caaf
+ pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index 2080195dc566..a6a2e83cfbb6 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "telegraf";
+-  version = "1.16.3";
++  version = "1.17.0";
+ 
+   excludedPackages = "test";
+ 
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    sha256 = "1vhxa1sdnkjy86rn2zsyf8kc3nn2fdbym3kw5zxz88mjc8iq3x0d";
++    sha256 = "1j3wi398vcvlnf1q335hhbw6bq69qclak92sg2na05cl4snw68y0";
+   };
+ 
+-  vendorSha256 = "12rh8pggpdjgw9x23qa99cj7i67iqchacgzd11m4ficxv8a4bkyc";
++  vendorSha256 = "0vb1gvmj7pmz4dljyk91smkn8japmv7mc3mgb0s1imvxala8qq83";
+ 
+   buildFlagsArray = [ ''-ldflags=
+     -w -s -X main.version=${version}
