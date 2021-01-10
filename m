@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmdstan: bump to 2.25.0
-Date: Sun, 10 Jan 2021 06:25:09 +0000
-Message-ID: <108843.rc554519046@nixpkgs.nixlore.dev>
-In-Reply-To: <108843.rc554444794@nixpkgs.nixlore.dev>
-References: <108843@nixpkgs.nixlore.dev> <108843.rc554444794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcem: init at 17
+Date: Sun, 10 Jan 2021 06:42:55 +0000
+Message-ID: <108907.rc554520554@nixpkgs.nixlore.dev>
+In-Reply-To: <108907.patch.6ae087f4b29c@nixpkgs.nixlore.dev>
+References: <108907@nixpkgs.nixlore.dev> <108907.patch.6ae087f4b29c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108843#discussion_r554519046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108907#discussion_r554520554
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-> @@ -1,16 +1,30 @@
-> [...]
-> +  # Copied from https://github.com/NixOS/nixpkgs/commit/f5c568446a12dbf58836925c5487e5cdad1fa578
-> +  preFixup = ''rm -rf "$(pwd)" && mkdir "$(pwd)" '';
-> +
-> +  patchPhase = ''
-> +    substituteInPlace stan/lib/stan_math/make/libraries --replace "/usr/bin/env bash" ${bash}/bin/bash
-> +
-> +    patchShebangs .
-> +      '';
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8879,6 +8879,12 @@
+>      githubId = 649832;
+>      name = "Teo Klestrup Röijezon";
+>    };
+> +  terin = {
 
-Yeah it is. I meant postPatch.
+Please put this into a separate commit with the message ``maintainers: add terin``.
