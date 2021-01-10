@@ -1,19 +1,19 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: also use git if deepClone or leaveDotGit is used
-Date: Sun, 10 Jan 2021 15:58:53 +0000
-Message-ID: <107322.r564876830@nixpkgs.nixlore.dev>
-In-Reply-To: <107322@nixpkgs.nixlore.dev>
-References: <107322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashup-events: init at it's-complicated
+Date: Sun, 10 Jan 2021 16:11:19 +0000
+Message-ID: <107182.c757500819@nixpkgs.nixlore.dev>
+In-Reply-To: <107182@nixpkgs.nixlore.dev>
+References: <107182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107322#pullrequestreview-564876830
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107182#issuecomment-757500819
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The problem with that is that I need to remember it for this PR which I don't see myself doing.
 
-LGTM! Not merging straight away as IMO this will need some more opinions, but I do believe it'd help.
+> I wouldn't mind if someone else could also take a look.
 
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+I think I just misread you as saying something more like, "if this were already squashed, I would merge it now" :)
