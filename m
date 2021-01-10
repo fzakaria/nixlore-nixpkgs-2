@@ -1,75 +1,31 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tor-browser-bundle-bin: download error
-Date: Sun, 10 Jan 2021 14:43:20 +0000
-Message-ID: <108954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/tarsnap: document timestamp format
+Date: Sun, 10 Jan 2021 14:45:08 +0000
+Message-ID: <108955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108954
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108955
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The download for `tor-browser-bundle-bin` fails with a 404 error.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-nix-shell -p pkgs.tor-browser-bundle-bin
-```
+###### Things done
 
-**Expected behavior**
-Tor installs
-
-**Additional context**
-```
-these 2 derivations will be built:
-  /nix/store/pwq01c17ayvzv6hjdxgl838dcgc1bs4f-tor-browser-linux64-10.0.5_en-US.tar.xz.drv
-  /nix/store/4bm785cxyvap0ykl8y23c5ibq9433x0q-tor-browser-bundle-bin-10.0.5.drv
-Resolved derivation: '/nix/store/pwq01c17ayvzv6hjdxgl838dcgc1bs4f-tor-browser-linux64-10.0.5_en-US.tar.xz.drv' -> '/nix/store/fa4w72m6pwhp1fzfcg83jpcd1m013n0d-tor-browser-linux64-10.0.5_en-US.tar.xz.drv'...
-building '/nix/store/fa4w72m6pwhp1fzfcg83jpcd1m013n0d-tor-browser-linux64-10.0.5_en-US.tar.xz.drv'...
-
-trying https://dist.torproject.org/torbrowser/10.0.5/tor-browser-linux64-10.0.5_en-US.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download tor-browser-linux64-10.0.5_en-US.tar.xz from any mirror
-error: --- Error --- nix-daemon
-builder for '/nix/store/fa4w72m6pwhp1fzfcg83jpcd1m013n0d-tor-browser-linux64-10.0.5_en-US.tar.xz.drv' failed with exit code 1; last 7 log lines:
-
-  trying https://dist.torproject.org/torbrowser/10.0.5/tor-browser-linux64-10.0.5_en-US.tar.xz
-    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                   Dload  Upload   Total   Spent    Left  Speed
-    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  curl: (22) The requested URL returned error: 404 Not Found
-  error: cannot download tor-browser-linux64-10.0.5_en-US.tar.xz from any mirror
-error: --- Error --------------------------------------- nix-shell
-path '/nix/store/0yy6si2r8sd4y1dvjggmnhf29779arsw-tor-browser-linux64-10.0.5_en-US.tar.xz' is not valid
-```
-
-**Notify maintainers**
-@offlinehacker @matejc @doublec @thoughtpolice @joachifm @hax404 @scaredmushroom @KarlJoad
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.87, NixOS, 21.03.20210107.f211631 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-21.03pre257339.83cbad92d73"`
- - channels(pinpox): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: tor-browser-bundle-bin
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/108954
+GitHub: https://github.com/NixOS/nixpkgs/pull/108955
+base-commit: 9f8b7cb4a8948afe0701e5d717a4ee9cbf38163c
