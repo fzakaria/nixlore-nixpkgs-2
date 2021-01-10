@@ -1,34 +1,45 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/murmur: Add overrideable package switch
-Date: Sun, 10 Jan 2021 17:01:17 +0000
-Message-ID: <108966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/murmur: Add overrideable package switch
+Date: Sun, 10 Jan 2021 17:01:18 +0000
+Message-ID: <108966.patch.06c0f1655569@nixpkgs.nixlore.dev>
+In-Reply-To: <108966@nixpkgs.nixlore.dev>
+References: <108966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108966/commits/06c0f165556950665b83e41209f611ddeed4de26
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I introduced an overrideable package switch for murmur, mainly because it can be build with ice or grpc support and different users might want to use different builds on their servers. This makes it easy for everybody to choose.
-
-Tested with the mumble test in nixos.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108966
-base-commit: 59e7ff0a79a24fe94e0f9f7e7f9d260d12c0e555
+ nixos/modules/services/networking/murmur.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index c6e5649ec479..b03630208df8 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -109,6 +109,13 @@ in
+         description = "Host to bind to. Defaults binding on all addresses.";
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        default = pkgs.murmur;
++        defaultText = "pkgs.murmur";
++        description = "Overridable attribute of the murmur package to use.";
++      };
++
+       password = mkOption {
+         type = types.str;
+         default = "";
+@@ -299,7 +306,7 @@ in
+         Type = if forking then "forking" else "simple";
+         PIDFile = mkIf forking "/run/murmur/murmurd.pid";
+         EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
+-        ExecStart = "${pkgs.murmur}/bin/murmurd -ini /run/murmur/murmurd.ini";
++        ExecStart = "${cfg.package}/bin/murmurd -ini /run/murmur/murmurd.ini";
+         Restart = "always";
+         RuntimeDirectory = "murmur";
+         RuntimeDirectoryMode = "0700";
