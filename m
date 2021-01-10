@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
-Date: Sun, 10 Jan 2021 20:32:45 +0000
-Message-ID: <108960.rc554618917@nixpkgs.nixlore.dev>
-In-Reply-To: <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
-References: <108960@nixpkgs.nixlore.dev> <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: simplify pkgs.stdenv.lib -> pkgs.lib
+Date: Sun, 10 Jan 2021 20:32:55 +0000
+Message-ID: <108970.r564898141@nixpkgs.nixlore.dev>
+In-Reply-To: <108970@nixpkgs.nixlore.dev>
+References: <108970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r554618917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108970#pullrequestreview-564898141
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -64,16 +59,73 @@ rec {
-> [...]
-> +        export VERSION="${version}"
-> +        ./hack/make.sh dynbinary
-> +        cd -
-> +      '';
-> +
-> +      postPatch = ''
-> +        patchShebangs .
-> +        substituteInPlace ./hack/make.sh                   --replace libsystemd-journal libsystemd
+Approved.
 
-```suggestion
-        substituteInPlace ./hack/make.sh --replace libsystemd-journal libsystemd
-```
+Awesome!
+Let's merge as soon as ofborg is green.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
