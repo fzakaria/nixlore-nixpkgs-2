@@ -1,17 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toplevel: stdenv.lib -> lib
-Date: Sun, 10 Jan 2021 11:34:55 +0000
-Message-ID: <108934.c757461091@nixpkgs.nixlore.dev>
-In-Reply-To: <108934@nixpkgs.nixlore.dev>
-References: <108934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add phpPackage option
+Date: Sun, 10 Jan 2021 11:36:08 +0000
+Message-ID: <108872.c757461225@nixpkgs.nixlore.dev>
+In-Reply-To: <108872@nixpkgs.nixlore.dev>
+References: <108872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108934#issuecomment-757461091
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872#issuecomment-757461225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The end goal is to completely remove `stdenv.lib`. When we perform it treewide it would make sense to split it into several smaller PRs.
+> This flexibility seems worthwhile to me.
 
-I’m not sure we necessarily want to completely remove it, because there’ll be lots of external code that uses it. But we don’t want to be using it within Nixpkgs.
+and makes it harder to understand and way easier to do something breaking.
+
+Please compare the size of those two expressions:
+
+``` 
+pkgs.php74.withExtensions ({ enabled, all }: enabled ++ [ all.pdlib all.bz2 ])
+```
+
+```
+[ bz2 pdlib ]
+```
+
+Also the first is pinning php to 74 which is not ideal.
+
+> This option allows users to create a minimal `php` package as well as an added bonus.
+
+Nextcloud and minimal is a good joke. I don't think you can even create a more minimal php package set with the standard installation.
