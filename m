@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
-Date: Sun, 10 Jan 2021 19:31:32 +0000
-Message-ID: <108093.rc554611965@nixpkgs.nixlore.dev>
-In-Reply-To: <108093.rc550730671@nixpkgs.nixlore.dev>
-References: <108093@nixpkgs.nixlore.dev> <108093.rc550730671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telescope-fzy-native-nvim: init at 2021-01-02
+Date: Sun, 10 Jan 2021 19:31:39 +0000
+Message-ID: <108264.c757530476@nixpkgs.nixlore.dev>
+In-Reply-To: <108264@nixpkgs.nixlore.dev>
+References: <108264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#discussion_r554611965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108264#issuecomment-757530476
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  buildPhase = ''
-> +    cd 3rd/luamake
-> +    ninja -f ninja/linux.ninja
-> +    cd ../..
-> +    ./3rd/luamake/luamake rebuild
-> +  '';
-
-Because it is preBuild and postBuild without phase. Also if you execute ninja you need to add ``-j$NIX_BUILD_CORES -l$NIX_BUILD_CORES``
+@SuperSandro2000 done
