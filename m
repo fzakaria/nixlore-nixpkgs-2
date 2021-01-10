@@ -1,31 +1,33 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim: add fzf-lsp.nvim
-Date: Sun, 10 Jan 2021 00:11:28 +0000
-Message-ID: <108898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins: update
+Date: Sun, 10 Jan 2021 00:11:29 +0000
+Message-ID: <108898.patch.d6d345c5cd4d@nixpkgs.nixlore.dev>
+In-Reply-To: <108898@nixpkgs.nixlore.dev>
+References: <108898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108898/commits/d6d345c5cd4dcd2486241ecb8118b440684b7858
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108898
-base-commit: 97028f053c08fea03a64da70d6ae95199d1c7983
+ pkgs/misc/vim-plugins/generated.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 3b2223f8d9c8..9fa6e88f88cf 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2824,8 +2824,8 @@ let
+     src = fetchFromGitHub {
+       owner = "neovim";
+       repo = "nvim-lspconfig";
+-      rev = "4e7a2c32628e674348d0bf8029e1c580b05e5cc4";
+-      sha256 = "1jkaca623fi7ap8ib97rbvi090b9d9ah1zkb2257gfna9xgfk8vf";
++      rev = "8c68dc78d00fc9b55312108d48c4191ec3851f6a";
++      sha256 = "09mzkn7psfv4iaq3myi7mq5qymxz0jnisr0d0k927z64ca3vzjbq";
+     };
+     meta.homepage = "https://github.com/neovim/nvim-lspconfig/";
+   };
