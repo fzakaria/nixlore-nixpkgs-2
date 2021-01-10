@@ -1,22 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsc-cyberjack: fix compilation with gcc10
-Date: Sun, 10 Jan 2021 10:51:57 +0000
-Message-ID: <108850.c757455484@nixpkgs.nixlore.dev>
-In-Reply-To: <108850@nixpkgs.nixlore.dev>
-References: <108850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iso-image: enable XZ compress filter
+Date: Sun, 10 Jan 2021 10:52:12 +0000
+Message-ID: <108932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108850#issuecomment-757455484
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108932
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Minimal ISO:
 
-1 package built:
+1m21 -> 2m25
+625M -> 617M
 
-- pcsc-cyberjack
+Plasma5 ISO:
+2m45 -> 5m18
+1.4G -> 1.3G
+
+Decompression speed stays about the same. It's just a few seconds for the whole
+image anyways and, with that kind of speed, you're going to be bottlenecked by
+IO long before the CPU.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108932
+base-commit: f6a9596c4ac3249a4126ff05c95ff2a036510194
