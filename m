@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] z3: Add output for Java bindings (*.jar and *.so)
-Date: Sat, 09 Jan 2021 22:09:17 +0000
-Message-ID: <102086.r564813914@nixpkgs.nixlore.dev>
-In-Reply-To: <102086@nixpkgs.nixlore.dev>
-References: <102086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
+Date: Sun, 10 Jan 2021 05:40:43 +0000
+Message-ID: <102341.c757421230@nixpkgs.nixlore.dev>
+In-Reply-To: <102341@nixpkgs.nixlore.dev>
+References: <102341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102086#pullrequestreview-564813914
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-757421230
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+If it's a module, I see no harm in adding it unconditionally. Caching is a nice perk from that
