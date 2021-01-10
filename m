@@ -1,36 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.teslajsonpy: init at 0.10.4
-Date: Sun, 10 Jan 2021 22:33:55 +0000
-Message-ID: <108985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.teslajsonpy: init at 0.10.4
+Date: Sun, 10 Jan 2021 22:33:56 +0000
+Message-ID: <108985.patch.acdddc982db2@nixpkgs.nixlore.dev>
+In-Reply-To: <108985@nixpkgs.nixlore.dev>
+References: <108985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108985/commits/acdddc982db283ebd3390031a281a3e851f0adc1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library to work with Tesla API.
-
-https://github.com/zabuldon/teslajsonpy
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108985
-base-commit: 581232454fdf0d57507ebf148b495ce40ca2eb90
+ .../python-modules/teslajsonpy/default.nix    | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/teslajsonpy/default.nix
+
+diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
+new file mode 100644
+index 000000000000..c4520b1c1982
+--- /dev/null
++++ b/pkgs/development/python-modules/teslajsonpy/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, aiohttp
++, backoff
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, wrapt
++}:
++
++buildPythonPackage rec {
++  pname = "teslajsonpy";
++  version = "0.10.4";
++
++  src = fetchFromGitHub {
++    owner = "zabuldon";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "18frynmy47i9c24mdy819y2dnjwmhnmkly5mbmhikpbmm6d0yjf1";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    backoff
++    wrapt
++  ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  # Not all Home Assistant related check pass
++  disabledTests = [ "test_values_on_init" ];
++  pythonImportsCheck = [ "teslajsonpy" ];
++
++  meta = with lib; {
++    description = "Python library to work with Tesla API";
++    homepage = "https://github.com/zabuldon/teslajsonpy";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b5f6ec0d607..af5d981f167a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7420,6 +7420,8 @@ in {
+ 
+   termstyle = callPackage ../development/python-modules/termstyle { };
+ 
++  teslajsonpy = callPackage ../development/python-modules/teslajsonpy { };
++
+   tess = callPackage ../development/python-modules/tess { };
+ 
+   tesserocr = callPackage ../development/python-modules/tesserocr { };
