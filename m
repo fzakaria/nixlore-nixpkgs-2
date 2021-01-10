@@ -1,25 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan2: add aarch64-linux to platforms
-Date: Sun, 10 Jan 2021 01:37:38 +0000
-Message-ID: <108892.rc554495620@nixpkgs.nixlore.dev>
-In-Reply-To: <108892.patch.eb6a4460396e@nixpkgs.nixlore.dev>
-References: <108892@nixpkgs.nixlore.dev> <108892.patch.eb6a4460396e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Add serviceSupport option
+Date: Sun, 10 Jan 2021 01:48:05 +0000
+Message-ID: <108820.c757398049@nixpkgs.nixlore.dev>
+In-Reply-To: <108820@nixpkgs.nixlore.dev>
+References: <108820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108892#discussion_r554495620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108820#issuecomment-757398049
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/botan/generic.nix b/pkgs/development/libraries/botan/generic.nix
-> @@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
->      inherit version;
->      description = "Cryptographic algorithms library";
->      maintainers = with maintainers; [ raskin ];
-> -    platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
-> +    platforms = ["aarch64-linux" "x86_64-linux" "i686-linux" "x86_64-darwin"];
+And thanks to you too!
 
-```suggestion
-    platforms = platforms.linux ++ [ "x86_64-darwin"];
-```
+On Sun, Jan 10, 2021, 12:59 AM Pavol Rusnak <notifications@github.com>
+wrote:
+
+> OK, merged. Thanks @expipiplus1 <https://github.com/expipiplus1> for the
+> work and sorry for causing the mess :-)
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/108820#issuecomment-757335171>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXAK4ECKP32M7IID27LSZCDNBANCNFSM4V3DKKPA>
+> .
+>
