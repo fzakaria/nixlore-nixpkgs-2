@@ -1,22 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages: doc
-Date: Sun, 10 Jan 2021 13:36:40 +0000
-Message-ID: <108937.rc554568845@nixpkgs.nixlore.dev>
-In-Reply-To: <108937.patch.b4dfa6ca0e85@nixpkgs.nixlore.dev>
-References: <108937@nixpkgs.nixlore.dev> <108937.patch.b4dfa6ca0e85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dnachisel: 3.2.5 -> 3.2.6
+Date: Sun, 10 Jan 2021 13:39:56 +0000
+Message-ID: <108943.c757477967@nixpkgs.nixlore.dev>
+In-Reply-To: <108943@nixpkgs.nixlore.dev>
+References: <108943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108937#discussion_r554568845
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108943#issuecomment-757477967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
-> @@ -3,37 +3,37 @@
->  ## Coq derivation: `coq`
->  
->  The Coq derivation is overridable through the `coq.override overrides`, where overrides is an attribute set which contains the arguments to override. We recommend overriding either of the following
-> -+ `version` (optional, defaults to the latest version of Coq selected for nixpkgs, see `pkgs/top-level/coq-packages` to witness this choice), which follows the conventions explained in the `coqPackages` section below,
+Result of `nixpkgs-review pr 108943` [1](https://github.com/Mic92/nixpkgs-review)
 
-You would likely need an empty line between the paragraph and the list item. This is why I prefer Docbook over Markdown :laughing:
+  9 packages built:
+
+- python37Packages.dnachisel
+- python37Packages.genome-collector
+- python37Packages.primer3
+- python38Packages.dnachisel
+- python38Packages.genome-collector
+- python38Packages.primer3
+- python39Packages.dnachisel
+- python39Packages.genome-collector
+- python39Packages.primer3
