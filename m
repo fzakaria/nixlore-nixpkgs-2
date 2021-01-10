@@ -1,32 +1,41 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom: 1.48.0 -> 1.53.0
-Date: Sun, 10 Jan 2021 05:31:25 +0000
-Message-ID: <108915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom: 1.48.0 -> 1.53.0
+Date: Sun, 10 Jan 2021 05:31:26 +0000
+Message-ID: <108915.patch.b8988e13be29@nixpkgs.nixlore.dev>
+In-Reply-To: <108915@nixpkgs.nixlore.dev>
+References: <108915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108915/commits/b8988e13be291029c72b76549d70c783856f2dc3
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to a newer version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108915
-base-commit: 2032339e5bbce8a57655b8742190ecb32b7af863
+ pkgs/applications/editors/atom/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 35640965c6fa..d1a148243415 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -3,14 +3,14 @@
+ let
+   versions = {
+     atom = {
+-      version = "1.48.0";
+-      sha256 = "1693bxbylf6jhld9bdcr5pigk36wqlbj89praldpz9s96yxig9s1";
++      version = "1.53.0";
++      sha256 = "0bbvnb0nhghx6wj9sgabl38pjwdw2smqf460qwvwxalr9lh9i4fx";
+     };
+ 
+     atom-beta = {
+-      version = "1.49.0";
++      version = "1.53.0";
+       beta = 0;
+-      sha256 = "1fr6m4a7shdj3wpn6g4n95cqpkkg2x9srwjf7bqxv9f3d5jb1y33";
++      sha256 = "09gh2xwa915ljpxiwy6gp1fbj38mpa3knx9kxq1rh66g3y6vjcyr";
+     };
+   };
+ 
