@@ -1,29 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
-Date: Sun, 10 Jan 2021 19:31:55 +0000
-Message-ID: <108093.rc554612006@nixpkgs.nixlore.dev>
-In-Reply-To: <108093.patch.a57ba9ea13c2@nixpkgs.nixlore.dev>
-References: <108093@nixpkgs.nixlore.dev> <108093.patch.a57ba9ea13c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Openssl mingw fix
+Date: Sun, 10 Jan 2021 19:34:35 +0000
+Message-ID: <108170.c757530817@nixpkgs.nixlore.dev>
+In-Reply-To: <108170@nixpkgs.nixlore.dev>
+References: <108170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#discussion_r554612006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-757530817
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "sumneko-lua-language-server";
-> +  version = "1.10.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sumneko";
-> +    repo = "lua-language-server";
-> +    rev = "${version}";
+> > > I am unable to reproduce the issue you are having. I have tested my changes against latest nixpkgs-unstable branch.
+> > 
+> > 
+> > You have the patch locally but we do not so we can't fetch it.
+> 
+> I am confused a little. I wanted to contribute to solving #82924 for Windows. The only change I did was to openssl default.nix file. I didn't add any other files locally.
+> 
+> What do I need to do then so you guys can merge the fix?
 
-```suggestion
-    rev = version;
-```
+I wasn't able to build this, because the cross-gcc to mingw referred to a non-existent patch file (https://raw.githubusercontent.com/lhmouse/MINGW-packages/740f233da00c4fb5bcc225b2e29768824bcecc58/mingw-w64-gcc-git/9000-gcc-10-branch-Added-mcf-thread-model-support-from-mcfgthread.patch), which seems to have disappeared from the internet.
+
+This has been solved in the meantime, by inlining the patches (see https://github.com/NixOS/nixpkgs/pull/107978).
+
+Please rebase this PR to master, and as requested by @peti, don't reformat unrelated things.
