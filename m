@@ -1,39 +1,33 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "sentencepiece: 0.1.94 -> 0.1.95"
-Date: Sun, 10 Jan 2021 07:46:03 +0000
-Message-ID: <108920.patch.677f86877499@nixpkgs.nixlore.dev>
-In-Reply-To: <108920@nixpkgs.nixlore.dev>
-References: <108920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus: Update doc to use CommonMark
+Date: Sun, 10 Jan 2021 07:52:30 +0000
+Message-ID: <108921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108920/commits/677f8687749958153a11ef3c68da8b5120075ff6
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108921
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 24fb219e2c5dafacc8b88a668ef8665a2329d0fa.
----
- pkgs/development/libraries/sentencepiece/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
-index 7aeb77a1ece8..bc463aa4010a 100644
---- a/pkgs/development/libraries/sentencepiece/default.nix
-+++ b/pkgs/development/libraries/sentencepiece/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sentencepiece";
--  version = "0.1.95";
-+  version = "0.1.94";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-xpVihdSpjO/mJWM5nzVg9CND3oAEdfCwXQW0jqLVDBA=";
-+    sha256 = "sha256:11cqw4hx33gw2jmrg11jyp7fj9pwzwjwzqcn24jfsbgh6n8gks5x";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Closes https://github.com/NixOS/nixpkgs/issues/105255.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108921
+base-commit: 4bca02dbe65f921e3e135203f0b3bf1cf105dcbb
