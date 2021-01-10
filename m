@@ -1,41 +1,61 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/85] python3Packages.asgiref: disable test on Darwin
-Date: Sun, 10 Jan 2021 14:46:13 +0000
-Message-ID: <108956.patch.caaf5daa95f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/85] libguestfs: remove xen as dependency
+Date: Sun, 10 Jan 2021 14:46:14 +0000
+Message-ID: <108956.patch.dde3974afd1e@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/caaf5daa95f4291bf4d88e7cfa7f32a72ea0e805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/dde3974afd1ed559aa720f8f74b2456be13c517e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asgiref/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/libguestfs/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                   | 9 +++++++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
-index dc7b160b9432..a14c294bf682 100644
---- a/pkgs/development/python-modules/asgiref/default.nix
-+++ b/pkgs/development/python-modules/asgiref/default.nix
-@@ -5,6 +5,7 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, lib
- }:
+diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
+index b875b3579037..d6e45deadcf8 100644
+--- a/pkgs/development/libraries/libguestfs/default.nix
++++ b/pkgs/development/libraries/libguestfs/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, pkgconfig, autoreconfHook, makeWrapper
+ , ncurses, cpio, gperf, cdrkit, flex, bison, qemu, pcre, augeas, libxml2
+ , acl, libcap, libcap_ng, libconfig, systemd, fuse, yajl, libvirt, hivex, db
+-, gmp, readline, file, numactl, xen, libapparmor, jansson
++, gmp, readline, file, numactl, libapparmor, jansson
+ , getopt, perlPackages, ocamlPackages
+ , libtirpc
+ , appliance ? null
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     ncurses cpio gperf jansson
+     cdrkit flex bison qemu pcre augeas libxml2 acl libcap libcap_ng libconfig
+     systemd fuse yajl libvirt gmp readline file hivex db
+-    numactl xen libapparmor getopt perlPackages.ModuleBuild
++    numactl libapparmor getopt perlPackages.ModuleBuild
+     libtirpc
+   ] ++ (with perlPackages; [ perl libintl_perl GetoptLong SysVirt ])
+     ++ (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml_libvirt gettext-stub ounit ])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c05b23df5793..9ad2d2881073 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14429,8 +14429,13 @@ in
+   libgudev = callPackage ../development/libraries/libgudev { };
  
- buildPythonPackage rec {
-@@ -27,6 +28,10 @@ buildPythonPackage rec {
-     pytest-asyncio
-   ];
+   libguestfs-appliance = callPackage ../development/libraries/libguestfs/appliance.nix {};
+-  libguestfs = callPackage ../development/libraries/libguestfs { };
+-  libguestfs-with-appliance = libguestfs.override { appliance = libguestfs-appliance; };
++  libguestfs = callPackage ../development/libraries/libguestfs {
++    autoreconfHook = buildPackages.autoreconfHook264;
++  };
++  libguestfs-with-appliance = libguestfs.override {
++    appliance = libguestfs-appliance;
++    autoreconfHook = buildPackages.autoreconfHook264;
++  };
  
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    "test_multiprocessing"
-+  ];
-+
-   meta = with stdenv.lib; {
-     description = "Reference ASGI adapters and channel layers";
-     license = licenses.bsd3;
+ 
+   libhangul = callPackage ../development/libraries/libhangul { };
