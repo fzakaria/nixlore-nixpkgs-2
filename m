@@ -1,40 +1,69 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] pythonPackages.notmuch: Disable tests
-Date: Sun, 10 Jan 2021 09:48:07 +0000
-Message-ID: <108925.patch.65d9252c348e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] pythonPackages.pyhaversion: Mark >= Python 3.8 only, disable tests
+Date: Sun, 10 Jan 2021 09:48:08 +0000
+Message-ID: <108925.patch.7d08eaaad0c7@nixpkgs.nixlore.dev>
 In-Reply-To: <108925@nixpkgs.nixlore.dev>
 References: <108925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/65d9252c348eca7b150430a0f43967f49eef4c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/7d08eaaad0c751c47cfbd1768617f25d23404d14
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/notmuch/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/pyhaversion/default.nix    | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notmuch/default.nix b/pkgs/development/python-modules/notmuch/default.nix
-index 173f332b3146..609d4c78d5d7 100644
---- a/pkgs/development/python-modules/notmuch/default.nix
-+++ b/pkgs/development/python-modules/notmuch/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
+diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
+index 1a32851e6f38..27d750a5df76 100644
+--- a/pkgs/development/python-modules/pyhaversion/default.nix
++++ b/pkgs/development/python-modules/pyhaversion/default.nix
+@@ -1,24 +1,16 @@
+ { lib
  , buildPythonPackage
- , notmuch
- , python
-@@ -16,6 +17,10 @@ buildPythonPackage {
-       notmuch/globals.py
-   '';
+ , fetchPypi
+-, isPy3k
+-# propagatedBuildInputs
++, pythonOlder
+ , aiohttp
+ , async-timeout
+ , semantic-version
+-# buildInputs
+ , pytestrunner
+-# checkInputs
+-, pytest
+-, pytest-asyncio
+-, aresponses
+ }:
+ buildPythonPackage rec {
+   pname = "pyhaversion";
+   version = "3.4.2";
+-
+-  # needs aiohttp which is py3k-only
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.8";
  
+   src = fetchPypi {
+     inherit pname version;
+@@ -35,15 +27,14 @@ buildPythonPackage rec {
+     pytestrunner
+   ];
+ 
+-  checkInputs = [
+-    pytest
+-    pytest-asyncio
+-    aresponses
+-  ];
 +  # no tests
 +  doCheck = false;
-+  pythonImportsCheck = [ "notmuch" ];
-+
++  pythonImportsCheck = [ "pyhaversion" ];
+ 
    meta = with lib; {
-     description = "A Python wrapper around notmuch";
-     homepage = "https://notmuchmail.org/";
+     description = "A python module to the newest version number of Home Assistant";
+     homepage = "https://github.com/ludeeus/pyhaversion";
++    license = with licenses; [ mit ];
+     maintainers = [ maintainers.makefu ];
+   };
+ }
