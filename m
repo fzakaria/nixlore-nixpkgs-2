@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactor gccForLibs so gcc isn't inadvertently compiled
-Date: Sun, 10 Jan 2021 13:20:26 +0000
-Message-ID: <100686.rc554566765@nixpkgs.nixlore.dev>
-In-Reply-To: <100686.rc550721736@nixpkgs.nixlore.dev>
-References: <100686@nixpkgs.nixlore.dev> <100686.rc550721736@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12 does not start
+Date: Sun, 10 Jan 2021 19:39:59 +0000
+Message-ID: <100861.c757531558@nixpkgs.nixlore.dev>
+In-Reply-To: <100861@nixpkgs.nixlore.dev>
+References: <100861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100686#discussion_r554566765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-757531558
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10904,15 +10904,16 @@ in
-> [...]
->        then gcc6.cc
->      else if stdenv.targetPlatform == stdenv.hostPlatform && targetPackages.stdenv.cc.isGNU
->      # Can only do this is in the native case, otherwise we might get infinite
->      # recursion if `targetPackages.stdenv.cc.cc` itself uses `gccForLibs`.
->        then targetPackages.stdenv.cc.cc
-> -    else gcc.cc;
-> +    else gcc.cc
-> +  else null;
-
-Marking something broken based on targetPlatform sounds weird to me.
+I have a minor comment that doesn't warrant its own issue: the derivation doesn't include a .desktop file to start Mathematica. I would be surprised if it's not in the binary blob somewhere, and most likely the derivation just needs minor tweaking to include it.
