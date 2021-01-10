@@ -1,23 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "spease" <spease@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby-modules gem-config: add exif
-Date: Sun, 10 Jan 2021 07:29:06 +0000
-Message-ID: <103349.rc554525199@nixpkgs.nixlore.dev>
-In-Reply-To: <103349.patch.671dd83a29a6@nixpkgs.nixlore.dev>
-References: <103349@nixpkgs.nixlore.dev> <103349.patch.671dd83a29a6@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.audiofile failes to compile
+Date: Sun, 10 Jan 2021 21:21:02 +0000
+Message-ID: <103215.c757545997@nixpkgs.nixlore.dev>
+In-Reply-To: <103215@nixpkgs.nixlore.dev>
+References: <103215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103349#discussion_r554525199
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103215#issuecomment-757545997
+X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -179,6 +179,10 @@ in
->      buildInputs = [ openssl ];
->    };
->  
-> +  exif = attrs: {
-> +    buildFlags = [ "--with-exif-dir=${libexif}" ];
+My bad - even though protobuf includes cmake files, the build actually seems to be based on automake(?).
 
-Does this require libexif in buildInputs?
+However I attempted a similar patch using sed, but the protobuf *.la files don't appear to exist yet by the preBuild hook.
+
+```
+protobuf = super.protobuf.overrideAttrs (old: {
+  preBuild = ''
+    sed -iE "s|\([ ']\)[^ ]+libstdc\+\+\.la\([ ']\)|\1\2|g" src/*.la
+  '';
+});
+```
