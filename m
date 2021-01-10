@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x11/xorg: stdenv.lib -> lib in meta generator
-Date: Sun, 10 Jan 2021 11:13:34 +0000
-Message-ID: <108935.c757458097@nixpkgs.nixlore.dev>
-In-Reply-To: <108935@nixpkgs.nixlore.dev>
-References: <108935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow_2: 2.3.2 -> 2.4.0
+Date: Sun, 10 Jan 2021 11:13:35 +0000
+Message-ID: <108923.rc554551480@nixpkgs.nixlore.dev>
+In-Reply-To: <108923.rc554539597@nixpkgs.nixlore.dev>
+References: <108923@nixpkgs.nixlore.dev> <108923.rc554539597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108935#issuecomment-757458097
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108923#discussion_r554551480
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the generator should be run to avoid confusing the next person who runs it.
+> diff --git a/pkgs/development/python-modules/gviz-api/default.nix b/pkgs/development/python-modules/gviz-api/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    six
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "This project is a helper python library for providers who want to implement a data source for visualizations built on the Google Visualization API.";
+
+Done.
