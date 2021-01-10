@@ -1,33 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmv-go: 0.1.2 -> 0.1.3
-Date: Sun, 10 Jan 2021 00:45:51 +0000
-Message-ID: <108901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmv-go: 0.1.2 -> 0.1.3
+Date: Sun, 10 Jan 2021 00:45:52 +0000
+Message-ID: <108901.patch.a4f5817e3ba6@nixpkgs.nixlore.dev>
+In-Reply-To: <108901@nixpkgs.nixlore.dev>
+References: <108901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108901/commits/a4f5817e3ba6d946857c8f71cc1cc8108a8d10d2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/itchyny/mmv/releases/tag/v0.1.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108901
-base-commit: 97028f053c08fea03a64da70d6ae95199d1c7983
+ pkgs/tools/misc/mmv-go/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/mmv-go/default.nix b/pkgs/tools/misc/mmv-go/default.nix
+index d05614d579ab..8787e4a838f6 100644
+--- a/pkgs/tools/misc/mmv-go/default.nix
++++ b/pkgs/tools/misc/mmv-go/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "mmv-go";
+-  version = "0.1.2";
++  version = "0.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "itchyny";
+     repo = "mmv";
+     rev = "v${version}";
+-    sha256 = "0kpf6abzhsikm7vyk5735p8sfjhsh7klla9qnmc43mgh0560f020";
++    sha256 = "12k5zzyr0lhjadc9kza04v0zgb20v7m4syaqwc7qvn3kfvv1mz8s";
+   };
+ 
+-  vendorSha256 = "1nnfi5zad7nlp44mj0fdg09q8pm093di7rr7pknl9whqghv36dfi";
++  vendorSha256 = "0xnrai15ww9lfk02bc9p5ssycwnqkyjj5ch1srh7yvnbw3fakx68";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X main.revision=${src.rev}" ];
+ 
