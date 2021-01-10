@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pcem: init at 17
-Date: Sun, 10 Jan 2021 11:52:10 +0000
-Message-ID: <108907.rc554556036@nixpkgs.nixlore.dev>
-In-Reply-To: <108907.rc554520569@nixpkgs.nixlore.dev>
-References: <108907@nixpkgs.nixlore.dev> <108907.rc554520569@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jan 2021 11:52:29 +0000
+Message-ID: <108907.rc554556071@nixpkgs.nixlore.dev>
+In-Reply-To: <108907.rc554520637@nixpkgs.nixlore.dev>
+References: <108907@nixpkgs.nixlore.dev> <108907.rc554520637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108907#discussion_r554556036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108907#discussion_r554556071
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,5 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,30 @@
 > +{ stdenv, fetchzip, wxGTK31, coreutils, SDL2, openal, alsaLib, pkg-config
 > +, autoreconfHook, withNetworking ? true, withALSA ? true, ... }:
-> +
-> +let inherit (stdenv.lib) optional;
 
-This shouldn't be done here.
+The ... should be removed.
