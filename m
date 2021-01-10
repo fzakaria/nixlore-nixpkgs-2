@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpdscribble: init
-Date: Sun, 10 Jan 2021 07:56:10 +0000
-Message-ID: <97553.merged.1610265370@nixpkgs.nixlore.dev>
-In-Reply-To: <97553@nixpkgs.nixlore.dev>
-References: <97553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: Fix shebangs
+Date: Sun, 10 Jan 2021 13:51:45 +0000
+Message-ID: <97465.c757479791@nixpkgs.nixlore.dev>
+In-Reply-To: <97465@nixpkgs.nixlore.dev>
+References: <97465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97553
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97465#issuecomment-757479791
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 054b7c430e7e0d984b4ba3075f94253e52739447.
+> Either pick it or leave it
+
+~~Then we close it.~~ or I just solve it for you.
+
+> I don't intend to follow up on PRs any more if they break because nobody can be bothered to push a button in time.
+
+I take this as a mild offense.
