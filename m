@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegraf: 1.16.3 -> 1.17.0
-Date: Sun, 10 Jan 2021 12:07:07 +0000
-Message-ID: <108930.c757465473@nixpkgs.nixlore.dev>
-In-Reply-To: <108930@nixpkgs.nixlore.dev>
-References: <108930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add phpPackage option
+Date: Sun, 10 Jan 2021 12:08:32 +0000
+Message-ID: <108872.c757465627@nixpkgs.nixlore.dev>
+In-Reply-To: <108872@nixpkgs.nixlore.dev>
+References: <108872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108930#issuecomment-757465473
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872#issuecomment-757465627
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108930` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- telegraf
+Then the best option is probably a pattern like `all: [ all.bz2 all.pdlib ]` because this also rules out the possibility of accidentally disabling extensions needed by nextcloud
