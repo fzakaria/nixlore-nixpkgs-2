@@ -1,31 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: build Arc from source
-Date: Sun, 10 Jan 2021 17:37:50 +0000
-Message-ID: <108274.r564883653@nixpkgs.nixlore.dev>
-In-Reply-To: <108274@nixpkgs.nixlore.dev>
-References: <108274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Openssl mingw fix
+Date: Sun, 10 Jan 2021 18:42:45 +0000
+Message-ID: <108170.rc554606442@nixpkgs.nixlore.dev>
+In-Reply-To: <108170.rc554584205@nixpkgs.nixlore.dev>
+References: <108170@nixpkgs.nixlore.dev> <108170.rc554584205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274#pullrequestreview-564883653
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#discussion_r554606442
+X-GitHub-Login: brano543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -31,7 +31,12 @@ let
+> [...]
+>          done
+>        '' + optionalString (versionAtLeast version "1.1.1") ''
+> -        substituteInPlace config --replace '/usr/bin/env' '${coreutils}/bin/env'
+> +        substituteInPlace config --replace '/usr/bin/env' '${
+> +          if stdenv.hostPlatform == stdenv.buildPlatform then
+> +            coreutils
+> +          else
+> +            buildPackages.coreutils
 
->    I didn't like how we had to build the whole project twice each time (once for the -deps), so I investigated a bit and found a solution to only prefetch all dependencies in the -deps derivation, without building anything.
-
-This is great! I also tried to do something like this some time ago but failed miserably...
-
->    By accident I discovered that the Mindustry gradle project will discover an Arc checkout if it's placed in ../Arc (probably mostly intended for development) and use that instead of attempting to download prebuilt versions. So I used this to combine the Arc and Mindustry builds into one derivation, going back to one -deps derivation as well.
-
-Also good news! Only two hashes is definitely more manageable. Did you discover a way to find invalid hashes?
-
----
-
-Thanks for the PR, +1 from me!
-
-I left some minor comments here and there.
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+I was worried about this line https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L403 where coreutils is being overriden and didn't realise it is actually the same thing. I will make correction.
