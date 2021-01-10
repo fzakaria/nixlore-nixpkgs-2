@@ -1,30 +1,44 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Timothy Stott" <stott.timothy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/85] appgate-sdp: add appgate-sdp to modules list
-Date: Sun, 10 Jan 2021 14:46:59 +0000
-Message-ID: <108956.patch.c9d7003160ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/85] telegraf: 1.16.3 -> 1.17.0
+Date: Sun, 10 Jan 2021 14:47:00 +0000
+Message-ID: <108956.patch.f09a54a23f35@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/c9d7003160adf9810d2b2ba60fc3c4c02c9cd98b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/f09a54a23f35a50f5685f0b820b1c1f1d2546da4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e05b6dff88d0..8a088d0f8ca4 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -101,6 +101,7 @@
-   ./misc/version.nix
-   ./misc/nixops-autoluks.nix
-   ./programs/adb.nix
-+  ./programs/appgate-sdp.nix
-   ./programs/atop.nix
-   ./programs/autojump.nix
-   ./programs/bandwhich.nix
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index 2080195dc566..a6a2e83cfbb6 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "telegraf";
+-  version = "1.16.3";
++  version = "1.17.0";
+ 
+   excludedPackages = "test";
+ 
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    sha256 = "1vhxa1sdnkjy86rn2zsyf8kc3nn2fdbym3kw5zxz88mjc8iq3x0d";
++    sha256 = "1j3wi398vcvlnf1q335hhbw6bq69qclak92sg2na05cl4snw68y0";
+   };
+ 
+-  vendorSha256 = "12rh8pggpdjgw9x23qa99cj7i67iqchacgzd11m4ficxv8a4bkyc";
++  vendorSha256 = "0vb1gvmj7pmz4dljyk91smkn8japmv7mc3mgb0s1imvxala8qq83";
+ 
+   buildFlagsArray = [ ''-ldflags=
+     -w -s -X main.version=${version}
