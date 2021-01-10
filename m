@@ -1,47 +1,17 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/tarsnap: document timestamp format
-Date: Sun, 10 Jan 2021 14:45:09 +0000
-Message-ID: <108955.patch.b6356c6e2e18@nixpkgs.nixlore.dev>
-In-Reply-To: <108955@nixpkgs.nixlore.dev>
-References: <108955@nixpkgs.nixlore.dev>
+Subject: Re: gdm.service: Two services allocated for the same bus name org.gnome.DisplayManager, refusing operation
+Date: Sun, 10 Jan 2021 14:47:04 +0000
+Message-ID: <108672.c757488435@nixpkgs.nixlore.dev>
+In-Reply-To: <108672@nixpkgs.nixlore.dev>
+References: <108672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108955/commits/b6356c6e2e181241e460f2e21527db2d9df955b1
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108672#issuecomment-757488435
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/tarsnap.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+I forgot to add this, `systemctl status gdm.service` outputs `gdm.service: Two services allocated for the same bus name org.gnome.DisplayManager, refusing operation`. @benneti If your Gnome-session does not show up, run that command to see if you get the same error message.
 
-diff --git a/nixos/modules/services/backup/tarsnap.nix b/nixos/modules/services/backup/tarsnap.nix
-index e1200731c2ca..d31b92abde0a 100644
---- a/nixos/modules/services/backup/tarsnap.nix
-+++ b/nixos/modules/services/backup/tarsnap.nix
-@@ -29,13 +29,7 @@ in
- 
-   options = {
-     services.tarsnap = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Enable periodic tarsnap backups.
--        '';
--      };
-+      enable = mkEnableOption "periodic tarsnap backups";
- 
-       keyfile = mkOption {
-         type = types.str;
-@@ -279,7 +273,8 @@ in
-           Tarsnap archive configurations. Each attribute names an archive
-           to be created at a given time interval, according to the options
-           associated with it. When uploading to the tarsnap server,
--          archive names are suffixed by a 1 second resolution timestamp.
-+          archive names are suffixed by a 1 second resolution timestamp,
-+          with the format <literal>%Y%m%d%H%M%S</literal>.
- 
-           For each member of the set is created a timer which triggers the
-           instanced <literal>tarsnap-archive-name</literal> service unit. You may use
+Also, it seems like the bug is not 100% deterministic: when rebooting often enough, it will work sometimes. So I suppose that there is some race hazard between two services owning that dbus name. Maybe I'll try looking at the session to find out which service took the name.
