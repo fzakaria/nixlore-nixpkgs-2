@@ -1,32 +1,37 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.telescope-fzy-native-nvim: init at 2021-01-02
-Date: Sun, 10 Jan 2021 12:56:17 +0000
-Message-ID: <108264.rc554563782@nixpkgs.nixlore.dev>
-In-Reply-To: <108264.patch.8a89b8789a75@nixpkgs.nixlore.dev>
-References: <108264@nixpkgs.nixlore.dev> <108264.patch.8a89b8789a75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
+Date: Sun, 10 Jan 2021 13:08:11 +0000
+Message-ID: <108186.rc554565250@nixpkgs.nixlore.dev>
+In-Reply-To: <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
+References: <108186@nixpkgs.nixlore.dev> <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108264#discussion_r554563782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#discussion_r554565250
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -661,6 +661,32 @@ self: super: {
+> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +            src = "${old.src}/${fzy-lua-native-path}";
-> +            # remove pre-compiled binaries
-> +            preBuild = "rm -rf static/*";
-> +            installPhase =
-> +              ''
-> +                install -Dm 444 -t $out/static static/*
-> +                install -Dm 444 -t $out/lua lua/*
-> +              '';
+> +        url = "https://github.com/catboost/catboost/pull/1528.patch";
+> +        sha256 = "sha256-fNGucHxsSDFRLk3hFH7rm+zzTdDpY9/QjRs8K+AzVvo=";
+> +      };
+> +    in [
+> +      ./nix-support.patch
+> +      formatPatch
+> +    ];
+> +  postPatch = "cd catboost/python-package";
 
 ```suggestion
-            installPhase = ''
-              install -Dm 444 -t $out/static static/*
-              install -Dm 444 -t $out/lua lua/*
-            '';
+  patches = [
+    ./nix-support.patch
+    (fetchpatch {
+      name = "format.patch";
+      url = "https://github.com/catboost/catboost/pull/1528.patch";
+      sha256 = "sha256-fNGucHxsSDFRLk3hFH7rm+zzTdDpY9/QjRs8K+AzVvo=";
+    };)
+  ];
+
 ```
