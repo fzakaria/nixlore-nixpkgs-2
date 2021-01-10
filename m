@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cflow: include darwin
-Date: Sun, 10 Jan 2021 07:08:34 +0000
-Message-ID: <108875.c757428989@nixpkgs.nixlore.dev>
-In-Reply-To: <108875@nixpkgs.nixlore.dev>
-References: <108875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytile: init at 5.1.0
+Date: Sun, 10 Jan 2021 07:08:55 +0000
+Message-ID: <108883.merged.1610262535@nixpkgs.nixlore.dev>
+In-Reply-To: <108883@nixpkgs.nixlore.dev>
+References: <108883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108875#issuecomment-757428989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108883
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108875` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- cflow
+Merged into master as 9f3aa1bb43964652766f1e7d15a5f4b98cb7cf2b.
