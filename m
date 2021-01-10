@@ -1,27 +1,15 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Sun, 10 Jan 2021 20:46:18 +0000
-Message-ID: <92708.rc554620534@nixpkgs.nixlore.dev>
-In-Reply-To: <92708.rc554620174@nixpkgs.nixlore.dev>
-References: <92708@nixpkgs.nixlore.dev> <92708.rc554620174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: check config file syntax at build time
+Date: Sun, 10 Jan 2021 21:31:17 +0000
+Message-ID: <92929.c757547298@nixpkgs.nixlore.dev>
+In-Reply-To: <92929@nixpkgs.nixlore.dev>
+References: <92929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#discussion_r554620534
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92929#issuecomment-757547298
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-> @@ -17,15 +18,25 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> -  outputs = [ "bin" "dev" "out" "man" "doc" ];
-> +  # FreeImage needs this patch
-> +  patches = [ ./headers.patch ];
->  
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
-
-Though I will modify the commit message
+I also agree that there is probably no good solution for cross, this is why this PR disables it for cross altogether. But for the easy-case (non-cross) I think checking the configuration file is a net plus.
