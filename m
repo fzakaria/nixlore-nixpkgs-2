@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
-Date: Sun, 10 Jan 2021 11:01:49 +0000
-Message-ID: <108750.c757456540@nixpkgs.nixlore.dev>
-In-Reply-To: <108750@nixpkgs.nixlore.dev>
-References: <108750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rmview: init at 2.1
+Date: Sun, 10 Jan 2021 11:03:07 +0000
+Message-ID: <108798.rc554550183@nixpkgs.nixlore.dev>
+In-Reply-To: <108798.rc554101723@nixpkgs.nixlore.dev>
+References: <108798@nixpkgs.nixlore.dev> <108798.rc554101723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#issuecomment-757456540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108798#discussion_r554550183
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The remaining commits are independent changes I'd rather see individually in the history if this were on my project; might not be the same reasoning for nixos, please advise. They're not about the update as it is but the small off-things I noticed during the update.
+> diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  preFixup = ''
+> +    wrapQtApp "$out/bin/rmview"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A fast live viewer for reMarkable 1 and 2";
+> +    homepage = "https://github.com/bordaigorl/rmview";
+> +    license = licenses.gpl3;
 
-We usually just squash all those commits together to not explode the commit history. I don't think there is anything worth to keep here and I might just squash merge the PR.
+it is gpl3only.
