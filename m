@@ -1,32 +1,30 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appgate-sdp: add appgate-sdp to modules list
-Date: Sun, 10 Jan 2021 10:14:12 +0000
-Message-ID: <108929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appgate-sdp: add appgate-sdp to modules list
+Date: Sun, 10 Jan 2021 10:14:13 +0000
+Message-ID: <108929.patch.c9d7003160ad@nixpkgs.nixlore.dev>
+In-Reply-To: <108929@nixpkgs.nixlore.dev>
+References: <108929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108929/commits/c9d7003160adf9810d2b2ba60fc3c4c02c9cd98b
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add `appgate-sdp` module into the list
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108929
-base-commit: 0492b62baf62915ad19abd890dc25750a357caaf
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e05b6dff88d0..8a088d0f8ca4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -101,6 +101,7 @@
+   ./misc/version.nix
+   ./misc/nixops-autoluks.nix
+   ./programs/adb.nix
++  ./programs/appgate-sdp.nix
+   ./programs/atop.nix
+   ./programs/autojump.nix
+   ./programs/bandwhich.nix
