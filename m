@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
-Date: Sun, 10 Jan 2021 20:32:23 +0000
-Message-ID: <108960.rc554618896@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jan 2021 20:32:45 +0000
+Message-ID: <108960.rc554618917@nixpkgs.nixlore.dev>
 In-Reply-To: <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
 References: <108960@nixpkgs.nixlore.dev> <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r554618896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r554618917
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
 > @@ -64,16 +59,73 @@ rec {
 > [...]
-> +        sha256 = mobySha256;
-> +      };
+> +        export VERSION="${version}"
+> +        ./hack/make.sh dynbinary
+> +        cd -
+> +      '';
 > +
-> +      goPackagePath = "github.com/docker/docker";
-> +
-> +      nativeBuildInputs = [ pkgconfig go-md2man go libtool installShellFiles ];
-> +      buildInputs = [
-> +        makeWrapper sqlite lvm2 btrfs-progs systemd libseccomp
+> +      postPatch = ''
+> +        patchShebangs .
+> +        substituteInPlace ./hack/make.sh                   --replace libsystemd-journal libsystemd
 
-makeWrapper belongs into nativeBuildInputs.
+```suggestion
+        substituteInPlace ./hack/make.sh --replace libsystemd-journal libsystemd
+```
