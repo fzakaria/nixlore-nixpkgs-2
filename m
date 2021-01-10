@@ -1,27 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
-Date: Sun, 10 Jan 2021 12:02:20 +0000
-Message-ID: <107730.rc554557277@nixpkgs.nixlore.dev>
-In-Reply-To: <107730.rc553431318@nixpkgs.nixlore.dev>
-References: <107730@nixpkgs.nixlore.dev> <107730.rc553431318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
+Date: Sun, 10 Jan 2021 12:02:43 +0000
+Message-ID: <107784.rc554557330@nixpkgs.nixlore.dev>
+In-Reply-To: <107784.patch.20b4ec51515d@nixpkgs.nixlore.dev>
+References: <107784@nixpkgs.nixlore.dev> <107784.patch.20b4ec51515d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#discussion_r554557277
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#discussion_r554557330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gl-gsync-demo/default.nix b/pkgs/games/gl-gsync-demo/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
+> @@ -33,36 +48,48 @@ in stdenv.mkDerivation {
 > [...]
-> +    repo = "gl-gsync-demo";
-> +    rev = "4fd963a8ad880dc2d846394c8c80b2091a119591";
-> +    sha256 = "1innsmpsd9n9ih80v16rhj2ijrl28jd7x6a4jmxdirba7mjibm8d";
-> +  };
-> +in
-> +
-> +stdenv.mkDerivation {
-> +  inherit pname version src;
+> +    fontconfig
+> +    freetype
+> +    stdenv.cc.cc # libstdc++.so.6
+> +    xorg.libX11
+> +    xorg.libXext
+> +    xorg.libXi
+> +    xorg.libXrender
+> +    xorg.libXtst
 
-There is no official guide on this, it's 100% personal preference.
+```suggestion
+    libX11
+    libXext
+    libXi
+    libXrender
+    libXtst
+```
