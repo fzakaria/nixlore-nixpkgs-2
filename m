@@ -1,55 +1,80 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/85] php80.extensions.oci8: 2.2.0 -> 3.0.1
-Date: Sun, 10 Jan 2021 14:46:22 +0000
-Message-ID: <108956.patch.b929911380d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/85] xcb-imdkit: Init at 1.0.1
+Date: Sun, 10 Jan 2021 14:46:23 +0000
+Message-ID: <108956.patch.f67f57e0f14f@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/b929911380d9ad754488247b37e3c895347fdfc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/f67f57e0f14f42bdc3d79630010823269a0086f6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/oci8/default.nix | 6 ++----
- pkgs/top-level/php-packages.nix                | 8 +++++++-
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ .../libraries/xcb-imdkit/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/xcb-imdkit/default.nix
 
-diff --git a/pkgs/development/php-packages/oci8/default.nix b/pkgs/development/php-packages/oci8/default.nix
-index ea699c2034e8..697ad6740200 100644
---- a/pkgs/development/php-packages/oci8/default.nix
-+++ b/pkgs/development/php-packages/oci8/default.nix
-@@ -1,10 +1,8 @@
--{ buildPecl, lib, pkgs }:
--
-+{ buildPecl, lib, pkgs, version, sha256 }:
- buildPecl {
-   pname = "oci8";
+diff --git a/pkgs/development/libraries/xcb-imdkit/default.nix b/pkgs/development/libraries/xcb-imdkit/default.nix
+new file mode 100644
+index 000000000000..72ce94d98f12
+--- /dev/null
++++ b/pkgs/development/libraries/xcb-imdkit/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, extra-cmake-modules
++, uthash
++, xcbutil
++, xcbutilkeysyms
++, xorgproto
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xcb-imdkit";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "fcitx";
++    repo = "xcb-imdkit";
++    rev = version;
++    sha256 = "dvax+Wj8+tHdiL6txcuugrOlRnxdIW25DYO4iNAYK8M=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    xorgproto
++    uthash
++  ];
++
++  buildInputs = [
++    xcbutil
++    xcbutilkeysyms
++  ];
++
++  meta = with stdenv.lib; {
++    description = "input method development support for xcb";
++    homepage = "https://github.com/fcitx/xcb-imdkit";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ poscat ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f39e097ec08b..19ac0d0bf809 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12442,6 +12442,8 @@ in
  
--  version = "2.2.0";
--  sha256 = "0jhivxj1nkkza4h23z33y7xhffii60d7dr51h1czjk10qywl7pyd";
-+  inherit version sha256;
+   xc3sprog = callPackage ../development/tools/misc/xc3sprog { };
  
-   buildInputs = [ pkgs.oracle-instantclient ];
-   configureFlags = [ "--with-oci8=shared,instantclient,${pkgs.oracle-instantclient.lib}/lib" ];
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index cc8ba346ae56..b9923d6998f1 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -78,7 +78,13 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-     mongodb = callPackage ../development/php-packages/mongodb { };
- 
--    oci8 = callPackage ../development/php-packages/oci8 { };
-+    oci8 = callPackage ../development/php-packages/oci8 ({
-+      version = "2.2.0";
-+      sha256 = "0jhivxj1nkkza4h23z33y7xhffii60d7dr51h1czjk10qywl7pyd";
-+    } // lib.optionalAttrs (lib.versionAtLeast php.version "8.0") {
-+      version = "3.0.1";
-+      sha256 = "108ds92620dih5768z19hi0jxfa7wfg5hdvyyvpapir87c0ap914";
-+    });
- 
-     pcov = callPackage ../development/php-packages/pcov { };
- 
++  xcb-imdkit = callPackage ../development/libraries/xcb-imdkit { };
++
+   xcodebuild = callPackage ../development/tools/xcbuild/wrapper.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreServices CoreGraphics ImageIO;
+   };
