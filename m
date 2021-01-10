@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.nokogiri: Fix overwrites for 1.11.1
-Date: Sun, 10 Jan 2021 19:18:32 +0000
-Message-ID: <108924.c757528735@nixpkgs.nixlore.dev>
-In-Reply-To: <108924@nixpkgs.nixlore.dev>
-References: <108924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.1.95 -> 3.1.98
+Date: Sun, 10 Jan 2021 19:19:31 +0000
+Message-ID: <108905.merged.1610306371@nixpkgs.nixlore.dev>
+In-Reply-To: <108905@nixpkgs.nixlore.dev>
+References: <108905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108924#issuecomment-757528735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108905
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it should be fixed by https://github.com/NixOS/nixpkgs/commit/abe3a1867df7484aba541a7a3a988aa11eb8d11d (already in staging)
+Merged into master as 4d0a146f69298aa2b943cd6cf4cd676a72b61c70.
