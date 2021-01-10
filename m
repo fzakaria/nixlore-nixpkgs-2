@@ -1,28 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Miniflux: PostgreSQL server is forced to be local
-Date: Sun, 10 Jan 2021 02:27:28 +0000
-Message-ID: <108386.c757401646@nixpkgs.nixlore.dev>
-In-Reply-To: <108386@nixpkgs.nixlore.dev>
-References: <108386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
+Date: Sun, 10 Jan 2021 02:29:27 +0000
+Message-ID: <108512.c757401815@nixpkgs.nixlore.dev>
+In-Reply-To: <108512@nixpkgs.nixlore.dev>
+References: <108512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386#issuecomment-757401646
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#issuecomment-757401815
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed this issue for you, but require you to test it: https://github.com/NixOS/nixpkgs/pull/108906.
+Thanks for review and reply.
+> I wonder; is there a reason as to not build the electron app from source?
 
-As a quick fix to specify your own database host/credentials you should adjust your configuration to this:
-```
-services.miniflux = {
-  config = {
-    DATABASE_URL = pkgs.lib.mkForce "postgresql://username:password@host/database";
-    LISTEN_ADDR = "localhost:8080";
-  };
-  enable = true;
-};
-```
+It would be wonderful to build from source, and that's what I have tried at first (#91683).
 
-Note that this won't prevent a `postgresql` database from starting on your system, though - hence you should really test my PR so we can merge it :+1:
+Firstly, I personally have never succeeded in the source-build of any electron project.
+They requires development dependencies to work, which means an electron node package will be downloaded and installed by the package manager. The problem is that it always want to download something at build phase as part of the "installation" of the electron package.
+
+Secondly, the author of LosslessCut decided to bundle statically-build ffmpeg and ffprobe libreary instead of relying on the one provided by the package manager ar the environment, and the bundle will be downloaded during installation. We need to hack on the code to make it use the one downloaded by fetchurl or the one linked from the nixpkgs derivation.
+
+It would be great to get some advice on how to build them.
