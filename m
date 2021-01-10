@@ -1,72 +1,40 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Neofetch returns the wrong icon theme
-Date: Sun, 10 Jan 2021 01:10:42 +0000
-Message-ID: <108903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php80.extensions.oci8: 2.2.0 -> 3.0.1
+Date: Sun, 10 Jan 2021 01:15:44 +0000
+Message-ID: <108904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108903
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108904
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`neofetch` returns the wrong icon theme.
+###### Motivation for this change
+Version bump for `php80`.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install non default icon theme as example install `pkgs.papirus-icon-theme`
-2. set icon theme `gsettings set org.gnome.desktop.interface icon-theme 'Papirus'`
-3. run `neofetch`
-4. `neofetch` shows `Icons: Adwaita [GTK2/3]`
+https://pecl.php.net/package/oci8
+> Use 'pecl install oci8' to install for PHP 8.
+Use 'pecl install oci8-2.2.0' to install for PHP 7.
+Use 'pecl install oci8-2.0.12' to install for PHP 5.2 - PHP 5.6.
+Use 'pecl install oci8-1.4.10' to install for PHP 4.3.9 - PHP 5.1.
 
-**Expected behavior**
-Icon theme should show `Icons: Papirus [GTK2/3]`
+@jtojnar even though not relevant for would you be willing to accept minor `oci8` PRs for the `fossar` `php` repository, even though `fossar` doesn't care about `oci8`?
 
-**Additional context**
-When I call gsettings in a terminal I get:
-```bash
-> gsettings get org.gnome.desktop.interface icon-theme
-'Papirus'
-```
-When I append the [source](https://github.com/dylanaraps/neofetch/blob/master/neofetch) from Nixos with:
-```bash
-set -x
-get_icons
-```
-And I run it, I get on line [3067-3068](https://github.com/dylanaraps/neofetch/blob/master/neofetch#L3067-L3068):
-```bash
-++ gsettings get org.gnome.desktop.interface icon-theme
-+ gtk3_theme=''\''Adwaita'\'''
-+ gtk2_theme=''\''Adwaita'\'''
-```
-I suspect some variable is missing so that the icon theme can be correctly detected.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-I've also asked in the Nixos discord group, but I couldn't figure out how to fix it: <https://discordapp.com/channels/568306982717751326/570351749848891393/797617960650014720>
-
-**Notify maintainers**
-@alistairbill @konimex
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.86, NixOS, 21.03pre262020.f211631c1cb (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.03pre262020.f211631c1cb, home-manager-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of Nixos modules affected by the problem
-module:
-- neofetch
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108903
+GitHub: https://github.com/NixOS/nixpkgs/pull/108904
+base-commit: db1dd04c9f49d6cfb1d22977a9b8f88e72e3e41d
