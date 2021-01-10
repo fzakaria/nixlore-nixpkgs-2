@@ -1,40 +1,55 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php80.extensions.oci8: 2.2.0 -> 3.0.1
-Date: Sun, 10 Jan 2021 01:15:44 +0000
-Message-ID: <108904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php80.extensions.oci8: 2.2.0 -> 3.0.1
+Date: Sun, 10 Jan 2021 01:15:45 +0000
+Message-ID: <108904.patch.b929911380d9@nixpkgs.nixlore.dev>
+In-Reply-To: <108904@nixpkgs.nixlore.dev>
+References: <108904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108904/commits/b929911380d9ad754488247b37e3c895347fdfc6
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for `php80`.
-
-https://pecl.php.net/package/oci8
-> Use 'pecl install oci8' to install for PHP 8.
-Use 'pecl install oci8-2.2.0' to install for PHP 7.
-Use 'pecl install oci8-2.0.12' to install for PHP 5.2 - PHP 5.6.
-Use 'pecl install oci8-1.4.10' to install for PHP 4.3.9 - PHP 5.1.
-
-@jtojnar even though not relevant for would you be willing to accept minor `oci8` PRs for the `fossar` `php` repository, even though `fossar` doesn't care about `oci8`?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108904
-base-commit: db1dd04c9f49d6cfb1d22977a9b8f88e72e3e41d
+ pkgs/development/php-packages/oci8/default.nix | 6 ++----
+ pkgs/top-level/php-packages.nix                | 8 +++++++-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/php-packages/oci8/default.nix b/pkgs/development/php-packages/oci8/default.nix
+index ea699c2034e8..697ad6740200 100644
+--- a/pkgs/development/php-packages/oci8/default.nix
++++ b/pkgs/development/php-packages/oci8/default.nix
+@@ -1,10 +1,8 @@
+-{ buildPecl, lib, pkgs }:
+-
++{ buildPecl, lib, pkgs, version, sha256 }:
+ buildPecl {
+   pname = "oci8";
+ 
+-  version = "2.2.0";
+-  sha256 = "0jhivxj1nkkza4h23z33y7xhffii60d7dr51h1czjk10qywl7pyd";
++  inherit version sha256;
+ 
+   buildInputs = [ pkgs.oracle-instantclient ];
+   configureFlags = [ "--with-oci8=shared,instantclient,${pkgs.oracle-instantclient.lib}/lib" ];
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index cc8ba346ae56..b9923d6998f1 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -78,7 +78,13 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     mongodb = callPackage ../development/php-packages/mongodb { };
+ 
+-    oci8 = callPackage ../development/php-packages/oci8 { };
++    oci8 = callPackage ../development/php-packages/oci8 ({
++      version = "2.2.0";
++      sha256 = "0jhivxj1nkkza4h23z33y7xhffii60d7dr51h1czjk10qywl7pyd";
++    } // lib.optionalAttrs (lib.versionAtLeast php.version "8.0") {
++      version = "3.0.1";
++      sha256 = "108ds92620dih5768z19hi0jxfa7wfg5hdvyyvpapir87c0ap914";
++    });
+ 
+     pcov = callPackage ../development/php-packages/pcov { };
+ 
