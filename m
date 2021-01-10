@@ -1,27 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "opain-replika" <opain-replika@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
-Date: Sun, 10 Jan 2021 17:21:22 +0000
-Message-ID: <108960.rc554597131@nixpkgs.nixlore.dev>
-In-Reply-To: <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
-References: <108960@nixpkgs.nixlore.dev> <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
+Subject: Package request: Trinity Desktop Environment
+Date: Sun, 10 Jan 2021 17:27:04 +0000
+Message-ID: <108967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r554597131
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108967
+X-GitHub-Login: opain-replika
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21229,11 +21229,10 @@ in
-> [...]
-> -    docker_18_09
-> -    docker_19_03;
-> +    docker_20_10;
->  
-> -  docker = docker_19_03;
-> -  docker-edge = docker_19_03;
-> +  docker = docker_20_10;
-> +  docker-edge = docker_20_10;
+**Project description**
+The Trinity Desktop Environment (TDE) project is a computer desktop environment for Unix-like operating systems with a primary goal of retaining the function and form of traditional desktop computers.
+KDE3.5 Fork that still continues to develop.
+Very light on resources.
+TDE is a complete software desktop environment designed for Unix-like operating systems, intended for computer users preferring a traditional desktop model, and is free/libre software. Born as a fork of KDE 3.5 back in 2010, TDE is now a fully independent project with its own personality and development team, available for various Linux distros, BSD and DilOS.
 
-Maybe it would be better to move this to `aliases.nix` file :thinking: ?
+**Metadata**
+
+* homepage URL: https://trinitydesktop.org/
+* source URL: http://mirror.git.trinitydesktop.org/cgit/
+* license: "GPL and other licenses" (artwork, I think LGPL)
+* platforms: linux, freebsd (,other unix-like)
+
+
+This will be probably pretty tough to package, but I hope you do it. It is very hard to install on any unsupported distribution, especially for newbies. Nixpkg should probably help a lot by installing it using nix on any distro.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108967
