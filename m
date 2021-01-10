@@ -1,66 +1,56 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/85] oberon-risc-emu: init at 2020-08-18
-Date: Sun, 10 Jan 2021 14:46:04 +0000
-Message-ID: <108956.patch.bf9162382878@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/85] ioquake3: 2019-05-29 -> 2020-12-26
+Date: Sun, 10 Jan 2021 14:46:05 +0000
+Message-ID: <108956.patch.d6d9eb5593f4@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/bf916238287845fca51c7e6ae9e07370150cc7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/d6d9eb5593f468fecdb1689ab85d51baac96f945
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/oberon-risc-emu/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/misc/emulators/oberon-risc-emu/default.nix
+ pkgs/games/quake3/ioquake/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/misc/emulators/oberon-risc-emu/default.nix b/pkgs/misc/emulators/oberon-risc-emu/default.nix
-new file mode 100644
-index 000000000000..14c213fcc0ae
---- /dev/null
-+++ b/pkgs/misc/emulators/oberon-risc-emu/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, SDL2 }:
-+
-+stdenv.mkDerivation {
-+  pname = "oberon-risc-emu";
-+  version = "unstable-2020-08-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "pdewacht";
-+    repo = "oberon-risc-emu";
-+    rev = "26c8ac5737c71811803c87ad51f1f0d6e62e71fe";
-+    sha256 = "1iriix3cfcpbkjb5xjb4ysh592xppgprwzp3b6qhwcx44g7kdvxq";
-+  };
-+
-+  buildInputs = [ SDL2 ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv risc $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage    = "https://github.com/pdewacht/oberon-risc-emu/";
-+    description = "Emulator for the Oberon RISC machine";
-+    license     = licenses.isc;
-+    maintainers = with maintainers; [ siraben ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43ced1f6b2e5..aa46d43c5000 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22861,6 +22861,8 @@ in
-     inherit (gnome2) libglade;
+diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
+index 285fb7e68840..133e679b460c 100644
+--- a/pkgs/games/quake3/ioquake/default.nix
++++ b/pkgs/games/quake3/ioquake/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchFromGitHub, which, pkgconfig, SDL2, libGL, openalSoft
++{ stdenv, fetchFromGitHub, which, pkg-config, SDL2, libGL, openalSoft
+ , curl, speex, opusfile, libogg, libvorbis, libopus, libjpeg, mumble, freetype
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "ioquake3-git";
+-  version = "2019-05-29";
++  version = "2020-12-26";
+ 
+   src = fetchFromGitHub {
+     owner = "ioquake";
+     repo = "ioq3";
+-    rev = "350b8f9c7c88c002dccea4f0350f1919b86d3b4e";
+-    sha256 = "17qkqi22f2fyh6bnfcf1zz2lycgv08d6aw52sf0hqw7r3qq86d08";
++    rev = "05180e32dcfb9a4552e1b9652b56127248a9950c";
++    sha256 = "0hcxxa1ambpdwhg7nb5hvb32g49rl5p9dcflpzcv5cax9drn166i";
    };
  
-+  oberon-risc-emu = callPackage ../misc/emulators/oberon-risc-emu { };
-+
-   obs-studio = libsForQt5.callPackage ../applications/video/obs-studio { };
- 
-   obs-wlrobs = callPackage ../applications/video/obs-studio/wlrobs.nix { };
+-  nativeBuildInputs = [ which pkgconfig ];
++  nativeBuildInputs = [ which pkg-config ];
+   buildInputs = [
+     SDL2 libGL openalSoft curl speex opusfile libogg libvorbis libopus libjpeg
+     freetype mumble
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+   meta = with stdenv.lib; {
+     homepage = "https://ioquake3.org/";
+     description = "First person shooter engine based on the Quake 3: Arena and Quake 3: Team Arena";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ rvolosatovs eelco abbradar ];
+   };
