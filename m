@@ -1,41 +1,71 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] python3Packages.swspotify: Fix dependencies
-Date: Sun, 10 Jan 2021 09:47:56 +0000
-Message-ID: <108925.patch.b795b57bcec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] pythonPackages.python-jsonrpc-server: 0.3.4 -> 0.4.0
+Date: Sun, 10 Jan 2021 09:47:57 +0000
+Message-ID: <108925.patch.7ed180f6261a@nixpkgs.nixlore.dev>
 In-Reply-To: <108925@nixpkgs.nixlore.dev>
 References: <108925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/b795b57bcec51a521d2967ce5d642d0cca3e9617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108925/commits/7ed180f6261a0689645b895fea089dda8fcaef20
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/swspotify/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-jsonrpc-server/default.nix         | 28 ++++---------------
+ 1 file changed, 5 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swspotify/default.nix b/pkgs/development/python-modules/swspotify/default.nix
-index 30f34c56c81a..321a48e72b6f 100644
---- a/pkgs/development/python-modules/swspotify/default.nix
-+++ b/pkgs/development/python-modules/swspotify/default.nix
-@@ -18,7 +18,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/python-jsonrpc-server/default.nix b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+index 1f33bac68273..9879a441b3e2 100644
+--- a/pkgs/development/python-modules/python-jsonrpc-server/default.nix
++++ b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+@@ -1,43 +1,25 @@
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, pytest, mock, pytestcov, coverage
++{ stdenv, lib, buildPythonPackage, fetchFromGitHub, pythonOlder
++, pytestCheckHook, mock, pytestcov, coverage
+ , future, futures, ujson, isPy38
+-, fetchpatch
+ }:
  
-   preConfigure = ''
-     substituteInPlace setup.py \
--      --replace 'requests>=2.24.0' 'requests~=2.23'
-+      --replace 'requests>=2.24.0' 'requests~=2.23' \
-+      --replace 'flask-cors==3.0.8' 'flask-cors'
+ buildPythonPackage rec {
+   pname = "python-jsonrpc-server";
+-  version = "0.3.4";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "palantir";
+     repo = "python-jsonrpc-server";
+     rev = version;
+-    sha256 = "027sx5pv4i9a192kr00bjjcxxprh2xyr8q5372q8ghff3xryk9dd";
++    sha256 = "0pcf50qvcxqnz3db58whqd8z89cdph19pfs1whgfm0zmwbwk0lw6";
+   };
+ 
+   postPatch = ''
+     sed -i "s/version=versioneer.get_version(),/version=\"$version\",/g" setup.py
+-    # https://github.com/palantir/python-jsonrpc-server/issues/36
+-    sed -iEe "s!'ujson.*\$!'ujson',!" setup.py
    '';
  
-   checkPhase = ''
-@@ -27,6 +28,8 @@ buildPythonPackage rec {
+   checkInputs = [
+-    pytest mock pytestcov coverage
+-  ];
+-
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/palantir/python-jsonrpc-server/commit/0a04cc4e9d44233b1038b12d63cd3bd437c2374e.patch";
+-      sha256 = "177zdnp1808r2pg189bvzab44l8i2alsgv04kmrlhhnv40h66qyg";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/palantir/python-jsonrpc-server/commit/5af6e43d0c1fb9a6a29b96d38cfd6dbeec85d0ea.patch";
+-      sha256 = "1gx7lc1jxar1ngqqfkdn21s46y1mfnjf7ky2886ydk53nkaba91m";
+-    })
++    pytestCheckHook mock pytestcov coverage
+   ];
  
-   checkInputs = [ pytestCheckHook mock ];
- 
-+  pythonImportsCheck = [ "SwSpotify" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/SwagLyrics/SwSpotify";
-     description = "Library to get the currently playing song and artist from Spotify";
+   propagatedBuildInputs = [ future ujson ]
