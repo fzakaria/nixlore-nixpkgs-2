@@ -1,19 +1,33 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: allow bigger kernels to boot on raspberry pi
-Date: Sun, 10 Jan 2021 22:05:06 +0000
-Message-ID: <108975.c757551910@nixpkgs.nixlore.dev>
-In-Reply-To: <108975@nixpkgs.nixlore.dev>
-References: <108975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mpd: use credentials only if needed
+Date: Sun, 10 Jan 2021 22:07:01 +0000
+Message-ID: <108981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108975#issuecomment-757551910
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108981
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for being at risk of abusing your care for the commons, but I'm trying to use this PR as an overlay and I seem [unable to get it to work](https://github.com/nrdxp/nixflk/pull/73/files#diff-248955e8e79c9098356d0975a1f9249e2c12350643a1de6aa3ac172a075bcbaf)...
+###### Motivation for this change
 
-I tried setting it `buildUboot` and what not...
+Fix regression reported here: https://github.com/NixOS/nixpkgs/pull/107508#issuecomment-757547501 .
 
-Is there an easy way I'm just not seeing?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108981
+base-commit: b4c0ea6a072ca8478312a69d7c47b57911f1b60e
