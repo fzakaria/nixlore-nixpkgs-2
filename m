@@ -1,36 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin: download error
-Date: Sun, 10 Jan 2021 22:42:54 +0000
-Message-ID: <108954.c757556965@nixpkgs.nixlore.dev>
-In-Reply-To: <108954@nixpkgs.nixlore.dev>
-References: <108954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyiqvia: init 0.3.1
+Date: Sun, 10 Jan 2021 22:44:20 +0000
+Message-ID: <108680.rc554634260@nixpkgs.nixlore.dev>
+In-Reply-To: <108680.patch.8acbbecaac3b@nixpkgs.nixlore.dev>
+References: <108680@nixpkgs.nixlore.dev> <108680.patch.8acbbecaac3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108954#issuecomment-757556965
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108680#discussion_r554634260
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lourkeur Huge thanks, that works. For reference in case anyone finds this:
+> diff --git a/pkgs/development/python-modules/pyiqvia/default.nix b/pkgs/development/python-modules/pyiqvia/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "bachya";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1yjsbq4p040a35n8g2l0wgnv83wkjirv4rj73s2mjzn3cxf395bz";
+> +  };
+> +
+> +  nativeBuildInputs = [ poetry ];
 
-I removed the nixos channel for `root` and for my user
-```
-nix-channel --remove nixos
-sudo nix-channel --remove nixos
-```
-
-Then added to the configuration of all my machines
-```nix
-nix.nixPath = [ "nixpkgs=${nixpkgs}" ];
-```
-
-By adding it to the imports as so:
-https://github.com/pinpox/nixos/blob/683caef1306df91420de53f2937fb01c8c2b688b/flake.nix#L22-L25
-
-After rebuilding the configuration (or deploying) I had to logout and in again for $NIX_PATH to be set. It is now 
-
-for my user: `/home/pinpox/.nix-defexpr/channels:nixpkgs=/nix/store/02bj12ja21vibib3c1k065568x1d17ds-source`
-for root: `/root/.nix-defexpr/channels:nixpkgs=/nix/store/02bj12ja21vibib3c1k065568x1d17ds-source`
-
-and I can run commands like `nix-shell -p pkgs.tor-browser-bundle-bin` without problems on both accounts. The only issue I still have, is that after rebuilding/rebooting the `nixos` channel seems to "reappear" in `nix-channel --list`. Does it get added automatically?
+Please poke the upstream maintainers about moving to `poetry-core`. See #103325.
