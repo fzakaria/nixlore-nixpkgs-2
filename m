@@ -1,32 +1,22 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests/zfs: test stable with stable linuxPackages
-Date: Sun, 10 Jan 2021 12:46:33 +0000
-Message-ID: <108940.patch.61c0e8e6570e@nixpkgs.nixlore.dev>
-In-Reply-To: <108940@nixpkgs.nixlore.dev>
-References: <108940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages: doc
+Date: Sun, 10 Jan 2021 12:47:47 +0000
+Message-ID: <108937.c757470788@nixpkgs.nixlore.dev>
+In-Reply-To: <108937@nixpkgs.nixlore.dev>
+References: <108937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108940/commits/61c0e8e6570e32bb3fd6259359b39b4c9e7045b8
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108937#issuecomment-757470788
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only unstable is supposed to be compatible with linuxPackages_latest
----
- nixos/tests/zfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+You can test to see if this worked by running this in your checkout of Nixpkgs.
+```ShellSession
+$ cd doc
+$ nix-build && nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+```
+For me it still renders incorrectly.
 
-diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-index e05cd540227a..2ef89fd2ad04 100644
---- a/nixos/tests/zfs.nix
-+++ b/nixos/tests/zfs.nix
-@@ -8,7 +8,7 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
- let
- 
-   makeZfsTest = name:
--    { kernelPackage ? pkgs.linuxPackages_latest
-+    { kernelPackage ? if enableUnstable then pkgs.linuxPackages_latest else pkgs.linuxPackages
-     , enableUnstable ? false
-     , extraTest ? ""
-     }:
+https://user-images.githubusercontent.com/8219659/104123261-ff87c680-5341-11eb-8e50-b1014de00718.png
