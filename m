@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl-packages: stdenv.lib -> lib
-Date: Sun, 10 Jan 2021 10:09:52 +0000
-Message-ID: <108927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl-packages: stdenv.lib -> lib
+Date: Sun, 10 Jan 2021 10:09:53 +0000
+Message-ID: <108927.patch.33aeb4d9d4a3@nixpkgs.nixlore.dev>
+In-Reply-To: <108927@nixpkgs.nixlore.dev>
+References: <108927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108927/commits/33aeb4d9d4a3959d8180edb89cbada8340980f69
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 The library does not depend on stdenv, that `stdenv` exposes `lib` is
 an artifact of the ancient origins of nixpkgs.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108927
-base-commit: 82425ca793a5c9e78afaf6ae7eeda9b0f7f77018
+ pkgs/top-level/perl-packages.nix | 2648 +++++++++++++++---------------
+ 1 file changed, 1324 insertions(+), 1324 deletions(-)
+
+[nixlore: this patch is 401288 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/33aeb4d9d4a3959d8180edb89cbada8340980f69.patch
