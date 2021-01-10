@@ -1,30 +1,34 @@
-From: "opain-replika" <opain-replika@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Trinity Desktop Environment
-Date: Sun, 10 Jan 2021 17:27:04 +0000
-Message-ID: <108967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-proxy: 7b2b1fe -> fa125a3
+Date: Sun, 10 Jan 2021 17:29:52 +0000
+Message-ID: <108959.c757512722@nixpkgs.nixlore.dev>
+In-Reply-To: <108959@nixpkgs.nixlore.dev>
+References: <108959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108967
-X-GitHub-Login: opain-replika
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108959#issuecomment-757512722
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The Trinity Desktop Environment (TDE) project is a computer desktop environment for Unix-like operating systems with a primary goal of retaining the function and form of traditional desktop computers.
-KDE3.5 Fork that still continues to develop.
-Very light on resources.
-TDE is a complete software desktop environment designed for Unix-like operating systems, intended for computer users preferring a traditional desktop model, and is free/libre software. Born as a fork of KDE 3.5 back in 2010, TDE is now a fully independent project with its own personality and development team, available for various Linux distros, BSD and DilOS.
+Result of `nixpkgs-review pr 108959` [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  16 packages built:
 
-* homepage URL: https://trinitydesktop.org/
-* source URL: http://mirror.git.trinitydesktop.org/cgit/
-* license: "GPL and other licenses" (artwork, I think LGPL)
-* platforms: linux, freebsd (,other unix-like)
-
-
-This will be probably pretty tough to package, but I hope you do it. It is very hard to install on any unsupported distribution, especially for newbies. Nixpkg should probably help a lot by installing it using nix on any distro.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/108967
+- charliecloud
+- disnix
+- disnixos
+- docker
+- docker-gc
+- docker-proxy
+- docker_18_09
+- dydisnix
+- dysnomia
+- grype
+- nvidia-docker
+- out-of-tree
+- pipework
+- python37Packages.jupyter-repo2docker
+- python38Packages.jupyter-repo2docker
+- python39Packages.jupyter-repo2docker
