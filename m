@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos release notes: shift the dates
-Date: Sun, 10 Jan 2021 00:55:17 +0000
-Message-ID: <107565.c757392512@nixpkgs.nixlore.dev>
-In-Reply-To: <107565@nixpkgs.nixlore.dev>
-References: <107565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libinput: Make every option optional
+Date: Sun, 10 Jan 2021 04:05:38 +0000
+Message-ID: <107676.c757411138@nixpkgs.nixlore.dev>
+In-Reply-To: <107676@nixpkgs.nixlore.dev>
+References: <107676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107565#issuecomment-757392512
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107676#issuecomment-757411138
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the release file path should probably also be renamed to avoid confusion
+I created another possible solution for #75007: #108909. It is a more elegant solution but involves more changes.
 
-If you want me to take over this responsibility, I can. As I probably should have done this in the first place
+I think both solutions are fine, so I will keep both PRs open and after one is merged I will close the other one.
