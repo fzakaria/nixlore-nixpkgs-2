@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Many updates
-Date: Sun, 10 Jan 2021 23:33:44 +0000
-Message-ID: <108801.c757563740@nixpkgs.nixlore.dev>
-In-Reply-To: <108801@nixpkgs.nixlore.dev>
-References: <108801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow_2: 2.3.2 -> 2.4.0
+Date: Sun, 10 Jan 2021 23:40:02 +0000
+Message-ID: <108923.c757564439@nixpkgs.nixlore.dev>
+In-Reply-To: <108923@nixpkgs.nixlore.dev>
+References: <108923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801#issuecomment-757563740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108923#issuecomment-757564439
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> I could not get logs for some of the failures. Let me run it again.
 
-Result of `nixpkgs-review pr 108801` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+OK, so for python37 failures I think I know the reason: when tried locally, it failed on missing "typing-extensions" dependency during the build. "typing-extensions" seems to be built-in starting from python38 so I haven't noticed it during my testing, as all the previous tests I've done were with python38. I've added an explicit dependency to "typing-extensions" and updated the PR, please try it again.
 
-3 packages built:
-
-- argtable
-- clustal-omega
-- libmicrohttpd_0_9_72
+The failures with python38, OTOH, are surprising as I've built locally both cuda and non-cuda versions successfully, so getting the error logs from these would be very useful indeed!
