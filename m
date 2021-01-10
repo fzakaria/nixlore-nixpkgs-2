@@ -1,32 +1,22 @@
-From: "aquarial" <aquarial@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
-Date: Sat, 09 Jan 2021 23:41:03 +0000
-Message-ID: <101471.rc554486658@nixpkgs.nixlore.dev>
-In-Reply-To: <101471.rc553443633@nixpkgs.nixlore.dev>
-References: <101471@nixpkgs.nixlore.dev> <101471.rc553443633@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jan 2021 10:32:44 +0000
+Message-ID: <101471.c757452947@nixpkgs.nixlore.dev>
+In-Reply-To: <101471@nixpkgs.nixlore.dev>
+References: <101471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#discussion_r554486658
-X-GitHub-Login: aquarial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#issuecomment-757452947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/redshift-plasma-applet/default.nix b/pkgs/applications/misc/redshift-plasma-applet/default.nix
-> @@ -13,6 +13,13 @@ stdenv.mkDerivation {
->      sha256 = "122nnbafa596rxdxlfshxk45lzch8c9342bzj7kzrsjkjg0xr9pq";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://invent.kde.org/plasma/plasma-redshift-control/-/commit/898c3a4cfc6c317915f1e664078d8606497c4049.patch";
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Added the following. Included what the patch does, and when it can be removed. 
+Result of `nixpkgs-review pr 101471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
+1 package built:
 
-    # This patch fetches from out-of-source repo because the GitHub copy is frozen,
-    #     the active fork is now on invent.kde.org. Remove this patch when a new version is released and src is updated
-    # Redshift version >= 1.12 requires the -P option to clear the existing effects before applying shading.
-    #     Without it scrolling makes the screen gets darker and darker until it is impossible to see anything. 
-```
+- redshift-plasma-applet
