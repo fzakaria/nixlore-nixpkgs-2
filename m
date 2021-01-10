@@ -1,19 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl-packages: stdenv.lib -> lib
-Date: Sun, 10 Jan 2021 10:12:29 +0000
-Message-ID: <108927.r564848555@nixpkgs.nixlore.dev>
-In-Reply-To: <108927@nixpkgs.nixlore.dev>
-References: <108927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.79.0 -> 0.80.0
+Date: Sun, 10 Jan 2021 10:13:52 +0000
+Message-ID: <108900.c757450288@nixpkgs.nixlore.dev>
+In-Reply-To: <108900@nixpkgs.nixlore.dev>
+References: <108900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108927#pullrequestreview-564848555
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108900#issuecomment-757450288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-LGTM assuming OfBorg finds it to be rebuild-0.
+Result of `nixpkgs-review pr 108900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+1 package built:
+
+- hugo
