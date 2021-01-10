@@ -1,53 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lens:_1.2.3_=E2=86=92_1.2.4?=
-Date: Sun, 10 Jan 2021 17:51:25 +0000
-Message-ID: <108968.patch.9463c14984b0@nixpkgs.nixlore.dev>
-In-Reply-To: <108968@nixpkgs.nixlore.dev>
-References: <108968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xpra: 4.0.2 -> 4.0.6, add update script
+Date: Sun, 10 Jan 2021 18:39:15 +0000
+Message-ID: <108969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108968/commits/9463c14984b0353c1ca8b1b5d10875efab6ad0af
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108969
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lens/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Packages should be kept up-to-date as much as possible. ~~The update script piggybacks of the Debian repository index that upstream maintains in order to determine the latest version.~~
 
-diff --git a/pkgs/development/ocaml-modules/lens/default.nix b/pkgs/development/ocaml-modules/lens/default.nix
-index c26b3dbe7374..73548021688b 100644
---- a/pkgs/development/ocaml-modules/lens/default.nix
-+++ b/pkgs/development/ocaml-modules/lens/default.nix
-@@ -1,21 +1,22 @@
--{ lib, ocaml, fetchzip, ppx_deriving, ppxfind, buildDunePackage }:
--
--if lib.versionAtLeast ocaml.version "4.10"
--then throw "lens is not available for OCaml ${ocaml.version}"
--else
-+{ lib, fetchzip, ppx_deriving, ppxfind, buildDunePackage, ounit }:
- 
- buildDunePackage rec {
-   pname = "lens";
--  version = "1.2.3";
-+  version = "1.2.4";
-+
-+  useDune2 = true;
- 
-   src = fetchzip {
-     url = "https://github.com/pdonadeo/ocaml-lens/archive/v${version}.tar.gz";
--    sha256 = "09k2vhzysx91syjhgv6w1shc9mgzi0l4bhwpx1g5pi4r4ghjp07y";
-+    sha256 = "18mv7n5rcix3545mc2qa2f9xngks4g4kqj2g878qj7r3cy96kklv";
-   };
- 
--  minimumOCamlVersion = "4.04.1";
-+  minimumOCamlVersion = "4.10";
-   buildInputs = [ ppx_deriving ppxfind ];
- 
-+  doCheck = true;
-+  checkInputs = [ ounit ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/pdonadeo/ocaml-lens";
-     description = "Functional lenses";
+###### Things done
+Add script, and use script to update the package.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108969
+base-commit: c3c06134e2078fe0798507fc2ed57b9912106b1d
