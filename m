@@ -1,21 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs: remove xen as dependency
-Date: Sun, 10 Jan 2021 06:53:29 +0000
-Message-ID: <108882.c757427530@nixpkgs.nixlore.dev>
-In-Reply-To: <108882@nixpkgs.nixlore.dev>
-References: <108882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.1.7 -> 2.1.17
+Date: Sun, 10 Jan 2021 06:54:16 +0000
+Message-ID: <108911.rc554521625@nixpkgs.nixlore.dev>
+In-Reply-To: <108911.patch.d05e7e6cc466@nixpkgs.nixlore.dev>
+References: <108911@nixpkgs.nixlore.dev> <108911.patch.d05e7e6cc466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108882#issuecomment-757427530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108911#discussion_r554521625
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108882` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -51,7 +51,6 @@ with py.pkgs; buildPythonApplication rec {
+>  
+>    propagatedBuildInputs = [
+>      bcdoc
+> -    botocore
 
-  3 packages marked as broken and skipped:
-
-- python37Packages.guestfs
-- python38Packages.guestfs
-- python39Packages.guestfs
+You sure this is intended?
