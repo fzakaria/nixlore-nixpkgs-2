@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioguardian: init at 1.0.4
-Date: Sun, 10 Jan 2021 14:18:14 +0000
-Message-ID: <108673.c757483611@nixpkgs.nixlore.dev>
-In-Reply-To: <108673@nixpkgs.nixlore.dev>
-References: <108673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dnachisel: 3.2.5 -> 3.2.6
+Date: Sun, 10 Jan 2021 14:19:51 +0000
+Message-ID: <108943.r564868177@nixpkgs.nixlore.dev>
+In-Reply-To: <108943@nixpkgs.nixlore.dev>
+References: <108943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108673#issuecomment-757483611
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108943#pullrequestreview-564868177
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like that the `asyncio-dgram` build issue will be addressed with #108799.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
