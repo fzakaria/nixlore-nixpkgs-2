@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: postgresql-10.13: 2 advisories [8.8]
-Date: Fri, 08 Jan 2021 16:00:05 +0000
-Message-ID: <96811.closed.1610121605@nixpkgs.nixlore.dev>
-In-Reply-To: <96811@nixpkgs.nixlore.dev>
-References: <96811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: 2019-05-29 -> 2020-08-29
+Date: Sun, 10 Jan 2021 12:59:20 +0000
+Message-ID: <96935.merged.1610283560@nixpkgs.nixlore.dev>
+In-Reply-To: <96935@nixpkgs.nixlore.dev>
+References: <96935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96811
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96935
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2cfa110ae83185c75750a584b5dd1bedeffd79b8.
