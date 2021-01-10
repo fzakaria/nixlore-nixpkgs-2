@@ -1,48 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11.stable: 455.45.01 -> 460.32.03
-Date: Sun, 10 Jan 2021 11:53:25 +0000
-Message-ID: <108795.c757463683@nixpkgs.nixlore.dev>
-In-Reply-To: <108795@nixpkgs.nixlore.dev>
-References: <108795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gensio: 2.1.7 -> 2.2.1, ser2net: 4.2.1 -> 4.3.0
+Date: Sun, 10 Jan 2021 11:56:10 +0000
+Message-ID: <108808.rc554556548@nixpkgs.nixlore.dev>
+In-Reply-To: <108808.rc554204490@nixpkgs.nixlore.dev>
+References: <108808@nixpkgs.nixlore.dev> <108808.rc554204490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108795#issuecomment-757463683
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108808#discussion_r554556548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version bump seems to have broken `passthru.settings`:
+> diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+> @@ -1,21 +1,41 @@
+> [...]
+> +      url = "https://github.com/cminyard/gensio/commit/12f6203e6f7aa42172177d7b0870777b605af8d9.patch";
+> +      sha256 = "19dr4iacccc4il3asdxkag6cj2yc4bxd8p451syfxdm6289rwxic";
+> +    })
+> +  ];
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = pname;
 
-```
-nix-build -A linuxPackages.nvidia_x11.passthru.settings
-this derivation will be built:
-  /nix/store/4dbvnmar7mgsnpklf6jn1kly02wqf5g1-nvidia-settings-460.27.04.drv
-building '/nix/store/4dbvnmar7mgsnpklf6jn1kly02wqf5g1-nvidia-settings-460.27.04.drv'...
-unpacking sources
-unpacking source archive /nix/store/5cjb5wqp5jxmdhzldxmpywsc9gq048i6-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-build flags: -j16 -l16 SHELL=/nix/store/zcl19h06322c3kss6bvf05w2pxg4kfll-bash-4.4-p23/bin/bash NV_USE_BUNDLED_LIBJANSSON=0
-make[1]: Entering directory '/build/source/src'
-/nix/store/zcl19h06322c3kss6bvf05w2pxg4kfll-bash-4.4-p23/bin/bash: _out/Linux_x86_64/antialias.png.h: No such file or directory
-make[1]: *** [Makefile:320: _out/Linux_x86_64/antialias.png.h] Error 1
-make[1]: *** Waiting for unfinished jobs....
-make[1]: Leaving directory '/build/source/src'
-make: *** [Makefile:23: all] Error 2
-error: --- Error ----------------------------------------------------- nix-build
-builder for '/nix/store/4dbvnmar7mgsnpklf6jn1kly02wqf5g1-nvidia-settings-460.27.04.drv' failed with exit code 2; last 10 log lines:
-  configuring
-  no configure script, doing nothing
-  building
-  build flags: -j16 -l16 SHELL=/nix/store/zcl19h06322c3kss6bvf05w2pxg4kfll-bash-4.4-p23/bin/bash NV_USE_BUNDLED_LIBJANSSON=0
-  make[1]: Entering directory '/build/source/src'
-  /nix/store/zcl19h06322c3kss6bvf05w2pxg4kfll-bash-4.4-p23/bin/bash: _out/Linux_x86_64/antialias.png.h: No such file or directory
-  make[1]: *** [Makefile:320: _out/Linux_x86_64/antialias.png.h] Error 1
-  make[1]: *** Waiting for unfinished jobs....
-  make[1]: Leaving directory '/build/source/src'
-  make: *** [Makefile:23: all] Error 2
-```
+I still don't think that we should add this for every package. It should be some intelligent default setting.
