@@ -1,64 +1,50 @@
-From: "Damien Diederen" <dd@crosstwine.com>
+From: "Thomas Dy" <thatsmydoing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/85] vmTools.debClosureGenerator: Fix non-determinism in dependency graph
-Date: Sun, 10 Jan 2021 14:45:57 +0000
-Message-ID: <108956.patch.336337753093@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/85] redis: build with TLS support
+Date: Sun, 10 Jan 2021 14:45:58 +0000
+Message-ID: <108956.patch.c33e078c0132@nixpkgs.nixlore.dev>
 In-Reply-To: <108956@nixpkgs.nixlore.dev>
 References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/3363377530931ceac030e66be2be43b75719377b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/c33e078c013211952d9e2d097c6c3199657bc9fd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, Perl versions since 5.8.1 use randomization to make hashes
-resistant to complexity attacks.
-
-That randomization makes building VM images such as ubuntu1804x86_64
-non-deterministic because the (imported) derivations built by
-deb/deb-closure.pl are not stable.
-
-This can easily be observed by repeating the following sequence of
-commands and noting the path of the image's .drv:
-
-    nix-instantiate -E '(import <nixpkgs> {}).vmTools.diskImageFuns.ubuntu1804x86_64 {}'
-    nix-store --delete /nix/store/*ubuntu-18.04-bionic-amd64.nix
-
-One source of non-determinism is the handling of Provides/Replaces,
-which depends on the order of iteration over %packages.  Here is a
-diff showing the corresponding change in output:
-
-     >>> awk
-    -virtual awk: using original-awk
-    -    original-awk: libc6 (>= 2.14)
-    +virtual awk: using mawk
-    +    mawk: libc6 (>= 2.14)
-
-    -    mawk: libc6 (>= 2.14)
-    ->>> libc6
-
-This patch sorts packages by name for Provides/Replaces processing,
-which seems to result in stable output.
-
-(If the above turns out not to be sufficient, one could also set the
-PERL_HASH_SEED and PERL_PERTURB_KEYS environment variables, documented
-in 'perlrun', to disable Perl's built-in randomization.  Complexity
-attacks are not an issue as we control and trust all inputs.)
 ---
- pkgs/build-support/vm/deb/deb-closure.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/nosql/redis/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/vm/deb/deb-closure.pl b/pkgs/build-support/vm/deb/deb-closure.pl
-index bed397d6f07e..fe23025df1d8 100644
---- a/pkgs/build-support/vm/deb/deb-closure.pl
-+++ b/pkgs/build-support/vm/deb/deb-closure.pl
-@@ -50,7 +50,7 @@ sub getDeps {
- # virtual dependencies.
- my %provides;
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 38e12010f416..5865c4f55b61 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, lua, pkgconfig, systemd, jemalloc, nixosTests }:
++{ stdenv, fetchurl, lua, pkgconfig, systemd, jemalloc, nixosTests
++, tlsSupport ? true, openssl
++}:
  
--foreach my $cdata (values %packages) {
-+foreach my $cdata (sort {$a->{Package} cmp $b->{Package}} (values %packages)) {
-     if (defined $cdata->{Provides}) {
-         my @provides = getDeps(Dpkg::Deps::deps_parse($cdata->{Provides}));
-         foreach my $name (@provides) {
+ stdenv.mkDerivation rec {
+   version = "6.0.6";
+@@ -18,14 +20,17 @@ stdenv.mkDerivation rec {
+     ''}
+   '';
+ 
+-  buildInputs = [ lua pkgconfig ] ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) systemd;
++  buildInputs = [ lua pkgconfig ]
++    ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) systemd
++    ++ stdenv.lib.optionals tlsSupport [ openssl ];
+   # More cross-compiling fixes.
+   # Note: this enables libc malloc as a temporary fix for cross-compiling.
+   # Due to hardcoded configure flags in jemalloc, we can't cross-compile vendored jemalloc properly, and so we're forced to use libc allocator.
+   # It's weird that the build isn't failing because of failure to compile dependencies, it's from failure to link them!
+   makeFlags = [ "PREFIX=$(out)" ]
+     ++ stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" "MALLOC=libc" ]
+-    ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) ["USE_SYSTEMD=yes"];
++    ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) ["USE_SYSTEMD=yes"]
++    ++ stdenv.lib.optionals tlsSupport [ "BUILD_TLS=yes" ];
+ 
+   enableParallelBuilding = true;
+ 
