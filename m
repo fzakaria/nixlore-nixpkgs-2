@@ -1,27 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: build Arc from source
-Date: Sun, 10 Jan 2021 19:42:30 +0000
-Message-ID: <108274.rc554613250@nixpkgs.nixlore.dev>
-In-Reply-To: <108274.rc554598130@nixpkgs.nixlore.dev>
-References: <108274@nixpkgs.nixlore.dev> <108274.rc554598130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: init at 1.11.2
+Date: Sun, 10 Jan 2021 19:42:47 +0000
+Message-ID: <108093.rc554613267@nixpkgs.nixlore.dev>
+In-Reply-To: <108093.rc550730671@nixpkgs.nixlore.dev>
+References: <108093@nixpkgs.nixlore.dev> <108093.rc550730671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274#discussion_r554613250
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108093#discussion_r554613267
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-> @@ -81,66 +120,76 @@ let
+> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    rm natives/natives-desktop/libs/libarc*.so
-> +    rm backends/backend-sdl/libs/linux64/libsdl-arc*.so
+> +  ];
 > +
-> +    cd ../Mindustry
-> +  '' + cleanupMindustrySrc;
-> +
-> +  buildInputs = [ SDL2 glew alsaLib ];
-> +  nativeBuildInputs = [ pkg-config gradle_6 makeWrapper jdk ant copyDesktopItems ];
+> +  buildPhase = ''
+> +    cd 3rd/luamake
+> +    ninja -f ninja/linux.ninja
+> +    cd ../..
+> +    ./3rd/luamake/luamake rebuild
+> +  '';
 
-Done.
+When I add those to ninja flags I get an error, am I doing it wrong?
+```nix
+  ninjaFlags = [
+    "-f ninja/linux.ninja"
+    "-j$NIX_BUILD_CORES"
+    "-l$NIX_BUILD_CORES"
+    ];
+```
