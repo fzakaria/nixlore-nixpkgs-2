@@ -1,41 +1,27 @@
-From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atom: 1.48.0 -> 1.53.0
-Date: Sun, 10 Jan 2021 05:31:26 +0000
-Message-ID: <108915.patch.b8988e13be29@nixpkgs.nixlore.dev>
-In-Reply-To: <108915@nixpkgs.nixlore.dev>
-References: <108915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clpm: init at 0.3.5
+Date: Sun, 10 Jan 2021 05:39:56 +0000
+Message-ID: <108849.rc554514982@nixpkgs.nixlore.dev>
+In-Reply-To: <108849.rc554445097@nixpkgs.nixlore.dev>
+References: <108849@nixpkgs.nixlore.dev> <108849.rc554445097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108915/commits/b8988e13be291029c72b76549d70c783856f2dc3
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108849#discussion_r554514982
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  pname = "clpm";
+> +  version = "0.3.5";
+> +
+> +  src = fetchgit {
+> +    rev = "v${version}";
+> +    url = "https://gitlab.common-lisp.net/clpm/clpm";
+> +    sha256 = "0jivnnp3z148yf4c2nzzr5whz76w5kjhsb97z2vs5maiwf79y2if";
+> +    fetchSubmodules = true;
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 35640965c6fa..d1a148243415 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -3,14 +3,14 @@
- let
-   versions = {
-     atom = {
--      version = "1.48.0";
--      sha256 = "1693bxbylf6jhld9bdcr5pigk36wqlbj89praldpz9s96yxig9s1";
-+      version = "1.53.0";
-+      sha256 = "0bbvnb0nhghx6wj9sgabl38pjwdw2smqf460qwvwxalr9lh9i4fx";
-     };
- 
-     atom-beta = {
--      version = "1.49.0";
-+      version = "1.53.0";
-       beta = 0;
--      sha256 = "1fr6m4a7shdj3wpn6g4n95cqpkkg2x9srwjf7bqxv9f3d5jb1y33";
-+      sha256 = "09gh2xwa915ljpxiwy6gp1fbj38mpa3knx9kxq1rh66g3y6vjcyr";
-     };
-   };
- 
+I can use `fetchFromGitHub` and then set `githubBase = "gitlab.common-lisp.net"`, but don't know if that's any better than `fethgit`? It seems like `fetchFromGitLab` could be rewritten to be pretty similar to it's [GitHub equivalent](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgithub/default.nix). I can look into rewriting `fetchFromGitLab`, need some projects to make me more comfortable with nix. Should we just use `fetchgit` for now?
