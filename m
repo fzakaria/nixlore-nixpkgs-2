@@ -1,33 +1,47 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xpra: 4.0.2 -> 4.0.6, add update script
-Date: Sun, 10 Jan 2021 18:39:15 +0000
-Message-ID: <108969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xpra: add update script
+Date: Sun, 10 Jan 2021 18:39:16 +0000
+Message-ID: <108969.patch.a129a5e2d9a1@nixpkgs.nixlore.dev>
+In-Reply-To: <108969@nixpkgs.nixlore.dev>
+References: <108969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108969/commits/a129a5e2d9a1be27c78ef33ab49b7882ce1e1b78
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Packages should be kept up-to-date as much as possible. ~~The update script piggybacks of the Debian repository index that upstream maintains in order to determine the latest version.~~
-
-###### Things done
-Add script, and use script to update the package.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108969
-base-commit: c3c06134e2078fe0798507fc2ed57b9912106b1d
+ pkgs/tools/X11/xpra/default.nix | 5 ++++-
+ pkgs/tools/X11/xpra/update.sh   | 5 +++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/tools/X11/xpra/update.sh
+
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 3f1bf557ae8e..13315dda5346 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -110,7 +110,10 @@ in buildPythonApplication rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  passthru = { inherit xf86videodummy; };
++  passthru = {
++    inherit xf86videodummy;
++    updateScript = ./update.sh;
++  };
+ 
+   meta = {
+     homepage = "http://xpra.org/";
+diff --git a/pkgs/tools/X11/xpra/update.sh b/pkgs/tools/X11/xpra/update.sh
+new file mode 100755
+index 000000000000..c1b408a0beef
+--- /dev/null
++++ b/pkgs/tools/X11/xpra/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl perl common-updater-scripts
++
++version=$(curl https://xpra.org/src/ | perl -ne 'print "$1\n" if /xpra-([[:digit:].]+)\./' | sort -V | tail -n1)
++update-source-version xpra "$version"
