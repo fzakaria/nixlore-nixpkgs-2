@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: add typechecking
-Date: Sun, 10 Jan 2021 15:37:47 +0000
-Message-ID: <108952.r564874972@nixpkgs.nixlore.dev>
-In-Reply-To: <108952@nixpkgs.nixlore.dev>
-References: <108952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox 84.0.2
+Date: Sun, 10 Jan 2021 15:48:28 +0000
+Message-ID: <108770.c757497380@nixpkgs.nixlore.dev>
+In-Reply-To: <108770@nixpkgs.nixlore.dev>
+References: <108770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108952#pullrequestreview-564874972
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108770#issuecomment-757497380
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Code wise LGTM. Not tested though.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Tests seem to have passed. What about merging now?
