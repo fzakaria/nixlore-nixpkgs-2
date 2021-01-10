@@ -1,33 +1,38 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-proxy: 7b2b1fe -> fa125a3
-Date: Sun, 10 Jan 2021 15:42:07 +0000
-Message-ID: <108959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-proxy: 7b2b1fe -> fa125a3
+Date: Sun, 10 Jan 2021 15:42:08 +0000
+Message-ID: <108959.patch.855bf1a311a1@nixpkgs.nixlore.dev>
+In-Reply-To: <108959@nixpkgs.nixlore.dev>
+References: <108959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108959/commits/855bf1a311a1a366767d53bfdec7e871af3db745
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates docker-proxy for upcoming Docker 20.10.x update PR according to [proxy.installer](https://github.com/moby/moby/blob/v20.10.2/hack/dockerfile/install/proxy.installer)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108959
-base-commit: 51894963cbdc41f0cd8f571b7bcf79437d940355
+ pkgs/applications/virtualization/docker/proxy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/proxy.nix b/pkgs/applications/virtualization/docker/proxy.nix
+index cb3518d7d3da..eae8cd491a64 100644
+--- a/pkgs/applications/virtualization/docker/proxy.nix
++++ b/pkgs/applications/virtualization/docker/proxy.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   name = "docker-proxy-${rev}";
+-  rev = "7b2b1feb1de4817d522cc372af149ff48d25028e";
++  rev = "fa125a3512ee0f6187721c88582bf8c4378bd4d7";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "docker";
+     repo = "libnetwork";
+-    sha256 = "1ng577k11cyv207bp0vaz5jjfcn2igd6w95zn4izcq1nldzp5935";
++    sha256 = "1r47y0gww3j7fas4kgiqbhrz5fazsx1c6sxnccdfhj8fzik77s9y";
+   };
+ 
+   goPackagePath = "github.com/docker/libnetwork";
