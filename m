@@ -1,19 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpack: add a statically built executable
-Date: Sun, 10 Jan 2021 11:05:27 +0000
-Message-ID: <108933.r564852714@nixpkgs.nixlore.dev>
-In-Reply-To: <108933@nixpkgs.nixlore.dev>
-References: <108933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toplevel: stdenv.lib -> lib
+Date: Sun, 10 Jan 2021 11:07:02 +0000
+Message-ID: <108934.r564852843@nixpkgs.nixlore.dev>
+In-Reply-To: <108934@nixpkgs.nixlore.dev>
+References: <108934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108933#pullrequestreview-564852714
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108934#pullrequestreview-564852843
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-:+1: Builds and works on NixOS. I'm surprised this doesn't exist yet.
+LGTM as long as OfBorg identifies it as rebuild-0.
 
-Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
