@@ -1,24 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.79.0 -> 0.80.0
-Date: Sun, 10 Jan 2021 07:06:26 +0000
-Message-ID: <108900.r564834253@nixpkgs.nixlore.dev>
-In-Reply-To: <108900@nixpkgs.nixlore.dev>
-References: <108900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs: remove xen as dependency
+Date: Sun, 10 Jan 2021 07:07:09 +0000
+Message-ID: <108882.merged.1610262429@nixpkgs.nixlore.dev>
+In-Reply-To: <108882@nixpkgs.nixlore.dev>
+References: <108882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108900#pullrequestreview-564834253
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] builds on NixOS unstable
-```
-1 package built:
-hugo
-```
-- [x] binaries work in so far that `--help` section is output
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+Merged into master as 425f1533e4ff66650f654d5db85f32ef4f17fc2d.
