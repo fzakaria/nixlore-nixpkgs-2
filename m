@@ -1,15 +1,27 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
-Date: Sun, 10 Jan 2021 14:12:27 +0000
-Message-ID: <108714.c757482704@nixpkgs.nixlore.dev>
-In-Reply-To: <108714@nixpkgs.nixlore.dev>
-References: <108714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subarulink: init at 0.3.11
+Date: Sun, 10 Jan 2021 14:12:43 +0000
+Message-ID: <108724.rc554573252@nixpkgs.nixlore.dev>
+In-Reply-To: <108724.rc553804019@nixpkgs.nixlore.dev>
+References: <108724@nixpkgs.nixlore.dev> <108724.rc553804019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#issuecomment-757482704
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108724#discussion_r554573252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the sloppiness and thank you for the reviews.
+> diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "subarulink";
+> +  version = "0.3.11";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "G-Two/";
+
+Thanks, updated.
