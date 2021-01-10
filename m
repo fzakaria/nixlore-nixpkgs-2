@@ -1,20 +1,15 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: fix bug introduced by #101142
-Date: Sun, 10 Jan 2021 08:23:30 +0000
-Message-ID: <106830.rc554530628@nixpkgs.nixlore.dev>
-In-Reply-To: <106830.rc553995143@nixpkgs.nixlore.dev>
-References: <106830@nixpkgs.nixlore.dev> <106830.rc553995143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonobuoy: 0.19.0 -> 0.20.0
+Date: Sun, 10 Jan 2021 09:30:42 +0000
+Message-ID: <106928.c757445278@nixpkgs.nixlore.dev>
+In-Reply-To: <106928@nixpkgs.nixlore.dev>
+References: <106928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106830#discussion_r554530628
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106928#issuecomment-757445278
+X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -1,3 +1,5 @@
-> +#!/usr/bin/env bash
-> +
-
-I added this to make shellcheck happy.
+thanks folks! I'm fairly new to writing Nix and not much functional language experience either, so I'd appreciate any suggestions you have for this to be easier / cleaner!
