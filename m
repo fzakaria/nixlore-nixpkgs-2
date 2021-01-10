@@ -1,17 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin: download error
-Date: Sun, 10 Jan 2021 21:28:40 +0000
-Message-ID: <108954.c757546981@nixpkgs.nixlore.dev>
-In-Reply-To: <108954@nixpkgs.nixlore.dev>
-References: <108954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urn-timer: init at unstable-2017-08-20
+Date: Sun, 10 Jan 2021 21:30:10 +0000
+Message-ID: <108953.rc554625552@nixpkgs.nixlore.dev>
+In-Reply-To: <108953.rc554618393@nixpkgs.nixlore.dev>
+References: <108953@nixpkgs.nixlore.dev> <108953.rc554618393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108954#issuecomment-757546981
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108953#discussion_r554625552
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pinpox are you using nixflk?
+> diff --git a/pkgs/tools/misc/urn-timer/default.nix b/pkgs/tools/misc/urn-timer/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    rev = "246a7a642fa7a673166c1bd281585d0fc22e75b2";
+> +    sha256 = "0pdf573hgc6qd317fh5275y772q1wpqq81qzgl5gxclz6kh2kczs";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "stop-hardcoding-prefix";
+> +      url = "https://github.com/3snowp7im/urn/pull/50.patch";
 
-EDIT: nvm, I found your https://github.com/pinpox/nixos. If you don't mind we can go discuss the out-of-date channel thing there, and keep this thread about whether there's something wrong with tor-browser-bundle-bin. (most likely not but we'll confirm)
+done
