@@ -1,27 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ott-mode: Factor our from ott
-Date: Sun, 10 Jan 2021 16:44:17 +0000
-Message-ID: <108507.rc554592437@nixpkgs.nixlore.dev>
-In-Reply-To: <108507.rc552601166@nixpkgs.nixlore.dev>
-References: <108507@nixpkgs.nixlore.dev> <108507.rc552601166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Openssl mingw fix
+Date: Sun, 10 Jan 2021 16:49:53 +0000
+Message-ID: <108170.r564881065@nixpkgs.nixlore.dev>
+In-Reply-To: <108170@nixpkgs.nixlore.dev>
+References: <108170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108507#discussion_r554592437
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#pullrequestreview-564881065
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/ott/default.nix b/pkgs/applications/science/logic/ott/default.nix
-> @@ -16,7 +16,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -  postInstall = "opaline -prefix $out";
-> +  postInstall = ''
-> +    opaline -prefix $out
-> +  ''
-> +  # There is `emacsPackages.ott-mode` for this now.
-> +  + ''
-> +    rm -r $out/share/emacs
-> +  '';
+Changes requested.
 
-Sorry I was a bit unclear. I mean it causes rebuilds if the comment alone needs to be changed in the future, and it wastes space in DRV files.
+Please don't gratitously reformat the file. The cosmetic changes in the diff obscure the real changes.
