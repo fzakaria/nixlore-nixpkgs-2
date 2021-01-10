@@ -1,22 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "gshipunov" <gshipunov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sile:_0.10.12_=E2=86=92_0.10.13?=
-Date: Sun, 10 Jan 2021 10:41:17 +0000
-Message-ID: <105438.rc554547561@nixpkgs.nixlore.dev>
-In-Reply-To: <105438.rc554527320@nixpkgs.nixlore.dev>
-References: <105438@nixpkgs.nixlore.dev> <105438.rc554527320@nixpkgs.nixlore.dev>
+Subject: Re: nmap licensing has changed
+Date: Sun, 10 Jan 2021 11:36:56 +0000
+Message-ID: <105119.c757461309@nixpkgs.nixlore.dev>
+In-Reply-To: <105119@nixpkgs.nixlore.dev>
+References: <105119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105438#discussion_r554547561
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105119#issuecomment-757461309
+X-GitHub-Login: gshipunov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-> @@ -109,6 +109,7 @@ stdenv.mkDerivation rec {
->      '';
->      homepage = "https://sile-typesetter.org/";
->      platforms = platforms.unix;
-> +    broken = stdenv.isDarwin;   # https://github.com/NixOS/nixpkgs/issues/23018
+Fedora added the new licence to the bad list and marked it as "not acceptable for use in Fedora" due to being incompatible to the open source definition
 
-The error happens during the checkPhase because it tries to call the `sile` executable, which shebang points to the luaEnv wrapper, hence it refers to that issue.
+https://lists.fedoraproject.org/archives/list/devel-announce@lists.fedoraproject.org/message/GZIDC4DHXZP67LFU7P2OT2AQVDJRHZ2M/
