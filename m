@@ -1,17 +1,36 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall-json: fix to work with newer tasty
-Date: Sun, 10 Jan 2021 22:31:54 +0000
-Message-ID: <108765.c757555576@nixpkgs.nixlore.dev>
-In-Reply-To: <108765@nixpkgs.nixlore.dev>
-References: <108765@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin: download error
+Date: Sun, 10 Jan 2021 22:42:54 +0000
+Message-ID: <108954.c757556965@nixpkgs.nixlore.dev>
+In-Reply-To: <108954@nixpkgs.nixlore.dev>
+References: <108954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765#issuecomment-757555576
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108954#issuecomment-757556965
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  However, I don't understand how dhall-json could even be in stackage if it has a dependency that is not in stackage: tasty-silver.
+@lourkeur Huge thanks, that works. For reference in case anyone finds this:
 
-@cdepillabout We disable the `dhall-json` test suite (cf. https://github.com/commercialhaskell/stackage/blob/397581eaff122a14810066429d3660fda96cbd65/build-constraints.yaml#L5364), which means that any dependencies that it would pull in are elided entirely.
+I removed the nixos channel for `root` and for my user
+```
+nix-channel --remove nixos
+sudo nix-channel --remove nixos
+```
+
+Then added to the configuration of all my machines
+```nix
+nix.nixPath = [ "nixpkgs=${nixpkgs}" ];
+```
+
+By adding it to the imports as so:
+https://github.com/pinpox/nixos/blob/683caef1306df91420de53f2937fb01c8c2b688b/flake.nix#L22-L25
+
+After rebuilding the configuration (or deploying) I had to logout and in again for $NIX_PATH to be set. It is now 
+
+for my user: `/home/pinpox/.nix-defexpr/channels:nixpkgs=/nix/store/02bj12ja21vibib3c1k065568x1d17ds-source`
+for root: `/root/.nix-defexpr/channels:nixpkgs=/nix/store/02bj12ja21vibib3c1k065568x1d17ds-source`
+
+and I can run commands like `nix-shell -p pkgs.tor-browser-bundle-bin` without problems on both accounts. The only issue I still have, is that after rebuilding/rebooting the `nixos` channel seems to "reappear" in `nix-channel --list`. Does it get added automatically?
