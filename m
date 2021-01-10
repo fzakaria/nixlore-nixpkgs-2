@@ -1,50 +1,36 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: with stdenv.lib; in meta -> with lib;
-Date: Sun, 10 Jan 2021 21:18:03 +0000
-Message-ID: <108978.c757545570@nixpkgs.nixlore.dev>
-In-Reply-To: <108978@nixpkgs.nixlore.dev>
-References: <108978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: stdenv.lib -> lib
+Date: Sun, 10 Jan 2021 21:32:38 +0000
+Message-ID: <108979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108978#issuecomment-757545570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108979
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output of
+Part of: https://github.com/NixOS/nixpkgs/issues/108938
 
-```
-$ git diff --numstat HEAD^ | sort -n | tail -n30
-2	2	pkgs/tools/X11/xvkbd/default.nix
-2	2	pkgs/tools/X11/xwallpaper/default.nix
-2	2	pkgs/tools/X11/xwinwrap/default.nix
-3	3	pkgs/applications/audio/clementine/default.nix
-3	3	pkgs/applications/misc/ape/default.nix
-3	3	pkgs/applications/misc/plover/default.nix
-3	3	pkgs/applications/networking/instant-messengers/salut-a-toi/requirements.nix
-3	3	pkgs/applications/science/logic/coq/default.nix
-3	3	pkgs/applications/video/kodi/plugins.nix
-3	3	pkgs/development/tools/parsing/antlr/4.8.nix
-3	3	pkgs/games/openxray/default.nix
-3	3	pkgs/games/riko4/default.nix
-3	3	pkgs/misc/vim-plugins/overrides.nix
-3	3	pkgs/os-specific/linux/guvcview/default.nix
-3	3	pkgs/servers/kippo/default.nix
-3	3	pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-3	3	pkgs/tools/typesetting/tex/texlive/bin.nix
-4	4	pkgs/applications/audio/dfasma/default.nix
-4	4	pkgs/applications/misc/dockbarx/default.nix
-4	4	pkgs/applications/misc/subsurface/default.nix
-4	4	pkgs/applications/virtualization/qemu/default.nix
-4	4	pkgs/misc/tmux-plugins/default.nix
-5	5	pkgs/tools/text/gawk/default.nix
-7	7	pkgs/applications/networking/znc/modules.nix
-8	8	pkgs/applications/video/vdr/plugins.nix
-9	9	pkgs/misc/vscode-extensions/default.nix
-10	10	pkgs/applications/editors/jetbrains/default.nix
-16	16	pkgs/applications/misc/octoprint/plugins.nix
-26	26	pkgs/applications/editors/eclipse/plugins.nix
-```
+Changing the documentation to not refer to stdenv.lib is the first
+step to make people use it directly.
 
-shows that there are only a few files which got more than two lines of changes.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108979
+base-commit: b4c0ea6a072ca8478312a69d7c47b57911f1b60e
