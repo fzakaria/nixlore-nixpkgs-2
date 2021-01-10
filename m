@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Openssl mingw fix
-Date: Sun, 10 Jan 2021 13:34:44 +0000
-Message-ID: <108170.c757477314@nixpkgs.nixlore.dev>
-In-Reply-To: <108170@nixpkgs.nixlore.dev>
-References: <108170@nixpkgs.nixlore.dev>
+Subject: Re: TabFS: Mount your Browser Tabs as a Filesystem
+Date: Sun, 10 Jan 2021 13:36:16 +0000
+Message-ID: <108154.c757477529@nixpkgs.nixlore.dev>
+In-Reply-To: <108154@nixpkgs.nixlore.dev>
+References: <108154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-757477314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108154#issuecomment-757477529
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am unable to reproduce the issue you are having. I have tested my changes against latest nixpkgs-unstable branch.
-
-You have the patch locally but we do not so we can't fetch it.
+On Chrome/Chromium, `browser_specific_settings` in `manifest.json` is not supported, so it even fails to load (https://github.com/osnr/TabFS/issues/17). I cannot test the derivation right now.
