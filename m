@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.32.0 -> 1.32.1
-Date: Sun, 10 Jan 2021 00:36:48 +0000
-Message-ID: <108708.c757390691@nixpkgs.nixlore.dev>
-In-Reply-To: <108708@nixpkgs.nixlore.dev>
-References: <108708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.7.1 -> 0.8.0
+Date: Sun, 10 Jan 2021 00:37:12 +0000
+Message-ID: <108710.c757390736@nixpkgs.nixlore.dev>
+In-Reply-To: <108710@nixpkgs.nixlore.dev>
+References: <108710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108708#issuecomment-757390691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108710#issuecomment-757390736
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108708` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  1 package marked as broken and skipped:
+Result of `nixpkgs-review pr 108710` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- fcron
+1 package built:
+
+- starboard
