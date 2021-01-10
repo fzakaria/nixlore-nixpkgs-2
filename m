@@ -1,33 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
-Date: Sun, 10 Jan 2021 13:08:37 +0000
-Message-ID: <108186.rc554565306@nixpkgs.nixlore.dev>
-In-Reply-To: <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
-References: <108186@nixpkgs.nixlore.dev> <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.34 -> 2.35.1
+Date: Sun, 10 Jan 2021 13:09:46 +0000
+Message-ID: <108453.r564862386@nixpkgs.nixlore.dev>
+In-Reply-To: <108453@nixpkgs.nixlore.dev>
+References: <108453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#discussion_r554565306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108453#pullrequestreview-564862386
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +        sha256 = "sha256-fNGucHxsSDFRLk3hFH7rm+zzTdDpY9/QjRs8K+AzVvo=";
-> +      };
-> +    in [
-> +      ./nix-support.patch
-> +      formatPatch
-> +    ];
-> +  postPatch = "cd catboost/python-package";
-> +
+Approved.
 
-```suggestion
-
-preBuild = ''
-  cd catboost/python-package
-  '';
-
-```
+Reviewed-by: luc65r <luc65r@users.noreply.github.com>
