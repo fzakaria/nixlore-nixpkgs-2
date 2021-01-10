@@ -1,33 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/85] Merge master into staging-next
-Date: Sun, 10 Jan 2021 14:45:55 +0000
-Message-ID: <108956@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/85]_sile:_0.10.12_=E2=86=92_0.10.13?=
+Date: Sun, 10 Jan 2021 14:45:56 +0000
+Message-ID: <108956.patch.60c6e2e43306@nixpkgs.nixlore.dev>
+In-Reply-To: <108956@nixpkgs.nixlore.dev>
+References: <108956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108956/commits/60c6e2e43306a83211a873ee69582c01d36e2edf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-757468422
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108956
-base-commit: add2d890824281417852b38cf2804fc01b3bd81e
+ pkgs/tools/typesetting/sile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+index 239bafa05c97..ca6007f2152f 100644
+--- a/pkgs/tools/typesetting/sile/default.nix
++++ b/pkgs/tools/typesetting/sile/default.nix
+@@ -38,11 +38,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sile";
+-  version = "0.10.12";
++  version = "0.10.13";
+ 
+   src = fetchurl {
+     url = "https://github.com/sile-typesetter/sile/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "0bxm3vhba289vcgpzbs1hz5fjamf0zgxkr7h8vcsiijjjavmv64a";
++    sha256 = "19k4r7wfszml4dac8cm1hx9rb1im3psigcidz8bdm9j9jzpd01yj";
+   };
+ 
+   configureFlags = [
