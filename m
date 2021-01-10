@@ -1,41 +1,80 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "InternetUnexplorer" <internetunexplorer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/plasma5: add kwinPackage option and kwin-lowlatency package
-Date: Sun, 10 Jan 2021 23:32:22 +0000
-Message-ID: <108987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kwin-lowlatency: init at 5.20.5
+Date: Sun, 10 Jan 2021 23:32:23 +0000
+Message-ID: <108987.patch.32b42e516d78@nixpkgs.nixlore.dev>
+In-Reply-To: <108987@nixpkgs.nixlore.dev>
+References: <108987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108987/commits/32b42e516d78e440e229bd2b401e33eac7382f8b
 X-GitHub-Login: InternetUnexplorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is my attempt at https://github.com/NixOS/nixpkgs/pull/101041, since the original PR has not been updated in a while. It introduces an option `services.xserver.desktopManager.plasma5.kwinPackage` and a new package `kwin-lowlatency`.
-
-I've done some basic testing to make sure it works and have tried to make sure it adheres to style/naming conventions used across Nixpkgs and NixOS. However, I'm still new to contributing, and so any feedback (including nitpicks) would be appreciated.
-
-###### Things to consider
-
-- Is it worth having an option for this? `kwin-lowlatency` is fairly popular, but [recent changes to KWin](https://invent.kde.org/plasma/kwin/-/merge_requests/507) might make it obsolete soon (or not, I have no idea). Other KWin forks (e.g. [KWinFT](https://gitlab.com/kwinft/kwinft)) also exist, but I don't know how popular they are.
-- Is this a good name for the option? Other ideas include `kwin.package` or even just `kwin`, but `kwinPackage` seemed the most obvious to me.
-- Is there a good way to ensure that `kwin-lowlatency` is updated when regular `kwin` (and the rest of Plasma) is? I thought maybe it could be marked as broken if its version doesn't match the Plasma version, but I couldn't find a nice way to get the Plasma version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108987
-base-commit: 5eedbd86f43edafa4f761546401b3b2fc7e9d34c
+ .../plasma-5/3rdparty/kwin/kwin-lowlatency.nix    | 15 +++++++++++++++
+ pkgs/desktops/plasma-5/default.nix                |  1 +
+ pkgs/top-level/aliases.nix                        |  1 +
+ pkgs/top-level/all-packages.nix                   |  2 +-
+ 4 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/plasma-5/3rdparty/kwin/kwin-lowlatency.nix
+
+diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/kwin-lowlatency.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/kwin-lowlatency.nix
+new file mode 100644
+index 000000000000..b4395035b7a3
+--- /dev/null
++++ b/pkgs/desktops/plasma-5/3rdparty/kwin/kwin-lowlatency.nix
+@@ -0,0 +1,15 @@
++{ kwin, fetchpatch }:
++
++let
++  pname = "kwin-lowlatency";
++  version = "5.20.5";
++in kwin.overrideAttrs (o: {
++  name = "${pname}-${version}";
++
++  patches = (o.patches or [ ]) ++ [
++    (fetchpatch {
++      url = "https://tildearrow.org/storage/kwin-lowlatency/kwin-lowlatency-${version}.patch";
++      sha256 = "14lzv38kkypqjwgdcd8f7lm7366y7cj08l3lh8qq1b49pza0zb2w";
++    })
++  ];
++})
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index 014f794b5e83..057fd9e7b120 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -143,6 +143,7 @@ let
+ 
+       thirdParty = let inherit (libsForQt5) callPackage; in {
+         plasma-applet-caffeine-plus = callPackage ./3rdparty/addons/caffeine-plus.nix { };
++        kwin-lowlatency = callPackage ./3rdparty/kwin/kwin-lowlatency.nix { };
+         kwin-dynamic-workspaces = callPackage ./3rdparty/kwin/scripts/dynamic-workspaces.nix { };
+         kwin-tiling = callPackage ./3rdparty/kwin/scripts/tiling.nix { };
+         krohnkite = callPackage ./3rdparty/kwin/scripts/krohnkite.nix { };
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5b5a91c116a3..48298a1199df 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -851,6 +851,7 @@ mapAliases ({
+   ;
+   inherit (plasma5.thirdParty)
+     plasma-applet-caffeine-plus
++    kwin-lowlatency
+     kwin-dynamic-workspaces
+     kwin-tiling
+     krohnkite
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42b6c9d60268..c3303de1dde0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15845,7 +15845,7 @@ in
+     ;
+ 
+     inherit ((plasma5.override { libsForQt5 = self; }).thirdParty)
+-      plasma-applet-caffeine-plus kwin-dynamic-workspaces kwin-tiling krohnkite
++      plasma-applet-caffeine-plus kwin-lowlatency kwin-dynamic-workspaces kwin-tiling krohnkite
+     ;
+ 
+     ### KDE APPLICATIONS
