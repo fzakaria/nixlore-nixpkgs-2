@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Synchronize cross-stdenv LLVM input with pkgs.llvmPackages
-Date: Sun, 10 Jan 2021 19:52:19 +0000
-Message-ID: <107594.c757533594@nixpkgs.nixlore.dev>
-In-Reply-To: <107594@nixpkgs.nixlore.dev>
-References: <107594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
+Date: Sun, 10 Jan 2021 19:52:34 +0000
+Message-ID: <107845.rc554614357@nixpkgs.nixlore.dev>
+In-Reply-To: <107845.patch.a8bb8fcab274@nixpkgs.nixlore.dev>
+References: <107845@nixpkgs.nixlore.dev> <107845.patch.a8bb8fcab274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107594#issuecomment-757533594
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#discussion_r554614357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry hehe nice escape hatch! Also I suppose we could send to master too? I meant to not merge and post that instead haha.
+> diff --git a/pkgs/development/libraries/openbabel/default.nix b/pkgs/development/libraries/openbabel/default.nix
+> @@ -1,34 +1,44 @@
+> [...]
+> +  postFixup =
+> +    ''
+> +    cat <<EOF > $out/lib/python$pythonMajorMinor/site-packages/setup.py
+> +    from distutils.core import setup
+> +
+> +    setup(
+> +        name = 'pyopenbabel',
+> +        version = '3.1.1',
+
+```suggestion
+        version = "${version}",
+```
