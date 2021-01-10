@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Many updates
-Date: Sun, 10 Jan 2021 19:59:03 +0000
-Message-ID: <108801.merged.1610308743@nixpkgs.nixlore.dev>
-In-Reply-To: <108801@nixpkgs.nixlore.dev>
-References: <108801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] Backport ZFS update in preparation for 5.10 bump
+Date: Sun, 10 Jan 2021 19:59:17 +0000
+Message-ID: <108944.c757534511@nixpkgs.nixlore.dev>
+In-Reply-To: <108944@nixpkgs.nixlore.dev>
+References: <108944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108801
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108944#issuecomment-757534511
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1373f75002b518cfdffb5ed6df0e83ca53789dbb.
+Did you merge your kernel bump locally too? The zfsStable it (erroneously) uses is still compatible with the current _latest = 5.9.
+
+Does the test use 0.8.6 or 2.0.1 on your machine? (grep the log, ZFS prints its version)
