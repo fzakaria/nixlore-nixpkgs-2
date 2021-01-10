@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] enigma: init at 1.21
-Date: Sun, 10 Jan 2021 01:17:03 +0000
-Message-ID: <108902.rc554494114@nixpkgs.nixlore.dev>
-In-Reply-To: <108902.patch.725051e81cdd@nixpkgs.nixlore.dev>
-References: <108902@nixpkgs.nixlore.dev> <108902.patch.725051e81cdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmp: fix reboots after 56d7e7492cbf2d61bd570f5b0a8015040e80aae9
+Date: Sun, 10 Jan 2021 01:17:35 +0000
+Message-ID: <108881.rc554494138@nixpkgs.nixlore.dev>
+In-Reply-To: <108881.patch.95c9dce4d543@nixpkgs.nixlore.dev>
+References: <108881@nixpkgs.nixlore.dev> <108881.patch.95c9dce4d543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#discussion_r554494114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108881#discussion_r554494138
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/enigma/default.nix b/pkgs/games/enigma/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
+> diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+> @@ -30,6 +30,8 @@ with lib;
+>  
+>    config = {
+>  
+> +    systemd.additionalUpstreamSystemUnits = optional config.boot.tmpOnTmpfs "tmp.mount";
 > +
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/enigma-game/enigma-${version}.tar.gz";
-> +    sha256 = "d872cf067d8eb560d3bb1cb17245814bc56ac3953ae1f12e2229c8eb6f82ce01";
-> +  };
-> +
-> +  # patches lifted from Arch
-> +  patches = [ ./src_client.cc.patch ./src_lev_Proxy.cc.patch ./src_Value.cc.patch ];
+>      systemd.mounts = mkIf config.boot.tmpOnTmpfs [
+>        {
+>          what = "tmpfs";
 
-Can we fetch them via fetchpatch?
+We should probably also remove the unnecessary overrides (`what`, ~~`where`~~) here since they're being provided by the upstream unit.
