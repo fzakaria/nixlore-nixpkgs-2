@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils: 2019-05-03 -> 0.0.2
-Date: Mon, 11 Jan 2021 21:54:03 +0000
-Message-ID: <109025.rc555364353@nixpkgs.nixlore.dev>
-In-Reply-To: <109025.patch.5d1545843970@nixpkgs.nixlore.dev>
-References: <109025@nixpkgs.nixlore.dev> <109025.patch.5d1545843970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinnwand, steck: update
+Date: Mon, 11 Jan 2021 21:57:42 +0000
+Message-ID: <108998.merged.1610402262@nixpkgs.nixlore.dev>
+In-Reply-To: <108998@nixpkgs.nixlore.dev>
+References: <108998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109025#discussion_r555364353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-> @@ -2,19 +2,24 @@
-> [...]
->      owner = "uutils";
->      repo = "coreutils";
-> -    rev = "036dd812958ace22d973acf7b370f58072049dac";
-> -    sha256 = "0d9w3iiphhsk7l5l34682wayp90rgq5a3d94l3qdvhcqkfmpg727";
-> +    rev = version;
-> +    sha256 = "0rlvwmyk8c597x1krvlyyqhk1m7g2pz2rkwsam8yj3ksb670g53j";
->    };
-> +in
-
-Please remove that let in.
+Merged into master as 6bfbb2ddd82445c804bc35eb91ba29a4e85c18f4.
