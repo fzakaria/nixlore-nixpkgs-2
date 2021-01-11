@@ -1,17 +1,17 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: stdenv.lib -> lib
-Date: Mon, 11 Jan 2021 07:11:28 +0000
-Message-ID: <108979.c757667607@nixpkgs.nixlore.dev>
-In-Reply-To: <108979@nixpkgs.nixlore.dev>
-References: <108979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: with stdenv.lib; in meta -> with lib;
+Date: Mon, 11 Jan 2021 07:14:58 +0000
+Message-ID: <108978.c757668959@nixpkgs.nixlore.dev>
+In-Reply-To: <108978@nixpkgs.nixlore.dev>
+References: <108978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108979#issuecomment-757667607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108978#issuecomment-757668959
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No conflicts, but it looks like there is at least one overlap already taken care of by #108970 (namely, the change in `emscripten.section.md`). Would you mind rebasing off of master?
+>  This check is not exhaustive for correctness, but passing this check is a necessary part of correctness.
 
-I rebased on maste, but there were no merge conflicts.
+Ah, it was right, there were some of these erroneous replacements missing in a commented out piece of code, which my editor’s static nix analyzer did not find of course. Fixed.
