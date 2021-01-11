@@ -1,67 +1,54 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skopeo: 1.2.0 -> 1.2.1
+Subject: [PATCH 1/1] gdu: 2.1.0 -> 2.2.0
 Date: Mon, 11 Jan 2021 19:45:14 +0000
-Message-ID: <109044.patch.a5c8741dd9c1@nixpkgs.nixlore.dev>
-In-Reply-To: <109044@nixpkgs.nixlore.dev>
-References: <109044@nixpkgs.nixlore.dev>
+Message-ID: <109045.patch.54e1a52f22d0@nixpkgs.nixlore.dev>
+In-Reply-To: <109045@nixpkgs.nixlore.dev>
+References: <109045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109044/commits/a5c8741dd9c1b33cb6f9d4dd6b86e2b0b8e89e68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109045/commits/54e1a52f22d07dc665a6091f800182ba0a343e56
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/skopeo/releases/tag/v1.2.1
+https://github.com/dundee/gdu/releases/tag/v2.2.0
 ---
- pkgs/development/tools/skopeo/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/tools/system/gdu/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 147ab877d6b5..5b1d8b0794d8 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
+index db7275da7df2..6fb65e0c3a20 100644
+--- a/pkgs/tools/system/gdu/default.nix
++++ b/pkgs/tools/system/gdu/default.nix
+@@ -1,23 +1,27 @@
 -{ lib, stdenv
 +{ lib
 +, stdenv
  , buildGoModule
  , fetchFromGitHub
- , gpgme
-@@ -13,13 +14,13 @@
+ }:
  
  buildGoModule rec {
-   pname = "skopeo";
--  version = "1.2.0";
-+  version = "1.2.1";
+   pname = "gdu";
+-  version = "2.1.0";
++  version = "2.2.0";
  
    src = fetchFromGitHub {
+     owner = "dundee";
+     repo = pname;
      rev = "v${version}";
-     owner = "containers";
-     repo = "skopeo";
--    sha256 = "1v7k3ki10i6082r7zswblyirx6zck674y6bw3plssw4p1l2611rd";
-+    sha256 = "1y9pmijazbgxzriymrm7zrifmkd1x1wad9b3zjcj7zwr6c999dhg";
+-    sha256 = "0gk36z8xzj7blwzs080fqsz76hn56c89xcsyil6n5cfkbyf85c6i";
++    sha256 = "0ajkc0vbzyl56d6z03s5vb17frjrg5wl145x60asnrmh7lg8adsj";
    };
  
-   outputs = [ "out" "man" ];
-@@ -31,7 +32,7 @@ buildGoModule rec {
-   nativeBuildInputs = [ pkg-config go-md2man installShellFiles makeWrapper ];
+   vendorSha256 = "1jqbsda9bch3awdq816w4jybv7wz9mfflmvs5y2wsa2qnhn9nbyp";
  
-   buildInputs = [ gpgme ]
--  ++ stdenv.lib.optionals stdenv.isLinux [ lvm2 btrfs-progs ];
-+  ++ lib.optionals stdenv.isLinux [ lvm2 btrfs-progs ];
+   buildFlagsArray = [ "-ldflags=-s -w -X main.AppVersion=${version}" ];
  
-   buildPhase = ''
-     patchShebangs .
-@@ -42,9 +43,9 @@ buildGoModule rec {
-     install -Dm755 bin/skopeo -t $out/bin
-     installManPage docs/*.[1-9]
-     installShellCompletion --bash completions/bash/skopeo
--  '' + stdenv.lib.optionalString stdenv.isLinux ''
-+  '' + lib.optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/skopeo \
--      --prefix PATH : ${stdenv.lib.makeBinPath [ fuse-overlayfs ]}
-+      --prefix PATH : ${lib.makeBinPath [ fuse-overlayfs ]}
-   '';
- 
++  # analyze/dev_test.go: undefined: processMounts
++  doCheck = !stdenv.isDarwin;
++
    meta = with lib; {
+     description = "Disk usage analyzer with console interface";
+     longDescription = ''
