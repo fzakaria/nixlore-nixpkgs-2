@@ -1,15 +1,15 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: clicking links does not open them in browser
-Date: Mon, 11 Jan 2021 02:18:11 +0000
-Message-ID: <108995.c757591475@nixpkgs.nixlore.dev>
-In-Reply-To: <108995@nixpkgs.nixlore.dev>
-References: <108995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: allow bigger kernels to boot on raspberry pi
+Date: Mon, 11 Jan 2021 02:24:03 +0000
+Message-ID: <108975.c757592761@nixpkgs.nixlore.dev>
+In-Reply-To: <108975@nixpkgs.nixlore.dev>
+References: <108975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995#issuecomment-757591475
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108975#issuecomment-757592761
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's weird, works by default for me, maybe desktop settings are wrong?
+I submitted a similar patch for the RockPro64 and they accepted it, although I don't remember how much I increased it by.
