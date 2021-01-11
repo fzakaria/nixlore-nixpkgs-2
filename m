@@ -1,19 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] coturn: apply patch for CVE-2020-26262
-Date: Mon, 11 Jan 2021 21:47:05 +0000
-Message-ID: <109043.c758245920@nixpkgs.nixlore.dev>
-In-Reply-To: <109043@nixpkgs.nixlore.dev>
-References: <109043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.json-schema-for-humans: 0.27.0 -> 0.27.1
+Date: Mon, 11 Jan 2021 21:47:44 +0000
+Message-ID: <109053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109043#issuecomment-758245920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109053
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If so, can we keep them disabled?
+###### Motivation for this change
 
-Why should we disable features?
+There has been a new release, allowing us to get rid of patches.
 
-The release also contained two nullpointer dereferences. I would prefer shipping an official version instead of a custom patched one even if it container a feature or two.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109053
+base-commit: 326fc3736c15b6fa56b66df0a83497004ed03372
