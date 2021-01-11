@@ -1,35 +1,46 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgpgerror: 1.38 -> 1.41
-Date: Mon, 11 Jan 2021 22:00:59 +0000
-Message-ID: <109054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgpgerror: 1.38 -> 1.41
+Date: Mon, 11 Jan 2021 22:01:00 +0000
+Message-ID: <109054.patch.b2b0e319171d@nixpkgs.nixlore.dev>
+In-Reply-To: <109054@nixpkgs.nixlore.dev>
+References: <109054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109054/commits/b2b0e319171d488d678b56b8cecf7eb9c18428ec
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog: https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=NEWS;hb=refs/tags/libgpg-error-1.41
-
-I only verified that `libgpgerror` still builds (while waiting for #109051 to build I noticed that `libgpgerror` is out-of-date so this is just a quick drive-by).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109054
-base-commit: d2bf5aea5a906624fa7be005c303525d94c4bf96
+ pkgs/development/libraries/libgpg-error/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index 39d0b185660f..da53a9916d05 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -17,11 +17,11 @@
+   };
+ in stdenv.mkDerivation (rec {
+   pname = "libgpg-error";
+-  version = "1.38";
++  version = "1.41";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "00px79xzyc5lj8aig7i4fhk29h1lkqp4840wjfgi9mv9m9sq566q";
++    sha256 = "0hi7jbcs1l9kxzhiqcs2iivsb048642mwaimgqyh1hy3bas7ic34";
+   };
+ 
+   postPatch = ''
+@@ -66,7 +66,8 @@ in stdenv.mkDerivation (rec {
+   doCheck = true; # not cross
+ 
+   meta = with lib; {
+-    homepage = "https://www.gnupg.org/related_software/libgpg-error/index.html";
++    homepage = "https://www.gnupg.org/software/libgpg-error/index.html";
++    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=NEWS;hb=refs/tags/libgpg-error-${version}";
+     description = "A small library that defines common error values for all GnuPG components";
+ 
+     longDescription = ''
