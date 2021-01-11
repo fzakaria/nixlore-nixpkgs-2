@@ -1,72 +1,78 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/89] breeze-icons: take from plasma5Packages
-Date: Mon, 11 Jan 2021 08:19:51 +0000
-Message-ID: <109007.patch.8646eeebf5af@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/89] Qt docs: we now use qt5-packages.nix
+Date: Mon, 11 Jan 2021 08:19:52 +0000
+Message-ID: <109007.patch.df2b0589ae1e@nixpkgs.nixlore.dev>
 In-Reply-To: <109007@nixpkgs.nixlore.dev>
 References: <109007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109007/commits/8646eeebf5af125cf29c7289235da70a31a83603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109007/commits/df2b0589ae1edf6806db6e470a08d0c87eed0979
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ doc/languages-frameworks/qt.section.md | 35 +++++++++++++++++---------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cd1c79dbe91..c1c4cf82f15b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19770,7 +19770,7 @@ in
-   fira-mono = callPackage ../data/fonts/fira-mono { };
+diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+index 4a37eb4ef7db..6cfdc6635506 100644
+--- a/doc/languages-frameworks/qt.section.md
++++ b/doc/languages-frameworks/qt.section.md
+@@ -92,32 +92,43 @@ mkDerivation {
+ }
+ ```
+ ## Adding a library to Nixpkgs
+-   Add a Qt library to all-packages.nix by adding it to the collection inside `mkLibsForQt5`. This ensures that the library is built with every available version of Qt as needed.
+-
+-### Example Adding a Qt library to all-packages.nix {#qt-library-all-packages-nix}
++Qt libraries are added to `qt5-packages.nix` and are made available for every Qt
++version supported.
++### Example adding a Qt library {#qt-library-all-packages-nix}
  
-   flat-remix-icon-theme = callPackage ../data/icons/flat-remix-icon-theme {
--    inherit (kdeFrameworks) breeze-icons;
-+    inherit (plasma5Packages) breeze-icons;
-   };
++The following represents the contents of `qt5-packages.nix`.
+ ```
+ {
+   # ...
  
-   font-awesome_4 = (callPackage ../data/fonts/font-awesome-5 { }).v4;
-@@ -19935,7 +19935,7 @@ in
-   luculent = callPackage ../data/fonts/luculent { };
+-  mkLibsForQt5 = self: with self; {
+-    # ...
+-
+-    mylib = callPackage ../path/to/mylib {};
+-  };
++  mylib = callPackage ../path/to/mylib {};
  
-   luna-icons = callPackage ../data/icons/luna-icons {
--    inherit (kdeFrameworks) breeze-icons;
-+    inherit (plasma5Packages) breeze-icons;
-   };
+   # ...
+ }
+ ```
+ ## Adding an application to Nixpkgs
+-Add a Qt application to *all-packages.nix* using `libsForQt5.callPackage` instead of the usual `callPackage`. The former ensures that all dependencies are built with the same version of Qt.
++Applications that use Qt are also added to `qt5-packages.nix`. An alias is added
++in the top-level `all-packages.nix` pointing to the package with the desired Qt5 version.
  
-   maia-icon-theme = libsForQt5.callPackage ../data/icons/maia-icon-theme { };
-@@ -20070,11 +20070,11 @@ in
-   paper-icon-theme = callPackage ../data/icons/paper-icon-theme { };
+-### Example Adding a QT application to all-packages.nix {#qt-application-all-packages-nix}
+-```nix
++### Example adding a Qt application {#qt-application-all-packages-nix}
++
++The following represents the contents of `qt5-packages.nix`.
++```
++{
++  # ...
++
++  myapp = callPackage ../path/to/myapp {};
++
++  # ...
++}
++```
++
++The following represents the contents of `all-packages.nix`.
++```
+ {
+   # ...
  
-   papirus-icon-theme = callPackage ../data/icons/papirus-icon-theme {
--    inherit (kdeFrameworks) breeze-icons;
-+    inherit (plasma5Packages) breeze-icons;
-   };
+-  myapp = libsForQt5.callPackage ../path/to/myapp/ {};
++  myapp = libsForQt5.myapp;
  
-   papirus-maia-icon-theme = callPackage ../data/icons/papirus-maia-icon-theme {
--    inherit (kdeFrameworks) breeze-icons;
-+    inherit (plasma5Packages) breeze-icons;
-   };
- 
-   papis = with python3Packages; toPythonApplication papis;
-@@ -20106,7 +20106,7 @@ in
-   pop-gtk-theme = callPackage ../data/themes/pop-gtk { };
- 
-   pop-icon-theme = callPackage ../data/icons/pop-icon-theme {
--    inherit (kdeFrameworks) breeze-icons;
-+    inherit (plasma5Packages) breeze-icons;
-   };
- 
-   posix_man_pages = callPackage ../data/documentation/man-pages-posix { };
-@@ -20390,7 +20390,7 @@ in
-   yaru-theme = callPackage ../data/themes/yaru {};
- 
-   zafiro-icons = callPackage ../data/icons/zafiro-icons {
--    inherit (kdeFrameworks) breeze-icons;
-+    inherit (plasma5Packages) breeze-icons;
-   };
- 
-   zeal = libsForQt514.callPackage ../data/documentation/zeal { };
+   # ...
+ }
