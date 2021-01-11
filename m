@@ -1,29 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: migrate to use AppImage
-Date: Mon, 11 Jan 2021 15:06:20 +0000
-Message-ID: <109020.rc555111010@nixpkgs.nixlore.dev>
-In-Reply-To: <109020.patch.530f90d8625a@nixpkgs.nixlore.dev>
-References: <109020@nixpkgs.nixlore.dev> <109020.patch.530f90d8625a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-pop_os: 0.9 -> 1.1
+Date: Mon, 11 Jan 2021 15:08:53 +0000
+Message-ID: <109024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109020#discussion_r555111010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109024
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-> @@ -1,46 +1,23 @@
-> [...]
-> -  version = "0.7.7";
-> -in stdenv.mkDerivation rec {
-> +  mkRambox = opts: callPackage (import ./rambox.nix opts) { };
-> +in mkRambox rec {
->    pname = "rambox";
-> -  inherit version;
-> +
-> +  version = "0.7.7";
+###### Motivation for this change
 
-```suggestion
-  version = "0.7.7";
-```
+Update to version [1.1](https://github.com/darkomarko42/Marwaita-Pop_os/releases/tag/1.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109024
+base-commit: e614b5a2d0dc2dc6eab502f34e72c219ecf8fa46
