@@ -1,20 +1,17 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coturn: 4.5.1.3 -> 4.5.2
-Date: Mon, 11 Jan 2021 18:17:39 +0000
-Message-ID: <109038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coturn: 4.5.1.3 -> 4.5.2
+Date: Mon, 11 Jan 2021 18:17:40 +0000
+Message-ID: <109038.patch.bf89c491bbab@nixpkgs.nixlore.dev>
+In-Reply-To: <109038@nixpkgs.nixlore.dev>
+References: <109038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109038/commits/bf89c491bbab0797807d8eae37bbf3a13b701606
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Upgrade to [4.5.2](https://github.com/coturn/coturn/releases/tag/4.5.2).
-```
 Version 4.5.2 'dan Eider':
 	- fix null pointer dereference in case of out of memory. (thanks to Thomas Moeller for the report)
 	- merge PR 517 (by wolmi)
@@ -66,21 +63,58 @@ Version 4.5.2 'dan Eider':
 		* Not allow allocate peer address 0.0.0.0/8 and ::/128
 		* For more details see the github security advisory:
 			https://github.com/coturn/coturn/security/advisories/GHSA-6g6j-r9rf-cm7p
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109038
-base-commit: 7092dd52f81e72a19249f29bd02306fbcd1ad46a
+ pkgs/servers/coturn/default.nix | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
+index 91ecfc113cd0..73b1ba01844a 100644
+--- a/pkgs/servers/coturn/default.nix
++++ b/pkgs/servers/coturn/default.nix
+@@ -1,17 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, openssl, libevent }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, openssl
++, libevent
++, pkg-config
++, libprom
++, libpromhttp
++, libmicrohttpd
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "coturn";
+-  version = "4.5.1.3";
++  version = "4.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "coturn";
+     repo = "coturn";
+     rev = version;
+-    sha256 = "1801931k4qdvc7jvaqxvjyhbh1xsvjz0pjajf6xc222n4ggar1q5";
++    sha256 = "1s7ncc82ny4bb3qkn3fqr0144xsr7h2y8xmzsf5037h6j8f7j3v8";
+   };
+ 
+-  buildInputs = [ openssl libevent ];
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    openssl
++    libevent
++    libprom
++    libpromhttp
++    libmicrohttpd
++  ];
+ 
+   patches = [
+     ./pure-configure.patch
+@@ -23,6 +40,6 @@ stdenv.mkDerivation rec {
+     description = "A TURN server";
+     platforms = platforms.all;
+     broken = stdenv.isDarwin; # 2018-10-21
+-    maintainers = [ maintainers.ralith ];
++    maintainers = with maintainers; [ ralith _0x4A6F ];
+   };
+ }
