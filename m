@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages: doc
-Date: Mon, 11 Jan 2021 09:23:06 +0000
-Message-ID: <108937.merged.1610356986@nixpkgs.nixlore.dev>
-In-Reply-To: <108937@nixpkgs.nixlore.dev>
-References: <108937@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
+Date: Mon, 11 Jan 2021 09:47:37 +0000
+Message-ID: <108938.c757821306@nixpkgs.nixlore.dev>
+In-Reply-To: <108938@nixpkgs.nixlore.dev>
+References: <108938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108937
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-757821306
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e87aef06e00c42b26789321454d7bd609548cc12.
+Graph of stdenv.lib occurrences over time:
+https://edef.eu/~qyliss/nix/lib/
