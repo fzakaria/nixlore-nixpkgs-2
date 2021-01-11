@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oberon-risc-emu: init at 2020-08-18
-Date: Sun, 10 Jan 2021 11:49:55 +0000
-Message-ID: <100042.merged.1610279395@nixpkgs.nixlore.dev>
-In-Reply-To: <100042@nixpkgs.nixlore.dev>
-References: <100042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
+Date: Mon, 11 Jan 2021 00:59:07 +0000
+Message-ID: <99581.c757577362@nixpkgs.nixlore.dev>
+In-Reply-To: <99581@nixpkgs.nixlore.dev>
+References: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-757577362
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be660e2ae5ecde63fb444a4802ae086e6cec9291.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 99581` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build and are new build failures:
+
+- mle: log was empty
+- nimmm: log was empty
