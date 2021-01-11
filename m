@@ -1,17 +1,36 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: clicking links does not open them in browser
-Date: Mon, 11 Jan 2021 16:08:28 +0000
-Message-ID: <108995.c758055227@nixpkgs.nixlore.dev>
-In-Reply-To: <108995@nixpkgs.nixlore.dev>
-References: <108995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amazonImage: Upload disks as GP3 for cheaper & faster IO
+Date: Mon, 11 Jan 2021 16:09:19 +0000
+Message-ID: <109027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995#issuecomment-758055227
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109027
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a guess, since I don't use KDE, but discord has `xdg-utils` provided to it by its wrapper as far as I'm aware, but KDE might have its own xdg-open binary with different logic to select the browser.
+GP3 is always faster and cheaper than GP2, so sticking to GP2 is
+leaving money on the table.
 
-how does discord provide xdg-utils with it's wrapper? I don't see it in the code, the wrapper mostly provides libraries, it doesn't touch the path which is how xdg-utils would be found because it's a binary not a library.
+https://cloudwiry.com/ebs-gp3-vs-gp2-pricing-comparison/
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109027
+base-commit: f18ba0425d8e8cdf9e1d3168e18f1000b2b8e6e6
