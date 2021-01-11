@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
-Date: Mon, 11 Jan 2021 17:10:55 +0000
-Message-ID: <108938.c758093710@nixpkgs.nixlore.dev>
-In-Reply-To: <108938@nixpkgs.nixlore.dev>
-References: <108938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: add nativeBuildInputs for extra build tools
+Date: Mon, 11 Jan 2021 17:18:55 +0000
+Message-ID: <108950.c758098285@nixpkgs.nixlore.dev>
+In-Reply-To: <108950@nixpkgs.nixlore.dev>
+References: <108950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-758093710
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108950#issuecomment-758098285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found another large source of `stdenv.lib`s. Fixing cabal2nix should remove around 24k occurrences in `hackage-packages.nix`.
+Rebasing makes no difference. I think staging eval is broken right now. Lets wait until that is resolved.
