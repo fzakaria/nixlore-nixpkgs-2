@@ -1,15 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qgpgme fails to build (failing test), blocking nixos-unstable
-Date: Mon, 11 Jan 2021 22:03:43 +0000
-Message-ID: <109009.c758253492@nixpkgs.nixlore.dev>
-In-Reply-To: <109009@nixpkgs.nixlore.dev>
-References: <109009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oraclejdk8: 8u261 -> 8u271
+Date: Mon, 11 Jan 2021 22:04:35 +0000
+Message-ID: <109055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109009#issuecomment-758253492
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109055
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we're in luck: #109051 :)
+###### Motivation for this change
+Old package cannot be built anymore.
+
+###### Things done
+Bump version, fix hashes. Address a concern about the aarch64 source having changed name.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109055
+base-commit: 6bfbb2ddd82445c804bc35eb91ba29a4e85c18f4
