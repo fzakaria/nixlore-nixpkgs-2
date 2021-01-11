@@ -1,15 +1,21 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "esotericnonsense" <esotericnonsense@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: init at 0.12.0
-Date: Mon, 11 Jan 2021 18:29:12 +0000
-Message-ID: <109036.c758138984@nixpkgs.nixlore.dev>
-In-Reply-To: <109036@nixpkgs.nixlore.dev>
-References: <109036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmer: Add cargo hashes for Python 3.6/3.7/3.9 support
+Date: Mon, 11 Jan 2021 18:34:39 +0000
+Message-ID: <109039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109036#issuecomment-758138984
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109039
+X-GitHub-Login: esotericnonsense
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay well good to know it was done for good reason and to list the reasons so people can help, maybe they'll still accept it in binary form or somebody else can come help with these problems. I may give it a go if I have some free time.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109039
+base-commit: 70bff07817f364205346af2b1e9ab60663dbdae0
