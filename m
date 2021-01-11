@@ -1,15 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-batch: init at 0.3.0
-Date: Mon, 11 Jan 2021 08:15:08 +0000
-Message-ID: <108951.c757693767@nixpkgs.nixlore.dev>
-In-Reply-To: <108951@nixpkgs.nixlore.dev>
-References: <108951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subarulink: init at 0.3.11
+Date: Mon, 11 Jan 2021 08:17:38 +0000
+Message-ID: <108724.rc554879244@nixpkgs.nixlore.dev>
+In-Reply-To: <108724.rc554635044@nixpkgs.nixlore.dev>
+References: <108724@nixpkgs.nixlore.dev> <108724.rc554635044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108951#issuecomment-757693767
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108724#discussion_r554879244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream doesn't indicate wether it's supposed to run on darwin, so I marked sub-batch as broken on darwin.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7219,6 +7221,8 @@ in {
+>  
+>    subdownloader = callPackage ../development/python-modules/subdownloader { };
+>  
+> +  subarulink = callPackage ../development/python-modules/subarulink { };
+
+Thanks, fixed.
