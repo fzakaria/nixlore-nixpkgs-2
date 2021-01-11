@@ -1,17 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapFish: add fish shell wrapper package
-Date: Mon, 11 Jan 2021 00:49:18 +0000
-Message-ID: <108491.r564918589@nixpkgs.nixlore.dev>
-In-Reply-To: <108491@nixpkgs.nixlore.dev>
-References: <108491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-schema-for-humans: init at 0.27.0
+Date: Mon, 11 Jan 2021 00:55:10 +0000
+Message-ID: <108071.c757576606@nixpkgs.nixlore.dev>
+In-Reply-To: <108071@nixpkgs.nixlore.dev>
+References: <108071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491#pullrequestreview-564918589
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108071#issuecomment-757576606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Do we also want to define a `fish-unwrapped` package and redefine `fish = wrapFish fish-unwrapped { };` as we do with e.g. `neovim`? Right now, I don't think there's much point, but in the future it might be more beneficial (and e.g. we might want to get this in at the same time we introduce the wrapper).
+Result of `nixpkgs-review pr 108071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- python39Packages.json-schema-for-humans
+
+2 packages built:
+
+- json-schema-for-humans (python38Packages.json-schema-for-humans)
+- python37Packages.json-schema-for-humans
