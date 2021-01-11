@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
-Date: Mon, 11 Jan 2021 00:38:40 +0000
-Message-ID: <108714.c757573489@nixpkgs.nixlore.dev>
-In-Reply-To: <108714@nixpkgs.nixlore.dev>
-References: <108714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enigma: init at 1.21
+Date: Mon, 11 Jan 2021 00:39:06 +0000
+Message-ID: <108902.c757573591@nixpkgs.nixlore.dev>
+In-Reply-To: <108902@nixpkgs.nixlore.dev>
+References: <108902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#issuecomment-757573489
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#issuecomment-757573591
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- gnomeExtensions.unite-shell
+Seeing that darwin doesn't work out of the box with the new version either (and I having no access to a darwin machine to further debug this), I've restricted in a new force-push to `platforms.linux`.
