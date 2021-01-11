@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: migrate to use AppImage
-Date: Mon, 11 Jan 2021 18:01:27 +0000
-Message-ID: <109020.rc555238405@nixpkgs.nixlore.dev>
-In-Reply-To: <109020.rc555156748@nixpkgs.nixlore.dev>
-References: <109020@nixpkgs.nixlore.dev> <109020.rc555156748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poedit: use gtk3
+Date: Mon, 11 Jan 2021 18:03:14 +0000
+Message-ID: <108980.c758123782@nixpkgs.nixlore.dev>
+In-Reply-To: <108980@nixpkgs.nixlore.dev>
+References: <108980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109020#discussion_r555238405
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108980#issuecomment-758123782
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  appimageContents = appimageTools.extractType2 {
-> +    inherit name src;
-> +  };
-> +in appimageTools.wrapType2 rec {
-> +  inherit name src meta;
-> +
-> +  extraPkgs = pkgs: with pkgs; [ xdg_utils ];
-
-Just saw this is unnecessary (it is in the default packages from `wrapType2`). Removing it.
+merge resolved
