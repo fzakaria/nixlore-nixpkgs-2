@@ -1,36 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pypck: init at 0.7.8
-Date: Mon, 11 Jan 2021 10:58:06 +0000
-Message-ID: <109012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pypck: init at 0.7.8
+Date: Mon, 11 Jan 2021 10:58:07 +0000
+Message-ID: <109012.patch.8def5f630a29@nixpkgs.nixlore.dev>
+In-Reply-To: <109012@nixpkgs.nixlore.dev>
+References: <109012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109012/commits/8def5f630a29cd4e7d2c124155185132a6fb6b95
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-LCN-PCK library written in Python.
-
-https://github.com/alengwenus/pypck
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109012
-base-commit: c7d8d75e8e53d66afce113947f42f3d64e4ab871
+ .../python-modules/pypck/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypck/default.nix
+
+diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
+new file mode 100644
+index 000000000000..f8e6cc96aff6
+--- /dev/null
++++ b/pkgs/development/python-modules/pypck/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-asyncio
++, pytest-cov
++, pytest-timeout
++, pytestCheckHook
++, pythonOlder
++, stdenv
++}:
++
++buildPythonPackage rec {
++  pname = "pypck";
++  version = "0.7.8";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "alengwenus";
++    repo = pname;
++    rev = version;
++    sha256 = "06yqyqpzpypid27z31prvsp7nzpjqzn7gjlfqwjhhxl8fdgh8hkr";
++  };
++
++  checkInputs = [
++    pytest-asyncio
++    pytest-cov
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  disabledTests = lib.optionals stdenv.isDarwin [
++    "test_connection_lost"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "pypck" ];
++
++  meta = with lib; {
++    description = "LCN-PCK library written in Python";
++    homepage = "https://github.com/alengwenus/pypck";
++    license = with licenses; [ epl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b5f6ec0d607..e63cf04b1fdf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5565,6 +5565,8 @@ in {
+ 
+   pypcap = callPackage ../development/python-modules/pypcap { };
+ 
++  pypck = callPackage ../development/python-modules/pypck { };
++
+   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
+ 
+   pyPdf = callPackage ../development/python-modules/pypdf { };
