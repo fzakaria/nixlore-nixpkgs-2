@@ -1,16 +1,16 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skopeo: 1.2.0 -> 1.2.1
+Subject: [PATCH 0/1] gdu: 2.1.0 -> 2.2.0
 Date: Mon, 11 Jan 2021 19:45:13 +0000
-Message-ID: <109044@nixpkgs.nixlore.dev>
+Message-ID: <109045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109045
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/skopeo/releases/tag/v1.2.1
+https://github.com/dundee/gdu/releases/tag/v2.2.0
 
 ###### Motivation for this change
 
@@ -29,5 +29,5 @@ https://github.com/containers/skopeo/releases/tag/v1.2.1
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109044
+GitHub: https://github.com/NixOS/nixpkgs/pull/109045
 base-commit: 7092dd52f81e72a19249f29bd02306fbcd1ad46a
