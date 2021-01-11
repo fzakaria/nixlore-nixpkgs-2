@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Synchronize cross-stdenv LLVM input with pkgs.llvmPackages
-Date: Mon, 11 Jan 2021 08:56:42 +0000
-Message-ID: <107594.c757750159@nixpkgs.nixlore.dev>
-In-Reply-To: <107594@nixpkgs.nixlore.dev>
-References: <107594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/prometheus: add gce_sd_configs scrapeConfig option
+Date: Mon, 11 Jan 2021 09:41:52 +0000
+Message-ID: <107895.merged.1610358112@nixpkgs.nixlore.dev>
+In-Reply-To: <107895@nixpkgs.nixlore.dev>
+References: <107895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107594#issuecomment-757750159
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107895
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 yes, that would be great, this gets me closer to building Genode using an overlay against nixpkgs master.
+Merged into master as 89593ae987335d7a1c829c70d3ff15d45fb5626e.
