@@ -1,25 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.isgx: init at 2.11
-Date: Mon, 11 Jan 2021 17:27:21 +0000
-Message-ID: <109013.rc555216859@nixpkgs.nixlore.dev>
-In-Reply-To: <109013.patch.5d5ed1a59cc4@nixpkgs.nixlore.dev>
-References: <109013@nixpkgs.nixlore.dev> <109013.patch.5d5ed1a59cc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 20.12.4 -> 21.1.7
+Date: Mon, 11 Jan 2021 17:30:00 +0000
+Message-ID: <109018.rc555218642@nixpkgs.nixlore.dev>
+In-Reply-To: <109018.rc555077459@nixpkgs.nixlore.dev>
+References: <109018@nixpkgs.nixlore.dev> <109018.rc555077459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109013#discussion_r555216859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555218642
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/isgx/default.nix b/pkgs/os-specific/linux/isgx/default.nix
-> @@ -11,14 +11,22 @@ stdenv.mkDerivation rec {
->      hash = "sha256-zZ0FgCx63LCNmvQ909O27v/o4+93gefhgEE/oDr/bHw=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-compilation-on-5.8-kernel.patch";
-> +      url = "https://patch-diff.githubusercontent.com/raw/intel/linux-sgx-driver/pull/120.diff";
+> diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, lib, fetchurl, unzip, glib, systemd, nss, nspr, gtk3-x11, pango,
+>  atk, cairo, gdk-pixbuf, xorg, xorg_sys_opengl, util-linux, alsaLib, dbus, at-spi2-atk,
+> -cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
+> +cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa_noglu }:
 
-Please fetch commits instead of PRs.
+So swapping it to just `mesa` works?
