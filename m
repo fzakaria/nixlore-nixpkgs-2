@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita-ubuntu: 1.5 -> 1.7
-Date: Mon, 11 Jan 2021 14:57:24 +0000
-Message-ID: <109021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita-ubuntu: 1.5 -> 1.7
+Date: Mon, 11 Jan 2021 14:57:25 +0000
+Message-ID: <109021.patch.6fc4b6da6428@nixpkgs.nixlore.dev>
+In-Reply-To: <109021@nixpkgs.nixlore.dev>
+References: <109021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109021/commits/6fc4b6da64284003928fe817acbd225da5fde12c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.7](https://github.com/darkomarko42/Marwaita-ubuntu/releases/tag/1.7)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109021
-base-commit: e614b5a2d0dc2dc6eab502f34e72c219ecf8fa46
+ pkgs/data/themes/marwaita-ubuntu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita-ubuntu/default.nix b/pkgs/data/themes/marwaita-ubuntu/default.nix
+index 8d32f0a3bd97..f98e112678ce 100644
+--- a/pkgs/data/themes/marwaita-ubuntu/default.nix
++++ b/pkgs/data/themes/marwaita-ubuntu/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita-ubuntu";
+-  version = "1.5";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0mld78s6gl5kfsdaqa7xs5mvfng9600pd2d9sp2b2q5axx7wjay5";
++    sha256 = "024b0817jilvi5ilq9sbwg19ql5i2x3jfgc1awk7zzv6sqii639x";
+   };
+ 
+   buildInputs = [
