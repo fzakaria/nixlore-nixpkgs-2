@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.minikerberos: 0.2.7 -> 0.2.8
-Date: Mon, 11 Jan 2021 09:40:40 +0000
-Message-ID: <109010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.asysocks: 0.0.10 -> 0.0.11
+Date: Mon, 11 Jan 2021 09:40:41 +0000
+Message-ID: <109010.patch.54160a795ebf@nixpkgs.nixlore.dev>
+In-Reply-To: <109010@nixpkgs.nixlore.dev>
+References: <109010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109010/commits/54160a795ebfee11cc2565cab08458dcb01d997e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.8
-
-Requires also a update of `asysocks`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109010
-base-commit: 4a7f99d55d299453a9c2397f90b33d1120669775
+ pkgs/development/python-modules/asysocks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asysocks/default.nix b/pkgs/development/python-modules/asysocks/default.nix
+index 4ada562557b1..66c66535a127 100644
+--- a/pkgs/development/python-modules/asysocks/default.nix
++++ b/pkgs/development/python-modules/asysocks/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "asysocks";
+-  version = "0.0.10";
++  version = "0.0.11";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1h9awwnn4dr3ppdlnjb4abhyw873n1iddipw6wkwjpw7nnaqqr6i";
++    sha256 = "11ygrhkqm524i4qp2myjvpsmg1lsn32nsqxqla96sbj84qfnhv0q";
+   };
+ 
+   # Upstream hasn't release the tests yet
