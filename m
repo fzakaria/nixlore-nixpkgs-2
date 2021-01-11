@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
-Date: Mon, 11 Jan 2021 07:19:15 +0000
-Message-ID: <108999.rc554828514@nixpkgs.nixlore.dev>
-In-Reply-To: <108999.patch.491339a6f64d@nixpkgs.nixlore.dev>
-References: <108999@nixpkgs.nixlore.dev> <108999.patch.491339a6f64d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyelftools: unstable-2020-09-23 -> 0.27
+Date: Mon, 11 Jan 2021 07:20:11 +0000
+Message-ID: <108973.c757670844@nixpkgs.nixlore.dev>
+In-Reply-To: <108973@nixpkgs.nixlore.dev>
+References: <108973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#discussion_r554828514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108973#issuecomment-757670844
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/openboardviewer/default.nix b/pkgs/applications/science/electronics/openboardviewer/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    owner = "OpenBoardView";
-> +    repo = pname;
-> +    rev = "45edcee7e4c67cd90522d070431c920214002027";
-> +    sha256 = "1wxr8c8zyxxp4addww6ml5a0pyknvb4lph1hd0lhzx4asjwjnz46";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  src_egl = fetchurl {
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Please move this into a let in.
+Result of `nixpkgs-review pr 108973` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages built:
+
+- pwntools (python38Packages.pwntools)
+- python37Packages.pwntools
+- python37Packages.pyelftools
+- python38Packages.pyelftools
+- python39Packages.pwntools
+- python39Packages.pyelftools
