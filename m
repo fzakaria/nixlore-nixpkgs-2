@@ -1,15 +1,24 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oraclejdk8: request bump, 8u261 -> 8u271
-Date: Mon, 11 Jan 2021 20:50:47 +0000
-Message-ID: <108810.c758215054@nixpkgs.nixlore.dev>
-In-Reply-To: <108810@nixpkgs.nixlore.dev>
-References: <108810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add phpPackage option
+Date: Mon, 11 Jan 2021 20:58:04 +0000
+Message-ID: <108872.c758218887@nixpkgs.nixlore.dev>
+In-Reply-To: <108872@nixpkgs.nixlore.dev>
+References: <108872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108810#issuecomment-758215054
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872#issuecomment-758218887
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it's working fine for me... odd.
+Some context: There was a [commit 2 years ago](https://github.com/NixOS/nixpkgs/commit/390b6108a2cd3cea1134e9dd547dedacc9c13f36), going like this:
+
+```
+nixos/nextcloud: don't make phpPackages configurable
+
+It needs to match the version in phpfm which is hard coded.
+So there is no point in being able to change it.
+```
+
+This is why the package should not be configurable.
