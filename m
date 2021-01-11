@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-peppermint: 0.5 -> 0.6
-Date: Mon, 11 Jan 2021 16:46:29 +0000
-Message-ID: <109023.c758078773@nixpkgs.nixlore.dev>
-In-Reply-To: <109023@nixpkgs.nixlore.dev>
-References: <109023@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs: still pulls in zfsStable when enableUnstable
+Date: Mon, 11 Jan 2021 16:47:15 +0000
+Message-ID: <109001.c758079259@nixpkgs.nixlore.dev>
+In-Reply-To: <109001@nixpkgs.nixlore.dev>
+References: <109001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109023#issuecomment-758078773
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109001#issuecomment-758079259
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109023` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- marwaita-peppermint
+For some packages we could remove the zfs dependency in the package and only add it at runtime.
