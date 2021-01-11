@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
-Date: Mon, 11 Jan 2021 22:45:21 +0000
-Message-ID: <108186.rc555388202@nixpkgs.nixlore.dev>
-In-Reply-To: <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
-References: <108186@nixpkgs.nixlore.dev> <108186.patch.ef19c4d18174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tumpa: init at 0.1.1
+Date: Mon, 11 Jan 2021 22:46:18 +0000
+Message-ID: <108522.merged.1610405178@nixpkgs.nixlore.dev>
+In-Reply-To: <108522@nixpkgs.nixlore.dev>
+References: <108522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#discussion_r555388202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108522
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  propagatedBuildInputs = [ graphviz matplotlib numpy pandas scipy plotly six ]
-> +    ++ lib.optional withCuda [ cudatoolkit ];
-> +
-> +  patches = [
-> +    ./nix-support.patch
-> +    (fetchpatch {
-> +      name = "format.patch";
-> +      url = "https://github.com/catboost/catboost/pull/1528.patch";
-
-Please fetch specific commits and not PRs.
+Merged into master as f0a7fce6ee72e574c2406bf1cfd1741c8d2cd07e.
