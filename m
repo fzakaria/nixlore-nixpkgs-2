@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
-Date: Mon, 11 Jan 2021 01:01:37 +0000
-Message-ID: <108181.c757577866@nixpkgs.nixlore.dev>
-In-Reply-To: <108181@nixpkgs.nixlore.dev>
-References: <108181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
+Date: Mon, 11 Jan 2021 01:03:11 +0000
+Message-ID: <108191.c757578229@nixpkgs.nixlore.dev>
+In-Reply-To: <108191@nixpkgs.nixlore.dev>
+References: <108191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181#issuecomment-757577866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108191#issuecomment-757578229
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,8 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build and are new build failure:
+1 package built:
 
-- tdlib-purple: log https://termbin.com/qasl <https://termbin.com/qasl>
+- signumone-ks
