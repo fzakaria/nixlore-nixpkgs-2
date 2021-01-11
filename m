@@ -1,17 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: 4.5.1.3 -> 4.5.2
-Date: Mon, 11 Jan 2021 21:52:51 +0000
-Message-ID: <109038.c758248535@nixpkgs.nixlore.dev>
-In-Reply-To: <109038@nixpkgs.nixlore.dev>
-References: <109038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinnwand, steck: update
+Date: Mon, 11 Jan 2021 21:53:36 +0000
+Message-ID: <108998.c758248886@nixpkgs.nixlore.dev>
+In-Reply-To: <108998@nixpkgs.nixlore.dev>
+References: <108998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109038#issuecomment-758248535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998#issuecomment-758248886
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please only backport the version change and not new features.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-How do you plan to do this? Remove the code that requires the new libraries?
+Result of `nixpkgs-review pr 108998` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- pinnwand
+- steck
