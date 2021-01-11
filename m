@@ -1,36 +1,59 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lensfun: don't install helper scripts
-Date: Mon, 11 Jan 2021 00:43:43 +0000
-Message-ID: <108991.patch.c939d8f1999d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lensfun: update database to a more recent snapshot
+Date: Mon, 11 Jan 2021 00:43:44 +0000
+Message-ID: <108991.patch.9137be6daa62@nixpkgs.nixlore.dev>
 In-Reply-To: <108991@nixpkgs.nixlore.dev>
 References: <108991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108991/commits/c939d8f1999d0452aca081939f5a9ff743e31ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108991/commits/9137be6daa6274f8fcd1a362ab75cf777375c09d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `[g-]lensfun-update-data` binaries can't really work on NixOS (as
-the database is immutable), and most other scripts seem to require the
-lensfun python bindings (which aren't installed either).
+lensfun hasn't had a new release since quite some time, and the database
+updater doesn't work in NixOS
+(https://github.com/NixOS/nixpkgs/issues/99009).
 
-Let's disable installing the helper scripts for now.
+This replaces the database with a more recent snapshot during build,
+thus adding support for more recent camera models/lenses (as reported in
+https://github.com/NixOS/nixpkgs/issues/107304)
 ---
- pkgs/development/libraries/lensfun/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/lensfun/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/development/libraries/lensfun/default.nix b/pkgs/development/libraries/lensfun/default.nix
-index 1f22f64f0574..c27a2c4daa7b 100644
+index c27a2c4daa7b..e9e8d3447b9c 100644
 --- a/pkgs/development/libraries/lensfun/default.nix
 +++ b/pkgs/development/libraries/lensfun/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+@@ -3,6 +3,16 @@
+ let
+   version = "0.3.95";
+   pname = "lensfun";
++
++  # Fetch a more recent version of the repo containing a more recent lens
++  # database
++  lensfunDatabase = fetchFromGitHub {
++    owner = "lensfun";
++    repo = "lensfun";
++    rev = "4672d765a17bfef7bc994ca7008cb717c61045d5";
++    sha256 = "00x35xhpn55j7f8qzakb6wl1ccbljg1gqjb93jl9w3mha2bzsr41";
++  };
++
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -14,6 +24,12 @@ stdenv.mkDerivation {
+     sha256 = "0isli0arns8bmxqpbr1jnbnqh5wvspixdi51adm671f9ngng7x5r";
+   };
+ 
++  # replace database with a more recent snapshot
++  postUnpack = ''
++    rm -R source/data/db
++    cp -R ${lensfunDatabase}/data/db source/data
++  '';
++
    nativeBuildInputs = [ cmake pkg-config ];
    buildInputs = [ glib zlib libpng ];
  
--  configureFlags = [ "-v" ];
-+  cmakeFlags = [ "-DINSTALL_HELPER_SCRIPTS=OFF" ];
- 
-   meta = with stdenv.lib; {
-     platforms = platforms.linux ++ platforms.darwin;
