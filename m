@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netsniff-ng: 0.6.7 -> 0.6.8
-Date: Mon, 11 Jan 2021 21:05:46 +0000
-Message-ID: <109049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netsniff-ng: 0.6.7 -> 0.6.8
+Date: Mon, 11 Jan 2021 21:05:47 +0000
+Message-ID: <109049.patch.92088f4376f9@nixpkgs.nixlore.dev>
+In-Reply-To: <109049@nixpkgs.nixlore.dev>
+References: <109049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109049/commits/92088f4376f9e4c33f2e8af204dbf3edc9461cfe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.8.
-
-Change log: https://github.com/netsniff-ng/netsniff-ng/releases/tag/v0.6.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109049
-base-commit: c7d8d75e8e53d66afce113947f42f3d64e4ab871
+ pkgs/tools/networking/netsniff-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/netsniff-ng/default.nix b/pkgs/tools/networking/netsniff-ng/default.nix
+index c2fbb06167d5..2cb10d65f770 100644
+--- a/pkgs/tools/networking/netsniff-ng/default.nix
++++ b/pkgs/tools/networking/netsniff-ng/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "netsniff-ng";
+-  version = "0.6.7";
++  version = "0.6.8";
+ 
+   # Upstream recommends and supports git
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = pname;
+     rev = "v${version}";
+-    sha256 = "1jvihq30cwlpjqwny0lcrciysn40wscq6xik3s9b81nw2s7wiyqr";
++    sha256 = "10ih8amaqspy0zwg7hqvypa1v7ixpjl0n608cyfgyfzffp73lbqf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper bison flex ];
