@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mulpyplexer: init at 0.08
-Date: Mon, 11 Jan 2021 15:36:58 +0000
-Message-ID: <108972.c758028982@nixpkgs.nixlore.dev>
-In-Reply-To: <108972@nixpkgs.nixlore.dev>
-References: <108972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpra: 4.0.2 -> 4.0.6, add update script
+Date: Mon, 11 Jan 2021 15:37:35 +0000
+Message-ID: <108969.c758029325@nixpkgs.nixlore.dev>
+In-Reply-To: <108969@nixpkgs.nixlore.dev>
+References: <108969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108972#issuecomment-758028982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108969#issuecomment-758029325
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,10 +15,13 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-3 packages built:
+  1 package failed to build and are new build failure:
 
-- python37Packages.mulpyplexer
-- python38Packages.mulpyplexer
-- python39Packages.mulpyplexer
+- ib-controller: log was empty
+
+2 packages built:
+
+- run-scaled
+- xpra
