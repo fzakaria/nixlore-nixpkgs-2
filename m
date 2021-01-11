@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiowinreg: init at 0.0.3
-Date: Mon, 11 Jan 2021 00:31:30 +0000
-Message-ID: <108809.merged.1610325090@nixpkgs.nixlore.dev>
-In-Reply-To: <108809@nixpkgs.nixlore.dev>
-References: <108809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enigma: init at 1.21
+Date: Mon, 11 Jan 2021 00:32:02 +0000
+Message-ID: <108902.c757572366@nixpkgs.nixlore.dev>
+In-Reply-To: <108902@nixpkgs.nixlore.dev>
+References: <108902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#issuecomment-757572366
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac42d2580b53e51c9009a7d5369544bdcbfd26ea.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- enigma
