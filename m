@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinnwand, steck: update
-Date: Mon, 11 Jan 2021 21:57:42 +0000
-Message-ID: <108998.merged.1610402262@nixpkgs.nixlore.dev>
-In-Reply-To: <108998@nixpkgs.nixlore.dev>
-References: <108998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 2.1.0 -> 2.2.0
+Date: Mon, 11 Jan 2021 21:59:44 +0000
+Message-ID: <109045.c758251617@nixpkgs.nixlore.dev>
+In-Reply-To: <109045@nixpkgs.nixlore.dev>
+References: <109045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109045#issuecomment-758251617
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bfbb2ddd82445c804bc35eb91ba29a4e85c18f4.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- gdu
