@@ -1,15 +1,15 @@
-From: "kevingriffin" <kevingriffin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Mon, 11 Jan 2021 00:53:46 +0000
-Message-ID: <108947.c757576370@nixpkgs.nixlore.dev>
-In-Reply-To: <108947@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
+Date: Mon, 11 Jan 2021 00:55:02 +0000
+Message-ID: <108714.c757576577@nixpkgs.nixlore.dev>
+In-Reply-To: <108714@nixpkgs.nixlore.dev>
+References: <108714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#issuecomment-757576370
-X-GitHub-Login: kevingriffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#issuecomment-757576577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toonn I actually started with that approach [here](https://github.com/kevingriffin/plugin-foreign-env/commit/9e92894586ef3e49d03fbcedfcae311e0e75fada), but decided against it because interpolation was a problem: it's done eagerly, so if your config has `environment.variables.FOO = (tty)`, you'll get something like `(no tty)`as the value, because the subshell was evaluated at precompute time, not runtime as was intended.
+error: Package ‘gnome-shell-extension-unite-shell-44’ in /home/hotpi/src/nixpkgs2/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix:33 is marked as broken, refusing to evaluate.
