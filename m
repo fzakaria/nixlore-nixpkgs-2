@@ -1,65 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pypykatz: init at 0.3.15
-Date: Mon, 11 Jan 2021 08:06:46 +0000
-Message-ID: <109005.patch.16b09e898b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.lsassy: init at 2.1.3
+Date: Mon, 11 Jan 2021 08:06:47 +0000
+Message-ID: <109005.patch.194cf247953e@nixpkgs.nixlore.dev>
 In-Reply-To: <109005@nixpkgs.nixlore.dev>
 References: <109005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109005/commits/16b09e898b2e92a0537f43f5dd22e6ada74d0211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109005/commits/194cf247953e3c7e3aa983dc2fb4a6890f3252e6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypykatz/default.nix       | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypykatz/default.nix
+ .../python-modules/lsassy/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lsassy/default.nix
 
-diff --git a/pkgs/development/python-modules/pypykatz/default.nix b/pkgs/development/python-modules/pypykatz/default.nix
+diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
 new file mode 100644
-index 000000000000..2e5f19e1d12d
+index 000000000000..6b1d5ec2bb4c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypykatz/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/lsassy/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
-+, aiowinreg
 +, buildPythonPackage
 +, fetchFromGitHub
-+, minidump
-+, minikerberos
-+, msldap
-+, winsspi
++, impacket
++, netaddr
++, pypykatz
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pypykatz";
-+  version = "0.3.15";
++  pname = "lsassy";
++  version = "2.1.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "skelsec";
++    owner = "Hackndo";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "0bx2jdcfr1pdy3jgzg8fr5id9ffl2m1nc81dqhcplxdj8p214yri";
++    rev = "v${version}";
++    sha256 = "1zig34ymc1h18gjc2ji0w0711im5sm9xm6nydc01c13yfpvvj1rh";
 +  };
 +
 +  propagatedBuildInputs = [
-+    aiowinreg
-+    minikerberos
-+    msldap
-+    winsspi
-+    minidump
++    impacket
++    netaddr
++    pypykatz
 +  ];
 +
-+  # Project doesn't have tests
++  # Tests require an active domain controller
 +  doCheck = false;
-+  pythonImportsCheck = [ "pypykatz" ];
++  pythonImportsCheck = [ "lsassy" ];
 +
 +  meta = with lib; {
-+    description = "Mimikatz implementation in Python";
-+    homepage = "https://github.com/skelsec/pypykatz";
++    description = "Python module to extract data from Local Security Authority Subsystem Service (LSASS)";
++    homepage = "https://github.com/Hackndo/lsassy";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a3afe73c4db4..2d2d53aedf2f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3711,6 +3711,8 @@ in {
+ 
+   lsi = callPackage ../development/python-modules/lsi { };
+ 
++  lsassy = callPackage ../development/python-modules/lsassy { };
++
+   ludios_wpull = callPackage ../development/python-modules/ludios_wpull { };
+ 
+   luftdaten = callPackage ../development/python-modules/luftdaten { };
+@@ -4074,6 +4076,8 @@ in {
+ 
+   msgpack-numpy = callPackage ../development/python-modules/msgpack-numpy { };
+ 
++  msldap = callPackage ../development/python-modules/msldap { };
++
+   mss = callPackage ../development/python-modules/mss { };
+ 
+   msrestazure = callPackage ../development/python-modules/msrestazure { };
+@@ -5612,6 +5616,8 @@ in {
+ 
+   pypugjs = callPackage ../development/python-modules/pypugjs { };
+ 
++  pypykatz = callPackage ../development/python-modules/pypykatz { };
++
+   pyqrcode = callPackage ../development/python-modules/pyqrcode { };
+ 
+   pyqt4 = callPackage ../development/python-modules/pyqt/4.x.nix { inherit (pkgs) pkgconfig; };
