@@ -1,16 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] coturn: apply patch for CVE-2020-26262
-Date: Mon, 11 Jan 2021 19:38:59 +0000
-Message-ID: <109043.c758177432@nixpkgs.nixlore.dev>
-In-Reply-To: <109043@nixpkgs.nixlore.dev>
-References: <109043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 1.2.0 -> 1.2.1
+Date: Mon, 11 Jan 2021 19:45:13 +0000
+Message-ID: <109044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109043#issuecomment-758177432
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109044
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not liking that we backport new features with this release. Are they optional? If so, can we keep them disabled? Otherwise we can always just apply this patch:
-https://github.com/coturn/coturn/commit/abfe1fd08d78baa0947d17dac0f7411c3d948e4d.patch
+https://github.com/containers/skopeo/releases/tag/v1.2.1
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109044
+base-commit: 7092dd52f81e72a19249f29bd02306fbcd1ad46a
