@@ -1,21 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: with stdenv.lib; in meta -> with lib;
-Date: Mon, 11 Jan 2021 06:13:21 +0000
-Message-ID: <108978.c757646049@nixpkgs.nixlore.dev>
-In-Reply-To: <108978@nixpkgs.nixlore.dev>
-References: <108978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
+Date: Mon, 11 Jan 2021 06:18:13 +0000
+Message-ID: <108999.rc554780835@nixpkgs.nixlore.dev>
+In-Reply-To: <108999.patch.491339a6f64d@nixpkgs.nixlore.dev>
+References: <108999@nixpkgs.nixlore.dev> <108999.patch.491339a6f64d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108978#issuecomment-757646049
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#discussion_r554780835
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Jan 10, 2021 at 01:43:49PM -0800, deliciouslytyped wrote:
-> Couldn't you test it by generating all the drvs and making sure they're invariant?
+> diff --git a/pkgs/applications/science/electronics/openboardviewer/default.nix b/pkgs/applications/science/electronics/openboardviewer/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  };
+> +
+> +  src_wgl = fetchurl {
+> +    url = "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/e82287b71f66a88194f4a39e35fdac83dbf72707/xml/wgl.xml";
+> +    sha256 = "4f36192884ce3e95b3a27d4ae1763fa57aba677fd31b421f8c496140f17538b6";
+> +  };
+> +
+> +  buildInputs = with pkgs; [
 
-OfBorg does that. ;)
-
-I've been approving all the PRs for this so far provisionally, on the
-condition that OfBorg finds them to be rebuild-0.
+Don't import the package set directly, import them one by one.
