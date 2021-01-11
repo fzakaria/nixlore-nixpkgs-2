@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psw: init at 0.1.2
-Date: Mon, 11 Jan 2021 16:32:18 +0000
-Message-ID: <108986.c758070240@nixpkgs.nixlore.dev>
-In-Reply-To: <108986@nixpkgs.nixlore.dev>
-References: <108986@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages:_stdenv.lib_=E2=86=92_lib?=
+Date: Mon, 11 Jan 2021 16:33:41 +0000
+Message-ID: <109017.r565532649@nixpkgs.nixlore.dev>
+In-Reply-To: <109017@nixpkgs.nixlore.dev>
+References: <109017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108986#issuecomment-758070240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109017#pullrequestreview-565532649
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 108986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM assuming OfBorg finds it to be rebuild-0.
 
-1 package built:
-
-- psw
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
