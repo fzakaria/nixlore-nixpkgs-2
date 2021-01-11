@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioguardian: init at 1.0.4
-Date: Mon, 11 Jan 2021 00:20:36 +0000
-Message-ID: <108673.c757570280@nixpkgs.nixlore.dev>
-In-Reply-To: <108673@nixpkgs.nixlore.dev>
-References: <108673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ajour: init at 0.6.3
+Date: Mon, 11 Jan 2021 00:23:40 +0000
+Message-ID: <108738.c757570792@nixpkgs.nixlore.dev>
+In-Reply-To: <108738@nixpkgs.nixlore.dev>
+References: <108738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108673#issuecomment-757570280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108738#issuecomment-757570792
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> Would the game directory selection normally open a GTK / Qt file dialog? You might need to specify some of the environment variables that are normally set in `wrapGAppsHook` or `wrapQtAppsHook`.
 
-Result of `nixpkgs-review pr 108673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- python37Packages.aioguardian
-- python38Packages.aioguardian
+Yeah, that was it. I went ahead and put zenity and kdialog in the PATH and it is working now.
