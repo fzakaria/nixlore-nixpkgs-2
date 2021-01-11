@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Update Haskell package set to Stackage Nightly 2021-01-02 (plus other fixes)
-Date: Mon, 11 Jan 2021 10:00:07 +0000
-Message-ID: <108252.c757840704@nixpkgs.nixlore.dev>
-In-Reply-To: <108252@nixpkgs.nixlore.dev>
-References: <108252@nixpkgs.nixlore.dev>
+Subject: Re: lightdm-mini-greeter not starting none+bspwm session
+Date: Mon, 11 Jan 2021 11:23:48 +0000
+Message-ID: <108289.c757888456@nixpkgs.nixlore.dev>
+In-Reply-To: <108289@nixpkgs.nixlore.dev>
+References: <108289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108252#issuecomment-757840704
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108289#issuecomment-757888456
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll merge https://github.com/NixOS/nixpkgs/pull/109011 next week.
+NixOS uses the notion of `DE+WM` from what I can tell (I started using it on graphical systems ~2 weeks ago), so you could have `xfce+bspwm` for example. In my case I was starting X for the first time so I had no `~/.dmrc` referencing any session types. My `/usr/share/xsessions/` folder did only contain one file `none+bspwm.desktop`.
+
+It seems that this bug then is specific to first X startup, where the default session type as specified in `services.xserver.displayManager.defaultSession` is not correctly picked up by LightDM. I am not familiar with LightDM, but is there a way to specify the systemwide default if `~/.dmrc` is not found?
