@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psw: init at 0.1.2
-Date: Mon, 11 Jan 2021 03:13:25 +0000
-Message-ID: <108986.r565000003@nixpkgs.nixlore.dev>
-In-Reply-To: <108986@nixpkgs.nixlore.dev>
-References: <108986@nixpkgs.nixlore.dev>
+Subject: Re: discord: clicking links does not open them in browser
+Date: Mon, 11 Jan 2021 03:25:01 +0000
+Message-ID: <108995.c757605387@nixpkgs.nixlore.dev>
+In-Reply-To: <108995@nixpkgs.nixlore.dev>
+References: <108995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108986#pullrequestreview-565000003
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995#issuecomment-757605387
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+On other distros the results are very mixed too, I have a friend who uses nixos and has this same issue though. We do both have kde installed, I use DWM and he uses KDE. Dunno what other info might be relevant.
