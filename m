@@ -1,15 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall-json: fix to work with newer tasty
-Date: Mon, 11 Jan 2021 02:20:01 +0000
-Message-ID: <108765.c757591844@nixpkgs.nixlore.dev>
-In-Reply-To: <108765@nixpkgs.nixlore.dev>
-References: <108765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim: add vim-closer
+Date: Mon, 11 Jan 2021 02:49:29 +0000
+Message-ID: <108949.rc554666733@nixpkgs.nixlore.dev>
+In-Reply-To: <108949.rc554619666@nixpkgs.nixlore.dev>
+References: <108949@nixpkgs.nixlore.dev> <108949.rc554619666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108765#issuecomment-757591844
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108949#discussion_r554666733
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jkachmar Ah thanks, that makes sense.  I guess that is basically what we're doing here in nixpkgs as well.
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -395,6 +395,15 @@ self: super: {
+>      passthru.python3Dependencies = ps: with ps; [ beancount ];
+>    });
+>  
+> +  vim-closer = super.vim-closer.overrideAttrs(old: {
+> +    patches = [
+> +      (substituteAll {
+> +        src = ./patches/vim-closer/fix-tag.patch;
+
+better yet, there's nothing nixos specific in this, please upstream this
