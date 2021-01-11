@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libtensorflow_2: add TensorFlow 2 as a library
-Date: Mon, 11 Jan 2021 17:31:16 +0000
-Message-ID: <103292.rc555219458@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 17:39:25 +0000
+Message-ID: <103292.rc555224668@nixpkgs.nixlore.dev>
 In-Reply-To: <103292@nixpkgs.nixlore.dev>
 References: <103292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103292#discussion_r555219458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103292#discussion_r555224668
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/tensorflow/bin_2.nix b/pkgs/development/libraries/science/math/tensorflow/bin_2.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1508,11 +1508,23 @@ in
 > [...]
-> +    if stdenv.isx86_64 then "x86_64"
-> +    else unavailable;
+> +  };
 > +
-> +  rpath = makeLibraryPath ([stdenv.cc.libc stdenv.cc.cc.lib] ++
-> +            optionals cudaSupport [ cudatoolkit.out cudatoolkit.lib cudnn nvidia_x11 ]);
-> +
-> +  packages = import ./binary-hashes_2.nix;
-> +  packageName = "${tfType}-${system}-${platform}";
+>    libtensorflow =
+>      if python.pkgs.tensorflow ? libtensorflow
+>      then python.pkgs.tensorflow.libtensorflow
+>      else libtensorflow-bin;
+>  
+> +  libtensorflow_2 =
 
-```suggestion
-```
+We already dropped python3.pkgs.tensorflow1 in master. You can also just update libtensorflow to version 2?
