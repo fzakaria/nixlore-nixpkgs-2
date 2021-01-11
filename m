@@ -1,15 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add the input method Fcitx5.
-Date: Sun, 10 Jan 2021 14:26:28 +0000
-Message-ID: <102626.closed.1610288788@nixpkgs.nixlore.dev>
-In-Reply-To: <102626@nixpkgs.nixlore.dev>
-References: <102626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Mon, 11 Jan 2021 18:18:59 +0000
+Message-ID: <102922.rc555248239@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.rc531478735@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.rc531478735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102626
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r555248239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub
+> +, cmake, halide
+> +, libpng, libjpeg, libtiff, libraw
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hdr-plus-unstable";
+> +  version = "2020-10-29";
+
+Please change it. This only applies to packages with multiple versions.
