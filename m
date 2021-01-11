@@ -1,24 +1,31 @@
-From: "zeripath" <zeripath@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sqlite needs sqlite_unlock_notify tag to prevent deadlock
-Date: Mon, 11 Jan 2021 07:57:32 +0000
-Message-ID: <109004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.iproute2mac: update to 1.3.0
+Date: Mon, 11 Jan 2021 07:58:51 +0000
+Message-ID: <109003.rc554862346@nixpkgs.nixlore.dev>
+In-Reply-To: <109003.patch.42a492419ddc@nixpkgs.nixlore.dev>
+References: <109003@nixpkgs.nixlore.dev> <109003.patch.42a492419ddc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109004
-X-GitHub-Login: zeripath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109003#discussion_r554862346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At:
+> diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
+> @@ -1,30 +1,29 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "brona";
+> -    repo = "iproute2mac";
+> -    rev = "v${version}";
+> -    sha256 = "1n6la7blbxza2m79cpnywsavhzsdv4gzdxrkly4dppyidjg6jy1h";
+> +  src = fetchurl {
+> +    url = "https://github.com/brona/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
 
-https://github.com/NixOS/nixpkgs/blob/ffce5a082b464f0715ac4028d7bc79171f20203e/pkgs/applications/version-management/gitea/default.nix#L40
+```suggestion
+    url = "https://github.com/brona/iproute2mac/releases/download/v${version}/${pname}-${version}.tar.gz";
+```
 
-This should also add `sqlite_unlock_notify` as per Gitea's docs. (https://docs.gitea.io/en-us/install-from-source/#build )
-
-Without this tag sqlite will frequently report that the database is locked and cause multiple internal server errors.
-
-See https://github.com/go-gitea/gitea/issues/14274#issuecomment-757681995
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109004
+Otherwise you can't click on it.
