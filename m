@@ -1,25 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.isgx: init at 2.11
-Date: Mon, 11 Jan 2021 17:57:51 +0000
-Message-ID: <109013.rc555236214@nixpkgs.nixlore.dev>
-In-Reply-To: <109013.rc555216859@nixpkgs.nixlore.dev>
-References: <109013@nixpkgs.nixlore.dev> <109013.rc555216859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: init at 0.12.0
+Date: Mon, 11 Jan 2021 17:57:52 +0000
+Message-ID: <109036.c758120673@nixpkgs.nixlore.dev>
+In-Reply-To: <109036@nixpkgs.nixlore.dev>
+References: <109036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109013#discussion_r555236214
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109036#issuecomment-758120673
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/isgx/default.nix b/pkgs/os-specific/linux/isgx/default.nix
-> @@ -11,14 +11,22 @@ stdenv.mkDerivation rec {
->      hash = "sha256-zZ0FgCx63LCNmvQ909O27v/o4+93gefhgEE/oDr/bHw=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-compilation-on-5.8-kernel.patch";
-> +      url = "https://patch-diff.githubusercontent.com/raw/intel/linux-sgx-driver/pull/120.diff";
-
-Oh, there is a squashed commit in master. Fixed.
+Thanks for the contribution, this looks like a program I'd use. However nixos generally prefers source based packages, considering this is opensource, unless there's a big blocker it would be a good idea to rewrite this to build it from source.
