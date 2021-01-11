@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 20.12.4 -> 21.1.7
-Date: Mon, 11 Jan 2021 14:19:00 +0000
-Message-ID: <109018.rc555077459@nixpkgs.nixlore.dev>
-In-Reply-To: <109018.patch.245e4b7961c8@nixpkgs.nixlore.dev>
-References: <109018@nixpkgs.nixlore.dev> <109018.patch.245e4b7961c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: mark as broken or fix
+Date: Mon, 11 Jan 2021 14:20:00 +0000
+Message-ID: <108977.c757981165@nixpkgs.nixlore.dev>
+In-Reply-To: <108977@nixpkgs.nixlore.dev>
+References: <108977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555077459
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977#issuecomment-757981165
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-> @@ -1,14 +1,14 @@
->  { stdenv, lib, fetchurl, unzip, glib, systemd, nss, nspr, gtk3-x11, pango,
->  atk, cairo, gdk-pixbuf, xorg, xorg_sys_opengl, util-linux, alsaLib, dbus, at-spi2-atk,
-> -cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
-> +cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa_noglu }:
-
-mesa_noglu does not exist.
+I agree that we should mark broken packages as broken. I haven't noticed that `tensorflow-probability` was broken since I haven't used it in a while. I probably will not use it in the near future either. Would you mind removing me from the maintainers list of that package as well?
