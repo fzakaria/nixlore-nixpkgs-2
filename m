@@ -1,27 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: migrate to use AppImage
-Date: Mon, 11 Jan 2021 16:43:23 +0000
-Message-ID: <109020.rc555186933@nixpkgs.nixlore.dev>
-In-Reply-To: <109020.rc555156748@nixpkgs.nixlore.dev>
-References: <109020@nixpkgs.nixlore.dev> <109020.rc555156748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-pop_os: 0.9 -> 1.1
+Date: Mon, 11 Jan 2021 16:45:44 +0000
+Message-ID: <109024.c758078285@nixpkgs.nixlore.dev>
+In-Reply-To: <109024@nixpkgs.nixlore.dev>
+References: <109024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109020#discussion_r555186933
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109024#issuecomment-758078285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  appimageContents = appimageTools.extractType2 {
-> +    inherit name src;
-> +  };
-> +in appimageTools.wrapType2 rec {
-> +  inherit name src meta;
-> +
-> +  extraPkgs = pkgs: with pkgs; [ xdg_utils ];
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Just confirming that it works in `master`.
+Result of `nixpkgs-review pr 109024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- marwaita-pop_os
