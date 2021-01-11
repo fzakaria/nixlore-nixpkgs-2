@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlclient: init at 4.12.0
-Date: Sun, 10 Jan 2021 20:23:50 +0000
-Message-ID: <106052.rc554617983@nixpkgs.nixlore.dev>
-In-Reply-To: <106052.rc554617613@nixpkgs.nixlore.dev>
-References: <106052@nixpkgs.nixlore.dev> <106052.rc554617613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sslyze: 3.0.0 -> 3.1.0
+Date: Mon, 11 Jan 2021 12:22:27 +0000
+Message-ID: <105905.c757918047@nixpkgs.nixlore.dev>
+In-Reply-To: <105905@nixpkgs.nixlore.dev>
+References: <105905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106052#discussion_r554617983
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105905#issuecomment-757918047
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/tlclient/default.nix b/pkgs/applications/networking/remote/tlclient/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ autoPatchelfHook copyDesktopItems ];
-> +  propagatedBuildInputs = [ alsaLib libX11 pcsclite ];
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-
-But I am approving since for now it is looking right (the desktop file is included).
+`nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+> 6 packages built:
+python37Packages.nassl python37Packages.sslyze python38Packages.nassl sslyze python39Packages.nassl python39Packages.sslyze
