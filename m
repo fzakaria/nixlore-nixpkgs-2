@@ -1,35 +1,19 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] writers: add test for rust
-Date: Mon, 11 Jan 2021 21:12:52 +0000
-Message-ID: <109050.patch.14205a64294c@nixpkgs.nixlore.dev>
-In-Reply-To: <109050@nixpkgs.nixlore.dev>
-References: <109050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netsniff-ng: 0.6.7 -> 0.6.8
+Date: Mon, 11 Jan 2021 21:14:32 +0000
+Message-ID: <109049.c758228922@nixpkgs.nixlore.dev>
+In-Reply-To: <109049@nixpkgs.nixlore.dev>
+References: <109049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109050/commits/14205a64294c3a14c3b3121bbe05ada82afe3e72
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109049#issuecomment-758228922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/test.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 109049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index d284bda43d05..0febad2929a0 100644
---- a/pkgs/build-support/writers/test.nix
-+++ b/pkgs/build-support/writers/test.nix
-@@ -31,6 +31,12 @@ let
-      test '~' = '~' && echo 'success'
-     '';
- 
-+    rust = writeRustBin "test_writers" {} ''
-+      fn main(){
-+        println!("success")
-+      }
-+    '';
-+
-     haskell = writeHaskellBin "test_writers" { libraries = [ haskellPackages.acme-default ]; } ''
-       import Data.Default
- 
+  1 package built:
+
+- netsniff-ng
