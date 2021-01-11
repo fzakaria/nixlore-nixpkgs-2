@@ -1,40 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lensfun: update lensfun databases
-Date: Mon, 11 Jan 2021 00:43:39 +0000
-Message-ID: <108991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lensfun: update website
+Date: Mon, 11 Jan 2021 00:43:40 +0000
+Message-ID: <108991.patch.124bb278229f@nixpkgs.nixlore.dev>
+In-Reply-To: <108991@nixpkgs.nixlore.dev>
+References: <108991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108991/commits/124bb278229f7d1997a24e15fb2dd977b21e6cc1
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
- - Provide a more recent lensfun database, so things like https://github.com/NixOS/nixpkgs/issues/107304 won't happen.
- - Remove the broken lensfun database updater from the output (as described in https://github.com/NixOS/nixpkgs/issues/99009#issuecomment-752794803)
- - add myself as a maintainer
-
-Built Darktable with this PR and verified Sony A7 III is visible in the list.
-
-Closes https://github.com/NixOS/nixpkgs/issues/99009
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @expipiplus1 @cnnrro @cillianderoiste @flosse @mrVanDalo @danieldk @adisbladis
-
+Project has moved to GitHub.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108991
-base-commit: 044a92623c502872803052382b90d0b727334233
+ pkgs/development/libraries/lensfun/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/lensfun/default.nix b/pkgs/development/libraries/lensfun/default.nix
+index addcb5b5a4fa..24983d5ce6ee 100644
+--- a/pkgs/development/libraries/lensfun/default.nix
++++ b/pkgs/development/libraries/lensfun/default.nix
+@@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ];
+     license = stdenv.lib.licenses.lgpl3;
+     description = "An opensource database of photographic lenses and their characteristics";
+-    homepage = "http://lensfun.sourceforge.net/";
++    homepage = "https://lensfun.github.io";
+   };
+ }
