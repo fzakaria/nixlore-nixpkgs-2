@@ -1,17 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qgpgme fails to build (failing test), blocking nixos-unstable
-Date: Mon, 11 Jan 2021 15:57:01 +0000
-Message-ID: <109009.c758041406@nixpkgs.nixlore.dev>
-In-Reply-To: <109009@nixpkgs.nixlore.dev>
-References: <109009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: migrate to use AppImage
+Date: Mon, 11 Jan 2021 16:01:11 +0000
+Message-ID: <109020.rc555156748@nixpkgs.nixlore.dev>
+In-Reply-To: <109020.patch.530f90d8625a@nixpkgs.nixlore.dev>
+References: <109020@nixpkgs.nixlore.dev> <109020.patch.530f90d8625a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109009#issuecomment-758041406
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109020#discussion_r555156748
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave it a quick look. The test failure of `libsForQt5.qgpgme` is indeed a regression from the most recent GnuPG update: 374e3033d18897d753e5d5f1e5c5849489dcca12.
+> diff --git a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  appimageContents = appimageTools.extractType2 {
+> +    inherit name src;
+> +  };
+> +in appimageTools.wrapType2 rec {
+> +  inherit name src meta;
+> +
+> +  extraPkgs = pkgs: with pkgs; [ xdg_utils ];
 
-Not sure though why it fails though (unfortunately I don't really have time to investigate this atm) and I didn't find any upstream issues or other reports of such failures so far (given that GnuPG 2.2.26 was released 2020-12-21 this regression might not affect (some/most) other Linux distributions).
+Opening links in browser are not working (tested in `rambox`), but I don't know if they worked in `master` or not. The only thing that the old derivation had that seems related is `xdg_utils`, but even adding it here doesn't work it seems.
+
+Some help would be appreciated.
