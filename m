@@ -1,34 +1,38 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vista-fonts: new sha256 backport to 20.09
-Date: Mon, 11 Jan 2021 19:50:15 +0000
-Message-ID: <109047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vista-fonts: new sha256
+Date: Mon, 11 Jan 2021 19:50:16 +0000
+Message-ID: <109047.patch.f767cb7fc4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <109047@nixpkgs.nixlore.dev>
+References: <109047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109047/commits/f767cb7fc4ee1f46ce92bd6bfbbab559ba2fd6c8
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-upstream hash changed, package is broken until this is merged.
-
-@cole-h 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 999e24d2472213a76e549beb9a823fe380b70483)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109047
-base-commit: df2bd0bd79ad0b1cac661f96fd958236dd56993a
+ pkgs/data/fonts/vista-fonts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/vista-fonts/default.nix b/pkgs/data/fonts/vista-fonts/default.nix
+index df7a6e5383bf..3a5ee616a0ef 100644
+--- a/pkgs/data/fonts/vista-fonts/default.nix
++++ b/pkgs/data/fonts/vista-fonts/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchzip, cabextract}:
++{ stdenv, fetchzip, cabextract }:
+ 
+ fetchzip {
+   name = "vista-fonts-1";
+@@ -21,7 +21,7 @@ fetchzip {
+     done
+   '';
+ 
+-  sha256 = "1l27zg5jraa16zm11d3qz1w7m6f1ih3xy5avww454ylm50fw6z11";
++  sha256 = "sha256-x7JSXS9Q1fzlJTVR+MAS3f2+cmo/H0s1qkY9FPjx2zI=";
+ 
+   meta = {
+     description = "Some TrueType fonts from Microsoft Windows Vista (Calibri, Cambria, Candara, Consolas, Constantia, Corbel)";
