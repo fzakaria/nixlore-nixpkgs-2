@@ -1,38 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pypykatz: init at 0.3.15
-Date: Mon, 11 Jan 2021 08:06:44 +0000
-Message-ID: <109005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.msldap: init at 0.3.22
+Date: Mon, 11 Jan 2021 08:06:45 +0000
+Message-ID: <109005.patch.4a286edf6b79@nixpkgs.nixlore.dev>
+In-Reply-To: <109005@nixpkgs.nixlore.dev>
+References: <109005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109005/commits/4a286edf6b7944515957059053e6a63d7babe792
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mimikatz implementation in Python
-
-https://github.com/skelsec/pypykatz
-
-Also, contains [`msldap`](https://github.com/skelsec/msldap) which is a Python LDAP library for auditing MS AD and a dependency for `pypykatz` and [`lsassy`](https://github.com/Hackndo/lsassy), a Python module to extract data from Local Security Authority Subsystem Service (LSASS).
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109005
-base-commit: a306b088f6f1f2f66bdb01de654e6e2f51b3b937
+ .../python-modules/msldap/default.nix         | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msldap/default.nix
+
+diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
+new file mode 100644
+index 000000000000..3a5546c0afe7
+--- /dev/null
++++ b/pkgs/development/python-modules/msldap/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, asn1crypto
++, asysocks
++, minikerberos
++, prompt_toolkit
++, tqdm
++, winacl
++, winsspi
++}:
++
++buildPythonPackage rec {
++  pname = "msldap";
++  version = "0.3.22";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1ivq56953skql8f255nqx2sg4mm0kz2pr5b4dx62dx7jdgd1xym3";
++  };
++
++  propagatedBuildInputs = [
++    asn1crypto
++    asysocks
++    minikerberos
++    prompt_toolkit
++    tqdm
++    winacl
++    winsspi
++  ];
++
++  # Project doesn't have tests
++  doCheck = false;
++  pythonImportsCheck = [ "msldap" ];
++
++  meta = with lib; {
++    description = "Python LDAP library for auditing MS AD";
++    homepage = "https://github.com/skelsec/msldap";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
