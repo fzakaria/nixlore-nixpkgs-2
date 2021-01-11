@@ -1,17 +1,46 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ajour: init at 0.6.3
-Date: Mon, 11 Jan 2021 00:24:34 +0000
-Message-ID: <108738.r564917754@nixpkgs.nixlore.dev>
-In-Reply-To: <108738@nixpkgs.nixlore.dev>
-References: <108738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sortedcollections: 1.2.1 -> 1.2.3
+Date: Mon, 11 Jan 2021 00:26:25 +0000
+Message-ID: <108572.c757571247@nixpkgs.nixlore.dev>
+In-Reply-To: <108572@nixpkgs.nixlore.dev>
+References: <108572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108738#pullrequestreview-564917754
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108572#issuecomment-757571247
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+Result of `nixpkgs-review pr 108572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+25 packages built:
+
+- appdaemon
+- gdbgui
+- google-music-scripts
+- python37Packages.audio-metadata
+- python37Packages.bidict
+- python37Packages.flask-socketio
+- python37Packages.google-music
+- python37Packages.google-music-proto
+- python37Packages.google-music-utils
+- python37Packages.python-socketio
+- python37Packages.sortedcollections
+- python38Packages.audio-metadata
+- python38Packages.bidict
+- python38Packages.flask-socketio
+- python38Packages.google-music
+- python38Packages.google-music-proto
+- python38Packages.google-music-utils
+- python38Packages.python-socketio
+- python38Packages.sortedcollections
+- python39Packages.audio-metadata
+- python39Packages.bidict
+- python39Packages.flask-socketio
+- python39Packages.google-music-proto
+- python39Packages.python-socketio
+- python39Packages.sortedcollections
