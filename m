@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpra: 4.0.2 -> 4.0.6, add update script
-Date: Mon, 11 Jan 2021 07:21:27 +0000
-Message-ID: <108969.c757671326@nixpkgs.nixlore.dev>
-In-Reply-To: <108969@nixpkgs.nixlore.dev>
-References: <108969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.teslajsonpy: init at 0.10.4
+Date: Mon, 11 Jan 2021 07:22:31 +0000
+Message-ID: <108985.rc554831065@nixpkgs.nixlore.dev>
+In-Reply-To: <108985.rc554635655@nixpkgs.nixlore.dev>
+References: <108985@nixpkgs.nixlore.dev> <108985.rc554635655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108969#issuecomment-757671326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108985#discussion_r554831065
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108969` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    backoff
+> +    wrapt
+> +  ];
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  # Not all Home Assistant related check pass
+> +  disabledTests = [ "test_values_on_init" ];
 
-  1 package marked as broken and skipped:
-
-- run-scaled
+https://github.com/zabuldon/teslajsonpy/issues/121
