@@ -1,36 +1,67 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pinnwand, steck: update
-Date: Mon, 11 Jan 2021 05:40:46 +0000
-Message-ID: <108998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pinnwand: 1.2.2 -> 1.2.3
+Date: Mon, 11 Jan 2021 05:40:47 +0000
+Message-ID: <108998.patch.a2e741bd3802@nixpkgs.nixlore.dev>
+In-Reply-To: <108998@nixpkgs.nixlore.dev>
+References: <108998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998/commits/a2e741bd3802b8d9c5f38cb0bd794219a5593ff9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream releases
-
-https://github.com/supakeen/pinnwand/releases/tag/v1.2.3
-https://github.com/supakeen/steck/releases/tag/v0.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/108998
-base-commit: e87aef06e00c42b26789321454d7bd609548cc12
+ pkgs/servers/pinnwand/default.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
+index 31417989c447..807f241fa3e1 100644
+--- a/pkgs/servers/pinnwand/default.nix
++++ b/pkgs/servers/pinnwand/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3, fetchFromGitHub, nixosTests, fetchpatch }:
++{ lib, python3, fetchFromGitHub, nixosTests }:
+ 
+ let
+   python = python3.override {
+@@ -14,14 +14,14 @@ let
+   };
+ in with python.pkgs; buildPythonApplication rec {
+   pname = "pinnwand";
+-  version = "1.2.2";
++  version = "1.2.3";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "supakeen";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0cxdpc3lxgzakzgvdyyrn234380dm05svnwr8av5nrjp4nm9s8z4";
++    sha256 = "1p6agvp136q6km7gjfv8dpjn6x4ap770lqa40ifblyhw13bsrqlh";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,19 +37,9 @@ in with python.pkgs; buildPythonApplication rec {
+     sqlalchemy
+   ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+-  patches = [
+-    # Use poetry-core instead of poetry. Fixed in 1.2.3
+-    (fetchpatch {
+-      url = "https://github.com/supakeen/pinnwand/commit/38ff5729c59abb97e4b416d3ca66466528b0eac7.patch";
+-      sha256 = "F3cZe29z/7glmS3KWzcfmZnhYmC0LrLLS0zHk7WS2rQ=";
+-    })
+-  ];
++  __darwinAllowLocalNetworking = true;
+ 
+   passthru.tests = nixosTests.pinnwand;
+ 
