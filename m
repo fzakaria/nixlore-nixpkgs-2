@@ -1,23 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: allow bigger kernels to boot on raspberry pi
-Date: Mon, 11 Jan 2021 03:26:04 +0000
-Message-ID: <108975.c757605613@nixpkgs.nixlore.dev>
-In-Reply-To: <108975@nixpkgs.nixlore.dev>
-References: <108975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Appcpm: 0.996 -> 0.997000
+Date: Mon, 11 Jan 2021 03:28:22 +0000
+Message-ID: <108997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108975#issuecomment-757605613
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108997
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are understanding of "mainline defconfig Linux". They know it exists, and gets bigger.
+###### Motivation for this change
 
-Just to re-iterate, here is _the_ patch @lopsided98 contributed, if you want to see the reception:
+https://metacpan.org/release/SKAJI/App-cpm-0.997000
 
- - https://patchwork.ozlabs.org/project/uboot/patch/20191203054006.1822512-1-benwolsieffer@gmail.com/
+###### Things done
 
-(Though it was reviewed by the Rockchip... maintainer? )
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-You might want to ask them their opinion about sizes, and what they think it should be increased to.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/108997
+base-commit: a315a1503ab94caf281c3f584fd621109ba2cbb4
