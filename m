@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs is a mess
-Date: Mon, 11 Jan 2021 09:07:00 +0000
-Message-ID: <107539.c757763322@nixpkgs.nixlore.dev>
-In-Reply-To: <107539@nixpkgs.nixlore.dev>
-References: <107539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/release-process: remove
+Date: Mon, 11 Jan 2021 17:24:15 +0000
+Message-ID: <107140.c758101361@nixpkgs.nixlore.dev>
+In-Reply-To: <107140@nixpkgs.nixlore.dev>
+References: <107140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-757763322
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107140#issuecomment-758101361
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #7866, #8801, https://github.com/NixOS/nixpkgs/issues/39169#issuecomment-382857364 (somewhat), #39561
+It would, let me add that
