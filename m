@@ -1,47 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: uboot-rpi_4_defconfig-2020.10 fails to build, blocking nixos-unstable
-Date: Mon, 11 Jan 2021 08:36:32 +0000
-Message-ID: <109008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinnwand, steck: update
+Date: Mon, 11 Jan 2021 08:37:12 +0000
+Message-ID: <108998.c757723021@nixpkgs.nixlore.dev>
+In-Reply-To: <108998@nixpkgs.nixlore.dev>
+References: <108998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109008
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998#issuecomment-757723021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-https://hydra.nixos.org/build/134794636
+darwin patch:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+```diff
+diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
+index 475e2c228de..807f241fa3e 100644
+--- a/pkgs/servers/pinnwand/default.nix
++++ b/pkgs/servers/pinnwand/default.nix
+@@ -39,6 +39,8 @@ in with python.pkgs; buildPythonApplication rec {
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+   checkInputs = [ pytestCheckHook ];
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
++  __darwinAllowLocalNetworking = true;
++
+   passthru.tests = nixosTests.pinnwand;
 
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-@samueldr @bennofs
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+   meta = with lib; {
+   
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109008
