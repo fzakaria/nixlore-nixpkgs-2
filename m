@@ -1,17 +1,19 @@
-From: "jbalme" <jbalme@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Mon, 11 Jan 2021 00:16:21 +0000
-Message-ID: <100655.c757569652@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangram: init at 1.3.1
+Date: Mon, 11 Jan 2021 04:27:45 +0000
+Message-ID: <100912.c757617435@nixpkgs.nixlore.dev>
+In-Reply-To: <100912@nixpkgs.nixlore.dev>
+References: <100912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-757569652
-X-GitHub-Login: jbalme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100912#issuecomment-757617435
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a `steam-runtime-system-info` dump from inside the xterm.
+Result of `nixpkgs-review pr 100912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[steam-runtime-system-info.txt](https://github.com/NixOS/nixpkgs/files/5793575/steam-runtime-system-info.txt)
+  1 package built:
+
+- tangram
