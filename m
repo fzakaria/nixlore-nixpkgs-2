@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages are still built against zfsStable when boot.zfs.enableUnstable
-Date: Mon, 11 Jan 2021 17:58:12 +0000
-Message-ID: <109031.c758120885@nixpkgs.nixlore.dev>
-In-Reply-To: <109031@nixpkgs.nixlore.dev>
-References: <109031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 2021.1.0 -> 2021.1.1
+Date: Mon, 11 Jan 2021 17:58:48 +0000
+Message-ID: <108982.merged.1610387928@nixpkgs.nixlore.dev>
+In-Reply-To: <108982@nixpkgs.nixlore.dev>
+References: <108982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109031#issuecomment-758120885
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108982
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We cannot/should not make the module add a full overlay, correct?
+Merged into master as 2085146f4db60c4734ec7a2849cace824c0fd847.
