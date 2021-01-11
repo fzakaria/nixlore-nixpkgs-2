@@ -1,15 +1,15 @@
-From: "manojkarthick" <manojkarthick@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] expenses: init at 0.2.1
-Date: Mon, 11 Jan 2021 08:02:53 +0000
-Message-ID: <108753.c757687992@nixpkgs.nixlore.dev>
-In-Reply-To: <108753@nixpkgs.nixlore.dev>
-References: <108753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add phpPackage option
+Date: Mon, 11 Jan 2021 08:08:30 +0000
+Message-ID: <108872.c757690630@nixpkgs.nixlore.dev>
+In-Reply-To: <108872@nixpkgs.nixlore.dev>
+References: <108872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108753#issuecomment-757687992
-X-GitHub-Login: manojkarthick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872#issuecomment-757690630
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@aanderse What do you think is the best way forward?
