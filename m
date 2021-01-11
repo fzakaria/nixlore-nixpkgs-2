@@ -1,57 +1,30 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] haskellPackages.servant: stop building documentation
-Date: Mon, 11 Jan 2021 09:59:53 +0000
-Message-ID: <109011.patch.48278265c7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] haskell-lukko: jailbreak to fix the build with the latest version of tasty
+Date: Mon, 11 Jan 2021 09:59:54 +0000
+Message-ID: <109011.patch.6c3e331e1c2f@nixpkgs.nixlore.dev>
 In-Reply-To: <109011@nixpkgs.nixlore.dev>
 References: <109011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109011/commits/48278265c7fe5148216675df0565808434eab385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109011/commits/6c3e331e1c2f5323ff03c8be3d6262c34b683194
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 28 -------------------
- 1 file changed, 28 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 68e9477ad843..fc8231cc0d57 100644
+index fc8231cc0d57..ebb0c9bd2b35 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -685,34 +685,6 @@ self: super: {
-   # The standard libraries are compiled separately.
-   idris = generateOptparseApplicativeCompletion "idris" (dontCheck super.idris);
+@@ -1564,4 +1564,7 @@ self: super: {
+   # https://github.com/input-output-hk/nothunks/issues/9
+   nothunks = doJailbreak super.nothunks;
  
--  # build servant docs from the repository
--  servant =
--    let
--      ver = super.servant.version;
--      docs = pkgs.stdenv.mkDerivation {
--        name = "servant-sphinx-documentation-${ver}";
--        src = "${pkgs.fetchFromGitHub {
--          owner = "haskell-servant";
--          repo = "servant";
--          rev = "v${ver}";
--          sha256 = "0xk3czk3jhqjxhy0g8r2248m8yxgvmqhgn955k92z0h7p02lfs89";
--        }}/doc";
--        # Needed after sphinx 1.7.9 -> 1.8.3
--        postPatch = ''
--          substituteInPlace conf.py --replace "'.md': CommonMarkParser," ""
--        '';
--        nativeBuildInputs = with pkgs.buildPackages.python3Packages; [ sphinx recommonmark sphinx_rtd_theme ];
--        makeFlags = [ "html" ];
--        installPhase = ''
--          mv _build/html $out
--        '';
--      };
--    in overrideCabal super.servant (old: {
--      postInstall = old.postInstall or "" + ''
--        ln -s ${docs} ''${!outputDoc}/share/doc/servant
--      '';
--    });
--
-   # https://github.com/pontarius/pontarius-xmpp/issues/105
-   pontarius-xmpp = dontCheck super.pontarius-xmpp;
- 
++  # Allow building with recent versions of tasty.
++  lukko = doJailbreak super.lukko;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
