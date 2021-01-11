@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exodus: 20.12.4 -> 21.1.7
-Date: Mon, 11 Jan 2021 17:20:20 +0000
-Message-ID: <109018.rc555212360@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 17:20:56 +0000
+Message-ID: <109018.rc555212736@nixpkgs.nixlore.dev>
 In-Reply-To: <109018.rc555077459@nixpkgs.nixlore.dev>
 References: <109018@nixpkgs.nixlore.dev> <109018.rc555077459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555212360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555212736
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
 > +cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa_noglu }:
 
-It is not evaling. It makes no difference if I use nixos or not.
+The package is only mesa and mesa_noglu is an alias which is ignored for ofborg. https://github.com/NixOS/nixpkgs/blob/66c01cf6f104997bfe25499ecc558f4dcc886a8b/pkgs/top-level/aliases.nix#L338
