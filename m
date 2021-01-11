@@ -1,33 +1,30 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcl: removed the broken labelling
-Date: Mon, 11 Jan 2021 18:50:58 +0000
-Message-ID: <109041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcl: removed the broken labelling
+Date: Mon, 11 Jan 2021 18:50:59 +0000
+Message-ID: <109041.patch.ba9a6b4b5dce@nixpkgs.nixlore.dev>
+In-Reply-To: <109041@nixpkgs.nixlore.dev>
+References: <109041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109041/commits/ba9a6b4b5dce76f6981f7998c697cf270149e1f6
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Removed the broken marking. It's building again. I think it's because VTK is building with QT5.15.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109041
-base-commit: 5fed56d1b04237f78f72399b1ad7c65ce295039e
+ pkgs/development/libraries/pcl/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/pcl/default.nix b/pkgs/development/libraries/pcl/default.nix
+index 436e0f85e162..17e758c6d1d0 100644
+--- a/pkgs/development/libraries/pcl/default.nix
++++ b/pkgs/development/libraries/pcl/default.nix
+@@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = "https://pointclouds.org/";
+-    broken = lib.versionAtLeast qtbase.version "5.15";
+     description = "Open project for 2D/3D image and point cloud processing";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [viric];
