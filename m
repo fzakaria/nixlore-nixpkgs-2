@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-batch: init at 0.3.0
-Date: Mon, 11 Jan 2021 01:11:58 +0000
-Message-ID: <108951.c757579665@nixpkgs.nixlore.dev>
-In-Reply-To: <108951@nixpkgs.nixlore.dev>
-References: <108951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim: add vim-closer
+Date: Mon, 11 Jan 2021 01:13:24 +0000
+Message-ID: <108949.c757579936@nixpkgs.nixlore.dev>
+In-Reply-To: <108949@nixpkgs.nixlore.dev>
+References: <108949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108951#issuecomment-757579665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108949#issuecomment-757579936
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,16 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package built:
+9 packages built:
 
-- sub-batch
+- spacevim
+- vimPlugins.deol-nvim
+- vimPlugins.nvcode-color-schemes-vim
+- vimPlugins.nvim-dap
+- vimPlugins.vim-closer
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-lsp
+- vimPlugins.vimspector
+- vimPlugins.yats-vim
