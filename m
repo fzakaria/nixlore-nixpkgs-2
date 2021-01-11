@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.10.1 -> 5.10.5
-Date: Mon, 11 Jan 2021 14:35:03 +0000
-Message-ID: <108688.c757990486@nixpkgs.nixlore.dev>
-In-Reply-To: <108688@nixpkgs.nixlore.dev>
-References: <108688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramboxpro: Migrate to using an AppImage
+Date: Mon, 11 Jan 2021 14:57:03 +0000
+Message-ID: <108787.c758004053@nixpkgs.nixlore.dev>
+In-Reply-To: <108787@nixpkgs.nixlore.dev>
+References: <108787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108688#issuecomment-757990486
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108787#issuecomment-758004053
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that this has already been resolved in #108958. Thank you for the explanations and for keeping the package up to date. It would be nice to mark those modules as broken for incompatible kernel versions, but I agree that is out of scope for this PR.
+I went and gave a try to converting both `rambox` and `rambox-pro` to use AppImage. This simplificated the derivation a lot: https://github.com/NixOS/nixpkgs/pull/109020
