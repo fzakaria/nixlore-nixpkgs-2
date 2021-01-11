@@ -1,27 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-binutils: init at 0.3.3
-Date: Mon, 11 Jan 2021 07:10:25 +0000
-Message-ID: <108410.rc554821313@nixpkgs.nixlore.dev>
-In-Reply-To: <108410.rc554462381@nixpkgs.nixlore.dev>
-References: <108410@nixpkgs.nixlore.dev> <108410.rc554462381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soldat-unstable: init at unstable-2020-11-26; gamenetworkingsockets: init at 1.2.0
+Date: Mon, 11 Jan 2021 07:14:42 +0000
+Message-ID: <108436.c757668837@nixpkgs.nixlore.dev>
+In-Reply-To: <108436@nixpkgs.nixlore.dev>
+References: <108436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108410#discussion_r554821313
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108436#issuecomment-757668837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-binutils/default.nix b/pkgs/development/tools/rust/cargo-binutils/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    repo = fetchFromGitHub {
-> +      owner = "rust-embedded";
-> +      repo = pname;
-> +      rev = "v${version}";
-> +      sha256 = "sha256-Dgn+f4aSsDSh+RC8yvt3ydkdtwib5jEVsnZkod5c7Vo=";
-> +    };
-> +  in runCommand "source" { } ''
-> +    cp -R ${repo} $out
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-They ~can~ should use Nix :).
+Result of `nixpkgs-review pr 108436` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- gamenetworkingsockets: log https://termbin.com/o8jc <https://termbin.com/o8jc>
