@@ -1,22 +1,49 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use mpi attribute consistently to provide a default MPI implementation
-Date: Mon, 11 Jan 2021 01:53:26 +0000
-Message-ID: <108983.rc554657922@nixpkgs.nixlore.dev>
-In-Reply-To: <108983@nixpkgs.nixlore.dev>
-References: <108983@nixpkgs.nixlore.dev>
+Subject: discord: clicking links does not open them in browser
+Date: Mon, 11 Jan 2021 01:53:33 +0000
+Message-ID: <108995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108983#discussion_r554657922
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -1445,7 +1445,7 @@ self: {
->         license = stdenv.lib.licenses.bsd3;
->         hydraPlatforms = stdenv.lib.platforms.none;
->         broken = true;
-> -     }) {inherit (pkgs) db; inherit (pkgs) dbxml;
+**Describe the bug**
+clicking on links posted to discord chats does not open the links in any browser.
+Other people on different distros have reported this same bug and some have had success fixing it by installing xdg-utils (see [this issue](https://github.com/snapcrafters/discord/issues/38)).
+However installing xdg-utils on nixos does not solve the issue.
 
-This file is generated automatically, so all these changes will get reverted next time it is automatically generated.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install discord & firefox
+2. click on link in any discord chat, or try to view original image on an image
+3. browser does not open
+
+**Expected behavior**
+browser opens with clicked link
+
+**Notify maintainers**
+@ldesgoui @MP2E @tadeokondrak 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.87, NixOS, 20.09.2538.0cfd08f4881 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(sage): `""`
+ - channels(root): `"nixos-20.09.2538.0cfd08f4881, nixos-unstable-21.03pre262471.ad97cdf81d1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: discord
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/108995
