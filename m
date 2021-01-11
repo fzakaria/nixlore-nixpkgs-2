@@ -1,17 +1,28 @@
-From: "kevingriffin" <kevingriffin@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Mon, 11 Jan 2021 03:16:25 +0000
-Message-ID: <108947.c757603370@nixpkgs.nixlore.dev>
-In-Reply-To: <108947@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.unite-shell: init at 44
+Date: Mon, 11 Jan 2021 04:38:05 +0000
+Message-ID: <108714.c757619564@nixpkgs.nixlore.dev>
+In-Reply-To: <108714@nixpkgs.nixlore.dev>
+References: <108714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#issuecomment-757603370
-X-GitHub-Login: kevingriffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108714#issuecomment-757619564
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h Thank you for the comment. I'd like to hear from @bouk about what those are specifically and generally how suitable this is. 
+> error: Package ‘gnome-shell-extension-unite-shell-44’ in /home/hotpi/src/nixpkgs2/pkgs/desktops/gnome-3/extensions/unite-shell/default.nix:33 is marked as broken, refusing to evaluate.
 
-Should it not be a suitable default, is there any path forward that allows those for whom this would work to use it? Perhaps some kind of option on the fish module? The speedup in my shell is great, and I'd love to find some way to get it to others.
+I finally understand why it's broken I was so confused because it worked in my derivation where I ignored the error with `nixpkgs.config.allowBroken = true` because I assumed it's because of the pr. The issue is, that I interpreted `versionAtLeast` wrongly, what I wanted was `versionOlder`.
+
+It should work now:
+
+```bash
+> nixpkgs-review pr 108714
+
+1 package built:
+gnomeExtensions.unite-shell
+```
+
+Thank you for the help.
