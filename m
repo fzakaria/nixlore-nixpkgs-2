@@ -1,27 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindustry: build Arc from source
-Date: Mon, 11 Jan 2021 14:50:12 +0000
-Message-ID: <108274.rc555099453@nixpkgs.nixlore.dev>
-In-Reply-To: <108274.rc555094695@nixpkgs.nixlore.dev>
-References: <108274@nixpkgs.nixlore.dev> <108274.rc555094695@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 14:55:53 +0000
+Message-ID: <108274.merged.1610376953@nixpkgs.nixlore.dev>
+In-Reply-To: <108274@nixpkgs.nixlore.dev>
+References: <108274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274#discussion_r555099453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108274
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-> @@ -81,66 +132,77 @@ let
-> [...]
->      install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
->      mkdir -p $out/bin
-> -    makeWrapper ${jre}/bin/java $out/bin/mindustry \
-> -      ${stdenv.lib.optionalString stdenv.isLinux "--prefix LD_LIBRARY_PATH : ${alsaLib}/lib"} \
-> +    makeWrapper ${jdk}/bin/java $out/bin/mindustry \
->        --add-flags "-jar $out/share/mindustry.jar"
->      install -Dm644 core/assets/icons/icon_64.png $out/share/icons/hicolor/64x64/apps/mindustry.png
->      install -Dm644 ${desktopItem}/share/applications/Mindustry.desktop $out/share/applications/Mindustry.desktop
-
-Of course, you're right
+Merged into master as e614b5a2d0dc2dc6eab502f34e72c219ecf8fa46.
