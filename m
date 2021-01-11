@@ -1,19 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mintchaos" <mintchaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/{networkd,dhcpcd}: remove udev-settle hack
-Date: Sun, 10 Jan 2021 22:28:45 +0000
-Message-ID: <107382.c757555212@nixpkgs.nixlore.dev>
-In-Reply-To: <107382@nixpkgs.nixlore.dev>
-References: <107382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/amdgpu: add option for Display Core support
+Date: Mon, 11 Jan 2021 00:48:03 +0000
+Message-ID: <107400.c757575335@nixpkgs.nixlore.dev>
+In-Reply-To: <107400@nixpkgs.nixlore.dev>
+References: <107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382#issuecomment-757555212
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107400#issuecomment-757575335
+X-GitHub-Login: mintchaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linked https://github.com/NixOS/nixpkgs/pull/79532 kinda does something similar this:
+Didn't try this full patch, ended up just throwing this in my config for now. But it worked and made my computer usable again. Copied the configs from https://bugzilla.kernel.org/show_bug.cgi?id=210479
 
-[We copy `${udev}/lib/systemd/network/*.link` into the initrd](https://github.com/NixOS/nixpkgs/pull/79532/files#diff-b636d2e49e098b09a6f1b276ad981f0772cc9f93b23c3d23b3bdff54cd8fb287R207), and also some udev rules related to interface renaming, so the renaming happens early, before interfaces are up (and we don't race with networkd or scripted networking also configuring interfaces).
+```
+  boot.kernelPatches = [{
+    name = "make amd 6x00 work";
+    patch = null;
+    extraConfig = ''
+      DRM_AMD_DC y
+      DRM_AMD_DC_DCN y
+      DRM_AMD_DC_DCN3_0 y
+          '';
+  }];
+```
 
-I feel like we need to copy more of the `.link` files into initrd, and the udev extraRules as well. cc-ing @fpletz, @Ma27, @emilazy and @mweinelt from #79532 for opinions.
+Which is mostly to say that anyone with a modern amdgpu is going to need this. And here's my  vote that this OP's PR gets in.
