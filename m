@@ -1,19 +1,28 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: clicking links does not open them in browser
-Date: Mon, 11 Jan 2021 03:40:31 +0000
-Message-ID: <108995.c757608489@nixpkgs.nixlore.dev>
-In-Reply-To: <108995@nixpkgs.nixlore.dev>
-References: <108995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove ufraw and the gimp plugin
+Date: Mon, 11 Jan 2021 03:56:49 +0000
+Message-ID: <108993.c757611697@nixpkgs.nixlore.dev>
+In-Reply-To: <108993@nixpkgs.nixlore.dev>
+References: <108993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995#issuecomment-757608489
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108993#issuecomment-757611697
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh here we go, I ran `strace Discord 2>&1 | grep discordapp` and tried to open an image and got (truncated full image url)
+Tried this out, it fails to load several different RAW files (Canon, Nikon, Panasonic).
+
 ```
-xdg-open: no method available for opening 'https://cdn.discordapp.com/attachments/...'
+/nix/store/3mr77qcnyarp9439xz87jfx0v691f9i5-gimp-with-plugins-2.10.22/lib/gimp/2.0/plug-ins/nufraw-gimp: fatal error: Segmentation fault
 ```
-However running xdg-open <url> with the url it gave opens the image in firefox fine
+
+Loading directly, outside of GIMP, also fails.
+
+```
+[nix-shell:~/Documents/]$ nufraw ~/Pictures/P1000252.RW2
+Segmentation fault (core dumped)
+```
+
+GIMP will default to using `darktable` if that's installed (I had to comment it out temporarily in my `configuration.nix` to test `nufraw`), and `darktable` works flawlessly, so I wonder if it's even worth exposing `nufraw` as a GIMP plugin. I think RawTherapee will also be used by GIMP for RAW.
