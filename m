@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
-Date: Mon, 11 Jan 2021 00:59:07 +0000
-Message-ID: <99581.c757577362@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 01:04:20 +0000
+Message-ID: <99581.c757578506@nixpkgs.nixlore.dev>
 In-Reply-To: <99581@nixpkgs.nixlore.dev>
 References: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-757577362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-757578506
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,10 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 99581` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 99581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build and are new build failures:
+3 packages built:
 
-- mle: log was empty
-- nimmm: log was empty
+- mle
+- nimmm
+- termbox
