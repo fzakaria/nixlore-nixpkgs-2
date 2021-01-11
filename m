@@ -1,44 +1,15 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] haskellPackages.nothunks: jailbreak to fix tests
-Date: Mon, 11 Jan 2021 09:59:21 +0000
-Message-ID: <109011.patch.2a9c1eb91e86@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] Merge pull request #108765 from cideM/haskell-updates
+Date: Mon, 11 Jan 2021 09:59:22 +0000
+Message-ID: <109011.patch.fcbb15272c97@nixpkgs.nixlore.dev>
 In-Reply-To: <109011@nixpkgs.nixlore.dev>
 References: <109011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109011/commits/2a9c1eb91e860421297effd0c24f9cb8d71f21b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109011/commits/fcbb15272c97d0ea2ab2ead88e2cf32ab43494b5
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ce48c3578039..323ce73e9c11 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1556,4 +1556,8 @@ self: super: {
-   # https://github.com/jaspervdj/profiteur/issues/33
-   profiteur = doJailbreak super.profiteur;
- 
-+  # Test suite has overly strict bounds on tasty.
-+  # https://github.com/input-output-hk/nothunks/issues/9
-+  nothunks = doJailbreak super.nothunks;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index e95cbec143f4..04ee28831eca 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8331,7 +8331,6 @@ broken-packages:
-   - NoSlow
-   - not-gloss-examples
-   - notcpp
--  - nothunks
-   - notifications-tray-icon
-   - notmuch-haskell
-   - notmuch-web
+[nixlore: commit fcbb15272c97d0ea2ab2ead88e2cf32ab43494b5 is a merge and has no patch of its own.]
