@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go_1_16: init at 1.16
-Date: Mon, 11 Jan 2021 10:03:35 +0000
-Message-ID: <107937.rc554934682@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 10:07:25 +0000
+Message-ID: <107937.rc554936836@nixpkgs.nixlore.dev>
 In-Reply-To: <107937.rc554805533@nixpkgs.nixlore.dev>
 References: <107937@nixpkgs.nixlore.dev> <107937.rc554805533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107937#discussion_r554934682
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107937#discussion_r554936836
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    homepage = "http://golang.org/";
 
-I think this is fixed now?
+Yes, just explaining why I removed it when earlier I had asked for it to be updated.
