@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tmp: Make /tmp on ramdisk usable again
-Date: Mon, 11 Jan 2021 09:04:57 +0000
-Message-ID: <107497.c757761707@nixpkgs.nixlore.dev>
-In-Reply-To: <107497@nixpkgs.nixlore.dev>
-References: <107497@nixpkgs.nixlore.dev>
+Subject: Re: pkgs is a mess
+Date: Mon, 11 Jan 2021 09:07:00 +0000
+Message-ID: <107539.c757763322@nixpkgs.nixlore.dev>
+In-Reply-To: <107539@nixpkgs.nixlore.dev>
+References: <107539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107497#issuecomment-757761707
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107539#issuecomment-757763322
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any plans to back port this fix to 20.09? I just ran into the same problem, wondering how a build can fail on a 128GB tmpfs:
-```
-tmpfs on /tmp type tmpfs (rw,nosuid,nodev,nr_inodes=409600)
-```
-from (20.09.2344.a3a3dda3bac)
+Related: #7866, #8801, https://github.com/NixOS/nixpkgs/issues/39169#issuecomment-382857364 (somewhat), #39561
