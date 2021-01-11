@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
-Date: Mon, 11 Jan 2021 13:50:10 +0000
-Message-ID: <108228.c757963374@nixpkgs.nixlore.dev>
-In-Reply-To: <108228@nixpkgs.nixlore.dev>
-References: <108228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.servant-client[-core]: jailbreak to support QuickCheck 2.14
+Date: Mon, 11 Jan 2021 14:32:17 +0000
+Message-ID: <108362.c757988781@nixpkgs.nixlore.dev>
+In-Reply-To: <108362@nixpkgs.nixlore.dev>
+References: <108362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-757963374
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108362#issuecomment-757988781
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc libcap contributors - @edolstra @vcunat @dtzWill @matthewbauer @zowoq @expipiplus1 @Ericson2314
+We have a blocking issue again https://hydra.nixos.org/build/134718815
