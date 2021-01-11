@@ -1,27 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netsniff-ng: 0.6.7 -> 0.6.8
-Date: Mon, 11 Jan 2021 22:24:40 +0000
-Message-ID: <109049.rc555379086@nixpkgs.nixlore.dev>
-In-Reply-To: <109049.rc555361457@nixpkgs.nixlore.dev>
-References: <109049@nixpkgs.nixlore.dev> <109049.rc555361457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
+Date: Mon, 11 Jan 2021 22:46:51 +0000
+Message-ID: <108999.rc555388872@nixpkgs.nixlore.dev>
+In-Reply-To: <108999.rc554828330@nixpkgs.nixlore.dev>
+References: <108999@nixpkgs.nixlore.dev> <108999.rc554828330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109049#discussion_r555379086
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#discussion_r555388872
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netsniff-ng/default.nix b/pkgs/tools/networking/netsniff-ng/default.nix
-> @@ -1,23 +1,53 @@
-> [...]
-> +, libnet
-> +, libnetfilter_conntrack
-> +, libnl
-> +, libpcap
-> +, libsodium
-> +, liburcu
-> +, ncurses
-> +, pkgconfig
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3001,6 +3001,12 @@
+>      githubId = 9959940;
+>      name = "Andreas Fehn";
+>    };
+> +  felixsinger = {
 
-Updated
+Already done in commit 32836182e
