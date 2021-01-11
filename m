@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 2021.1.0 -> 2021.1.1
-Date: Mon, 11 Jan 2021 17:58:48 +0000
-Message-ID: <108982.merged.1610387928@nixpkgs.nixlore.dev>
-In-Reply-To: <108982@nixpkgs.nixlore.dev>
-References: <108982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: migrate to use AppImage
+Date: Mon, 11 Jan 2021 18:01:27 +0000
+Message-ID: <109020.rc555238405@nixpkgs.nixlore.dev>
+In-Reply-To: <109020.rc555156748@nixpkgs.nixlore.dev>
+References: <109020@nixpkgs.nixlore.dev> <109020.rc555156748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109020#discussion_r555238405
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2085146f4db60c4734ec7a2849cace824c0fd847.
+> diff --git a/pkgs/applications/networking/instant-messengers/rambox/rambox.nix b/pkgs/applications/networking/instant-messengers/rambox/rambox.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  appimageContents = appimageTools.extractType2 {
+> +    inherit name src;
+> +  };
+> +in appimageTools.wrapType2 rec {
+> +  inherit name src meta;
+> +
+> +  extraPkgs = pkgs: with pkgs; [ xdg_utils ];
+
+Just saw this is unnecessary (it is in the default packages from `wrapType2`). Removing it.
