@@ -1,36 +1,15 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/89] python3Packages.scipy: 1.5.4 -> 1.6.0
-Date: Mon, 11 Jan 2021 08:19:14 +0000
-Message-ID: <109007.patch.a8c26cf6cdb3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/89]_Merge_pull_request_#108081_from_SuperSandro2000/s?= =?utf-8?q?ilence-file-format-n=E2=80=A6?=
+Date: Mon, 11 Jan 2021 08:19:15 +0000
+Message-ID: <109007.patch.7ff9b3699db5@nixpkgs.nixlore.dev>
 In-Reply-To: <109007@nixpkgs.nixlore.dev>
 References: <109007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109007/commits/a8c26cf6cdb30fcb3e7ad8293997c6ea6a073dde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109007/commits/7ff9b3699db54e5ee1dfa698dc8be58fe788cdf1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 218415354db7..46ee90465c98 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -9,11 +9,11 @@ let
-   });
- in buildPythonPackage rec {
-   pname = "scipy";
--  version = "1.5.4";
-+  version = "1.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4a453d5e5689de62e5d38edf40af3f17560bfd63c9c5bd228c18c1f99afa155b";
-+    sha256 = "0rh5b1rwdcvvagld8vpxnpaibszy1skpx39a0fwzd5gx5pwcjvfb";
-   };
- 
-   checkInputs = [ nose pytest ];
+[nixlore: commit 7ff9b3699db54e5ee1dfa698dc8be58fe788cdf1 is a merge and has no patch of its own.]
