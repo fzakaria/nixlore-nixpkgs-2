@@ -1,31 +1,33 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buku: enable on darwin
-Date: Mon, 11 Jan 2021 15:02:40 +0000
-Message-ID: <109022.patch.56bec3c8959e@nixpkgs.nixlore.dev>
-In-Reply-To: <109022@nixpkgs.nixlore.dev>
-References: <109022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-peppermint: 0.5 -> 0.6
+Date: Mon, 11 Jan 2021 15:02:47 +0000
+Message-ID: <109023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109022/commits/56bec3c8959e49f08234216d4991ef4992027f45
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109023
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/buku/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-index 459b2159a93f..de567aac7fdf 100644
---- a/pkgs/applications/misc/buku/default.nix
-+++ b/pkgs/applications/misc/buku/default.nix
-@@ -74,7 +74,7 @@ with python3.pkgs; buildPythonApplication rec {
-     description = "Private cmdline bookmark manager";
-     homepage = "https://github.com/jarun/Buku";
-     license = licenses.gpl3;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ matthiasbeyer infinisil ];
-   };
- }
+Update to version [0.6](https://github.com/darkomarko42/Marwaita-peppermint/releases/tag/0.6)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109023
+base-commit: e614b5a2d0dc2dc6eab502f34e72c219ecf8fa46
