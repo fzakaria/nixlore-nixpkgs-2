@@ -1,17 +1,22 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various: mark as broken or fix
-Date: Mon, 11 Jan 2021 17:02:30 +0000
-Message-ID: <108977.c758088734@nixpkgs.nixlore.dev>
-In-Reply-To: <108977@nixpkgs.nixlore.dev>
-References: <108977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils: 2019-05-03 -> 0.0.2
+Date: Mon, 11 Jan 2021 17:03:17 +0000
+Message-ID: <109025.c758089227@nixpkgs.nixlore.dev>
+In-Reply-To: <109025@nixpkgs.nixlore.dev>
+References: <109025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977#issuecomment-758088734
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109025#issuecomment-758089227
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree that we should mark broken packages as broken. I haven't noticed that `tensorflow-probability` was broken since I haven't used it in a while. I probably will not use it in the near future either. Would you mind removing me from the maintainers list of that package as well?
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-No worries, done.
+Result of `nixpkgs-review pr 109025` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- uutils-coreutils
