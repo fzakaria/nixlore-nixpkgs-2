@@ -1,34 +1,27 @@
-From: "Tim Otten" <totten@civicrm.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mysql80: Fix additional libtool reference in 8.0.22
-Date: Mon, 11 Jan 2021 08:09:36 +0000
-Message-ID: <109006.patch.0f387ba18413@nixpkgs.nixlore.dev>
-In-Reply-To: <109006@nixpkgs.nixlore.dev>
-References: <109006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pypykatz: init at 0.3.15
+Date: Mon, 11 Jan 2021 08:11:06 +0000
+Message-ID: <109005.c757691802@nixpkgs.nixlore.dev>
+In-Reply-To: <109005@nixpkgs.nixlore.dev>
+References: <109005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109006/commits/0f387ba1841386c3a503bc1ddeb40658d7d907d5
-X-GitHub-Login: totten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109005#issuecomment-757691802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mysql/8.0.x.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 109005` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index a11f5fe1465b..519ef64bca80 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -19,8 +19,10 @@ self = stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ bison cmake pkgconfig rpcsvc-proto ];
- 
-+  ## NOTE: MySQL upstream frequently twiddles the invocations of libtool. When updating, you might proactively grep for libtool references.
-   postPatch = ''
--    substituteInPlace cmake/libutils.cmake --replace /usr/bin/ ""
-+    substituteInPlace cmake/libutils.cmake --replace /usr/bin/libtool libtool
-+    substituteInPlace cmake/os/Darwin.cmake --replace /usr/bin/libtool libtool
-   '';
- 
-   buildInputs = [
+  9 packages built:
+
+- python37Packages.lsassy
+- python37Packages.msldap
+- python37Packages.pypykatz
+- python38Packages.lsassy
+- python38Packages.msldap
+- python38Packages.pypykatz
+- python39Packages.lsassy
+- python39Packages.msldap
+- python39Packages.pypykatz
