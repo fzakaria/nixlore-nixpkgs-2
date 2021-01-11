@@ -1,52 +1,39 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.networkmanager.enable fails with "Detected unsafe path transition"
-Date: Mon, 11 Jan 2021 17:14:39 +0000
-Message-ID: <109034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
+Date: Mon, 11 Jan 2021 17:15:46 +0000
+Message-ID: <109035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109034
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-nixos-rebuild fails when `services.xserver.desktopManager.gnome3.enable` is set to `true`.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
+Fixes https://github.com/NixOS/nixpkgs/issues/107875
 
-```
-  services.xserver.desktopManager.gnome3.enable = true;
-```
-Output from `sudo nixos-rebuild switch`
-```
-...
-Detected unsafe path transition /etc → /etc/NetworkManager during canonicalization of /etc/NetworkManager.
-reloading the following units: dbus.service, firewall.service
-restarting the following units: polkit.service
-starting the following units: accounts-daemon.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket
-the following new units were started: NetworkManager-dispatcher.service, NetworkManager-wait-online.service, NetworkManager.service, avahi-daemon.service, avahi-daemon.socket, colord.service, cups-browsed.service, cups.service, systemd-hostnamed.service
-warning: error(s) occurred while switching to the new configuration
-```
+###### Things done
 
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Notify maintainers**
-Not sure where "services.xserver.desktopManager.gnome3" is defined...
+I tested on my local Nextcloud installation with `phpExtraExtensions = all: (with all; [ pdlib bz2 ] );`. I could then run the https://apps.nextcloud.com/apps/facerecognition app which needs these extra extensions.
 
-**Metadata**
+Supersedes https://github.com/NixOS/nixpkgs/pull/108872.
 
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.87, NixOS, 20.09.2538.0cfd08f4881 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.2538.0cfd08f4881, nixos-2003-20.03.3324.929768261a3, nixos2003-20.03, nixos2009-20.09.2538.0cfd08f4881, unstable-21.03pre262186.e49e3a756b3"`
- - channels(chris): `"nixos-20.09.2538.0cfd08f4881, nixos-2003-20.03.3324.929768261a3, nixos-latest-2003-20.03, nixos2003-20.03.3324.929768261a3, nixos2009-20.09.2538.0cfd08f4881, unstable2-21.03pre262186.e49e3a756b3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+CC @aanderse @talyz @lheckemann @etu @Ma27 @SuperSandro2000
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109034
+GitHub: https://github.com/NixOS/nixpkgs/pull/109035
+base-commit: b1c006f05599b41b798e47baa4d9ba6d1a8c07a5
