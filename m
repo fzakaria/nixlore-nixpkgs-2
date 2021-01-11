@@ -1,22 +1,17 @@
-From: "kevingriffin" <kevingriffin@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babelfish: init at 0.1.3
-Date: Mon, 11 Jan 2021 01:44:56 +0000
-Message-ID: <108946.rc554656677@nixpkgs.nixlore.dev>
-In-Reply-To: <108946.rc554590968@nixpkgs.nixlore.dev>
-References: <108946@nixpkgs.nixlore.dev> <108946.rc554590968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ajour: init at 0.6.3
+Date: Mon, 11 Jan 2021 01:48:44 +0000
+Message-ID: <108738.c757586263@nixpkgs.nixlore.dev>
+In-Reply-To: <108738@nixpkgs.nixlore.dev>
+References: <108738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108946#discussion_r554656677
-X-GitHub-Login: kevingriffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108738#issuecomment-757586263
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-> @@ -2,6 +2,8 @@
->  
->  lib.makeScope newScope (self: with self; {
->  
-> +  babelfish = callPackage ./babelfish.nix { };
+So, apparently exit code 101 is the panic exit code. So if this is not an abort, why am I not seeing a backtrace?
 
-What would you recommend for the path of the package? `pkgs/shells/fish/babelfish.nix` or something else? `pkgs/tools/misc/` or similar?
+I don't know how `LD_DEBUG=libs` output looks like on a failure, but I can't see any obviously failing things there.
