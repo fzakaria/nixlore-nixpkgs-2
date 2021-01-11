@@ -1,15 +1,19 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_16: init at 1.16
-Date: Mon, 11 Jan 2021 00:19:30 +0000
-Message-ID: <107937.c757570059@nixpkgs.nixlore.dev>
-In-Reply-To: <107937@nixpkgs.nixlore.dev>
-References: <107937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitjacker: init at 0.0.2
+Date: Mon, 11 Jan 2021 00:20:34 +0000
+Message-ID: <107618.c757570269@nixpkgs.nixlore.dev>
+In-Reply-To: <107618@nixpkgs.nixlore.dev>
+References: <107618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107937#issuecomment-757570059
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107618#issuecomment-757570269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit  @Mic92  - any thoughts / chance you can merge?
+Result of `nixpkgs-review pr 107618` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- gitjacker
