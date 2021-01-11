@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Synchronize cross-stdenv LLVM input with pkgs.llvmPackages
-Date: Mon, 11 Jan 2021 10:11:39 +0000
-Message-ID: <107594.c757850503@nixpkgs.nixlore.dev>
-In-Reply-To: <107594@nixpkgs.nixlore.dev>
-References: <107594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cloudscraper: init at 1.2.52
+Date: Mon, 11 Jan 2021 16:14:16 +0000
+Message-ID: <107796.c758058834@nixpkgs.nixlore.dev>
+In-Reply-To: <107796@nixpkgs.nixlore.dev>
+References: <107796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107594#issuecomment-757850503
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107796#issuecomment-758058834
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+> Please change the title and commit message to `python3Packages.cloudscraper: init at 1.2.50`
+
+Done (updated to 1.2.52).
+
+Package builds on Python 3.7, 3.8, and 3.9, and PyPy 3. On Python 3.6, the dependency `cffi` is broken on master.
