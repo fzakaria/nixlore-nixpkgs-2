@@ -1,24 +1,15 @@
-From: "Flygrounder" <Flygrounder@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: FreeTube
-Date: Mon, 11 Jan 2021 12:27:02 +0000
-Message-ID: <109014@nixpkgs.nixlore.dev>
+Subject: Re: discord: clicking links does not open them in browser
+Date: Mon, 11 Jan 2021 12:46:39 +0000
+Message-ID: <108995.c757929745@nixpkgs.nixlore.dev>
+In-Reply-To: <108995@nixpkgs.nixlore.dev>
+References: <108995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109014
-X-GitHub-Login: Flygrounder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995#issuecomment-757929745
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-FreeTube is a private, open source client for YouTube. It allows watching videos and subscribing channels locally, without logging into Google account.
-
-**Metadata**
-
-* homepage URL: https://freetubeapp.io/
-* source URL: https://github.com/FreeTubeApp/FreeTube
-* license: AGPL v3.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109014
+Just a guess, since I don't use KDE, but discord has `xdg-utils` provided to it by its wrapper as far as I'm aware, but KDE might have its own xdg-open binary with different logic to select the browser.
