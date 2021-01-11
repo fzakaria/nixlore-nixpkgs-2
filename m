@@ -1,67 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pinnwand: 1.2.2 -> 1.2.3
-Date: Mon, 11 Jan 2021 05:40:47 +0000
-Message-ID: <108998.patch.a2e741bd3802@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] steck: 0.6.0 -> 0.7.0
+Date: Mon, 11 Jan 2021 05:40:48 +0000
+Message-ID: <108998.patch.00ea65155e64@nixpkgs.nixlore.dev>
 In-Reply-To: <108998@nixpkgs.nixlore.dev>
 References: <108998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998/commits/a2e741bd3802b8d9c5f38cb0bd794219a5593ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998/commits/00ea65155e64bfe89d875d05c6a348c5b46b5dac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/pinnwand/default.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/servers/pinnwand/steck.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
-index 31417989c447..807f241fa3e1 100644
---- a/pkgs/servers/pinnwand/default.nix
-+++ b/pkgs/servers/pinnwand/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3, fetchFromGitHub, nixosTests, fetchpatch }:
-+{ lib, python3, fetchFromGitHub, nixosTests }:
+diff --git a/pkgs/servers/pinnwand/steck.nix b/pkgs/servers/pinnwand/steck.nix
+index 90f7d6b49f56..8d44f8160d03 100644
+--- a/pkgs/servers/pinnwand/steck.nix
++++ b/pkgs/servers/pinnwand/steck.nix
+@@ -2,11 +2,11 @@
  
- let
-   python = python3.override {
-@@ -14,14 +14,14 @@ let
-   };
- in with python.pkgs; buildPythonApplication rec {
-   pname = "pinnwand";
--  version = "1.2.2";
-+  version = "1.2.3";
-   format = "pyproject";
+ python3Packages.buildPythonApplication rec {
+   pname = "steck";
+-  version = "0.6.0";
++  version = "0.7.0";
  
-   src = fetchFromGitHub {
-     owner = "supakeen";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0cxdpc3lxgzakzgvdyyrn234380dm05svnwr8av5nrjp4nm9s8z4";
-+    sha256 = "1p6agvp136q6km7gjfv8dpjn6x4ap770lqa40ifblyhw13bsrqlh";
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "07gc5iwbyprb8nihnjjl2zd06z8p4nl3a3drzh9a8ny35ig1khq0";
++    sha256 = "1a3l427ibwck9zzzy1sp10hmjgminya08i4r9j4559qzy7lxghs1";
    };
  
-   nativeBuildInputs = [
-@@ -37,19 +37,9 @@ in with python.pkgs; buildPythonApplication rec {
-     sqlalchemy
+   propagatedBuildInputs = with python3Packages; [
+@@ -19,6 +19,9 @@ python3Packages.buildPythonApplication rec {
+     toml
    ];
  
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytestCheckHook ];
- 
--  checkPhase = ''
--    pytest
--  '';
--
--  patches = [
--    # Use poetry-core instead of poetry. Fixed in 1.2.3
--    (fetchpatch {
--      url = "https://github.com/supakeen/pinnwand/commit/38ff5729c59abb97e4b416d3ca66466528b0eac7.patch";
--      sha256 = "F3cZe29z/7glmS3KWzcfmZnhYmC0LrLLS0zHk7WS2rQ=";
--    })
--  ];
-+  __darwinAllowLocalNetworking = true;
- 
++  # tests are not in pypi package
++  doCheck = false;
++
    passthru.tests = nixosTests.pinnwand;
  
+   meta = with lib; {
