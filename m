@@ -1,17 +1,22 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.49.3 -> 0.50.0
-Date: Mon, 11 Jan 2021 14:09:28 +0000
-Message-ID: <108976.r565385664@nixpkgs.nixlore.dev>
-In-Reply-To: <108976@nixpkgs.nixlore.dev>
-References: <108976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 20.12.4 -> 21.1.7
+Date: Mon, 11 Jan 2021 14:19:00 +0000
+Message-ID: <109018.rc555077459@nixpkgs.nixlore.dev>
+In-Reply-To: <109018.patch.245e4b7961c8@nixpkgs.nixlore.dev>
+References: <109018@nixpkgs.nixlore.dev> <109018.patch.245e4b7961c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108976#pullrequestreview-565385664
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555077459
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, lib, fetchurl, unzip, glib, systemd, nss, nspr, gtk3-x11, pango,
+>  atk, cairo, gdk-pixbuf, xorg, xorg_sys_opengl, util-linux, alsaLib, dbus, at-spi2-atk,
+> -cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
+> +cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa_noglu }:
 
-Reviewed-by: elohmeier <elohmeier@users.noreply.github.com>
+mesa_noglu does not exist.
