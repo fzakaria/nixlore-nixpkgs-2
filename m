@@ -1,31 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coturn: converted hash with 'nix-hash --to-base16 --type sha256'
-Date: Mon, 11 Jan 2021 19:37:22 +0000
-Message-ID: <109043.patch.bc68ff99cc87@nixpkgs.nixlore.dev>
-In-Reply-To: <109043@nixpkgs.nixlore.dev>
-References: <109043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: 4.5.1.3 -> 4.5.2
+Date: Mon, 11 Jan 2021 19:38:00 +0000
+Message-ID: <109038.c758176877@nixpkgs.nixlore.dev>
+In-Reply-To: <109038@nixpkgs.nixlore.dev>
+References: <109038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109043/commits/bc68ff99cc87399034ebf0c65db6024a946c2c50
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109038#issuecomment-758176877
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/coturn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
-index dba65cafd0c8..1707d11b2852 100644
---- a/pkgs/servers/coturn/default.nix
-+++ b/pkgs/servers/coturn/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     (fetchpatch {
-       name = "CVE-2020-26262.patch";
-       url = "https://github.com/coturn/coturn/commit/abfe1fd08d78baa0947d17dac0f7411c3d948e4d.patch";
--      sha256 = "sha256-BuC5IEPWr82W8s9RTGDReYdkL0FAPPsXzDXzfHxya6Q=";
-+      sha256 = "06e0b92043d6afcd96f2cf514c60d17987642f41403cfb17cc35f37c7c726ba4";
-     })
-   ];
- 
+FWIW: When we backport this to 20.09 please only backport the version change and not new features. Looking at the amount of changes it introduces it might be better to just apply https://github.com/coturn/coturn/commit/abfe1fd08d78baa0947d17dac0f7411c3d948e4d.patch
