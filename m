@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpd: use credentials only if needed
-Date: Mon, 11 Jan 2021 07:40:50 +0000
-Message-ID: <108981.merged.1610350850@nixpkgs.nixlore.dev>
-In-Reply-To: <108981@nixpkgs.nixlore.dev>
-References: <108981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: with stdenv.lib; in meta -> with lib;
+Date: Mon, 11 Jan 2021 07:55:34 +0000
+Message-ID: <108978.c757684915@nixpkgs.nixlore.dev>
+In-Reply-To: <108978@nixpkgs.nixlore.dev>
+References: <108978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108981
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108978#issuecomment-757684915
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8addce8b60e351669c7e0303a51a370037ce9c3d.
+I did a dudu while rebasing, I think it’s fixed now.
