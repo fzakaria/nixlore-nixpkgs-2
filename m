@@ -1,29 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
-Date: Mon, 11 Jan 2021 06:20:28 +0000
-Message-ID: <108999.rc554782492@nixpkgs.nixlore.dev>
-In-Reply-To: <108999.patch.491339a6f64d@nixpkgs.nixlore.dev>
-References: <108999@nixpkgs.nixlore.dev> <108999.patch.491339a6f64d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: make SECURITY_LOCKDOWN_LSM optional
+Date: Mon, 11 Jan 2021 06:21:05 +0000
+Message-ID: <109000.rc554782922@nixpkgs.nixlore.dev>
+In-Reply-To: <109000.patch.a438a94d3250@nixpkgs.nixlore.dev>
+References: <109000@nixpkgs.nixlore.dev> <109000.patch.a438a94d3250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#discussion_r554782492
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109000#discussion_r554782922
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/openboardviewer/default.nix b/pkgs/applications/science/electronics/openboardviewer/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    cp ${src_egl} ${glad_path}/egl.xml
-> +    cp ${src_gl}  ${glad_path}/gl.xml
-> +    cp ${src_glx} ${glad_path}/glx.xml
-> +    cp ${src_wgl} ${glad_path}/wgl.xml
-> +    cp ${src_khrplatform} ${glad_path}/khrplatform.h
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -424,7 +424,7 @@ let
+>        MODULE_SIG            = no; # r13y, generates a random key during build and bakes it in
+>        # Depends on MODULE_SIG and only really helps when you sign your modules
+>        # and enforce signatures which we don't do by default.
+> -      SECURITY_LOCKDOWN_LSM = no;
+> +      SECURITY_LOCKDOWN_LSM = option no;
 
-```suggestion
-  meta = with lib; {
-```
+I'm not familiar with how common-config works - how would this differ from, say, `optionalAttrs (versionAtLeast version "5.4") { SECURITY_LOCKDOWN_LSM = no; }` ?
