@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.23.0 -> 0.23.1
-Date: Mon, 11 Jan 2021 16:25:32 +0000
-Message-ID: <108971.c758066207@nixpkgs.nixlore.dev>
-In-Reply-To: <108971@nixpkgs.nixlore.dev>
-References: <108971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: mark as broken or fix
+Date: Mon, 11 Jan 2021 16:25:49 +0000
+Message-ID: <108977.c758066394@nixpkgs.nixlore.dev>
+In-Reply-To: <108977@nixpkgs.nixlore.dev>
+References: <108977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108971#issuecomment-758066207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977#issuecomment-758066394
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,19 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package built:
+3 packages marked as broken and skipped:
 
-- tflint
+- python37Packages.optuna
+- python38Packages.optuna
+- python39Packages.cliff
+
+6 packages built:
+
+- mxnet
+- python37Packages.cliff
+- python37Packages.mxnet
+- python38Packages.cliff
+- python38Packages.mxnet
+- python39Packages.mxnet
