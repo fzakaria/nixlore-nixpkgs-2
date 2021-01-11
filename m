@@ -1,47 +1,40 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/nextcloud: remove duplicate php.ini entries
-Date: Mon, 11 Jan 2021 17:15:48 +0000
-Message-ID: <109035.patch.f72c123b6e94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/nextcloud: add documentation for phpExtraExtensions option
+Date: Mon, 11 Jan 2021 17:15:49 +0000
+Message-ID: <109035.patch.6cf2b5466dd9@nixpkgs.nixlore.dev>
 In-Reply-To: <109035@nixpkgs.nixlore.dev>
 References: <109035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035/commits/f72c123b6e94a7af1f2ed7e3391b8f786773582d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035/commits/6cf2b5466dd9f06b5b3982ee07d4065e1256de93
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.xml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 448522ad5e88..a2d6d48fd40a 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -11,7 +11,7 @@ let
-       enabled
-       ++ (with all; [ apcu redis memcached imagick ]) # Necessary for vanilla nextcloud
-       ++ cfg.phpExtraExtensions all; # Enabled by user
--    extraConfig = phpOptionsStr;
-+    extraConfig = toKeyValue phpOptions;
-   };
+diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
+index f71c8df6c6d4..6cbfda118c4f 100644
+--- a/nixos/modules/services/web-apps/nextcloud.xml
++++ b/nixos/modules/services/web-apps/nextcloud.xml
+@@ -182,6 +182,17 @@
+   </para>
+  </section>
  
-   toKeyValue = generators.toKeyValue {
-@@ -23,7 +23,6 @@ let
-     post_max_size = cfg.maxUploadSize;
-     memory_limit = cfg.maxUploadSize;
-   } // cfg.phpOptions;
--  phpOptionsStr = toKeyValue phpOptions;
++ <section xml:id="installing-apps-php-extensions-nextcloud">
++  <title>Installing Apps and PHP extensions</title>
++
++  <para>
++   Nextcloud apps are installed statefully through the web interface.
++
++   Some apps may require extra PHP extensions to be installed.
++   This can be configured with the <xref linkend="opt-services.nextcloud.phpExtraExtensions" /> setting.
++  </para>
++ </section>
++
+  <section xml:id="module-services-nextcloud-maintainer-info">
+   <title>Maintainer information</title>
  
-   occ = pkgs.writeScriptBin "nextcloud-occ" ''
-     #! ${pkgs.runtimeShell}
-@@ -522,7 +521,6 @@ in {
-         pools.nextcloud = {
-           user = "nextcloud";
-           group = "nextcloud";
--          phpOptions = phpOptionsStr;
-           phpPackage = phpPackage;
-           phpEnv = {
-             NEXTCLOUD_CONFIG_DIR = "${cfg.home}/config";
