@@ -1,33 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
-Date: Mon, 11 Jan 2021 21:05:00 +0000
-Message-ID: <109035.rc555339088@nixpkgs.nixlore.dev>
-In-Reply-To: <109035.rc555223718@nixpkgs.nixlore.dev>
-References: <109035@nixpkgs.nixlore.dev> <109035.rc555223718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] netsniff-ng: 0.6.7 -> 0.6.8
+Date: Mon, 11 Jan 2021 21:05:46 +0000
+Message-ID: <109049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r555339088
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109049
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -6,17 +6,13 @@ let
-> [...]
-> -            apcu redis memcached imagick
-> -          ];
-> -        extraConfig = phpOptionsStr;
-> -      };
-> +  phpPackage = pkgs.php74.buildEnv {
-> +    extensions = { enabled, all }:
-> +      enabled
-> +      ++ (with all; [ apcu redis memcached imagick ]) # Necessary for vanilla nextcloud
+###### Motivation for this change
+Update to latest upstream release 0.6.8.
 
-No. See `nixos/tests/nextcloud/with-mysql-and-memcached.nix`.
+Change log: https://github.com/netsniff-ng/netsniff-ng/releases/tag/v0.6.8
 
-> Are apcu, redis, and memcached needed if caching.apcu, caching.redis, and caching.memcached are set to false?
+###### Things done
 
-I don't know. And I'd be especially cautious with `apcu` as this is something that's something where people often assume that it's "just available".
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Is it really worth making this module even more complex to save the closure footprint of a single php extension though?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109049
+base-commit: c7d8d75e8e53d66afce113947f42f3d64e4ab871
