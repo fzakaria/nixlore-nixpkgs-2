@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add phpPackage option
-Date: Mon, 11 Jan 2021 08:08:30 +0000
-Message-ID: <108872.c757690630@nixpkgs.nixlore.dev>
-In-Reply-To: <108872@nixpkgs.nixlore.dev>
-References: <108872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-batch: init at 0.3.0
+Date: Mon, 11 Jan 2021 08:15:08 +0000
+Message-ID: <108951.c757693767@nixpkgs.nixlore.dev>
+In-Reply-To: <108951@nixpkgs.nixlore.dev>
+References: <108951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108872#issuecomment-757690630
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108951#issuecomment-757693767
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse What do you think is the best way forward?
+Upstream doesn't indicate wether it's supposed to run on darwin, so I marked sub-batch as broken on darwin.
