@@ -1,18 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] wrapFish: add fish shell wrapper package
-Date: Mon, 11 Jan 2021 01:43:32 +0000
-Message-ID: <108491.c757585345@nixpkgs.nixlore.dev>
-In-Reply-To: <108491@nixpkgs.nixlore.dev>
-References: <108491@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 02:21:13 +0000
+Message-ID: <108491.rc554662032@nixpkgs.nixlore.dev>
+In-Reply-To: <108491.rc554647691@nixpkgs.nixlore.dev>
+References: <108491@nixpkgs.nixlore.dev> <108491.rc554647691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491#issuecomment-757585345
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491#discussion_r554662032
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h wrote:
-> Do we also want to define a `fish-unwrapped` package and redefine `fish = wrapFish fish-unwrapped { };` as we do with e.g. `neovim`? Right now, I don't think there's much point, but in the future it might be more beneficial (and e.g. we might want to get this in at the same time we introduce the wrapper).
+> diff --git a/doc/builders/packages/fish.section.md b/doc/builders/packages/fish.section.md
+> @@ -0,0 +1,49 @@
+> [...]
+> +## Vendor Fish scripts {#sec-fish-vendor}
+> +
+> +Any package may ship its own Fish completions, configuration snippets, and
+> +functions. Those should be installed to
+> +`$out/share/fish/vendor_{completions,conf,functions}.d` respectively.
+> +
+> +When the `programs.fish.enable` and
+> +`programs.fish.vendor.{completions,config,functions}.enable` options from the
 
-I don't see any use case currently either. I think this would be prone to breakage since we would mess-up with environment initialisation, so I think that a proper, separate pull request would be needed to get that done properly. The standalone wrapper is nevertheless still useful both for maintainers and users who might want to test plugins.
+Sounds reasonable to me.
