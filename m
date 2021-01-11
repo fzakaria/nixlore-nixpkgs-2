@@ -1,17 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: with stdenv.lib; in meta -> with lib;
-Date: Mon, 11 Jan 2021 19:05:12 +0000
-Message-ID: <108978.c758158923@nixpkgs.nixlore.dev>
-In-Reply-To: <108978@nixpkgs.nixlore.dev>
-References: <108978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: 4.5.1.3 -> 4.5.2
+Date: Mon, 11 Jan 2021 19:31:18 +0000
+Message-ID: <109038.rc555288074@nixpkgs.nixlore.dev>
+In-Reply-To: <109038.rc555253809@nixpkgs.nixlore.dev>
+References: <109038@nixpkgs.nixlore.dev> <109038.rc555253809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108978#issuecomment-758158923
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109038#discussion_r555288074
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please test treewide changes with `hydra-eval-jobs`.
+> diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
+> @@ -1,17 +1,24 @@
+> [...]
+>      repo = "coturn";
+>      rev = version;
+> -    sha256 = "1801931k4qdvc7jvaqxvjyhbh1xsvjz0pjajf6xc222n4ggar1q5";
+> +    sha256 = "1s7ncc82ny4bb3qkn3fqr0144xsr7h2y8xmzsf5037h6j8f7j3v8";
+>    };
+>  
+> -  buildInputs = [ openssl libevent ];
+> +  buildInputs = [ openssl pkgconfig libevent ];
 
-A good idea -- but how (what is the incantation)?
+Also adding more libs for prometheus support.
