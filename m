@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.sortedcollections: 1.2.1 -> 1.2.3
-Date: Mon, 11 Jan 2021 00:12:46 +0000
-Message-ID: <108572.c757569078@nixpkgs.nixlore.dev>
-In-Reply-To: <108572@nixpkgs.nixlore.dev>
-References: <108572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subarulink: init at 0.3.11
+Date: Mon, 11 Jan 2021 00:20:16 +0000
+Message-ID: <108724.c757570209@nixpkgs.nixlore.dev>
+In-Reply-To: <108724@nixpkgs.nixlore.dev>
+References: <108724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108572#issuecomment-757569078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108724#issuecomment-757570209
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +15,13 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108572` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package marked as broken and skipped:
+6 packages built:
 
-- python39Packages.google-music
-
-26 packages built:
-
-- appdaemon
-- gdbgui
-- google-music-scripts
-- python37Packages.audio-metadata
-- python37Packages.bidict
-- python37Packages.flask-socketio
-- python37Packages.google-music
-- python37Packages.google-music-proto
-- python37Packages.google-music-utils
-- python37Packages.python-socketio
-- python37Packages.sortedcollections
-- python38Packages.audio-metadata
-- python38Packages.bidict
-- python38Packages.flask-socketio
-- python38Packages.google-music
-- python38Packages.google-music-proto
-- python38Packages.google-music-utils
-- python38Packages.python-socketio
-- python38Packages.sortedcollections
-- python39Packages.audio-metadata
-- python39Packages.bidict
-- python39Packages.flask-socketio
-- python39Packages.google-music-proto
-- python39Packages.google-music-utils
-- python39Packages.python-socketio
-- python39Packages.sortedcollections
+- python37Packages.stdiomask
+- python37Packages.subarulink
+- python38Packages.stdiomask
+- python38Packages.subarulink
+- python39Packages.stdiomask
+- python39Packages.subarulink
