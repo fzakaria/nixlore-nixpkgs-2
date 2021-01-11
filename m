@@ -1,40 +1,32 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: 2.2.26 -> 2.2.27
-Date: Mon, 11 Jan 2021 21:37:14 +0000
-Message-ID: <109051.patch.971853b2e984@nixpkgs.nixlore.dev>
-In-Reply-To: <109051@nixpkgs.nixlore.dev>
-References: <109051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: mark as broken or fix
+Date: Mon, 11 Jan 2021 21:38:12 +0000
+Message-ID: <108977.c758241482@nixpkgs.nixlore.dev>
+In-Reply-To: <108977@nixpkgs.nixlore.dev>
+References: <108977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109051/commits/971853b2e984d60cabbfd3b3df90cb700ed8bdb6
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977#issuecomment-758241482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://lists.gnupg.org/pipermail/gnupg-announce/2021q1/000452.html
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Luckily this fixes a regression from GnuPG 2.2.26 that broke the build
-of libsForQt5.qgpgme (a test failed). Fix #109009.
----
- pkgs/tools/security/gnupg/22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 108977` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 94e62c03ad3b..a6b0d43aae21 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
- stdenv.mkDerivation rec {
-   pname = "gnupg";
- 
--  version = "2.2.26";
-+  version = "2.2.27";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
--    sha256 = "0vgzrwafi4s4q5ixn4inwm0ir6acz405kghnvxsj3lpsr7k6jxai";
-+    sha256 = "1693s2rp9sjwvdslj94n03wnb6rxysjy0dli0q1698af044h1ril";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+3 packages marked as broken and skipped:
+
+- python37Packages.optuna
+- python38Packages.optuna
+- python39Packages.cliff
+
+  1 package failed to build and are new build failure:
+
+- python37Packages.cliff: log was empty
+
+1 package built:
+
+- python38Packages.cliff
