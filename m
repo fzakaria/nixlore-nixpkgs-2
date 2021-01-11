@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: add vim-closer
-Date: Mon, 11 Jan 2021 01:13:24 +0000
-Message-ID: <108949.c757579936@nixpkgs.nixlore.dev>
-In-Reply-To: <108949@nixpkgs.nixlore.dev>
-References: <108949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urn-timer: init at unstable-2017-08-20
+Date: Mon, 11 Jan 2021 01:19:40 +0000
+Message-ID: <108953.merged.1610327980@nixpkgs.nixlore.dev>
+In-Reply-To: <108953@nixpkgs.nixlore.dev>
+References: <108953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108949#issuecomment-757579936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108953
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-9 packages built:
-
-- spacevim
-- vimPlugins.deol-nvim
-- vimPlugins.nvcode-color-schemes-vim
-- vimPlugins.nvim-dap
-- vimPlugins.vim-closer
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-lsp
-- vimPlugins.vimspector
-- vimPlugins.yats-vim
+Merged into master as 0e99531c54882dcc8e46b2d41f5000e6b6c44cba.
