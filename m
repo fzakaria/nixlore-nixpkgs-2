@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakrawler: init at 20201224-e39a514
-Date: Mon, 11 Jan 2021 18:23:56 +0000
-Message-ID: <107616.r565624579@nixpkgs.nixlore.dev>
-In-Reply-To: <107616@nixpkgs.nixlore.dev>
-References: <107616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/acme: Backport account missing fixes
+Date: Mon, 11 Jan 2021 19:21:51 +0000
+Message-ID: <107769.c758167937@nixpkgs.nixlore.dev>
+In-Reply-To: <107769@nixpkgs.nixlore.dev>
+References: <107769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107616#pullrequestreview-565624579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107769#issuecomment-758167937
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+JWS verification error is being tracked in #101445, and I just discovered a graceful fix (see [here](https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-758165083)). Please check that your account key is not corrupt first, and that its modify time is close to the account.json, as it will help us investigate this issue further.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+As for the not registered error - if you are able to reproduce it (aka run one of the services and still get the same error) then please send me the contents of the same folders as last time.
