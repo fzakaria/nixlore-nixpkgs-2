@@ -1,15 +1,25 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allowing NixOS VM's to be run on macOS
-Date: Mon, 11 Jan 2021 09:21:18 +0000
-Message-ID: <108984.c757782232@nixpkgs.nixlore.dev>
-In-Reply-To: <108984@nixpkgs.nixlore.dev>
-References: <108984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.iproute2mac: update to 1.3.0
+Date: Mon, 11 Jan 2021 09:21:29 +0000
+Message-ID: <109003.c757782436@nixpkgs.nixlore.dev>
+In-Reply-To: <109003@nixpkgs.nixlore.dev>
+References: <109003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-757782232
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109003#issuecomment-757782436
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another benefit if we get MacOS + QEMU testing story working: ATM, running NixOS tests on various CI providers such as CircleCI and GitHub Actions is very slow since these services do not provide `/dev/kvm/` on their Linux runners. But they do provide MacOS runners, that come with Mac's KVM alternative, so if MacOS + QEMU story is improved, even people that don't really care about MacOS, but do run CI in the cloud (looking at @domenkozar), stand to gain lots of speed improvements.
+> ```
+> error: derivation '/nix/store/4a20gq8x0ykmrvymymqkr85kdmp42njf-iproute2mac-1.3.0.drv' requested impure path '/usr/bin/sudo', but it was not in allowed-impure-host-deps
+> ```
+
+`sudo` is broken on darwin. In fact, it can be built, but failed to run because
+```
+❯ ./result/sbin/sudo
+sudo: ./result/sbin/sudo must be owned by uid 0 and have the setuid bit set
+```
+
+So it seems we have to use the system-shipped impure one. Should we add it to `allowed-impure-host-deps`?
