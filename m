@@ -1,36 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.minikerberos: 0.2.7 -> 0.2.8
-Date: Mon, 11 Jan 2021 09:40:42 +0000
-Message-ID: <109010.patch.bf9ea9812efc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.minikerberos: 0.2.7 -> 0.2.8
+Date: Mon, 11 Jan 2021 09:43:18 +0000
+Message-ID: <109010.c757814567@nixpkgs.nixlore.dev>
 In-Reply-To: <109010@nixpkgs.nixlore.dev>
 References: <109010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109010/commits/bf9ea9812efc0bff3e38b60f852606328b63a964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109010#issuecomment-757814567
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minikerberos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 109010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/minikerberos/default.nix b/pkgs/development/python-modules/minikerberos/default.nix
-index 7537fb2e1577..51ee529e234b 100644
---- a/pkgs/development/python-modules/minikerberos/default.nix
-+++ b/pkgs/development/python-modules/minikerberos/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "minikerberos";
--  version = "0.2.7";
-+  version = "0.2.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "08ngf55pbnzyqkgffzxix6ldal9l38d2jjn9rvxkg88ygxsalfvm";
-+    sha256 = "16bbyihap2ygsi7xg58rwdn14ms1j0jy2kxbdljpg39s9q1rz6ps";
-   };
- 
-   propagatedBuildInputs = [
+  18 packages built:
+
+- python37Packages.asysocks
+- python37Packages.lsassy
+- python37Packages.minikerberos
+- python37Packages.msldap
+- python37Packages.pypykatz
+- python37Packages.winsspi
+- python38Packages.asysocks
+- python38Packages.lsassy
+- python38Packages.minikerberos
+- python38Packages.msldap
+- python38Packages.pypykatz
+- python38Packages.winsspi
+- python39Packages.asysocks
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.pypykatz
+- python39Packages.winsspi
