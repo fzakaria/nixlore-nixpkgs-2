@@ -1,12 +1,12 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] wrapFish: add fish shell wrapper package
-Date: Mon, 11 Jan 2021 01:37:53 +0000
-Message-ID: <108491.rc554655776@nixpkgs.nixlore.dev>
-In-Reply-To: <108491.rc554647691@nixpkgs.nixlore.dev>
-References: <108491@nixpkgs.nixlore.dev> <108491.rc554647691@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 01:39:59 +0000
+Message-ID: <108491.rc554656032@nixpkgs.nixlore.dev>
+In-Reply-To: <108491.rc554648024@nixpkgs.nixlore.dev>
+References: <108491@nixpkgs.nixlore.dev> <108491.rc554648024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491#discussion_r554655776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108491#discussion_r554656032
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/builders/packages/fish.section.md b/doc/builders/packages/fish.section.md
 > @@ -0,0 +1,49 @@
 > [...]
-> +## Vendor Fish scripts {#sec-fish-vendor}
+> +`fishPlugins` scope and should be registered in
+> +`pkgs/shells/fish/plugins/default.nix`.
 > +
-> +Any package may ship its own Fish completions, configuration snippets, and
-> +functions. Those should be installed to
-> +`$out/share/fish/vendor_{completions,conf,functions}.d` respectively.
-> +
-> +When the `programs.fish.enable` and
-> +`programs.fish.vendor.{completions,config,functions}.enable` options from the
+> +The `buildFishPlugin` utility function can be used to automatically copy Fish
+> +scripts from `$src/{completions,conf,conf.d,functions}` to the standard vendor
+> +installation paths. It also sets up the test environment so that the optional
+> +`checkPhase` is executed in a Fish shell with the Fish functions and other
+> +plugins specified in `checkFunctionPath` and `checkPlugins` respectively.
 
-Both keywords are used in the Fish documentation.
-I'd say that `config` is better for discoverability when searching on the option webpage.
+`checkPlugins` allows using other already packaged plugins while `checkFunctionPath` is used to load custom test functions that are local to the current package. I've clarified the paragraph and amended.
