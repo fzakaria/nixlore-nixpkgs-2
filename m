@@ -1,45 +1,150 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: add option `--use-remote-sudo-activate`
-Date: Mon, 11 Jan 2021 19:45:34 +0000
-Message-ID: <109046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: add option `--use-remote-sudo-activate`
+Date: Mon, 11 Jan 2021 19:45:35 +0000
+Message-ID: <109046.patch.a553df5e8e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <109046@nixpkgs.nixlore.dev>
+References: <109046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109046/commits/a553df5e8e7d9cf485914a8f4cc5de1a4e9d4716
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current option `--use-remote-sudo` doesn't work when remote `sudo` asking for password.
-And it also cause all command to be prefixed by `sudo`, including commands for building, copying and querying,
-which usually doesn't need root permission at all.
-
-In this PR:
-- Added an option `--use-remote-sudo-activate` for minimal usage of sudo, which only acquire root permission on activation related commands.
-- Added `-t` for ssh when `sudo` is used. This is needed when `sudo` asking for password.
-
-Tested commands `test` and `boot` with `--target-host --use-remote-sudo-activate`.
-
-Related commits:
-- [nixos-rebuild: add explicit option to enable (remote) sudo](https://github.com/NixOS/nixpkgs/commit/2c09cfc097daef5b85d21fe906441b5702bb2101) (https://github.com/NixOS/nixpkgs/pull/71849)
-- [nixos-rebuild: fix the maybeSudo usage](https://github.com/NixOS/nixpkgs/commit/ab10bac1b177832b5e6b883ba95bf35f87229267)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109046
-base-commit: 9c83271a4c93fe9ef3c583e7f5945d975705eac3
+ nixos/doc/manual/man-nixos-rebuild.xml        | 20 ++++++++--
+ .../linux/nixos-rebuild/nixos-rebuild.sh      | 38 +++++++++++++------
+ 2 files changed, 44 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index d0ff81c1dbb3..ca9f38fe23d2 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -538,10 +538,24 @@
+     </term>
+     <listitem>
+      <para>
+-      When set, nixos-rebuild prefixes remote commands that run on
++      When set, nixos-rebuild prefixes ALL remote commands that run on
+       the <option>--build-host</option> and <option>--target-host</option>
+-      systems with <command>sudo</command>. Setting this option allows
+-      deploying as a non-root user.
++      systems with <command>sudo</command>. This is an legacy option and
++      is kind of over-powered. <option>--use-remote-sudo-activate</option>
++      is enough for most of cases.
++     </para>
++    </listitem>
++   </varlistentry>
++
++   <varlistentry>
++    <term>
++     <option>--use-remote-sudo-activate</option>
++    </term>
++    <listitem>
++     <para>
++      When set, nixos-rebuild prefixes only activation commands that run on
++      the <option>--target-host</option> systems with <command>sudo</command>.
++      Setting this option allows deploying as a non-root user.
+      </para>
+     </listitem>
+    </varlistentry>
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 47179afe515f..c085e6c3dabc 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -28,7 +28,8 @@ repair=
+ profile=/nix/var/nix/profiles/system
+ buildHost=
+ targetHost=
+-maybeSudo=()
++remoteSudo=
++remoteSudoActivate=
+ 
+ while [ "$#" -gt 0 ]; do
+     i="$1"; shift 1
+@@ -101,7 +102,11 @@ while [ "$#" -gt 0 ]; do
+         shift 1
+         ;;
+       --use-remote-sudo)
+-        maybeSudo=(sudo --)
++        echo "warning: \`--use-remote-sudo' is over-powered. Try \`--use-remote-sudo-activate' instead" >&2
++        remoteSudo=1
++        ;;
++      --use-remote-sudo-activate)
++        remoteSudoActivate=1
+         ;;
+       --flake)
+         flake="$1"
+@@ -127,8 +132,9 @@ while [ "$#" -gt 0 ]; do
+     esac
+ done
+ 
++# FIXME: Undocumented behavior?
+ if [ -n "$SUDO_USER" ]; then
+-    maybeSudo=(sudo --)
++    remoteSudo=1
+ fi
+ 
+ if [ -z "$buildHost" -a -n "$targetHost" ]; then
+@@ -144,18 +150,28 @@ fi
+ buildHostCmd() {
+     if [ -z "$buildHost" ]; then
+         "$@"
+-    elif [ -n "$remoteNix" ]; then
+-        ssh $SSHOPTS "$buildHost" env PATH="$remoteNix":'$PATH' "${maybeSudo[@]}" "$@"
+     else
+-        ssh $SSHOPTS "$buildHost" "${maybeSudo[@]}" "$@"
++        ssh $SSHOPTS "$buildHost" \
++            ${remoteSudo:+-t sudo --} \
++            ${remoteNix:+env PATH="$remoteNix":'$PATH'} \
++            "$@"
+     fi
+ }
+ 
+ targetHostCmd() {
+     if [ -z "$targetHost" ]; then
+-        "${maybeSudo[@]}" "$@"
++        # FIXME: As the documentation, there should be no sudo. But kept for compatibility.
++        ${remoteSudo:+sudo --} "$@"
++    else
++        ssh $SSHOPTS "$targetHost" ${remoteSudo:+-t sudo --} "$@"
++    fi
++}
++
++targetHostCmdActivate() {
++    if [ -n "$remoteSudoActivate" ]; then
++        remoteSudo=1 targetHostCmd "$@"
+     else
+-        ssh $SSHOPTS "$targetHost" "${maybeSudo[@]}" "$@"
++        targetHostCmd "$@"
+     fi
+ }
+ 
+@@ -424,7 +440,7 @@ if [ -z "$rollback" ]; then
+             pathToConfig="$(readlink -f $outLink)"
+         fi
+         copyToTarget "$pathToConfig"
+-        targetHostCmd nix-env -p "$profile" --set "$pathToConfig"
++        targetHostCmdActivate nix-env -p "$profile" --set "$pathToConfig"
+     elif [ "$action" = test -o "$action" = build -o "$action" = dry-build -o "$action" = dry-activate ]; then
+         if [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}")"
+@@ -457,7 +473,7 @@ if [ -z "$rollback" ]; then
+     fi
+ else # [ -n "$rollback" ]
+     if [ "$action" = switch -o "$action" = boot ]; then
+-        targetHostCmd nix-env --rollback -p "$profile"
++        targetHostCmdActivate nix-env --rollback -p "$profile"
+         pathToConfig="$profile"
+     elif [ "$action" = test -o "$action" = build ]; then
+         systemNumber=$(
+@@ -477,7 +493,7 @@ fi
+ # If we're not just building, then make the new configuration the boot
+ # default and/or activate it now.
+ if [ "$action" = switch -o "$action" = boot -o "$action" = test -o "$action" = dry-activate ]; then
+-    if ! targetHostCmd $pathToConfig/bin/switch-to-configuration "$action"; then
++    if ! targetHostCmdActivate $pathToConfig/bin/switch-to-configuration "$action"; then
+         echo "warning: error(s) occurred while switching to the new configuration" >&2
+         exit 1
+     fi
