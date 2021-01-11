@@ -1,31 +1,52 @@
-From: "Kha" <Kha@users.noreply.github.com>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: New reproducibility NIX_CFLAGS_COMPILE breaks ccache caching
-Date: Mon, 11 Jan 2021 17:13:36 +0000
-Message-ID: <109033@nixpkgs.nixlore.dev>
+Subject: networking.networkmanager.enable fails with "Detected unsafe path transition"
+Date: Mon, 11 Jan 2021 17:14:39 +0000
+Message-ID: <109034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109033
-X-GitHub-Login: Kha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109034
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-After https://github.com/NixOS/nixpkgs/pull/102251, a new `-frandom-seed` C compiler flag is inserted with a value that changes whenever the derivation hash has changed. This will change the ccache cmdline hash, completely defeating any use of `ccacheWrapper` etc.
+nixos-rebuild fails when `services.xserver.desktopManager.gnome3.enable` is set to `true`.
 
-**Additional context**
-*Arguably*, ccache should probably ignore `frandom-seed` since caching modulo that value is no worse than caching a cmdline that did not contain the flag in the first place, which effectively sets it to a random value. But it would be great to be able to at least opt out of the new behavior until this is "fixed" upstream (if accepted at all).
+**To Reproduce**
+Steps to reproduce the behavior:
+
+```
+  services.xserver.desktopManager.gnome3.enable = true;
+```
+Output from `sudo nixos-rebuild switch`
+```
+...
+Detected unsafe path transition /etc → /etc/NetworkManager during canonicalization of /etc/NetworkManager.
+reloading the following units: dbus.service, firewall.service
+restarting the following units: polkit.service
+starting the following units: accounts-daemon.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket
+the following new units were started: NetworkManager-dispatcher.service, NetworkManager-wait-online.service, NetworkManager.service, avahi-daemon.service, avahi-daemon.socket, colord.service, cups-browsed.service, cups.service, systemd-hostnamed.service
+warning: error(s) occurred while switching to the new configuration
+```
+
 
 **Notify maintainers**
-@andir 
+Not sure where "services.xserver.desktopManager.gnome3" is defined...
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: programs.ccache
+**Metadata**
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.87, NixOS, 20.09.2538.0cfd08f4881 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.2538.0cfd08f4881, nixos-2003-20.03.3324.929768261a3, nixos2003-20.03, nixos2009-20.09.2538.0cfd08f4881, unstable-21.03pre262186.e49e3a756b3"`
+ - channels(chris): `"nixos-20.09.2538.0cfd08f4881, nixos-2003-20.03.3324.929768261a3, nixos-latest-2003-20.03, nixos2003-20.03.3324.929768261a3, nixos2009-20.09.2538.0cfd08f4881, unstable2-21.03pre262186.e49e3a756b3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109033
+GitHub: https://github.com/NixOS/nixpkgs/issues/109034
