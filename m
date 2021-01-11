@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bashup-events: init at it's-complicated
-Date: Mon, 11 Jan 2021 22:19:33 +0000
-Message-ID: <107182.rc555376685@nixpkgs.nixlore.dev>
-In-Reply-To: <107182.patch.28f68fd831ed@nixpkgs.nixlore.dev>
-References: <107182@nixpkgs.nixlore.dev> <107182.patch.28f68fd831ed@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 22:47:56 +0000
+Message-ID: <107182.rc555389293@nixpkgs.nixlore.dev>
+In-Reply-To: <107182.rc555376685@nixpkgs.nixlore.dev>
+References: <107182@nixpkgs.nixlore.dev> <107182.rc555376685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107182#discussion_r555376685
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107182#discussion_r555389293
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # should be unstable-YYYY-MM-DD
 > +  inherit version;
 
-versions should start with a number always. Typically ISO date + git short rev. Otherwise it's not idempotent with `builtins.parseDrvName`.
-```
-nix-repl> builtins.parseDrvName "bashup-events-unstable-2020-0
-1-01"epl> builtins.parseDrvName "bashup-events-unstable-2020-01- 
-{ name = "bashup-events-unstable"; version = "2020-01-01"; }
-```
+moved to pname in https://github.com/NixOS/nixpkgs/pull/107182/commits/168b130e2bd394a915eb3e200d98d2501bffa88b
