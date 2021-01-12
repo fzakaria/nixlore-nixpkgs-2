@@ -1,36 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: remove unused override
-Date: Tue, 12 Jan 2021 14:29:50 +0000
-Message-ID: <109117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: remove unused override
+Date: Tue, 12 Jan 2021 14:29:51 +0000
+Message-ID: <109117.patch.27a490d4178a@nixpkgs.nixlore.dev>
+In-Reply-To: <109117@nixpkgs.nixlore.dev>
+References: <109117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109117/commits/27a490d4178af4da4cdd99a6a6b50e9360fe703e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This isn't used:
 
     $ git grep -w python pkgs/applications/networking/browsers/firefox
     $
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109117
-base-commit: 044a92623c502872803052382b90d0b727334233
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05dbcd838726..13af294c746b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21890,7 +21890,6 @@ in
+     callPackage = pkgs.newScope {
+       inherit (rustPackages) cargo rustc;
+       libpng = libpng_apng;
+-      python = python2;
+       gnused = gnused_422;
+       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
+                                             Kerberos AVFoundation MediaToolbox
