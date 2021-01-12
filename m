@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 98: terraform-0.12.30: 1 advisory [9.8]
-Date: Tue, 12 Jan 2021 20:59:26 +0000
-Message-ID: <109222@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 98: terraform-0.13.6: 1 advisory [9.8]
+Date: Tue, 12 Jan 2021 20:59:27 +0000
+Message-ID: <109223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109223
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Cc @timstott
 Cc @zimbatm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109222
+GitHub: https://github.com/NixOS/nixpkgs/issues/109223
