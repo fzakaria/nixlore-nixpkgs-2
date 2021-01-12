@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeroad: fix build
-Date: Tue, 12 Jan 2021 20:57:55 +0000
-Message-ID: <109177.c758979590@nixpkgs.nixlore.dev>
-In-Reply-To: <109177@nixpkgs.nixlore.dev>
-References: <109177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensons.github.github-vscode-theme: init at 1.1.5
+Date: Tue, 12 Jan 2021 20:58:54 +0000
+Message-ID: <109209.c758981044@nixpkgs.nixlore.dev>
+In-Reply-To: <109209@nixpkgs.nixlore.dev>
+References: <109209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109177#issuecomment-758979590
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109209#issuecomment-758981044
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also still looking into an issue on the Ryzen platform, that upstream fixed just yesterday.
+Result of `nixpkgs-review pr 109209` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://code.wildfiregames.com/D3165
+  1 package built:
+
+- vscode-extensions.github.github-vscode-theme
