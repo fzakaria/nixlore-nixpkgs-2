@@ -1,25 +1,25 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] python3Packages.azure-mgmt-policyinsights: 0.6.0 -> 1.0.0
-Date: Tue, 12 Jan 2021 00:48:11 +0000
-Message-ID: <109062.patch.58b5930bc811@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] python3Packages.azure-mgmt-rdbms: 2.2.0 -> 8.0.0
+Date: Tue, 12 Jan 2021 00:48:12 +0000
+Message-ID: <109062.patch.2e71005403fb@nixpkgs.nixlore.dev>
 In-Reply-To: <109062@nixpkgs.nixlore.dev>
 References: <109062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/58b5930bc8115aa95247552f787063b7de429596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/2e71005403fbd0c2f39151b6f0cd44a2dc3c1702
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-policyinsights/default.nix | 9 ++++++---
+ .../python-modules/azure-mgmt-rdbms/default.nix          | 9 ++++++---
  1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-policyinsights/default.nix b/pkgs/development/python-modules/azure-mgmt-policyinsights/default.nix
-index 6522b3c8c435..30fce3885453 100644
---- a/pkgs/development/python-modules/azure-mgmt-policyinsights/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-policyinsights/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix b/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix
+index 0e96647f4925..c7cb274d68b6 100644
+--- a/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix
 @@ -4,30 +4,33 @@
  , msrest
  , msrestazure
@@ -30,15 +30,15 @@ index 6522b3c8c435..30fce3885453 100644
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-policyinsights";
--  version = "0.6.0";
-+  version = "1.0.0";
+   pname = "azure-mgmt-rdbms";
+-  version = "2.2.0";
++  version = "8.0.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "2c64533f6eab08dc16450fc5d7c7651557fc0edc8ef1278dda336333d648a7c4";
-+    sha256 = "75103fb4541aeae30bb687dee1fedd9ca65530e6b97b2d9ea87f74816905202a";
+-    sha256 = "1iz1pf28ajrzbq8nab1jbjbgfbv0g6ni036xayy6xylvga4l8czr";
++    sha256 = "8b018543048fc4fddb4155d9f22246ad0c4be2fb582a29dbb21ec4022724a119";
    };
  
    propagatedBuildInputs = [
@@ -53,7 +53,7 @@ index 6522b3c8c435..30fce3885453 100644
  
    # has no tests
    doCheck = false;
-+  pythonImportsCheck = [ "azure.mgmt.policyinsights" ];
++  pythonImportsCheck = [ "azure.mgmt.rdbms" ];
  
    meta = with lib; {
-     description = "This is the Microsoft Azure Policy Insights Client Library";
+     description = "This is the Microsoft Azure RDBMS Management Client Library";
