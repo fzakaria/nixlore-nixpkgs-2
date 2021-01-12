@@ -1,24 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylutron: init at 0.2.6
-Date: Tue, 12 Jan 2021 23:19:06 +0000
-Message-ID: <109232.c759098686@nixpkgs.nixlore.dev>
-In-Reply-To: <109232@nixpkgs.nixlore.dev>
-References: <109232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gerrit: 3.2.3 -> 3.3.1
+Date: Tue, 12 Jan 2021 23:20:15 +0000
+Message-ID: <109238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109232#issuecomment-759098686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109238
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Fixes https://github.com/NixOS/nixpkgs/issues/109167
+Addresses CVE-2020-8919
+Addresses CVE-2020-8920
 
-Result of `nixpkgs-review pr 109232` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-3 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.pylutron
-- python38Packages.pylutron
-- python39Packages.pylutron
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109238
+base-commit: e35938ab71ad19a82da135928f1e1d08ace79f65
