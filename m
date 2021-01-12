@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babelfish: init at 0.1.3
-Date: Tue, 12 Jan 2021 00:40:42 +0000
-Message-ID: <108946.c758316073@nixpkgs.nixlore.dev>
-In-Reply-To: <108946@nixpkgs.nixlore.dev>
-References: <108946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-batch: init at 0.3.0
+Date: Tue, 12 Jan 2021 00:43:07 +0000
+Message-ID: <108951.c758316889@nixpkgs.nixlore.dev>
+In-Reply-To: <108951@nixpkgs.nixlore.dev>
+References: <108951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108946#issuecomment-758316073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108951#issuecomment-758316889
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,8 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 108946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 108951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
 1 package built:
 
-- babelfish
+- sub-batch
