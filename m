@@ -1,38 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.rpyc: 4.1.3 -> 5.0.1
-Date: Tue, 12 Jan 2021 18:50:56 +0000
-Message-ID: <109139.patch.d7e7eb3fb63b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.rpyc: update check part
+Date: Tue, 12 Jan 2021 18:50:57 +0000
+Message-ID: <109139.patch.253e48bb86da@nixpkgs.nixlore.dev>
 In-Reply-To: <109139@nixpkgs.nixlore.dev>
 References: <109139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109139/commits/d7e7eb3fb63b27f11d879a6cdfeec1a088ddf56a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109139/commits/253e48bb86da99e9406d0338bf596626b81177d8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rpyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rpyc/default.nix           | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/rpyc/default.nix b/pkgs/development/python-modules/rpyc/default.nix
-index acd52c22d1b4..2a80a7457cad 100644
+index 2a80a7457cad..a18b298acca7 100644
 --- a/pkgs/development/python-modules/rpyc/default.nix
 +++ b/pkgs/development/python-modules/rpyc/default.nix
-@@ -7,13 +7,13 @@
+@@ -1,8 +1,9 @@
+-{ lib, stdenv
++{ lib
+ , buildPythonPackage
+ , fetchFromGitHub
+ , nose
+ , plumbum
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "rpyc";
--  version = "4.1.3";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "tomerfiliba";
-     repo = pname;
-     rev = version;
--    sha256 = "145mi8p37x9cbfm5117g4ng7b5rmghjjwgm319qqhwgzvqg3y4j9";
-+    sha256 = "1g75k4valfjgab00xri4pf8c8bb2zxkhgkpyy44fjk7s5j66daa1";
-   };
+@@ -18,17 +19,21 @@ buildPythonPackage rec {
  
    propagatedBuildInputs = [ plumbum ];
+ 
+-  checkInputs = [ nose ];
+-  checkPhase = ''
+-    cd tests
+-    # some tests have added complexities and some tests attempt network use
+-    nosetests -I test_deploy -I test_gevent_server -I test_ssh -I test_registry
+-  '';
++  checkInputs = [ pytestCheckHook ];
++
++  # Disable tests that requires network access
++  disabledTests = [
++    "test_api"
++    "test_pruning"
++    "test_rpyc"
++  ];
++  pythonImportsCheck = [ "rpyc" ];
+ 
+   meta = with lib; {
+     description = "Remote Python Call (RPyC), a transparent and symmetric RPC library";
+     homepage = "https://rpyc.readthedocs.org";
+     license = licenses.mit;
+   };
+-
+ }
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
+\ No newline at end of file
