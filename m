@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spamassassin: 3.4.3 -> 3.4.4
-Date: Tue, 12 Jan 2021 07:56:07 +0000
-Message-ID: <108559.c758477363@nixpkgs.nixlore.dev>
-In-Reply-To: <108559@nixpkgs.nixlore.dev>
-References: <108559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrs: init at 0.8.6
+Date: Tue, 12 Jan 2021 09:05:16 +0000
+Message-ID: <108945.rc555611762@nixpkgs.nixlore.dev>
+In-Reply-To: <108945.rc554783730@nixpkgs.nixlore.dev>
+References: <108945@nixpkgs.nixlore.dev> <108945.rc554783730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108559#issuecomment-758477363
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108945#discussion_r555611762
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport in 4296e678393dff94854c66bec3f7968dc128ec81.
+> diff --git a/pkgs/applications/blockchains/electrs.nix b/pkgs/applications/blockchains/electrs.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  cargoSha256 = "11xwjcfc3kqjyp94qzmyb26xwynf4f1q3ac3rp7l7qq1njly07gr";
+> +
+> +  meta = with lib; {
+> +    description = "An efficient re-implementation of Electrum Server in Rust";
+> +    homepage = "https://github.com/romanz/electrs";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ prusnak ];
+
+Reverted in 488c4cf2e50fad49efd9602196e9fa34fac895c1
