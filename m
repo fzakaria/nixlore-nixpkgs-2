@@ -1,13 +1,13 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dune: let dune 1 install itself
-Date: Tue, 12 Jan 2021 21:08:14 +0000
-Message-ID: <109143.rc556095701@nixpkgs.nixlore.dev>
-In-Reply-To: <109143.patch.d71174367a86@nixpkgs.nixlore.dev>
-References: <109143@nixpkgs.nixlore.dev> <109143.patch.d71174367a86@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jan 2021 21:15:51 +0000
+Message-ID: <109143.rc556099720@nixpkgs.nixlore.dev>
+In-Reply-To: <109143.rc556095701@nixpkgs.nixlore.dev>
+References: <109143@nixpkgs.nixlore.dev> <109143.rc556095701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109143#discussion_r556095701
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109143#discussion_r556099720
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = stdenv.lib.licenses.mit;
 > +    maintainers = [ maintainers.vbgl maintainers.marsam ];
 
-You could do:
-```
-maintainers = with maintainers; [ vbgl marsam ];
-```
+Can't be bothered tbh.
