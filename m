@@ -1,50 +1,53 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/28] python3Packages.azure-mgmt-advisor: 4.0.0 -> 9.0.0
-Date: Tue, 12 Jan 2021 00:47:54 +0000
-Message-ID: <109062.patch.97e27816900f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/28] python3Packages.azure-mgmt-apimanagement: 0.2.0 -> 1.0.0
+Date: Tue, 12 Jan 2021 00:47:55 +0000
+Message-ID: <109062.patch.15faa2cfae41@nixpkgs.nixlore.dev>
 In-Reply-To: <109062@nixpkgs.nixlore.dev>
 References: <109062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/97e27816900fc5c1143997d2939374d06ef45380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/15faa2cfae41cd089f4594715b10d82d5358a1df
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-advisor/default.nix           | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../azure-mgmt-apimanagement/default.nix             | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-advisor/default.nix b/pkgs/development/python-modules/azure-mgmt-advisor/default.nix
-index a04f28f2a513..81afa6ff7ed0 100644
---- a/pkgs/development/python-modules/azure-mgmt-advisor/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-advisor/default.nix
-@@ -5,23 +5,25 @@
- , msrestazure
+diff --git a/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix b/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
+index 759467aa9024..4432595a12e7 100644
+--- a/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
+@@ -1,21 +1,27 @@
+ { lib, buildPythonPackage, fetchPypi, isPy27
  , azure-common
- , isPy3k
 +, azure-mgmt-core
- , azure-mgmt-nspkg
+ , msrest
+ , msrestazure
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-advisor";
--  version = "4.0.0";
-+  version = "9.0.0";
+-  version = "0.2.0";
++  version = "1.0.0";
+   pname = "azure-mgmt-apimanagement";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "790f01c0b32583706b8b8c59667c0f5a51cd70444eee76474e23a598911e1d72";
++    sha256 = "3ad7e2c3d20dd0141f9e2c0ae923121f7cbe7333bb314850e6f8b606636e3589";
      extension = "zip";
--    sha256 = "1ecea7a9dc48c099c06aab68aace7fdbded91a5522932882b1707c29fa055054";
-+    sha256 = "fc408b37315fe84781b519124f8cb1b8ac10b2f4241e439d0d3e25fd6ca18d7b";
    };
  
-   propagatedBuildInputs = [
-     msrest
-     msrestazure
-     azure-common
+-  propagatedBuildInputs = [ azure-common msrest msrestazure ];
++  propagatedBuildInputs = [
++    azure-common
 +    azure-mgmt-core
-   ] ++ lib.optionals (!isPy3k) [
-     azure-mgmt-nspkg
-   ];
++    msrest
++    msrestazure
++  ];
+ 
+   # no tests included
+   doCheck = false;
