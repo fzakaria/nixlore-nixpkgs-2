@@ -1,15 +1,15 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
-Date: Tue, 12 Jan 2021 14:19:19 +0000
-Message-ID: <109065.c758684731@nixpkgs.nixlore.dev>
-In-Reply-To: <109065@nixpkgs.nixlore.dev>
-References: <109065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] glibc: patch CVE-2019-25013
+Date: Tue, 12 Jan 2021 14:21:51 +0000
+Message-ID: <109089.c758686782@nixpkgs.nixlore.dev>
+In-Reply-To: <109089@nixpkgs.nixlore.dev>
+References: <109089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#issuecomment-758684731
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109089#issuecomment-758686782
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized that the attribute name is wrong (autocpu-freq instead of auto-cpufreq). I'm just going to have to include that in this PR.
+oh yea, that's fair :)
