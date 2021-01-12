@@ -1,32 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] python3Packages.paramiko: 2.7.1 -> 2.7.2, python3Packages.sshtunnel: 0.3.1 -> 0.4.0
-Date: Tue, 12 Jan 2021 01:57:36 +0000
-Message-ID: <109068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.paramiko: 2.7.1 -> 2.7.2
+Date: Tue, 12 Jan 2021 01:57:37 +0000
+Message-ID: <109068.patch.22cc82691975@nixpkgs.nixlore.dev>
+In-Reply-To: <109068@nixpkgs.nixlore.dev>
+References: <109068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109068/commits/22cc82691975b25a8ac7dcbca16ca243aaa60550
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating packages I maintain
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109068
-base-commit: b0f1e58d4fb0681e5e381197f137675636b1c0ee
+ pkgs/development/python-modules/paramiko/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index 41951f1d8932..c2237f68524f 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -1,7 +1,6 @@
+ { pkgs
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , cryptography
+ , bcrypt
+ , invoke
+@@ -14,20 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "paramiko";
+-  version = "2.7.1";
++  version = "2.7.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "920492895db8013f6cc0179293147f830b8c7b21fdfc839b6bad760c27459d9f";
++    sha256 = "7f36f4ba2c0d81d219f4595e35f70d56cc94f9ac40a6acdf51d6ca210ce65035";
+   };
+ 
+-  patches = [
+-    # fix RSA key loading with cryptography 3.1, remove >2.7.1
+-    (fetchpatch {
+-      url = "https://github.com/paramiko/paramiko/commit/81064206bf3cec2ca4372257ff138481e1227b91.patch";
+-      sha256 = "01b87ffgyvd6rilp1w1kf7lk29z706ch39nwl21ifklqpjhmazww";
+-    })
+-  ];
+   checkInputs = [ invoke pytest mock pytest-relaxed ];
+   propagatedBuildInputs = [ bcrypt cryptography pynacl pyasn1 ];
+ 
