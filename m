@@ -1,24 +1,32 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: SuperSlicer
-Date: Tue, 12 Jan 2021 06:56:03 +0000
-Message-ID: <109086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google-api-python-client: add missing dependency
+Date: Tue, 12 Jan 2021 06:56:45 +0000
+Message-ID: <109087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109086
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109087
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Fork of PrusaSlicer with features rejected by upstream.
+###### Motivation for this change
+Google-api-python-client depends on the pkg_resources module from setuptools, see: https://github.com/NixOS/nixpkgs/pull/104919#issuecomment-758441324
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/supermerill/SuperSlicer
-* source URL: https://github.com/supermerill/SuperSlicer
-* license: agpl3
-* platforms: unix, linux, darwin
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109086
+GitHub: https://github.com/NixOS/nixpkgs/pull/109087
+base-commit: 5cbe85dbd8e2c648753e4b3e65d74e3a7506431c
