@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/libinput: separate settings by mouse/touchpad
-Date: Tue, 12 Jan 2021 01:50:46 +0000
-Message-ID: <108909.c758340531@nixpkgs.nixlore.dev>
-In-Reply-To: <108909@nixpkgs.nixlore.dev>
-References: <108909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chisel: init at 1.7.3
+Date: Tue, 12 Jan 2021 01:53:23 +0000
+Message-ID: <108931.rc555459982@nixpkgs.nixlore.dev>
+In-Reply-To: <108931.rc554787705@nixpkgs.nixlore.dev>
+References: <108931@nixpkgs.nixlore.dev> <108931.rc554787705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108909#issuecomment-758340531
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108931#discussion_r555459982
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @eadwu @Twey @pwetzel Since they were involved with PR #90635, and I believe this PR here also cover their use case.
+> diff --git a/pkgs/tools/networking/chisel/default.nix b/pkgs/tools/networking/chisel/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +      Chisel is a fast TCP/UDP tunnel, transported over HTTP, secured via
+> +      SSH. Single executable including both client and server. Chisel is
+> +      mainly useful for passing through firewalls, though it can also be
+> +      used to provide a secure endpoint into your network.
+> +    '';
+> +    homepage = "https://github.com/jpillora/chisel";
+> +    license = with licenses; [ mit ];
+> +    maintainers = with maintainers; [ fab ];
 
-Also CC @sylv-io @worldofpeace Since they're the authors of PR ##72774 #73785.
+If platforms is unix then it can be omitted since that's what it's set to by buildGoModule.
