@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk8: 8u261 -> 8u271
-Date: Tue, 12 Jan 2021 11:44:55 +0000
-Message-ID: <109055.c758602866@nixpkgs.nixlore.dev>
-In-Reply-To: <109055@nixpkgs.nixlore.dev>
-References: <109055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
+Date: Tue, 12 Jan 2021 11:46:03 +0000
+Message-ID: <109035.rc555711415@nixpkgs.nixlore.dev>
+In-Reply-To: <109035.rc555705306@nixpkgs.nixlore.dev>
+References: <109035@nixpkgs.nixlore.dev> <109035.rc555705306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109055#issuecomment-758602866
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r555711415
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as 0fc18629dd52ea84d9b49504b7389dc54cf4a432.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -116,6 +117,27 @@ in {
+> [...]
+> +    phpExtraExtensions = mkOption {
+> +      type = with types; mkOptionType {
+> +        name = "selectorFunction";
+> +        description = "Function that selects PHP extensions from the list of available ones";
+> +        check = isFunction;
+> +        merge = _location: selectors: all: concatLists (map (selector: selector.value all) selectors);
+> +        emptyValue = _all: [];
+> +      };
+
+Would be possible. Is there other usages of a similar concept somewhere?
