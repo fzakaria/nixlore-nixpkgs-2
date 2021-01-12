@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
-Date: Tue, 12 Jan 2021 19:51:26 +0000
-Message-ID: <109035.rc556040538@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jan 2021 20:24:54 +0000
+Message-ID: <109035.rc556063826@nixpkgs.nixlore.dev>
 In-Reply-To: <109035.rc555705306@nixpkgs.nixlore.dev>
 References: <109035@nixpkgs.nixlore.dev> <109035.rc555705306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r556040538
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r556063826
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        emptyValue = _all: [];
 > +      };
 
-Oh yes definitely, a function type is something we still need. See https://github.com/NixOS/nixpkgs/pull/44601
+Great to see that this pops up in other places as well. But that PR seems a bit stuck. Is it worth waiting for it, or should we proceed with what's here, and refactor later?
