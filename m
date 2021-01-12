@@ -1,15 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: Add myself to autoPatchelfHook
-Date: Tue, 12 Jan 2021 19:06:09 +0000
-Message-ID: <108839.merged.1610478369@nixpkgs.nixlore.dev>
-In-Reply-To: <108839@nixpkgs.nixlore.dev>
-References: <108839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Tue, 12 Jan 2021 19:57:12 +0000
+Message-ID: <108739.rc556045214@nixpkgs.nixlore.dev>
+In-Reply-To: <108739.patch.8e5f670aa2d7@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev> <108739.patch.8e5f670aa2d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108839
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r556045214
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac8122739a2497a3d1809a7ba9a688ed57b5c1f1.
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -88,51 +71,101 @@ in {
+> [...]
+> +      type = types.submodule {
+> +        freeformType = settingsFormat.type;
+> +      };
+> +
+> +      default = {};
+> +
+> +      example = {
+> +        redshift = {
+
+This doesn't render well in the manual (all on a single line), this is needed instead:
+
+```nix
+{
+  example = literalExample ''
+    {
+      redshift = {
+        temp-day = 5500;
+        # ...
+      };
+    }
+  '';
+}
+```
