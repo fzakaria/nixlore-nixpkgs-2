@@ -1,22 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
-Date: Tue, 12 Jan 2021 11:51:11 +0000
-Message-ID: <109035.rc555714139@nixpkgs.nixlore.dev>
-In-Reply-To: <109035.rc555704313@nixpkgs.nixlore.dev>
-References: <109035@nixpkgs.nixlore.dev> <109035.rc555704313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] writers: add writeRust and deduplicate binary stripping
+Date: Tue, 12 Jan 2021 11:52:02 +0000
+Message-ID: <109050.rc555714584@nixpkgs.nixlore.dev>
+In-Reply-To: <109050.patch.c6ff4f7143fc@nixpkgs.nixlore.dev>
+References: <109050@nixpkgs.nixlore.dev> <109050.patch.c6ff4f7143fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r555714139
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109050#discussion_r555714584
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -511,7 +533,6 @@ in {
->          pools.nextcloud = {
->            user = "nextcloud";
->            group = "nextcloud";
-> -          phpOptions = phpOptionsStr;
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -76,6 +76,8 @@ rec {
+>        contentPath = content;
+>      }) ''
+>        ${compileScript}
+> +      ${lib.optionalString strip
+> +         "${pkgs.binutils-unwrapped}/bin/strip --strip-unneeded $out"}
 
-@Ma27 as you can see it is applied twice. I looked and confirmed duplicate config was generated.
+lib is globally in scope (with lib; on line 3) so you don't need to prefix lib here
