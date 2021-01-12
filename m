@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/release-process: remove
-Date: Tue, 12 Jan 2021 03:58:14 +0000
-Message-ID: <107140.c758381254@nixpkgs.nixlore.dev>
-In-Reply-To: <107140@nixpkgs.nixlore.dev>
-References: <107140@nixpkgs.nixlore.dev>
+Subject: Re: plasma-applet-virtual-desktop-bar
+Date: Tue, 12 Jan 2021 06:10:38 +0000
+Message-ID: <107151.c758429415@nixpkgs.nixlore.dev>
+In-Reply-To: <107151@nixpkgs.nixlore.dev>
+References: <107151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107140#issuecomment-758381254
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107151#issuecomment-758429415
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+Plasma applets are straight forward to do. Do you feel like taking a stab at it? Ping me if you get lost/stuck.
+
+Inspiration: https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix
