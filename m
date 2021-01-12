@@ -1,38 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.virtual-display: 1.3.2 -> 2.0
-Date: Tue, 12 Jan 2021 10:37:38 +0000
-Message-ID: <109098.patch.4b7f9e6be5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <109098@nixpkgs.nixlore.dev>
-References: <109098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytcc: 1.8.4 -> 2.0.1
+Date: Tue, 12 Jan 2021 10:41:12 +0000
+Message-ID: <109088.c758568624@nixpkgs.nixlore.dev>
+In-Reply-To: <109088@nixpkgs.nixlore.dev>
+References: <109088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109098/commits/4b7f9e6be5b5b551fe457be594d79052ac8bf641
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109088#issuecomment-758568624
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/virtual-display/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/virtual-display/default.nix b/pkgs/development/python-modules/virtual-display/default.nix
-index 958f8a01704c..7559ae1ccca5 100644
---- a/pkgs/development/python-modules/virtual-display/default.nix
-+++ b/pkgs/development/python-modules/virtual-display/default.nix
-@@ -2,13 +2,13 @@
+@jonringer Could you please apply these changes as well:
+```diff
+--- i/pkgs/tools/networking/ytcc/default.nix
++++ w/pkgs/tools/networking/ytcc/default.nix
+@@ -15,21 +15,21 @@ python3Packages.buildPythonApplication rec {
  
- buildPythonPackage rec {
-   pname = "PyVirtualDisplay";
--  version = "1.3.2";
-+  version = "2.0";
+   propagatedBuildInputs = with python3Packages; [ feedparser lxml sqlalchemy youtube-dl ];
  
-   propagatedBuildInputs = [ EasyProcess ];
+-  checkInputs = with python3Packages; [ nose pytest ];
++  checkInputs = with python3Packages; [ nose pytestCheckHook ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3fa85a6e490e45eab64e6be19841e0ab15ec8054c97f162079a061da6a93eba0";
-+    sha256 = "3cdacd70970a74d163a2417d8581f43a56bb1ac8d31c71a1a6a4348969062d65";
+   # Disable tests that touch network or shell out to commands
+-  checkPhase = ''
+-    pytest . -k "not get_channels \
+-                 and not play_video \
+-                 and not download_videos \
+-                 and not update_all \
+-                 and not add_channel_duplicate"
+-  '';
++  disabledTests = [
++    "get_channels"
++    "play_video"
++    "download_videos"
++    "update_all"
++    "add_channel_duplicate"
++  ];
+ 
+   meta = {
+     description = "Command Line tool to keep track of your favourite YouTube channels without signing up for a Google account";
+     homepage = "https://github.com/woefe/ytcc";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ marius851000 ];
    };
- 
-   # requires X server
+ }
+```
