@@ -1,15 +1,27 @@
-From: "opain-replika" <opain-replika@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Trinity Desktop Environment
-Date: Tue, 12 Jan 2021 20:35:32 +0000
-Message-ID: <108967.c758940342@nixpkgs.nixlore.dev>
-In-Reply-To: <108967@nixpkgs.nixlore.dev>
-References: <108967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
+Date: Tue, 12 Jan 2021 20:36:03 +0000
+Message-ID: <109035.rc556073382@nixpkgs.nixlore.dev>
+In-Reply-To: <109035.rc555705306@nixpkgs.nixlore.dev>
+References: <109035@nixpkgs.nixlore.dev> <109035.rc555705306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108967#issuecomment-758940342
-X-GitHub-Login: opain-replika
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r556073382
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This DE doesn't update frequently. The situation with it should be similar to that of Xfce. Also it is lighter than the said Xfce which was considered light, but with gtk3 implementation increased it's requirements.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -116,6 +117,27 @@ in {
+> [...]
+> +    phpExtraExtensions = mkOption {
+> +      type = with types; mkOptionType {
+> +        name = "selectorFunction";
+> +        description = "Function that selects PHP extensions from the list of available ones";
+> +        check = isFunction;
+> +        merge = _location: selectors: all: concatLists (map (selector: selector.value all) selectors);
+> +        emptyValue = _all: [];
+> +      };
+
+Hmm, how about changing this to just `listOf str`? E.g. `phpExtraExtensions = [ "bz2" ]`.
