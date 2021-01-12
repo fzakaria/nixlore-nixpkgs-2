@@ -1,29 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] par: fix static build
-Date: Tue, 12 Jan 2021 14:17:32 +0000
-Message-ID: <107961.rc555801482@nixpkgs.nixlore.dev>
-In-Reply-To: <107961.patch.11033cbb6b88@nixpkgs.nixlore.dev>
-References: <107961@nixpkgs.nixlore.dev> <107961.patch.11033cbb6b88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3proxy: 0.8.13 -> 0.9.3
+Date: Tue, 12 Jan 2021 14:26:22 +0000
+Message-ID: <107841.r566322004@nixpkgs.nixlore.dev>
+In-Reply-To: <107841@nixpkgs.nixlore.dev>
+References: <107841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107961#discussion_r555801482
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107841#pullrequestreview-566322004
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
-> @@ -18,7 +18,12 @@ stdenv.mkDerivation {
->      })
->    ];
->  
-> -  buildPhase = ''make -f protoMakefile'';
-> +  makefile = "protoMakefile";
-> +  preBuild = ''
-> +    makeFlagsArray=( CC="${stdenv.cc.targetPrefix}cc -c" \
+Approved.
 
-This allows to still add stuff to makeFlagsArray in an override:
-
-```suggestion
-    makeFlagsArray+=( CC="${stdenv.cc.targetPrefix}cc -c" \
-```
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
