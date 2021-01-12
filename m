@@ -1,15 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [20.09] Switch latest kernel to 5.10
-Date: Tue, 12 Jan 2021 10:39:53 +0000
-Message-ID: <108609.c758567866@nixpkgs.nixlore.dev>
-In-Reply-To: <108609@nixpkgs.nixlore.dev>
-References: <108609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babelfish: init at 0.1.3
+Date: Tue, 12 Jan 2021 11:22:23 +0000
+Message-ID: <108946.rc555698905@nixpkgs.nixlore.dev>
+In-Reply-To: <108946.rc555217941@nixpkgs.nixlore.dev>
+References: <108946@nixpkgs.nixlore.dev> <108946.rc555217941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108609#issuecomment-758567866
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108946#discussion_r555698905
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported 2.0.1 bump as well: c0216833f23c756615995e6d3b1af40bfae05904 (thanks @cole-h and @Atemu )
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4666,6 +4666,12 @@
+>      githubId = 494012;
+>      name = "Kevin Cox";
+>    };
+> +  kevingriffin = {
+
+I've made this change.
