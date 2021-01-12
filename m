@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] python3Packages.paramiko: 2.7.1 -> 2.7.2, python3Packages.sshtunnel: 0.3.1 -> 0.4.0
-Date: Tue, 12 Jan 2021 08:18:51 +0000
-Message-ID: <109068.r566026340@nixpkgs.nixlore.dev>
-In-Reply-To: <109068@nixpkgs.nixlore.dev>
-References: <109068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] openjpeg 2.3.1 -> 2.4.0
+Date: Tue, 12 Jan 2021 08:20:02 +0000
+Message-ID: <109085.rc555585408@nixpkgs.nixlore.dev>
+In-Reply-To: <109085.patch.2ae40dd9e8c8@nixpkgs.nixlore.dev>
+References: <109085@nixpkgs.nixlore.dev> <109085.patch.2ae40dd9e8c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109068#pullrequestreview-566026340
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109085#discussion_r555585408
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openjpeg/2.x.nix b/pkgs/development/libraries/openjpeg/2.x.nix
+> @@ -14,8 +14,12 @@ callPackage ./generic.nix (args // rec {
+>    patches = [
+>      ./fix-cmake-config-includedir.patch
+>      (fetchpatch {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+do you mind adding some comments about what these patches to do.
