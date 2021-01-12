@@ -1,34 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.rpyc: 4.1.3 -> 5.0.1
-Date: Tue, 12 Jan 2021 18:50:55 +0000
-Message-ID: <109139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.rpyc: 4.1.3 -> 5.0.1
+Date: Tue, 12 Jan 2021 18:50:56 +0000
+Message-ID: <109139.patch.d7e7eb3fb63b@nixpkgs.nixlore.dev>
+In-Reply-To: <109139@nixpkgs.nixlore.dev>
+References: <109139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109139/commits/d7e7eb3fb63b27f11d879a6cdfeec1a088ddf56a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 5.0.1.
-
-Change log: https://github.com/tomerfiliba-org/rpyc/blob/master/CHANGELOG.rst#501
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109139
-base-commit: e350b35cceb44bb17a44ac3f5a9d5704329214f6
+ pkgs/development/python-modules/rpyc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rpyc/default.nix b/pkgs/development/python-modules/rpyc/default.nix
+index acd52c22d1b4..2a80a7457cad 100644
+--- a/pkgs/development/python-modules/rpyc/default.nix
++++ b/pkgs/development/python-modules/rpyc/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "rpyc";
+-  version = "4.1.3";
++  version = "5.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tomerfiliba";
+     repo = pname;
+     rev = version;
+-    sha256 = "145mi8p37x9cbfm5117g4ng7b5rmghjjwgm319qqhwgzvqg3y4j9";
++    sha256 = "1g75k4valfjgab00xri4pf8c8bb2zxkhgkpyy44fjk7s5j66daa1";
+   };
+ 
+   propagatedBuildInputs = [ plumbum ];
