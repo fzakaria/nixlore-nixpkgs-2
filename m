@@ -1,53 +1,59 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/28] python3Packages.azure-mgmt-security: 0.6.0 -> 1.0.0
-Date: Tue, 12 Jan 2021 00:48:16 +0000
-Message-ID: <109062.patch.b2684fcd8c55@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/28] python3Packages.azure-mgmt-subscription: 0.7.0 -> 1.0.0
+Date: Tue, 12 Jan 2021 00:48:17 +0000
+Message-ID: <109062.patch.22507d45b355@nixpkgs.nixlore.dev>
 In-Reply-To: <109062@nixpkgs.nixlore.dev>
 References: <109062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/b2684fcd8c555204126f2a491582ddfaea89792b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/22507d45b355aa5ad0058bb0780119c6cb543f50
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-security/default.nix   | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/azure-mgmt-subscription/default.nix   | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-security/default.nix b/pkgs/development/python-modules/azure-mgmt-security/default.nix
-index 9de17636b234..a947e84f9aef 100644
---- a/pkgs/development/python-modules/azure-mgmt-security/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-security/default.nix
-@@ -1,21 +1,27 @@
- { lib, buildPythonPackage, fetchPypi, isPy27
- , azure-common
-+, azure-mgmt-core
+diff --git a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
+index d0a5845d9055..d4238cc8204f 100644
+--- a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
+@@ -4,30 +4,33 @@
  , msrest
  , msrestazure
+ , azure-common
++, azure-mgmt-core
+ , azure-mgmt-nspkg
+ , isPy3k
  }:
  
  buildPythonPackage rec {
--  version = "0.6.0";
+   pname = "azure-mgmt-subscription";
+-  version = "0.7.0";
 +  version = "1.0.0";
-   pname = "azure-mgmt-security";
-   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9f37d0151d730801222af111f0830905634795dbfd59ad1b89c35197421e74d3";
-+    sha256 = "ae1cff598dfe80e93406e524c55c3f2cbffced9f9b7a5577e3375008a4c3bcad";
      extension = "zip";
+-    sha256 = "37f570b8872ae65dce312da116588ab8407a5c8a10d959597e61d19b21799f77";
++    sha256 = "22f606f298419f466a8149811fc762686c93da00a7dc15d3b7cdbf22b96cf5db";
    };
  
--  propagatedBuildInputs = [ azure-common msrest msrestazure ];
-+  propagatedBuildInputs = [
+   propagatedBuildInputs = [
 +    azure-common
 +    azure-mgmt-core
-+    msrest
-+    msrestazure
-+  ];
+     msrest
+     msrestazure
+-    azure-common
+   ] ++ lib.optionals (!isPy3k) [
+     azure-mgmt-nspkg
+   ];
  
-   # no tests included
+   # has no tests
    doCheck = false;
++  pythonImportsCheck = [ "azure.mgmt.subscription" ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Subscription Management Client Library";
