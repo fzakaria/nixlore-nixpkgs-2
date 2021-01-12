@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure-agent: fix deprecation warning
-Date: Tue, 12 Jan 2021 12:11:41 +0000
-Message-ID: <109099.c758616008@nixpkgs.nixlore.dev>
-In-Reply-To: <109099@nixpkgs.nixlore.dev>
-References: <109099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 4.23.0 -> 5.9.0
+Date: Tue, 12 Jan 2021 12:12:24 +0000
+Message-ID: <109090.rc555725478@nixpkgs.nixlore.dev>
+In-Reply-To: <109090.rc555718048@nixpkgs.nixlore.dev>
+References: <109090@nixpkgs.nixlore.dev> <109090.rc555718048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109099#issuecomment-758616008
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109090#discussion_r555725478
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's there any ability to log to `journald` instead? That is the preferred way with NixOS.
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -57,7 +57,7 @@ mkDerivation rec {
+>  
+>    nativeBuildInputs = [ pkgconfig qmake removeReferencesTo ];
+>  
+> -  CALIBRE_PY3_PORT = builtins.toString pythonPackages.isPy3k;
+> +  CALIBRE_PY3_PORT = builtins.toString python3Packages.isPy3k;
+
+Good catch, thanks a lot
