@@ -1,19 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soldat-unstable: init at unstable-2020-11-26; gamenetworkingsockets: init at 1.2.0
-Date: Tue, 12 Jan 2021 09:31:38 +0000
-Message-ID: <108436.c758528522@nixpkgs.nixlore.dev>
-In-Reply-To: <108436@nixpkgs.nixlore.dev>
-References: <108436@nixpkgs.nixlore.dev>
+Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
+Date: Tue, 12 Jan 2021 09:37:31 +0000
+Message-ID: <108228.c758531984@nixpkgs.nixlore.dev>
+In-Reply-To: <108228@nixpkgs.nixlore.dev>
+References: <108228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108436#issuecomment-758528522
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-758531984
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Automating review is nice and all, but please scroll through the backlog and tell me it’s not starting to get spammy.
+> The kernel.org bug tracker **is** used. It is just the case that there are no open bugs right now. Please file a bug there if you believe libcap has a bug. Please include an example sufficient to reproduce it.
 
-e.g. your bot (‽) added the same comment as earlier, even though @sternenseemann already said that the nit is irrelevant.
-
-We shouldn’t force stylistic nitpicks onto maintainers that know what they are doing.
+Ok. Thanks. I think this is not a bug but rather an incompatibility regarding cap_to_text output that changed.
