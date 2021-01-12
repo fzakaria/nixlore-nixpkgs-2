@@ -1,17 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] writers: add writeRust and deduplicate binary stripping
-Date: Tue, 12 Jan 2021 10:06:10 +0000
-Message-ID: <109050.c758548667@nixpkgs.nixlore.dev>
-In-Reply-To: <109050@nixpkgs.nixlore.dev>
-References: <109050@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.enable fails with "Detected unsafe path transition"
+Date: Tue, 12 Jan 2021 10:14:43 +0000
+Message-ID: <109034.c758553799@nixpkgs.nixlore.dev>
+In-Reply-To: <109034@nixpkgs.nixlore.dev>
+References: <109034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109050#issuecomment-758548667
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109034#issuecomment-758553799
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ah, can you also add a test (at least a bin one) into https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/writers/test.nix ? simple would also be cool when you figure out how to use libraries :)
+Yes this is frankly not uncommon for some nixos configurations. It means that rebuild succeeded but there were some errors when starting new services because the transition from the old to the new configuration involved some complex state which is not handled correctly. From my experience it's usually not a problem but you can just reboot the computer at which point everything will start again from clean (new) state.
 
-I added a trivial test. The thing with libraries is that the rust world universally uses cargo for that, so if you need libs, you are probably better off using `buildRustPackage` proper.
+While it would be nice to see these issues resolved I don't see that being done any time soon give the complexity of moving from one arbitrary configuration to another and the fact that there seems to be more pressing issues all the time.
