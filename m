@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Trinity Desktop Environment
-Date: Tue, 12 Jan 2021 06:04:36 +0000
-Message-ID: <108967.c758426896@nixpkgs.nixlore.dev>
-In-Reply-To: <108967@nixpkgs.nixlore.dev>
-References: <108967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 2.1.0 -> 2.2.0
+Date: Tue, 12 Jan 2021 06:13:14 +0000
+Message-ID: <109045.merged.1610431994@nixpkgs.nixlore.dev>
+In-Reply-To: <109045@nixpkgs.nixlore.dev>
+References: <109045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108967#issuecomment-758426896
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109045
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering we barely have enough people to keep other DEs going, the chances of anybody doing anything substantial about this are *very* slim.
+Merged into master as bab15d6bcd1a26e4657b006ea2d13ba0f1390b7a.
