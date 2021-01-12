@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: morph-1.5.0: 1 advisory [7.5]
-Date: Tue, 12 Jan 2021 20:50:09 +0000
-Message-ID: <109194.closed.1610484609@nixpkgs.nixlore.dev>
-In-Reply-To: <109194@nixpkgs.nixlore.dev>
-References: <109194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeroad: fix build
+Date: Tue, 12 Jan 2021 20:50:42 +0000
+Message-ID: <109177.c758968121@nixpkgs.nixlore.dev>
+In-Reply-To: <109177@nixpkgs.nixlore.dev>
+References: <109177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109194
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109177#issuecomment-758968121
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+See also  #108761, although this looks more concise.
