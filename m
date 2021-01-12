@@ -1,15 +1,19 @@
-From: "hazelweakly" <hazelweakly@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] modules-closure.sh: rewrite to use modinfo + small rust program
-Date: Tue, 12 Jan 2021 17:18:47 +0000
-Message-ID: <109094.c758810573@nixpkgs.nixlore.dev>
-In-Reply-To: <109094@nixpkgs.nixlore.dev>
-References: <109094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: remove unused override
+Date: Tue, 12 Jan 2021 17:20:09 +0000
+Message-ID: <109117.r566498452@nixpkgs.nixlore.dev>
+In-Reply-To: <109117@nixpkgs.nixlore.dev>
+References: <109117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109094#issuecomment-758810573
-X-GitHub-Login: hazelweakly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109117#pullrequestreview-566498452
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of idle curiosity, is there a reason more of the `modules_closure.sh` logic wasn't lifted into rust?
+Approved.
+
+There's a bunch of stuff like this in the firefox derivation(s). I've been meaning to clean it up and switching to compiling with clang, but haven't gotten around to finishing that work.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
