@@ -1,31 +1,40 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Break various dependency cycles
-Date: Tue, 12 Jan 2021 09:12:40 +0000
-Message-ID: <109093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Break the following dependency cycles
+Date: Tue, 12 Jan 2021 09:12:41 +0000
+Message-ID: <109093.patch.3fa0bf026bf7@nixpkgs.nixlore.dev>
+In-Reply-To: <109093@nixpkgs.nixlore.dev>
+References: <109093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109093/commits/3fa0bf026bf7f8cbe77784ebc72480ca04be4820
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+               (testdep)
+1. tasty-hedgehog <-> tasty-expected-failure
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+              (testdep)
+2. lifted-async ---> tasty-hedgehog -> hedgehog -> lifted-async
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109093
-base-commit: 3aae69103b5d6d1870f11dc0b2aa944750235a62
+ pkgs/development/haskell-modules/configuration-nix.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index fff6e34e0d09..23b9a2735f67 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -547,6 +547,12 @@ self: super: builtins.intersectAttrs super {
+   # Break infinite recursion cycle between devtools and mprelude.
+   devtools = super.devtools.override { mprelude = dontCheck super.mprelude; };
+ 
++  # Break dependency cycle between tasty-hedgehog and tasty-expected-failure
++  tasty-hedgehog = dontCheck super.tasty-hedgehog;
++
++  # Break dependency cycle between hedgehog, tasty-hedgehog and lifted-async
++  lifted-async = dontCheck super.lifted-async;
++
+   # loc and loc-test depend on each other for testing. Break that infinite cycle:
+   loc-test = super.loc-test.override { loc = dontCheck self.loc; };
+ 
