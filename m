@@ -1,16 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searx: 0.17.0 -> 0.18.0
-Date: Tue, 12 Jan 2021 18:28:03 +0000
-Message-ID: <109114.c758851130@nixpkgs.nixlore.dev>
-In-Reply-To: <109114@nixpkgs.nixlore.dev>
-References: <109114@nixpkgs.nixlore.dev>
+Subject: Support building and installing docs in `buildDunePackage`
+Date: Tue, 12 Jan 2021 18:28:32 +0000
+Message-ID: <109136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109114#issuecomment-758851130
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109136
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update broke the uWSGI support in the NixOS module.
-I see a `ValueError: Empty module name`, but nothing else. I'm currently bisecting.
+Should probably be controlled by a `buildDoc` switch or similar since not a lot of packages seem to support it.
+
+* [ ] Add additional `doc` or `devdoc` output to `buildDunePackage` derivations
+* [ ] Enable doc building
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109136
