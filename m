@@ -1,43 +1,30 @@
 From: "Michael Fellinger" <michael.fellinger@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] crystal: fix darwin builds
-Date: Tue, 12 Jan 2021 18:37:26 +0000
-Message-ID: <109137.patch.8cecacfaba2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fix shebangs
+Date: Tue, 12 Jan 2021 18:37:27 +0000
+Message-ID: <109137.patch.ed7f8f2e5505@nixpkgs.nixlore.dev>
 In-Reply-To: <109137@nixpkgs.nixlore.dev>
 References: <109137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109137/commits/8cecacfaba2a00b448576584383f40ef9aa62848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109137/commits/ed7f8f2e5505f5a50181d4b3c1a438125fa1025e
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/crystal/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/crystal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index fa8198fabad9..0ace14f0dfdc 100644
+index 0ace14f0dfdc..141292a29ce2 100644
 --- a/pkgs/development/compilers/crystal/default.nix
 +++ b/pkgs/development/compilers/crystal/default.nix
-@@ -151,6 +151,11 @@ let
-         # crystal used to build this one.
-         CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
+@@ -57,6 +57,7 @@ let
+     buildCommand = ''
+       mkdir -p $out
+       tar --strip-components=1 -C $out -xf ${src}
++      patchShebangs $out
+     '';
+   };
  
-+        postBuild = ''
-+          install -dm755 $lib/crystal
-+          cp -r src/* $lib/crystal/
-+        '';
-+
-         # We *have* to add `which` to the PATH or crystal is unable to build
-         # stuff later if which is not available.
-         installPhase = ''
-@@ -163,8 +168,6 @@ let
-             --suffix CRYSTAL_LIBRARY_PATH : ${
-               lib.makeLibraryPath (commonBuildInputs extraBuildInputs)
-             }
--          install -dm755 $lib/crystal
--          cp -r src/* $lib/crystal/
- 
-           install -dm755 $out/share/doc/crystal/api
-           cp -r docs/* $out/share/doc/crystal/api/
