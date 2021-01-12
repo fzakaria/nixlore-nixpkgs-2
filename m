@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.qutip: init at 4.5.2
-Date: Mon, 11 Jan 2021 18:26:04 +0000
-Message-ID: <103412.c758137259@nixpkgs.nixlore.dev>
-In-Reply-To: <103412@nixpkgs.nixlore.dev>
-References: <103412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use wrapQtApp in puddletag
+Date: Tue, 12 Jan 2021 23:26:27 +0000
+Message-ID: <103093.c759101267@nixpkgs.nixlore.dev>
+In-Reply-To: <103093@nixpkgs.nixlore.dev>
+References: <103093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103412#issuecomment-758137259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093#issuecomment-759101267
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mcncm ping
+Ups, somehow merged something strange.
