@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
-Date: Tue, 12 Jan 2021 01:40:40 +0000
-Message-ID: <109065.r565875617@nixpkgs.nixlore.dev>
-In-Reply-To: <109065@nixpkgs.nixlore.dev>
-References: <109065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.unifiled: init at 1.1
+Date: Tue, 12 Jan 2021 01:41:41 +0000
+Message-ID: <109057.r565875978@nixpkgs.nixlore.dev>
+In-Reply-To: <109057@nixpkgs.nixlore.dev>
+References: <109057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#pullrequestreview-565875617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109057#pullrequestreview-565875978
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to add it to ``nixos/modules/module-list.nix``.
+Approved.
+
+LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/109057
+
+3 packages built:
+python37Packages.unifiled python38Packages.unifiled python39Packages.unifiled
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
