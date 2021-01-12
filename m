@@ -1,37 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sshtunnel: 0.3.1 -> 0.4.0
-Date: Tue, 12 Jan 2021 01:57:38 +0000
-Message-ID: <109068.patch.1c0d7bebf725@nixpkgs.nixlore.dev>
-In-Reply-To: <109068@nixpkgs.nixlore.dev>
-References: <109068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bats: 1.2.0 -> 1.2.1
+Date: Tue, 12 Jan 2021 01:58:25 +0000
+Message-ID: <109069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109068/commits/1c0d7bebf7252e43e964123fe972b13ec73dd64a
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109069
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sshtunnel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/sshtunnel/default.nix b/pkgs/development/python-modules/sshtunnel/default.nix
-index 5254b5c4dcca..90e4962d3e8f 100644
---- a/pkgs/development/python-modules/sshtunnel/default.nix
-+++ b/pkgs/development/python-modules/sshtunnel/default.nix
-@@ -5,12 +5,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.3.1";
-+  version = "0.4.0";
-   pname = "sshtunnel";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e0cac8a6a154c7a9651b42038e3f6cf35bb88c8ee4b94822b28a5b2fe7140f95";
-+    sha256 = "sha256-58sOp3Tbgb+RhE2yLecqQKro97D5u5ug9mbUdO9r+fw=";
-   };
- 
-   propagatedBuildInputs = [ paramiko ];
+Update bats for new setup/teardown_file fixtures :)
+
+See inline notes for the two patchPhase items removed.
+
+@LnL7 I am hoping you have some private projects that exercise this? It looks like resholve is the only one in nixpkgs that does.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109069
+base-commit: 95433ce96889f0efe60b30e075347958c6c0f9bd
