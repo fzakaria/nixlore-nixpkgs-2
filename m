@@ -1,54 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-sam-cli: fix build
-Date: Tue, 12 Jan 2021 01:50:40 +0000
-Message-ID: <109067.patch.224c7c541be8@nixpkgs.nixlore.dev>
-In-Reply-To: <109067@nixpkgs.nixlore.dev>
-References: <109067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] python3Packages.paramiko: 2.7.1 -> 2.7.2, python3Packages.sshtunnel: 0.3.1 -> 0.4.0
+Date: Tue, 12 Jan 2021 01:57:36 +0000
+Message-ID: <109068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109067/commits/224c7c541be8c992354fe71e6bbbfdf7880e1d8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109068
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/aws-sam-cli/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Updating packages I maintain
 
-diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 52b1a26d8143..8a48b43312eb 100644
---- a/pkgs/development/tools/aws-sam-cli/default.nix
-+++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -15,6 +15,22 @@ let
-         };
-       });
- 
-+      aws-sam-translator = super.aws-sam-translator.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.27.0";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "sha256-MlgSL0zWcbo9wUE4LdBBLBI9ufExe+2LJucin2NjRFQ=";
-+        };
-+      });
-+
-+      dateparser = super.dateparser.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.7.0";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "sha256-lAgoGDyTe87FMHUyEbcPZzwKmquDHkMnNImzEFON/4Y=";
-+        };
-+      });
-+
-       cookiecutter = super.cookiecutter.overridePythonAttrs (oldAttrs: rec {
-         version = "1.6.0";
-         src = oldAttrs.src.override {
-@@ -68,7 +84,7 @@ buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace requirements/base.txt \
-       --replace "boto3~=1.14.0, >=1.14.23" "boto3~=1.14" \
--      --replace "docker~=4.2.0" "docker~=4.3.1" \
-+      --replace "docker~=4.2.0" "docker~=4.3" \
-       --replace "jmespath~=0.9.5" "jmespath~=0.10.0" \
-       --replace "python-dateutil~=2.6, <2.8.1" "python-dateutil~=2.6" \
-       --replace "requests==2.23.0" "requests~=2.24" \
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109068
+base-commit: b0f1e58d4fb0681e5e381197f137675636b1c0ee
