@@ -1,27 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terrascan: init at 1.2.0
-Date: Tue, 12 Jan 2021 21:14:07 +0000
-Message-ID: <107752.rc556098786@nixpkgs.nixlore.dev>
-In-Reply-To: <107752.rc555245340@nixpkgs.nixlore.dev>
-References: <107752@nixpkgs.nixlore.dev> <107752.rc555245340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydron: unstable-2019-02-17 -> 3.0.4
+Date: Tue, 12 Jan 2021 22:35:17 +0000
+Message-ID: <107810.rc556141921@nixpkgs.nixlore.dev>
+In-Reply-To: <107810.patch.f398566d3a29@nixpkgs.nixlore.dev>
+References: <107810@nixpkgs.nixlore.dev> <107810.patch.f398566d3a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107752#discussion_r556098786
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107810#discussion_r556141921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/terrascan/default.nix b/pkgs/tools/security/terrascan/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "0yfybzwjvnan4qf5w25k22iwh5hp9v8si93p4jv9bx25rw91swws";
-> +
-> +  # tests want to download a vulnerable Terraform project
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
+> diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
+> @@ -1,22 +1,24 @@
+>  { lib, stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, ffmpeg-full, graphicsmagick
+>  , quicktemplate, go-bindata, easyjson }:
+> +{ lib, stdenv, buildGoModule, fetchFromGitHub, pkg-config, ffmpeg, graphicsmagick }:
 
-Updated
+```suggestion
+{ lib, stdenv, buildGoModule, fetchFromGitHub, pkg-config, ffmpeg }:
+```
+
+graphicsmagick is no longer used.
