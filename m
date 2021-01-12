@@ -1,47 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "yoctocell" <yoctocell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha-gtk-theme: 2020-12-07 -> 2021-01-12
-Date: Tue, 12 Jan 2021 17:32:22 +0000
-Message-ID: <109129.patch.cefafbb75e14@nixpkgs.nixlore.dev>
-In-Reply-To: <109129@nixpkgs.nixlore.dev>
-References: <109129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.gita: 0.10.10 -> 0.11.9
+Date: Tue, 12 Jan 2021 17:33:30 +0000
+Message-ID: <109130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109129/commits/cefafbb75e14c918387d5badbebcdddb302866cc
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109130
+X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/matcha/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest release: https://github.com/nosarthur/gita/releases/tag/0.11.9
 
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index e0d706d2b0bd..f7f139a9ea97 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matcha-gtk-theme";
--  version = "2020-12-07";
-+  version = "2021-01-12";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "0ch05nz1hipi9fz4sx1pah61jkbjw2gz3binsqayhp76jmp344a1";
-+    sha256 = "1h6y89aajygbp1rc3d5dw2vgb64a3hiajlifb4xnzhycc77vjskr";
-   };
- 
-   buildInputs = [ gdk-pixbuf librsvg ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A stylish flat Design theme for GTK based desktop environments";
-     homepage = "https://vinceliuice.github.io/theme-matcha";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.romildo ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109130
+base-commit: e350b35cceb44bb17a44ac3f5a9d5704329214f6
