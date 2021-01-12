@@ -1,17 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodejs: 10.23.0 -> 10.23.1, 12.20.0 -> 12.20.1, 14.15.3 -> 14.15.4, 15.5.0 -> 15.5.1
-Date: Tue, 12 Jan 2021 08:08:43 +0000
-Message-ID: <108542.c758483402@nixpkgs.nixlore.dev>
-In-Reply-To: <108542@nixpkgs.nixlore.dev>
-References: <108542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_gen_rec: use Dune 2
+Date: Tue, 12 Jan 2021 08:20:33 +0000
+Message-ID: <108462.c758489414@nixpkgs.nixlore.dev>
+In-Reply-To: <108462@nixpkgs.nixlore.dev>
+References: <108462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108542#issuecomment-758483402
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108462#issuecomment-758489414
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Any suggestions on how to backport this? Should we bump `release-20.09` to the latest versions?
-
-I don't see any fixes by upstream ontop of e.g. `10.22.1` and manually patching the mentioned CVEs might get hairy.
+@GrahamcOfBorg build flow
