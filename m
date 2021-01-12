@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] vscode-extensions.donjayamanne.githistory: init at 0.6.14
-Date: Tue, 12 Jan 2021 15:58:15 +0000
-Message-ID: <109120.patch.579e32dda8f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] vscode-extensions.esbenp.prettier-vscode: init at 5.8.0
+Date: Tue, 12 Jan 2021 15:58:16 +0000
+Message-ID: <109120.patch.85740040bfb2@nixpkgs.nixlore.dev>
 In-Reply-To: <109120@nixpkgs.nixlore.dev>
 References: <109120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120/commits/579e32dda8f4c7022dbb2c9a6b53a10080fc03ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120/commits/85740040bfb2415c05b1072055ed84539425b9cc
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 8c60866c803e..c2b89bc2c241 100644
+index c2b89bc2c241..693bcd0768a1 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -148,6 +148,23 @@ let
-         meta = { license = stdenv.lib.licenses.mit; };
+@@ -165,6 +165,23 @@ let
+         };
        };
  
-+      donjayamanne.githistory = buildVscodeMarketplaceExtension {
++      esbenp.prettier-vscode = buildVscodeMarketplaceExtension {
 +        meta = with lib; {
-+          changelog = "https://marketplace.visualstudio.com/items/donjayamanne.githistory/changelog";
-+          description = "View git log, file history, compare branches or commits";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory";
-+          homepage = "https://github.com/DonJayamanne/gitHistoryVSCode/";
++          changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
++          description = "Code formatter using prettier";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode";
++          homepage = "https://github.com/prettier/prettier-vscode";
 +          license = licenses.mit;
 +          maintainers = with maintainers; [ superherointj ];
 +        };
 +        mktplcRef = {
-+          name = "githistory";
-+          publisher = "donjayamanne";
-+          version = "0.6.14";
-+          sha256 = "11x116hzqnhgbryp2kqpki1z5mlnwxb0ly9r1513m5vgbisrsn0i";
++          name = "prettier-vscode";
++          publisher = "esbenp";
++          version = "5.8.0";
++          sha256 = "0h7wc4pffyq1i8vpj4a5az02g2x04y7y1chilmcfmzg2w42xpby7";
 +        };
 +      };
 +
