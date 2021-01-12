@@ -1,20 +1,29 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update 21.03 to 21.05
-Date: Tue, 12 Jan 2021 20:57:39 +0000
-Message-ID: <108899.c758979222@nixpkgs.nixlore.dev>
-In-Reply-To: <108899@nixpkgs.nixlore.dev>
-References: <108899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Tue, 12 Jan 2021 21:01:42 +0000
+Message-ID: <108739.rc556092098@nixpkgs.nixlore.dev>
+In-Reply-To: <108739.rc556060316@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev> <108739.rc556060316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108899#issuecomment-758979222
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r556092098
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2 more occurrences of 21.03 I found:
-> 
-> * https://github.com/lukegb/nixpkgs/blob/6340c4bf8ca5033b0723f14b52be0c5b69ecbd63/nixos/modules/services/web-apps/nextcloud.nix#L366
-> * https://github.com/lukegb/nixpkgs/blob/6340c4bf8ca5033b0723f14b52be0c5b69ecbd63/nixos/modules/services/web-apps/hedgedoc.nix#L8
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -88,51 +71,101 @@ in {
+> [...]
+> -    extraOptions = mkOption {
+> -      type = types.listOf types.str;
+> -      default = [];
+> -      example = [ "-v" "-m randr" ];
+> +    settings = mkOption {
+> +      type = types.submodule {
+> +        freeformType = settingsFormat.type;
+> +      };
 
-Those are intentionally as is: they're comparing stateVersion, so to avoid breaking existing configs (generated with stateVersion = "21.03") they should remain as is, I think.
+I don't know if copying would work. `gammastep` actually supports both `redshift` and `general` sections (but emits a warning in case `redshift` section is found).
+
+I can tests if this works, but still looks wrong.
