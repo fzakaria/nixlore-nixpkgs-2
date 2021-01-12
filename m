@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Mon, 11 Jan 2021 19:24:38 +0000
-Message-ID: <92708.c758169582@nixpkgs.nixlore.dev>
-In-Reply-To: <92708@nixpkgs.nixlore.dev>
-References: <92708@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 88: openjpeg-2.3.1: 1 advisory [8.8]
+Date: Tue, 12 Jan 2021 20:19:43 +0000
+Message-ID: <92867.closed.1610482783@nixpkgs.nixlore.dev>
+In-Reply-To: <92867@nixpkgs.nixlore.dev>
+References: <92867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-758169582
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92867
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again @L-as for all your hard work with this!
+Closed.
