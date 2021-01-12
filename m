@@ -1,17 +1,22 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lens:_1.2.3_=E2=86=92_1.2.4?=
-Date: Tue, 12 Jan 2021 15:03:17 +0000
-Message-ID: <108968.r566360915@nixpkgs.nixlore.dev>
-In-Reply-To: <108968@nixpkgs.nixlore.dev>
-References: <108968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 20.12.4 -> 21.1.7
+Date: Tue, 12 Jan 2021 15:04:38 +0000
+Message-ID: <109018.rc555839758@nixpkgs.nixlore.dev>
+In-Reply-To: <109018.rc555077459@nixpkgs.nixlore.dev>
+References: <109018@nixpkgs.nixlore.dev> <109018.rc555077459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108968#pullrequestreview-566360915
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555839758
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, lib, fetchurl, unzip, glib, systemd, nss, nspr, gtk3-x11, pango,
+>  atk, cairo, gdk-pixbuf, xorg, xorg_sys_opengl, util-linux, alsaLib, dbus, at-spi2-atk,
+> -cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
+> +cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa_noglu }:
 
-Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>
+Resolved, thanks
