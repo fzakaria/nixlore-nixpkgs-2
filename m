@@ -1,15 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: firefox-78.5.0esr: 23 advisories [9.8]
-Date: Tue, 12 Jan 2021 20:28:30 +0000
-Message-ID: <109158.c758927624@nixpkgs.nixlore.dev>
-In-Reply-To: <109158@nixpkgs.nixlore.dev>
-References: <109158@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 98: flatbuffers-1.12.0: 1 advisory [7.5]
+Date: Tue, 12 Jan 2021 20:28:31 +0000
+Message-ID: <109159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109158#issuecomment-758927624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109159
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #106191
+[search](https://search.nix.gsc.io/?q=flatbuffers&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=flatbuffers+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-35864](https://nvd.nist.gov/vuln/detail/CVE-2020-35864) CVSSv3=7.5 (nixos-20.09, nixos-unstable)
+
+Scanned versions: nixos-20.09: aa5b9cd16b9; nixos-unstable: 257cbbcd3ab.
+
+Cc @teh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109159
