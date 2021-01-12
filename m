@@ -1,182 +1,51 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "marzzzello" <marzzzello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/searx: remove settings.yml merging script
-Date: Tue, 12 Jan 2021 13:39:40 +0000
-Message-ID: <109114.patch.f741cccd456b@nixpkgs.nixlore.dev>
-In-Reply-To: <109114@nixpkgs.nixlore.dev>
-References: <109114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3, i3-gaps: 4.18.3 -> 4.19
+Date: Tue, 12 Jan 2021 13:42:59 +0000
+Message-ID: <109106.c758662656@nixpkgs.nixlore.dev>
+In-Reply-To: <109106@nixpkgs.nixlore.dev>
+References: <109106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109114/commits/f741cccd456be47c0b56f5468df851f1182f4a1b
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109106#issuecomment-758662656
+X-GitHub-Login: marzzzello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with 0.18.0, searx can merge the settings.yml automatically
-with the default values, so the script is obsolete.
----
- nixos/modules/services/networking/searx.nix | 60 ++++++++-------------
- nixos/tests/searx.nix                       | 17 +++---
- 2 files changed, 31 insertions(+), 46 deletions(-)
+i3-gaps and python39Packages.powerline are failing. i3-gaps also switched to the new build system. I already have i3-gaps working with 4.19. Should I do a separate PR or how to proceed?
+```
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/marcel/.cache/nixpkgs-review/pr-109106-2/build.nix
+warning: ignoring the user-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
+builder for '/nix/store/j6irxp0p0f26p8al5f1pvy344kk01abx-i3-gaps-4.18.3.drv' failed with exit code 1; last 10 log lines:
+  autoreconf: running: /nix/store/var821ibfzbhjk911z4b1h5xhxc3pfl5-autoconf-2.70/bin/autoheader --force
+  autoreconf: running: automake --add-missing --copy --force-missing
+  Makefile.am:229: warning: '%'-style pattern rules are a GNU make extension
+  autoreconf: './config.sub' is updated
+  autoreconf: './config.guess' is updated
+  autoreconf: Leaving directory '.'
+  configuring
+  meson flags: --buildtype=plain         --libdir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/lib --libexecdir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/libexec         --bindir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/bin --sbindir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/sbin         --includedir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/include         --mandir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/share/man --infodir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/share/info         --localedir=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3/share/locale         -Dauto_features=enabled         -Dwrap_mode=nodownload         --prefix=/nix/store/41wh68b6sqgy53kql7937yxyaa5y18l2-i3-gaps-4.18.3  
+  
+  ERROR: Neither directory contains a build file meson.build.
+builder for '/nix/store/f8gfdpqmjvb5lbf3wm824jszh6fc2iq1-python3.9-pyuv-1.2.0.drv' failed with exit code 1; last 10 log lines:
+  src/pyuv.c:72:5: warning: ‘PyEval_InitThreads’ is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+     72 |     PyEval_InitThreads();
+        |     ^~~~~~~~~~~~~~~~~~
+  In file included from /nix/store/3g9596lia3mdr753amydqs6ilr4iaf1m-python3-3.9.1/include/python3.9/Python.h:145,
+                   from src/pyuv.h:7,
+                   from src/pyuv.c:2:
+  /nix/store/3g9596lia3mdr753amydqs6ilr4iaf1m-python3-3.9.1/include/python3.9/ceval.h:130:37: note: declared here
+    130 | Py_DEPRECATED(3.9) PyAPI_FUNC(void) PyEval_InitThreads(void);
+        |                                     ^~~~~~~~~~~~~~~~~~
+  error: command '/nix/store/d2fqghv083a8q7j8sjb2m5q6i840h691-gcc-wrapper-10.2.0/bin/gcc' failed with exit code 1
+cannot build derivation '/nix/store/cyijpz2r2kpb1qv0ccamzs6shgjlgji3-python3.9-powerline-2.8.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fb4dn34ik8bxsb6a1nql54r7rz29dg6l-env.drv': 2 dependencies couldn't be built
+[0 built (2 failed), 0.0 MiB DL]
+error: build of '/nix/store/fb4dn34ik8bxsb6a1nql54r7rz29dg6l-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/109106
+2 packages failed to build:
+i3-gaps python39Packages.powerline
 
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index 85696beeba4a..a515e4a3dc3b 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ options, config, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -6,42 +6,14 @@ let
-   runDir = "/run/searx";
-   cfg = config.services.searx;
- 
--  hasEngines =
--    builtins.hasAttr "engines" cfg.settings &&
--    cfg.settings.engines != { };
--
--  # Script to merge NixOS settings with
--  # the default settings.yml bundled in searx.
--  mergeConfig = ''
-+  generateConfig = ''
-     cd ${runDir}
--    # find the default settings.yml
--    default=$(find '${cfg.package}/' -name settings.yml)
- 
-     # write NixOS settings as JSON
--    cat <<'EOF' > settings.json
-+    cat <<'EOF' > settings.yml
-       ${builtins.toJSON cfg.settings}
-     EOF
- 
--    ${optionalString hasEngines ''
--      # extract and convert the default engines array to an object
--      ${pkgs.yq-go}/bin/yq r "$default" engines -j | \
--      ${pkgs.jq}/bin/jq 'reduce .[] as $e ({}; .[$e.name] = $e)' \
--        > engines.json
--
--      # merge and update the NixOS engines with the newly created object
--      cp settings.json temp.json
--      ${pkgs.jq}/bin/jq -s '. as [$s, $e] | $s | .engines |=
--        ($e * . | to_entries | map (.value))' \
--        temp.json engines.json > settings.json
--
--      # clean up temporary files
--      rm {engines,temp}.json
--    ''}
--
--    # merge the default and NixOS settings
--    ${pkgs.yq-go}/bin/yq m -P settings.json "$default" > settings.yml
--    rm settings.json
--
-     # substitute environment variables
-     env -0 | while IFS='=' read -r -d ''' n v; do
-       sed "s#@$n@#$v#g" -i settings.yml
-@@ -51,6 +23,12 @@ let
-     chmod 400 settings.yml
-   '';
- 
-+  settingType = with types; (oneOf
-+    [ bool int float str
-+      (listOf settingType)
-+      (attrsOf settingType)
-+    ]) // { description = "JSON value"; };
-+
- in
- 
- {
-@@ -86,15 +64,16 @@ in
-       };
- 
-       settings = mkOption {
--        type = types.attrs;
-+        type = types.attrsOf settingType;
-         default = { };
-         example = literalExample ''
-           { server.port = 8080;
-             server.bind_address = "0.0.0.0";
-             server.secret_key = "@SEARX_SECRET_KEY@";
- 
--            engines.wolframalpha =
--              { shortcut = "wa";
-+            engines = lib.singleton
-+              { name = "wolframalpha";
-+                shortcut = "wa";
-                 api_key = "@WOLFRAM_API_KEY@";
-                 engine = "wolframalpha_api";
-               };
-@@ -155,9 +134,9 @@ in
-       };
- 
-       uwsgiConfig = mkOption {
--        type = types.attrs;
-+        type = options.services.uwsgi.instance.type;
-         default = { http = ":8080"; };
--        example = lib.literalExample ''
-+        example = literalExample ''
-           {
-             disable-logging = true;
-             http = ":8080";                   # serve via HTTP...
-@@ -199,7 +178,7 @@ in
-         RuntimeDirectoryMode = "750";
-       } // optionalAttrs (cfg.environmentFile != null)
-         { EnvironmentFile = builtins.toPath cfg.environmentFile; };
--      script = mergeConfig;
-+      script = generateConfig;
-     };
- 
-     systemd.services.searx = mkIf (!cfg.runInUwsgi) {
-@@ -221,6 +200,11 @@ in
-         after = [ "searx-init.service" ];
-       };
- 
-+    services.searx.settings = {
-+      # merge NixOS settings with defaults settings.yml
-+      use_default_settings = mkDefault true;
-+    };
-+
-     services.uwsgi = mkIf (cfg.runInUwsgi) {
-       enable = true;
-       plugins = [ "python3" ];
-@@ -241,6 +225,6 @@ in
- 
-   };
- 
--  meta.maintainers = with lib.maintainers; [ rnhmjoj ];
-+  meta.maintainers = with maintainers; [ rnhmjoj ];
- 
- }
-diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
-index 31c3c9bdcb21..357ade105358 100644
---- a/nixos/tests/searx.nix
-+++ b/nixos/tests/searx.nix
-@@ -22,13 +22,15 @@ import ./make-test-python.nix ({ pkgs, ...} :
-           bind_address = "0.0.0.0";
-           secret_key = "@SEARX_SECRET_KEY@";
-         };
--      settings.engines = {
--        wolframalpha =
--          { api_key = "@WOLFRAM_API_KEY@";
--            engine = "wolframalpha_api";
--          };
--        startpage.shortcut = "start";
--      };
-+      settings.engines = [
-+        { name = "wolframalpha";
-+          api_key = "@WOLFRAM_API_KEY@";
-+          engine = "wolframalpha_api";
-+        }
-+        { name = "startpage";
-+          shortcut = "start";
-+        }
-+      ];
-     };
- 
-   };
-@@ -109,4 +111,3 @@ import ./make-test-python.nix ({ pkgs, ...} :
-           )
-     '';
- })
--
+20 packages built:
+autotiling flashfocus i3 i3-balance-workspace i3-layout-manager i3-resurrect i3-wk-switch i3altlayout polybarFull powerline python37Packages.i3ipc python37Packages.powerline python37Packages.py3status python38Packages.i3ipc python38Packages.py3status python39Packages.i3ipc python39Packages.py3status raiseorlaunch sway-contrib.inactive-windows-transparency xkb-switch-i3
+```
