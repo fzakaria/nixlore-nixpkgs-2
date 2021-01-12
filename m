@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trillian: init at 1.3.11
-Date: Tue, 12 Jan 2021 13:56:39 +0000
-Message-ID: <109110.merged.1610459799@nixpkgs.nixlore.dev>
-In-Reply-To: <109110@nixpkgs.nixlore.dev>
-References: <109110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
+Date: Tue, 12 Jan 2021 13:57:29 +0000
+Message-ID: <109065.rc555787487@nixpkgs.nixlore.dev>
+In-Reply-To: <109065.rc555455919@nixpkgs.nixlore.dev>
+References: <109065@nixpkgs.nixlore.dev> <109065.rc555455919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109110
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#discussion_r555787487
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e32fd7aea938be14fea90b426aff48ac34b9a672.
+> diff --git a/nixos/modules/services/hardware/auto-cpufreq.nix b/nixos/modules/services/hardware/auto-cpufreq.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        User = "root";
+> +        ExecStart = "${pkgs.auto-cpufreq}/bin/auto-cpufreq --daemon";
+> +        StandardOutput = "append:/var/log/auto-cpufreq.log";
+> +      };
+> +      unitConfig.ConditionPathExists = "/var/log/auto-cpufreq.log";
+
+Yes. That sounds ideal :+1:
