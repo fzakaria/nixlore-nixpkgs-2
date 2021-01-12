@@ -1,17 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] glibc: patch CVE-2019-25013
-Date: Tue, 12 Jan 2021 14:32:15 +0000
-Message-ID: <109089.r566327809@nixpkgs.nixlore.dev>
-In-Reply-To: <109089@nixpkgs.nixlore.dev>
-References: <109089@nixpkgs.nixlore.dev>
+Subject: Re: notmuch broken on latest unstable
+Date: Tue, 12 Jan 2021 14:33:20 +0000
+Message-ID: <109092.c758695785@nixpkgs.nixlore.dev>
+In-Reply-To: <109092@nixpkgs.nixlore.dev>
+References: <109092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109089#pullrequestreview-566327809
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109092#issuecomment-758695785
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Minor note:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+> ```yaml
+> # a list of nixpkgs attributes affected by the problem
+> attribute: 
+> # a list of nixos modules affected by the problem
+> module: notmuch
+> ```
+
+should have been
+
+> ```yaml
+> # a list of nixpkgs attributes affected by the problem
+> attribute: notmuch
+> # a list of nixos modules affected by the problem
+> module: 
+> ```
+
+Because notmuch is a package, not a NixOS module. :)
