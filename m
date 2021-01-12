@@ -1,17 +1,30 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk8: 8u261 -> 8u271
-Date: Tue, 12 Jan 2021 00:16:09 +0000
-Message-ID: <109055.c758305915@nixpkgs.nixlore.dev>
-In-Reply-To: <109055@nixpkgs.nixlore.dev>
-References: <109055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: mark as broken or fix
+Date: Tue, 12 Jan 2021 00:17:55 +0000
+Message-ID: <108977.c758306558@nixpkgs.nixlore.dev>
+In-Reply-To: <108977@nixpkgs.nixlore.dev>
+References: <108977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109055#issuecomment-758305915
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977#issuecomment-758306558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, outdated version cannot be found on the internet, so it's basically unusable if you haven't installed it already.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Old versions are actually still available at https://www.oracle.com/java/technologies/javase/javase8u211-later-archive-downloads.html but their use is highly discouraged by upstream, because "u" version bumps typically include security patches. For example, 8u261 is affected by most of the CVEs in this table: https://www.oracle.com/security-alerts/cpuoct2020.html#AppendixJAVA
+Result of `nixpkgs-review pr 108977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- python37Packages.optuna
+- python38Packages.optuna
+
+4 packages built:
+
+- mxnet
+- python37Packages.mxnet
+- python38Packages.mxnet
+- python39Packages.mxnet
