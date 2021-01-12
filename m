@@ -1,26 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 98: gdk-pixbuf-2.40.0: 1 advisory [5.5]
-Date: Tue, 12 Jan 2021 20:28:37 +0000
-Message-ID: <109165@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 98: genann-1.0.0: 2 advisories [9.8]
+Date: Tue, 12 Jan 2021 20:28:38 +0000
+Message-ID: <109166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109166
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gdk-pixbuf&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gdk-pixbuf+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=genann&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=genann+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-29385](https://nvd.nist.gov/vuln/detail/CVE-2020-29385) CVSSv3=5.5 (nixos-20.09)
+* [ ] [CVE-2018-13996](https://nvd.nist.gov/vuln/detail/CVE-2018-13996) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2018-13997](https://nvd.nist.gov/vuln/detail/CVE-2018-13997) CVSSv3=7.5 (nixos-unstable)
 
-Scanned versions: nixos-20.09: aa5b9cd16b9.
+Scanned versions: nixos-unstable: 257cbbcd3ab.
 
-Cc @dasj19
-Cc @edolstra
-Cc @hedning
-Cc @jtojnar
-Cc @worldofpeace
+Cc @IvarWithoutBones
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109165
+GitHub: https://github.com/NixOS/nixpkgs/issues/109166
