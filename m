@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.opam-file-format: 2.0.0 -> 2.1.2
-Date: Tue, 12 Jan 2021 12:22:08 +0000
-Message-ID: <106107.c758621279@nixpkgs.nixlore.dev>
-In-Reply-To: <106107@nixpkgs.nixlore.dev>
-References: <106107@nixpkgs.nixlore.dev>
+Subject: Re: calibre is out-of-date (4.23 vs 5.6)
+Date: Tue, 12 Jan 2021 14:03:21 +0000
+Message-ID: <106256.closed.1610460201@nixpkgs.nixlore.dev>
+In-Reply-To: <106256@nixpkgs.nixlore.dev>
+References: <106256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106107#issuecomment-758621279
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106256
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Closed.
