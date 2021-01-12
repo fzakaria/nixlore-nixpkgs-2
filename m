@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxp: 1.6.3 -> 1.7.0
-Date: Tue, 12 Jan 2021 05:54:05 +0000
-Message-ID: <109084.patch.b3daf3ebc5b8@nixpkgs.nixlore.dev>
-In-Reply-To: <109084@nixpkgs.nixlore.dev>
-References: <109084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] openjpeg 2.3.1 -> 2.4.0
+Date: Tue, 12 Jan 2021 05:59:05 +0000
+Message-ID: <109085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109084/commits/b3daf3ebc5b815faaa4ac30a3e601a137919c767
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109085
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmuxp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
-index 839ee5b20821..940ae130c846 100644
---- a/pkgs/tools/misc/tmuxp/default.nix
-+++ b/pkgs/tools/misc/tmuxp/default.nix
-@@ -4,11 +4,11 @@ with python.pkgs;
- 
- buildPythonApplication rec {
-   pname = "tmuxp";
--  version = "1.6.3";
-+  version = "1.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4bc52d6683235307c92ddbb164c84e3e892ee2d00afa16ed89eca0fa7f85029e";
-+    sha256 = "e5135d07a8944170e39ea8b96b09123c54648cca94537b4953d8f15e5a537da2";
-   };
- 
-   postPatch = ''
+###### Motivation for this change
+
+Backport https://github.com/NixOS/nixpkgs/pull/108825.
+Close https://github.com/NixOS/nixpkgs/issues/92867.
+
+###### Things done
+
+I also implemented @SuperSandro2000's suggestion from https://github.com/NixOS/nixpkgs/pull/108825#discussion_r554550979.
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109085
+base-commit: c0216833f23c756615995e6d3b1af40bfae05904
