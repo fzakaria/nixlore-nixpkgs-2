@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: 0.7.5 -> 0.7.9
-Date: Tue, 12 Jan 2021 12:41:52 +0000
-Message-ID: <109097.rc555741622@nixpkgs.nixlore.dev>
-In-Reply-To: <109097.rc555735228@nixpkgs.nixlore.dev>
-References: <109097@nixpkgs.nixlore.dev> <109097.rc555735228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] audit: fix static linking
+Date: Tue, 12 Jan 2021 12:52:21 +0000
+Message-ID: <109112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109097#discussion_r555741622
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109112
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "0.7.9";
->  
->    outputs = [ "out" "dev" ];
->  
->    src = fetchurl {
->      url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
-> -    sha512 = "1wfbrydbk0f0blhg5my3m5gw8bspwh3rdg4w4mcalnrwpypzd4zrggc4aj3zm72c5jikx6pnjb2k9w1s075k84f6q8p8chlzb3s4qd2";
-> +    sha512 = "18q8i8lh8w127vzw697n0bzv4mchhna1p4s672hjvy39l3ls8rlj5nwq5npr5fry06yil62sjmq4652vw29r8l49wwk5j82a8l2nr7c";
+###### Things done
 
-Because upstream offers sha512 sums which makes updating the hash very convenient, i. e. `nix-hash --type sha512 --to-base32 $(curl https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz.sha512 | cut -d' ' -f2)`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109112
+base-commit: 963286d5b6f52b3fc8d3a510db755507c50a6bee
