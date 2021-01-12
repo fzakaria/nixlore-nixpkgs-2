@@ -1,36 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mulpyplexer: 0.08 -> 0.09
-Date: Tue, 12 Jan 2021 09:20:23 +0000
-Message-ID: <109095.patch.dee9cee67d31@nixpkgs.nixlore.dev>
-In-Reply-To: <109095@nixpkgs.nixlore.dev>
-References: <109095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tor: fix openFirewall when ORPort isInt
+Date: Tue, 12 Jan 2021 09:21:34 +0000
+Message-ID: <109096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109095/commits/dee9cee67d31df65306f2fd83f97bc4a33d634f7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109096
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mulpyplexer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix https://github.com/NixOS/nixpkgs/pull/97740#issuecomment-758426291
 
-diff --git a/pkgs/development/python-modules/mulpyplexer/default.nix b/pkgs/development/python-modules/mulpyplexer/default.nix
-index 5722938a83f0..ee27dc20766d 100644
---- a/pkgs/development/python-modules/mulpyplexer/default.nix
-+++ b/pkgs/development/python-modules/mulpyplexer/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "mulpyplexer";
--  version = "0.08";
-+  version = "0.09";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1zn5d1vyhfjp8x9z5mr9gv8m8gmi3s3jv3kqb790xzi1kqi0p4ya";
-+    sha256 = "0c5xzci1djy1yi9hxxh8g67l6ms8r7ad7ja20pv8hfbdysdrwkhl";
-   };
- 
-   # Project has no tests
+###### Things done
+- [X] Handle case when ˋORPortˋ and ˋDirPortˋ are integers and not attrsets.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Ping @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109096
+base-commit: 5cbe85dbd8e2c648753e4b3e65d74e3a7506431c
