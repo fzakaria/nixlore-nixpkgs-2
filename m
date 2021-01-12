@@ -1,26 +1,22 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch broken on latest unstable
-Date: Tue, 12 Jan 2021 17:31:34 +0000
-Message-ID: <109092.c758818206@nixpkgs.nixlore.dev>
-In-Reply-To: <109092@nixpkgs.nixlore.dev>
-References: <109092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding new VSCode extensions
+Date: Tue, 12 Jan 2021 17:31:57 +0000
+Message-ID: <109120.rc555950529@nixpkgs.nixlore.dev>
+In-Reply-To: <109120.rc555933068@nixpkgs.nixlore.dev>
+References: <109120@nixpkgs.nixlore.dev> <109120.rc555933068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109092#issuecomment-758818206
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120#discussion_r555950529
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The compiler gives a warning and the testsuite picks it up -- change makeFlags to `makeFlags = [ "V=1" "TEST_CFLAGS=-O2"]; `. That fixes compilation (only tested with 0.31.3, but presumably works for 0.31 as well).
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -192,15 +277,20 @@ let
+>        };
+>  
+>        jnoortheen.nix-ide = buildVscodeMarketplaceExtension {
+> +        meta = with stdenv.lib; {
 
-Hmm, this:
-```
-nixpkgs.overlays = [
-  (self: super: {
-    notmuch = super.notmuch.overrideAttrs (oldAttrs: rec {
-      makeFlags = [ "V=1" "TEST_CFLAGS=-O2"];
-    });
-  })];
-```
-doesn't seem to fix it on my end
+Thanks. Just added change in batch. After PR is accepted, I'll submit "pkgs/misc/vscode-extensions/default.nix" normalized (alphabetical order, following same standard). Haven't done so yet because I don't want to mix refactor with new extensions. I was already working on this before "treewide: with stdenv.lib; in meta -> with lib;" change happened.
