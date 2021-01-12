@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: 9.6.6 -> 11.0.0
-Date: Tue, 12 Jan 2021 08:11:02 +0000
-Message-ID: <107720.c758484557@nixpkgs.nixlore.dev>
-In-Reply-To: <107720@nixpkgs.nixlore.dev>
-References: <107720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: fix build under go1.15
+Date: Tue, 12 Jan 2021 08:16:00 +0000
+Message-ID: <107940.c758487046@nixpkgs.nixlore.dev>
+In-Reply-To: <107940@nixpkgs.nixlore.dev>
+References: <107940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107720#issuecomment-758484557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107940#issuecomment-758487046
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 107720` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- bacula
+@c00w please fix the merge conflict.
