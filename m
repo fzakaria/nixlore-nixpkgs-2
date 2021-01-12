@@ -1,27 +1,17 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searx: 0.17.0 -> 0.18.0
-Date: Tue, 12 Jan 2021 14:54:26 +0000
-Message-ID: <109114.rc555831925@nixpkgs.nixlore.dev>
-In-Reply-To: <109114.rc555788540@nixpkgs.nixlore.dev>
-References: <109114@nixpkgs.nixlore.dev> <109114.rc555788540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3, i3-gaps: 4.18.3 -> 4.19
+Date: Tue, 12 Jan 2021 14:55:10 +0000
+Message-ID: <109106.c758709734@nixpkgs.nixlore.dev>
+In-Reply-To: <109106@nixpkgs.nixlore.dev>
+References: <109106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109114#discussion_r555831925
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109106#issuecomment-758709734
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
-> @@ -4,20 +4,26 @@ with python3Packages;
-> [...]
-> +    ./test_json_serial.patch
-> +  ];
-> +
->    postPatch = ''
->      sed -i 's/==.*$//' requirements.txt
->    '';
->  
-> +  SEARX_DEBUG = "true";
+the current i3-gaps just overrides the i3 package, we may want to keep a `i3_4_18` package so that i3 is able to build.
 
-I'll verify it builds that way and commit.
+related: https://github.com/Airblader/i3/issues/381
