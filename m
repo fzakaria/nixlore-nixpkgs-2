@@ -1,59 +1,35 @@
-From: "Joe Kachmar" <me@jkachmar.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Adds Haskell generic args builder documentation
-Date: Mon, 11 Jan 2021 23:00:01 +0000
-Message-ID: <109059.patch.95d0e6c1b8ad@nixpkgs.nixlore.dev>
-In-Reply-To: <109059@nixpkgs.nixlore.dev>
-References: <109059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xdg/portal: fix loading portals from systemd service
+Date: Tue, 12 Jan 2021 00:04:30 +0000
+Message-ID: <109060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109059/commits/95d0e6c1b8adca3a03c5e79fc1dba84b5c1f68d6
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109060
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/make-package-set.nix      | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+###### Motivation for this change
+Before this change, `xdg-desktop-portal.service` would fail to find any portals listed in `xdg.portal.extraPortals` because systemd doesn't inherit environment variables from `environment.variables`.
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index c6b9f1021bca..9aa353aac137 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -323,6 +323,36 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-         # packages.  You should set this to true if you have benchmarks defined
-         # in your local packages that you want to be able to run with cabal benchmark
-         doBenchmark ? false
-+        # An optional function that can modify the generic builder arguments
-+        # for the fake package that shellFor uses to construct its environment.
-+        #
-+        # Example:
-+        #   let
-+        #     # elided...
-+        #     haskellPkgs = pkgs.haskell.packages.ghc884.override (hpArgs: {
-+        #       overrides = pkgs.lib.composeExtensions (hpArgs.overrides or (_: _: { })) (
-+        #         _hfinal: hprev: {
-+        #           mkDerivation = args: hprev.mkDerivation ({
-+        #             doCheck = false;
-+        #             doBenchmark = false;
-+        #             doHoogle = true;
-+        #             doHaddock = true;
-+        #             enableLibraryProfiling = false;
-+        #             enableExecutableProfiling = false;
-+        #           } // args);
-+        #         }
-+        #       );
-+        #     });
-+        #   in
-+        #   hpkgs.shellFor {
-+        #     packages = p: [ p.foo ];
-+        #     genericBuilderArgsModifier = args: args // { doCheck = true; doBenchmark = true };
-+        #   }
-+        #
-+        # This will disable tests and benchmarks for everything in "haskellPkgs"
-+        # (which will invalidate the binary cache), and then re-enable them
-+        # for the "shellFor" environment (ensuring that any test/benchmark
-+        # dependencies for "foo" will be available within the nix-shell).
-       , genericBuilderArgsModifier ? (args: args)
-       , ...
-       } @ args:
+I noticed that @minijackson also had the same problem and came up with a similar solution here: https://github.com/NixOS/nixpkgs/issues/108855#issuecomment-757303641
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@jtojnar @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109060
+base-commit: 02828f91f15668ce6a757b6ef1d2d8430a403194
