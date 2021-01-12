@@ -1,27 +1,17 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-api-python-client: add missing dependency
-Date: Tue, 12 Jan 2021 08:12:31 +0000
-Message-ID: <109087.rc555581649@nixpkgs.nixlore.dev>
-In-Reply-To: <109087.rc555575530@nixpkgs.nixlore.dev>
-References: <109087@nixpkgs.nixlore.dev> <109087.rc555575530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] glibc: patch CVE-2019-25013
+Date: Tue, 12 Jan 2021 08:13:36 +0000
+Message-ID: <109089.c758485879@nixpkgs.nixlore.dev>
+In-Reply-To: <109089@nixpkgs.nixlore.dev>
+References: <109089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109087#discussion_r555581649
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109089#issuecomment-758485879
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
-> @@ -16,7 +16,11 @@ buildPythonPackage rec {
-> [...]
->    propagatedBuildInputs = [
->      google-auth google-auth-httplib2 google-api-core
-> -    httplib2 six uritemplate oauth2client
-> +    httplib2 six uritemplate oauth2client setuptools
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "setuptools"
+When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
 
-No, wait, you're saying it should be ~~"google-api-python-client"~~ "googleapiclient"?
+Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
