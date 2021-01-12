@@ -1,76 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.aioimaplib: update check part
-Date: Tue, 12 Jan 2021 18:07:51 +0000
-Message-ID: <109134.patch.acfa16195b11@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: update component-packages
+Date: Tue, 12 Jan 2021 18:07:52 +0000
+Message-ID: <109134.patch.5e2f024fb2e0@nixpkgs.nixlore.dev>
 In-Reply-To: <109134@nixpkgs.nixlore.dev>
 References: <109134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109134/commits/acfa16195b11924ffe8d6fe01ec2752a6b3b480c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109134/commits/5e2f024fb2e058a8d02bef7003615c059b607789
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioimaplib/default.nix     | 37 +++++++++++++++----
- 1 file changed, 29 insertions(+), 8 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
-index d48b99366ae5..6345755bffc7 100644
---- a/pkgs/development/python-modules/aioimaplib/default.nix
-+++ b/pkgs/development/python-modules/aioimaplib/default.nix
-@@ -1,11 +1,22 @@
--{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, pythonOlder, isPy36
--, nose, asynctest, mock, pytz, tzlocal, imaplib2, docutils, pyopenssl }:
-+{ lib
-+, asynctest
-+, buildPythonPackage
-+, docutils
-+, fetchFromGitHub
-+, imaplib2
-+, mock
-+, nose
-+, pyopenssl
-+, pytestCheckHook
-+, pythonOlder
-+, pytz
-+, tzlocal
-+}:
- 
- buildPythonPackage rec {
-   pname = "aioimaplib";
-   version = "0.7.18";
- 
--  # PyPI tarball doesn't ship tests
-   src = fetchFromGitHub {
-     owner = "bamthomas";
-     repo = pname;
-@@ -13,12 +24,22 @@ buildPythonPackage rec {
-     sha256 = "037fxwmkdfb95cqcykrhn37p138wg9pvlsgdf45vyn1mhz5crky5";
-   };
- 
--  disabled = !(isPy3k && pythonOlder "3.7");
-+  checkInputs = [
-+    asynctest
-+    docutils
-+    imaplib2
-+    mock
-+    nose
-+    pyopenssl
-+    pytestCheckHook
-+    pytz
-+    tzlocal
-+  ];
- 
--  checkInputs = [ nose asynctest mock pytz tzlocal imaplib2 docutils pyopenssl ];
--
--  # https://github.com/bamthomas/aioimaplib/issues/35
--  doCheck = !isPy36;
-+  # Project is using asynctest with doesn't work with Python 3.8 and above
-+  # https://github.com/bamthomas/aioimaplib/issues/54
-+  doCheck = pythonOlder "3.8";
-+  pythonImportsCheck = [ "aioimaplib" ];
- 
-   meta = with lib; {
-     description = "Python asyncio IMAP4rev1 client library";
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index c961ffe538c6..74f68fa55b19 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -379,7 +379,7 @@
+     "ihc" = ps: with ps; [ defusedxml ]; # missing inputs: ihcsdk
+     "image" = ps: with ps; [ aiohttp-cors pillow ];
+     "image_processing" = ps: with ps; [ aiohttp-cors ];
+-    "imap" = ps: with ps; [ ]; # missing inputs: aioimaplib
++    "imap" = ps: with ps; [ aioimaplib ];
+     "imap_email_content" = ps: with ps; [ ];
+     "incomfort" = ps: with ps; [ ]; # missing inputs: incomfort-client
+     "influxdb" = ps: with ps; [ influxdb-client influxdb ];
