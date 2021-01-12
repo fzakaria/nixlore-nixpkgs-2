@@ -1,33 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xsd: fix build
-Date: Tue, 12 Jan 2021 11:20:49 +0000
-Message-ID: <109101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xsd: fix build
+Date: Tue, 12 Jan 2021 11:20:50 +0000
+Message-ID: <109101.patch.a8c07163dc9d@nixpkgs.nixlore.dev>
+In-Reply-To: <109101@nixpkgs.nixlore.dev>
+References: <109101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109101/commits/a8c07163dc9d62c9d1156e44501f2af095fec607
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 last release 2014... does not build with gcc10
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109101
-base-commit: 0ac27f8beb3a799ecf50da4e52766f1ebf7740da
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 264fe101a513..eab5ce66db05 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25681,7 +25681,9 @@ in
+ 
+   xrgears = callPackage ../applications/graphics/xrgears { };
+ 
+-  xsd = callPackage ../development/libraries/xsd { };
++  xsd = callPackage ../development/libraries/xsd {
++    stdenv = gcc9Stdenv;
++  };
+ 
+   xscope = callPackage ../applications/misc/xscope { };
+ 
