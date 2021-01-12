@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: with stdenv.lib; in meta -> with lib;
-Date: Tue, 12 Jan 2021 00:36:26 +0000
-Message-ID: <108978.c758314428@nixpkgs.nixlore.dev>
-In-Reply-To: <108978@nixpkgs.nixlore.dev>
-References: <108978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinnwand, steck: update
+Date: Tue, 12 Jan 2021 00:45:31 +0000
+Message-ID: <108998.c758317704@nixpkgs.nixlore.dev>
+In-Reply-To: <108998@nixpkgs.nixlore.dev>
+References: <108998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108978#issuecomment-758314428
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108998#issuecomment-758317704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's an excellent question :)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108998` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- pinnwand
+- steck
