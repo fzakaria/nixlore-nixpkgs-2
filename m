@@ -1,29 +1,21 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "emptyflask" <emptyflask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver doesn't support multiple GPU setups
-Date: Tue, 12 Jan 2021 19:22:09 +0000
-Message-ID: <108018.c758880545@nixpkgs.nixlore.dev>
-In-Reply-To: <108018@nixpkgs.nixlore.dev>
-References: <108018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby_3_0: init 3.0.0
+Date: Tue, 12 Jan 2021 20:07:43 +0000
+Message-ID: <107933.c758906852@nixpkgs.nixlore.dev>
+In-Reply-To: <107933@nixpkgs.nixlore.dev>
+References: <107933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108018#issuecomment-758880545
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107933#issuecomment-758906852
+X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use arrays for duplicate keys and keep the "array" values as a pure string. So maybe something like
-```nix
-settings = [
-  {  ServerFlags = {
-     Option = [
-       { AllowMouseOpenFail = "on";
-          DontZap = "on";
-       }
-     ];
-  }}
-];
-```
-although at this point you loss basically any individual control of the sections and can only adjust with overrides that's possible within xorg's own config format.
+Is there a problem in the tests? I see some failures, but it looks like a (temporary?) network issue: 
 
-I'm not sure if this is possible, if Xorg parses the configuration in order than it'll be impossible if a `Device` depends on a `Screen` or if any order is to be enforced, it'll probably be a mess of `mkOrder`, `mkBefore`, and `mkAfter` in which case I would just prefer the existing schematic that's less messy.
+```
+SocketError: Failed to open TCP connection to rubygems.org:443 (getaddrinfo: Name or service not known): https://rubygems.org/downloads/minitest-5.14.2.gem
+```
+
+It's been about 2.5 weeks since Ruby 3.0 was released... is there anything else I can do to help push this along?
