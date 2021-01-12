@@ -1,33 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Tue, 12 Jan 2021 22:22:30 +0000
-Message-ID: <108739.rc556135163@nixpkgs.nixlore.dev>
-In-Reply-To: <108739.rc556067235@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev> <108739.rc556067235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dnachisel: 3.2.5 -> 3.2.6
+Date: Tue, 12 Jan 2021 22:30:45 +0000
+Message-ID: <108943.c759078739@nixpkgs.nixlore.dev>
+In-Reply-To: <108943@nixpkgs.nixlore.dev>
+References: <108943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r556135163
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108943#issuecomment-759078739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-> @@ -88,51 +71,101 @@ in {
-> [...]
-> +      }
-> +    ];
-> +
-> +    services.redshift.settings = {
-> +      ${mainSection}.location-provider = lcfg.provider;
-> +      manual = mkIf isManual {
-> +        lat = mkIf options.location.latitude.isDefined lcfg.latitude;
-> +        lon = mkIf options.location.longitude.isDefined lcfg.longitude;
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-What I am thinking is a check like this:
+Result of `nixpkgs-review pr 108943` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-manual = mkIf isManual && !((cfg.settings ? ${mainSection}.dawn-time) && (cfg.settings ? ${mainSection}.dusk-time)) { ... }
-```
+  6 packages failed to build and are new build failures:
 
-It is quite big, but I think would work. WDYT @Infinisil :thinking: ?
+- python37Packages.dnachisel: log was empty
+- python37Packages.primer3: log https://termbin.com/cywa <https://termbin.com/cywa>
+- python38Packages.dnachisel: log was empty
+- python38Packages.primer3: log https://termbin.com/74vq <https://termbin.com/74vq>
+- python39Packages.dnachisel: log was empty
+- python39Packages.primer3: log https://termbin.com/rak5 <https://termbin.com/rak5>
+
+3 packages built:
+
+- python37Packages.genome-collector
+- python38Packages.genome-collector
+- python39Packages.genome-collector
