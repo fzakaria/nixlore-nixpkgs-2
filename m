@@ -1,12 +1,12 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] firefox: 84.0.1 -> 84.0.2
-Date: Tue, 12 Jan 2021 05:27:36 +0000
-Message-ID: <109083.patch.9cbf9c08ddf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] firefox-esr-78: 78.5.0 -> 78.6.1
+Date: Tue, 12 Jan 2021 05:27:37 +0000
+Message-ID: <109083.patch.d34637633188@nixpkgs.nixlore.dev>
 In-Reply-To: <109083@nixpkgs.nixlore.dev>
 References: <109083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109083/commits/9cbf9c08ddf9104cc715dcaf27ac30bda94a4d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109083/commits/d346376331882f1469c482eb1b0eb7897e66417f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 8b2df0235e40..e187c3011010 100644
+index e187c3011010..51263da59fcc 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "84.0.1";
-+    ffversion = "84.0.2";
+@@ -31,10 +31,10 @@ rec {
+ 
+   firefox-esr-78 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "78.5.0esr";
++    ffversion = "78.6.1esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "0sl93h7pjiznabv6865pdbal08nlqncnv3g40l02mgwbphjh5iqrr1bz14khaf58h4v1la090cj7z0gmd0c10xfrx6z7wngm152zz75";
-+      sha512 = "2cxybnrcr0n75hnw18rrymw1jsd5crqfgnpk10hywbmnkdc72fx5sk51cg890pzwfiagicxfxsacnm3f6g8135k0wsz4294xjjwkm1z";
+-      sha512 = "20h53cn7p4dds1yfm166iwbjdmw4fkv5pfk4z0pni6x8ddjvg19imzs6ggmpnfhaji8mnlknm7xp5j7x9vi24awvdxdds5n88rh25hd";
++      sha512 = "3kq9vb0a8qblqk995xqhghw5d694mr1cjd5alkkwxbdjhpc1mck0ayn40xjph0znga6qdcq8l366p0by8ifbsdhv0x39ng8nvx9jvdf";
      };
  
      meta = {
