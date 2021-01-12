@@ -1,15 +1,24 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mysql80: 8.0.17 -> 8.0.22
-Date: Tue, 12 Jan 2021 02:51:01 +0000
-Message-ID: <109006.merged.1610419861@nixpkgs.nixlore.dev>
-In-Reply-To: <109006@nixpkgs.nixlore.dev>
-References: <109006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.json-schema-for-humans: 0.27.0 -> 0.27.1
+Date: Tue, 12 Jan 2021 04:01:02 +0000
+Message-ID: <109053.r565923070@nixpkgs.nixlore.dev>
+In-Reply-To: <109053@nixpkgs.nixlore.dev>
+References: <109053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109006
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109053#pullrequestreview-565923070
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e678a98d56003bb73e7fb22bcae7eeff0bc699e.
+To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
+```
+<pkg-name>: <subject-line>
+```
+for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+
+in your case, the commit message should be:
+```
+python3Packages.json-schema-for-humans: 0.27.0 -> 0.27.1
+```
