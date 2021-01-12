@@ -1,34 +1,63 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xsd: fix build
-Date: Tue, 12 Jan 2021 11:20:50 +0000
-Message-ID: <109101.patch.a8c07163dc9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xsd: modernize build
+Date: Tue, 12 Jan 2021 11:20:51 +0000
+Message-ID: <109101.patch.37edb33d925d@nixpkgs.nixlore.dev>
 In-Reply-To: <109101@nixpkgs.nixlore.dev>
 References: <109101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109101/commits/a8c07163dc9d62c9d1156e44501f2af095fec607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109101/commits/37edb33d925d959d07a55ad861c5b9313aeae28f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-last release 2014... does not build with gcc10
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/xsd/default.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 264fe101a513..eab5ce66db05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25681,7 +25681,9 @@ in
+diff --git a/pkgs/development/libraries/xsd/default.nix b/pkgs/development/libraries/xsd/default.nix
+index 7541ee427045..3388666f46b3 100644
+--- a/pkgs/development/libraries/xsd/default.nix
++++ b/pkgs/development/libraries/xsd/default.nix
+@@ -1,9 +1,8 @@
+ { stdenv, fetchurl, xercesc }:
  
-   xrgears = callPackage ../applications/graphics/xrgears { };
+ let
+-  fixed_paths = ''LDFLAGS="-L${xercesc}/lib" CPPFLAGS="-I${xercesc}/include"'';
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "xsd";
+   version = "4.0.0";
  
--  xsd = callPackage ../development/libraries/xsd { };
-+  xsd = callPackage ../development/libraries/xsd {
-+    stdenv = gcc9Stdenv;
-+  };
+@@ -14,19 +13,21 @@ stdenv.mkDerivation {
  
-   xscope = callPackage ../applications/misc/xscope { };
+   patches = [ ./xsdcxx.patch ];
  
+-  configurePhase = ''
++  postPatch = ''
+     patchShebangs .
+   '';
+ 
+-  buildPhase = ''
+-    make ${fixed_paths}
+-  '';
++  enableParallelBuilding = true;
+ 
+-  buildInputs = [ xercesc ];
++  buildFlags = [
++    "LDFLAGS=-L${xercesc}/lib"
++    "CPPFLAGS=-I${xercesc}/include"
++  ];
++  installFlags = buildFlags ++ [
++    "install_prefix=${placeholder "out"}"
++  ];
+ 
+-  installPhase = ''
+-    make ${fixed_paths} install_prefix="$out" install
+-  '';
++  buildInputs = [ xercesc ];
+ 
+   meta = {
+     homepage = "http://www.codesynthesis.com/products/xsd";
