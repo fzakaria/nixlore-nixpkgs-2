@@ -1,29 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enum4linux-ng: init at 1.0.0
-Date: Tue, 12 Jan 2021 21:43:19 +0000
-Message-ID: <109091.rc556114636@nixpkgs.nixlore.dev>
-In-Reply-To: <109091.patch.9df436f7a0da@nixpkgs.nixlore.dev>
-References: <109091@nixpkgs.nixlore.dev> <109091.patch.9df436f7a0da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: 0.7.5 -> 0.7.9
+Date: Tue, 12 Jan 2021 21:50:31 +0000
+Message-ID: <109097.c759056344@nixpkgs.nixlore.dev>
+In-Reply-To: <109097@nixpkgs.nixlore.dev>
+References: <109097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109091#discussion_r556114636
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109097#issuecomment-759056344
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/enum4linux-ng/default.nix b/pkgs/tools/security/enum4linux-ng/default.nix
-> @@ -0,0 +1,44 @@
-> +{ lib
-> +, buildPythonApplication
-> +, fetchFromGitHub
-> +, impacket
-> +, ldap3
-> +, pyyaml
-> +, samba
-> +, stdenv
+Result of `nixpkgs-review pr 109097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As a result of @SuperSandro2000's suggestion above, this can be removed as well.
+  8 packages built:
 
-```suggestion
-```
+- disnix
+- disnixos
+- dydisnix
+- hydra-unstable
+- lowdown
+- nix-update
+- nixFlakes (nixUnstable)
+- nixpkgs-review
