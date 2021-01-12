@@ -1,74 +1,57 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tbb: 2019_U9 -> 2021.1.1
-Date: Tue, 12 Jan 2021 13:12:35 +0000
-Message-ID: <109113.patch.349fca7a6314@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ispc: 1.13.0 -> 1.15.0
+Date: Tue, 12 Jan 2021 13:12:36 +0000
+Message-ID: <109113.patch.bfc0e25fa885@nixpkgs.nixlore.dev>
 In-Reply-To: <109113@nixpkgs.nixlore.dev>
 References: <109113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113/commits/349fca7a6314f591f1d0aadc9ef45ac9e43bcfa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113/commits/bfc0e25fa885713a9994f798735901f1baa34790
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tbb/default.nix | 37 ++++++++++------------
- 1 file changed, 16 insertions(+), 21 deletions(-)
+ pkgs/development/compilers/ispc/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-index 264b34125a87..a2a6ed10c5e5 100644
---- a/pkgs/development/libraries/tbb/default.nix
-+++ b/pkgs/development/libraries/tbb/default.nix
-@@ -1,35 +1,30 @@
--{ stdenv, fetchFromGitHub, fixDarwinDylibNames, compiler ? if stdenv.cc.isClang then "clang" else null, stdver ? null }:
-+{ stdenv
-+, fetchFromGitHub
-+, fixDarwinDylibNames
-+, cmake
-+}:
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 01e1eaca6e1d..ae8248ee873a 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub
++{ stdenv, fetchFromGitHub, fetchpatch
+ , cmake, which, m4, python3, bison, flex, llvmPackages
  
- with stdenv.lib; stdenv.mkDerivation rec {
-   pname = "tbb";
--  version = "2019_U9";
-+  version = "2021.1.1";
+   # the default test target is sse4, but that is not supported by all Hydra agents
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname   = "ispc";
+-  version = "1.13.0";
++  version = "1.15.0";
  
    src = fetchFromGitHub {
--    owner = "01org";
--    repo = "tbb";
--    rev = version;
--    sha256 = "1a39nflw7b2n51jfp3fdprnkpgzaspzww1dckfvaigflfli9s8rj";
-+    owner = "oneapi-src";
-+    repo = "oneTBB";
-+    rev = "v${version}";
-+    sha256 = "sha256-uI6q+1okoJ7x88ay7XTNMhT+0uYDfu+1zf0RcGCyilc=";
+     owner  = pname;
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "1l74xkpwwxc38k2ngg7mpvswziiy91yxslgfad6688hh1n5jvayd";
++    sha256 = "sha256-W285n/0ehVNxcIASCMEvUUJQXJGm3sKl0jdf+ua4C+A=";
    };
  
--  nativeBuildInputs = optional stdenv.isDarwin fixDarwinDylibNames;
-+  nativeBuildInputs = [ cmake ] ++ optional stdenv.isDarwin fixDarwinDylibNames;
+   nativeBuildInputs = [ cmake which m4 bison flex python3 ];
+@@ -22,7 +22,12 @@ stdenv.mkDerivation rec {
+     llvm llvmPackages.clang-unwrapped
+   ];
  
--  makeFlags = optional (compiler != null) "compiler=${compiler}"
--    ++ optional (stdver != null) "stdver=${stdver}";
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
- 
--  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl ./glibc-struct-mallinfo.patch;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/lib
--    cp "build/"*release*"/"*${stdenv.hostPlatform.extensions.sharedLibrary}* $out/lib/
--    mv include $out/
--    rm $out/include/index.html
--
--    runHook postInstall
-+  # tbb detects this compiler as Clang instead of AppleClang
-+  prePatch = stdenv.lib.optional stdenv.hostPlatform.isDarwin ''
-+    mv cmake/compilers/AppleClang.cmake cmake/compilers/Clang.cmake
-   '';
- 
--  enableParallelBuilding = true;
-+  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl ./glibc-struct-mallinfo.patch;
- 
-   meta = {
-     description = "Intel Thread Building Blocks C++ Library";
++
+   postPatch = ''
++    # clang is not installed into the LLVM prefix in NixOS
++    # FIXME: in the next release LLVMConfig.cmake will be called FindLLVM.cmake
++    sed -i -e 's!NO_DEFAULT_PATH!!' cmake/LLVMConfig.cmake
++
+     substituteInPlace CMakeLists.txt \
+       --replace curses ncurses
+     substituteInPlace cmake/GenerateBuiltins.cmake \
