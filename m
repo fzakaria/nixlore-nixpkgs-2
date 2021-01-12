@@ -1,36 +1,36 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libcap_ng: 0.8 -> 0.8.2
-Date: Tue, 12 Jan 2021 11:28:31 +0000
-Message-ID: <109102.patch.e2531f09bc5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libcap: 2.44 -> 2.46
+Date: Tue, 12 Jan 2021 11:28:32 +0000
+Message-ID: <109102.patch.0d9b2c4b16b3@nixpkgs.nixlore.dev>
 In-Reply-To: <109102@nixpkgs.nixlore.dev>
 References: <109102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109102/commits/e2531f09bc5a60c53755f6892f5a00162a80c36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109102/commits/0d9b2c4b16b3ba6124475afab1c6a31624ab7c5b
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libcap-ng/default.nix | 4 ++--
+ pkgs/os-specific/linux/libcap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
-index 27f4ddcce18d..bad98f6af861 100644
---- a/pkgs/os-specific/linux/libcap-ng/default.nix
-+++ b/pkgs/os-specific/linux/libcap-ng/default.nix
-@@ -6,11 +6,11 @@ stdenv.mkDerivation rec {
-   pname = "libcap-ng";
-   # When updating make sure to test that the version with
-   # all of the python bindings still works
--  version = "0.8";
-+  version = "0.8.2";
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index ab78a3a33d8f..dadc8ae49861 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -7,11 +7,11 @@ assert usePam -> pam != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcap";
+-  version = "2.44";
++  version = "2.46";
  
    src = fetchurl {
-     url = "${meta.homepage}/${pname}-${version}.tar.gz";
--    sha256 = "08cy59iassiwbmfxa5v0kb374r80290vv32f5q1mnip11av26kgi";
-+    sha256 = "1sasp1n154aqy9fz0knlb966svm7xg1zjhg1vr4q839bgjvq7h2j";
+     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
+-    sha256 = "1qf80lifygbnxwvqjf8jz5j24n6fqqx4ixnkbf76xs2vrmcq664j";
++    sha256 = "1d6q447wf0iagiyzhfdqcj4cv0dmzc49i0czwikrcv7s2cad3lsf";
    };
  
-   nativeBuildInputs = [ swig ];
+   patches = lib.optional isStatic ./no-shared-lib.patch;
