@@ -1,22 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrs: init at 0.8.6
-Date: Tue, 12 Jan 2021 22:31:16 +0000
-Message-ID: <108945.c759079048@nixpkgs.nixlore.dev>
-In-Reply-To: <108945@nixpkgs.nixlore.dev>
-References: <108945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Tue, 12 Jan 2021 22:31:49 +0000
+Message-ID: <108739.rc556139810@nixpkgs.nixlore.dev>
+In-Reply-To: <108739.rc556060316@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev> <108739.rc556060316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108945#issuecomment-759079048
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r556139810
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -88,51 +71,101 @@ in {
+> [...]
+> -    extraOptions = mkOption {
+> -      type = types.listOf types.str;
+> -      default = [];
+> -      example = [ "-v" "-m randr" ];
+> +    settings = mkOption {
+> +      type = types.submodule {
+> +        freeformType = settingsFormat.type;
+> +      };
 
-Result of `nixpkgs-review pr 108945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Well, this actually works TIL. Even tested for a duplicated key in `[general]` and `[redshift]` with different values in `gammastep`, and this worked as expected (it ignored the `[redshift]` and used the values from `[general]`).
 
-1 package built:
-
-- electrs
+Ok, I think it is fair, going to do like you said here.
