@@ -1,59 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] python3Packages.azure-mgmt-subscription: 0.7.0 -> 1.0.0
-Date: Tue, 12 Jan 2021 00:48:17 +0000
-Message-ID: <109062.patch.22507d45b355@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] python3Packages.msrest: 0.6.18 -> 0.6.19
+Date: Tue, 12 Jan 2021 00:48:18 +0000
+Message-ID: <109062.patch.419cf26632c0@nixpkgs.nixlore.dev>
 In-Reply-To: <109062@nixpkgs.nixlore.dev>
 References: <109062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/22507d45b355aa5ad0058bb0780119c6cb543f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/419cf26632c05ab9325565ccf51655627d8d3b14
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-subscription/default.nix   | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/msrest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
-index d0a5845d9055..d4238cc8204f 100644
---- a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
-@@ -4,30 +4,33 @@
- , msrest
- , msrestazure
- , azure-common
-+, azure-mgmt-core
- , azure-mgmt-nspkg
- , isPy3k
+diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
+index 1f21778f7db8..21b93bf5bfe3 100644
+--- a/pkgs/development/python-modules/msrest/default.nix
++++ b/pkgs/development/python-modules/msrest/default.nix
+@@ -18,7 +18,7 @@
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-subscription";
--  version = "0.7.0";
-+  version = "1.0.0";
+-  version = "0.6.18";
++  version = "0.6.19";
+   pname = "msrest";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "37f570b8872ae65dce312da116588ab8407a5c8a10d959597e61d19b21799f77";
-+    sha256 = "22f606f298419f466a8149811fc762686c93da00a7dc15d3b7cdbf22b96cf5db";
+   # no tests in PyPI tarball
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "Azure";
+     repo = "msrest-for-python";
+     rev = "v${version}";
+-    sha256 = "0j0dbca47qnxnhpfgj3v5bglg8dpx2cy1psix8kp3ldrkf6rjwdb";
++    sha256 = "sha256-hcUJrWw5EU0aO5Gyhn5+LmuRQN9Bom59cTz3maQ0jvw=";
    };
  
    propagatedBuildInputs = [
-+    azure-common
-+    azure-mgmt-core
-     msrest
-     msrestazure
--    azure-common
-   ] ++ lib.optionals (!isPy3k) [
-     azure-mgmt-nspkg
-   ];
- 
-   # has no tests
-   doCheck = false;
-+  pythonImportsCheck = [ "azure.mgmt.subscription" ];
- 
-   meta = with lib; {
-     description = "This is the Microsoft Azure Subscription Management Client Library";
