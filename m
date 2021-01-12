@@ -1,15 +1,28 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: synapse-0.2.99.4: 1 advisory [6.5]
-Date: Tue, 12 Jan 2021 20:59:25 +0000
-Message-ID: <109221.c758981820@nixpkgs.nixlore.dev>
-In-Reply-To: <109221@nixpkgs.nixlore.dev>
-References: <109221@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 98: terraform-0.12.30: 1 advisory [9.8]
+Date: Tue, 12 Jan 2021 20:59:26 +0000
+Message-ID: <109222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109221#issuecomment-758981820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109222
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #106246, #91005
+[search](https://search.nix.gsc.io/?q=terraform&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=terraform+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-9057](https://nvd.nist.gov/vuln/detail/CVE-2018-9057) CVSSv3=9.8 (nixos-unstable)
+
+Scanned versions: nixos-unstable: 257cbbcd3ab.
+
+Cc @Chili-Man
+Cc @babariviere
+Cc @kalbasit
+Cc @marsam
+Cc @peterhoeg
+Cc @timstott
+Cc @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109222
