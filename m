@@ -1,32 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.strictyaml: 1.1.1 -> 1.3.0
-Date: Tue, 12 Jan 2021 02:29:16 +0000
-Message-ID: <109072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.strictyaml: 1.1.1 -> 1.3.0
+Date: Tue, 12 Jan 2021 02:29:17 +0000
+Message-ID: <109072.patch.54c18a3ae4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <109072@nixpkgs.nixlore.dev>
+References: <109072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109072/commits/54c18a3ae4e22af71441be0852968ed15e373bf9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine bump of packages I maintain
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109072
-base-commit: 57292d75cf1dada49b960b407e72fe97100fa9e8
+ pkgs/development/python-modules/strictyaml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strictyaml/default.nix b/pkgs/development/python-modules/strictyaml/default.nix
+index ee18a6ca6b22..8f383b60b175 100644
+--- a/pkgs/development/python-modules/strictyaml/default.nix
++++ b/pkgs/development/python-modules/strictyaml/default.nix
+@@ -7,13 +7,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.1.1";
++  version = "1.3.0";
+   pname = "strictyaml";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ea2bb97aacc12fff7df11bd4cb4ae64b1418a0311fbd1611445cc59dc650bdd3";
++    sha256 = "f640ae4e6fe761c3ae7138092c3dcb9b5050ec56e9cbac45d8a6b549d7ec973c";
+   };
+ 
+   propagatedBuildInputs = [ ruamel_yaml python-dateutil ];
