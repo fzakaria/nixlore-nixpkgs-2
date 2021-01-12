@@ -1,64 +1,23 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpegthumbnailer: enable generation of thumbnailer file, misc cleanups
-Date: Tue, 12 Jan 2021 03:49:23 +0000
-Message-ID: <109077.patch.4ce3a2d2f29e@nixpkgs.nixlore.dev>
-In-Reply-To: <109077@nixpkgs.nixlore.dev>
-References: <109077@nixpkgs.nixlore.dev>
+Subject: darwin: propose exporting headers to $out/usr/include
+Date: Tue, 12 Jan 2021 03:49:40 +0000
+Message-ID: <109078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109077/commits/4ce3a2d2f29e270a069162fd474e551fcb8dc1c9
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109078
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing "-DENABLE_THUMBNAILER=ON" to CMake causes it to install
-"ffmpegthumbnailer.thumbnailer" into /share/thumbnailers, making it
-actually usable with desktop environments.
+Normally we export headers to `$out/include`. However, according to https://clang.llvm.org/docs/UsersManual.html#relocatable-pch-files
+> If the headers are installed in some other system root, the -isysroot option can be used provide a different system root from which the headers will be based. For example, -isysroot /Developer/SDKs/MacOSX10.4u.sdk will look for mylib.h in /Developer/SDKs/MacOSX10.4u.sdk/usr/include/mylib.h.
 
-Cleanups:
-- remove trailing whitespace
-- change pkgconfig -> pkg-config
-- change license from gpl2 to gpl2Plus
+In order to use `-isysroot`, the prefix `/usr` can not be striped, otherwise we can only use `-I`. I have found several cases where we are patching Makefile with `-I${someLib}/include`, but in fact we could have it solved  by simply setting variable `SDKROOT=${someLib}`. 
 
-(cherry picked from commit 6a4695b758e3d9e680a32e4da7815a7a3198dd77)
+Therefore, I hope we can make an agreement following apple's sdk structure, for darwin libraries we should use `$out/usr/include` `$out/usr/lib` rather than `$out/include` `$out/lib`, and `$out/System/Library` rather than `$out/Library`.
+
+ping @LnL7 @matthewbauer @Infinisil @SuperSandro2000 @siraben
+
 ---
- pkgs/development/libraries/ffmpegthumbnailer/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-index 4e3c10e8829d..6c8e689840e8 100644
---- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-+++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, stdenv, ffmpeg_3, cmake, libpng, pkgconfig, libjpeg
-+{ fetchFromGitHub, stdenv, ffmpeg_3, cmake, libpng, pkg-config, libjpeg
- }:
- 
- stdenv.mkDerivation rec {
-@@ -12,13 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1bakbr714j7yxdal1f5iq0gcl4cxggbbgj227ihdh5kvygqlwich";
-   };
- 
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [ ffmpeg_3 libpng libjpeg ];
-+  cmakeFlags = [ "-DENABLE_THUMBNAILER=ON" ];
- 
-   meta = with stdenv.lib;  {
-     homepage = "https://github.com/dirkvdb/ffmpegthumbnailer";
-     description = "A lightweight video thumbnailer";
--    longDescription = "FFmpegthumbnailer is a lightweight video 
-+    longDescription = "FFmpegthumbnailer is a lightweight video
-         thumbnailer that can be used by file managers to create thumbnails
-         for your video files. The thumbnailer uses ffmpeg o decode frames
-         from the video files, so supported videoformats depend on the
-@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
-         The only dependencies are ffmpeg and libpng.
-     ";
-     platforms = platforms.linux;
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     maintainers = [ maintainers.jagajaga ];
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/109078
