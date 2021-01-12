@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netsniff-ng: 0.6.7 -> 0.6.8
-Date: Tue, 12 Jan 2021 14:56:37 +0000
-Message-ID: <109049.merged.1610463397@nixpkgs.nixlore.dev>
-In-Reply-To: <109049@nixpkgs.nixlore.dev>
-References: <109049@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lens:_1.2.3_=E2=86=92_1.2.4?=
+Date: Tue, 12 Jan 2021 15:03:17 +0000
+Message-ID: <108968.r566360915@nixpkgs.nixlore.dev>
+In-Reply-To: <108968@nixpkgs.nixlore.dev>
+References: <108968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108968#pullrequestreview-566360915
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8484a730590f0e9a0965e05dd5996e57705729ea.
+Approved.
+
+Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>
