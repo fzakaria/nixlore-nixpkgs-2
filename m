@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Trinity Desktop Environment
-Date: Tue, 12 Jan 2021 20:57:32 +0000
-Message-ID: <108967.c758979040@nixpkgs.nixlore.dev>
-In-Reply-To: <108967@nixpkgs.nixlore.dev>
-References: <108967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
+Date: Tue, 12 Jan 2021 21:18:45 +0000
+Message-ID: <109035.rc556101844@nixpkgs.nixlore.dev>
+In-Reply-To: <109035.rc555705306@nixpkgs.nixlore.dev>
+References: <109035@nixpkgs.nixlore.dev> <109035.rc555705306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108967#issuecomment-758979040
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r556101844
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not matter if it is “lighter”, the main issue are integration costs. GTK-based DEs are easy to integrate because GNOME platforms is, for better or worse, based on C and simple build systems that do not make many assumptions about the system.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -116,6 +117,27 @@ in {
+> [...]
+> +    phpExtraExtensions = mkOption {
+> +      type = with types; mkOptionType {
+> +        name = "selectorFunction";
+> +        description = "Function that selects PHP extensions from the list of available ones";
+> +        check = isFunction;
+> +        merge = _location: selectors: all: concatLists (map (selector: selector.value all) selectors);
+> +        emptyValue = _all: [];
+> +      };
 
-Qt, on the other hand, is notably hard to integrate because it relies heavily on dynamically loaded modules that do not have stable ABI. If Trinity is anything like Qt5 based applications and Plasma, it will require heavy patches and I doubt anyone will find time to package it unless they really want to use it or someone pays them to do it.
+Yeah sounds good. Then I think we can roll with this custom type here for now and once above PR is merged (or one like it, more likely) replace it
