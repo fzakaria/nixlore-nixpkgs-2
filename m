@@ -1,31 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searx: 0.17.0 -> 0.18.0
-Date: Tue, 12 Jan 2021 22:38:14 +0000
-Message-ID: <109114.rc556143254@nixpkgs.nixlore.dev>
-In-Reply-To: <109114.patch.100bf61e6fec@nixpkgs.nixlore.dev>
-References: <109114@nixpkgs.nixlore.dev> <109114.patch.100bf61e6fec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.power-theme: init at 2020-11-18
+Date: Tue, 12 Jan 2021 22:40:40 +0000
+Message-ID: <109056.merged.1610491240@nixpkgs.nixlore.dev>
+In-Reply-To: <109056@nixpkgs.nixlore.dev>
+References: <109056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109114#discussion_r556143254
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
-> @@ -4,20 +4,28 @@ with python3Packages;
-> [...]
->    };
->  
-> +  patches = [
-> +    ./test_json_serial.patch
-> +  ];
-> +
->    postPatch = ''
->      sed -i 's/==.*$//' requirements.txt
-
-Instead of adding a patch, you can use `sed` here to simply delete the test:
-```
-    # skip failing test
-    sed -i '/test_json_serial(/,+3d' tests/unit/test_standalone_searx.py
-```
+Merged into master as a16035fbce48090cd8768cfbd3d028ca1cbdea79.
