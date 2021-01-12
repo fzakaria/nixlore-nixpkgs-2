@@ -1,20 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tbb: 2019_U9 -> 2021.1.1
-Date: Tue, 12 Jan 2021 13:16:24 +0000
-Message-ID: <109113.rc555761570@nixpkgs.nixlore.dev>
-In-Reply-To: <109113.patch.349fca7a6314@nixpkgs.nixlore.dev>
-References: <109113@nixpkgs.nixlore.dev> <109113.patch.349fca7a6314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
+Date: Tue, 12 Jan 2021 13:26:10 +0000
+Message-ID: <109065.rc555767453@nixpkgs.nixlore.dev>
+In-Reply-To: <109065.rc555455919@nixpkgs.nixlore.dev>
+References: <109065@nixpkgs.nixlore.dev> <109065.rc555455919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#discussion_r555761570
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#discussion_r555767453
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -1,36 +1,26 @@
-> -{ stdenv, fetchFromGitHub, fixDarwinDylibNames, compiler ? if stdenv.cc.isClang then "clang" else null, stdver ? null }:
+> diff --git a/nixos/modules/services/hardware/auto-cpufreq.nix b/nixos/modules/services/hardware/auto-cpufreq.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        User = "root";
+> +        ExecStart = "${pkgs.auto-cpufreq}/bin/auto-cpufreq --daemon";
+> +        StandardOutput = "append:/var/log/auto-cpufreq.log";
+> +      };
+> +      unitConfig.ConditionPathExists = "/var/log/auto-cpufreq.log";
 
-I don't think specifying a compiler is needed anymore.
-Otherwise using `overrideAttrs` to set cmakeFlags should be easy enough. same for setting the c++ standard.
+The problem is that the package doesn't currently include the service file. Should I include it in this PR as a separate commit?
