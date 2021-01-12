@@ -1,20 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdg: 4.0.1 -> 5.0.1
-Date: Tue, 12 Jan 2021 03:19:41 +0000
-Message-ID: <109074.c758368392@nixpkgs.nixlore.dev>
-In-Reply-To: <109074@nixpkgs.nixlore.dev>
-References: <109074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] python3Packages.paramiko: 2.7.1 -> 2.7.2, python3Packages.sshtunnel: 0.3.1 -> 0.4.0
+Date: Tue, 12 Jan 2021 03:43:12 +0000
+Message-ID: <109068.rc555491187@nixpkgs.nixlore.dev>
+In-Reply-To: <109068.rc555466412@nixpkgs.nixlore.dev>
+References: <109068@nixpkgs.nixlore.dev> <109068.rc555466412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109074#issuecomment-758368392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109068#discussion_r555491187
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/109074
+> diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+> @@ -14,20 +14,13 @@
+> [...]
+>      inherit pname version;
+> -    sha256 = "920492895db8013f6cc0179293147f830b8c7b21fdfc839b6bad760c27459d9f";
+> +    sha256 = "7f36f4ba2c0d81d219f4595e35f70d56cc94f9ac40a6acdf51d6ca210ce65035";
+>    };
+>  
+> -  patches = [
+> -    # fix RSA key loading with cryptography 3.1, remove >2.7.1
+> -    (fetchpatch {
 
-4 packages built:
-python37Packages.goobook python37Packages.xdg python38Packages.goobook python38Packages.xdg
-```
+done
