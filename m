@@ -1,33 +1,29 @@
-From: "Dmitry Ivankov" <divanorama@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycrypto: 1.7.12 -> 1.7.13
-Date: Tue, 12 Jan 2021 18:09:02 +0000
-Message-ID: <109135.patch.c249d03341cf@nixpkgs.nixlore.dev>
-In-Reply-To: <109135@nixpkgs.nixlore.dev>
-References: <109135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enum4linux-ng: init at 1.0.0
+Date: Tue, 12 Jan 2021 18:09:03 +0000
+Message-ID: <109091.rc555973890@nixpkgs.nixlore.dev>
+In-Reply-To: <109091.patch.9df436f7a0da@nixpkgs.nixlore.dev>
+References: <109091@nixpkgs.nixlore.dev> <109091.patch.9df436f7a0da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109135/commits/c249d03341cf5bcb837e03c2f0f4d22accc63f72
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109091#discussion_r555973890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/mycrypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/enum4linux-ng/default.nix b/pkgs/tools/security/enum4linux-ng/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +, samba
+> +, stdenv
+> +}:
+> +
+> +buildPythonApplication rec {
+> +  pname = "enum4linux-ng";
+> +  # https://github.com/cddmp/enum4linux-ng/issues/12
+> +  version = "20210112-${stdenv.lib.strings.substring 0 7 rev}";
 
-diff --git a/pkgs/applications/blockchains/mycrypto/default.nix b/pkgs/applications/blockchains/mycrypto/default.nix
-index 77e603e8380b..b884f044efe0 100644
---- a/pkgs/applications/blockchains/mycrypto/default.nix
-+++ b/pkgs/applications/blockchains/mycrypto/default.nix
-@@ -4,8 +4,8 @@
- 
- let
-   pname = "MyCrypto";
--  version = "1.7.12";
--  sha256 = "0zmdmkli9zxygrcvrd4lbi0xqyq32dqlkxby8lsjknj1nd6l26n3";
-+  version = "1.7.13";
-+  sha256 = "15m21n68lxnz6fxwf1bb3cxg5qi6nrwcnqymiw8s9wizvv575vj7";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
+```suggestion
+  version = "20210112-${lib.strings.substring 0 7 rev}";
+```
