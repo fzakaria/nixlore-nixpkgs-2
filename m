@@ -1,17 +1,25 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
-Date: Sun, 10 Jan 2021 13:18:12 +0000
-Message-ID: <97883.c757474901@nixpkgs.nixlore.dev>
-In-Reply-To: <97883@nixpkgs.nixlore.dev>
-References: <97883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: improve type-checking and hardening
+Date: Tue, 12 Jan 2021 06:03:05 +0000
+Message-ID: <97740.c758426291@nixpkgs.nixlore.dev>
+In-Reply-To: <97740@nixpkgs.nixlore.dev>
+References: <97740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-757474901
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97740#issuecomment-758426291
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @misuzu what do you mean network doesn't work?
+`openFirewall` seems broken when `ORPort` contains just an int:
 
-There are no DHCP requests over ethernet from my rpi4 when started without `8250.nr_uarts=1`. I suspect the kernel just not starting.
+```
+error: value is an integer while a set was expected, at /nix/store/7g5sba5r5nyd9z8c722rvqybl1vpjxmh-nixpkgs/nixos/modules/services/security/tor.nix:912:95
+```
+
+```
+concatMap (o: optional (isInt o && o > 0 || o ? "port" && isInt o.port && o.port > 0) o.port)
+```
+
+This always accesses `o.port` even if `isInt`.
