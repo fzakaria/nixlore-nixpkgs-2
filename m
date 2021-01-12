@@ -1,29 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babelfish: init at 0.1.3
-Date: Tue, 12 Jan 2021 21:06:39 +0000
-Message-ID: <108946.rc556094806@nixpkgs.nixlore.dev>
-In-Reply-To: <108946.rc556075226@nixpkgs.nixlore.dev>
-References: <108946@nixpkgs.nixlore.dev> <108946.rc556075226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Tue, 12 Jan 2021 21:06:58 +0000
+Message-ID: <108739.rc556095008@nixpkgs.nixlore.dev>
+In-Reply-To: <108739.rc556067235@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev> <108739.rc556067235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108946#discussion_r556094806
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r556095008
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/babelfish.nix b/pkgs/shells/fish/babelfish.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -88,51 +71,101 @@ in {
 > [...]
+> +      }
+> +    ];
 > +
-> +  vendorSha256 = "0xjy50wciw329kq1nkd7hhaipcp4fy28hhk6cdq21qwid6g21gag";
-> +
-> +  meta = with lib; {
-> +    description = "Translate bash scripts to fish";
-> +    homepage = "https://github.com/bouk/babelfish";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ bouk kevingriffin ];
+> +    services.redshift.settings = {
+> +      ${mainSection}.location-provider = lcfg.provider;
+> +      manual = mkIf isManual {
+> +        lat = mkIf options.location.latitude.isDefined lcfg.latitude;
+> +        lon = mkIf options.location.longitude.isDefined lcfg.longitude;
 
-Ah, I see.
-
-Well, still better to be explicit about it (especially considering the manual says "Platforms should be set").
+Can location provider be set to `null` :thinking: ? If yes,  I think I can remove those `mkIf`s for latitude/longitude.
