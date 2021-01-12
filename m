@@ -1,27 +1,17 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
-Date: Tue, 12 Jan 2021 13:26:10 +0000
-Message-ID: <109065.rc555767453@nixpkgs.nixlore.dev>
-In-Reply-To: <109065.rc555455919@nixpkgs.nixlore.dev>
-References: <109065@nixpkgs.nixlore.dev> <109065.rc555455919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 4.23.0 -> 5.9.0
+Date: Tue, 12 Jan 2021 13:27:38 +0000
+Message-ID: <109090.r566265080@nixpkgs.nixlore.dev>
+In-Reply-To: <109090@nixpkgs.nixlore.dev>
+References: <109090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#discussion_r555767453
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109090#pullrequestreview-566265080
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/auto-cpufreq.nix b/nixos/modules/services/hardware/auto-cpufreq.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = "root";
-> +        ExecStart = "${pkgs.auto-cpufreq}/bin/auto-cpufreq --daemon";
-> +        StandardOutput = "append:/var/log/auto-cpufreq.log";
-> +      };
-> +      unitConfig.ConditionPathExists = "/var/log/auto-cpufreq.log";
+Approved.
 
-The problem is that the package doesn't currently include the service file. Should I include it in this PR as a separate commit?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
