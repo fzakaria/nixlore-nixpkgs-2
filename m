@@ -1,53 +1,50 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] python3Packages.azure-mgmt-netapp: 0.14.0 -> 0.15.0
-Date: Tue, 12 Jan 2021 00:48:09 +0000
-Message-ID: <109062.patch.0703f73057a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] python3Packages.azure-mgmt-notificationhubs: 2.1.0 -> 7.0.0
+Date: Tue, 12 Jan 2021 00:48:10 +0000
+Message-ID: <109062.patch.5ac9b6a0ada9@nixpkgs.nixlore.dev>
 In-Reply-To: <109062@nixpkgs.nixlore.dev>
 References: <109062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/0703f73057a58c4b74a0a318f921a190834982c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109062/commits/5ac9b6a0ada981c41ae28f6ae7f0c09548b7c3c8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-netapp/default.nix     | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/azure-mgmt-notificationhubs/default.nix  | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-index a57bbe07f563..a89d94f3d706 100644
---- a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-@@ -1,21 +1,27 @@
- { lib, buildPythonPackage, fetchPypi, isPy27
- , azure-common
-+, azure-mgmt-core
+diff --git a/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix b/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix
+index 7b4985c53331..bf9d9bab576b 100644
+--- a/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix
+@@ -4,23 +4,25 @@
  , msrest
  , msrestazure
+ , azure-common
++, azure-mgmt-core
+ , azure-mgmt-nspkg
  }:
  
  buildPythonPackage rec {
--  version = "0.14.0";
-+  version = "0.15.0";
-   pname = "azure-mgmt-netapp";
-   disabled = isPy27;
+   pname = "azure-mgmt-notificationhubs";
+-  version = "2.1.0";
++  version = "7.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6fd915e68d314bec8b56c6ece194005d2c4fc97478fc1f797639d4a6913c1539";
-+    sha256 = "5e98c360609a77b443b2fe431e0337e5cb705b4f02d0204791f9985f7ce68836";
      extension = "zip";
+-    sha256 = "10w53ida2nlx73vd1pczh4mkpg0lag1h19yyklx3yvgsyvahj25h";
++    sha256 = "92ffed71a2999ff5db41afd66c6ba5cfef9d467f732c7bb45b7c41db371c6e4a";
    };
  
--  propagatedBuildInputs = [ azure-common msrest msrestazure ];
-+  propagatedBuildInputs = [
-+    azure-common
+   propagatedBuildInputs = [
+     msrest
+     msrestazure
+     azure-common
 +    azure-mgmt-core
-+    msrest
-+    msrestazure
-+  ];
+     azure-mgmt-nspkg
+   ];
  
-   # no tests included
-   doCheck = false;
