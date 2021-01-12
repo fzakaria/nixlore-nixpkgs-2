@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: cvs-1.12.13: 1 advisory [7.5]
-Date: Tue, 12 Jan 2021 20:28:24 +0000
-Message-ID: <109153.c758927487@nixpkgs.nixlore.dev>
-In-Reply-To: <109153@nixpkgs.nixlore.dev>
-References: <109153@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 98: dex-0.9.0: 1 advisory [9.6]
+Date: Tue, 12 Jan 2021 20:28:25 +0000
+Message-ID: <109154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109153#issuecomment-758927487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109154
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #99751
+[search](https://search.nix.gsc.io/?q=dex&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=dex+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-26290](https://nvd.nist.gov/vuln/detail/CVE-2020-26290) CVSSv3=9.6 (nixos-20.09, nixos-unstable)
+
+Scanned versions: nixos-20.09: aa5b9cd16b9; nixos-unstable: 257cbbcd3ab.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109154
