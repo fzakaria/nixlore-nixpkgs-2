@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: 0.10.0 -> 0.11.0
-Date: Tue, 12 Jan 2021 06:08:12 +0000
-Message-ID: <107557.c758428324@nixpkgs.nixlore.dev>
-In-Reply-To: <107557@nixpkgs.nixlore.dev>
-References: <107557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrascan: init at 1.2.0
+Date: Tue, 12 Jan 2021 08:06:47 +0000
+Message-ID: <107752.c758482493@nixpkgs.nixlore.dev>
+In-Reply-To: <107752@nixpkgs.nixlore.dev>
+References: <107752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107557#issuecomment-758428324
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107752#issuecomment-758482493
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have seen this issue with cargo-vendor before but also don't have a solution for it.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 107752` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- terrascan
