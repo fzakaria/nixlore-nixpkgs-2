@@ -1,36 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pylutron: init at 0.2.6
-Date: Tue, 12 Jan 2021 22:24:41 +0000
-Message-ID: <109232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pylutron: init at 0.2.6
+Date: Tue, 12 Jan 2021 22:24:42 +0000
+Message-ID: <109232.patch.feda71706b97@nixpkgs.nixlore.dev>
+In-Reply-To: <109232@nixpkgs.nixlore.dev>
+References: <109232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109232/commits/feda71706b97439b787c250ed2c026f065920ce7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for controlling a Lutron RadioRA 2 system.
-
-https://github.com/thecynic/pylutron
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   -  [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109232
-base-commit: 73e81189bdb8478798721b88f1f12d25d378d439
+ .../python-modules/pylutron/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylutron/default.nix
+
+diff --git a/pkgs/development/python-modules/pylutron/default.nix b/pkgs/development/python-modules/pylutron/default.nix
+new file mode 100644
+index 000000000000..90a45640812e
+--- /dev/null
++++ b/pkgs/development/python-modules/pylutron/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "pylutron";
++  version = "0.2.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1q8qdy26s9hvfsh75pak7xiqjwrwsgq18p4d86dwf4dwmy5s4qj1";
++  };
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pylutron" ];
++
++  meta = with lib; {
++    description = "Python library for controlling a Lutron RadioRA 2 system";
++    homepage = "https://github.com/thecynic/pylutron";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce7daebb8723..76ea9ee71733 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5466,6 +5466,8 @@ in {
+ 
+   PyLTI = callPackage ../development/python-modules/pylti { };
+ 
++  pylutron = callPackage ../development/python-modules/pylutron { };
++
+   pymacaroons = callPackage ../development/python-modules/pymacaroons { };
+ 
+   pymaging = callPackage ../development/python-modules/pymaging { };
