@@ -1,16 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] Firefox 84.0.2
-Date: Tue, 12 Jan 2021 05:28:33 +0000
-Message-ID: <109083.c758412416@nixpkgs.nixlore.dev>
-In-Reply-To: <109083@nixpkgs.nixlore.dev>
-References: <109083@nixpkgs.nixlore.dev>
+Subject: Re: python36Packages.cffi: build is broken
+Date: Tue, 12 Jan 2021 05:51:50 +0000
+Message-ID: <109079.c758421825@nixpkgs.nixlore.dev>
+In-Reply-To: <109079@nixpkgs.nixlore.dev>
+References: <109079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109083#issuecomment-758412416
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109079#issuecomment-758421825
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test firefox
-@GrahamcOfBorg test firefox-esr
+Duplicate of #108243
