@@ -1,29 +1,31 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuse: init at 0.8
-Date: Tue, 12 Jan 2021 14:59:00 +0000
-Message-ID: <109064.rc555835478@nixpkgs.nixlore.dev>
-In-Reply-To: <109064.rc555740525@nixpkgs.nixlore.dev>
-References: <109064@nixpkgs.nixlore.dev> <109064.rc555740525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 4.5.1 -> 5.0.0
+Date: Tue, 12 Jan 2021 15:04:34 +0000
+Message-ID: <109119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109064#discussion_r555835478
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109119
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/abuse/default.nix b/pkgs/games/abuse/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ copyDesktopItems ];
-> +  buildInputs       = [ SDL SDL_mixer freepats ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Side-scroller action game that pits you against ruthless alien killers";
-> +    homepage    = "http://abuse.zoy.org/";
-> +    license     = with licenses; [ publicDomain gpl2Plus wtfpl unfree ];
+###### Motivation for this change
 
-It isn't, I was under the impression that there is no consistent usage of the license field in case more than one license is listed. Sometimes it means "or" (I can pick which license to use, at my discretion), sometimes it means "some parts are such others are such". But I have not seen any written notice on the recommended usage.
+###### Things done
 
-Should I change this to just unfree?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109119
+base-commit: 5e6a2334294b1163170e9aa6146bf298c07d2e2c
