@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.26 -> 2.2.27
-Date: Tue, 12 Jan 2021 01:44:41 +0000
-Message-ID: <109051.c758338584@nixpkgs.nixlore.dev>
-In-Reply-To: <109051@nixpkgs.nixlore.dev>
-References: <109051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
+Date: Tue, 12 Jan 2021 01:51:11 +0000
+Message-ID: <108999.rc555459296@nixpkgs.nixlore.dev>
+In-Reply-To: <108999.rc554781670@nixpkgs.nixlore.dev>
+References: <108999@nixpkgs.nixlore.dev> <108999.rc554781670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109051#issuecomment-758338584
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#discussion_r555459296
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think this should go to master but I discovered some of us have really different priorities (preventing mass-rebuilds on master versus getting nixos-unstable unblocked asap), which is fully okay.
+> diff --git a/pkgs/applications/science/electronics/openboardviewer/default.nix b/pkgs/applications/science/electronics/openboardviewer/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  src_wgl = fetchurl {
+> +    url = "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/e82287b71f66a88194f4a39e35fdac83dbf72707/xml/wgl.xml";
+> +    sha256 = "4f36192884ce3e95b3a27d4ae1763fa57aba677fd31b421f8c496140f17538b6";
+> +  };
+> +
+> +  buildInputs = with pkgs; [
+> +    (SDL2.override { withStatic = true; }).dev
+> +    gnumake cmake python3Full pkg-config zlib
+
+Why not?
