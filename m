@@ -1,22 +1,19 @@
-From: "reyman" <reyman@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Tue, 12 Jan 2021 14:49:42 +0000
-Message-ID: <97274.rc555828337@nixpkgs.nixlore.dev>
-In-Reply-To: <97274.rc549563977@nixpkgs.nixlore.dev>
-References: <97274@nixpkgs.nixlore.dev> <97274.rc549563977@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ can't boot with latest kernel 5.7.19
+Date: Tue, 12 Jan 2021 17:32:43 +0000
+Message-ID: <97064.c758818947@nixpkgs.nixlore.dev>
+In-Reply-To: <97064@nixpkgs.nixlore.dev>
+References: <97064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274#discussion_r555828337
-X-GitHub-Login: reyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97064#issuecomment-758818947
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mailpile/default.nix b/pkgs/applications/networking/mailreaders/mailpile/default.nix
-> @@ -1,14 +1,21 @@
-> -{ stdenv, fetchFromGitHub, python2Packages, gnupg1orig, openssl, git }:
-> +{ stdenv
-> +, fetchFromGitHub
-> +, python2Packages
+I can confirm that on my RPi 3B (nonplussed I believe), the patch by @petabyteboy as built into the firmware partition of [this image](https://hydra.nixos.org/build/134993104/download/1/nixos-sd-image-21.03pre263065.bab15d6bcd1-aarch64-linux.img.zst) permits me to load kernel 5.9.16 whereas before I would have the OP symptoms of hanging at "Starting Kernel..." and no system services starting.
 
-I'm not sure about that, mailpile 1.0 target python 3+, actually don't know where dev are on this point, i ask here : https://github.com/mailpile/Mailpile/issues/160
+I am confused though. "Starting Kernel..." is output by syslinux, which is started by u-boot. At the point of issue, control has transferred to syslinux. Isn't the kernel loaded by u-boot a sort of mini-kernel that is independent of the system kernel? Or is there a leaky abstraction that I don't fully understand?
+
+Once I better understand this, I'm happy to update the comments in `rpi.h` and message the u-boot mailing list. Thanks!
