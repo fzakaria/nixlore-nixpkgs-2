@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] languagetool: 5.1 -> 5.2
-Date: Tue, 12 Jan 2021 15:57:19 +0000
-Message-ID: <108912.merged.1610467039@nixpkgs.nixlore.dev>
-In-Reply-To: <108912@nixpkgs.nixlore.dev>
-References: <108912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: init at 0.58.0
+Date: Tue, 12 Jan 2021 16:01:59 +0000
+Message-ID: <108908.c758757062@nixpkgs.nixlore.dev>
+In-Reply-To: <108908@nixpkgs.nixlore.dev>
+References: <108908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108908#issuecomment-758757062
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d61322ad9236e3653bdcadfb8840f45c0da905f8.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- jbang
