@@ -1,29 +1,27 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: 1.2.0 -> 1.2.1
-Date: Tue, 12 Jan 2021 05:08:14 +0000
-Message-ID: <109069.rc555516752@nixpkgs.nixlore.dev>
-In-Reply-To: <109069.patch.90438281efbb@nixpkgs.nixlore.dev>
-References: <109069@nixpkgs.nixlore.dev> <109069.patch.90438281efbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandas: fix tests
+Date: Tue, 12 Jan 2021 05:10:52 +0000
+Message-ID: <109075.c758405671@nixpkgs.nixlore.dev>
+In-Reply-To: <109075@nixpkgs.nixlore.dev>
+References: <109075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109069#discussion_r555516752
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109075#issuecomment-758405671
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-> @@ -1,24 +1,32 @@
-> [...]
->  
-> -    substituteInPlace ./libexec/bats-core/bats \
-> -        --replace 'type -p greadlink readlink' 'type -p ${coreutils}/bin/readlink'
-> -    substituteInPlace ./libexec/bats-core/bats-format-tap-stream \
-> -        --replace grep ${gnugrep}/bin/grep
-> +  installPhase = ''
-> +    ./install.sh $out
-> +    wrapProgram $out/bin/bats --suffix PATH : "${lib.makeBinPath [ bash coreutils gnugrep ]}"
+just a reminder that all of these are currently broken in master:
+```
+https://github.com/NixOS/nixpkgs/pull/109075
 
-After cleaning up the substitutes that didn't apply, I noticed there were still a fair number of grep/coreutils invocations around in other places.
+7 packages marked as broken and skipped:
+mlflow-server python37Packages.mlflow python37Packages.rl-coach python37Packages.trackpy python38Packages.mlflow python38Packages.rl-coach python38Packages.trackpy
 
-Rather than try and find all of these (resholve might be nice for this, but resholve uses bats for its own tests...) I decided to just wrap it. Do you think that'll cause trouble?
+43 packages failed to build:
+apache-airflow cq-editor python37Packages.aplpy python37Packages.arviz python37Packages.caffe python37Packages.dask-glm python37Packages.dask-ml python37Packages.dftfit python37Packages.graspologic python37Packages.imgaug python37Packages.intake python37Packages.mask-rcnn python37Packages.optuna python37Packages.pymatgen-lammps python37Packages.pymc3 python37Packages.qiskit python37Packages.qiskit-aer python37Packages.qiskit-aqua python37Packages.qiskit-ignis python37Packages.reproject python37Packages.spectral-cube python37Packages.sumo python37Packages.sunpy python38Packages.arviz python38Packages.caffe python38Packages.dask-glm python38Packages.dask-ml python38Packages.dftfit python38Packages.graspologic python38Packages.imgaug python38Packages.intake python38Packages.mask-rcnn python38Packages.optuna python38Packages.pymatgen-lammps python38Packages.pymc3 python38Packages.qiskit python38Packages.qiskit-aer python38Packages.qiskit-aqua python38Packages.qiskit-ignis python38Packages.spectral-cube python38Packages.sumo python38Packages.sunpy sageWithDoc
+
+205 packages built:
+csvs-to-sqlite python37Packages.Quandl python37Packages.acoustics python37Packages.altair python37Packages.apptools python37Packages.asdf python37Packages.atomman python37Packages.awkward0 python37Packages.batchgenerators python37Packages.bkcharts python37Packages.cirq python37Packages.clifford python37Packages.cnvkit python37Packages.colorcet python37Packages.csvs-to-sqlite python37Packages.cufflinks python37Packages.dask python37Packages.dask-gateway python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-mpi python37Packages.dask-xgboost python37Packages.datasets python37Packages.datashader python37Packages.distributed python37Packages.drms python37Packages.duckdb python37Packages.envisage python37Packages.fastparquet python37Packages.flammkuchen python37Packages.geopandas python37Packages.glymur python37Packages.google-cloud-automl python37Packages.google-cloud-bigquery python37Packages.heudiconv python37Packages.holoviews python37Packages.hvplot python37Packages.ibis-framework python37Packages.image-match python37Packages.imagecorruptions python37Packages.imbalanced-learn python37Packages.ipydatawidgets python37Packages.lammps-cython python37Packages.mayavi python37Packages.mesa python37Packages.mlxtend python37Packages.nbsmoke python37Packages.nilearn python37Packages.nipype python37Packages.osmnx python37Packages.osmpythontools python37Packages.pandas python37Packages.pandas-datareader python37Packages.partd python37Packages.phik python37Packages.pims python37Packages.ppscore python37Packages.pvlib python37Packages.pyarrow python37Packages.pybids python37Packages.pyfftw python37Packages.pygmt python37Packages.pymatgen python37Packages.pyregion python37Packages.pytest-astropy python37Packages.pytest-astropy-header python37Packages.pytrends python37Packages.pywick python37Packages.qiskit-ibmq-provider python37Packages.qiskit-terra python37Packages.radio_beam python37Packages.rpy2 python37Packages.runway-python python37Packages.scikit-bio python37Packages.scikitimage python37Packages.seaborn python37Packages.shap python37Packages.skorch python37Packages.slicer python37Packages.sparse python37Packages.spyder-kernels_0_5 python37Packages.spyder_3 python37Packages.statsmodels python37Packages.streamz python37Packages.stumpy python37Packages.stytra python37Packages.tablib python37Packages.tensorly python37Packages.test-tube python37Packages.tiledb python37Packages.traittypes python37Packages.transformers python37Packages.uproot3 python37Packages.uproot3-methods python37Packages.vega python37Packages.vega_datasets python37Packages.vidstab python37Packages.wrf-python python37Packages.xarray python37Packages.xgboost python37Packages.yfinance python38Packages.Quandl python38Packages.acoustics python38Packages.altair python38Packages.aplpy python38Packages.apptools python38Packages.asdf python38Packages.atomman python38Packages.awkward0 python38Packages.batchgenerators python38Packages.bkcharts python38Packages.cirq python38Packages.clifford python38Packages.cnvkit python38Packages.colorcet python38Packages.cufflinks python38Packages.dask python38Packages.dask-gateway python38Packages.dask-image python38Packages.dask-jobqueue python38Packages.dask-mpi python38Packages.dask-xgboost python38Packages.datasets python38Packages.datashader python38Packages.distributed python38Packages.drms python38Packages.duckdb python38Packages.envisage python38Packages.fastparquet python38Packages.flammkuchen python38Packages.geopandas python38Packages.glymur python38Packages.google-cloud-automl python38Packages.google-cloud-bigquery python38Packages.holoviews python38Packages.hvplot python38Packages.image-match python38Packages.imagecorruptions python38Packages.imbalanced-learn python38Packages.ipydatawidgets python38Packages.lammps-cython python38Packages.mayavi python38Packages.mesa python38Packages.mlxtend python38Packages.nbsmoke python38Packages.nilearn python38Packages.nipype python38Packages.osmnx python38Packages.osmpythontools python38Packages.pandas python38Packages.pandas-datareader python38Packages.partd python38Packages.phik python38Packages.pims python38Packages.ppscore python38Packages.pvlib python38Packages.pyarrow python38Packages.pybids python38Packages.pyfftw python38Packages.pygmt python38Packages.pymatgen python38Packages.pyregion python38Packages.pytest-astropy python38Packages.pytest-astropy-header python38Packages.pytrends python38Packages.pywick python38Packages.qiskit-ibmq-provider python38Packages.qiskit-terra python38Packages.radio_beam python38Packages.reproject python38Packages.rpy2 python38Packages.runway-python python38Packages.scikit-bio python38Packages.scikitimage python38Packages.seaborn python38Packages.shap python38Packages.skorch python38Packages.slicer python38Packages.sparse python38Packages.spyder-kernels_0_5 python38Packages.spyder_3 python38Packages.statsmodels python38Packages.streamz python38Packages.stumpy python38Packages.stytra python38Packages.tablib python38Packages.tensorly python38Packages.test-tube python38Packages.tiledb python38Packages.traittypes python38Packages.transformers python38Packages.uproot3 python38Packages.uproot3-methods python38Packages.vega python38Packages.vega_datasets python38Packages.vidstab python38Packages.wrf-python python38Packages.xarray python38Packages.xgboost python38Packages.yfinance sage streamlit tebreak truvari visidata
+```
