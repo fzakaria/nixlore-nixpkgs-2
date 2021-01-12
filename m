@@ -1,15 +1,24 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: keycloak-11.0.3: 2 advisories [5.3]
+Subject: Vulnerability roundup 98: kitty-0.18.3: 1 advisory [9.8]
 Date: Tue, 12 Jan 2021 20:41:53 +0000
-Message-ID: <109186.c758953471@nixpkgs.nixlore.dev>
-In-Reply-To: <109186@nixpkgs.nixlore.dev>
-References: <109186@nixpkgs.nixlore.dev>
+Message-ID: <109187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109186#issuecomment-758953471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109187
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #106200
+[search](https://search.nix.gsc.io/?q=kitty&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kitty+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-35605](https://nvd.nist.gov/vuln/detail/CVE-2020-35605) CVSSv3=9.8 (nixos-20.09)
+
+Scanned versions: nixos-20.09: aa5b9cd16b9.
+
+Cc @Luflosi
+Cc @rvolosatovs
+Cc @tex
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109187
