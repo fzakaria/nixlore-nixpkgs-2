@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.09] Firefox 84.0.2
-Date: Tue, 12 Jan 2021 07:17:58 +0000
-Message-ID: <109083.r565991234@nixpkgs.nixlore.dev>
-In-Reply-To: <109083@nixpkgs.nixlore.dev>
-References: <109083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-api-python-client: add missing dependency
+Date: Tue, 12 Jan 2021 07:26:10 +0000
+Message-ID: <109087.r565995436@nixpkgs.nixlore.dev>
+In-Reply-To: <109087@nixpkgs.nixlore.dev>
+References: <109087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109083#pullrequestreview-565991234
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109087#pullrequestreview-565995436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Can you add a pythonImportsCheck to catch this on the future?
