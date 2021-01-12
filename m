@@ -1,10 +1,12 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "Daniel Poelzleithner" <poelzleithner@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt5: Add debugging symbols in development builds
-Date: Tue, 12 Jan 2021 23:24:05 +0000
-Message-ID: <109239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5: Add debugging symbols in development builds
+Date: Tue, 12 Jan 2021 23:24:06 +0000
+Message-ID: <109239.patch.f26043ef9040@nixpkgs.nixlore.dev>
+In-Reply-To: <109239@nixpkgs.nixlore.dev>
+References: <109239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109239/commits/f26043ef90404f0c7d7d8feb439e57a8878edb42
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 qt5 build with developerBuild do not contain debug information as
 they are stripped by the qt build process.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109239
-base-commit: 770a4406ffe781af84bfa1574d5e404f692b0834
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 5d6f91a79113..a24d75fdcd58 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -162,6 +162,8 @@ stdenv.mkDerivation {
+   qtQmlPrefix = "lib/qt-${qtCompatVersion}/qml";
+   qtDocPrefix = "share/doc/qt-${qtCompatVersion}";
+ 
++  dontStrip = developerBuild;
++
+   setOutputFlags = false;
+   preConfigure = ''
+     export LD_LIBRARY_PATH="$PWD/lib:$PWD/plugins/platforms''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+@@ -253,6 +255,7 @@ stdenv.mkDerivation {
+     ++ lib.optionals developerBuild [
+       "-developer-build"
+       "-no-warnings-are-errors"
++      "-force-debug-info"
+     ]
+     ++ (
+       if (!stdenv.hostPlatform.isx86_64) then [
