@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babelfish: add meta.platforms
-Date: Tue, 12 Jan 2021 20:38:32 +0000
-Message-ID: <109178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babelfish: add meta.platforms
+Date: Tue, 12 Jan 2021 20:38:33 +0000
+Message-ID: <109178.patch.afb2191c5f47@nixpkgs.nixlore.dev>
+In-Reply-To: <109178@nixpkgs.nixlore.dev>
+References: <109178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109178/commits/afb2191c5f4707508000ae9d01bb6d869a2013b9
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Otherwise, Hydra will not build it, and it won't be substitutable from
 the cache.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109178
-base-commit: 213286bb181c9b6588bb5c4fa130301cefc90dd0
+ pkgs/shells/fish/babelfish.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/shells/fish/babelfish.nix b/pkgs/shells/fish/babelfish.nix
+index bfe01740f140..d1bd6046d9c6 100644
+--- a/pkgs/shells/fish/babelfish.nix
++++ b/pkgs/shells/fish/babelfish.nix
+@@ -17,5 +17,6 @@ buildGoModule rec {
+     homepage = "https://github.com/bouk/babelfish";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bouk kevingriffin ];
++    platforms = platforms.unix;
+   };
+ }
