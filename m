@@ -1,39 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.minikerberos: 0.2.7 -> 0.2.8
-Date: Tue, 12 Jan 2021 14:27:39 +0000
-Message-ID: <109010.c758692171@nixpkgs.nixlore.dev>
-In-Reply-To: <109010@nixpkgs.nixlore.dev>
-References: <109010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lensfun: update lensfun databases
+Date: Tue, 12 Jan 2021 14:30:38 +0000
+Message-ID: <108991.rc555813262@nixpkgs.nixlore.dev>
+In-Reply-To: <108991.rc554656130@nixpkgs.nixlore.dev>
+References: <108991@nixpkgs.nixlore.dev> <108991.rc554656130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109010#issuecomment-758692171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108991#discussion_r555813262
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/lensfun/default.nix b/pkgs/development/libraries/lensfun/default.nix
+> @@ -1,24 +1,43 @@
+> -{ stdenv, fetchurl, pkgconfig, glib, zlib, libpng, cmake }:
+> -
+> -stdenv.mkDerivation rec {
+> +{ stdenv, fetchFromGitHub, pkgconfig, glib, zlib, libpng, cmake }:
+> +let
 
-Result of `nixpkgs-review pr 109010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-18 packages built:
-
-- python37Packages.asysocks
-- python37Packages.lsassy
-- python37Packages.minikerberos
-- python37Packages.msldap
-- python37Packages.pypykatz
-- python37Packages.winsspi
-- python38Packages.asysocks
-- python38Packages.lsassy
-- python38Packages.minikerberos
-- python38Packages.msldap
-- python38Packages.pypykatz
-- python38Packages.winsspi
-- python39Packages.asysocks
-- python39Packages.lsassy
-- python39Packages.minikerberos
-- python39Packages.msldap
-- python39Packages.pypykatz
-- python39Packages.winsspi
+fine, I updated it manually, but as my editor does nixpkgs-fmt a lot of stuff automatically, it's good to get this fixed. I commented at https://github.com/nix-community/nixpkgs-fmt/issues/218#issuecomment-758693665.
