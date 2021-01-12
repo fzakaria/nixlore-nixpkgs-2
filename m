@@ -1,22 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 20.12.4 -> 21.1.7
-Date: Tue, 12 Jan 2021 15:04:38 +0000
-Message-ID: <109018.rc555839758@nixpkgs.nixlore.dev>
-In-Reply-To: <109018.rc555077459@nixpkgs.nixlore.dev>
-References: <109018@nixpkgs.nixlore.dev> <109018.rc555077459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: mark as broken or fix
+Date: Tue, 12 Jan 2021 15:16:59 +0000
+Message-ID: <108977.merged.1610464619@nixpkgs.nixlore.dev>
+In-Reply-To: <108977@nixpkgs.nixlore.dev>
+References: <108977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109018#discussion_r555839758
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108977
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-> @@ -1,14 +1,14 @@
->  { stdenv, lib, fetchurl, unzip, glib, systemd, nss, nspr, gtk3-x11, pango,
->  atk, cairo, gdk-pixbuf, xorg, xorg_sys_opengl, util-linux, alsaLib, dbus, at-spi2-atk,
-> -cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
-> +cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa_noglu }:
-
-Resolved, thanks
+Merged into master as 8bf14d4a8aa933612e62fef894b7ef7b73889a9b.
