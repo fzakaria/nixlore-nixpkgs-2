@@ -1,23 +1,15 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darwin: propose exporting headers to $out/usr/include
-Date: Tue, 12 Jan 2021 03:49:40 +0000
-Message-ID: <109078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: make nokogiri use pkg-config
+Date: Tue, 12 Jan 2021 03:49:55 +0000
+Message-ID: <109076.c758377834@nixpkgs.nixlore.dev>
+In-Reply-To: <109076@nixpkgs.nixlore.dev>
+References: <109076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109078
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109076#issuecomment-758377834
+X-GitHub-Login: thatsmydoing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Normally we export headers to `$out/include`. However, according to https://clang.llvm.org/docs/UsersManual.html#relocatable-pch-files
-> If the headers are installed in some other system root, the -isysroot option can be used provide a different system root from which the headers will be based. For example, -isysroot /Developer/SDKs/MacOSX10.4u.sdk will look for mylib.h in /Developer/SDKs/MacOSX10.4u.sdk/usr/include/mylib.h.
-
-In order to use `-isysroot`, the prefix `/usr` can not be striped, otherwise we can only use `-I`. I have found several cases where we are patching Makefile with `-I${someLib}/include`, but in fact we could have it solved  by simply setting variable `SDKROOT=${someLib}`. 
-
-Therefore, I hope we can make an agreement following apple's sdk structure, for darwin libraries we should use `$out/usr/include` `$out/usr/lib` rather than `$out/include` `$out/lib`, and `$out/System/Library` rather than `$out/Library`.
-
-ping @LnL7 @matthewbauer @Infinisil @SuperSandro2000 @siraben
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109078
+I hadn't searched properly and found that the problem this is solving was already fixed in https://github.com/NixOS/nixpkgs/pull/108831 but maybe there's still value in using pkgconfig here instead of keeping the explicit build flags.
