@@ -1,33 +1,58 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Lucas Eduardo" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vlc: add skin support
-Date: Tue, 12 Jan 2021 22:42:14 +0000
-Message-ID: <109235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vlc: add skin support
+Date: Tue, 12 Jan 2021 22:42:15 +0000
+Message-ID: <109235.patch.51fa0483e061@nixpkgs.nixlore.dev>
+In-Reply-To: <109235@nixpkgs.nixlore.dev>
+References: <109235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109235/commits/51fa0483e0611587fa631d49cfc4a0d5ae1ed71e
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lack of support to skins in the NixOS VLC compilation
-
-###### Things done
-Add this support as an option in the package
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109235
-base-commit: 14d1126756fffc4626ecccc9bcc5128a3e63c0ed
+ pkgs/applications/video/vlc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 559398677a41..460b69aee3f4 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -9,8 +9,9 @@
+ , libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
+ , libvdpau, libsamplerate, live555, fluidsynth, wayland, wayland-protocols
+ , onlyLibVLC ? false
+-, withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null, wrapQtAppsHook ? null
++, withQt5 ? true, qtbase, qtsvg, qtx11extras, wrapQtAppsHook
+ , jackSupport ? false
++, skins2Support ? true, freetype
+ , removeReferencesTo
+ , chromecastSupport ? true, protobuf, libmicrodns
+ }:
+@@ -21,8 +22,6 @@
+ 
+ with stdenv.lib;
+ 
+-assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null && wrapQtAppsHook != null);
+-
+ stdenv.mkDerivation rec {
+   pname = "${optionalString onlyLibVLC "lib"}vlc";
+   version = "3.0.11.1";
+@@ -52,6 +51,7 @@ stdenv.mkDerivation rec {
+     fluidsynth wayland wayland-protocols
+   ] ++ optional (!stdenv.hostPlatform.isAarch64) live555
+     ++ optionals withQt5    [ qtbase qtsvg qtx11extras ]
++    ++ optionals skins2Support (with xorg; [ libXpm freetype libXext libXinerama ])
+     ++ optional jackSupport libjack2
+     ++ optionals chromecastSupport [ protobuf libmicrodns ];
+ 
+@@ -89,6 +89,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--with-kde-solid=$out/share/apps/solid/actions"
+   ] ++ optional onlyLibVLC "--disable-vlc"
++    ++ optional skins2Support "--enable-skins2"
+     ++ optionals chromecastSupport [
+     "--enable-sout"
+     "--enable-chromecast"
