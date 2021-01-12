@@ -1,54 +1,19 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: notmuch broken on latest unstable
-Date: Tue, 12 Jan 2021 09:01:24 +0000
-Message-ID: <109092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enum4linux-ng: init at 1.0.0
+Date: Tue, 12 Jan 2021 09:07:04 +0000
+Message-ID: <109091.c758513987@nixpkgs.nixlore.dev>
+In-Reply-To: <109091@nixpkgs.nixlore.dev>
+References: <109091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109092
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109091#issuecomment-758513987
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-notmuch fails to build in the unstable branch, its test suite fails and reports an error
+Result of `nixpkgs-review pr 109091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-`nixos-rebuild` with notmuch somewhere in your environment
-**Additional context**
-```
-Notmuch test suite complete.
-1207/1224 tests passed.
-3 broken tests failed as expected.
-14 tests failed.
-All tests in 1 file skipped.
-make: *** [test/Makefile.local:75: test] Error 1
-builder for '/nix/store/lqv0vpl61i0ccbwgqi4z4y7pnm9iaxbm-notmuch-0.31.drv' failed with exit code 2
-cannot build derivation '/nix/store/farp52vkpmnsjfhinrp84xzcdkkjv70s-man-paths.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mlcsajhrc109hgxll520bdskw0z5mnvw-neomutt-20201127.drv': 1 dependencies couldn't be built
-```
+  1 package built:
 
-**Notify maintainers**
-@flokli @puckipedia 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.16-hardened, NixOS, 21.03pre260787.56bb1b0f7a3 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.03pre262347.257cbbcd3ab, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: notmuch
-# a list of nixos modules affected by the problem
-module: 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109092
+- enum4linux-ng
