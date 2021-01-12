@@ -1,17 +1,34 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: fix musl build
-Date: Tue, 12 Jan 2021 23:23:46 +0000
-Message-ID: <109145.r566782982@nixpkgs.nixlore.dev>
-In-Reply-To: <109145@nixpkgs.nixlore.dev>
-References: <109145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt5: Add debugging symbols in development builds
+Date: Tue, 12 Jan 2021 23:24:05 +0000
+Message-ID: <109239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109145#pullrequestreview-566782982
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109239
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+qt5 build with developerBuild do not contain debug information as
+they are stripped by the qt build process.
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109239
+base-commit: 770a4406ffe781af84bfa1574d5e404f692b0834
