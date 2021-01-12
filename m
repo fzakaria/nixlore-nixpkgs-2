@@ -1,31 +1,33 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-linter: fix build
-Date: Tue, 12 Jan 2021 04:44:12 +0000
-Message-ID: <109081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-linter: fix build
+Date: Tue, 12 Jan 2021 04:44:13 +0000
+Message-ID: <109081.patch.0ef1da237eeb@nixpkgs.nixlore.dev>
+In-Reply-To: <109081@nixpkgs.nixlore.dev>
+References: <109081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109081/commits/0ef1da237eeb62bd65bbb882e08d3fd9ec2342d1
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109081
-base-commit: 980c4c3c2f664ccc5002f7fd6e08059cf1f00e75
+ pkgs/development/tools/analysis/nix-linter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/nix-linter/default.nix b/pkgs/development/tools/analysis/nix-linter/default.nix
+index 138933ebb57f..c0ed3e0a66fc 100644
+--- a/pkgs/development/tools/analysis/nix-linter/default.nix
++++ b/pkgs/development/tools/analysis/nix-linter/default.nix
+@@ -40,8 +40,8 @@ mkDerivation rec {
+   patches = [
+     # raise upper bound on hnix https://github.com/Synthetica9/nix-linter/pull/46
+     (fetchpatch {
+-      url = "https://github.com/Synthetica9/nix-linter/commit/b406024e525977b3c69d78d6a94a683e2ded121f.patch";
+-      sha256 = "0viwbprslcmy70bxy3v27did79nqhlc0jcx4kp0lycswaccvnp1j";
++      url = "https://patch-diff.githubusercontent.com/raw/Synthetica9/nix-linter/pull/46.patch";
++      sha256 = "1ck1y3809bz7i6sx7whyay1bj8sjb1fh5qikca7wgcbsmzws2vqq";
+     })
+   ];
+ 
