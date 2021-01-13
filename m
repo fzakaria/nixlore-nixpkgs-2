@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-5.4.88-modules (aarch64) fails, blocking nixos-unstable
-Date: Wed, 13 Jan 2021 11:55:02 +0000
-Message-ID: <109252.c759400875@nixpkgs.nixlore.dev>
-In-Reply-To: <109252@nixpkgs.nixlore.dev>
-References: <109252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babelfish: add meta.platforms
+Date: Wed, 13 Jan 2021 12:02:55 +0000
+Message-ID: <109178.r567154977@nixpkgs.nixlore.dev>
+In-Reply-To: <109178@nixpkgs.nixlore.dev>
+References: <109178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109252#issuecomment-759400875
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109178#pullrequestreview-567154977
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe just the kernel update? a9dfa241f4380a9a9164687d55a56a424ae8537a
+Approved.
+
+I do like having `meta.platforms` be set explicitly. It honestly slipped my mind, because I based this off of another go package that didn't have it. As @Infinisil said, intersection merge feels like the most correct way of doing things in the future. 
+
+I feel good either way given how few packages already have this, but have a weak preference for adding the explicit declaration in preparation for a more interesting merge strategy in the future.
+
+Reviewed-by: kevingriffin <kevingriffin@users.noreply.github.com>
