@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ultralist: rename from todolist, update
-Date: Wed, 13 Jan 2021 00:46:31 +0000
-Message-ID: <100447.r566814153@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 02:23:17 +0000
+Message-ID: <100447.c759160364@nixpkgs.nixlore.dev>
 In-Reply-To: <100447@nixpkgs.nixlore.dev>
 References: <100447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100447#pullrequestreview-566814153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100447#issuecomment-759160364
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff LGTM
+Result of `nixpkgs-review pr 100447` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+1 package built:
+
+- ultralist
