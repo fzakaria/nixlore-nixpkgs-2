@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Brave: enable Darwin build
-Date: Tue, 12 Jan 2021 12:35:00 +0000
-Message-ID: <98853.c758627383@nixpkgs.nixlore.dev>
-In-Reply-To: <98853@nixpkgs.nixlore.dev>
-References: <98853@nixpkgs.nixlore.dev>
+Subject: Re: lensfun can't update lens database
+Date: Wed, 13 Jan 2021 00:52:11 +0000
+Message-ID: <99009.closed.1610499131@nixpkgs.nixlore.dev>
+In-Reply-To: <99009@nixpkgs.nixlore.dev>
+References: <99009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98853#issuecomment-758627383
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pniedzwiedzinski poke, it'd be nice to have more graphical applications from Nixpkgs build on macOS.
+Closed.
