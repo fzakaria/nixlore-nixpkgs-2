@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
-Date: Wed, 13 Jan 2021 00:21:57 +0000
-Message-ID: <108960.rc556182293@nixpkgs.nixlore.dev>
-In-Reply-To: <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
-References: <108960@nixpkgs.nixlore.dev> <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove ufraw and the gimp plugin
+Date: Wed, 13 Jan 2021 00:47:14 +0000
+Message-ID: <108993.c759129225@nixpkgs.nixlore.dev>
+In-Reply-To: <108993@nixpkgs.nixlore.dev>
+References: <108993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r556182293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108993#issuecomment-759129225
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -64,16 +59,71 @@ rec {
-> [...]
-> +        repo = "moby";
-> +        rev = mobyRev;
-> +        sha256 = mobySha256;
-> +      };
-> +
-> +      goPackagePath = "github.com/docker/docker";
-> +
-> +      nativeBuildInputs = [ makeWrapper pkg-config go-md2man go libtool installShellFiles ];
-
-Please change pkgconfig in line two to fix the eval error.
+Result of `nixpkgs-review pr 108993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
