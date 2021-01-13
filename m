@@ -1,12 +1,12 @@
 From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slimserver: add perlPackages.NetHTTPSNB as a dependency
-Date: Wed, 13 Jan 2021 19:42:51 +0000
-Message-ID: <109299.rc556783587@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 19:44:11 +0000
+Message-ID: <109299.rc556784332@nixpkgs.nixlore.dev>
 In-Reply-To: <109299.patch.b8bd0dbfc318@nixpkgs.nixlore.dev>
 References: <109299@nixpkgs.nixlore.dev> <109299.patch.b8bd0dbfc318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109299#discussion_r556783587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109299#discussion_r556784332
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
 > @@ -15106,6 +15106,28 @@ let
 > [...]
-> +  NetHTTPSNB = buildPerlPackage {
-> +    pname = "Net-HTTPS-NB";
-> +    version = "0.15";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/O/OL/OLEG/Net-HTTPS-NB-0.15.tar.gz";
-> +      sha256 = "0kwc4z8pqnbc396wjnlgdmri10zdh91f2bi6saxkpfjzlm7wysba";
-> +    };
 > +    propagatedBuildInputs = [ URI ];
+> +    __darwinAllowLocalNetworking = true;
+> +
+> +    # requires network
+> +    doCheck = false;
+> +
+> +    meta = {
+> +      homepage = "https://github.com/olegwtf/p5-Net-HTTPS-NB/blob/master/lib/Net/HTTPS/NB.pm";
 
 ```suggestion
-    propagatedBuildInputs = [ IOSocketSSL NetHTTP ];
+      homepage = "https://github.com/olegwtf/p5-Net-HTTPS-NB";
 ```
