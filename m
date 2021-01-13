@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.nonstd: fix fetch error by using fetchzip
-Date: Wed, 13 Jan 2021 08:12:13 +0000
-Message-ID: <109141.c759281485@nixpkgs.nixlore.dev>
-In-Reply-To: <109141@nixpkgs.nixlore.dev>
-References: <109141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 4.100 -> 4.108
+Date: Wed, 13 Jan 2021 08:12:39 +0000
+Message-ID: <109249.c759281698@nixpkgs.nixlore.dev>
+In-Reply-To: <109249@nixpkgs.nixlore.dev>
+References: <109249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109141#issuecomment-759281485
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109249#issuecomment-759281698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.genspio
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109249` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- verilator: log https://termbin.com/uecj <https://termbin.com/uecj>
