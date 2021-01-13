@@ -1,17 +1,23 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-applet-virtual-desktop-bar
-Date: Tue, 12 Jan 2021 20:23:34 +0000
-Message-ID: <107151.c758920443@nixpkgs.nixlore.dev>
-In-Reply-To: <107151@nixpkgs.nixlore.dev>
-References: <107151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pe-parse: init at 1.2.0
+Date: Wed, 13 Jan 2021 02:29:35 +0000
+Message-ID: <107506.rc556223324@nixpkgs.nixlore.dev>
+In-Reply-To: <107506.patch.047e73534dbd@nixpkgs.nixlore.dev>
+References: <107506@nixpkgs.nixlore.dev> <107506.patch.047e73534dbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107151#issuecomment-758920443
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107506#discussion_r556223324
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->... feel like taking a stab at it?
+> diff --git a/pkgs/development/libraries/pe-parse/default.nix b/pkgs/development/libraries/pe-parse/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchFromGitHub, cmake }:
 
-I tried. New to Nix. Don't know Nix language, didn't read Nix pills, got a messy setup to sort out. Long road ahead. Feel free to take over. I tried things and couldn't get it to build the program. https://github.com/lasers/nixpkgs/tree/virtual-desktop-bar
+See https://github.com/NixOS/nixpkgs/issues/108938.
+
+```suggestion
+{ stdenv, lib, fetchFromGitHub, cmake }:
+```
