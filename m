@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tbb: 2019_U9 -> 2021.1.1
-Date: Wed, 13 Jan 2021 08:53:16 +0000
-Message-ID: <109113.c759302916@nixpkgs.nixlore.dev>
-In-Reply-To: <109113@nixpkgs.nixlore.dev>
-References: <109113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune-release: fix tests for newer git versions
+Date: Wed, 13 Jan 2021 08:54:57 +0000
+Message-ID: <109132.merged.1610528097@nixpkgs.nixlore.dev>
+In-Reply-To: <109132@nixpkgs.nixlore.dev>
+References: <109132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#issuecomment-759302916
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109132
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed now.
+Merged into master as c955b30d4cde9350ef300876621029ff450a7750.
