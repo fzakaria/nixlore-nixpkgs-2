@@ -1,31 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 13 Jan 2021 12:12:39 +0000
-Message-ID: <109272.patch.c0f8f06241c1@nixpkgs.nixlore.dev>
-In-Reply-To: <109272@nixpkgs.nixlore.dev>
-References: <109272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36: enable ctypes.util.find_library patch
+Date: Wed, 13 Jan 2021 12:13:03 +0000
+Message-ID: <109262.merged.1610539983@nixpkgs.nixlore.dev>
+In-Reply-To: <109262@nixpkgs.nixlore.dev>
+References: <109262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109272/commits/c0f8f06241c1325af12c7c6b59c1989ba0930bcf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109262
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8404d6645e5a..c75d32b7f762 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -283,7 +283,7 @@
-     "fronius" = ps: with ps; [ ]; # missing inputs: pyfronius
-     "frontend" = ps: with ps; [ aiohttp-cors pillow ]; # missing inputs: home-assistant-frontend
-     "frontier_silicon" = ps: with ps; [ ]; # missing inputs: afsapi
--    "futurenow" = ps: with ps; [ ]; # missing inputs: pyfnip
-+    "futurenow" = ps: with ps; [ pyfnip ];
-     "garadget" = ps: with ps; [ ];
-     "garmin_connect" = ps: with ps; [ ]; # missing inputs: garminconnect
-     "gc100" = ps: with ps; [ ]; # missing inputs: python-gc100
+Merged into master as 07e7cea102b7254ed29185d4da504aa07a77dd2b.
