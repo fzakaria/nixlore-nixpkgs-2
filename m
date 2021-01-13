@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] astroid: fix python plugin usage
-Date: Wed, 13 Jan 2021 07:48:14 +0000
-Message-ID: <100642.c759270026@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 07:49:30 +0000
+Message-ID: <100642.merged.1610524170@nixpkgs.nixlore.dev>
 In-Reply-To: <100642@nixpkgs.nixlore.dev>
 References: <100642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100642#issuecomment-759270026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100642
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 100642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- astroid
+Merged into master as c7a1cbf5cf17abf9fb9804bdfa14acfb0ebce4c5.
