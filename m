@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 13 Jan 2021 18:00:27 +0000
-Message-ID: <109300.patch.80ee2d95437f@nixpkgs.nixlore.dev>
-In-Reply-To: <109300@nixpkgs.nixlore.dev>
-References: <109300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfnip: init at 0.2
+Date: Wed, 13 Jan 2021 18:01:21 +0000
+Message-ID: <109272.c759620073@nixpkgs.nixlore.dev>
+In-Reply-To: <109272@nixpkgs.nixlore.dev>
+References: <109272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109300/commits/80ee2d95437f8e389ec4cdb0f8e4aa8e28e8aa59
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109272#issuecomment-759620073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8404d6645e5a..3f17ae7bebdc 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -590,7 +590,7 @@
-     "opentherm_gw" = ps: with ps; [ ]; # missing inputs: pyotgw
-     "openuv" = ps: with ps; [ ]; # missing inputs: pyopenuv
-     "openweathermap" = ps: with ps; [ pyowm ];
--    "opnsense" = ps: with ps; [ ]; # missing inputs: pyopnsense
-+    "opnsense" = ps: with ps; [ pyopnsense ];
-     "opple" = ps: with ps; [ ]; # missing inputs: pyoppleio
-     "orangepi_gpio" = ps: with ps; [ ]; # missing inputs: OPi.GPIO
-     "oru" = ps: with ps; [ ]; # missing inputs: oru
+Result of `nixpkgs-review pr 109272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pyfnip
+- python38Packages.pyfnip
+- python39Packages.pyfnip
