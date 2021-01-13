@@ -1,27 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/libinput: separate settings by mouse/touchpad
-Date: Wed, 13 Jan 2021 12:50:43 +0000
-Message-ID: <108909.rc556496577@nixpkgs.nixlore.dev>
-In-Reply-To: <108909.rc555468994@nixpkgs.nixlore.dev>
-References: <108909@nixpkgs.nixlore.dev> <108909.rc555468994@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 12:53:51 +0000
+Message-ID: <108909.rc556498340@nixpkgs.nixlore.dev>
+In-Reply-To: <108909.rc556311830@nixpkgs.nixlore.dev>
+References: <108909@nixpkgs.nixlore.dev> <108909.rc556311830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108909#discussion_r556496577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108909#discussion_r556498340
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-> @@ -3,23 +3,18 @@
+> @@ -185,14 +180,63 @@ in {
 > [...]
-> -  options = {
+>        };
 > -
-> -    services.xserver.libinput = {
-> -
-> -      enable = mkEnableOption "libinput";
-> +    xorgBool = v: if v then "on" else "off";
->  
-> +    mkConfigForDevice = deviceType: {
+>      };
+> 
+> +    mkX11ConfigForDevice = deviceType: matchIs: ''
+> +        Identifier "libinput ${deviceType} configuration"
+> +        MatchDriver "libinput"
+> +        MatchIs${matchIs} "${xorgBool true}"
 
-Yeah, this makes sense. Once this PR is merged I will look at it.
+Well, my reasoning to use the function is because X.org has many ways to set something to true (I think 1 and yes also works). So if someone wants to changes this later for some reason they will only change one place (`xorgBool`).
