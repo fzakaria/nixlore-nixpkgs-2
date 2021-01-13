@@ -1,17 +1,17 @@
-From: "domust" <domust@users.noreply.github.com>
+From: "chuahou" <chuahou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [package request]: NordVPN
-Date: Wed, 13 Jan 2021 18:19:42 +0000
-Message-ID: <101864.c759630616@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 18:30:16 +0000
+Message-ID: <101864.c759636446@nixpkgs.nixlore.dev>
 In-Reply-To: <101864@nixpkgs.nixlore.dev>
 References: <101864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-759630616
-X-GitHub-Login: domust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-759636446
+X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chuahou I was under impression that writing service like [this](https://github.com/domust/nixpkgs/commit/4a0edd7145826d5fdeea6aa60c63c1368b6e03c4#diff-99ad26f740c99375ef45986993bb9f50b0c69db63364963ae5c45537752153a4R19) allows to have one line install just like in the docker example above, especially when the software is designed to be run as a service and stand alone package is not that useful on its own.
+@domust If I'm not wrong that will install the systemd units and the software the units run (i.e. `nordvpnd`), but `nordvpn` is the CLI tool for the user to call, so for that to be added to the path in the user environment you would need `environment.systemPackages`.
 
-I've also added `environment.systemPackages = [ pkgs.nordvpn ];` to `vmtest.nix`. This time new vm does not even boot. Bootlogs show that both `dhcpcd.service` and `nscd.service` failed to start and ~the system just keeps trying to start them and never exits the boot loop~ it eventually booted but it does not accept the password found in `vmtest.nix` :confused: .
+For example, for blueman [these lines](https://github.com/NixOS/nixpkgs/blob/3ef74a35656d03f380a84bd23555fe4bf5e340bd/nixos/modules/services/desktops/blueman.nix#L19-L23) show adding the user executables, the DBus configuration and the systemd units respectively.
