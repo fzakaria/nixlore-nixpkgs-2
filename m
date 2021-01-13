@@ -1,36 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.hydrawiser: init at 0.2
-Date: Wed, 13 Jan 2021 16:09:05 +0000
-Message-ID: <109291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hydrawiser: init at 0.2
+Date: Wed, 13 Jan 2021 16:09:06 +0000
+Message-ID: <109291.patch.68026a22190b@nixpkgs.nixlore.dev>
+In-Reply-To: <109291@nixpkgs.nixlore.dev>
+References: <109291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109291/commits/68026a22190b37b74015283efb369a90a76cb509
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for Hydrawise API.
-
-https://github.com/ptcryan/hydrawiser
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109291
-base-commit: 9e2880e5fa0cda607ad670cde12dc93735d2f97a
+ .../python-modules/hydrawiser/default.nix     | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hydrawiser/default.nix
+
+diff --git a/pkgs/development/python-modules/hydrawiser/default.nix b/pkgs/development/python-modules/hydrawiser/default.nix
+new file mode 100644
+index 000000000000..feccc73707c2
+--- /dev/null
++++ b/pkgs/development/python-modules/hydrawiser/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-asyncio
++, pytest-cov
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, requests
++, requests-mock
++}:
++
++buildPythonPackage rec {
++  pname = "hydrawiser";
++  version = "0.2";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "ptcryan";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "161hazlpvd71xcl2ja86560wm5lnrjv210ki3ji37l6c6gwmhjdj";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytest-cov
++    pytestCheckHook
++    requests
++    requests-mock
++  ];
++
++  pythonImportsCheck = [ "hydrawiser" ];
++
++  meta = with lib; {
++    description = "Python library for Hydrawise API";
++    homepage = "https://github.com/ptcryan/hydrawiser";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c738a3cef9a..f45f2e2a40ef 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2952,6 +2952,8 @@ in {
+ 
+   hydra-check = callPackage ../development/python-modules/hydra-check { };
+ 
++  hydrawiser = callPackage ../development/python-modules/hydrawiser { };
++
+   hypchat = callPackage ../development/python-modules/hypchat { };
+ 
+   hyperframe = callPackage ../development/python-modules/hyperframe { };
