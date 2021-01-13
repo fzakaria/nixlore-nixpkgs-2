@@ -1,15 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] KDE Applications 20.08.3
-Date: Wed, 13 Jan 2021 09:39:58 +0000
-Message-ID: <107622.c759329345@nixpkgs.nixlore.dev>
-In-Reply-To: <107622@nixpkgs.nixlore.dev>
-References: <107622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydron: unstable-2019-02-17 -> 3.0.4
+Date: Wed, 13 Jan 2021 11:07:08 +0000
+Message-ID: <107810.c759377688@nixpkgs.nixlore.dev>
+In-Reply-To: <107810@nixpkgs.nixlore.dev>
+References: <107810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107622#issuecomment-759329345
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107810#issuecomment-759377688
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Backporting this one seems to be non-trivial. Do you know of any effort that is being done that could be referenced here?
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 107810` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- hydron
