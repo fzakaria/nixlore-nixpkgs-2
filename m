@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/libinput: separate settings by mouse/touchpad
-Date: Wed, 13 Jan 2021 12:53:51 +0000
-Message-ID: <108909.rc556498340@nixpkgs.nixlore.dev>
-In-Reply-To: <108909.rc556311830@nixpkgs.nixlore.dev>
-References: <108909@nixpkgs.nixlore.dev> <108909.rc556311830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: native environment
+Date: Wed, 13 Jan 2021 13:08:10 +0000
+Message-ID: <108947.rc556506567@nixpkgs.nixlore.dev>
+In-Reply-To: <108947.patch.1ef2f2924b4c@nixpkgs.nixlore.dev>
+References: <108947@nixpkgs.nixlore.dev> <108947.patch.1ef2f2924b4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108909#discussion_r556498340
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#discussion_r556506567
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-> @@ -185,14 +180,63 @@ in {
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -105,72 +130,171 @@ in
 > [...]
->        };
-> -
->      };
-> 
-> +    mkX11ConfigForDevice = deviceType: matchIs: ''
-> +        Identifier "libinput ${deviceType} configuration"
-> +        MatchDriver "libinput"
-> +        MatchIs${matchIs} "${xorgBool true}"
+> +      {
+> +        etc."fish/set-environment.fish".source = pkgs.runCommand "set-environment.fish" {
+> +        nativeBuildInputs = [ pkgs.babelfish ];
+> +      } ''
+> +        ${pkgs.babelfish}/bin/babelfish < ${config.system.build.setEnvironment} > $out;
+> +      '';
+> +
+> +       etc."fish/shellInit".source = pkgs.runCommand "shellInit" {
 
-Well, my reasoning to use the function is because X.org has many ways to set something to true (I think 1 and yes also works). So if someone wants to changes this later for some reason they will only change one place (`xorgBool`).
+Weird indentation here and below. You could also factorise those blocs into a function.
