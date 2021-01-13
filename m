@@ -1,42 +1,36 @@
-From: "Christian Mainka" <Christian.Mainka@rub.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 1.4.19 -> 1.6.7
-Date: Wed, 13 Jan 2021 14:15:40 +0000
-Message-ID: <109281.patch.210dec49a13c@nixpkgs.nixlore.dev>
-In-Reply-To: <109281@nixpkgs.nixlore.dev>
-References: <109281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aiokef: init at 0.2.17
+Date: Wed, 13 Jan 2021 14:21:56 +0000
+Message-ID: <109282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109281/commits/210dec49a13c14291f6ca9394800555eb1b3585e
-X-GitHub-Login: CheariX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109282
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Python API for KEF speakers.
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index a61740434e61..8433cc9c87f6 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "1.4.19";
-+  version = "1.6.7";
-   name = "${pname}-${version}";
- 
-   inherit (stdenv.hostPlatform) system;
-@@ -16,8 +16,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
-     sha256 = {
--      x86_64-linux = "1xyj30pnlczchbh4awb955sxh51v89d170f4yk0v1jkj7dg2wjgj";
--      x86_64-darwin = "166yp2rr87p0lh64ngs498a50ahcann8z5s0g2p0azs6wi54a6kw";
-+      x86_64-linux = "0g1fac8l0w0b11bs4c9mi2k426hcqa7q4ks48fzxq0yl9ricjlrb";
-+      x86_64-darwin = "1h5crdjzvjg30hdmh3fkygxi5gy714wpz4gwy5dn8s3xr12mmgka";
-     }.${system} or throwSystem;
-   };
- 
+https://github.com/basnijholt/aiokef
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109282
+base-commit: a76f0696cc4b2e3503e08f0e02eeeccd896139c4
