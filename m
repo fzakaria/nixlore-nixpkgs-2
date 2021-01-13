@@ -1,15 +1,15 @@
-From: "yangm2" <yangm2@users.noreply.github.com>
+From: "JackKelly-Bellroy" <JackKelly-Bellroy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 4.100 -> 4.108
-Date: Wed, 13 Jan 2021 05:36:04 +0000
-Message-ID: <109249.c759217253@nixpkgs.nixlore.dev>
-In-Reply-To: <109249@nixpkgs.nixlore.dev>
-References: <109249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: fix dependency version bounds
+Date: Wed, 13 Jan 2021 05:43:25 +0000
+Message-ID: <109247.r566907317@nixpkgs.nixlore.dev>
+In-Reply-To: <109247@nixpkgs.nixlore.dev>
+References: <109247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109249#issuecomment-759217253
-X-GitHub-Login: yangm2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109247#pullrequestreview-566907317
+X-GitHub-Login: JackKelly-Bellroy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice Please have a look and let me know if this looks okay.
+Passes `nix build '(import (builtins.fetchTarball 'https://github.com/lrworth/nixpkgs/archive/fix-aws-sam-cli.tar.gz') {}).aws-sam-cli'` on NixOS.
