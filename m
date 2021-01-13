@@ -1,32 +1,34 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zeroconf: disable tests when cross-compiling
-Date: Wed, 13 Jan 2021 00:27:42 +0000
-Message-ID: <109241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zeroconf: disable tests when cross-compiling
+Date: Wed, 13 Jan 2021 00:27:43 +0000
+Message-ID: <109241.patch.66fa0e240a56@nixpkgs.nixlore.dev>
+In-Reply-To: <109241@nixpkgs.nixlore.dev>
+References: <109241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109241/commits/66fa0e240a56c6bfd374ccef4a6406fccf4f16ac
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-zeroconf tests requires network which is unavailable when doing emulation through qemu/binfmt
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109241
-base-commit: 34281ee1138dcf17d8cf0c019e0bbcefa0f4a167
+ pkgs/development/python-modules/zeroconf/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index a3b00ec32324..a87ff0226987 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -33,6 +33,10 @@ buildPythonPackage rec {
+   ] ++ lib.optionals stdenv.isDarwin [
+     "test_lots_of_names"
+   ];
++
++  # disable tests requiring network when cross-compiling
++  doCheck = stdenv.buildPlatform != stdenv.hostPlatform;
++
+   __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [ "zeroconf" ];
