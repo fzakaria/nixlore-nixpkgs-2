@@ -1,21 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytmx: 3.22.0 -> 3.24.0
-Date: Wed, 13 Jan 2021 10:01:56 +0000
-Message-ID: <109259.c759341836@nixpkgs.nixlore.dev>
-In-Reply-To: <109259@nixpkgs.nixlore.dev>
-References: <109259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.5.0 -> 0.5.9
+Date: Wed, 13 Jan 2021 10:05:07 +0000
+Message-ID: <109260.c759343750@nixpkgs.nixlore.dev>
+In-Reply-To: <109260@nixpkgs.nixlore.dev>
+References: <109260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109259#issuecomment-759341836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109260#issuecomment-759343750
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109259` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+```$ nix-env -f /home/ymatsiuk/.cache/nixpkgs-review/pr-109260/nixpkgs -qaP --xml --out-path --show-trace --meta
+1 package updated:
+fluxcd (0.5.0 → 0.5.9)
 
-  3 packages marked as broken and skipped:
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/ymatsiuk/.cache/nixpkgs-review/pr-109260/build.nix
 
-- python37Packages.pytmx
-- python38Packages.pytmx
-- python39Packages.pytmx
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/109260
+
+1 package built:
+fluxcd
+```
