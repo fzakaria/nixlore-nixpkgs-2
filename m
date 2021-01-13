@@ -1,22 +1,36 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhall-json, dhall-lsp-server, dhall-yaml: unmark as broken
-Date: Wed, 13 Jan 2021 00:56:41 +0000
-Message-ID: <109126.rc556193688@nixpkgs.nixlore.dev>
-In-Reply-To: <109126.rc556176952@nixpkgs.nixlore.dev>
-References: <109126@nixpkgs.nixlore.dev> <109126.rc556176952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vorbis-tools: 1.4.0 -> 1.4.2
+Date: Wed, 13 Jan 2021 00:57:11 +0000
+Message-ID: <109242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109126#discussion_r556193688
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109242
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -73198,7 +73198,6 @@ self: {
->         description = "Convert between Dhall and JSON or YAML";
->         license = stdenv.lib.licenses.bsd3;
->         hydraPlatforms = stdenv.lib.platforms.none;
-> -       broken = true;
+###### Motivation for this change
+Closes #56371
 
-Thanks! I had been confused about which files were auto-generated from Hackage. This makes sense, changed.
+The [upstream issue](https://gitlab.xiph.org/xiph/vorbis-tools/issues/2324) @vcunat created, calling for a new release after a literal decade, was closed and [this commit](https://gitlab.xiph.org/xiph/vorbis-tools/-/commit/4ba87d43d177d66bac8bd1fc75dbd64d352b0e71) says 1.4.1 is now released.
+
+Some of the debian patches stopped applying, but I'm not sure if all of them can be dropped. Debian hasn't updated (and [accroding to repology](https://repology.org/project/vorbis-tools/versions) nobody else either), so we can't just follow what they're doing, right now.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109242
+base-commit: 71e471636a0ff9d5467341867f7c25da22fcc726
