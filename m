@@ -1,39 +1,54 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-desktop: replace electron_9 with electron
-Date: Wed, 13 Jan 2021 15:19:27 +0000
-Message-ID: <109287.patch.8fdbb53c3576@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: replace riot-desktop with element-desktop
+Date: Wed, 13 Jan 2021 15:19:28 +0000
+Message-ID: <109287.patch.7016ae47d955@nixpkgs.nixlore.dev>
 In-Reply-To: <109287@nixpkgs.nixlore.dev>
 References: <109287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109287/commits/8fdbb53c35763972f7b9053f452ac3742b3dfb13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109287/commits/7016ae47d9554808804f7d8955744fbd6e48148b
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://element.io/previously-riot
 ---
- .../networking/instant-messengers/element/element-desktop.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ .../instant-messengers/element/element-desktop.nix        | 2 +-
+ .../instant-messengers/element/update-element-desktop.sh  | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index 1b2cd7d598aa..888d339751fd 100644
+index 888d339751fd..cc5931f08edc 100644
 --- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
 +++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub
- , makeWrapper, makeDesktopItem, mkYarnPackage
--, electron_9, element-web
-+, electron, element-web
- }:
- # Notes for maintainers:
- # * versions of `element-web` and `element-desktop` should be kept in sync.
-@@ -15,8 +15,6 @@ let
-     rev = "v${version}";
-     sha256 = "sha256-mdHsw1Vi+2hrAF7biX3pJqfRaZU2lpw9zUZdcCm717g=";
-   };
--  electron = electron_9;
--
- in mkYarnPackage rec {
-   name = "element-desktop-${version}";
-   inherit version src;
+@@ -55,7 +55,7 @@ in mkYarnPackage rec {
+   '';
+ 
+   # The desktop item properties should be kept in sync with data from upstream:
+-  # https://github.com/vector-im/riot-desktop/blob/develop/package.json
++  # https://github.com/vector-im/element-desktop/blob/develop/package.json
+   desktopItem = makeDesktopItem {
+     name = "element-desktop";
+     exec = "${executableName} %u";
+diff --git a/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh b/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh
+index ecca3018e76f..69d0d3d70728 100755
+--- a/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh
++++ b/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh
+@@ -4,12 +4,12 @@
+ set -euo pipefail
+ 
+ if [ "$#" -ne 1 ] || [[ "$1" == -* ]]; then
+-	echo "Regenerates the Yarn dependency lock files for the element-desktop package."
+-	echo "Usage: $0 <git release tag>"
+-	exit 1
++  echo "Regenerates the Yarn dependency lock files for the element-desktop package."
++  echo "Usage: $0 <git release tag>"
++  exit 1
+ fi
+ 
+-RIOT_WEB_SRC="https://raw.githubusercontent.com/vector-im/riot-desktop/$1"
++RIOT_WEB_SRC="https://raw.githubusercontent.com/vector-im/element-desktop/$1"
+ 
+ wget "$RIOT_WEB_SRC/package.json" -O element-desktop-package.json
+ wget "$RIOT_WEB_SRC/yarn.lock" -O element-desktop-yarndeps.lock
