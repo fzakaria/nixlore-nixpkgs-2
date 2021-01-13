@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyfnip: init at 0.2
-Date: Wed, 13 Jan 2021 12:12:37 +0000
-Message-ID: <109272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyfnip: init at 0.2
+Date: Wed, 13 Jan 2021 12:12:38 +0000
+Message-ID: <109272.patch.f90920cc2c64@nixpkgs.nixlore.dev>
+In-Reply-To: <109272@nixpkgs.nixlore.dev>
+References: <109272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109272/commits/f90920cc2c64e561f35c3088dece10f30d4ec649
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client to get fido account data.
-
-https://github.com/juhaniemi/pyfnip
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109272
-base-commit: fa0253297ebc2c4108a0fcbcad40db8f613fcecd
+ .../python-modules/pyfnip/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfnip/default.nix
+
+diff --git a/pkgs/development/python-modules/pyfnip/default.nix b/pkgs/development/python-modules/pyfnip/default.nix
+new file mode 100644
+index 000000000000..1306c530bb43
+--- /dev/null
++++ b/pkgs/development/python-modules/pyfnip/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pyfnip";
++  version = "0.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0q52rb0kshgbligxjqrwz0v7kgqjbv6jahdb66ndxy93mfr0ig3a";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pyfnip" ];
++
++  meta = with lib; {
++    description = "Python client to get fido account data";
++    homepage = "https://github.com/juhaniemi/pyfnip";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c738a3cef9a..2c2655166362 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5280,6 +5280,8 @@ in {
+ 
+   pyfiglet = callPackage ../development/python-modules/pyfiglet { };
+ 
++  pyfnip = callPackage ../development/python-modules/pyfnip { };
++
+   pyflakes = callPackage ../development/python-modules/pyflakes { };
+ 
+   pyfma = callPackage ../development/python-modules/pyfma { };
