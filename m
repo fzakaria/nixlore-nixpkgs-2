@@ -1,31 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hexop" <hexop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 13 Jan 2021 20:55:44 +0000
-Message-ID: <109316.patch.b289056f207e@nixpkgs.nixlore.dev>
-In-Reply-To: <109316@nixpkgs.nixlore.dev>
-References: <109316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-youtube: 3.1 -> 3.2
+Date: Wed, 13 Jan 2021 21:00:28 +0000
+Message-ID: <109317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109316/commits/b289056f207ea2f654421b3e623913e02d9b07bb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109317
+X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8404d6645e5a..7d49fa351e38 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -416,7 +416,7 @@
-     "kef" = ps: with ps; [ getmac ]; # missing inputs: aiokef
-     "keyboard" = ps: with ps; [ ]; # missing inputs: pyuserinput
-     "keyboard_remote" = ps: with ps; [ aionotify evdev ];
--    "kira" = ps: with ps; [ ]; # missing inputs: pykira
-+    "kira" = ps: with ps; [ pykira ];
-     "kiwi" = ps: with ps; [ ]; # missing inputs: kiwiki-client
-     "knx" = ps: with ps; [ ]; # missing inputs: xknx
-     "kodi" = ps: with ps; [ ]; # missing inputs: pykodi
+3.2 was released upstream which resolves https://github.com/natumbri/mopidy-youtube/issues/158
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I've tested it using this overlay:
+```nix
+  let latest-mopidy-youtube = pkgs.mopidy-youtube.overrideAttrs (old: rec {
+    pname = "mopidy-youtube";
+    version = "3.2";
+
+    src = pkgs.python3Packages.fetchPypi {
+      inherit version;
+      pname = "Mopidy-YouTube";
+      sha256 = "0wmalfqnskglssq3gj6kkrq6h6c9yab503y72afhkm7n9r5c57zz";
+    };
+  });
+```
+I believe that this is not optimal for reviewing, would it be better to build using buildEnv, as I've seen in this PR https://github.com/NixOS/nixpkgs/pull/93808 ?
+
+I've been running it for a few days and it works perfectly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109317
+base-commit: b1961de94e807056507342be43357a935d254174
