@@ -1,36 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.gps3: init at 0.33.3
-Date: Wed, 13 Jan 2021 14:48:30 +0000
-Message-ID: <109284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.gps3: init at 0.33.3
+Date: Wed, 13 Jan 2021 14:48:31 +0000
+Message-ID: <109284.patch.b343e5375f35@nixpkgs.nixlore.dev>
+In-Reply-To: <109284@nixpkgs.nixlore.dev>
+References: <109284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109284/commits/b343e5375f3519f79dcdc0f7eacaede12a567190
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for GPSD
-
-https://github.com/onkelbeh/gps3
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109284
-base-commit: e41f385b1c196a4b2a6daee2a9a3295593ed6455
+ .../python-modules/gps3/default.nix           | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gps3/default.nix
+
+diff --git a/pkgs/development/python-modules/gps3/default.nix b/pkgs/development/python-modules/gps3/default.nix
+new file mode 100644
+index 000000000000..76321182dcb6
+--- /dev/null
++++ b/pkgs/development/python-modules/gps3/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "gps3";
++  version = "0.33.3";
++
++  src = fetchFromGitHub {
++    owner = "onkelbeh";
++    repo = pname;
++    rev = version;
++    sha256 = "0a0qpk7d2b1cld58qcdn6bxrkil6ascs51af01dy4p83062h1hi6";
++  };
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "gps3" ];
++
++  meta = with lib; {
++    description = "Python client for GPSD";
++    homepage = "https://github.com/onkelbeh/gps3";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c738a3cef9a..c99c4651bcdc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2674,6 +2674,8 @@ in {
+ 
+   gprof2dot = callPackage ../development/python-modules/gprof2dot { inherit (pkgs) graphviz; };
+ 
++  gps3 = callPackage ../development/python-modules/gps3 { };
++
+   gpsoauth = callPackage ../development/python-modules/gpsoauth { };
+ 
+   gpxpy = callPackage ../development/python-modules/gpxpy { };
