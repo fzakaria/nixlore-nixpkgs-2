@@ -1,22 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babelfish: add meta.platforms
-Date: Wed, 13 Jan 2021 07:19:25 +0000
-Message-ID: <109178.rc556307608@nixpkgs.nixlore.dev>
-In-Reply-To: <109178.rc556120023@nixpkgs.nixlore.dev>
-References: <109178@nixpkgs.nixlore.dev> <109178.rc556120023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] searx: 0.17.0 -> 0.18.0
+Date: Wed, 13 Jan 2021 07:28:52 +0000
+Message-ID: <109114.c759261681@nixpkgs.nixlore.dev>
+In-Reply-To: <109114@nixpkgs.nixlore.dev>
+References: <109114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109178#discussion_r556307608
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109114#issuecomment-759261681
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/babelfish.nix b/pkgs/shells/fish/babelfish.nix
-> @@ -17,5 +17,6 @@ buildGoModule rec {
->      homepage = "https://github.com/bouk/babelfish";
->      license = licenses.mit;
->      maintainers = with maintainers; [ bouk kevingriffin ];
-> +    platforms = platforms.unix;
+@SuperSandro2000 yes, I'm pretty involved in searx at this point, it would make sense.
 
-I totally misread the `buildGoModule`'s `platforms` as being just `lib.platforms.all`, not `go.meta.platforms or lib.platforms.all` (which is basically just `platforms.linux ++ platforms.darwin`). I'd still prefer explicit platforms being set in Nixpkgs, but this is a discussion / RFC / what have you for another day. Feel free to close (or merge).
+@Illustris, thank you! Everything looks good, can you just squash the fix commits into the first one? You can use `git rebase -i HEAD~5`,
