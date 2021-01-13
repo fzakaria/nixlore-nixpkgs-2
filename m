@@ -1,15 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.10 -> 2.03.11
-Date: Wed, 13 Jan 2021 01:01:08 +0000
-Message-ID: <108775.closed.1610499668@nixpkgs.nixlore.dev>
-In-Reply-To: <108775@nixpkgs.nixlore.dev>
-References: <108775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zha-quirks: remove conftest as a checkInput
+Date: Wed, 13 Jan 2021 01:03:55 +0000
+Message-ID: <108846.rc556195989@nixpkgs.nixlore.dev>
+In-Reply-To: <108846.rc554444929@nixpkgs.nixlore.dev>
+References: <108846@nixpkgs.nixlore.dev> <108846.rc554444929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108775
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108846#discussion_r556195989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+> @@ -20,7 +19,7 @@ buildPythonPackage rec {
+>    };
+>  
+>    propagatedBuildInputs = [ aiohttp zigpy ];
+> -  checkInputs = [ pytestCheckHook conftest asynctest ];
+> +  checkInputs = [ pytestCheckHook asynctest ];
+
+Yeah you are right. The warning is missleading.
