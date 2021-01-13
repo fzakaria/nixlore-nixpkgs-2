@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.faker: 4.18.0 -> 5.5.1
-Date: Wed, 13 Jan 2021 11:34:28 +0000
-Message-ID: <109269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.faker: 4.18.0 -> 5.5.1
+Date: Wed, 13 Jan 2021 11:34:29 +0000
+Message-ID: <109269.patch.31b4ce9d67ad@nixpkgs.nixlore.dev>
+In-Reply-To: <109269@nixpkgs.nixlore.dev>
+References: <109269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109269/commits/31b4ce9d67ad73ba82b3aafcf5c5790654da6377
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 5.5.1.
-
-Changelog: https://github.com/joke2k/faker/blob/master/CHANGELOG.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109269
-base-commit: fa0253297ebc2c4108a0fcbcad40db8f613fcecd
+ pkgs/development/python-modules/faker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index abdb0f583941..6a7d7f6e1466 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -16,11 +16,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
+ 
+ buildPythonPackage rec {
+   pname = "Faker";
+-  version = "4.18.0";
++  version = "5.5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0raxw6mgvf9523v7917zqw76vqnpp0d6v3i310qnjnhpxmm78yb2";
++    sha256 = "1bskhmiir1ajipj7j535j2mxgnp6s3mxbvlag4aryj9zbhgg1c19";
+   };
+ 
+   nativeBuildInputs = [ pytestrunner ];
