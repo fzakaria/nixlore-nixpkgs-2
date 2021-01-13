@@ -1,12 +1,12 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
-Date: Wed, 13 Jan 2021 17:41:00 +0000
-Message-ID: <109296.rc556710206@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 17:43:51 +0000
+Message-ID: <109296.rc556712146@nixpkgs.nixlore.dev>
 In-Reply-To: <109296.rc556685657@nixpkgs.nixlore.dev>
 References: <109296@nixpkgs.nixlore.dev> <109296.rc556685657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#discussion_r556710206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#discussion_r556712146
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-VheYbNXdGi0xEEFkihl32DbPTjOkEh1/glmfIUlqvEI=";
 >    };
 
-That's what I considered but it needs the `tar.gz` release rather than the `tar.gz` source
-
-If it used the source code it'd need to run `./autogen.sh` which gets submodules and `autoreconf`
-https://github.com/USBGuard/usbguard#compilation-installation
-
-I guess `fetchFromGithub`/the just git one can grab submodules and `autoreconf` isn't too hard to run so I'll have a go soon
+I probably wont get to it until tomorrow morning europe time so maybe it's better to merge this this PR separate as it is now and add it in another?
