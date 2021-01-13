@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2020.19 -> 1.2020.26
-Date: Wed, 13 Jan 2021 16:02:31 +0000
-Message-ID: <108563.r567375875@nixpkgs.nixlore.dev>
-In-Reply-To: <108563@nixpkgs.nixlore.dev>
-References: <108563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmp: fix reboots after 56d7e7492cbf2d61bd570f5b0a8015040e80aae9
+Date: Wed, 13 Jan 2021 16:37:41 +0000
+Message-ID: <108881.r567410893@nixpkgs.nixlore.dev>
+In-Reply-To: <108881@nixpkgs.nixlore.dev>
+References: <108881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108563#pullrequestreview-567375875
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108881#pullrequestreview-567410893
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+LGTM
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
