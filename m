@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-parse: init at 1.2.0
-Date: Wed, 13 Jan 2021 22:18:38 +0000
-Message-ID: <107506.merged.1610576318@nixpkgs.nixlore.dev>
-In-Reply-To: <107506@nixpkgs.nixlore.dev>
-References: <107506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: 2.2.0 -> 2.3.0
+Date: Wed, 13 Jan 2021 22:56:31 +0000
+Message-ID: <107187.c759801231@nixpkgs.nixlore.dev>
+In-Reply-To: <107187@nixpkgs.nixlore.dev>
+References: <107187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107506
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107187#issuecomment-759801231
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73db86659f61b734db5f729f1541ef52c7ae67a8.
+`prusa-gcodeviewer` binary is not built, but prusa-slicer expects it to be
