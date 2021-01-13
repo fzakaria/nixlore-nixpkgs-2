@@ -1,29 +1,21 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slimserver: add perlPackages.NetHTTPSNB as a dependency
-Date: Wed, 13 Jan 2021 19:44:11 +0000
-Message-ID: <109299.rc556784332@nixpkgs.nixlore.dev>
-In-Reply-To: <109299.patch.b8bd0dbfc318@nixpkgs.nixlore.dev>
-References: <109299@nixpkgs.nixlore.dev> <109299.patch.b8bd0dbfc318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.icmplib: init at 2.0.1
+Date: Wed, 13 Jan 2021 19:44:12 +0000
+Message-ID: <109294.c759694758@nixpkgs.nixlore.dev>
+In-Reply-To: <109294@nixpkgs.nixlore.dev>
+References: <109294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109299#discussion_r556784332
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109294#issuecomment-759694758
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -15106,6 +15106,28 @@ let
-> [...]
-> +    propagatedBuildInputs = [ URI ];
-> +    __darwinAllowLocalNetworking = true;
-> +
-> +    # requires network
-> +    doCheck = false;
-> +
-> +    meta = {
-> +      homepage = "https://github.com/olegwtf/p5-Net-HTTPS-NB/blob/master/lib/Net/HTTPS/NB.pm";
+Result of `nixpkgs-review pr 109294` [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      homepage = "https://github.com/olegwtf/p5-Net-HTTPS-NB";
-```
+  3 packages built:
+
+- python37Packages.icmplib
+- python38Packages.icmplib
+- python39Packages.icmplib
