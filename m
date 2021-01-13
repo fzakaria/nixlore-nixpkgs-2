@@ -1,32 +1,46 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-5.4.88-modules (aarch64) fails, blocking nixos-unstable
-Date: Wed, 13 Jan 2021 10:45:31 +0000
-Message-ID: <109252.c759365824@nixpkgs.nixlore.dev>
-In-Reply-To: <109252@nixpkgs.nixlore.dev>
-References: <109252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tbb: 2019_U9 -> 2021.1.1
+Date: Wed, 13 Jan 2021 11:06:56 +0000
+Message-ID: <109113.c759377592@nixpkgs.nixlore.dev>
+In-Reply-To: <109113@nixpkgs.nixlore.dev>
+References: <109113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109252#issuecomment-759365824
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#issuecomment-759377592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error ([full log](https://nix-cache.s3.amazonaws.com/log/1yhfy63iaxg1adlzwp91bxf6076863ij-linux-5.4.88-modules-shrunk.drv)):
-```
-root module: vmw_balloon
-modprobe: FATAL: Module vmw_balloon not found in directory /nix/store/877vj59c34mrwa7b6120hdf02rkb5y08-linux-5.4.88-modules/lib/modules/5.4.88
-builder for '/nix/store/1yhfy63iaxg1adlzwp91bxf6076863ij-linux-5.4.88-modules-shrunk.drv' failed with exit code 1
-```
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Seems to be related to `nixos/modules/profiles/all-hardware.nix` (`vmw_balloon` was added in 870375e19d1ec3ad69de7eb1c73c6c80cc214108):
-```nix
-      # VMware support.
-      "mptspi" "vmw_balloon" "vmwgfx" "vmw_vmci" "vmw_vsock_vmci_transport" "vmxnet3" "vsock"
-```
+Result of `nixpkgs-review pr 109113` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Not sure why the `vmw_balloon` kernel module seems to be suddenly gone.
+3 packages marked as broken and skipped:
 
-cc @volth (disabled by GitHub...)
+- cq-editor
+- pdal
+- sysdig
 
-Update: ${linux}/lib/modules/5.4.88/kernel/drivers/misc/vmw_balloon.ko.xz is still there so this seems to be something else (~~`modprobe` issue?~~ might be something completely unrelated or a transient failure).
+  10 packages failed to build and are new build failures:
+
+- blender: log was empty
+- inkcut: log was empty
+- openimagedenoise: log https://termbin.com/13kg <https://termbin.com/13kg>
+- python37Packages.cadquery: log was empty
+- python37Packages.enamlx: log was empty
+- python37Packages.pythonocc-core: log was empty
+- python38Packages.enamlx: log was empty
+- python38Packages.pythonocc-core: log was empty
+- python39Packages.enamlx: log was empty
+- python39Packages.pythonocc-core: log was empty
+
+6 packages built:
+
+- bowtie2
+- embree
+- python37Packages.tiledb
+- python38Packages.tiledb
+- tbb
+- tiledb
