@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lens:_1.2.3_=E2=86=92_1.2.4?=
-Date: Wed, 13 Jan 2021 08:00:34 +0000
-Message-ID: <108968.merged.1610524834@nixpkgs.nixlore.dev>
-In-Reply-To: <108968@nixpkgs.nixlore.dev>
-References: <108968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-proxy: 7b2b1fe -> fa125a3
+Date: Wed, 13 Jan 2021 08:18:20 +0000
+Message-ID: <108959.merged.1610525900@nixpkgs.nixlore.dev>
+In-Reply-To: <108959@nixpkgs.nixlore.dev>
+References: <108959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108968
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108959
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cc958d764055e309c763a93d97c874f8ae3746d.
+Merged into master as e12409de8932ee9671b55b3c4e104595648b913e.
