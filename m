@@ -1,17 +1,27 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3x vs Python3xFull # interpreter does not know about replaced/stripped pacakges of minimal python called pkgs.python38
-Date: Wed, 13 Jan 2021 15:38:31 +0000
-Message-ID: <108840.c759529604@nixpkgs.nixlore.dev>
-In-Reply-To: <108840@nixpkgs.nixlore.dev>
-References: <108840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Wed, 13 Jan 2021 15:49:27 +0000
+Message-ID: <108562.rc556624389@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108840#issuecomment-759529604
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r556624389
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While related, not being able to use the python3Full overlay without quirks sounds like an UX issue to me.
+> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
+> @@ -185,15 +196,25 @@ in mkDerivation rec {
+> [...]
+> +    buildEnv = callPackage ./wrapper.nix {
+> +      octave = self;
+> +      inherit octavePackages;
+> +    };
+> +    withPackages = import ./with-packages.nix { inherit buildEnv octavePackages; };
+> +    pkgs = octavePackages;
+> +    interpreter = "${self}/bin/octave";
+> +    octPkgsPath = "share/octave/octave_packages";
 
-For now, I would be pleased to have any kind of working code to get it done, with quirks would be fine (if the result is the "right" one).
+same as `sitePackages`. Coincidence or by design?
