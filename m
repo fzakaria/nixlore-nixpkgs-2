@@ -1,19 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "abvbv" <abvbv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure-agent: fix deprecation warning
-Date: Wed, 13 Jan 2021 01:46:56 +0000
-Message-ID: <109099.r566835384@nixpkgs.nixlore.dev>
-In-Reply-To: <109099@nixpkgs.nixlore.dev>
-References: <109099@nixpkgs.nixlore.dev>
+Subject: Update google-fonts 2019-07-14 -> 2021-01-??
+Date: Wed, 13 Jan 2021 02:04:39 +0000
+Message-ID: <109245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109099#pullrequestreview-566835384
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109245
+X-GitHub-Login: abvbv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-diff LGTM
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: google-fonts
+
+current version: 2019-07-14
+desired version: 2021-01-?? (see https://github.com/google/fonts)
+
+###### Notify maintainers
+
+maintainers: @spacekookie (the most recent committer here)
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109245
