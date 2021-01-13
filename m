@@ -1,43 +1,21 @@
-From: "ajs124" <git@ajs124.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lvm2: 2.03.10 -> 2.03.11
-Date: Wed, 13 Jan 2021 01:05:45 +0000
-Message-ID: <109243.patch.d6fcb76d8ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <109243@nixpkgs.nixlore.dev>
-References: <109243@nixpkgs.nixlore.dev>
+Subject: Re: darwin: propose exporting headers to $out/usr/include
+Date: Wed, 13 Jan 2021 01:08:06 +0000
+Message-ID: <109078.c759136337@nixpkgs.nixlore.dev>
+In-Reply-To: <109078@nixpkgs.nixlore.dev>
+References: <109078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109243/commits/d6fcb76d8ca8fd09dc9bc62940693f518b64da43
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109078#issuecomment-759136337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lvmteam/lvm2/blob/v2_03_11/WHATS_NEW
+> For each of them, we are either patching Makefile before build, or moving to upper level after.
 
-[VDO](https://github.com/dm-vdo/vdo) support is built by default now,
-but is disabled in nixpkgs, because it can't find `vdoformat`.
-AFAICT the kernel support for that still isn't upstream and it still
-seems kind of experimental, so I'd just ignore that for now and add it
-once it's either upstream of if anyone actually wants to use it.
----
- pkgs/os-specific/linux/lvm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was more thinking about maintaining compatibility with packages we currently overwrite. Not sure if it is worth the effort and if there are only 5 or 10 of them we can also fix them up really quick but if like 500 packages have that patch it could take us a little longer. 
 
-diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index a7666cc6a7f5..687ab98fd518 100644
---- a/pkgs/os-specific/linux/lvm2/default.nix
-+++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -16,11 +16,11 @@ assert enableDmeventd -> enableCmdlib;
- 
- stdenv.mkDerivation rec {
-   pname = "lvm2" + stdenv.lib.optionalString enableDmeventd "with-dmeventd";
--  version = "2.03.10";
-+  version = "2.03.11";
- 
-   src = fetchurl {
-     url = "https://mirrors.kernel.org/sourceware/lvm2/LVM2.${version}.tgz";
--    sha256 = "1l0fkn9abrgk5mfn6jfh9qhdr86b59l1c5pk6lp8jh0491d69las";
-+    sha256 = "1m4xpda8vbyd89ca0w8nacvnl4j34yzsa625gn990fb5sh84ab44";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+> Here is a solution that we keep the /usr prefix, and link include -> usr/inculde lib -> usr/lib to follow common rules.
+
+I would be fine with that but I am not a core darwin maintainer.
