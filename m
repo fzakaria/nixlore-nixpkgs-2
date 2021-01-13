@@ -1,20 +1,17 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clash between awscli2 and aws-sam-cli's botocore
-Date: Wed, 13 Jan 2021 06:36:40 +0000
-Message-ID: <108516.c759239521@nixpkgs.nixlore.dev>
-In-Reply-To: <108516@nixpkgs.nixlore.dev>
-References: <108516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs: 10.23.0 -> 10.23.1, 12.20.0 -> 12.20.1, 14.15.3 -> 14.15.4, 15.5.0 -> 15.5.1
+Date: Wed, 13 Jan 2021 09:29:03 +0000
+Message-ID: <108542.c759323132@nixpkgs.nixlore.dev>
+In-Reply-To: <108542@nixpkgs.nixlore.dev>
+References: <108542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108516#issuecomment-759239521
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108542#issuecomment-759323132
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsetting `PYTHONPATH` appears to solve this issue:
+Pinging all other `nodejs` maintainers here. What do you think?
 
-```console
-$ nix-shell aws-sam-cli awscli2 --run 'unset PYTHONPATH; aws --version'
-aws-cli/2.1.17 Python/3.8.6 Linux/5.10.5 source/x86_64.nixos.21 prompt/off
-```
+@gilligan @cko @cillianderoiste
