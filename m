@@ -1,36 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.factory_boy: update meta
-Date: Wed, 13 Jan 2021 12:59:52 +0000
-Message-ID: <109276.patch.69486ada6881@nixpkgs.nixlore.dev>
-In-Reply-To: <109276@nixpkgs.nixlore.dev>
-References: <109276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytmx: 3.22.0 -> 3.24.0
+Date: Wed, 13 Jan 2021 13:00:15 +0000
+Message-ID: <109259.c759433237@nixpkgs.nixlore.dev>
+In-Reply-To: <109259@nixpkgs.nixlore.dev>
+References: <109259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109276/commits/69486ada688177209c4d238f3236ecc363588cc5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109259#issuecomment-759433237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/factory_boy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/factory_boy/default.nix b/pkgs/development/python-modules/factory_boy/default.nix
-index 17893967d9b8..845e27dcc447 100644
---- a/pkgs/development/python-modules/factory_boy/default.nix
-+++ b/pkgs/development/python-modules/factory_boy/default.nix
-@@ -35,9 +35,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "factory" ];
- 
-   meta = with lib; {
--    description = "A Python package to create factories for complex objects";
--    homepage    = "https://github.com/rbarrois/factory_boy";
--    license     = licenses.mit;
-+    description = "Python package to create factories for complex objects";
-+    homepage = "https://github.com/rbarrois/factory_boy";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-   };
--
- }
+Result of `nixpkgs-review pr 109259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pytmx
+- python38Packages.pytmx
+- python39Packages.pytmx
