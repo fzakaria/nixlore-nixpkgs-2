@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.09] glibc: 2.31 -> 2.31-74 (CVE-2019-25013 CVE-2020-29562 CVE-2021-3326)
-Date: Wed, 13 Jan 2021 09:50:34 +0000
-Message-ID: <109123.c759335223@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 09:57:21 +0000
+Message-ID: <109123.c759339101@nixpkgs.nixlore.dev>
 In-Reply-To: <109123@nixpkgs.nixlore.dev>
 References: <109123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109123#issuecomment-759335223
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109123#issuecomment-759339101
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really. It is switching to the Glibc release branch which carries many other significant fixes as well.
+@TredwellGit Alright, I reworded my comment. Just mentioned the issue so its `needs: port to stable` label can be removed when this is merged.
