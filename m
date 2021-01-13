@@ -1,17 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Qt: Do not require mkDerivation
-Date: Wed, 13 Jan 2021 07:37:12 +0000
-Message-ID: <108888.r566953688@nixpkgs.nixlore.dev>
-In-Reply-To: <108888@nixpkgs.nixlore.dev>
-References: <108888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim: add vim-closer
+Date: Wed, 13 Jan 2021 07:47:32 +0000
+Message-ID: <108949.c759269722@nixpkgs.nixlore.dev>
+In-Reply-To: <108949@nixpkgs.nixlore.dev>
+References: <108949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888#pullrequestreview-566953688
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108949#issuecomment-759269722
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+Result of `nixpkgs-review pr 108949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+9 packages built:
+
+- spacevim
+- vimPlugins.deol-nvim
+- vimPlugins.nvcode-color-schemes-vim
+- vimPlugins.nvim-dap
+- vimPlugins.vim-closer
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-lsp
+- vimPlugins.vimspector
+- vimPlugins.yats-vim
