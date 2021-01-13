@@ -1,29 +1,19 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "domust" <domust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
-Date: Wed, 13 Jan 2021 18:44:28 +0000
-Message-ID: <102010.c759644050@nixpkgs.nixlore.dev>
-In-Reply-To: <102010@nixpkgs.nixlore.dev>
-References: <102010@nixpkgs.nixlore.dev>
+Subject: Re: [package request]: NordVPN
+Date: Wed, 13 Jan 2021 18:46:04 +0000
+Message-ID: <101864.c759644854@nixpkgs.nixlore.dev>
+In-Reply-To: <101864@nixpkgs.nixlore.dev>
+References: <101864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010#issuecomment-759644050
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-759644854
+X-GitHub-Login: domust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lgtm, not able to test it atm tho
+It seems that I've hit this issue: https://github.com/NixOS/nixpkgs/issues/97305
+That's why I'm having problems booting the vm and the password seems not to work.
 
-On Wed, 13 Jan 2021, 16:48 Nicolas Berbiche, <notifications@github.com>
-wrote:
-
-> Friendly bump 😃
->
-> —
-> You are receiving this because your review was requested.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/102010#issuecomment-759536256>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABV7PJYMRDBKQLFO4RSTIYLSZW6GBANCNFSM4TDNVB6Q>
-> .
->
+Deleting the qcow2 image solves the problem.
+After booting new vm and logging in I've found `nordvpn` in `PATH`, but the `systemctl status nordvpnd` reported that service is dead. Thanks again @chuahou
