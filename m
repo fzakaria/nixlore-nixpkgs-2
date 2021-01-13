@@ -1,26 +1,19 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.5.0 -> 0.5.9
-Date: Wed, 13 Jan 2021 10:05:07 +0000
-Message-ID: <109260.c759343750@nixpkgs.nixlore.dev>
-In-Reply-To: <109260@nixpkgs.nixlore.dev>
-References: <109260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-shadowsocks2: 0.0.11 -> 0.1.3
+Date: Wed, 13 Jan 2021 10:27:44 +0000
+Message-ID: <109258.c759356383@nixpkgs.nixlore.dev>
+In-Reply-To: <109258@nixpkgs.nixlore.dev>
+References: <109258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109260#issuecomment-759343750
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109258#issuecomment-759356383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```$ nix-env -f /home/ymatsiuk/.cache/nixpkgs-review/pr-109260/nixpkgs -qaP --xml --out-path --show-trace --meta
-1 package updated:
-fluxcd (0.5.0 → 0.5.9)
+Result of `nixpkgs-review pr 109258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/ymatsiuk/.cache/nixpkgs-review/pr-109260/build.nix
+  1 package built:
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/109260
-
-1 package built:
-fluxcd
-```
+- go-shadowsocks2
