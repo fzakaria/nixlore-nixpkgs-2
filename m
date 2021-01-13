@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydron: unstable-2019-02-17 -> 3.0.4
-Date: Wed, 13 Jan 2021 08:37:39 +0000
-Message-ID: <107810.c759294727@nixpkgs.nixlore.dev>
-In-Reply-To: <107810@nixpkgs.nixlore.dev>
-References: <107810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] par: fix static build
+Date: Wed, 13 Jan 2021 09:01:18 +0000
+Message-ID: <107961.c759307158@nixpkgs.nixlore.dev>
+In-Reply-To: <107961@nixpkgs.nixlore.dev>
+References: <107961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107810#issuecomment-759294727
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107961#issuecomment-759307158
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+@GrahamcOfBorg build par
