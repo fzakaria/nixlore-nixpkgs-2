@@ -1,75 +1,95 @@
-From: "ajs124" <git@ajs124.de>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorbis-tools: 1.4.0 -> 1.4.2
-Date: Wed, 13 Jan 2021 00:57:12 +0000
-Message-ID: <109242.patch.545ae40ba357@nixpkgs.nixlore.dev>
-In-Reply-To: <109242@nixpkgs.nixlore.dev>
-References: <109242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhall-json, dhall-lsp-server, dhall-yaml: unmark as broken
+Date: Wed, 13 Jan 2021 01:03:51 +0000
+Message-ID: <109126.c759134760@nixpkgs.nixlore.dev>
+In-Reply-To: <109126@nixpkgs.nixlore.dev>
+References: <109126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109242/commits/545ae40ba357cfe674eb8f38b2a0ec5b3b0b608e
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109126#issuecomment-759134760
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/vorbis-tools/default.nix            | 29 +++++++------------
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 13 insertions(+), 20 deletions(-)
+That makes sense, thanks.
 
-diff --git a/pkgs/applications/audio/vorbis-tools/default.nix b/pkgs/applications/audio/vorbis-tools/default.nix
-index 894bed1715f5..865d82a73562 100644
---- a/pkgs/applications/audio/vorbis-tools/default.nix
-+++ b/pkgs/applications/audio/vorbis-tools/default.nix
-@@ -1,26 +1,17 @@
--{ lib, stdenv, fetchurl, fetchzip, libogg, libvorbis, libao, pkg-config, curl
--, speex, flac }:
-+{ lib, stdenv, fetchurl, libogg, libvorbis, libao, pkg-config, curl
-+, speex, flac
-+, autoreconfHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "vorbis-tools";
-+  version = "1.4.2";
- 
--let
--  debPatch = fetchzip {
--    url = "mirror://debian/pool/main/v/vorbis-tools/vorbis-tools_1.4.0-11.debian.tar.xz";
--    sha256 = "0kvmd5nslyqplkdb7pnmqj47ir3y5lmaxd12wmrnqh679a8jhcyi";
--  };
--in
--stdenv.mkDerivation {
--  name = "vorbis-tools-1.4.0";
-   src = fetchurl {
--    url = "http://downloads.xiph.org/releases/vorbis/vorbis-tools-1.4.0.tar.gz";
--    sha256 = "1g12bnh5ah08v529y72kfdz5lhvy75iaz7f9jskyby23m9dkk2d3";
-+    url = "http://downloads.xiph.org/releases/vorbis/vorbis-tools-${version}.tar.gz";
-+    sha256 = "1c7h4ivgfdyygz2hyh6nfibxlkz8kdk868a576qkkjgj5gn78xyv";
-   };
- 
--  postPatch = ''
--    for patch in $(ls "${debPatch}"/patches/*.{diff,patch} | grep -v debian_subdir)
--    do patch -p1 < "$patch"
--    done
--  '';
--
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ libogg libvorbis libao curl speex flac ];
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd3f5e27d31c..745ce63234ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25426,7 +25426,9 @@ in
- 
-   volnoti = callPackage ../applications/misc/volnoti { };
- 
--  vorbis-tools = callPackage ../applications/audio/vorbis-tools { };
-+  vorbis-tools = callPackage ../applications/audio/vorbis-tools {
-+    autoreconfHook = buildPackages.autoreconfHook269;
-+  };
- 
-   vscode = callPackage ../applications/editors/vscode/vscode.nix { };
- 
+The situation with `dhall-yaml` on macOS actually seems to be nondeterministic. On the initial attempt I got a property test failure (looks like a timeout):
+```
+Test suite expected-fail-hh-tests: RUNNING...
+Expected Hedgehog Failures
+  good:                                OK
+      ✓ good passed 100 tests.
+  rarely good:                         FAIL (expected)
+      ✗ rarely good failed at tests/TestExpectedFailsHH.hs:22:7
+        after 20 tests and 7 shrinks.
+
+           ┏━━ tests/TestExpectedFailsHH.hs ━━━
+        16 ┃ main = defaultMain $
+        17 ┃   localOption (mkTimeout 1000000) $  -- 1s
+        18 ┃   testGroup "Expected Hedgehog Failures" $
+        19 ┃   [ testProperty "good" $ property $ success
+        20 ┃   , expectFail $ testProperty "rarely good" $ property $ do
+        21 ┃       xs <- forAll $ Gen.list (Range.linear 0 10) Gen.alpha
+           ┃       │ "ab"
+        22 ┃       reverse xs === xs
+           ┃       ^^^^^^^^^^^^^^^^^
+           ┃       │ ━━━ Failed (- lhs) (+ rhs) ━━━
+           ┃       │ - "ba"
+           ┃       │ + "ab"
+        23 ┃
+        24 ┃   -- n.b. uncomment this to observe the results of a test that was
+        25 ┃   -- expected to fail but actually passes.
+        26 ┃   -- , expectFail $ testProperty "surprisingly good" $ property $ success
+        27 ┃
+        28 ┃   , expectFail $ testProperty "giving up" $ property $ discard
+        29 ┃
+        30 ┃   , expectFail $ expectFail $ testProperty "the failure of a failure is my good" $
+        31 ┃     property $ success
+        32 ┃
+        33 ┃   , expectFail $ testProperty "throws failure" $
+        34 ┃     property $ fail "bad"
+        35 ┃
+        36 ┃   , expectFail $ testProperty "too slow" $
+        37 ┃     property $ do
+        38 ┃       liftIO $ threadDelay 2000000
+        39 ┃       success
+        40 ┃   ]
+
+        This failure can be reproduced by running:
+        > recheck (Size 19) (Seed 5642567062686654521 2315004385954815959) rarely good
+
+    Use '--hedgehog-replay "Size 19 Seed 5642567062686654521 2315004385954815959"' to reproduce.
+     (expected failure)
+  giving up:                           FAIL (expected)
+      ⚐ giving up gave up after 100 discards, passed 0 tests. (expected failure)
+  the failure of a failure is my good: OK (unexpected) (expected)
+      ✓ the failure of a failure is my good passed 100 tests. (unexpected success) (expected failure)
+  throws failure:                      FAIL (expected)
+      ✗ throws failure failed
+        after 1 test.
+
+        bad
+
+        This failure can be reproduced by running:
+        > recheck (Size 0) (Seed 16711140964275765960 10244931594257750943) throws failure
+
+    Use '--hedgehog-replay "Size 0 Seed 16711140964275765960 10244931594257750943"' to reproduce.
+     (expected failure)
+  too slow:                            TIMEOUT (1.00s)
+    Timed out after 1s
+
+1 out of 6 tests failed (1.01s)
+Test suite expected-fail-hh-tests: FAIL
+Test suite logged to:
+dist/test/tasty-expected-failure-0.12.2-expected-fail-hh-tests.log
+Test suite expected-fail-tests: RUNNING...
+Test suite expected-fail-tests: PASS
+Test suite logged to:
+dist/test/tasty-expected-failure-0.12.2-expected-fail-tests.log
+1 of 2 test suites (1 of 2 test cases) passed.
+builder for '/nix/store/zncw1gprsqm29cn2ij01s8rdl3h9hbfm-tasty-expected-failure-0.12.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/hvyiadbq6933n9h5arai9dqzcjbdqkjs-dhall-yaml-1.2.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hvyiadbq6933n9h5arai9dqzcjbdqkjs-dhall-yaml-1.2.4.drv' failed
+```
+but when I reran just now it succeeded 🤷 . Maybe best to disable tests when we hit nondetermistic behavior. In any case, considering your advice above, seems like the right thing to leave this for a future PR.
