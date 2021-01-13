@@ -1,27 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Wed, 13 Jan 2021 13:08:10 +0000
-Message-ID: <108947.rc556506567@nixpkgs.nixlore.dev>
-In-Reply-To: <108947.patch.1ef2f2924b4c@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev> <108947.patch.1ef2f2924b4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/libinput: separate settings by mouse/touchpad
+Date: Wed, 13 Jan 2021 13:19:37 +0000
+Message-ID: <108909.c759443085@nixpkgs.nixlore.dev>
+In-Reply-To: <108909@nixpkgs.nixlore.dev>
+References: <108909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#discussion_r556506567
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108909#issuecomment-759443085
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -105,72 +130,171 @@ in
-> [...]
-> +      {
-> +        etc."fish/set-environment.fish".source = pkgs.runCommand "set-environment.fish" {
-> +        nativeBuildInputs = [ pkgs.babelfish ];
-> +      } ''
-> +        ${pkgs.babelfish}/bin/babelfish < ${config.system.build.setEnvironment} > $out;
-> +      '';
-> +
-> +       etc."fish/shellInit".source = pkgs.runCommand "shellInit" {
+Documentation done (needed a rebase to avoid conflicts).
 
-Weird indentation here and below. You could also factorise those blocs into a function.
+@lheckemann Can you please review again?
