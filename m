@@ -1,36 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pykira: init at 0.1.2
-Date: Wed, 13 Jan 2021 20:55:42 +0000
-Message-ID: <109316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pykira: init at 0.1.2
+Date: Wed, 13 Jan 2021 20:55:43 +0000
+Message-ID: <109316.patch.1bc0c5a79fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <109316@nixpkgs.nixlore.dev>
+References: <109316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109316/commits/1bc0c5a79fb31d509fc5512146e2f60910c2fd71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to interact with Kira modules.
-
-https://github.com/stu-gott/pykira
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109316
-base-commit: b1961de94e807056507342be43357a935d254174
+ .../python-modules/pykira/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pykira/default.nix
+
+diff --git a/pkgs/development/python-modules/pykira/default.nix b/pkgs/development/python-modules/pykira/default.nix
+new file mode 100644
+index 000000000000..43d381e6bce7
+--- /dev/null
++++ b/pkgs/development/python-modules/pykira/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "pykira";
++  version = "0.1.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0zxglzmd2k1nc4wri76ykra910fdgli027nw9d6541ic7xmw87vj";
++  };
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pykira" ];
++
++  meta = with lib; {
++    description = "Python module to interact with Kira modules";
++    homepage = "https://github.com/stu-gott/pykira";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c738a3cef9a..ee9e45f0ce8a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5416,6 +5416,8 @@ in {
+ 
+   pykickstart = callPackage ../development/python-modules/pykickstart { };
+ 
++  pykira = callPackage ../development/python-modules/pykira { };
++
+   pykka = callPackage ../development/python-modules/pykka { };
+ 
+   pykwalify = callPackage ../development/python-modules/pykwalify { };
