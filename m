@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux: version bumps
-Date: Wed, 13 Jan 2021 19:18:43 +0000
-Message-ID: <109274.merged.1610565523@nixpkgs.nixlore.dev>
-In-Reply-To: <109274@nixpkgs.nixlore.dev>
-References: <109274@nixpkgs.nixlore.dev>
+Subject: Re: Black screen when turning on a display connected via DisplayPort
+Date: Wed, 13 Jan 2021 19:19:08 +0000
+Message-ID: <109289.c759662424@nixpkgs.nixlore.dev>
+In-Reply-To: <109289@nixpkgs.nixlore.dev>
+References: <109289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109274
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109289#issuecomment-759662424
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 0768790e7cd741ada22fa65f8e198c070d2b7eeb.
+I can confirm this. With the same gpu, this happened to me as well with a recent nixpkgs update.
+
+Thanks for the workaround btw.
