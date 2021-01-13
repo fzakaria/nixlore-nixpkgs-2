@@ -1,62 +1,35 @@
-From: "notgne2" <notgne2@users.noreply.github.com>
+From: "yoctocell" <yoctocell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vmware-horizon-client crashes upon attempting to connect
-Date: Wed, 13 Jan 2021 20:40:03 +0000
-Message-ID: <109312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 10.0.7 -> 10.0.8
+Date: Wed, 13 Jan 2021 20:41:55 +0000
+Message-ID: <109313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109312
-X-GitHub-Login: notgne2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109313
+X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
 
-`vmware-horizon-client` fails upon clicking connect, it will log something like this:
+###### Motivation for this change
+Update to latest release
 
-```
-/nix/store/0ffypyakn16q8a79wii1bac37054mcwc-vmwareHorizonClientFiles/bin/vmware-view: line 88: 118107 Trace/breakpoint trap   (core dumped) "$binPath/bin/$binFile" "$@"
-```
+https://blog.torproject.org/new-release-tor-browser-1008
 
-This appears to happen on any version of it, using the nixpkgs commit where it was first added still reproduces this issue when running on an up-to-date `nixos-unstable` system.
+###### Things done
 
-**To Reproduce**
-1. `nix-shell -p vmware-horizon-client --run vmware-view`
-2. Double-click "Add Server" or click "New Server"
-3. Type anything into the name field
-4. Click connect
-
-**Expected behavior**
-
-The client succesfully connects to the remote
-
-**Additional context**
-
-The issue may exist outside of the packaging, as it is reproducible using the nixpkgs commit where it was first added.
-
-**Notify maintainers**
-@buckley310 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.16, NixOS, 21.03.20210109.257cbbc (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(notgne2): `"nixos-21.03pre255377.11b75530a1f"`
- - channels(root): `"home-manager, nixos-21.03pre255377.11b75530a1f, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - vmware-horizon-client
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109312
+GitHub: https://github.com/NixOS/nixpkgs/pull/109313
+base-commit: b1961de94e807056507342be43357a935d254174
