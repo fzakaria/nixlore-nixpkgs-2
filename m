@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lensfun: update lensfun databases
-Date: Wed, 13 Jan 2021 00:52:11 +0000
-Message-ID: <108991.merged.1610499131@nixpkgs.nixlore.dev>
-In-Reply-To: <108991@nixpkgs.nixlore.dev>
-References: <108991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
+Date: Wed, 13 Jan 2021 00:54:48 +0000
+Message-ID: <108960.rc556193031@nixpkgs.nixlore.dev>
+In-Reply-To: <108960.rc556182293@nixpkgs.nixlore.dev>
+References: <108960@nixpkgs.nixlore.dev> <108960.rc556182293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r556193031
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d279a5666ddee780c35c3c05a4e442d1ddaf82e9.
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -64,16 +59,71 @@ rec {
+> [...]
+> +        repo = "moby";
+> +        rev = mobyRev;
+> +        sha256 = mobySha256;
+> +      };
+> +
+> +      goPackagePath = "github.com/docker/docker";
+> +
+> +      nativeBuildInputs = [ makeWrapper pkg-config go-md2man go libtool installShellFiles ];
+
+Done.
