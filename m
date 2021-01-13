@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakrawler: init at 20201224-e39a514
-Date: Wed, 13 Jan 2021 07:45:32 +0000
-Message-ID: <107616.merged.1610523932@nixpkgs.nixlore.dev>
-In-Reply-To: <107616@nixpkgs.nixlore.dev>
-References: <107616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydron: unstable-2019-02-17 -> 3.0.4
+Date: Wed, 13 Jan 2021 08:37:39 +0000
+Message-ID: <107810.c759294727@nixpkgs.nixlore.dev>
+In-Reply-To: <107810@nixpkgs.nixlore.dev>
+References: <107810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107810#issuecomment-759294727
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b596e48b8e443f959aee82861e155cd2be53800.
+Fixed
