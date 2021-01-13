@@ -1,15 +1,15 @@
-From: "kevingriffin" <kevingriffin@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Wed, 13 Jan 2021 11:54:39 +0000
-Message-ID: <108947.c759400715@nixpkgs.nixlore.dev>
-In-Reply-To: <108947@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webbrowser: mark as broken
+Date: Wed, 13 Jan 2021 12:17:16 +0000
+Message-ID: <108700.closed.1610540236@nixpkgs.nixlore.dev>
+In-Reply-To: <108700@nixpkgs.nixlore.dev>
+References: <108700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#issuecomment-759400715
-X-GitHub-Login: kevingriffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108700
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the babelfish package commits and rebased on master to get the package. I also addressed the feedback from @cole-h added afterwards.
+Closed without merging.
