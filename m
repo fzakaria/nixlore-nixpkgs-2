@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyftdi: 0.52.0 -> 0.52.9
-Date: Wed, 13 Jan 2021 17:06:55 +0000
-Message-ID: <109278.merged.1610557615@nixpkgs.nixlore.dev>
-In-Reply-To: <109278@nixpkgs.nixlore.dev>
-References: <109278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.faker: 4.18.0 -> 5.5.1
+Date: Wed, 13 Jan 2021 17:09:59 +0000
+Message-ID: <109269.rc556689849@nixpkgs.nixlore.dev>
+In-Reply-To: <109269.rc556505947@nixpkgs.nixlore.dev>
+References: <109269@nixpkgs.nixlore.dev> <109269.rc556505947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109269#discussion_r556689849
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8d8d172933526d3a0fcf54dff9522dd00818363.
+> diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+> @@ -1,59 +1,45 @@
+> [...]
+> -  ]
+> -  ++ lib.optionals (pythonOlder "3.3") [ mock ]
+> -  ++ lib.optionals (pythonOlder "3.0") [ more-itertools ];
+> +  ];
+>  
+>    # avoid tests which import random2, an abandoned library
+>    pytestFlagsArray = [
+>      "--ignore=tests/providers/test_ssn.py"
+
+Just checked. Still an issue.
