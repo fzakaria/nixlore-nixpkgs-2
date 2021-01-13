@@ -1,17 +1,49 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searx: 0.17.0 -> 0.18.0
-Date: Wed, 13 Jan 2021 07:28:52 +0000
-Message-ID: <109114.c759261681@nixpkgs.nixlore.dev>
-In-Reply-To: <109114@nixpkgs.nixlore.dev>
-References: <109114@nixpkgs.nixlore.dev>
+Subject: linux-5.4.88-modules (aarch64) fails, blocking nixos-unstable
+Date: Wed, 13 Jan 2021 07:28:59 +0000
+Message-ID: <109252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109114#issuecomment-759261681
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109252
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 yes, I'm pretty involved in searx at this point, it would make sense.
+**Describe the bug**
+https://hydra.nixos.org/build/135054936
 
-@Illustris, thank you! Everything looks good, can you just squash the fix commits into the first one? You can use `git rebase -i HEAD~5`,
+Caused by https://github.com/NixOS/nixpkgs/pull/78430.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+cc @NeQuissimus
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109252
