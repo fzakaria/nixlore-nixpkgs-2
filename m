@@ -1,42 +1,33 @@
-From: "archaeron" <whatamaps@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.24.1 -> 0.25.1
-Date: Wed, 13 Jan 2021 17:01:02 +0000
-Message-ID: <109297.patch.ab879aa622c4@nixpkgs.nixlore.dev>
-In-Reply-To: <109297@nixpkgs.nixlore.dev>
-References: <109297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyftdi: 0.52.0 -> 0.52.9
+Date: Wed, 13 Jan 2021 17:02:37 +0000
+Message-ID: <109278.c759586173@nixpkgs.nixlore.dev>
+In-Reply-To: <109278@nixpkgs.nixlore.dev>
+References: <109278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109297/commits/ab879aa622c4b051fb4ca6519ce0b38b9b98e8fe
-X-GitHub-Login: archaeron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109278#issuecomment-759586173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 1774a1c66772..74843dea6cc9 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.24.1";
-+  version = "0.25.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "0nza860gg9lnkld9c7is93fmfxl9yay8yf2f18h16cgjk3n686kd";
-+    sha256 = "0wsl57i3cd9whqvgjdnbz05230mkn2174gqld7mzn9iiym1rkcm4";
-   };
- 
--  cargoSha256 = "1mb6ws2zw089cx475c1vpvvxkzi8by6wmw4frans5lbl3a2lldl0";
-+  cargoSha256 = "1ifvfwmrl97skjwp1qwrj863npsxcgfqm4a81cvw9bqhbylbjc77";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
+Result of `nixpkgs-review pr 109278` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+12 packages built:
+
+- python37Packages.alarmdecoder
+- python37Packages.pyftdi
+- python37Packages.pyi2cflash
+- python37Packages.pyspiflash
+- python38Packages.alarmdecoder
+- python38Packages.pyftdi
+- python38Packages.pyi2cflash
+- python38Packages.pyspiflash
+- python39Packages.alarmdecoder
+- python39Packages.pyftdi
+- python39Packages.pyi2cflash
+- python39Packages.pyspiflash
