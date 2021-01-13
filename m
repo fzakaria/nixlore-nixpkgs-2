@@ -1,22 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks: 0.2.1 -> 0.2.2
-Date: Wed, 13 Jan 2021 10:44:38 +0000
-Message-ID: <109115.c759365358@nixpkgs.nixlore.dev>
-In-Reply-To: <109115@nixpkgs.nixlore.dev>
-References: <109115@nixpkgs.nixlore.dev>
+Subject: Re: linux-5.4.88-modules (aarch64) fails, blocking nixos-unstable
+Date: Wed, 13 Jan 2021 10:45:31 +0000
+Message-ID: <109252.c759365824@nixpkgs.nixlore.dev>
+In-Reply-To: <109252@nixpkgs.nixlore.dev>
+References: <109252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109115#issuecomment-759365358
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109252#issuecomment-759365824
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+The error ([full log](https://nix-cache.s3.amazonaws.com/log/1yhfy63iaxg1adlzwp91bxf6076863ij-linux-5.4.88-modules-shrunk.drv)):
+```
+root module: vmw_balloon
+modprobe: FATAL: Module vmw_balloon not found in directory /nix/store/877vj59c34mrwa7b6120hdf02rkb5y08-linux-5.4.88-modules/lib/modules/5.4.88
+builder for '/nix/store/1yhfy63iaxg1adlzwp91bxf6076863ij-linux-5.4.88-modules-shrunk.drv' failed with exit code 1
+```
 
-Result of `nixpkgs-review pr 109115` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Seems to be related to `nixos/modules/profiles/all-hardware.nix` (`vmw_balloon` was added in 870375e19d1ec3ad69de7eb1c73c6c80cc214108):
+```nix
+      # VMware support.
+      "mptspi" "vmw_balloon" "vmwgfx" "vmw_vmci" "vmw_vsock_vmci_transport" "vmxnet3" "vsock"
+```
 
-1 package built:
+Not sure why the `vmw_balloon` kernel module seems to be suddenly gone.
 
-- gomuks
+cc @volth (disabled by GitHub...)
+
+Update: ${linux}/lib/modules/5.4.88/kernel/drivers/misc/vmw_balloon.ko.xz is still there so this seems to be something else (~~`modprobe` issue?~~ might be something completely unrelated or a transient failure).
