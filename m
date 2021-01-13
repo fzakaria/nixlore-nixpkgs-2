@@ -1,37 +1,33 @@
-From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Wed, 13 Jan 2021 11:25:52 +0000
-Message-ID: <109267.patch.a367ebf4e7a5@nixpkgs.nixlore.dev>
-In-Reply-To: <109267@nixpkgs.nixlore.dev>
-References: <109267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokei: 12.1.1 -> 12.1.2
+Date: Wed, 13 Jan 2021 11:28:07 +0000
+Message-ID: <109268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109267/commits/a367ebf4e7a50f91a25e63ca4daa1fb3de132a02
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109268
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pascal Bach <pascal.bach@nextrem.ch>
----
- nixos/modules/programs/droidcam.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/programs/droidcam.nix b/nixos/modules/programs/droidcam.nix
-index 3b6a33c59ac4..9843a1f5be25 100644
---- a/nixos/modules/programs/droidcam.nix
-+++ b/nixos/modules/programs/droidcam.nix
-@@ -3,11 +3,11 @@
- with lib;
- 
- {
--  options.services.droidcam = {
-+  options.programs.droidcam = {
-     enable = mkEnableOption "DroidCam client";
-   };
- 
--  config = lib.mkIf cfg.enable {
-+  config = lib.mkIf config.programs.droidcam.enable {
-     environment.systemPackages = [ pkgs.droidcam ];
- 
-     boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+Bump tokei version to `12.1.2`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109268
+base-commit: fa0253297ebc2c4108a0fcbcad40db8f613fcecd
