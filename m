@@ -1,15 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware-horizon-client crashes upon attempting to connect
-Date: Wed, 13 Jan 2021 20:45:41 +0000
-Message-ID: <109312.c759728811@nixpkgs.nixlore.dev>
-In-Reply-To: <109312@nixpkgs.nixlore.dev>
-References: <109312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
+Date: Wed, 13 Jan 2021 20:48:44 +0000
+Message-ID: <109309.c759730430@nixpkgs.nixlore.dev>
+In-Reply-To: <109309@nixpkgs.nixlore.dev>
+References: <109309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109312#issuecomment-759728811
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-759730430
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What kind of desktop environment are you running? I can debug it if i can recreate the issue. I did notice at one point that it doesn't launch under `sway` but i didn't pay it much mind since I've seen other things have issues there as well.
+Last time I checked the current `hydra-unstable` in here didn't build with latest Nix master. Can you please check if bumping Hydra would resolve the issue?
+
+Also, this should be backported IMHO.
