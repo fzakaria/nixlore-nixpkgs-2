@@ -1,40 +1,72 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mesa: 20.3.5 -> 21.0.1
-Date: Wed, 13 Jan 2021 21:12:33 +0000
-Message-ID: <109319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mesa: 20.3.X -> 21.0.0-rc1
+Date: Wed, 13 Jan 2021 21:12:34 +0000
+Message-ID: <109319.patch.05c93f23cb2d@nixpkgs.nixlore.dev>
+In-Reply-To: <109319@nixpkgs.nixlore.dev>
+References: <109319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109319/commits/05c93f23cb2de15bd6a6ddf1c4edfb5a9864fa8a
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Testing:
-- [x] Builds
-- [x] `iris`
-- [x] `r600`
-- [ ] `panfrost`
-
-TODOs:
-- [x] Avoid breaking #113754 (if possible)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109319
-base-commit: f6e726a3db7d2e4eae9d4618313b936edf526c5f
+ pkgs/development/libraries/mesa/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 9060390926a5..2d9d64fc3b9b 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -1,8 +1,9 @@
+ { stdenv, lib, fetchurl, fetchpatch, buildPackages
+-, pkg-config, intltool, ninja, meson
+-, file, flex, bison, expat, libdrm, xorg, wayland, wayland-protocols, openssl
++, meson, pkg-config, ninja
++, intltool, bison, flex, file, python3Packages
++, expat, libdrm, xorg, wayland, wayland-protocols, openssl
+ , llvmPackages, libffi, libomxil-bellagio, libva-minimal
+-, libelf, libvdpau, python3Packages
++, libelf, libvdpau
+ , libglvnd
+ , enableRadv ? true
+ , galliumDrivers ? ["auto"]
+@@ -31,7 +32,7 @@ with lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "20.3.5";
++  version = "21.0.0-rc1";
+   branch  = versions.major version;
+ in
+ 
+@@ -46,7 +47,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "1klifqyr54q8ar8sncykgqllil98q1ma4i6g9j2c18yzcggp56lh";
++    sha256 = "06s6yncq00bljjgcj515h3bvg7vnfa3q4ac1r7i720kv1nvqqg2h";
+   };
+ 
+   prePatch = "patchShebangs .";
+@@ -113,7 +114,8 @@ stdenv.mkDerivation {
+     "-Dva-libs-path=${placeholder "drivers"}/lib/dri"
+     "-Dd3d-drivers-path=${placeholder "drivers"}/lib/d3d"
+     "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+-    "-Dosmesa=${if enableOSMesa then "gallium" else "none"}" # used by wine
++    "-Dosmesa=${boolToString enableOSMesa}" # used by wine
++    "-Dmicrosoft-clc=disabled" # TODO: Auto-feature that requires cmake and llvmPackages.clang
+   ] ++ optionals stdenv.isLinux [
+     "-Dglvnd=true"
+   ];
+@@ -130,7 +132,7 @@ stdenv.mkDerivation {
+   depsBuildBuild = [ pkg-config ];
+ 
+   nativeBuildInputs = [
+-    pkg-config meson ninja
++    meson pkg-config ninja
+     intltool bison flex file
+     python3Packages.python python3Packages.Mako
+   ] ++ lib.optionals (elem "wayland" eglPlatforms) [
