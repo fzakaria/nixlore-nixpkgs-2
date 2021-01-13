@@ -1,19 +1,60 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use conditionals for all architecture dependent initrd modules
-Date: Wed, 13 Jan 2021 15:24:50 +0000
-Message-ID: <109280.c759520532@nixpkgs.nixlore.dev>
-In-Reply-To: <109280@nixpkgs.nixlore.dev>
-References: <109280@nixpkgs.nixlore.dev>
+Subject: Black screen when turning on a display connected via DisplayPort
+Date: Wed, 13 Jan 2021 15:26:23 +0000
+Message-ID: <109289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109280#issuecomment-759520532
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109289
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps have two lists? One where failure is OK and another one where failure is fatal?
+**Describe the bug**
 
-The thing is, we actually *do* want the build to fail, if somebody makes a typo in their config. So if we have a list of "optional" modules, we should somehow distinguish those cases.
-Moreover if somebody explicitly adds a module to their config, we should detect if its not there.
-But this can probably be computed in the module system. Taking the difference of the "optional default modules" minus the explicitly given modules, and only allow those to be missing.
+Turning display off and on again result in black screen if X server is active.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Be sure X server is running and active
+2. Turn off the display
+3. Turn the display on
+
+Note the display works as expected if you switch to a VT before turning on the display.
+
+**Expected behavior**
+Turning on the display should not result in black screen.
+
+**Additional context**
+
+```
+OpenGL renderer string: Radeon RX 580 Series (POLARIS10, DRM 3.40.0, 5.10.5, LLVM 11.0.0)
+```
+
+The `amdgpu` driver is used.
+
+**Metadata**
+
+Nixpkgs used:
+
+```json
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1610219734,
+        "narHash": "sha256-hCsGe2nDz+SX4uO+lj0qPVcSGZdt52R9Yk5MOYs4djw=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "257cbbcd3ab7bd96f5d24d50adc807de7c82e06d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109289
