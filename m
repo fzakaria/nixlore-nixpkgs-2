@@ -1,19 +1,36 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use conditionals for all architecture dependent initrd modules
-Date: Wed, 13 Jan 2021 16:21:33 +0000
-Message-ID: <109280.c759560161@nixpkgs.nixlore.dev>
-In-Reply-To: <109280@nixpkgs.nixlore.dev>
-References: <109280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyxeoma: init at 1.4.1
+Date: Wed, 13 Jan 2021 16:26:23 +0000
+Message-ID: <109292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109280#issuecomment-759560161
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think all-hardware.nix is only really used in rare situations e.g. building installer images or livecd or such, I personally don't really care about it.
+###### Motivation for this change
+Python wrapper for Xeoma web server API.
 
-Really the main issue is that the NixOS module system allows for modules merging things into a list but not for modules filtering things out of a list -- given that I have a "weird" config due to having to use a custom built kernel, I would be OK with having to manually filter out the default modules I don't have, but that's not something that can easily be done :(
+https://github.com/jeradM/pyxeoma
 
-(mkForce overrides the list completely, so that breaks the "other modules merging things into the list" part of the problem.)
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109292
+base-commit: 9e2880e5fa0cda607ad670cde12dc93735d2f97a
