@@ -1,29 +1,38 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Adding new VSCode extensions
+Subject: [PATCH 0/1] [staging] lvm2: 2.03.10 -> 2.03.11
 Date: Wed, 13 Jan 2021 01:05:44 +0000
-Message-ID: <109120.rc556196593@nixpkgs.nixlore.dev>
-In-Reply-To: <109120.rc556176912@nixpkgs.nixlore.dev>
-References: <109120@nixpkgs.nixlore.dev> <109120.rc556176912@nixpkgs.nixlore.dev>
+Message-ID: <109243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120#discussion_r556196593
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109243
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -87,6 +87,40 @@ let
->          };
->        };
->  
-> +      donjayamanne.githistory = buildVscodeMarketplaceExtension {
-> +        meta = with lib; {
+###### Motivation for this change
+https://github.com/lvmteam/lvm2/blob/v2_03_11/WHATS_NEW
 
-This is an important topic you bring on. This has come up before. Currently VSCode extension list is unordered. And deciding how it should be standardized and enforced is very relevant to allow the extensions list to grow orderly. I agree personal preferences can be very subjective with each person having their own and because of it would be very nice having a standard and following it.
+[VDO](https://github.com/dm-vdo/vdo) support is built by default now,
+but is disabled in nixpkgs, because it can't find `vdoformat`.
+AFAICT the kernel support for that still isn't upstream and it still
+seems kind of experimental, so I'd just ignore that for now and add it
+once it's either upstream of if anyone actually wants to use it.
 
-I do not know or I do not understand what "treewide changes" mean. Can you elaborate more about it so I can better understand it?
+###### Things done
 
-Alphabetical order is usually a widely acceptable standard that does not require much explanation and it was my initial expectation of this being the standard method of ordering keys in sets because sets are ordered by keys in alphabetical order. Subjectively speaking, having metadata at top also did seem friendlier to me. "documentation" coming before "implementation" seems fine enough. It could be my conditioning at play. Alphabetical ordering seems easier/natural to me than other ordering methods. But important thing is that we agree on some ordering.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I expect VSCode extensions list to be eventually automated (like in #108583), so in the end it will likely follow an alphabetical order. I have normalized the whole list of extensions by alphabetical order and was waiting this PR to be merged before doing PR to normalize the extension list. But as you have some other preference than alphabetical order I'll scrap it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109243
+base-commit: 734b909791cefebe75cff0f9db28dd050e46765c
