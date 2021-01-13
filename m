@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.poolsense: init at 0.0.8
-Date: Wed, 13 Jan 2021 17:28:29 +0000
-Message-ID: <109298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.poolsense: init at 0.0.8
+Date: Wed, 13 Jan 2021 17:28:30 +0000
+Message-ID: <109298.patch.113848213f07@nixpkgs.nixlore.dev>
+In-Reply-To: <109298@nixpkgs.nixlore.dev>
+References: <109298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109298/commits/113848213f07d429ff9eafcc3ed590aeb76d292e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to access PoolSense device.
-
-https://github.com/haemishkyd/poolsense
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109298
-base-commit: c8d8d172933526d3a0fcf54dff9522dd00818363
+ .../python-modules/poolsense/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/poolsense/default.nix
+
+diff --git a/pkgs/development/python-modules/poolsense/default.nix b/pkgs/development/python-modules/poolsense/default.nix
+new file mode 100644
+index 000000000000..0ffdf8952277
+--- /dev/null
++++ b/pkgs/development/python-modules/poolsense/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "poolsense";
++  version = "0.0.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "09y4fq0gdvgkfsykpxnvmfv92dpbknnq5v82spz43ak6hjnhgcyp";
++  };
++
++  propagatedBuildInputs = [ aiohttp ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "poolsense" ];
++
++  meta = with lib; {
++    description = "Python module to access PoolSense device";
++    homepage = "https://github.com/haemishkyd/poolsense";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c738a3cef9a..f8c21131cc19 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4864,6 +4864,8 @@ in {
+ 
+   pooch = callPackage ../development/python-modules/pooch { };
+ 
++  poolsense = callPackage ../development/python-modules/poolsense { };
++
+   poppler-qt5 = callPackage ../development/python-modules/poppler-qt5 {
+     inherit (pkgs.qt5) qtbase;
+     inherit (pkgs.libsForQt5) poppler;
