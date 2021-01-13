@@ -1,20 +1,26 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update 21.03 to 21.05
-Date: Wed, 13 Jan 2021 00:05:42 +0000
-Message-ID: <108899.c759115186@nixpkgs.nixlore.dev>
-In-Reply-To: <108899@nixpkgs.nixlore.dev>
-References: <108899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmp: fix reboots after 56d7e7492cbf2d61bd570f5b0a8015040e80aae9
+Date: Wed, 13 Jan 2021 00:09:15 +0000
+Message-ID: <108881.rc556178267@nixpkgs.nixlore.dev>
+In-Reply-To: <108881.rc554494138@nixpkgs.nixlore.dev>
+References: <108881@nixpkgs.nixlore.dev> <108881.rc554494138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108899#issuecomment-759115186
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108881#discussion_r556178267
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to add 21.05 there _additionally_, considering 21.03 as a past release, but I don't much about stateVersion though.
+> diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+> @@ -30,6 +30,8 @@ with lib;
+>  
+>    config = {
+>  
+> +    systemd.additionalUpstreamSystemUnits = optional config.boot.tmpOnTmpfs "tmp.mount";
+> +
+>      systemd.mounts = mkIf config.boot.tmpOnTmpfs [
+>        {
+>          what = "tmpfs";
 
-These two are both relative comparisons rather than exact comparisons.
-
-For the Nextcloud one: there's no nextcloud21 release yet, so nextcloud20 should be the shipped release with stateVersion==21.03 and stateVersion==21.05.
-For the Hedgehog one it was a one-off rename, so 21.03+ should call it hedgehog.
+Done. `where` needs to be kept, as it's a mandatory option.
