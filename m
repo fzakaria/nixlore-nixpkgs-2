@@ -1,95 +1,29 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhall-json, dhall-lsp-server, dhall-yaml: unmark as broken
-Date: Wed, 13 Jan 2021 01:03:51 +0000
-Message-ID: <109126.c759134760@nixpkgs.nixlore.dev>
-In-Reply-To: <109126@nixpkgs.nixlore.dev>
-References: <109126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding new VSCode extensions
+Date: Wed, 13 Jan 2021 01:05:44 +0000
+Message-ID: <109120.rc556196593@nixpkgs.nixlore.dev>
+In-Reply-To: <109120.rc556176912@nixpkgs.nixlore.dev>
+References: <109120@nixpkgs.nixlore.dev> <109120.rc556176912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109126#issuecomment-759134760
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120#discussion_r556196593
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That makes sense, thanks.
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -87,6 +87,40 @@ let
+>          };
+>        };
+>  
+> +      donjayamanne.githistory = buildVscodeMarketplaceExtension {
+> +        meta = with lib; {
 
-The situation with `dhall-yaml` on macOS actually seems to be nondeterministic. On the initial attempt I got a property test failure (looks like a timeout):
-```
-Test suite expected-fail-hh-tests: RUNNING...
-Expected Hedgehog Failures
-  good:                                OK
-      ✓ good passed 100 tests.
-  rarely good:                         FAIL (expected)
-      ✗ rarely good failed at tests/TestExpectedFailsHH.hs:22:7
-        after 20 tests and 7 shrinks.
+This is an important topic you bring on. This has come up before. Currently VSCode extension list is unordered. And deciding how it should be standardized and enforced is very relevant to allow the extensions list to grow orderly. I agree personal preferences can be very subjective with each person having their own and because of it would be very nice having a standard and following it.
 
-           ┏━━ tests/TestExpectedFailsHH.hs ━━━
-        16 ┃ main = defaultMain $
-        17 ┃   localOption (mkTimeout 1000000) $  -- 1s
-        18 ┃   testGroup "Expected Hedgehog Failures" $
-        19 ┃   [ testProperty "good" $ property $ success
-        20 ┃   , expectFail $ testProperty "rarely good" $ property $ do
-        21 ┃       xs <- forAll $ Gen.list (Range.linear 0 10) Gen.alpha
-           ┃       │ "ab"
-        22 ┃       reverse xs === xs
-           ┃       ^^^^^^^^^^^^^^^^^
-           ┃       │ ━━━ Failed (- lhs) (+ rhs) ━━━
-           ┃       │ - "ba"
-           ┃       │ + "ab"
-        23 ┃
-        24 ┃   -- n.b. uncomment this to observe the results of a test that was
-        25 ┃   -- expected to fail but actually passes.
-        26 ┃   -- , expectFail $ testProperty "surprisingly good" $ property $ success
-        27 ┃
-        28 ┃   , expectFail $ testProperty "giving up" $ property $ discard
-        29 ┃
-        30 ┃   , expectFail $ expectFail $ testProperty "the failure of a failure is my good" $
-        31 ┃     property $ success
-        32 ┃
-        33 ┃   , expectFail $ testProperty "throws failure" $
-        34 ┃     property $ fail "bad"
-        35 ┃
-        36 ┃   , expectFail $ testProperty "too slow" $
-        37 ┃     property $ do
-        38 ┃       liftIO $ threadDelay 2000000
-        39 ┃       success
-        40 ┃   ]
+I do not know or I do not understand what "treewide changes" mean. Can you elaborate more about it so I can better understand it?
 
-        This failure can be reproduced by running:
-        > recheck (Size 19) (Seed 5642567062686654521 2315004385954815959) rarely good
+Alphabetical order is usually a widely acceptable standard that does not require much explanation and it was my initial expectation of this being the standard method of ordering keys in sets because sets are ordered by keys in alphabetical order. Subjectively speaking, having metadata at top also did seem friendlier to me. "documentation" coming before "implementation" seems fine enough. It could be my conditioning at play. Alphabetical ordering seems easier/natural to me than other ordering methods. But important thing is that we agree on some ordering.
 
-    Use '--hedgehog-replay "Size 19 Seed 5642567062686654521 2315004385954815959"' to reproduce.
-     (expected failure)
-  giving up:                           FAIL (expected)
-      ⚐ giving up gave up after 100 discards, passed 0 tests. (expected failure)
-  the failure of a failure is my good: OK (unexpected) (expected)
-      ✓ the failure of a failure is my good passed 100 tests. (unexpected success) (expected failure)
-  throws failure:                      FAIL (expected)
-      ✗ throws failure failed
-        after 1 test.
-
-        bad
-
-        This failure can be reproduced by running:
-        > recheck (Size 0) (Seed 16711140964275765960 10244931594257750943) throws failure
-
-    Use '--hedgehog-replay "Size 0 Seed 16711140964275765960 10244931594257750943"' to reproduce.
-     (expected failure)
-  too slow:                            TIMEOUT (1.00s)
-    Timed out after 1s
-
-1 out of 6 tests failed (1.01s)
-Test suite expected-fail-hh-tests: FAIL
-Test suite logged to:
-dist/test/tasty-expected-failure-0.12.2-expected-fail-hh-tests.log
-Test suite expected-fail-tests: RUNNING...
-Test suite expected-fail-tests: PASS
-Test suite logged to:
-dist/test/tasty-expected-failure-0.12.2-expected-fail-tests.log
-1 of 2 test suites (1 of 2 test cases) passed.
-builder for '/nix/store/zncw1gprsqm29cn2ij01s8rdl3h9hbfm-tasty-expected-failure-0.12.2.drv' failed with exit code 1
-cannot build derivation '/nix/store/hvyiadbq6933n9h5arai9dqzcjbdqkjs-dhall-yaml-1.2.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/hvyiadbq6933n9h5arai9dqzcjbdqkjs-dhall-yaml-1.2.4.drv' failed
-```
-but when I reran just now it succeeded 🤷 . Maybe best to disable tests when we hit nondetermistic behavior. In any case, considering your advice above, seems like the right thing to leave this for a future PR.
+I expect VSCode extensions list to be eventually automated (like in #108583), so in the end it will likely follow an alphabetical order. I have normalized the whole list of extensions by alphabetical order and was waiting this PR to be merged before doing PR to normalize the extension list. But as you have some other preference than alphabetical order I'll scrap it.
