@@ -1,29 +1,40 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] emacsPackages: Bump to 2021-01-13
-Date: Wed, 13 Jan 2021 02:55:44 +0000
-Message-ID: <109246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] emacs.update-from-overlay: Allow broken in all nix-instantiate calls
+Date: Wed, 13 Jan 2021 02:55:45 +0000
+Message-ID: <109246.patch.35fca4864e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <109246@nixpkgs.nixlore.dev>
+References: <109246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109246/commits/35fca4864e9f916f47c5b473adff2c7764f64fbe
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109246
-base-commit: 0cd5058afd63cc595c740be4064d20f555b90995
+ pkgs/applications/editors/emacs-modes/update-from-overlay | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs-modes/update-from-overlay b/pkgs/applications/editors/emacs-modes/update-from-overlay
+index fc5657e44196..d65e93e3e4d2 100755
+--- a/pkgs/applications/editors/emacs-modes/update-from-overlay
++++ b/pkgs/applications/editors/emacs-modes/update-from-overlay
+@@ -2,6 +2,8 @@
+ #! nix-shell -i bash -p curl nix
+ set -euxo pipefail
+ 
++export NIXPKGS_ALLOW_BROKEN=1
++
+ # This script piggybacks on the automatic code generation done by the nix-community emacs overlay
+ # You can use this to avoid running lengthy code generation jobs locally
+ 
+@@ -14,6 +16,6 @@ nix-instantiate ../../../.. -A emacsPackagesNg.orgPackages --show-trace
+ git diff --exit-code org-generated.nix > /dev/null || git commit -m "emacsPackages.org-packages: $(date --iso)" -- org-generated.nix
+ 
+ curl -s -O https://raw.githubusercontent.com/nix-community/emacs-overlay/master/repos/melpa/recipes-archive-melpa.json
+-env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPackages.melpaStablePackages
+-env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPackages.melpaPackages
++env nix-instantiate --show-trace ../../../../ -A emacsPackages.melpaStablePackages
++env nix-instantiate --show-trace ../../../../ -A emacsPackages.melpaPackages
+ git diff --exit-code recipes-archive-melpa.json > /dev/null || git commit -m "emacsPackages.melpa-packages: $(date --iso)" -- recipes-archive-melpa.json
