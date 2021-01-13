@@ -1,38 +1,37 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radare2: Minor cleaning in expression
-Date: Wed, 13 Jan 2021 18:49:31 +0000
-Message-ID: <109304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radare2: Minor cleaning in expression
+Date: Wed, 13 Jan 2021 18:49:32 +0000
+Message-ID: <109304.patch.25d391213329@nixpkgs.nixlore.dev>
+In-Reply-To: <109304@nixpkgs.nixlore.dev>
+References: <109304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109304/commits/25d391213329df420747dc6fcaf488661aa839c5
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keep the expression simple.
 Upstream is fixed: Removing this line does not break the build.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Poke @Mic92
-
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109304
-base-commit: 3ef74a35656d03f380a84bd23555fe4bf5e340bd
+ pkgs/development/tools/analysis/radare2/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index 3d6ec0f1bf36..a3c02503b379 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -56,11 +56,6 @@ let
+         # radare 3.3 compat for radare2-cutter
+         (cd shlr && ln -s ../capstone-${cs_ver} capstone)
+         tar -czvf shlr/capstone-${cs_ver}.tar.gz capstone-${cs_ver}
+-        # necessary because they broke the offline-build:
+-        # https://github.com/radare/radare2/commit/6290e4ff4cc167e1f2c28ab924e9b99783fb1b38#diff-a44d840c10f1f1feaf401917ae4ccd54R258
+-        # https://github.com/radare/radare2/issues/13087#issuecomment-465159716
+-        curl() { true; }
+-        export -f curl
+       '';
+ 
+       postInstall = ''
