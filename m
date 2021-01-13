@@ -1,31 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 13 Jan 2021 16:54:00 +0000
-Message-ID: <109294.patch.e8a2613d589c@nixpkgs.nixlore.dev>
-In-Reply-To: <109294@nixpkgs.nixlore.dev>
-References: <109294@nixpkgs.nixlore.dev>
+Subject: GCC Cross Compiler Strip
+Date: Wed, 13 Jan 2021 16:56:02 +0000
+Message-ID: <109295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109294/commits/e8a2613d589ca02973580160faf8faa8c8fa89df
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109295
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+Currently cross compiler toolchains using gcc set dontStrip = true. This leads to larger closures, especially for C++ projects targeting other architectures using musl as the libc.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8404d6645e5a..fb067131549d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -615,7 +615,7 @@
-     "picotts" = ps: with ps; [ ];
-     "piglow" = ps: with ps; [ ]; # missing inputs: piglow
-     "pilight" = ps: with ps; [ ]; # missing inputs: pilight
--    "ping" = ps: with ps; [ ]; # missing inputs: icmplib
-+    "ping" = ps: with ps; [ icmplib ];
-     "pioneer" = ps: with ps; [ ];
-     "pjlink" = ps: with ps; [ ]; # missing inputs: pypjlink2
-     "plaato" = ps: with ps; [ aiohttp-cors ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. build any software with crossSystem set to a different target arch, see gcc has -debug added, and all debug symbols
+2. If you choose musl and build a C++ project you'll see the unexpected closure contained glib through the debug symbols and musl -dev package containing scripts pointing to bash which needs glibc.
+
+**Expected behavior**
+1. Only build -debug variant when override is set
+2. Not have stray references to glibc from musl-dev (this can be done by setting dontPatchShebangs in musl's build)
+
+**Additional context**
+The root of the problem seems to stem from strip.sh using the same strip binary for both libraries and binaries, where in a cross compiler toolchain what probably should happen is the target strip should be used against libraries, and the host strip should be used against binaries.
+
+**Notify maintainers**
+@Synthetica9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109295
