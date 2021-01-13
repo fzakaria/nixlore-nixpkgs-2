@@ -1,35 +1,41 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ed: 1.16 -> 1.17
-Date: Wed, 13 Jan 2021 23:10:50 +0000
-Message-ID: <109328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ed: 1.16 -> 1.17
+Date: Wed, 13 Jan 2021 23:10:51 +0000
+Message-ID: <109328.patch.83a29006d959@nixpkgs.nixlore.dev>
+In-Reply-To: <109328@nixpkgs.nixlore.dev>
+References: <109328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109328/commits/83a29006d959bb9c58cc752b96041d5ed076894e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 See https://lists.gnu.org/archive/html/info-gnu/2021-01/msg00010.html
 for release information
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109328
-base-commit: 44f5b1d3bd2b15463848fde7e24572a5113b133f
+ pkgs/applications/editors/ed/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
+index 0fb48203b2f2..5b3bcac08e09 100644
+--- a/pkgs/applications/editors/ed/default.nix
++++ b/pkgs/applications/editors/ed/default.nix
+@@ -7,12 +7,12 @@
+ # files.
+ 
+ stdenv.mkDerivation (rec {
+-  name = "ed-${version}";
+-  version = "1.16";
++  pname = "ed";
++  version = "1.17";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/ed/${name}.tar.lz";
+-    sha256 = "0b4b1lwizvng9bvpcjnmpj2i80xz9xw2w8nfff27b2h4mca7mh6g";
++    url = "mirror://gnu/ed/${pname}-${version}.tar.lz";
++    sha256 = "0m2yrkfjjraakxr98nsiakqrn351h99n706x9asgmdi57j43kpki";
+   };
+ 
+   nativeBuildInputs = [ lzip ];
