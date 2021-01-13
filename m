@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babelfish: add meta.platforms
-Date: Wed, 13 Jan 2021 18:31:42 +0000
-Message-ID: <109178.closed.1610562702@nixpkgs.nixlore.dev>
-In-Reply-To: <109178@nixpkgs.nixlore.dev>
-References: <109178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] glibc: 2.31 -> 2.31-74 (CVE-2019-25013 CVE-2020-29562 CVE-2021-3326)
+Date: Wed, 13 Jan 2021 18:35:27 +0000
+Message-ID: <109123.c759639349@nixpkgs.nixlore.dev>
+In-Reply-To: <109123@nixpkgs.nixlore.dev>
+References: <109123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109178
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109123#issuecomment-759639349
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build python3Packages.requests
