@@ -1,24 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mesa: 20.3.5 -> 21.0.1
-Date: Wed, 13 Jan 2021 21:14:12 +0000
-Message-ID: <109319.rc556832197@nixpkgs.nixlore.dev>
-In-Reply-To: <109319.patch.a2afa43fb1c6@nixpkgs.nixlore.dev>
-References: <109319@nixpkgs.nixlore.dev> <109319.patch.a2afa43fb1c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pymyq: init at 2.0.14
+Date: Wed, 13 Jan 2021 21:14:53 +0000
+Message-ID: <109320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109319#discussion_r556832197
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -115,7 +110,8 @@ stdenv.mkDerivation {
->      "-Dva-libs-path=${placeholder "drivers"}/lib/dri"
->      "-Dd3d-drivers-path=${placeholder "drivers"}/lib/d3d"
->      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
-> -    "-Dosmesa=${if enableOSMesa then "gallium" else "none"}" # used by wine
-> +    "-Dosmesa=${boolToString enableOSMesa}" # used by wine
-> +    "-Dmicrosoft-clc=disabled" # TODO: Auto-feature that requires cmake and llvmPackages.clang
+###### Motivation for this change
+Python wrapper for MyQ API.
 
-I'll have a closer look regarding `microsoft-clc` later. Simply adding cmake and llvmPackages.clang is apparently not enough but I'm not sure if we should enable it anyway. Opinions welcome ;)
+https://github.com/arraylabs/pymyq
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109320
+base-commit: 69dc4dc2c130575a679a851d6bc759fe6ee0fe39
