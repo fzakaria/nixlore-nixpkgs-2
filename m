@@ -1,36 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Wed, 13 Jan 2021 01:50:50 +0000
-Message-ID: <108947.rc556211173@nixpkgs.nixlore.dev>
-In-Reply-To: <108947.patch.1ef2f2924b4c@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev> <108947.patch.1ef2f2924b4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhaversion: 3.4.2 -> 20.12.1
+Date: Wed, 13 Jan 2021 02:21:51 +0000
+Message-ID: <108777.c759159887@nixpkgs.nixlore.dev>
+In-Reply-To: <108777@nixpkgs.nixlore.dev>
+References: <108777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#discussion_r556211173
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108777#issuecomment-759159887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -105,72 +130,173 @@ in
-> [...]
-> +        etc."fish/shellInit".text = cfge.shellInit;
-> +        etc."fish/loginShellInit".text = cfge.loginShellInit;
-> +        etc."fish/interactiveShellInit".text = cfge.interactiveShellInit;
-> +      })
-> +
-> +      {
-> +        etc."fish/nixos-env-preinit.fish".text = ''
-> +        ${if cfg.useBabelfish
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Nit: the `''${` is unnecessary -- you can just if-else immediately.
+Result of `nixpkgs-review pr 108777` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-e.g.:
+2 packages built:
 
-```nix
-etc."fish/nixos-env-preinit.fish".text =
-  if cfg.useBabelfish then
-    ''...''
-# ........
-```
+- python38Packages.awesomeversion
+- python39Packages.awesomeversion
