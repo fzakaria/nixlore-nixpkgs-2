@@ -1,33 +1,110 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbmate: remove deps.nix
-Date: Wed, 13 Jan 2021 19:22:45 +0000
-Message-ID: <109306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbmate: remove deps.nix
+Date: Wed, 13 Jan 2021 19:22:46 +0000
+Message-ID: <109306.patch.3dcd713d19e4@nixpkgs.nixlore.dev>
+In-Reply-To: <109306@nixpkgs.nixlore.dev>
+References: <109306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109306/commits/3dcd713d19e4a989a73a9597f4afd4ab02d53a7f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This file wasn't removed when switching to buildGoModule, but is unused.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109306
-base-commit: e41f385b1c196a4b2a6daee2a9a3295593ed6455
+ .../tools/database/dbmate/deps.nix            | 84 -------------------
+ 1 file changed, 84 deletions(-)
+ delete mode 100644 pkgs/development/tools/database/dbmate/deps.nix
+
+diff --git a/pkgs/development/tools/database/dbmate/deps.nix b/pkgs/development/tools/database/dbmate/deps.nix
+deleted file mode 100644
+index 97bfc10b20af..000000000000
+--- a/pkgs/development/tools/database/dbmate/deps.nix
++++ /dev/null
+@@ -1,84 +0,0 @@
+-# file generated from Gopkg.lock using dep2nix (https://github.com/nixcloud/dep2nix)
+-[
+-  {
+-    goPackagePath  = "github.com/davecgh/go-spew";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/davecgh/go-spew";
+-      rev =  "346938d642f2ec3594ed81d874461961cd0faa76";
+-      sha256 = "0d4jfmak5p6lb7n2r6yvf5p1zcw0l8j74kn55ghvr7zr7b7axm6c";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/go-sql-driver/mysql";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/go-sql-driver/mysql";
+-      rev =  "2cc627ac8defc45d65066ae98f898166f580f9a4";
+-      sha256 = "0n589y9ak2m6glaqmqlggrfv2hghy5i2906r123svf92ci4r9sww";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/joho/godotenv";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/joho/godotenv";
+-      rev =  "a79fa1e548e2c689c241d10173efd51e5d689d5b";
+-      sha256 = "09610yqswxa02905mp9cqgsm50r76saagzddc55sqav4ad04j6qm";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/lib/pq";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/lib/pq";
+-      rev =  "19c8e9ad00952ce0c64489b60e8df88bb16dd514";
+-      sha256 = "0lm79ja5id7phf1jwf1vs987azaxis0q7qr69px0r6gqiva0q0vz";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/mattn/go-sqlite3";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mattn/go-sqlite3";
+-      rev =  "6c771bb9887719704b210e87e934f08be014bdb1";
+-      sha256 = "0x6s7hy3ab3qw6dfl81y7ighjva5j4rrzvqhppf1qwz5alpfmpdm";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/pmezard/go-difflib";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pmezard/go-difflib";
+-      rev =  "792786c7400a136282c1664665ae0a8db921c6c2";
+-      sha256 = "0c1cn55m4rypmscgf0rrb88pn58j3ysvc2d0432dp3c6fqg6cnzw";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/stretchr/testify";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/stretchr/testify";
+-      rev =  "b91bfb9ebec76498946beb6af7c0230c7cc7ba6c";
+-      sha256 = "178xyfgsbs40jq406aqj0r67ik1b81gdc28z45nbcw6hfhz82rvl";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/urfave/cli";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/urfave/cli";
+-      rev =  "cfb38830724cc34fedffe9a2a29fb54fa9169cd1";
+-      sha256 = "0y6f4sbzkiiwrxbl15biivj8c7qwxnvm3zl2dd3mw4wzg4x10ygj";
+-    };
+-  }
+-  {
+-    goPackagePath  = "google.golang.org/appengine";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/golang/appengine";
+-      rev =  "150dc57a1b433e64154302bdc40b6bb8aefa313a";
+-      sha256 = "0w3knznv39k8bm85ri62f83czcrxknql7dv6p9hk1a5jx3xljgxq";
+-    };
+-  }
+-]
