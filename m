@@ -1,23 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Adding new VSCode extensions
-Date: Wed, 13 Jan 2021 00:05:33 +0000
-Message-ID: <109120.rc556176912@nixpkgs.nixlore.dev>
-In-Reply-To: <109120.patch.7addd1f0d23a@nixpkgs.nixlore.dev>
-References: <109120@nixpkgs.nixlore.dev> <109120.patch.7addd1f0d23a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhall-json, dhall-lsp-server, dhall-yaml: unmark as broken
+Date: Wed, 13 Jan 2021 00:05:41 +0000
+Message-ID: <109126.rc556176952@nixpkgs.nixlore.dev>
+In-Reply-To: <109126@nixpkgs.nixlore.dev>
+References: <109126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120#discussion_r556176912
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109126#discussion_r556176952
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -87,6 +87,40 @@ let
->          };
->        };
->  
-> +      donjayamanne.githistory = buildVscodeMarketplaceExtension {
-> +        meta = with lib; {
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -73198,7 +73198,6 @@ self: {
+>         description = "Convert between Dhall and JSON or YAML";
+>         license = stdenv.lib.licenses.bsd3;
+>         hydraPlatforms = stdenv.lib.platforms.none;
+> -       broken = true;
 
-Normally meta is at the end of the package definition. I think I would like to maintain this here. Feels a bit nity but it should make treewide changes easier because you can assume a structure.
+@mcwitt Thanks for making the effort to fix this.
+
+Unfortunately this file `hackage-packages.nix` is regenerated automatically once a day based on the `configuration-hackage2nix.yaml` file.  You'll have to remove these three packages from the `broken-packages` section in that file.
+
+Once you do this, I can merge this PR in.
