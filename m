@@ -1,25 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: fix drmSupport option
-Date: Wed, 13 Jan 2021 10:14:55 +0000
-Message-ID: <109133.c759349258@nixpkgs.nixlore.dev>
-In-Reply-To: <109133@nixpkgs.nixlore.dev>
-References: <109133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomuks: 0.2.1 -> 0.2.2
+Date: Wed, 13 Jan 2021 10:44:38 +0000
+Message-ID: <109115.c759365358@nixpkgs.nixlore.dev>
+In-Reply-To: <109115@nixpkgs.nixlore.dev>
+References: <109115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109133#issuecomment-759349258
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109115#issuecomment-759365358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a look through the Firefox source code, and the only change this option makes is whether the following options are enabled by default:
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```
-browser.eme.ui.enabled
-media.gmp-widevinecdm.visible
-media.gmp-widevinecdm.enabled
-```
+Result of `nixpkgs-review pr 109115` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-So it doesn’t actually leave out support for anything.  I assume this means that if a user had previously enabled DRM, updating Firefox to one built with drmSupport set to false wouldn’t suddenly disable it for them.  On the other hand, it would also remove the UI that would allow them to turn it off.
+1 package built:
 
-I wonder if there might be a middle ground here — what if we make drmSupport mean “does Firefox prompt the user to install Widevine?”.  We could then leave the checkbox in about:preferences enabled, but disable the prompt when a website tries to use DRM.  That way, we wouldn’t be artificially complicating enabling DRM for a user that wants to succumb to it, but Firefox wouldn’t be going out of its way to tell them to do it either.
+- gomuks
