@@ -1,17 +1,29 @@
-From: "chuahou" <chuahou@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [package request]: NordVPN
-Date: Wed, 13 Jan 2021 18:30:16 +0000
-Message-ID: <101864.c759636446@nixpkgs.nixlore.dev>
-In-Reply-To: <101864@nixpkgs.nixlore.dev>
-References: <101864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
+Date: Wed, 13 Jan 2021 18:44:28 +0000
+Message-ID: <102010.c759644050@nixpkgs.nixlore.dev>
+In-Reply-To: <102010@nixpkgs.nixlore.dev>
+References: <102010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-759636446
-X-GitHub-Login: chuahou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010#issuecomment-759644050
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domust If I'm not wrong that will install the systemd units and the software the units run (i.e. `nordvpnd`), but `nordvpn` is the CLI tool for the user to call, so for that to be added to the path in the user environment you would need `environment.systemPackages`.
+Lgtm, not able to test it atm tho
 
-For example, for blueman [these lines](https://github.com/NixOS/nixpkgs/blob/3ef74a35656d03f380a84bd23555fe4bf5e340bd/nixos/modules/services/desktops/blueman.nix#L19-L23) show adding the user executables, the DBus configuration and the systemd units respectively.
+On Wed, 13 Jan 2021, 16:48 Nicolas Berbiche, <notifications@github.com>
+wrote:
+
+> Friendly bump 😃
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/102010#issuecomment-759536256>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABV7PJYMRDBKQLFO4RSTIYLSZW6GBANCNFSM4TDNVB6Q>
+> .
+>
