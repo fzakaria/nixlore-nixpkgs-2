@@ -1,16 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: fix hp-setup crash by adding proper NixOS PPD search path
-Date: Wed, 13 Jan 2021 10:19:15 +0000
-Message-ID: <108830.c759351603@nixpkgs.nixlore.dev>
-In-Reply-To: <108830@nixpkgs.nixlore.dev>
-References: <108830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.1.7 -> 2.1.17
+Date: Wed, 13 Jan 2021 10:44:36 +0000
+Message-ID: <108911.c759365345@nixpkgs.nixlore.dev>
+In-Reply-To: <108911@nixpkgs.nixlore.dev>
+References: <108911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108830#issuecomment-759351603
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108911#issuecomment-759365345
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in 40e8aaefb121c8734b6860d51235e7c01a168cae.
-I build `hplip` to test the backport.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 108911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- awscli2
