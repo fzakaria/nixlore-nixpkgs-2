@@ -1,19 +1,19 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2020-11-30 -> nightly-2021-01-12
-Date: Wed, 13 Jan 2021 13:24:21 +0000
-Message-ID: <109271.r567215513@nixpkgs.nixlore.dev>
-In-Reply-To: <109271@nixpkgs.nixlore.dev>
-References: <109271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: kubernetes: 1.19.5 -> 1.20.1
+Date: Wed, 13 Jan 2021 13:40:19 +0000
+Message-ID: <109275.r567229010@nixpkgs.nixlore.dev>
+In-Reply-To: <109275@nixpkgs.nixlore.dev>
+References: <109275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109271#pullrequestreview-567215513
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109275#pullrequestreview-567229010
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks! Wanted to do the PR but didn't had the time recently
+Code LGTM, did you had a change to run the tests locally @ymatsiuk ? :)
 
-Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
