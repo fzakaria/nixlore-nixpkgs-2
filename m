@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-proxy: 7b2b1fe -> fa125a3
-Date: Wed, 13 Jan 2021 08:18:20 +0000
-Message-ID: <108959.merged.1610525900@nixpkgs.nixlore.dev>
-In-Reply-To: <108959@nixpkgs.nixlore.dev>
-References: <108959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove ufraw and the gimp plugin
+Date: Wed, 13 Jan 2021 08:19:40 +0000
+Message-ID: <108993.merged.1610525980@nixpkgs.nixlore.dev>
+In-Reply-To: <108993@nixpkgs.nixlore.dev>
+References: <108993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108993
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e12409de8932ee9671b55b3c4e104595648b913e.
+Merged into master as c36b928f4fec702ff590c827048f519868cee9b9.
