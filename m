@@ -1,23 +1,320 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhall-json, dhall-lsp-server, dhall-yaml: unmark as broken
-Date: Wed, 13 Jan 2021 00:11:43 +0000
-Message-ID: <109126.c759117252@nixpkgs.nixlore.dev>
-In-Reply-To: <109126@nixpkgs.nixlore.dev>
-References: <109126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docker: 4.4.0 -> 4.4.1
+Date: Wed, 13 Jan 2021 00:12:59 +0000
+Message-ID: <109067.c759117683@nixpkgs.nixlore.dev>
+In-Reply-To: <109067@nixpkgs.nixlore.dev>
+References: <109067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109126#issuecomment-759117252
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109067#issuecomment-759117683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> dhall-yaml fails to build on macOS; does this mean it should still be "broken" (even though it builds on NixOS)?
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-A lot of people that contribute to Nixpkgs don't have access to a MacOSX machine to test on, so a lot of changes are made without even seeing how they affect OSX.
+Result of `nixpkgs-review pr 109067` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If `dhall-yaml` just completely doesn't support MacOSX, then the "correct" solution is to add it to the `unsupported-platforms` section in `configuration-hackage2nix.yaml`.
+30 packages marked as broken and skipped:
 
-However, I don't think `dhall-yaml` is necessarily platform specific, so I imagine that it shouldn't be too difficult to get it to build on MacOSX.  I'd suggest not doing anything specific for this problem in this PR, and just let an interested OSX user dig into why this isn't building.
+- cq-editor
+- mlflow-server
+- python37Packages.arviz
+- python37Packages.caffe
+- python37Packages.cnvkit
+- python37Packages.dftfit
+- python37Packages.flower
+- python37Packages.lammps-cython
+- python37Packages.mask-rcnn
+- python37Packages.mlflow
+- python37Packages.optuna
+- python37Packages.pygmt
+- python37Packages.pymc3
+- python37Packages.rl-coach
+- python37Packages.trackpy
+- python38Packages.arviz
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dftfit
+- python38Packages.flower
+- python38Packages.lammps-cython
+- python38Packages.mask-rcnn
+- python38Packages.mlflow
+- python38Packages.optuna
+- python38Packages.pygmt
+- python38Packages.pymc3
+- python38Packages.rl-coach
+- python38Packages.trackpy
+- tebreak
+- truvari
 
-Also, if you've tried building it on OSX, maybe you could post the build log with the error you're seeing?  If it is not something nixpkgs specific, it may make sense to report it upstream.
+  264 packages failed to build and are new build failures:
+
+- apache-airflow: log was empty
+- (python37Packages.apache-airflow): log was empty
+- arion: log was empty
+- aws-sam-cli: log was empty
+- buildbot: log was empty
+- (python38Packages.buildbot): log was empty
+- buildbot-full: log was empty
+- (python38Packages.buildbot-full): log was empty
+- buildbot-ui: log was empty
+- (python38Packages.buildbot-ui): log was empty
+- csvs-to-sqlite: log was empty
+- (python38Packages.csvs-to-sqlite): log was empty
+- docker-compose: log was empty
+- fdroidserver: log was empty
+- python37Packages.Quandl: log was empty
+- (python37Packages.quandl): log was empty
+- python37Packages.acoustics: log was empty
+- python37Packages.altair: log was empty
+- python37Packages.aplpy: log was empty
+- python37Packages.apptools: log was empty
+- python37Packages.asdf: log was empty
+- python37Packages.atomman: log was empty
+- python37Packages.awkward0: log was empty
+- python37Packages.batchgenerators: log was empty
+- python37Packages.bkcharts: log was empty
+- python37Packages.buildbot: log was empty
+- python37Packages.buildbot-full: log was empty
+- python37Packages.buildbot-ui: log was empty
+- python37Packages.celery: log was empty
+- python37Packages.cirq: log was empty
+- python37Packages.clifford: log was empty
+- python37Packages.colorcet: log was empty
+- python37Packages.csvs-to-sqlite: log was empty
+- python37Packages.cufflinks: log was empty
+- python37Packages.dask: log was empty
+- python37Packages.dask-gateway: log was empty
+- python37Packages.dask-glm: log was empty
+- python37Packages.dask-image: log was empty
+- python37Packages.dask-jobqueue: log was empty
+- python37Packages.dask-ml: log was empty
+- python37Packages.dask-mpi: log was empty
+- python37Packages.dask-xgboost: log was empty
+- python37Packages.datasets: log was empty
+- python37Packages.datashader: log was empty
+- python37Packages.distributed: log was empty
+- python37Packages.django-raster: log was empty
+- python37Packages.djmail: log was empty
+- python37Packages.docker: log was empty
+- python37Packages.dockerspawner: log was empty
+- python37Packages.drms: log was empty
+- python37Packages.duckdb: log was empty
+- python37Packages.envisage: log was empty
+- python37Packages.fastparquet: log was empty
+- python37Packages.flammkuchen: log was empty
+- python37Packages.geopandas: log was empty
+- python37Packages.glymur: log was empty
+- python37Packages.google-cloud-automl: log was empty
+- python37Packages.google-cloud-bigquery: log was empty
+- python37Packages.graspologic: log was empty
+- python37Packages.holoviews: log was empty
+- python37Packages.hvplot: log was empty
+- python37Packages.ibis-framework: log was empty
+- python37Packages.image-match: log was empty
+- python37Packages.imagecorruptions: log was empty
+- python37Packages.imbalanced-learn: log was empty
+- python37Packages.intake: log was empty
+- python37Packages.ipydatawidgets: log was empty
+- python37Packages.jupyter-repo2docker: log was empty
+- python37Packages.mayavi: log was empty
+- python37Packages.mesa: log was empty
+- python37Packages.mlxtend: log was empty
+- python37Packages.moto: log was empty
+- python37Packages.nbsmoke: log was empty
+- python37Packages.nilearn: log was empty
+- python37Packages.osmnx: log was empty
+- python37Packages.osmpythontools: log was empty
+- python37Packages.pandas: log was empty
+- python37Packages.pandas-datareader: log was empty
+- python37Packages.partd: log was empty
+- python37Packages.phik: log was empty
+- python37Packages.pims: log was empty
+- python37Packages.ppscore: log was empty
+- python37Packages.pvlib: log was empty
+- python37Packages.pyarrow: log was empty
+- python37Packages.pybids: log was empty
+- python37Packages.pyfftw: log was empty
+- python37Packages.pymatgen: log was empty
+- python37Packages.pymatgen-lammps: log was empty
+- python37Packages.pyregion: log was empty
+- python37Packages.pytest-astropy: log was empty
+- python37Packages.pytest-astropy-header: log was empty
+- python37Packages.pytrends: log was empty
+- python37Packages.pywick: log was empty
+- python37Packages.qiskit: log was empty
+- python37Packages.qiskit-aer: log was empty
+- python37Packages.qiskit-aqua: log was empty
+- python37Packages.qiskit-ibmq-provider: log was empty
+- python37Packages.qiskit-ignis: log was empty
+- python37Packages.qiskit-terra: log was empty
+- python37Packages.radio_beam: log was empty
+- python37Packages.reproject: log was empty
+- python37Packages.rpy2: log was empty
+- python37Packages.runway-python: log was empty
+- python37Packages.scikit-bio: log was empty
+- python37Packages.scikitimage: log was empty
+- python37Packages.seaborn: log was empty
+- python37Packages.shap: log was empty
+- python37Packages.skorch: log was empty
+- python37Packages.slicer: log was empty
+- python37Packages.sparse: log was empty
+- python37Packages.spectral-cube: log was empty
+- python37Packages.spyder-kernels_0_5: log was empty
+- python37Packages.statsmodels: log was empty
+- python37Packages.streamz: log was empty
+- python37Packages.stumpy: log was empty
+- python37Packages.stytra: log was empty
+- python37Packages.sumo: log was empty
+- python37Packages.sunpy: log was empty
+- python37Packages.tablib: log was empty
+- python37Packages.tensorboardx: log was empty
+- python37Packages.tensorly: log was empty
+- python37Packages.test-tube: log was empty
+- python37Packages.tiledb: log was empty
+- python37Packages.traittypes: log was empty
+- python37Packages.transformers: log was empty
+- python37Packages.uproot3: log was empty
+- python37Packages.uproot3-methods: log was empty
+- python37Packages.vega: log was empty
+- python37Packages.vega_datasets: log was empty
+- python37Packages.vidstab: log was empty
+- python37Packages.wrf-python: log was empty
+- python37Packages.xarray: log was empty
+- python37Packages.xgboost: log was empty
+- python37Packages.yfinance: log was empty
+- python38Packages.Quandl: log was empty
+- (python38Packages.quandl): log was empty
+- python38Packages.acoustics: log was empty
+- python38Packages.altair: log was empty
+- python38Packages.aplpy: log was empty
+- python38Packages.apptools: log was empty
+- python38Packages.asdf: log was empty
+- python38Packages.atomman: log was empty
+- python38Packages.awkward0: log was empty
+- python38Packages.batchgenerators: log was empty
+- python38Packages.bkcharts: log was empty
+- python38Packages.celery: log was empty
+- python38Packages.cirq: log was empty
+- python38Packages.clifford: log was empty
+- python38Packages.colorcet: log was empty
+- python38Packages.cufflinks: log was empty
+- python38Packages.dask: log was empty
+- python38Packages.dask-gateway: log was empty
+- python38Packages.dask-glm: log was empty
+- python38Packages.dask-image: log was empty
+- python38Packages.dask-jobqueue: log was empty
+- python38Packages.dask-ml: log was empty
+- python38Packages.dask-mpi: log was empty
+- python38Packages.dask-xgboost: log was empty
+- python38Packages.datasets: log was empty
+- python38Packages.datashader: log was empty
+- python38Packages.distributed: log was empty
+- python38Packages.django-raster: log was empty
+- python38Packages.djmail: log was empty
+- python38Packages.docker: log https://termbin.com/bton <https://termbin.com/bton>
+- python38Packages.dockerspawner: log was empty
+- python38Packages.drms: log was empty
+- python38Packages.duckdb: log was empty
+- python38Packages.envisage: log was empty
+- python38Packages.fastparquet: log was empty
+- python38Packages.flammkuchen: log was empty
+- python38Packages.geopandas: log was empty
+- python38Packages.glymur: log was empty
+- python38Packages.google-cloud-automl: log was empty
+- python38Packages.google-cloud-bigquery: log was empty
+- python38Packages.graspologic: log was empty
+- python38Packages.holoviews: log was empty
+- python38Packages.hvplot: log was empty
+- python38Packages.image-match: log was empty
+- python38Packages.imagecorruptions: log was empty
+- python38Packages.imbalanced-learn: log was empty
+- python38Packages.intake: log was empty
+- python38Packages.ipydatawidgets: log was empty
+- python38Packages.jupyter-repo2docker: log was empty
+- python38Packages.mayavi: log was empty
+- python38Packages.mesa: log was empty
+- python38Packages.mlxtend: log was empty
+- python38Packages.moto: log was empty
+- python38Packages.nbsmoke: log was empty
+- python38Packages.nilearn: log was empty
+- python38Packages.osmnx: log was empty
+- python38Packages.osmpythontools: log was empty
+- python38Packages.pandas: log was empty
+- python38Packages.pandas-datareader: log was empty
+- python38Packages.partd: log was empty
+- python38Packages.phik: log was empty
+- python38Packages.pims: log was empty
+- python38Packages.ppscore: log was empty
+- python38Packages.pvlib: log was empty
+- python38Packages.pyarrow: log was empty
+- python38Packages.pybids: log was empty
+- python38Packages.pyfftw: log was empty
+- python38Packages.pymatgen: log was empty
+- python38Packages.pymatgen-lammps: log was empty
+- python38Packages.pyregion: log was empty
+- python38Packages.pytest-astropy: log was empty
+- python38Packages.pytest-astropy-header: log was empty
+- python38Packages.pytrends: log was empty
+- python38Packages.pywick: log was empty
+- python38Packages.qiskit: log was empty
+- python38Packages.qiskit-aer: log was empty
+- python38Packages.qiskit-aqua: log was empty
+- python38Packages.qiskit-ibmq-provider: log was empty
+- python38Packages.qiskit-ignis: log was empty
+- python38Packages.qiskit-terra: log was empty
+- python38Packages.radio_beam: log was empty
+- python38Packages.reproject: log was empty
+- python38Packages.rpy2: log was empty
+- python38Packages.runway-python: log was empty
+- python38Packages.scikit-bio: log was empty
+- python38Packages.scikitimage: log was empty
+- python38Packages.seaborn: log was empty
+- python38Packages.shap: log was empty
+- python38Packages.skorch: log was empty
+- python38Packages.slicer: log was empty
+- python38Packages.sparse: log was empty
+- python38Packages.spectral-cube: log was empty
+- python38Packages.spyder-kernels_0_5: log was empty
+- python38Packages.statsmodels: log was empty
+- python38Packages.streamz: log was empty
+- python38Packages.stumpy: log was empty
+- python38Packages.stytra: log was empty
+- python38Packages.sumo: log was empty
+- python38Packages.sunpy: log was empty
+- python38Packages.tablib: log was empty
+- python38Packages.tensorboardx: log was empty
+- python38Packages.tensorly: log was empty
+- python38Packages.test-tube: log was empty
+- python38Packages.tiledb: log was empty
+- python38Packages.traittypes: log was empty
+- python38Packages.transformers: log was empty
+- python38Packages.uproot3: log was empty
+- python38Packages.uproot3-methods: log was empty
+- python38Packages.vega: log was empty
+- python38Packages.vega_datasets: log was empty
+- python38Packages.vidstab: log was empty
+- python38Packages.wrf-python: log was empty
+- python38Packages.xarray: log was empty
+- python38Packages.xgboost: log was empty
+- python38Packages.yfinance: log was empty
+- python39Packages.docker: log https://termbin.com/z25t <https://termbin.com/z25t>
+- python39Packages.dockerspawner: log was empty
+- python39Packages.jupyter-repo2docker: log was empty
+- sourcehut.buildsrht: log was empty
+- sourcehut.dispatchsrht: log was empty
+- sourcehut.gitsrht: log was empty
+- sourcehut.hgsrht: log was empty
+- sourcehut.hubsrht: log was empty
+- sourcehut.listssrht: log was empty
+- sourcehut.mansrht: log was empty
+- sourcehut.metasrht: log was empty
+- sourcehut.pastesrht: log was empty
+- sourcehut.todosrht: log was empty
+- streamlit: log was empty
+- visidata: log was empty
+
+Fails due to sandbox which prevents local networking. Might look at this in the comming days. Does not block merging.
