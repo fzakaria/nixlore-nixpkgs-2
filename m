@@ -1,15 +1,15 @@
-From: "seamuslee001" <seamuslee001@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql80: 8.0.17 -> 8.0.21
-Date: Wed, 13 Jan 2021 02:46:13 +0000
-Message-ID: <93371.c759167622@nixpkgs.nixlore.dev>
-In-Reply-To: <93371@nixpkgs.nixlore.dev>
-References: <93371@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: failed to create initrd secrets with memoryAllocator
+Date: Wed, 13 Jan 2021 13:06:05 +0000
+Message-ID: <93116.c759436311@nixpkgs.nixlore.dev>
+In-Reply-To: <93116@nixpkgs.nixlore.dev>
+References: <93116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93371#issuecomment-759167622
-X-GitHub-Login: seamuslee001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93116#issuecomment-759436311
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is no longer needed now that #109006 has been merged
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
