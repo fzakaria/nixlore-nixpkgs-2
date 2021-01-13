@@ -1,10 +1,10 @@
 From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alias for major GHC version
-Date: Wed, 13 Jan 2021 08:55:55 +0000
-Message-ID: <109256@nixpkgs.nixlore.dev>
+Subject: Haskell major version alias
+Date: Wed, 13 Jan 2021 08:56:17 +0000
+Message-ID: <109257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109257
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,4 +33,4 @@ However, a "safety" mecanism must be introduced in nixpkgs in order to ensure th
 @peti
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109256
+GitHub: https://github.com/NixOS/nixpkgs/issues/109257
