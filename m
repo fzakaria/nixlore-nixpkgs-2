@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 13 Jan 2021 16:26:25 +0000
-Message-ID: <109292.patch.29f5c3f8eebc@nixpkgs.nixlore.dev>
-In-Reply-To: <109292@nixpkgs.nixlore.dev>
-References: <109292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfnip: init at 0.2
+Date: Wed, 13 Jan 2021 16:32:48 +0000
+Message-ID: <109272.c759567426@nixpkgs.nixlore.dev>
+In-Reply-To: <109272@nixpkgs.nixlore.dev>
+References: <109272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109292/commits/29f5c3f8eebc0144c47210f34adc9d5f2e0595b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109272#issuecomment-759567426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8404d6645e5a..437c4f4ee9dd 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -942,7 +942,7 @@
-     "xbee" = ps: with ps; [ ]; # missing inputs: xbee-helper
-     "xbox" = ps: with ps; [ aiohttp-cors ]; # missing inputs: xbox-webapi
-     "xbox_live" = ps: with ps; [ ]; # missing inputs: xboxapi
--    "xeoma" = ps: with ps; [ ]; # missing inputs: pyxeoma
-+    "xeoma" = ps: with ps; [ pyxeoma ];
-     "xfinity" = ps: with ps; [ ]; # missing inputs: xfinity-gateway
-     "xiaomi" = ps: with ps; [ ha-ffmpeg ];
-     "xiaomi_aqara" = ps: with ps; [ aiohttp-cors netdisco zeroconf ]; # missing inputs: PyXiaomiGateway
+Result of `nixpkgs-review pr 109272` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pyfnip
+- python38Packages.pyfnip
+- python39Packages.pyfnip
