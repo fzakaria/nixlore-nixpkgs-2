@@ -1,27 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/68] Octave modules
-Date: Wed, 13 Jan 2021 15:49:27 +0000
-Message-ID: <108562.rc556624389@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.patch.481e1d3a77e1@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jan 2021 15:50:39 +0000
+Message-ID: <108562.rc556626082@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.rc552651642@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.rc552651642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r556624389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r556626082
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-> @@ -185,15 +196,25 @@ in mkDerivation rec {
+> diff --git a/pkgs/development/interpreters/octave/mk-octave-derivation.nix b/pkgs/development/interpreters/octave/mk-octave-derivation.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +    buildEnv = callPackage ./wrapper.nix {
-> +      octave = self;
-> +      inherit octavePackages;
-> +    };
-> +    withPackages = import ./with-packages.nix { inherit buildEnv octavePackages; };
-> +    pkgs = octavePackages;
-> +    interpreter = "${self}/bin/octave";
-> +    octPkgsPath = "share/octave/octave_packages";
+> +    src = src;
+> +
+> +    OCTAVE_HISTFILE = "/dev/null";
+> +
+> +    dontUnpack = true;
+> +
+> +    nativeBuildInputs = [
+> +      octave
 
-same as `sitePackages`. Coincidence or by design?
+I'd say don't bother with cross at this point. I highly doubt anyone will want to cross-compile octave anytime soon other than for the fun of it.
