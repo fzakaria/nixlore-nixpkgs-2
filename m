@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.nonstd: fix fetch error by using fetchzip
-Date: Wed, 13 Jan 2021 08:19:31 +0000
-Message-ID: <109141.c759285252@nixpkgs.nixlore.dev>
-In-Reply-To: <109141@nixpkgs.nixlore.dev>
-References: <109141@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 98: mutt-1.14.7: 1 advisory [5.3]
+Date: Wed, 13 Jan 2021 08:26:09 +0000
+Message-ID: <109195.c759288758@nixpkgs.nixlore.dev>
+In-Reply-To: <109195@nixpkgs.nixlore.dev>
+References: <109195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109141#issuecomment-759285252
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109195#issuecomment-759288758
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+This should have been fixed by: https://github.com/NixOS/nixpkgs/pull/104584.
