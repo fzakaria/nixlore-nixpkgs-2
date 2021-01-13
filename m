@@ -1,23 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: kubernetes: 1.19.5 -> 1.20.1
-Date: Wed, 13 Jan 2021 16:33:04 +0000
-Message-ID: <109275.c759567585@nixpkgs.nixlore.dev>
-In-Reply-To: <109275@nixpkgs.nixlore.dev>
-References: <109275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] reaper: 6.12c -> 6.19
+Date: Wed, 13 Jan 2021 16:35:44 +0000
+Message-ID: <109293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109275#issuecomment-759567585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109293
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+Update Reaper to version 6.19.
 
-Result of `nixpkgs-review pr 109275` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://www.reaper.fm/whatsnew.txt
 
-2 packages built:
+###### Things done
 
-- kubectl
-- kubernetes
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109293
+base-commit: 76fad08473687bce7c46772a57d061ae70eec728
