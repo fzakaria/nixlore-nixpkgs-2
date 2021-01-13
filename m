@@ -1,34 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-factoryboy: 2.0.3 -> 2.1.0
-Date: Wed, 13 Jan 2021 13:09:02 +0000
-Message-ID: <109277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-factoryboy: 2.0.3 -> 2.1.0
+Date: Wed, 13 Jan 2021 13:09:03 +0000
+Message-ID: <109277.patch.99eebb6e7361@nixpkgs.nixlore.dev>
+In-Reply-To: <109277@nixpkgs.nixlore.dev>
+References: <109277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109277/commits/99eebb6e7361bb2e36f8f91fe5e3942d30aeb9b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.1.0.
-
-Change log: https://github.com/pytest-dev/pytest-factoryboy/blob/master/CHANGES.rst#210
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109277
-base-commit: 8ca33835bae0e9158f0a686dbeb139d979943064
+ .../pytest-factoryboy/default.nix             | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+index 66d7579d0ed1..e63b7329c965 100644
+--- a/pkgs/development/python-modules/pytest-factoryboy/default.nix
++++ b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+@@ -1,42 +1,44 @@
+-{ lib, stdenv
+-, fetchFromGitHub
++{ lib
+ , buildPythonPackage
+-, pytestCheckHook
+-, pytest
+-, inflection
+ , factory_boy
++, fetchFromGitHub
++, inflection
++, mock
++, pytest
+ , pytestcache
++, pytestCheckHook
+ , pytestcov
+-, mock
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-factoryboy";
+-  version = "2.0.3";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = "pytest-factoryboy";
+     rev = version;
+-    sha256 = "0m1snyybq2k51khlydhisq300vzys897vdbsicph628iran950hn";
++    sha256 = "0v6b4ly0p8nknpnp3f4dbslfsifzzjx2vv27rfylx04kzdhg4m9p";
+   };
+ 
+-  # TODO: remove in next release, it's removed in master.
+-  postPatch = "substituteInPlace tox.ini --replace '--pep8' ''";
+-
+-  propagatedBuildInputs = [ factory_boy inflection pytest ];
++  propagatedBuildInputs = [
++    factory_boy
++    inflection
++    pytest
++  ];
+ 
+-  # The project uses tox, which we can't. So we simply run pytest manually.
+   checkInputs = [
+     mock
+     pytestCheckHook
+     pytestcache
+     pytestcov
+   ];
++
+   pytestFlagsArray = [ "--ignore=docs" ];
++  pythonImportsCheck = [ "pytest_factoryboy" ];
+ 
+   meta = with lib; {
+-    description = "Integration of factory_boy into the pytest runner.";
++    description = "Integration of factory_boy into the pytest runner";
+     homepage = "https://pytest-factoryboy.readthedocs.io/en/latest/";
+     maintainers = with maintainers; [ winpat ];
+     license = licenses.mit;
