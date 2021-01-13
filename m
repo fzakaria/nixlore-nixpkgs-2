@@ -1,31 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 13 Jan 2021 17:28:31 +0000
-Message-ID: <109298.patch.6bb763e820a8@nixpkgs.nixlore.dev>
-In-Reply-To: <109298@nixpkgs.nixlore.dev>
-References: <109298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
+Date: Wed, 13 Jan 2021 17:38:39 +0000
+Message-ID: <109296.c759607278@nixpkgs.nixlore.dev>
+In-Reply-To: <109296@nixpkgs.nixlore.dev>
+References: <109296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109298/commits/6bb763e820a86385da4e6c893404908dd29a0e3e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#issuecomment-759607278
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 109296` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8404d6645e5a..f3815bca9411 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -625,7 +625,7 @@
-     "plum_lightpad" = ps: with ps; [ ]; # missing inputs: plumlightpad
-     "pocketcasts" = ps: with ps; [ ]; # missing inputs: pycketcasts
-     "point" = ps: with ps; [ aiohttp-cors ]; # missing inputs: pypoint
--    "poolsense" = ps: with ps; [ ]; # missing inputs: poolsense
-+    "poolsense" = ps: with ps; [ poolsense ];
-     "powerwall" = ps: with ps; [ ]; # missing inputs: tesla-powerwall
-     "profiler" = ps: with ps; [ objgraph pyprof2calltree ]; # missing inputs: guppy3
-     "progettihwsw" = ps: with ps; [ ]; # missing inputs: progettihwsw
+  1 package built:
+
+- usbguard (usbguard-nox)
