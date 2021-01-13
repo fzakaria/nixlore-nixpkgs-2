@@ -1,122 +1,36 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix tests
-Date: Wed, 13 Jan 2021 12:50:47 +0000
-Message-ID: <109275.patch.10b90990b358@nixpkgs.nixlore.dev>
-In-Reply-To: <109275@nixpkgs.nixlore.dev>
-References: <109275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.factory_boy: 3.1.0 -> 3.2.0
+Date: Wed, 13 Jan 2021 12:59:49 +0000
+Message-ID: <109276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109275/commits/10b90990b358533fc5f04516e4fe69dc39bc29c1
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/kubernetes/addons/dns.nix         |  6 +--
- .../services/cluster/kubernetes/apiserver.nix | 44 ++++++++++++++++---
- .../services/cluster/kubernetes/pki.nix       |  1 +
- 3 files changed, 41 insertions(+), 10 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 3.2.0
 
-diff --git a/nixos/modules/services/cluster/kubernetes/addons/dns.nix b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-index f12e866930da..67369eeedb68 100644
---- a/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- let
--  version = "1.6.4";
-+  version = "1.7.1";
-   cfg = config.services.kubernetes.addons.dns;
-   ports = {
-     dns = 10053;
-@@ -55,9 +55,9 @@ in {
-       type = types.attrs;
-       default = {
-         imageName = "coredns/coredns";
--        imageDigest = "sha256:493ee88e1a92abebac67cbd4b5658b4730e0f33512461442d8d9214ea6734a9b";
-+        imageDigest = "sha256:4a6e0769130686518325b21b0c1d0688b54e7c79244d48e1b15634e98e40c6ef";
-         finalImageTag = version;
--        sha256 = "0fm9zdjavpf5hni8g7fkdd3csjbhd7n7py7llxjc66sbii087028";
-+        sha256 = "02r440xcdsgi137k5lmmvp0z5w5fmk8g9mysq5pnysq1wl8sj6mw";
-       };
-     };
-   };
-diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-index 95bdb4c0d14e..616389dfaaca 100644
---- a/nixos/modules/services/cluster/kubernetes/apiserver.nix
-+++ b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-@@ -238,14 +238,42 @@ in
-       type = int;
-     };
- 
-+    apiAudiences = mkOption {
-+      description = ''
-+        Kubernetes apiserver ServiceAccount issuer.
-+      '';
-+      default = "api,https://kubernetes.default.svc";
-+      type = str;
-+    };
-+
-+    serviceAccountIssuer = mkOption {
-+      description = ''
-+        Kubernetes apiserver ServiceAccount issuer.
-+      '';
-+      default = "https://kubernetes.default.svc";
-+      type = str;
-+    };
-+
-+    serviceAccountSigningKeyFile = mkOption {
-+      description = ''
-+        Path to the file that contains the current private key of the service
-+        account token issuer. The issuer will sign issued ID tokens with this
-+        private key.
-+      '';
-+      default = top.serviceAccountSigningKeyFile;
-+      type = path;
-+    };
-+
-     serviceAccountKeyFile = mkOption {
-       description = ''
--        Kubernetes apiserver PEM-encoded x509 RSA private or public key file,
--        used to verify ServiceAccount tokens. By default tls private key file
--        is used.
-+        File containing PEM-encoded x509 RSA or ECDSA private or public keys,
-+        used to verify ServiceAccount tokens. The specified file can contain
-+        multiple keys, and the flag can be specified multiple times with
-+        different files. If unspecified, --tls-private-key-file is used.
-+        Must be specified when --service-account-signing-key is provided
-       '';
--      default = null;
--      type = nullOr path;
-+      default = top.serviceAccountKeyFile;
-+      type = path;
-     };
- 
-     serviceClusterIpRange = mkOption {
-@@ -357,8 +385,10 @@ in
-               ${optionalString (cfg.runtimeConfig != "")
-                 "--runtime-config=${cfg.runtimeConfig}"} \
-               --secure-port=${toString cfg.securePort} \
--              ${optionalString (cfg.serviceAccountKeyFile!=null)
--                "--service-account-key-file=${cfg.serviceAccountKeyFile}"} \
-+              --api-audiences=${toString cfg.apiAudiences} \
-+              --service-account-issuer=${toString cfg.serviceAccountIssuer} \
-+              --service-account-signing-key-file=${cfg.serviceAccountSigningKeyFile} \
-+              --service-account-key-file=${cfg.serviceAccountKeyFile} \
-               --service-cluster-ip-range=${cfg.serviceClusterIpRange} \
-               --storage-backend=${cfg.storageBackend} \
-               ${optionalString (cfg.tlsCertFile != null)
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index 933ae481e968..8de6a3ba0d80 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -361,6 +361,7 @@ in
-           tlsCertFile = mkDefault cert;
-           tlsKeyFile = mkDefault key;
-           serviceAccountKeyFile = mkDefault cfg.certs.serviceAccount.cert;
-+          serviceAccountSigningKeyFile = mkDefault cfg.certs.serviceAccount.key;
-           kubeletClientCaFile = mkDefault caCert;
-           kubeletClientCertFile = mkDefault cfg.certs.apiserverKubeletClient.cert;
-           kubeletClientKeyFile = mkDefault cfg.certs.apiserverKubeletClient.key;
+Change log: https://github.com/FactoryBoy/factory_boy/blob/master/docs/changelog.rst
+
+Also, tests are now enabled.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109276
+base-commit: 07e7cea102b7254ed29185d4da504aa07a77dd2b
