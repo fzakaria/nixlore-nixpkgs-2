@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.tld: 0.12.4 -> 0.12.5
-Date: Wed, 13 Jan 2021 08:16:43 +0000
-Message-ID: <109254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.tld: 0.12.4 -> 0.12.5
+Date: Wed, 13 Jan 2021 08:16:44 +0000
+Message-ID: <109254.patch.9852c79bca58@nixpkgs.nixlore.dev>
+In-Reply-To: <109254@nixpkgs.nixlore.dev>
+References: <109254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109254/commits/9852c79bca5864406af80cc6b6a21dbbe1575963
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release
-
-Change log: https://github.com/barseghyanartur/tld/blob/master/CHANGELOG.rst#0125
-
-Also, contains an update of the license details and of the check part.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109254
-base-commit: 8b5d1a9e74078c22101fbe6235be5ff35c5764a6
+ pkgs/development/python-modules/tld/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+index 01aa6a290054..bae33c6c132f 100644
+--- a/pkgs/development/python-modules/tld/default.nix
++++ b/pkgs/development/python-modules/tld/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python.pkgs.buildPythonPackage rec {
+   pname   = "tld";
+-  version = "0.12.4";
++  version = "0.12.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0976g7jcpi3jv7snawmfis5ybb6737cv2xw7wlanlfkyqljip24x";
++    sha256 = "0d1lbbg2qdw5jjxks0dqlf69bki5885mhj8ysvgylmrni56hjqqv";
+   };
+ 
+   propagatedBuildInputs = with python.pkgs; [ six ];
