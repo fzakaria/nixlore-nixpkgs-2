@@ -1,36 +1,32 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell major version alias
-Date: Wed, 13 Jan 2021 08:56:17 +0000
-Message-ID: <109257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-shadowsocks2: 0.0.11 -> 0.1.3
+Date: Wed, 13 Jan 2021 09:25:10 +0000
+Message-ID: <109258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109257
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109258
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Bump to the latest version.
 
-Currently we can access ghc and haskell packaging using either:
+###### Things done
 
-- An arbitrary version (the "current" one) using either `ghc` or `haskellPackages`
-- A precise version, including minor version number, using for example `ghc.compiler.ghc8103` and `haskell.packages.ghc8103`.
-
-The problem with this approach is that:
-
-- binary caches may only provides cached version for the "latest" minor version. for example, if `ghc8101`, `ghc8102` and `ghc8103` exists, there may only be cached version for `ghc8103`.
-- user may want to depend on a specific "major" version of GHC, for example `ghc 8.10` (i.e. `ghc810x`) and update "automatically" to the latest "minor" version available.
-
-**Expected behavior**
-
-I propose to introduce aliases for major ghc version. for example, `ghc810x` -> `ghc8103`.
-
-However, a "safety" mecanism must be introduced in nixpkgs in order to ensure that the alias stays in sync.
-
-**Notify maintainers**
-
-@peti
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109257
+GitHub: https://github.com/NixOS/nixpkgs/pull/109258
+base-commit: e6a184aca0d0d3252a516c317afbfa30fcc7e5d7
