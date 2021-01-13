@@ -1,28 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contributing.md: change labels on backported PRs
-Date: Wed, 13 Jan 2021 11:17:23 +0000
-Message-ID: <109263.rc556445708@nixpkgs.nixlore.dev>
-In-Reply-To: <109263.rc556438294@nixpkgs.nixlore.dev>
-References: <109263@nixpkgs.nixlore.dev> <109263.rc556438294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/droidcam: init
+Date: Wed, 13 Jan 2021 11:25:50 +0000
+Message-ID: <109267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109263#discussion_r556445708
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109267
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
-> @@ -57,6 +57,7 @@ Follow these steps to backport a change into a release branch in compliance with
->  3. Create a branch for your change, e.g. `git checkout -b backport`.
->  4. When the reason to backport is not obvious from the original commit message, use `git cherry-pick -xe <original commit>` and add a reason. Otherwise use `git cherry-pick -x <original commit>`. That's fine for minor version updates that only include security and bug fixes, commits that fixes an otherwise broken package or similar. Please also ensure the commits exists on the master branch; in the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
->  5. Push to GitHub and open a backport pull request. Make sure to select the release branch (e.g. `release-20.09`) as the target branch of the pull request, and link to the pull request in which the original change was comitted to `master`. The pull request title should be the commit title with the release version as prefix, e.g. `[20.09]`.
-> +6. When the backport pull request is merged, reference the cherry-picked commit in the original pull request. If you have the privileges you can also remove the label `9.needs: port to stable` and replace it with `8.has: port to stable`. This way maintainers can keep track of missing backports easier.
+###### Motivation for this change
 
-> I wouldn't want to put that extra work on someone. Just put the #XXX of the original PR in the backported PR.
+###### Things done
 
-Agreed.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Ideally this would be done by a bot because this is easily automatable.
-
-I'm not so sure about this. Matching PRs with their backports doesn't seem trivial to me. E.g. people tend to not write the exact `[20.09]` in the PR title and sometimes backport PRs address multiple PRs to unstable. Could we keep this part until a bot is written, that solves this problem?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109267
+base-commit: 8ca33835bae0e9158f0a686dbeb139d979943064
