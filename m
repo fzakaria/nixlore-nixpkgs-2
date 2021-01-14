@@ -1,51 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nasirhm" <nasirhussainm14@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] Revert Merge #107275: nixos: fix "nixos-rebuild ...
-Date: Thu, 14 Jan 2021 06:42:24 +0000
-Message-ID: <109340.patch.ca119749d86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] brave: version updated: 1.16.76 -> 1.17.73
+Date: Thu, 14 Jan 2021 06:42:25 +0000
+Message-ID: <109340.patch.a7daa0f2a0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/ca119749d86f484066fae7680af8a44ea1f11ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/a7daa0f2a0b5d768eaa1e675b67e95216eb22a99
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... build-vm-with-bootloader" for EFI systems
+Version updated for Brave Browser from 1.16.76 to 1.17.73:
 
-(cherry picked from commit 57a787c9fa91 or reverted from 9a5a4c70531)
-It breaks nixosTests.installer.simpleUefiSystemdBoot
-and blocks nixos-20.09 channel.
+- Added a dependency for libxkbcommon.
+- Updated SHA256 for the version bumped brave browser.
+
+Signed-off-by: nasirhm <nasirhussainm14@gmail.com>
+(cherry picked from commit 1f6d64de276c874e48f547f4ecb2760d209f2458)
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 4 ----
- nixos/tests/systemd-boot.nix             | 1 +
- 2 files changed, 1 insertion(+), 4 deletions(-)
+ pkgs/applications/networking/browsers/brave/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index d99494015d03..42e43f5ee023 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -596,10 +596,6 @@ in
- 
-     virtualisation.bootDevice = mkDefault (driveDeviceName 1);
- 
--    virtualisation.useEFIBoot = mkDefault
--      (config.boot.loader.systemd-boot.enable ||
--       config.boot.loader.efi.canTouchEfiVariables);
--
-     virtualisation.pathsInNixDB = [ config.system.build.toplevel ];
- 
-     # FIXME: Consolidate this one day.
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index a37c87bccc28..7a663dd9b428 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -9,6 +9,7 @@ with pkgs.lib;
- let
-   common = {
-     virtualisation.useBootLoader = true;
-+    virtualisation.useEFIBoot = true;
-     boot.loader.systemd-boot.enable = true;
-     boot.loader.efi.canTouchEfiVariables = true;
-     environment.systemPackages = [ pkgs.efibootmgr ];
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 613943cf15f9..4987988eb3e5 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -62,6 +62,7 @@ rpath = lib.makeLibraryPath [
+   libdrm
+   libpulseaudio
+   libX11
++  libxkbcommon
+   libXScrnSaver
+   libXcomposite
+   libXcursor
