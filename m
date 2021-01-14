@@ -1,27 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Thu, 14 Jan 2021 17:37:50 +0000
-Message-ID: <108562.rc557573289@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.rc552651642@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.rc552651642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Thu, 14 Jan 2021 17:40:43 +0000
+Message-ID: <108739.c760352191@nixpkgs.nixlore.dev>
+In-Reply-To: <108739@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r557573289
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-760352191
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/mk-octave-derivation.nix b/pkgs/development/interpreters/octave/mk-octave-derivation.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    src = src;
-> +
-> +    OCTAVE_HISTFILE = "/dev/null";
-> +
-> +    dontUnpack = true;
-> +
-> +    nativeBuildInputs = [
-> +      octave
+@GrahamcOfBorg Returned the following error:
 
-No, keep it. Eventually for cross it would be `nativeBuildInputs = [ buildPackages.octave ]; `.
+```
+nix-env did not evaluate cleanly:
+ ["trace: warning: Option `services.redshift.settings.redshift\' has no description."]
+```
+
+Added a basic description in commit 791a14f.
