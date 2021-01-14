@@ -1,40 +1,32 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libuv: 1.39.0 -> 1.40.0
-Date: Thu, 14 Jan 2021 02:53:59 +0000
-Message-ID: <109336.patch.4da0df1886e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nodejs-10_x: 10.22.1 -> 10.23.1
+Date: Thu, 14 Jan 2021 02:54:00 +0000
+Message-ID: <109336.patch.9530a772618b@nixpkgs.nixlore.dev>
 In-Reply-To: <109336@nixpkgs.nixlore.dev>
 References: <109336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109336/commits/4da0df1886e53f0ce43b0535b2097d9aa432f128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109336/commits/9530a772618b3de71d4694999ed2934c949ce390
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13eb51b092e48fb343affc431942ef88716a6be6)
 ---
- pkgs/development/libraries/libuv/default.nix | 4 ++--
+ pkgs/development/web/nodejs/v10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 1314eab16426..fa661446b9a1 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "1.39.0";
-+  version = "1.40.0";
-   pname = "libuv";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1r9xs9is5rgid5ylbprvf88lqjrmvky86q9h8iqlq7rcrv24x6kl";
-+    sha256 = "1hd0x6i80ca3j0c3a7laygzab5qkgxjkz692jwzrsinsfhvbq0pg";
-   };
- 
-   postPatch = let
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index fcfc206d4699..fa383e8f0c33 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -8,7 +8,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "10.22.1";
+-    sha256 = "0pr569qiabr4m7k38s7rwi3iyzrc5jmx19z2z0k7n4xfvhjlfzzl";
++    version = "10.23.1";
++    sha256 = "1ypddif8jc8qrw9n1f8zbpknjcbnjc9xhpm57hc5nqbrmzsidal8";
+     patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
