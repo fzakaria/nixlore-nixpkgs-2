@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-headless-experimental, factorio-experimental, factorio-demo-experimental: 1.1.8 -> 1.1.10
-Date: Thu, 14 Jan 2021 15:24:31 +0000
-Message-ID: <109366.merged.1610637871@nixpkgs.nixlore.dev>
-In-Reply-To: <109366@nixpkgs.nixlore.dev>
-References: <109366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 2.11.8 -> 2.12.4
+Date: Thu, 14 Jan 2021 15:25:11 +0000
+Message-ID: <109365.c760267407@nixpkgs.nixlore.dev>
+In-Reply-To: <109365@nixpkgs.nixlore.dev>
+References: <109365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109365#issuecomment-760267407
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4eeab9284ca2766173810c5da1947a5d275afbc1.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- argo
