@@ -1,67 +1,53 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nixos/zabbixWeb: include DOUBLE_IEEE754 directive
-Date: Thu, 14 Jan 2021 06:43:03 +0000
-Message-ID: <109340.patch.8044ac86aaec@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] redmine: wrap rdm-mailhandler.rb for inbound e-mail capabilities
+Date: Thu, 14 Jan 2021 06:43:04 +0000
+Message-ID: <109340.patch.11515d1a2f03@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/8044ac86aaec660576f2964d1e24a645e6c79a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/11515d1a2f0315de256e30c47bf6992b76a5589a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a20166ca199e5297a9f72fdd99f71d0c9e0a362)
+(cherry picked from commit 1288f41c6ee3506654d2f88a204f2f7951b8f664)
 ---
- nixos/modules/services/web-apps/zabbix.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/applications/version-management/redmine/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
-index 007195128347..e94861a90b5a 100644
---- a/nixos/modules/services/web-apps/zabbix.nix
-+++ b/nixos/modules/services/web-apps/zabbix.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
+index defbf9c2aec4..4279fdd5f995 100644
+--- a/pkgs/applications/version-management/redmine/default.nix
++++ b/pkgs/applications/version-management/redmine/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, bundlerEnv, ruby }:
++{ stdenv, fetchurl, bundlerEnv, ruby, makeWrapper }:
+ 
  let
- 
-   inherit (lib) mkDefault mkEnableOption mkForce mkIf mkMerge mkOption types;
--  inherit (lib) literalExample mapAttrs optionalString;
-+  inherit (lib) literalExample mapAttrs optionalString versionAtLeast;
- 
-   cfg = config.services.zabbixWeb;
-   fpm = config.services.phpfpm.pools.zabbix;
-@@ -28,6 +28,8 @@ let
-     $ZBX_SERVER_PORT = '${toString cfg.server.port}';
-     $ZBX_SERVER_NAME = ''';
-     $IMAGE_FORMAT_DEFAULT = IMAGE_FORMAT_PNG;
-+
-+    ${cfg.extraConfig}
-   '';
- 
- in
-@@ -143,6 +145,14 @@ in
-         '';
-       };
- 
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = ''
-+          Additional configuration to be copied verbatim into <filename>zabbix.conf.php</filename>.
-+        '';
-+      };
-+
+   version = "4.1.1";
+@@ -19,6 +19,7 @@ in
+       sha256 = "1nndy5hz8zvfglxf1f3bsb1pkrfwinfxzkdan1vjs3rkckkszyh5";
      };
-   };
  
-@@ -150,6 +160,10 @@ in
++    nativeBuildInputs = [ makeWrapper ];
+     buildInputs = [ rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler ];
  
-   config = mkIf cfg.enable {
+     # taken from https://www.redmine.org/issues/33784
+@@ -31,12 +32,14 @@ in
+     '';
  
-+    services.zabbixWeb.extraConfig = optionalString ((versionAtLeast config.system.stateVersion "20.09") && (versionAtLeast cfg.package.version "5.0.0")) ''
-+      $DB['DOUBLE_IEEE754'] = 'true';
-+    '';
+     installPhase = ''
+-      mkdir -p $out/share
++      mkdir -p $out/bin $out/share
+       cp -r . $out/share/redmine
+       for i in config files log plugins public/plugin_assets public/themes tmp; do
+         rm -rf $out/share/redmine/$i
+         ln -fs /run/redmine/$i $out/share/redmine/$i
+       done
 +
-     systemd.tmpfiles.rules = [
-       "d '${stateDir}' 0750 ${user} ${group} - -"
-       "d '${stateDir}/session' 0750 ${user} ${config.services.httpd.group} - -"
++      makeWrapper ${rubyEnv.wrappedRuby}/bin/ruby $out/bin/rdm-mailhandler.rb --add-flags $out/share/redmine/extra/mail_handler/rdm-mailhandler.rb
+     '';
+ 
+     meta = with stdenv.lib; {
