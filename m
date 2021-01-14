@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: 0.9.5 -> 0.10.0
-Date: Thu, 14 Jan 2021 15:24:23 +0000
-Message-ID: <109369.c760266843@nixpkgs.nixlore.dev>
-In-Reply-To: <109369@nixpkgs.nixlore.dev>
-References: <109369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-headless-experimental, factorio-experimental, factorio-demo-experimental: 1.1.8 -> 1.1.10
+Date: Thu, 14 Jan 2021 15:24:31 +0000
+Message-ID: <109366.merged.1610637871@nixpkgs.nixlore.dev>
+In-Reply-To: <109366@nixpkgs.nixlore.dev>
+References: <109366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109369#issuecomment-760266843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109366
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109369` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- profanity
+Merged into master as 4eeab9284ca2766173810c5da1947a5d275afbc1.
