@@ -1,62 +1,39 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] monero-gui: 0.17.1.1 -> 0.17.1.4
-Date: Thu, 14 Jan 2021 06:42:06 +0000
-Message-ID: <109340.patch.ed251d8bc97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] monero: 0.17.1.3 -> 0.17.1.5
+Date: Thu, 14 Jan 2021 06:42:07 +0000
+Message-ID: <109340.patch.6d2d8f76c882@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/ed251d8bc97e25e30700055465e1c0f230181d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/6d2d8f76c882a324515440b2e71a461fd07bf075
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52ee36a710695c299598ac9901b018a2d6bce147)
+(cherry picked from commit 8a4ac3e4a21aae7cf5ef49747f51c4a7fefe3d74)
 ---
- .../blockchains/monero-gui/default.nix             | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/monero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 8cd03f34286f..6275a26118f6 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, wrapQtAppsHook, makeDesktopItem
- , fetchFromGitHub
-+, fetchpatch
- , cmake, qttools, pkgconfig
- , qtbase, qtdeclarative, qtgraphicaleffects
- , qtmultimedia, qtxmlpatterns
-@@ -27,13 +28,13 @@ in
+diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+index 1010da81da34..2978d65e2ef0 100644
+--- a/pkgs/applications/blockchains/monero/default.nix
++++ b/pkgs/applications/blockchains/monero/default.nix
+@@ -17,13 +17,13 @@ assert trezorSupport -> all (x: x!=null) [ libusb1 protobuf python3 ];
  
  stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.17.1.1";
-+  version = "0.17.1.4";
+   pname = "monero";
+-  version = "0.17.1.3";
++  version = "0.17.1.5";
  
    src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "0aqhp4rmqsgwjb875kgh6qwz0wyyiag1fksyic9cnhgg5j5y95nx";
-+    sha256 = "1ixjfdlvwr2an2s9jaql240bk7jpq5hhm5c4hww0bicyy3fp12ng";
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    sha256 = "1ddkdfd8i5q509qziwcx1f6nm8axs4a1ppzv2y5lgsqpq375if6j";
++    sha256 = "0yy9n2qng02j314h8fh5n0mcy6vpdks0yk4d8ifn8hj03f3g2c8b";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
-@@ -58,7 +59,14 @@ stdenv.mkDerivation rec {
-     chmod -R +w source/monero
-   '';
- 
--  patches = [ ./move-log-file.patch ];
-+  patches = [
-+    ./move-log-file.patch
-+    # fix build failure due to invalid use of CMAKE_PREFIX_PATH
-+    (fetchpatch {
-+      url = "https://github.com/monero-project/monero-gui/commit/ef2be82c21b0934522ad8e110805b66f5948da1f.patch";
-+      sha256 = "1rhazk2xwa5dv1cmkrkq8yr08qxslg4k929cvlliabrx20kbr5z5";
-+    })
-+  ];
- 
-   postPatch = ''
-     # set monero-gui version
