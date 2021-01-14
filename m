@@ -1,69 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tmb: init at 0.1.0
-Date: Thu, 14 Jan 2021 09:45:39 +0000
-Message-ID: <109352.patch.7f836a9d5ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Thu, 14 Jan 2021 09:45:40 +0000
+Message-ID: <109352.patch.e77a8b8d845c@nixpkgs.nixlore.dev>
 In-Reply-To: <109352@nixpkgs.nixlore.dev>
 References: <109352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109352/commits/7f836a9d5ad577f1f69160bc1f3ba364a624e820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109352/commits/e77a8b8d845c9b8f9483a5497cc76c6d7a9f77e6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tmb/default.nix            | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/tmb/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tmb/default.nix b/pkgs/development/python-modules/tmb/default.nix
-new file mode 100644
-index 000000000000..88bda79b8b35
---- /dev/null
-+++ b/pkgs/development/python-modules/tmb/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tmb";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "alemuro";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0fmwm9dz2mik9zni50wrnw7k9ld4l4w3p92aws6jcrdfxfi7aq7p";
-+  };
-+
-+  propagatedBuildInputs = [ requests ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "tmb" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/alemuro/tmb";
-+    description = "Python library that interacts with TMB API";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4fc535f60f4f..40955fda5762 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7604,6 +7604,8 @@ in {
- 
-   tls-parser = callPackage ../development/python-modules/tls-parser { };
- 
-+  tmb = callPackage ../development/python-modules/tmb { };
-+
-   tmdb3 = callPackage ../development/python-modules/tmdb3 { };
- 
-   todoist = callPackage ../development/python-modules/todoist { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 1c5ec6235f83..ae091f4d74f0 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -841,7 +841,7 @@
+     "tile" = ps: with ps; [ pytile ];
+     "time_date" = ps: with ps; [ ];
+     "timer" = ps: with ps; [ ];
+-    "tmb" = ps: with ps; [ ]; # missing inputs: tmb
++    "tmb" = ps: with ps; [ tmb ];
+     "tod" = ps: with ps; [ ];
+     "todoist" = ps: with ps; [ todoist ];
+     "tof" = ps: with ps; [ ]; # missing inputs: RPi.GPIO VL53L1X2
