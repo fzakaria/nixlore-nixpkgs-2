@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.24.1 -> 0.25.1
-Date: Thu, 14 Jan 2021 00:05:43 +0000
-Message-ID: <109297.c759836295@nixpkgs.nixlore.dev>
-In-Reply-To: <109297@nixpkgs.nixlore.dev>
-References: <109297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.icmplib: init at 2.0.1
+Date: Thu, 14 Jan 2021 00:05:48 +0000
+Message-ID: <109294.c759836324@nixpkgs.nixlore.dev>
+In-Reply-To: <109294@nixpkgs.nixlore.dev>
+References: <109294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109297#issuecomment-759836295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109294#issuecomment-759836324
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,10 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 109297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 109294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package built:
+3 packages built:
 
-- nushell
+- python37Packages.icmplib
+- python38Packages.icmplib
+- python39Packages.icmplib
