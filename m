@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2021.1.1 -> 2021.1.2
-Date: Thu, 14 Jan 2021 22:52:01 +0000
-Message-ID: <109398.rc557750391@nixpkgs.nixlore.dev>
-In-Reply-To: <109398.rc557676889@nixpkgs.nixlore.dev>
-References: <109398@nixpkgs.nixlore.dev> <109398.rc557676889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: init at 12
+Date: Thu, 14 Jan 2021 22:58:08 +0000
+Message-ID: <109363.r568694463@nixpkgs.nixlore.dev>
+In-Reply-To: <109363@nixpkgs.nixlore.dev>
+References: <109363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109398#discussion_r557750391
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109363#pullrequestreview-568694463
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -897,7 +897,7 @@
->      "vera" = ps: with ps; [ ]; # missing inputs: pyvera
->      "verisure" = ps: with ps; [ jsonpath ]; # missing inputs: vsure
->      "versasense" = ps: with ps; [ ]; # missing inputs: pyversasense
-> -    "version" = ps: with ps; [ pyhaversion ];
-> +    "version" = ps: with ps; [ ]; # missing inputs: pyhaversion
+Approved.
 
-You disabled the package for python >= 3.8. Fixed in https://github.com/NixOS/nixpkgs/pull/109398/commits/db1cc4704d068d200895433f862b40fbf55126f5.
+Do not see anything problematic in the PR or in the source code of the extension itself but did not test if the package actually works.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
