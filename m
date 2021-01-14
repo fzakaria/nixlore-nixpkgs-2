@@ -1,22 +1,17 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hasura-graphql-engine: broken
-Date: Thu, 14 Jan 2021 07:56:13 +0000
-Message-ID: <109343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_11: 11.1.0 -> 11.2.0
+Date: Thu, 14 Jan 2021 07:56:52 +0000
+Message-ID: <109290.c760000045@nixpkgs.nixlore.dev>
+In-Reply-To: <109290@nixpkgs.nixlore.dev>
+References: <109290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109343
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109290#issuecomment-760000045
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hasura-graphql-engine has been marked as broken since
-
-https://github.com/NixOS/nixpkgs/commit/c90c2067e6d0656ad690204bb53994ac9821c7b6
-
-While I'm deeply grateful to be able to keep using the latest working revision, I wanted to open this issue for discussion for the possible problems on packaging and maintaining hasura-graphql-engine in nixpkgs. I'd like to help, when hasura 1.4 is released hopefully later this year, but I have no experience in Nix haskell ecosystem.
-
-/cc @ingenieroariel @maralorn
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109343
+https://github.com/electron/electron/pull/27213
+https://chromereleases.googleblog.com/2021/01/stable-channel-update-for-desktop.html
+>This update includes 16 security fixes.
