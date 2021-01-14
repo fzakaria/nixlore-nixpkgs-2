@@ -1,40 +1,43 @@
-From: "Klemens Nanni" <klemens.nanni@siticom.de>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] wireshark: Do $PATH lookup in wireshark.desktop instead of hardcoding derivation
-Date: Thu, 14 Jan 2021 06:42:03 +0000
-Message-ID: <109340.patch.0a94f2786668@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] wireshark: 3.4.0 -> 3.4.2
+Date: Thu, 14 Jan 2021 06:42:04 +0000
+Message-ID: <109340.patch.bf05444d01ea@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0a94f278666871d87dc052c99fb6da2215568597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/bf05444d01eae9ac965d90bcbead661f29a28c74
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See db236e588de "steam: Do $PATH lookup in steam.desktop [...]".
-tl;dr: Otherwise widget/panel/desktop icons in DEs like KDE break.
-
-As upstream's .desktop file does not contain any executable paths,
-simply avoid substitution.
-
-Message-Id: <97c3e797-d844-4d0a-9ccf-397745f83aeb@siticom.de>
-(cherry picked from commit 251349dac30e4de0d9d0c982ccbe4e12c3217ccb)
+https://www.wireshark.org/docs/relnotes/wireshark-3.4.1.html
+https://www.wireshark.org/docs/relnotes/wireshark-3.4.2.html
+(cherry picked from commit 58c52f0b459659f48a3a126d21bd47df6643a112)
 ---
- pkgs/applications/networking/sniffers/wireshark/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index d906b4459009..c1464151eca1 100644
+index c1464151eca1..66292e20c525 100644
 --- a/pkgs/applications/networking/sniffers/wireshark/default.nix
 +++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -80,9 +80,6 @@ in stdenv.mkDerivation {
-   '' else optionalString withQt ''
-     install -Dm644 -t $out/share/applications ../wireshark.desktop
+@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
+ with stdenv.lib;
  
--    substituteInPlace $out/share/applications/*.desktop \
--        --replace "Exec=wireshark" "Exec=$out/bin/wireshark"
--
-     install -Dm644 ../image/wsicon.svg $out/share/icons/wireshark.svg
-     mkdir $dev/include/{epan/{wmem,ftypes,dfilter},wsutil,wiretap} -pv
+ let
+-  version = "3.4.0";
++  version = "3.4.2";
+   variant = if withQt then "qt" else "cli";
+   pcap = libpcap.override { withBluez = stdenv.isLinux; };
  
+@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "1bm8jj2rviis9j9l6nixvhxcfx362y9iphkxssgmiz2kj6yypr37";
++    sha256 = "1i548w6zv6ni5n22rs90a12aakyq811493dxmadlcsj2krr6i66y";
+   };
+ 
+   cmakeFlags = [
