@@ -1,61 +1,29 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.osqp: 0.6.2 -> 0.6.2.post0
-Date: Thu, 14 Jan 2021 20:28:44 +0000
-Message-ID: <109399.patch.d34a1d85d7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <109399@nixpkgs.nixlore.dev>
-References: <109399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
+Date: Thu, 14 Jan 2021 20:29:16 +0000
+Message-ID: <109296.rc557679337@nixpkgs.nixlore.dev>
+In-Reply-To: <109296.rc557631642@nixpkgs.nixlore.dev>
+References: <109296@nixpkgs.nixlore.dev> <109296.rc557631642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109399/commits/d34a1d85d7e1e13800a95f1792ae613b635a2530
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#discussion_r557679337
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/osqp/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
+> @@ -1,28 +1,40 @@
+> [...]
+> +, libcap_ng
+> +, libqb
+> +, libseccomp
+> +, polkit
+> +, protobuf
+> +, audit
+> +, libgcrypt ? null
+> +, libsodium ? null
 
-diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-index e2eb0139f123..1db266e116d4 100644
---- a/pkgs/development/python-modules/osqp/default.nix
-+++ b/pkgs/development/python-modules/osqp/default.nix
-@@ -8,15 +8,16 @@
- , scipy
- # check inputs
- , pytestCheckHook
-+, cvxopt
- }:
- 
- buildPythonPackage rec {
-   pname = "osqp";
--  version = "0.6.2";
-+  version = "0.6.2.post0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "262162039f6ad6c9ffee658541b18cfae8240b65edbde71d9b9e3af42fbfe4b3";
-+    sha256 = "5f0695f26a3bef0fae91254bc283fab790dcca0064bfe0f425167f9c9e8b4cbc";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -30,18 +31,10 @@ buildPythonPackage rec {
-   ];
- 
-   pythonImportsCheck = [ "osqp" ];
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [ pytestCheckHook cvxopt ];
-   disabledTests = [
-     "mkl_"
-   ];
--    pytestFlagsArray = [
--    # These cannot collect b/c of circular dependency on cvxpy: https://github.com/oxfordcontrol/osqp-python/issues/50
--    "--ignore=module/tests/basic_test.py"
--    "--ignore=module/tests/feasibility_test.py"
--    "--ignore=module/tests/polishing_test.py"
--    "--ignore=module/tests/unconstrained_test.py"
--    "--ignore=module/tests/update_matrices_test.py"
--  ];
- 
-   meta = with lib; {
-     description = "The Operator Splitting QP Solver";
+Out of interest what's the reason for this change? `? null` seems pretty common for optional dependencies across nixpkgs
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/polybar/default.nix#L6-L14
