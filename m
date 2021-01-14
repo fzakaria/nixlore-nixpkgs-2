@@ -1,32 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nodejs-14_x: 14.9.0 -> 14.15.4
-Date: Thu, 14 Jan 2021 02:54:02 +0000
-Message-ID: <109336.patch.af2e868f310a@nixpkgs.nixlore.dev>
-In-Reply-To: <109336@nixpkgs.nixlore.dev>
-References: <109336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: Apply sys_getdents patch unconditionally
+Date: Thu, 14 Jan 2021 03:42:41 +0000
+Message-ID: <109331.c759905624@nixpkgs.nixlore.dev>
+In-Reply-To: <109331@nixpkgs.nixlore.dev>
+References: <109331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109336/commits/af2e868f310a8718facbb541701fd197fea6bd8f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109331#issuecomment-759905624
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index ff359bf93d2b..64439688c166 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -8,7 +8,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "14.9.0";
--    sha256 = "1xkfivr0qci50ksg66szyasdlbiwh2j7ia4n6qc5csih2nvzcbh1";
-+    version = "14.15.4";
-+    sha256 = "177cxp4fhmglyx035j8smiy1bp5fz6q2phlcl0a2mdbldkvfrdxd";
-     patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+This should be based against the `staging` branch due to the large amount of rebuilds. See https://github.com/NixOS/ofborg/issues/463#issuecomment-617823601 for a basic script / walkthrough on how to do this without pinging loads of code owners.
