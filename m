@@ -1,19 +1,27 @@
-From: "nasirhm" <nasirhm@users.noreply.github.com>
+From: "HectorAE" <HectorAE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.18.77 -> 1.18.78
-Date: Thu, 14 Jan 2021 20:56:28 +0000
-Message-ID: <109392.r568619587@nixpkgs.nixlore.dev>
-In-Reply-To: <109392@nixpkgs.nixlore.dev>
-References: <109392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-blosc: init at 1.0.0
+Date: Thu, 14 Jan 2021 20:56:31 +0000
+Message-ID: <109326.rc557693797@nixpkgs.nixlore.dev>
+In-Reply-To: <109326.rc557082537@nixpkgs.nixlore.dev>
+References: <109326@nixpkgs.nixlore.dev> <109326.rc557082537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109392#pullrequestreview-568619587
-X-GitHub-Login: nasirhm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109326#discussion_r557693797
+X-GitHub-Login: HectorAE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/hdf5-blosc/default.nix b/pkgs/development/libraries/hdf5-blosc/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hdf5-blosc";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Blosc";
+> +    repo = "${pname}";
 
-LGTM.
-
-Reviewed-by: nasirhm <nasirhm@users.noreply.github.com>
+Fixed.
