@@ -1,27 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uthenticode: init at 1.0.4
-Date: Thu, 14 Jan 2021 16:50:46 +0000
-Message-ID: <109378.rc557541917@nixpkgs.nixlore.dev>
-In-Reply-To: <109378.patch.6429b459a15f@nixpkgs.nixlore.dev>
-References: <109378@nixpkgs.nixlore.dev> <109378.patch.6429b459a15f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages.dhall-yaml: fix dependency test failure, unmark as broken
+Date: Thu, 14 Jan 2021 16:51:07 +0000
+Message-ID: <109380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109378#discussion_r557541917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109380
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/uthenticode/default.nix b/pkgs/development/libraries/uthenticode/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "16j91cki63zk4d7wzwvq8al98l8hmvcdil3vfp44ink4q4bfswkx";
-> +  };
-> +
-> +  patches = [
-> +    # adds USE_SYSTEM_GTEST cmake flag, the patch won't be necessary in next versions
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/trailofbits/uthenticode/pull/40.patch";
+###### Motivation for this change
 
-Please fetch the commit.
+`haskellPackages.dhall-yaml` is currently marked broken due to a nondeterministic test failure in the build of a dependency, `tasty-expected-failure`.
+
+The latter is a known issue and is unresolved upstream (see https://github.com/nomeata/tasty-expected-failure/issues/21).
+
+###### Things done
+
+- disabled tests for `haskellPackages.tasty-expected-failure`
+- `haskellPackages.dhall-yaml` unmarked broken
+- added completions for `dhall-yaml`
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109380
+base-commit: 8eb0bdc1469330393b5c682a57a8b43df33ba9b6
