@@ -1,15 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ydiff,gitAndTools.ydiff: unify
-Date: Thu, 14 Jan 2021 14:30:56 +0000
-Message-ID: <109353.merged.1610634656@nixpkgs.nixlore.dev>
-In-Reply-To: <109353@nixpkgs.nixlore.dev>
-References: <109353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.11.1 -> 0.12.1
+Date: Thu, 14 Jan 2021 14:35:11 +0000
+Message-ID: <109358.rc557438899@nixpkgs.nixlore.dev>
+In-Reply-To: <109358.patch.8f81d7554f6b@nixpkgs.nixlore.dev>
+References: <109358@nixpkgs.nixlore.dev> <109358.patch.8f81d7554f6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109358#discussion_r557438899
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97259d0e38d59ab75fc54e475d682975708a8eb3.
+> diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
+> @@ -4,13 +4,13 @@ with python3Packages;
+
+Can you remove the with over everything and only apply it where it is needed?
