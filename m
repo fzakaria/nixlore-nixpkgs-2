@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Thu, 14 Jan 2021 19:14:13 +0000
-Message-ID: <108041.r568542225@nixpkgs.nixlore.dev>
-In-Reply-To: <108041@nixpkgs.nixlore.dev>
-References: <108041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
+Date: Thu, 14 Jan 2021 19:25:31 +0000
+Message-ID: <107730.rc557639070@nixpkgs.nixlore.dev>
+In-Reply-To: <107730.rc553431318@nixpkgs.nixlore.dev>
+References: <107730@nixpkgs.nixlore.dev> <107730.rc553431318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#pullrequestreview-568542225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#discussion_r557639070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/gl-gsync-demo/default.nix b/pkgs/games/gl-gsync-demo/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    repo = "gl-gsync-demo";
+> +    rev = "4fd963a8ad880dc2d846394c8c80b2091a119591";
+> +    sha256 = "1innsmpsd9n9ih80v16rhj2ijrl28jd7x6a4jmxdirba7mjibm8d";
+> +  };
+> +in
+> +
+> +stdenv.mkDerivation {
+> +  inherit pname version src;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Please change it anyway. Rec is cleaner and almost all packages are done like this and if you are not fetching extra files rec is the way to go.
