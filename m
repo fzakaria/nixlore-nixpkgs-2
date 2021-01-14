@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reuse: 0.11.1 -> 0.12.1
-Date: Thu, 14 Jan 2021 15:11:54 +0000
-Message-ID: <109358.merged.1610637114@nixpkgs.nixlore.dev>
-In-Reply-To: <109358@nixpkgs.nixlore.dev>
-References: <109358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diskcache: 4.1.0 -> 5.1.0
+Date: Thu, 14 Jan 2021 15:12:05 +0000
+Message-ID: <109362.c760258926@nixpkgs.nixlore.dev>
+In-Reply-To: <109362@nixpkgs.nixlore.dev>
+References: <109362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109362#issuecomment-760258926
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ebc2e2c237373ec5c94bc39887cdaee8a77b84.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- python37Packages.diskcache
+- python37Packages.slicedimage
+- python38Packages.diskcache
+- python38Packages.slicedimage
+- python39Packages.diskcache
