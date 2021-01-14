@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin: Input method integradion does not work
-Date: Thu, 14 Jan 2021 10:23:41 +0000
-Message-ID: <91925.c760103446@nixpkgs.nixlore.dev>
-In-Reply-To: <91925@nixpkgs.nixlore.dev>
-References: <91925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/*: Add types to the database module options
+Date: Thu, 14 Jan 2021 18:49:33 +0000
+Message-ID: <91813.c760397345@nixpkgs.nixlore.dev>
+In-Reply-To: <91813@nixpkgs.nixlore.dev>
+References: <91813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91925#issuecomment-760103446
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91813#issuecomment-760397345
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+/marvin opt-in
+/status needs_reviewer
