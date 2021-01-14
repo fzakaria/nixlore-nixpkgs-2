@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
-Date: Thu, 14 Jan 2021 00:08:22 +0000
-Message-ID: <109309.c759837193@nixpkgs.nixlore.dev>
-In-Reply-To: <109309@nixpkgs.nixlore.dev>
-References: <109309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] reaper: 6.12c -> 6.19
+Date: Thu, 14 Jan 2021 00:09:57 +0000
+Message-ID: <109293.r567758095@nixpkgs.nixlore.dev>
+In-Reply-To: <109293@nixpkgs.nixlore.dev>
+References: <109293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-759837193
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109293#pullrequestreview-567758095
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/109309
+Approved.
 
-1 package marked as broken and skipped:
-nix-exec
+Looking good! :grinning:
 
-1 package failed to build:
-hercules-ci-agent
-
-53 packages built:
-bundix cabal2nix cachix common-updater-scripts crate2nix crystal2nix dep2nix disnix disnixos dydisnix fusionInventory go2nix hydra-unstable libnixxml lispPackages.quicklisp-to-nix lispPackages.quicklisp-to-nix-system-info nix nix-binary-cache nix-bundle nix-direnv nix-doc nix-du nix-index nix-pin nix-plugins nix-prefetch nix-prefetch-bzr nix-prefetch-cvs nix-prefetch-docker nix-prefetch-git nix-prefetch-hg nix-prefetch-scripts nix-prefetch-svn nix-review nix-serve nix-update nix-update-source nixFlakes nixos-generators nixos-shell nixui python37Packages.nix-kernel python37Packages.nixpkgs python37Packages.pythonix python38Packages.nix-kernel python38Packages.nixpkgs python38Packages.pythonix python39Packages.nix-kernel python39Packages.nixpkgs python39Packages.pythonix update-nix-fetchgit vgo2nix vulnix
-```
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
