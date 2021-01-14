@@ -1,16 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ can't boot with latest kernel 5.7.19
-Date: Wed, 13 Jan 2021 11:00:23 +0000
-Message-ID: <97064.c759373891@nixpkgs.nixlore.dev>
-In-Reply-To: <97064@nixpkgs.nixlore.dev>
-References: <97064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texi2html: Fix cross-platform build
+Date: Thu, 14 Jan 2021 01:25:32 +0000
+Message-ID: <97093.c759863384@nixpkgs.nixlore.dev>
+In-Reply-To: <97093@nixpkgs.nixlore.dev>
+References: <97093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97064#issuecomment-759373891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97093#issuecomment-759863384
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This build includes u-boot 2021.01 and the patch to support the larger mainline kernels again: https://hydra.nixos.org/build/135056994
-It should boot both on the Pi 3 and Pi 4.
+> Anyone knows why @GrahamcOfBorg requested my review? Maybe some recent history (the mindustry updates in particular, since there's @petabyteboy too) got briefly included while switching branch and force pushing?
+
+Yes, one commit that was pushed to the branch, https://github.com/NixOS/nixpkgs/commits/0fd3afc1b2fb053d6b6f67db659b0a236d60cbf8, also contains a mindustry change, but it's not included in the diff anymore.
