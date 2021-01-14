@@ -1,25 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diskcache: 4.1.0 -> 5.1.0
-Date: Thu, 14 Jan 2021 14:36:15 +0000
-Message-ID: <109362.rc557439696@nixpkgs.nixlore.dev>
-In-Reply-To: <109362.patch.94235b625649@nixpkgs.nixlore.dev>
-References: <109362@nixpkgs.nixlore.dev> <109362.patch.94235b625649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: init at 12
+Date: Thu, 14 Jan 2021 14:36:31 +0000
+Message-ID: <109363.rc557439874@nixpkgs.nixlore.dev>
+In-Reply-To: <109363.patch.dcfe06f55da7@nixpkgs.nixlore.dev>
+References: <109363@nixpkgs.nixlore.dev> <109363.patch.dcfe06f55da7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109362#discussion_r557439696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109363#discussion_r557439874
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
-> @@ -28,8 +28,6 @@ buildPythonPackage rec {
->      mock
->    ];
->  
-> -  disabled = lib.versionAtLeast django.version "2.0";
-> -
->    checkPhase = ''
->      pytest
+> diff --git a/pkgs/desktops/gnome-3/extensions/clock-override/default.nix b/pkgs/desktops/gnome-3/extensions/clock-override/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchurl, gnome3, gettext, glib, unzip }:
+> +stdenv.mkDerivation rec {
 
-Please switch to pytestCheckHook.
+```suggestion
+{ stdenv, fetchurl, gnome3, gettext, glib, unzip }:
+
+stdenv.mkDerivation rec {
+```
