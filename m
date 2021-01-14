@@ -1,15 +1,23 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update upstream git repository for safe-rm
-Date: Thu, 14 Jan 2021 09:15:37 +0000
-Message-ID: <101386.c760063800@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jan 2021 12:33:09 +0000
+Message-ID: <101386.c760167968@nixpkgs.nixlore.dev>
 In-Reply-To: <101386@nixpkgs.nixlore.dev>
 References: <101386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101386#issuecomment-760063800
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101386#issuecomment-760167968
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.09 in 471e36ffb5f1f9c3d4da9ae3136bf076410740c6.
+>> @SuperSandro2000 please avoid changing the base branch to avoid
+>> spamming tens of maintainers. Thank you :)
+>
+> Sometimes it works but 3 out of 4 times it does not. I wish GitHub had
+> a feature where I can just pick that one commit into another branch.
+
+I think if you reset to the merge base of the old and new branches, pick
+your commit onto that, force push, and then change the base branch, it
+won't spam anybody.
