@@ -1,15 +1,15 @@
-From: "akirak" <akirak@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TabFS: Mount your Browser Tabs as a Filesystem
-Date: Thu, 14 Jan 2021 00:37:17 +0000
-Message-ID: <108154.c759847381@nixpkgs.nixlore.dev>
-In-Reply-To: <108154@nixpkgs.nixlore.dev>
-References: <108154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs: 10.23.0 -> 10.23.1, 12.20.0 -> 12.20.1, 14.15.3 -> 14.15.4, 15.5.0 -> 15.5.1
+Date: Thu, 14 Jan 2021 12:16:51 +0000
+Message-ID: <108542.c760160182@nixpkgs.nixlore.dev>
+In-Reply-To: <108542@nixpkgs.nixlore.dev>
+References: <108542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108154#issuecomment-759847381
-X-GitHub-Login: akirak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108542#issuecomment-760160182
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it already runs on Firefox, I think it will be a good idea to add the package only for Firefox for now. What do guys think?
+Sorry for the delay, backported to 20.09 in https://github.com/NixOS/nixpkgs/pull/109336
