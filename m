@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] darwin: check apple headers
-Date: Thu, 14 Jan 2021 14:59:44 +0000
-Message-ID: <109368.rc557457632@nixpkgs.nixlore.dev>
-In-Reply-To: <109368.patch.0681f7f979fe@nixpkgs.nixlore.dev>
-References: <109368@nixpkgs.nixlore.dev> <109368.patch.0681f7f979fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] profanity: 0.9.5 -> 0.10.0
+Date: Thu, 14 Jan 2021 15:07:04 +0000
+Message-ID: <109369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368#discussion_r557457632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109369
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-> @@ -1,7 +1,7 @@
->  { lib, stdenv, appleDerivation, cpio, xnu, Libc, Libm, libdispatch, cctools, Libinfo
->  , dyld, Csu, architecture, libclosure, CarbonHeaders, ncurses, CommonCrypto
->  , copyfile, removefile, libresolv, Libnotify, libplatform, libpthread
-> -, mDNSResponder, launchd, libutil, hfs, darling, darwin-stubs }:
-> +, mDNSResponder, launchd, libutil, hfs, darling, darwin-stubs, ... }:
+###### Motivation for this change
 
-```suggestion
-, mDNSResponder, launchd, libutil, hfs, darling, darwin-stubs }:
-```
+###### Things done
 
-Or what did you mean to add here?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109369
+base-commit: 21a47c4ef3c422b488ed2117c3f03e5c88f65449
