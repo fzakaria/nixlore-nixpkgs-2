@@ -1,19 +1,23 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: kubernetes: 1.19.5 -> 1.20.1
-Date: Thu, 14 Jan 2021 08:32:06 +0000
-Message-ID: <109275.c760018848@nixpkgs.nixlore.dev>
-In-Reply-To: <109275@nixpkgs.nixlore.dev>
-References: <109275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Shrink the ZFS closure by making mail support optional
+Date: Thu, 14 Jan 2021 08:32:50 +0000
+Message-ID: <109345.rc557195571@nixpkgs.nixlore.dev>
+In-Reply-To: <109345.patch.a206194b4ec0@nixpkgs.nixlore.dev>
+References: <109345@nixpkgs.nixlore.dev> <109345.patch.a206194b4ec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109275#issuecomment-760018848
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109345#discussion_r557195571
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rbac` tests are passing now. digging into `dns`. Currently I see this error: 
-```
-machine1: waiting for success: kubectl get pods -n kube-system | grep 'coredns.*1/1'
-machine1 # No resources found in kube-system namespace.
-```
+> diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
+> @@ -26,7 +27,7 @@ in stdenv.mkDerivation rec {
+>    postPatch = "cp -v ${driverdb} drivedb.h";
+>  
+>    configureFlags = [
+> -    "--with-scriptpath=${stdenv.lib.makeBinPath [ mailutils inetutils ]}"
+> +    "--with-scriptpath=${lib.makeBinPath ([ inetutils ] ++ lib.optional enableMail mailutils)}"
+
+Does it even need `inetutils` when not enabling mail support?  I can't think of another reason why smartmontools should talk to the network.
