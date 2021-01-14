@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Thu, 14 Jan 2021 18:08:16 +0000
-Message-ID: <109387.patch.c5bcd25773fb@nixpkgs.nixlore.dev>
-In-Reply-To: <109387@nixpkgs.nixlore.dev>
-References: <109387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: replace mplayer with mpv
+Date: Thu, 14 Jan 2021 18:09:16 +0000
+Message-ID: <109382.c760368476@nixpkgs.nixlore.dev>
+In-Reply-To: <109382@nixpkgs.nixlore.dev>
+References: <109382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109387/commits/c5bcd25773fbf36f4aa83f0aa8304035bf4a0026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109382#issuecomment-760368476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 1c5ec6235f83..9c08a0b2a2d6 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -915,7 +915,7 @@
-     "wake_on_lan" = ps: with ps; [ wakeonlan ];
-     "waqi" = ps: with ps; [ ]; # missing inputs: waqiasync
-     "water_heater" = ps: with ps; [ ];
--    "waterfurnace" = ps: with ps; [ ]; # missing inputs: waterfurnace
-+    "waterfurnace" = ps: with ps; [ waterfurnace ];
-     "watson_iot" = ps: with ps; [ ]; # missing inputs: ibmiotf
-     "watson_tts" = ps: with ps; [ ]; # missing inputs: ibm-watson
-     "waze_travel_time" = ps: with ps; [ WazeRouteCalculator ];
+Result of `nixpkgs-review pr 109382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- anki
+- ankisyncd
+- mnemosyne
