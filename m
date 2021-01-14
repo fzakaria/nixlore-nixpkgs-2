@@ -1,27 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: 6.6.0 -> 6.8.0
-Date: Thu, 14 Jan 2021 11:10:48 +0000
-Message-ID: <109332.rc557318133@nixpkgs.nixlore.dev>
-In-Reply-To: <109332.rc557088194@nixpkgs.nixlore.dev>
-References: <109332@nixpkgs.nixlore.dev> <109332.rc557088194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 20.3.2 -> 20.3.3
+Date: Thu, 14 Jan 2021 11:12:22 +0000
+Message-ID: <109310.merged.1610622742@nixpkgs.nixlore.dev>
+In-Reply-To: <109310@nixpkgs.nixlore.dev>
+References: <109310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109332#discussion_r557318133
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109310
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-> @@ -17,37 +18,40 @@ let
-> [...]
-> +    ./0001-meson-add-sysconfdir_install.patch
-> +  ];
-> +
->    nativeBuildInputs = [
-> -    makeWrapper pkgconfig docutils
-> -  ] ++ optionals (!buildFromTarball) [
-> -    autoreconfHook
-> +    ninja meson cmake makeWrapper pkgconfig docutils
-
-Updated, thanks!
+Merged into staging as 79851ec5934647ce34812943c77cd2a348b5a3ce.
