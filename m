@@ -1,43 +1,39 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] wireshark: 3.4.0 -> 3.4.2
-Date: Thu, 14 Jan 2021 06:42:04 +0000
-Message-ID: <109340.patch.bf05444d01ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] monero: 0.17.1.1 -> 0.17.1.3
+Date: Thu, 14 Jan 2021 06:42:05 +0000
+Message-ID: <109340.patch.29ac5e61e874@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/bf05444d01eae9ac965d90bcbead661f29a28c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/29ac5e61e874391505568e79cb4ecfad90434b1d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.wireshark.org/docs/relnotes/wireshark-3.4.1.html
-https://www.wireshark.org/docs/relnotes/wireshark-3.4.2.html
-(cherry picked from commit 58c52f0b459659f48a3a126d21bd47df6643a112)
+(cherry picked from commit 51c2129eb8e145dca78a14088941cbc254e27e30)
 ---
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ pkgs/applications/blockchains/monero/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index c1464151eca1..66292e20c525 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
- with stdenv.lib;
+diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+index 29acbd0f37b3..1010da81da34 100644
+--- a/pkgs/applications/blockchains/monero/default.nix
++++ b/pkgs/applications/blockchains/monero/default.nix
+@@ -17,13 +17,13 @@ assert trezorSupport -> all (x: x!=null) [ libusb1 protobuf python3 ];
  
- let
--  version = "3.4.0";
-+  version = "3.4.2";
-   variant = if withQt then "qt" else "cli";
-   pcap = libpcap.override { withBluez = stdenv.isLinux; };
+ stdenv.mkDerivation rec {
+   pname = "monero";
+-  version = "0.17.1.1";
++  version = "0.17.1.3";
  
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
--    sha256 = "1bm8jj2rviis9j9l6nixvhxcfx362y9iphkxssgmiz2kj6yypr37";
-+    sha256 = "1i548w6zv6ni5n22rs90a12aakyq811493dxmadlcsj2krr6i66y";
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    sha256 = "18x27dm24k04vx0yz57zi02rk0wrmbn4wr8alqf48dq6z9wr0fhp";
++    sha256 = "1ddkdfd8i5q509qziwcx1f6nm8axs4a1ppzv2y5lgsqpq375if6j";
+     fetchSubmodules = true;
    };
  
-   cmakeFlags = [
