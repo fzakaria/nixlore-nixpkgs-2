@@ -1,43 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] prometheus: gross hack to fix linker flags for versioning info
-Date: Thu, 14 Jan 2021 06:42:23 +0000
-Message-ID: <109340.patch.47dbb876e116@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] Revert Merge #107275: nixos: fix "nixos-rebuild ...
+Date: Thu, 14 Jan 2021 06:42:24 +0000
+Message-ID: <109340.patch.ca119749d86f@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/47dbb876e116471fae31106704c2b1cc203bf79f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/ca119749d86f484066fae7680af8a44ea1f11ca8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the handling of `buildFlagsArray` in `buildGo*` is blatantly
-broken since it doesn't quote flags specified as list elements properly.
+... build-vm-with-bootloader" for EFI systems
 
-Because of that, the `-ldflags` are not interpreted properly and
-`prometheus --version` doesn't output anything useful. By specifying
-flags in both `buildFlags` and `buildFlagsArray` the issue gets fixed
-since both variables are passed to `go install`.
-
-(cherry picked from commit b33b086506ee4c5abf5f3b9ce9f9b86d6ba388c2)
+(cherry picked from commit 57a787c9fa91 or reverted from 9a5a4c70531)
+It breaks nixosTests.installer.simpleUefiSystemdBoot
+and blocks nixos-20.09 channel.
 ---
- pkgs/servers/monitoring/prometheus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 4 ----
+ nixos/tests/systemd-boot.nix             | 1 +
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index b0de5b271d44..2852fb2afc29 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -44,10 +44,10 @@ in buildGoPackage rec {
-     ln -s ${webui} web/ui/static/react
-   '';
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index d99494015d03..42e43f5ee023 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -596,10 +596,6 @@ in
  
-+  buildFlags = "-tags=builtinassets";
-   buildFlagsArray = let
-     t = "${goPackagePath}/vendor/github.com/prometheus/common/version";
-   in [
--    "-tags=builtinassets"
-     ''
-       -ldflags=
-          -X ${t}.Version=${version}
+     virtualisation.bootDevice = mkDefault (driveDeviceName 1);
+ 
+-    virtualisation.useEFIBoot = mkDefault
+-      (config.boot.loader.systemd-boot.enable ||
+-       config.boot.loader.efi.canTouchEfiVariables);
+-
+     virtualisation.pathsInNixDB = [ config.system.build.toplevel ];
+ 
+     # FIXME: Consolidate this one day.
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index a37c87bccc28..7a663dd9b428 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -9,6 +9,7 @@ with pkgs.lib;
+ let
+   common = {
+     virtualisation.useBootLoader = true;
++    virtualisation.useEFIBoot = true;
+     boot.loader.systemd-boot.enable = true;
+     boot.loader.efi.canTouchEfiVariables = true;
+     environment.systemPackages = [ pkgs.efibootmgr ];
