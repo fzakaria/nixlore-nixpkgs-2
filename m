@@ -1,37 +1,63 @@
 From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] darwin.libutil: add appleHeaders
-Date: Thu, 14 Jan 2021 14:57:48 +0000
-Message-ID: <109368.patch.e6b3f18ee53e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] darwin.libpthread: add appleHeaders
+Date: Thu, 14 Jan 2021 14:57:49 +0000
+Message-ID: <109368.patch.e70c1494586f@nixpkgs.nixlore.dev>
 In-Reply-To: <109368@nixpkgs.nixlore.dev>
 References: <109368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368/commits/e6b3f18ee53e4b9d50555d3dd4e8795a077bbb42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368/commits/e70c1494586f1ceca730f40b8e98635ae198340a
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/apple-source-releases/libutil/default.nix      | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../libpthread/default.nix                    | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libutil/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libutil/default.nix
-index 2b196e46ef45..ea9ca75e7e54 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libutil/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libutil/default.nix
-@@ -27,6 +27,14 @@ appleDerivation {
-     install_name_tool -id $out/lib/libutil.dylib $out/lib/libutil.dylib
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libpthread/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libpthread/default.nix
+index d9a9beaccfc8..20eccd820597 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libpthread/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libpthread/default.nix
+@@ -15,6 +15,40 @@ appleDerivation {
+     cp -r sys/_pthread/*.h $out/include/sys/_types/
    '';
  
-+  # FIXME: headers are different against headersOnly. And all the headers are NOT in macos, do we really want them?
-+  # appleHeaders = ''
-+  #   libutil.h
-+  #   mntopts.h
-+  #   tzlink.h
-+  #   wipefs.h
-+  # '';
++  appleHeaders = ''
++    pthread/introspection.h
++    pthread/pthread.h
++    pthread/pthread_impl.h
++    pthread/pthread_spis.h
++    pthread/qos.h
++    pthread/sched.h
++    pthread/spawn.h
++    sys/_pthread/_pthread_attr_t.h
++    sys/_pthread/_pthread_cond_t.h
++    sys/_pthread/_pthread_condattr_t.h
++    sys/_pthread/_pthread_key_t.h
++    sys/_pthread/_pthread_mutex_t.h
++    sys/_pthread/_pthread_mutexattr_t.h
++    sys/_pthread/_pthread_once_t.h
++    sys/_pthread/_pthread_rwlock_t.h
++    sys/_pthread/_pthread_rwlockattr_t.h
++    sys/_pthread/_pthread_t.h
++    sys/_pthread/_pthread_types.h
++    sys/_types/_pthread_attr_t.h
++    sys/_types/_pthread_cond_t.h
++    sys/_types/_pthread_condattr_t.h
++    sys/_types/_pthread_key_t.h
++    sys/_types/_pthread_mutex_t.h
++    sys/_types/_pthread_mutexattr_t.h
++    sys/_types/_pthread_once_t.h
++    sys/_types/_pthread_rwlock_t.h
++    sys/_types/_pthread_rwlockattr_t.h
++    sys/_types/_pthread_t.h
++    sys/_types/_pthread_types.h
++    sys/qos.h
++    sys/qos_private.h
++  '';
 +
-   meta = with lib; {
-     maintainers = with maintainers; [ copumpkin ];
-     platforms   = platforms.darwin;
+   meta = {
+     platforms = lib.platforms.darwin;
+   };
