@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 7.3.6 -> 7.3.7
-Date: Thu, 14 Jan 2021 16:49:25 +0000
-Message-ID: <109377.c760320792@nixpkgs.nixlore.dev>
-In-Reply-To: <109377@nixpkgs.nixlore.dev>
-References: <109377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uthenticode: init at 1.0.4
+Date: Thu, 14 Jan 2021 16:50:46 +0000
+Message-ID: <109378.rc557541917@nixpkgs.nixlore.dev>
+In-Reply-To: <109378.patch.6429b459a15f@nixpkgs.nixlore.dev>
+References: <109378@nixpkgs.nixlore.dev> <109378.patch.6429b459a15f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109377#issuecomment-760320792
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109378#discussion_r557541917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Most updates don't get backported because backporting is additional work, and most active contributors just live on unstable.
+> diff --git a/pkgs/development/libraries/uthenticode/default.nix b/pkgs/development/libraries/uthenticode/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "16j91cki63zk4d7wzwvq8al98l8hmvcdil3vfp44ink4q4bfswkx";
+> +  };
+> +
+> +  patches = [
+> +    # adds USE_SYSTEM_GTEST cmake flag, the patch won't be necessary in next versions
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/trailofbits/uthenticode/pull/40.patch";
 
-I strongly disagree: I don't see a particular reason why people would have to choose between a stable NixOS and receiving fixes for the software they use.
+Please fetch the commit.
