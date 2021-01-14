@@ -1,37 +1,43 @@
-From: "joulaud" <joulaud@users.noreply.github.com>
+From: "Francois Joulaud" <francois.joulaud@radiofrance.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argo: 2.11.8 -> 2.12.4
-Date: Thu, 14 Jan 2021 14:29:34 +0000
-Message-ID: <109365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argo: 2.11.8 -> 2.12.4
+Date: Thu, 14 Jan 2021 14:29:35 +0000
+Message-ID: <109365.patch.183c8aa82180@nixpkgs.nixlore.dev>
+In-Reply-To: <109365@nixpkgs.nixlore.dev>
+References: <109365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109365/commits/183c8aa82180e0b03c98d423f6aacbea830a5740
 X-GitHub-Login: joulaud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 cf. https://github.com/argoproj/argo/releases/tag/v2.12.4
-
-###### Motivation for this change
-
-Need to have latest version of argo CLI.
-
-###### Things done
-
-updated
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip -b master"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109365
-base-commit: 01372e6624e52746c2403f762b44514d936eb46f
+ pkgs/applications/networking/cluster/argo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index 4009bf96cd4f..e4b9e8c2f1b6 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -19,16 +19,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "argo";
+-  version = "2.11.8";
++  version = "2.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo";
+     rev = "v${version}";
+-    sha256 = "19nkkj69506759qjfrz6d7j57z8rqjslgfrdrkx01ri68cil4mfh";
++    sha256 = "04r3y71l9849wlhpzzcg2wcqnqdp5nnnhy4s205rp9xswa3mw0k3";
+   };
+ 
+-  vendorSha256 = "1ca0ssvbi4vrsn9ljc783hnh9bmf5p8nr1lz5wm8g3gbrrrf1ray";
++  vendorSha256 = "0m24wi91638zyrp7mpri4862dbx1p0glscjd0hdy0xb56vcr3i09";
+ 
+   doCheck = false;
+ 
