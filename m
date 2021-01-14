@@ -1,31 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.colorlog: switch to pytestCheckHook
-Date: Thu, 14 Jan 2021 15:23:07 +0000
-Message-ID: <109371.patch.0eb68911678b@nixpkgs.nixlore.dev>
-In-Reply-To: <109371@nixpkgs.nixlore.dev>
-References: <109371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 2.11.8 -> 2.12.4
+Date: Thu, 14 Jan 2021 15:24:08 +0000
+Message-ID: <109365.c760266672@nixpkgs.nixlore.dev>
+In-Reply-To: <109365@nixpkgs.nixlore.dev>
+References: <109365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109371/commits/0eb68911678b63ae36c8ef7959c02e7fe5b1b0bc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109365#issuecomment-760266672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colorlog/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
-index d914240eca29..0740ee33b5f1 100644
---- a/pkgs/development/python-modules/colorlog/default.nix
-+++ b/pkgs/development/python-modules/colorlog/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck =  [ "colorlog" ];
-+  pythonImportsCheck = [ "colorlog" ];
- 
-   meta = with lib; {
-     description = "Log formatting with colors";
+Result of `nixpkgs-review pr 109365` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- argo
