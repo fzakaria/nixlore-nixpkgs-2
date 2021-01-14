@@ -1,50 +1,44 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] prometheus: 2.22.1 -> 2.22.2
-Date: Thu, 14 Jan 2021 06:42:20 +0000
-Message-ID: <109340.patch.0e0e3ec04dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] nixos/tests/prometheus: increase `memorySize`
+Date: Thu, 14 Jan 2021 06:42:21 +0000
+Message-ID: <109340.patch.de5b2570a9f1@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0e0e3ec04dc99713c2fc15b14ea69e7712a88547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/de5b2570a9f1c6cc5960585a37652fb8476f193c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/prometheus/prometheus/releases/tag/v2.22.2
-(cherry picked from commit 20f3e3a02be1c76dfcf7b74527c669a8e56ecfea)
----
- pkgs/servers/monitoring/prometheus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Apparently, our NixOS tests need more RAM now. This was needed for e.g.
+the `gitea`-test as well[1].
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 445872bbe5fb..6ab1c80ecedf 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -1,13 +1,13 @@
--{ lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage, nixosTests }:
-+{ stdenv, lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage, nixosTests }:
+[1] affb72eccd5284defab1b557be65f45f8a02c86d
+
+(cherry picked from commit 39ebc637a12cee6447191431d4d4393aef9e552d)
+---
+ nixos/tests/prometheus.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
+index af2aa66a5526..70d961c34f78 100644
+--- a/nixos/tests/prometheus.nix
++++ b/nixos/tests/prometheus.nix
+@@ -37,6 +37,7 @@ in import ./make-test-python.nix {
+   nodes = {
+     prometheus = { pkgs, ... }: {
+       virtualisation.diskSize = 2 * 1024;
++      virtualisation.memorySize = 2048;
+       environment.systemPackages = [ pkgs.jq ];
+       networking.firewall.allowedTCPPorts = [ grpcPort ];
+       services.prometheus = {
+@@ -133,6 +134,7 @@ in import ./make-test-python.nix {
  
- let
--  version = "2.22.1";
-+  version = "2.22.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "prometheus";
-     repo = "prometheus";
--    sha256 = "0wilx675b0a8ww7bj36hzcaip0zqzndkzan04rjsjigz5bw6kba0";
-+    sha256 = "04pf3shdfd25wf8snkan5hzv1gjzazjw06i11xaamnc8gfahnzdv";
-   };
- 
-   webui = mkYarnPackage {
-@@ -59,7 +59,7 @@ in buildGoPackage rec {
-     cp -a $src/console_libraries $src/consoles $out/etc/prometheus
-   '';
- 
--  doCheck = true;
-+  doCheck = !stdenv.isDarwin; # https://hydra.nixos.org/build/130673870/nixlog/1
- 
-   passthru.tests = { inherit (nixosTests) prometheus; };
- 
+     store = { pkgs, ... }: {
+       virtualisation.diskSize = 2 * 1024;
++      virtualisation.memorySize = 2048;
+       environment.systemPackages = with pkgs; [ jq thanos ];
+       services.thanos.store = {
+         enable = true;
