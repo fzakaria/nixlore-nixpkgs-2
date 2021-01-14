@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxwidgets-kicad-macos init at 3.0.4
-Date: Wed, 06 Jan 2021 23:39:53 +0000
-Message-ID: <98538.c755780768@nixpkgs.nixlore.dev>
-In-Reply-To: <98538@nixpkgs.nixlore.dev>
-References: <98538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: init at 0.14.0
+Date: Thu, 14 Jan 2021 11:35:09 +0000
+Message-ID: <98479.rc557331161@nixpkgs.nixlore.dev>
+In-Reply-To: <98479.rc531476315@nixpkgs.nixlore.dev>
+References: <98479@nixpkgs.nixlore.dev> <98479.rc531476315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98538#issuecomment-755780768
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98479#discussion_r557331161
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we need to reformat this as this is largely a copy-pasta of default.nix. I suppose, it would be better to define this via `wxGTK30-gtk3.overrideAttrs`.
+> diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
+> @@ -0,0 +1,45 @@
+> +{ stdenv
+> +, lib
+
+Gonna revert that change, see #108938, #108978
