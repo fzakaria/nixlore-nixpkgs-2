@@ -1,33 +1,25 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] CODEOWNERS: add ehmry to Dhall packages
-Date: Thu, 14 Jan 2021 05:02:03 +0000
-Message-ID: <109338.patch.5ae318c04c16@nixpkgs.nixlore.dev>
-In-Reply-To: <109338@nixpkgs.nixlore.dev>
-References: <109338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt: fix themes and translations
+Date: Thu, 14 Jan 2021 05:38:07 +0000
+Message-ID: <109324.rc557054655@nixpkgs.nixlore.dev>
+In-Reply-To: <109324.patch.b6779d541a87@nixpkgs.nixlore.dev>
+References: <109324@nixpkgs.nixlore.dev> <109324.patch.b6779d541a87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109338/commits/5ae318c04c160a48ea4c092b357d9b6c5bae454f
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109324#discussion_r557054655
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/lxqt/liblxqt/default.nix b/pkgs/desktops/lxqt/liblxqt/default.nix
+> @@ -41,6 +41,11 @@ mkDerivation rec {
+>  
+>    postPatch = ''
+>      sed -i "s|\''${POLKITQT-1_POLICY_FILES_INSTALL_DIR}|''${out}/share/polkit-1/actions|" CMakeLists.txt
+> +    # convert name of wrapped binary, e.g. .lxqt-whatever-wrapped to the original name, e.g. lxqt-whatever so binaries can find their resources
+> +    substituteInPlace lxqtapplication.cpp \
+> +        --replace 'QFileInfo(applicationFilePath()).fileName()' 'QFileInfo(applicationFilePath()).fileName().mid(1).chopped(8)'
+> +    substituteInPlace lxqttranslator.cpp \
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 093239566ce3..8491532ee387 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -158,8 +158,8 @@
- /nixos/modules/services/networking/ntp @thoughtpolice
- 
- # Dhall
--/pkgs/development/dhall-modules      @Gabriel439 @Profpatsch
--/pkgs/development/interpreters/dhall @Gabriel439 @Profpatsch
-+/pkgs/development/dhall-modules      @Gabriel439 @Profpatsch @ehmry
-+/pkgs/development/interpreters/dhall @Gabriel439 @Profpatsch @ehmry
- 
- # Idris
- /pkgs/development/idris-modules @Infinisil
+Since we have automatic updates it would be better to make this a patch to make it fail more obviously if it no longer matches.
