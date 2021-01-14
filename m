@@ -1,43 +1,51 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] freecad: patch for Qt 5.15
-Date: Thu, 14 Jan 2021 06:42:30 +0000
-Message-ID: <109340.patch.9345483b30ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] kitty: fix CVE-2020-35605
+Date: Thu, 14 Jan 2021 06:42:31 +0000
+Message-ID: <109340.patch.0baa56f3acca@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/9345483b30ffbe38b1326b6a05d0276f5e3ddcf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0baa56f3accabc2f25e55c9932aec84dee67d4f2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/freecad/stable.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+The Graphics Protocol feature in graphics.c in kitty before 0.19.3 allows
+remote attackers to execute arbitrary code because a filename containing
+special characters can be included in an error message.
 
-diff --git a/pkgs/applications/graphics/freecad/stable.nix b/pkgs/applications/graphics/freecad/stable.nix
-index 657caeca8b3d..ef1a58b41dfe 100644
---- a/pkgs/applications/graphics/freecad/stable.nix
-+++ b/pkgs/applications/graphics/freecad/stable.nix
-@@ -34,13 +34,18 @@ in mkDerivation rec {
-     matplotlib pycollada shiboken2 pyside2 pyside2-tools pivy python boost
-   ]);
+https://github.com/kovidgoyal/kitty/issues/3128
+
+Fixes: CVE-2020-35605
+---
+ pkgs/applications/misc/kitty/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index 65d7df72489f..2355970da0fc 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -2,7 +2,7 @@
+   harfbuzz, fontconfig, pkgconfig, ncurses, imagemagick, xsel,
+   libstartup_notification, libGL, libX11, libXrandr, libXinerama, libXcursor,
+   libxkbcommon, libXi, libXext, wayland-protocols, wayland,
+-  installShellFiles,
++  installShellFiles, fetchpatch,
+   dbus,
+   Cocoa,
+   CoreGraphics,
+@@ -63,6 +63,12 @@ buildPythonApplication rec {
  
--  # Fix missing app icon on Wayland. Has been upstreamed and should be safe to
--  # remove in versions >= 0.19
    patches = [
-+    # Fix missing app icon on Wayland. Has been upstreamed and should be safe to
-+    # remove in versions >= 0.19
-     (fetchpatch {
-       url = "https://github.com/FreeCAD/FreeCAD/commit/c4d2a358ca125d51d059dfd72dcbfba326196dfc.patch";
-       sha256 = "0yqc9zrxgi2c2xcidm8wh7a9yznkphqvjqm9742qm5fl20p8gl4h";
-     })
-+    # Fix build with Qt >= 5.15
+     ./fix-paths.patch
 +    (fetchpatch {
-+      url = "https://github.com/FreeCAD/FreeCAD/commit/b2882c699b1444efadd9faee36855a965ac6a215.patch";
-+      sha256 = "sha256:1fs43a5aaqziaa1iicppfjd68kklmk9qrcncxs8hx2dl429z2lzv";
++      name = "CVE-2020-35605.patch";
++      url = "https://github.com/kovidgoyal/kitty/commit/82c137878c2b99100a3cdc1c0f0efea069313901.patch";
++      sha256 = "1rm9cjv7nj9rf9xpzkk5f3v3b4b4zg4y6sp1vbq2fdwgbn50bvwy";
++      excludes = [ "docs/changelog.rst" ];
 +    })
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [
+     ./no-lto.patch
    ];
- 
-   cmakeFlags = [
