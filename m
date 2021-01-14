@@ -1,33 +1,46 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "Ales Huzik" <ahuzik@atlassian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] draw-on-your-screen: v6 -> v10
-Date: Thu, 14 Jan 2021 09:29:44 +0000
-Message-ID: <109349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.draw-on-your-screen: v6 -> v10
+Date: Thu, 14 Jan 2021 09:29:45 +0000
+Message-ID: <109349.patch.4ac438abb992@nixpkgs.nixlore.dev>
+In-Reply-To: <109349@nixpkgs.nixlore.dev>
+References: <109349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109349/commits/4ac438abb9920ea542a9e6af804b11f1f997ca86
 X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-v6 is broken on current Gnome 3, v10 works well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109349
-base-commit: 721a4ecfa690e29af2b8b6bc3b244488d6b3dac5
+ .../gnome-3/extensions/draw-on-your-screen/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/draw-on-your-screen/default.nix b/pkgs/desktops/gnome-3/extensions/draw-on-your-screen/default.nix
+index 5e6f7b89e1d9..d0b67b78153e 100644
+--- a/pkgs/desktops/gnome-3/extensions/draw-on-your-screen/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/draw-on-your-screen/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-draw-on-your-screen";
+-  version = "6";
++  version = "10";
+ 
+   src = fetchgit {
+     url = "https://framagit.org/abakkk/DrawOnYourScreen/";
+     rev = "v${version}";
+-    sha256 = "05i20ii8lv6mg56rz8lng80dx35l6g45j8wr7jgbp591hg0spj1w";
++    sha256 = "07adzg3mf6k0pmd9lc358w0w3l4pr3p6374day1qhmci2p4zxq6p";
+   };
+ 
+   uuid = "drawOnYourScreen@abakkk.framagit.org";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "A drawing extension for GNOME Shell";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ericdallo ];
++    maintainers = with maintainers; [ ericdallo ahuzik ];
+     platforms = gnome3.gnome-shell.meta.platforms;
+     homepage = "https://framagit.org/abakkk/DrawOnYourScreen";
+   };
