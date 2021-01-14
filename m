@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opensmt: 20101017 -> 2.0.1
-Date: Thu, 14 Jan 2021 15:51:36 +0000
-Message-ID: <102421.merged.1610639496@nixpkgs.nixlore.dev>
-In-Reply-To: <102421@nixpkgs.nixlore.dev>
-References: <102421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
+Date: Thu, 14 Jan 2021 20:18:22 +0000
+Message-ID: <102225.c760451901@nixpkgs.nixlore.dev>
+In-Reply-To: <102225@nixpkgs.nixlore.dev>
+References: <102225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102421
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#issuecomment-760451901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 805108e6cfb54423d8c9025e5cad9728a935140e.
+@luc65r please fix the merge conflict.
