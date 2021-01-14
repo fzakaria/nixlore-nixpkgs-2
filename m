@@ -1,25 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Shrink the ZFS closure by making mail support optional
-Date: Thu, 14 Jan 2021 09:23:17 +0000
-Message-ID: <109345.rc557250928@nixpkgs.nixlore.dev>
-In-Reply-To: <109345.patch.a206194b4ec0@nixpkgs.nixlore.dev>
-References: <109345@nixpkgs.nixlore.dev> <109345.patch.a206194b4ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyopenssl: skip test that fails on 32-bit architectures
+Date: Thu, 14 Jan 2021 09:24:28 +0000
+Message-ID: <109348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109345#discussion_r557250928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109348
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
-> @@ -1,5 +1,6 @@
->  { lib, stdenv, fetchurl, autoreconfHook
-> -, mailutils, inetutils
-> +, mailutils, enableMail ? true
-> +, inetutils
->  , IOKit ? null , ApplicationServices ? null }:
+###### Motivation for this change
 
-```suggestion
-, IOKit, ApplicationServices }:
-```
+Followup of #106810 to fix the build on other 32-bit architectures, like `armv7l`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109348
+base-commit: 721a4ecfa690e29af2b8b6bc3b244488d6b3dac5
