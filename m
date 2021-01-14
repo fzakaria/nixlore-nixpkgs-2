@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp-abel: init at 1.0.0
-Date: Thu, 14 Jan 2021 18:52:55 +0000
-Message-ID: <109330.c760399274@nixpkgs.nixlore.dev>
-In-Reply-To: <109330@nixpkgs.nixlore.dev>
-References: <109330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.0.22 -> 2.0.23
+Date: Thu, 14 Jan 2021 18:53:38 +0000
+Message-ID: <109367.c760399695@nixpkgs.nixlore.dev>
+In-Reply-To: <109367@nixpkgs.nixlore.dev>
+References: <109367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109330#issuecomment-760399274
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109367#issuecomment-760399695
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_10.mathcomp-abel coqPackages.mathcomp-abel coqPackages_8_12.mathcomp-abel coqPackages_8_13.mathcomp-abel
+Yes, this should not have been merged. I apologize
