@@ -1,20 +1,33 @@
-From: "Alexey-T" <Alexey-T@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CudaText pkg: disable 'gtk3'
-Date: Thu, 14 Jan 2021 13:35:13 +0000
-Message-ID: <109361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.diskcache: 4.1.0 -> 5.1.0
+Date: Thu, 14 Jan 2021 14:01:27 +0000
+Message-ID: <109362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109361
-X-GitHub-Login: Alexey-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109362
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-CudaText pkg has support for gtk2, gtk3, qt5.
-Lazarus GTK3 is NOT ready! Any big app will be broken with gtk3 (crashes, paint bugs). 
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/cudatext/default.nix#L27
+update + unbreak on python3.8+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109361
+GitHub: https://github.com/NixOS/nixpkgs/pull/109362
+base-commit: 7f5f4ac31fe2d30edcbc3d0968410a81e836d374
