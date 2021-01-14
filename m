@@ -1,59 +1,43 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] Revert "nixos/wireless: fix failure with no interfaces"
-Date: Thu, 14 Jan 2021 06:42:01 +0000
-Message-ID: <109340.patch.9d6d90666e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] wireshark: 3.2.7 -> 3.4.0
+Date: Thu, 14 Jan 2021 06:42:02 +0000
+Message-ID: <109340.patch.3160ac620e29@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/9d6d90666e71cf47092684114cf31723144d6f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/3160ac620e2989599b8042032894dc8542759c3a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 645b8a3749d683181736c7ced2a77a5bcd01942a.
-
-Attempting to start any service from udev when systemd-udev-settle is
-used at all hangs the boot for 2min. See issue #107341.
+https://www.wireshark.org/docs/relnotes/wireshark-3.2.8.html
+https://www.wireshark.org/docs/relnotes/wireshark-3.4.0.html
+(cherry picked from commit 286a2017865ab4bf3241cfffa7fed2e3af0ce160)
 ---
- nixos/modules/services/networking/wpa_supplicant.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 3cfcb535ef5b..395139879036 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -233,10 +233,9 @@ in {
-       path = [ pkgs.wpa_supplicant ];
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index e9f676eae558..d906b4459009 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
+ with stdenv.lib;
  
-       script = ''
--        if [ -f /etc/wpa_supplicant.conf -a "/etc/wpa_supplicant.conf" != "${configFile}" ]; then
--          echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
-+        if [ -f /etc/wpa_supplicant.conf -a "/etc/wpa_supplicant.conf" != "${configFile}" ]
-+        then echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
-         fi
--
-         iface_args="-s -u -D${cfg.driver} -c ${configFile}"
-         ${if ifaces == [] then ''
-           for i in $(cd /sys/class/net && echo *); do
-@@ -249,10 +248,6 @@ in {
-               fi
-             fi
-           done
--          if [ -z "$args" ]; then
--            echo >&2 "<3>No wireless interfaces detected (yet)."
--            exit 1
--          fi
-         '' else ''
-           args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
-         ''}
-@@ -266,7 +261,7 @@ in {
+ let
+-  version = "3.2.7";
++  version = "3.4.0";
+   variant = if withQt then "qt" else "cli";
+   pcap = libpcap.override { withBluez = stdenv.isLinux; };
  
-     # Restart wpa_supplicant when a wlan device appears or disappears.
-     services.udev.extraRules = ''
--      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/run/current-system/systemd/bin/systemctl restart wpa_supplicant.service"
-+      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/run/current-system/systemd/bin/systemctl try-restart wpa_supplicant.service"
-     '';
+@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "1nkhglzxj05hwhgzrgan4glv0z67rmasf9djx1dmqicwdnw2z0xy";
++    sha256 = "1bm8jj2rviis9j9l6nixvhxcfx362y9iphkxssgmiz2kj6yypr37";
    };
  
+   cmakeFlags = [
