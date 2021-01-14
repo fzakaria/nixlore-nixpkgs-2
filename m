@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reuse: 0.11.1 -> 0.12.1
-Date: Thu, 14 Jan 2021 15:13:09 +0000
-Message-ID: <109358.c760259625@nixpkgs.nixlore.dev>
-In-Reply-To: <109358@nixpkgs.nixlore.dev>
-References: <109358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slimserver: add perlPackages.NetHTTPSNB as a dependency
+Date: Thu, 14 Jan 2021 15:13:39 +0000
+Message-ID: <109299.merged.1610637219@nixpkgs.nixlore.dev>
+In-Reply-To: <109299@nixpkgs.nixlore.dev>
+References: <109299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109358#issuecomment-760259625
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109299
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109358` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- reuse
+Merged into master as 47639c945ea305be65abce5649f61529e5b6f011.
