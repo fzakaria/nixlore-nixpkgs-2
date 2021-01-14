@@ -1,52 +1,37 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] kompare: fix build with patch
-Date: Thu, 14 Jan 2021 06:42:41 +0000
-Message-ID: <109340.patch.b926fa4dddb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Revert "freecad: patch for Qt 5.15"
+Date: Thu, 14 Jan 2021 06:42:42 +0000
+Message-ID: <109340.patch.64ebb54d7e99@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/b926fa4dddb906eebecebc83f8a65c7a2ec69154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/64ebb54d7e99c5e3dca7ae1a320fab96f6fa7bd5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsolete methods were still in use when 20.08 was released.
-This patch ports away from them.
-
-(cherry picked from commit cd8b36411a930e3824f7b7746f317b42d364ad3a)
+This reverts commit 86523524867df69255e30f8898b8daaa33985f7a.
 ---
- pkgs/applications/kde/kompare.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/freecad/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/applications/kde/kompare.nix b/pkgs/applications/kde/kompare.nix
-index bbaad3a02f83..3a264e402574 100644
---- a/pkgs/applications/kde/kompare.nix
-+++ b/pkgs/applications/kde/kompare.nix
-@@ -1,7 +1,8 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
--  kiconthemes, kparts, ktexteditor, kwidgetsaddons, libkomparediff2
-+  kiconthemes, kparts, ktexteditor, kwidgetsaddons, libkomparediff2,
-+  fetchpatch
- }:
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index eda555aad5cf..563b3a5486fa 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -18,13 +18,6 @@ in mkDerivation rec {
+     sha256 = "1vffvzv3gkndfj2k8ik0afyk9rgngnr4aai5py66qd63qd7kmxch";
+   };
  
- mkDerivation {
-@@ -11,5 +12,15 @@ mkDerivation {
-   buildInputs = [
-     kiconthemes kparts ktexteditor kwidgetsaddons libkomparediff2
-   ];
-+
-+  patches = [
-+    (fetchpatch {
-+      # Portaway from Obsolete methods of QPrinter
-+      # Part of v20.12.0
-+      url = "https://invent.kde.org/sdk/kompare/-/commit/68d3eee36c48a2f44ccfd3f9e5a36311b829104b.patch";
-+      sha256 = "B2i5n5cUDjCqTEF0OyTb1+LhPa5yWCnFycwijf35kwU=";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" ];
- }
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/FreeCAD/FreeCAD/commit/b2882c699b1444efadd9faee36855a965ac6a215.patch";
+-      sha256 = "sha256:1fs43a5aaqziaa1iicppfjd68kklmk9qrcncxs8hx2dl429z2lzv";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
