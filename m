@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webbrowser-29.0.0rc1 fails to build on master
-Date: Thu, 14 Jan 2021 17:53:42 +0000
-Message-ID: <108615.closed.1610646822@nixpkgs.nixlore.dev>
-In-Reply-To: <108615@nixpkgs.nixlore.dev>
-References: <108615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] target-isns: init at 0.6.8
+Date: Thu, 14 Jan 2021 19:09:42 +0000
+Message-ID: <108866.c760408048@nixpkgs.nixlore.dev>
+In-Reply-To: <108866@nixpkgs.nixlore.dev>
+References: <108866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108615
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108866#issuecomment-760408048
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ajs124 @zaninime Should we move forward with the PR or are there still open questions thats need to be addressed?
