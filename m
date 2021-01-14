@@ -1,15 +1,16 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME fails with JWS verification error
-Date: Tue, 12 Jan 2021 19:29:31 +0000
-Message-ID: <101445.c758884422@nixpkgs.nixlore.dev>
-In-Reply-To: <101445@nixpkgs.nixlore.dev>
-References: <101445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] kdeApplications: Use latest qt515 by default
+Date: Thu, 14 Jan 2021 09:10:16 +0000
+Message-ID: <101369.c760056818@nixpkgs.nixlore.dev>
+In-Reply-To: <101369@nixpkgs.nixlore.dev>
+References: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-758884422
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369#issuecomment-760056818
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pjones I guess so, emphasis on the archive since right now I don't know what else to investigate as a possible cause.
+At first glance this looks to me as backported successfully in https://github.com/NixOS/nixpkgs/pull/102347.
+Will remove the `needs: port to stable` then. Feel free to readd it if there is something missing.
