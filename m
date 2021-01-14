@@ -1,17 +1,16 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 6.6.0 -> 6.8.0
-Date: Thu, 14 Jan 2021 11:17:40 +0000
-Message-ID: <103309.c760131962@nixpkgs.nixlore.dev>
-In-Reply-To: <103309@nixpkgs.nixlore.dev>
-References: <103309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 86.0.4240.183 -> 86.0.4240.193
+Date: Thu, 14 Jan 2021 11:21:14 +0000
+Message-ID: <103294.c760133813@nixpkgs.nixlore.dev>
+In-Reply-To: <103294@nixpkgs.nixlore.dev>
+References: <103294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103309#issuecomment-760131962
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103294#issuecomment-760133813
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the issue you did too, @teto. Since this PR seems to have stalled out, I tried to carry it forward over here: #109332. I think I got everything to work on that one. Thanks for the initial PR to work from, I didn't have to make many changes at all to get it working!
-
-Thanks as well for the pointers about meson, @jtojnar, they were immensely helpful!
+@erictapen thanks! Guess this means I should remove the "9.needs: port to stable" in the future, right? (I thought it wouldn't matter if the PR's closed but in hindsight it seems like a good idea to remove the label so that it is clear that the update got backported.)
+Or tbh I'll probably just stop using the label for future Chromium updates (or assign "8.has: port to stable" right away so that I don't have to remember to update it) as security updates need to be backported anyway. Would be nice if we had a bot for backports... :)
