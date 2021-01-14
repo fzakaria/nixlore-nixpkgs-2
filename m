@@ -1,36 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] freecad: patch for Qt 5.15
-Date: Thu, 14 Jan 2021 06:42:38 +0000
-Message-ID: <109340.patch.31e400597fef@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] kaddressbook: patch for Qt 5.15.2
+Date: Thu, 14 Jan 2021 06:42:39 +0000
+Message-ID: <109340.patch.019af7645e05@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/31e400597fef4f5854991836a0d4078a10a715f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/019af7645e0509c87e2837c71d31e6f86ac17a26
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 3ade46172db7ce3498ff080857e970d320a4ea85)
 ---
- pkgs/applications/graphics/freecad/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/kde/kaddressbook.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index 563b3a5486fa..eda555aad5cf 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -18,6 +18,13 @@ in mkDerivation rec {
-     sha256 = "1vffvzv3gkndfj2k8ik0afyk9rgngnr4aai5py66qd63qd7kmxch";
+diff --git a/pkgs/applications/kde/kaddressbook.nix b/pkgs/applications/kde/kaddressbook.nix
+index b4b0450e78bf..de4f1f5aa82c 100644
+--- a/pkgs/applications/kde/kaddressbook.nix
++++ b/pkgs/applications/kde/kaddressbook.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation, lib, kdepimTeam,
++  mkDerivation, lib, kdepimTeam, fetchpatch,
+   extra-cmake-modules, kdoctools,
+   akonadi, akonadi-search, grantlee, grantleetheme, kcmutils, kcompletion,
+   kcrash, kdbusaddons, kdepim-apps-libs, ki18n, kontactinterface, kparts,
+@@ -13,6 +13,13 @@ mkDerivation {
+     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+     maintainers = kdepimTeam;
    };
- 
 +  patches = [
++    # Patch for Qt 5.15.2 until version 20.12.0
 +    (fetchpatch {
-+      url = "https://github.com/FreeCAD/FreeCAD/commit/b2882c699b1444efadd9faee36855a965ac6a215.patch";
-+      sha256 = "sha256:1fs43a5aaqziaa1iicppfjd68kklmk9qrcncxs8hx2dl429z2lzv";
++      url = "https://invent.kde.org/pim/kaddressbook/-/commit/8aee8d40ae2a1c920d3520163d550d3b49720226.patch";
++      sha256 = "sha256:0dsy119cd5w9khiwgk6fb7xnjzmj94rfphf327k331lf15zq4853";
 +    })
 +  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     akonadi akonadi-search grantlee grantleetheme kcmutils kcompletion kcrash
