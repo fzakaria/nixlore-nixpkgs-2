@@ -1,38 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] youtube-dl: 2020.12.14 -> 2020.12.22
-Date: Thu, 14 Jan 2021 06:41:57 +0000
-Message-ID: <109340.patch.9aea0b292aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] element-web: 1.7.15 -> 1.7.16
+Date: Thu, 14 Jan 2021 06:41:58 +0000
+Message-ID: <109340.patch.65fc871e656f@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/9aea0b292aba65612d3b2530abc4775441e64f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/65fc871e656fbd5be56862d44d1fd987ceca9077
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.12.22
-(cherry picked from commit 1ebf7ecb9150d575e3004fd4e3a51c38ed9ac761)
+https://github.com/vector-im/element-web/releases/tag/v1.7.16
+(cherry picked from commit bbceaa8cfdec7563f3d0b826fea3cdb9a51b7d5e)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index bd7518248503..89d49a55d54f 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.12.14";
-+  version = "2020.12.22";
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index 44233d464758..527af7a4de06 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -12,11 +12,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
+-  version = "1.7.15";
++  version = "1.7.16";
  
    src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0ws2nsvn0qlnnyxz9g95ffygscfmg5npzmwbq8iyyi6b2njsb0cn";
-+    sha256 = "0v7pyrdii8yqcx9pjl6r46qj7ljjmwmwkrd5sghf1vmgfwacx5fc";
+     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
+-    sha256 = "sha256-ZSi0OLA5dyPXn1NlZkkhCmWhrSryfyj/O6Ux1lO12ns=";
++    sha256 = "sha256-/KLTD7IvIp1f1dSUEMMCoknQzZarcP2wDM211h+OJMM=";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+   installPhase = ''
