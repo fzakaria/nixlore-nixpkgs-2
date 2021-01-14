@@ -1,23 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2021.1.1 -> 2021.1.2
-Date: Thu, 14 Jan 2021 20:24:29 +0000
-Message-ID: <109398.rc557676889@nixpkgs.nixlore.dev>
-In-Reply-To: <109398.patch.c5a3874a4c48@nixpkgs.nixlore.dev>
-References: <109398@nixpkgs.nixlore.dev> <109398.patch.c5a3874a4c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.osqp: 0.6.2 -> 0.6.2.post0
+Date: Thu, 14 Jan 2021 20:28:43 +0000
+Message-ID: <109399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109398#discussion_r557676889
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109399
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -897,7 +897,7 @@
->      "vera" = ps: with ps; [ ]; # missing inputs: pyvera
->      "verisure" = ps: with ps; [ jsonpath ]; # missing inputs: vsure
->      "versasense" = ps: with ps; [ ]; # missing inputs: pyversasense
-> -    "version" = ps: with ps; [ pyhaversion ];
-> +    "version" = ps: with ps; [ ]; # missing inputs: pyhaversion
+###### Motivation for this change
 
-This is somehow due to 0b371941a1d8044fa09919a30daaeb00c55a8f16. @fabaff @SuperSandro2000
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109399
+base-commit: 0f0c250967eda44217bb67d30f0b64882e2bc921
