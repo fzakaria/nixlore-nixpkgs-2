@@ -1,19 +1,36 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "tesq0" <tesq0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: init at 12
-Date: Thu, 14 Jan 2021 23:47:02 +0000
-Message-ID: <109363.c760549282@nixpkgs.nixlore.dev>
-In-Reply-To: <109363@nixpkgs.nixlore.dev>
-References: <109363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unityhub: add mising icu and clang libraries
+Date: Thu, 14 Jan 2021 23:57:26 +0000
+Message-ID: <109413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109363#issuecomment-760549282
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109413
+X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do not see anything problematic in the PR or in the source code of the extension itself but did not test if the package actually works.
+Compilation of c# scripts with L2CPP for would fail, due to
+missing icu and clang libs
 
-Works if enabled
+Resolves #109354
 
-![image](https://user-images.githubusercontent.com/6047658/104662372-f9d80b00-56ca-11eb-95da-3580988a2aac.png)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109413
+base-commit: 3be09b94fb98961eff4d98749c74db311f931bd2
