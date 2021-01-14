@@ -1,46 +1,66 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenv: support meta.broken as a string to explain why it's broken
-Date: Thu, 14 Jan 2021 22:21:21 +0000
-Message-ID: <109407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stdenv: allow meta.broken to be a string
+Date: Thu, 14 Jan 2021 22:21:22 +0000
+Message-ID: <109407.patch.7e88ece477a7@nixpkgs.nixlore.dev>
+In-Reply-To: <109407@nixpkgs.nixlore.dev>
+References: <109407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407/commits/7e88ece477a75c242ae37abf0a6ce1d6a87809d7
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This draft is based on the idea of @FRidh in #48663 to add a new `meta.disabledBecause` attribute which can describe why a Python package can't be build. Instead of adding a new attribute with a similar purpose as an existing one (`meta.broken`), I tried to add the wanted feature to the existing attribute.
-
-~~`meta.brokenBecause` allows to add a custom text to the current `Package ... is marked as broken ...` message. Setting a message also implies `broken = true` to reduce the chance of only setting a message, but not actually marking the package as broken.~~
-
-Instead of only booleans, `meta.broken` can now also be set to a `string` containing a descriptive message which will be included in the `Package ... is marked as broken ...` message.
-
-For example the message for disabled Python would look like this:
-```
-Package ‘python2.7-sqlparse-0.4.1’ in /.../pkgs/development/python-modules/sqlparse/default.nix:29 is marked as broken because interpreter python2.7 is not supported by this version, refusing to evaluate.
-
-a) To temporarily allow broken packages, you can use an environment variable
-...
-```
-I included the `buildPythonPackage` change in this PR to show the potential usage of the attribute. It can be split off when needed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109407
-base-commit: e91b4362ec436eea23604287abeaa583e61aebf7
+ doc/stdenv/meta.chapter.md         | 2 +-
+ pkgs/stdenv/generic/check-meta.nix | 9 +++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index dd9f53258555..831d211ef6a4 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -163,7 +163,7 @@ meta.hydraPlatforms = [];
+ 
+ ### `broken` {#var-meta-broken}
+ 
+-If set to `true`, the package is marked as "broken", meaning that it won’t show up in `nix-env -qa`, and cannot be built or installed. Such packages should be removed from Nixpkgs eventually unless they are fixed.
++If set to `true`, the package is marked as "broken", meaning that it won’t show up in `nix-env -qa`, and cannot be built or installed. The same happens when set to a non empty string value, in which case the text will be included in the error message shown when trying to build this package. Such packages should be removed from Nixpkgs eventually unless they are fixed.
+ 
+ ### `updateWalker` {#var-meta-updateWalker}
+ 
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index ac62ad30829a..8c8b60c80211 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -53,7 +53,7 @@ let
+     hasLicense attrs &&
+     isUnfree (lib.lists.toList attrs.meta.license);
+ 
+-  isMarkedBroken = attrs: attrs.meta.broken or false;
++  isMarkedBroken = attrs: !builtins.elem attrs.meta.broken or false [ false "" ];
+ 
+   hasUnsupportedPlatform = attrs:
+     (!lib.lists.elem hostPlatform.system (attrs.meta.platforms or lib.platforms.all) ||
+@@ -214,7 +214,7 @@ let
+     priority = int;
+     platforms = listOf str;
+     hydraPlatforms = listOf str;
+-    broken = bool;
++    broken = either bool str;
+     unfree = bool;
+     unsupported = bool;
+     insecure = bool;
+@@ -282,8 +282,9 @@ let
+       { valid = false; reason = "unfree"; errormsg = "has an unfree license (‘${showLicense attrs.meta.license}’)"; }
+     else if hasBlocklistedLicense attrs then
+       { valid = false; reason = "blocklisted"; errormsg = "has a blocklisted license (‘${showLicense attrs.meta.license}’)"; }
+-    else if !allowBroken && attrs.meta.broken or false then
+-      { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
++    else if !allowBroken && isMarkedBroken attrs then
++      let because = if lib.types.str.check attrs.meta.broken then " because ${attrs.meta.broken}" else ""; in
++      { valid = false; reason = "broken"; errormsg = "is marked as broken${because}"; }
+     else if !allowUnsupportedSystem && hasUnsupportedPlatform attrs then
+       { valid = false; reason = "unsupported"; errormsg = "is not supported on ‘${hostPlatform.system}’"; }
+     else if !(hasAllowedInsecure attrs) then
