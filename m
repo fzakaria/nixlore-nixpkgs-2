@@ -1,23 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diskcache: 4.1.0 -> 5.1.0
-Date: Thu, 14 Jan 2021 14:54:59 +0000
-Message-ID: <109362.c760247649@nixpkgs.nixlore.dev>
-In-Reply-To: <109362@nixpkgs.nixlore.dev>
-References: <109362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.11.1 -> 0.12.1
+Date: Thu, 14 Jan 2021 14:55:55 +0000
+Message-ID: <109358.rc557454617@nixpkgs.nixlore.dev>
+In-Reply-To: <109358.rc557438899@nixpkgs.nixlore.dev>
+References: <109358@nixpkgs.nixlore.dev> <109358.rc557438899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109362#issuecomment-760247649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109358#discussion_r557454617
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
+> @@ -4,13 +4,13 @@ with python3Packages;
 
-  5 packages built:
-
-- python37Packages.diskcache
-- python37Packages.slicedimage
-- python38Packages.diskcache
-- python38Packages.slicedimage
-- python39Packages.diskcache
+With pleasure.
