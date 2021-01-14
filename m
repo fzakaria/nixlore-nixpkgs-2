@@ -1,20 +1,54 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: disable trampoline generation when installing packages
-Date: Thu, 14 Jan 2021 15:21:07 +0000
-Message-ID: <109370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: disable trampoline generation when installing packages
+Date: Thu, 14 Jan 2021 15:21:08 +0000
+Message-ID: <109370.patch.8386628de603@nixpkgs.nixlore.dev>
+In-Reply-To: <109370@nixpkgs.nixlore.dev>
+References: <109370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109370/commits/8386628de6039fa4778045d88d9e88a682a44f51
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In gccemacs, installing packages using `elpa2nix-install-package` sometimes causes trampolines to be compiled even if we are not running `batch-native-compile`. This happens, for example, when a package does a toplevel `add-advice`. Since we do not have `EMACSNATIVELOADPATH` set up when installing packages (and I believe we do not want to have it set up because native compilation is supposed to be a separate step), there won't be an output directory for the compiled trampoline. This is blocking `emacsGcc` in the overlay, see https://github.com/nix-community/emacs-overlay/issues/74#issuecomment-758160258.
-
-- Built on platform(s)
-   - [x] NixOS
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109370
-base-commit: 6a53f39aa3d763c1fdc05361429037ca59c923a9
+ pkgs/build-support/emacs/elpa.nix  | 4 +++-
+ pkgs/build-support/emacs/melpa.nix | 2 ++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/emacs/elpa.nix b/pkgs/build-support/emacs/elpa.nix
+index 214aed9c3f9c..3876305ea654 100644
+--- a/pkgs/build-support/emacs/elpa.nix
++++ b/pkgs/build-support/emacs/elpa.nix
+@@ -26,7 +26,9 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
+   installPhase = ''
+     runHook preInstall
+ 
+-    emacs --batch -Q -l ${./elpa2nix.el} \
++    emacs --batch -Q \
++        --eval "(setq comp-enable-subr-trampolines nil)" \
++        -l ${./elpa2nix.el} \
+         -f elpa2nix-install-package \
+         "${src}" "$out/share/emacs/site-lisp/elpa"
+ 
+diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
+index d6fe3085837e..bb0e66b77e7e 100644
+--- a/pkgs/build-support/emacs/melpa.nix
++++ b/pkgs/build-support/emacs/melpa.nix
+@@ -67,6 +67,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
+     cd "$NIX_BUILD_TOP"
+ 
+     emacs --batch -Q \
++        --eval "(setq comp-enable-subr-trampolines nil)" \
+         -L "$NIX_BUILD_TOP/package-build" \
+         -l "$melpa2nix" \
+         -f melpa2nix-build-package \
+@@ -84,6 +85,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
+     fi
+ 
+     emacs --batch -Q \
++        --eval "(setq comp-enable-subr-trampolines nil)" \
+         -l "$elpa2nix" \
+         -f elpa2nix-install-package \
+         "$archive" "$out/share/emacs/site-lisp/elpa"
