@@ -1,36 +1,73 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio-headless-experimental, factorio-experimental, factorio-demo-experimental: 1.1.8 -> 1.1.10
-Date: Thu, 14 Jan 2021 14:42:52 +0000
-Message-ID: <109366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio-headless-experimental, factorio-experimental: 1.1.8 -> 1.1.10
+Date: Thu, 14 Jan 2021 14:42:53 +0000
+Message-ID: <109366.patch.9dda7b9ac312@nixpkgs.nixlore.dev>
+In-Reply-To: <109366@nixpkgs.nixlore.dev>
+References: <109366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109366/commits/9dda7b9ac312d3798ba93a25b9d45694af4ccd3d
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* 1.1.9: https://forums.factorio.com/94351
-* 1.1.10: https://forums.factorio.com/94371
-
-Factorio demo appears to now have an experimental branch; but it's not packaged in nixpkgs and I think it was (probably?) unintentionally released.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109366
-base-commit: 21a47c4ef3c422b488ed2117c3f03e5c88f65449
+ pkgs/games/factorio/versions.json | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index f484d3304cb5..19edf446864c 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -2,12 +2,12 @@
+   "x86_64-linux": {
+     "alpha": {
+       "experimental": {
+-        "name": "factorio_alpha_x64-1.1.8.tar.xz",
++        "name": "factorio_alpha_x64-1.1.10.tar.xz",
+         "needsAuth": true,
+-        "sha256": "1zvjmdmvp05yr8lln4hsa184hl115sv9xz1dwxa3cb827f5ndd6m",
++        "sha256": "1vz0av669l6li87sld59v1yjlfxkzwdprbh152wnaym7sgszp3lq",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.8/alpha/linux64",
+-        "version": "1.1.8"
++        "url": "https://factorio.com/get-download/1.1.10/alpha/linux64",
++        "version": "1.1.10"
+       },
+       "stable": {
+         "name": "factorio_alpha_x64-1.0.0.tar.xz",
+@@ -20,12 +20,12 @@
+     },
+     "demo": {
+       "experimental": {
+-        "name": "factorio_demo_x64-1.0.0.tar.xz",
++        "name": "factorio_demo_x64-1.1.10.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0h9cqbp143w47zcl4qg4skns4cngq0k40s5jwbk0wi5asjz8whqn",
++        "sha256": "151crxb5xihj9fygf5n335g342mjmqi9fs1nblx6nspk2s4firwm",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.0.0/demo/linux64",
+-        "version": "1.0.0"
++        "url": "https://factorio.com/get-download/1.1.10/demo/linux64",
++        "version": "1.1.10"
+       },
+       "stable": {
+         "name": "factorio_demo_x64-1.0.0.tar.xz",
+@@ -38,12 +38,12 @@
+     },
+     "headless": {
+       "experimental": {
+-        "name": "factorio_headless_x64-1.1.8.tar.xz",
++        "name": "factorio_headless_x64-1.1.10.tar.xz",
+         "needsAuth": false,
+-        "sha256": "1j2nmm61c99qis8fkc1gp5i3fj3vmc2mfds7lw4gfr9kr956cjhf",
++        "sha256": "1132spanr8w71v6y6ynd9ciy22nk60mz4vdaxgdnwmjd8yfbg1d7",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.8/headless/linux64",
+-        "version": "1.1.8"
++        "url": "https://factorio.com/get-download/1.1.10/headless/linux64",
++        "version": "1.1.10"
+       },
+       "stable": {
+         "name": "factorio_headless_x64-1.0.0.tar.xz",
