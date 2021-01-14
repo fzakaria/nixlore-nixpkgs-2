@@ -1,28 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Adding new VSCode extensions
-Date: Thu, 14 Jan 2021 16:37:04 +0000
-Message-ID: <109120.r568414495@nixpkgs.nixlore.dev>
-In-Reply-To: <109120@nixpkgs.nixlore.dev>
-References: <109120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adds Haskell generic builder argument modifier
+Date: Thu, 14 Jan 2021 16:38:26 +0000
+Message-ID: <109059.c760313852@nixpkgs.nixlore.dev>
+In-Reply-To: <109059@nixpkgs.nixlore.dev>
+References: <109059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109120#pullrequestreview-568414495
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109059#issuecomment-760313852
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ping @cdepillabout and @expipiplus1, since we discussed this in the issue thread.
 
-LGTM
+I've added documentation, but I'm worried it might be a bit verbose. If it is, any thoughts on how the example might be reduced in scope a bit?
 
-```
-https://github.com/NixOS/nixpkgs/pull/109120
-
-6 packages built:
-vscode-extensions.CoenraadS.bracket-pair-colorizer vscode-extensions.donjayamanne.githistory vscode-extensions.esbenp.prettier-vscode vscode-extensions.file-icons.file-icons vscode-extensions.freebroccolo.reasonml vscode-extensions.ocamllabs.ocaml-platform
-```
-
-thanks @SuperSandro2000
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+If not, I think this should be good to merge; I've tested it with a fork of `nixpkgs` on my work codebase and it all seems to be working as expected.
