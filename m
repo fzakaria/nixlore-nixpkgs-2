@@ -1,40 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyhaversion: disable < 3.8, not >= 3.8
-Date: Thu, 14 Jan 2021 20:21:28 +0000
-Message-ID: <109398.patch.db1cc4704d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: 2021.1.1 -> 2021.1.2
+Date: Thu, 14 Jan 2021 20:21:29 +0000
+Message-ID: <109398.patch.c5a3874a4c48@nixpkgs.nixlore.dev>
 In-Reply-To: <109398@nixpkgs.nixlore.dev>
 References: <109398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109398/commits/db1cc4704d068d200895433f862b40fbf55126f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109398/commits/c5a3874a4c489caf43debb402cd3f615f3f8935a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyhaversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
-index 3af6b3a263e8..22290695cc0a 100644
---- a/pkgs/development/python-modules/pyhaversion/default.nix
-+++ b/pkgs/development/python-modules/pyhaversion/default.nix
-@@ -5,7 +5,7 @@
- , awesomeversion
- , buildPythonPackage
- , fetchFromGitHub
--, pythonAtLeast
-+, pythonOlder
- , pytest-asyncio
- , pytestCheckHook
- }:
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   version = "20.12.1";
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 1c5ec6235f83..4bf201e879eb 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-   # Only 3.8.0 and beyond are supported
--  disabled = pythonAtLeast "3.8";
-+  disabled = pythonOlder "3.8";
+ {
+-  version = "2021.1.1";
++  version = "2021.1.2";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 2275f8c14b5c..ec12fd572d76 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -62,7 +62,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
  
-   src = fetchFromGitHub {
-     owner = "ludeeus";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.1.1";
++  hassVersion = "2021.1.2";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -81,7 +81,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    sha256 = "1linjv1hryqsh8y1rql1i95b4lz4h8siw847gm78m1z8niacz7ss";
++    sha256 = "0v8a8p524mhf75jnkw5n1fdsr20jwcayyxfba2vg4z8x0n704hxz";
+   };
+ 
+   # leave this in, so users don't have to constantly update their downstream patch handling
