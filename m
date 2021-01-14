@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 3.4.0 -> 4.0.0
-Date: Thu, 14 Jan 2021 13:44:30 +0000
-Message-ID: <106176.c760205169@nixpkgs.nixlore.dev>
-In-Reply-To: <106176@nixpkgs.nixlore.dev>
-References: <106176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre 4.23.0 -> 5.10.1
+Date: Thu, 14 Jan 2021 13:49:48 +0000
+Message-ID: <106550.c760208132@nixpkgs.nixlore.dev>
+In-Reply-To: <106550@nixpkgs.nixlore.dev>
+References: <106550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176#issuecomment-760205169
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106550#issuecomment-760208132
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 106176` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Can we close this?
 
-  1 package built:
-
-- kube3d
+This is waiting for https://github.com/NixOS/nixpkgs/pull/108041, I will un-draft this PR when it gets merged.
