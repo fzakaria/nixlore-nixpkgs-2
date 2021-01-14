@@ -1,51 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] kitty: fix CVE-2020-35605
-Date: Thu, 14 Jan 2021 06:42:31 +0000
-Message-ID: <109340.patch.0baa56f3acca@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] youtube-dl: 2020.12.22 -> 2020.12.26
+Date: Thu, 14 Jan 2021 06:42:32 +0000
+Message-ID: <109340.patch.0c81b9a4f170@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0baa56f3accabc2f25e55c9932aec84dee67d4f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0c81b9a4f170f734bd7e587a39e56470c59733e7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Graphics Protocol feature in graphics.c in kitty before 0.19.3 allows
-remote attackers to execute arbitrary code because a filename containing
-special characters can be included in an error message.
-
-https://github.com/kovidgoyal/kitty/issues/3128
-
-Fixes: CVE-2020-35605
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.12.26
+(cherry picked from commit 70bed1a7fd92ec6a3351e0e2c51de354d3f08aa2)
 ---
- pkgs/applications/misc/kitty/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index 65d7df72489f..2355970da0fc 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -2,7 +2,7 @@
-   harfbuzz, fontconfig, pkgconfig, ncurses, imagemagick, xsel,
-   libstartup_notification, libGL, libX11, libXrandr, libXinerama, libXcursor,
-   libxkbcommon, libXi, libXext, wayland-protocols, wayland,
--  installShellFiles,
-+  installShellFiles, fetchpatch,
-   dbus,
-   Cocoa,
-   CoreGraphics,
-@@ -63,6 +63,12 @@ buildPythonApplication rec {
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 89d49a55d54f..eec7a8dd1275 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -18,11 +18,11 @@ buildPythonPackage rec {
+   # The websites youtube-dl deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2020.12.22";
++  version = "2020.12.26";
  
-   patches = [
-     ./fix-paths.patch
-+    (fetchpatch {
-+      name = "CVE-2020-35605.patch";
-+      url = "https://github.com/kovidgoyal/kitty/commit/82c137878c2b99100a3cdc1c0f0efea069313901.patch";
-+      sha256 = "1rm9cjv7nj9rf9xpzkk5f3v3b4b4zg4y6sp1vbq2fdwgbn50bvwy";
-+      excludes = [ "docs/changelog.rst" ];
-+    })
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
-     ./no-lto.patch
-   ];
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0v7pyrdii8yqcx9pjl6r46qj7ljjmwmwkrd5sghf1vmgfwacx5fc";
++    sha256 = "1kqfrci4qg6bx7ywzppidjqxsx1c4l5psmwqcylw66bs0s442fwy";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
