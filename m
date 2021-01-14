@@ -1,36 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aioswitcher: init at 1.2.2
-Date: Thu, 14 Jan 2021 22:34:07 +0000
-Message-ID: <109408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aioswitcher: init at 1.2.2
+Date: Thu, 14 Jan 2021 22:34:08 +0000
+Message-ID: <109408.patch.17e3844236a5@nixpkgs.nixlore.dev>
+In-Reply-To: <109408@nixpkgs.nixlore.dev>
+References: <109408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109408/commits/17e3844236a55d01218168437f107f7929db9028
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to interact with Switcher water heater
-
-https://github.com/TomerFi/aioswitcher
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109408
-base-commit: ddad87f26aaa4876d73444af9faac6499d006040
+ .../python-modules/aioswitcher/default.nix    | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioswitcher/default.nix
+
+diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
+new file mode 100644
+index 000000000000..115da7dfca40
+--- /dev/null
++++ b/pkgs/development/python-modules/aioswitcher/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, aiohttp
++, asynctest
++, buildPythonPackage
++, fetchFromGitHub
++, poetry
++, pytest-aiohttp
++, pytest-asyncio
++, pytest-sugar
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "aioswitcher";
++  version = "1.2.2";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "TomerFi";
++    repo = pname;
++    rev = version;
++    sha256 = "0wvca1jbyj4bwrpkpklbxnkvdp9zs7mrvg5b9vkx2hpyr81vyxam";
++  };
++
++  nativeBuildInputs = [ poetry ];
++
++  propagatedBuildInputs = [ aiohttp ];
++
++  checkInputs = [
++    asynctest
++    pytest-aiohttp
++    pytest-asyncio
++    pytest-sugar
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "aioswitcher" ];
++
++  meta = with lib; {
++    description = "Python module to interact with Switcher water heater";
++    homepage = "https://github.com/TomerFi/aioswitcher";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4fc535f60f4f..06a822249826 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -272,6 +272,8 @@ in {
+ 
+   aiostream = callPackage ../development/python-modules/aiostream { };
+ 
++  aioswitcher = callPackage ../development/python-modules/aioswitcher { };
++
+   aiounifi = callPackage ../development/python-modules/aiounifi { };
+ 
+   aiounittest = callPackage ../development/python-modules/aiounittest { };
