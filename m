@@ -1,19 +1,34 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.0.22 -> 2.0.23
-Date: Thu, 14 Jan 2021 15:22:23 +0000
-Message-ID: <109367.r568339421@nixpkgs.nixlore.dev>
-In-Reply-To: <109367@nixpkgs.nixlore.dev>
-References: <109367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.colorlog: 4.6.2 -> 4.7.2
+Date: Thu, 14 Jan 2021 15:23:05 +0000
+Message-ID: <109371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109367#pullrequestreview-568339421
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109371
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 4.7.2
 
-LGTM 🐯
+Also, switch to pytestCheckHook.
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109371
+base-commit: 6a53f39aa3d763c1fdc05361429037ca59c923a9
