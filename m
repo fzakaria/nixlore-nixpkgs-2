@@ -1,53 +1,2040 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] codimd: 1.6.0 -> 1.7.0, rename to hedgedoc
-Date: Thu, 14 Jan 2021 06:42:55 +0000
-Message-ID: <109340.patch.c23d81c1862c@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nixos/codimd: rename to hedgedoc
+Date: Thu, 14 Jan 2021 06:42:56 +0000
+Message-ID: <109340.patch.9a7aae4ecc41@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/c23d81c1862ca7b83d1952d25b0185a5a211f014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/9a7aae4ecc41ae1b771055b1dcecd39906026a94
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CodiMD was renamed to HedgeDoc and is now built with nodejs-14_x.
+CodiMD was renamed to HedgeDoc. The user, group and state directory,
+will be named hedgedoc instead of codimd, starting with stateVersion
+"21.03".
 
-https://github.com/hedgedoc/hedgedoc/releases/tag/1.7.0
-(cherry picked from commit e19995e43bceff4a2108a59fc8fb51bb371d1a5c)
+(cherry picked from commit 1c55621706004ffe8a53f577a86d97b30d23197b)
 ---
- pkgs/servers/web-apps/codimd/default.nix    |    75 -
- pkgs/servers/web-apps/codimd/package.json   |   208 -
- pkgs/servers/web-apps/codimd/yarn.lock      | 10729 ---------------
- pkgs/servers/web-apps/codimd/yarn.nix       | 11885 ----------------
- pkgs/servers/web-apps/hedgedoc/default.nix  |    71 +
- pkgs/servers/web-apps/hedgedoc/package.json |   209 +
- pkgs/servers/web-apps/hedgedoc/yarn.lock    | 11819 ++++++++++++++++
- pkgs/servers/web-apps/hedgedoc/yarn.nix     | 12933 ++++++++++++++++++
- pkgs/top-level/aliases.nix                  |     1 +
- pkgs/top-level/all-packages.nix             |     4 +-
- 10 files changed, 25034 insertions(+), 22900 deletions(-)
- delete mode 100644 pkgs/servers/web-apps/codimd/default.nix
- delete mode 100644 pkgs/servers/web-apps/codimd/package.json
- delete mode 100644 pkgs/servers/web-apps/codimd/yarn.lock
- delete mode 100644 pkgs/servers/web-apps/codimd/yarn.nix
- create mode 100644 pkgs/servers/web-apps/hedgedoc/default.nix
- create mode 100644 pkgs/servers/web-apps/hedgedoc/package.json
- create mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.lock
- create mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.nix
+ nixos/modules/module-list.nix                |   2 +-
+ nixos/modules/services/web-apps/codimd.nix   | 916 ------------------
+ nixos/modules/services/web-apps/hedgedoc.nix | 924 +++++++++++++++++++
+ nixos/tests/all-tests.nix                    |   2 +-
+ nixos/tests/codimd.nix                       |  52 --
+ nixos/tests/hedgedoc.nix                     |  52 ++
+ 6 files changed, 978 insertions(+), 970 deletions(-)
+ delete mode 100644 nixos/modules/services/web-apps/codimd.nix
+ create mode 100644 nixos/modules/services/web-apps/hedgedoc.nix
+ delete mode 100644 nixos/tests/codimd.nix
+ create mode 100644 nixos/tests/hedgedoc.nix
 
-[nixlore: this patch is 1945148 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/codimd/default.nix b/pkgs/servers/web-apps/codimd/default.nix
-diff --git a/pkgs/servers/web-apps/codimd/package.json b/pkgs/servers/web-apps/codimd/package.json
-diff --git a/pkgs/servers/web-apps/codimd/yarn.lock b/pkgs/servers/web-apps/codimd/yarn.lock
-diff --git a/pkgs/servers/web-apps/codimd/yarn.nix b/pkgs/servers/web-apps/codimd/yarn.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/package.json b/pkgs/servers/web-apps/hedgedoc/package.json
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.nix b/pkgs/servers/web-apps/hedgedoc/yarn.nix
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c23d81c1862ca7b83d1952d25b0185a5a211f014.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 41cbb5013231..f9a09e4c2995 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -842,7 +842,6 @@
+   ./services/web-apps/atlassian/confluence.nix
+   ./services/web-apps/atlassian/crowd.nix
+   ./services/web-apps/atlassian/jira.nix
+-  ./services/web-apps/codimd.nix
+   ./services/web-apps/convos.nix
+   ./services/web-apps/cryptpad.nix
+   ./services/web-apps/documize.nix
+@@ -852,6 +851,7 @@
+   ./services/web-apps/gerrit.nix
+   ./services/web-apps/gotify-server.nix
+   ./services/web-apps/grocy.nix
++  ./services/web-apps/hedgedoc.nix
+   ./services/web-apps/icingaweb2/icingaweb2.nix
+   ./services/web-apps/icingaweb2/module-monitoring.nix
+   ./services/web-apps/ihatemoney
+diff --git a/nixos/modules/services/web-apps/codimd.nix b/nixos/modules/services/web-apps/codimd.nix
+deleted file mode 100644
+index ab922a38e5c6..000000000000
+--- a/nixos/modules/services/web-apps/codimd.nix
++++ /dev/null
+@@ -1,916 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let
+-  cfg = config.services.codimd;
+-
+-  prettyJSON = conf:
+-    pkgs.runCommand "codimd-config.json" { preferLocalBuild = true; } ''
+-      echo '${builtins.toJSON conf}' | ${pkgs.jq}/bin/jq \
+-        '{production:del(.[]|nulls)|del(.[][]?|nulls)}' > $out
+-    '';
+-in
+-{
+-  options.services.codimd = {
+-    enable = mkEnableOption "the CodiMD Markdown Editor";
+-
+-    groups = mkOption {
+-      type = types.listOf types.str;
+-      default = [];
+-      description = ''
+-        Groups to which the codimd user should be added.
+-      '';
+-    };
+-
+-    workDir = mkOption {
+-      type = types.path;
+-      default = "/var/lib/codimd";
+-      description = ''
+-        Working directory for the CodiMD service.
+-      '';
+-    };
+-
+-    configuration = {
+-      debug = mkEnableOption "debug mode";
+-      domain = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = "codimd.org";
+-        description = ''
+-          Domain name for the CodiMD instance.
+-        '';
+-      };
+-      urlPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = "/url/path/to/codimd";
+-        description = ''
+-          Path under which CodiMD is accessible.
+-        '';
+-      };
+-      host = mkOption {
+-        type = types.str;
+-        default = "localhost";
+-        description = ''
+-          Address to listen on.
+-        '';
+-      };
+-      port = mkOption {
+-        type = types.int;
+-        default = 3000;
+-        example = "80";
+-        description = ''
+-          Port to listen on.
+-        '';
+-      };
+-      path = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = "/run/codimd.sock";
+-        description = ''
+-          Specify where a UNIX domain socket should be placed.
+-        '';
+-      };
+-      allowOrigin = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "localhost" "codimd.org" ];
+-        description = ''
+-          List of domains to whitelist.
+-        '';
+-      };
+-      useSSL = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enable to use SSL server. This will also enable
+-          <option>protocolUseSSL</option>.
+-        '';
+-      };
+-      hsts = {
+-        enable = mkOption {
+-          type = types.bool;
+-          default = true;
+-          description = ''
+-            Whether to enable HSTS if HTTPS is also enabled.
+-          '';
+-        };
+-        maxAgeSeconds = mkOption {
+-          type = types.int;
+-          default = 31536000;
+-          description = ''
+-            Max duration for clients to keep the HSTS status.
+-          '';
+-        };
+-        includeSubdomains = mkOption {
+-          type = types.bool;
+-          default = true;
+-          description = ''
+-            Whether to include subdomains in HSTS.
+-          '';
+-        };
+-        preload = mkOption {
+-          type = types.bool;
+-          default = true;
+-          description = ''
+-            Whether to allow preloading of the site's HSTS status.
+-          '';
+-        };
+-      };
+-      csp = mkOption {
+-        type = types.nullOr types.attrs;
+-        default = null;
+-        example = literalExample ''
+-          {
+-            enable = true;
+-            directives = {
+-              scriptSrc = "trustworthy.scripts.example.com";
+-            };
+-            upgradeInsecureRequest = "auto";
+-            addDefaults = true;
+-          }
+-        '';
+-        description = ''
+-          Specify the Content Security Policy which is passed to Helmet.
+-          For configuration details see <link xlink:href="https://helmetjs.github.io/docs/csp/"
+-          >https://helmetjs.github.io/docs/csp/</link>.
+-        '';
+-      };
+-      protocolUseSSL = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enable to use TLS for resource paths.
+-          This only applies when <option>domain</option> is set.
+-        '';
+-      };
+-      urlAddPort = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enable to add the port to callback URLs.
+-          This only applies when <option>domain</option> is set
+-          and only for ports other than 80 and 443.
+-        '';
+-      };
+-      useCDN = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to use CDN resources or not.
+-        '';
+-      };
+-      allowAnonymous = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to allow anonymous usage.
+-        '';
+-      };
+-      allowAnonymousEdits = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to allow guests to edit existing notes with the `freely' permission,
+-          when <option>allowAnonymous</option> is enabled.
+-        '';
+-      };
+-      allowFreeURL = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to allow note creation by accessing a nonexistent note URL.
+-        '';
+-      };
+-      defaultPermission = mkOption {
+-        type = types.enum [ "freely" "editable" "limited" "locked" "private" ];
+-        default = "editable";
+-        description = ''
+-          Default permissions for notes.
+-          This only applies for signed-in users.
+-        '';
+-      };
+-      dbURL = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = ''
+-          postgres://user:pass@host:5432/dbname
+-        '';
+-        description = ''
+-          Specify which database to use.
+-          CodiMD supports mysql, postgres, sqlite and mssql.
+-          See <link xlink:href="https://sequelize.readthedocs.io/en/v3/">
+-          https://sequelize.readthedocs.io/en/v3/</link> for more information.
+-          Note: This option overrides <option>db</option>.
+-        '';
+-      };
+-      db = mkOption {
+-        type = types.attrs;
+-        default = {};
+-        example = literalExample ''
+-          {
+-            dialect = "sqlite";
+-            storage = "/var/lib/codimd/db.codimd.sqlite";
+-          }
+-        '';
+-        description = ''
+-          Specify the configuration for sequelize.
+-          CodiMD supports mysql, postgres, sqlite and mssql.
+-          See <link xlink:href="https://sequelize.readthedocs.io/en/v3/">
+-          https://sequelize.readthedocs.io/en/v3/</link> for more information.
+-          Note: This option overrides <option>db</option>.
+-        '';
+-      };
+-      sslKeyPath= mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = "/var/lib/codimd/codimd.key";
+-        description = ''
+-          Path to the SSL key. Needed when <option>useSSL</option> is enabled.
+-        '';
+-      };
+-      sslCertPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = "/var/lib/codimd/codimd.crt";
+-        description = ''
+-          Path to the SSL cert. Needed when <option>useSSL</option> is enabled.
+-        '';
+-      };
+-      sslCAPath = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "/var/lib/codimd/ca.crt" ];
+-        description = ''
+-          SSL ca chain. Needed when <option>useSSL</option> is enabled.
+-        '';
+-      };
+-      dhParamPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = "/var/lib/codimd/dhparam.pem";
+-        description = ''
+-          Path to the SSL dh params. Needed when <option>useSSL</option> is enabled.
+-        '';
+-      };
+-      tmpPath = mkOption {
+-        type = types.str;
+-        default = "/tmp";
+-        description = ''
+-          Path to the temp directory CodiMD should use.
+-          Note that <option>serviceConfig.PrivateTmp</option> is enabled for
+-          the CodiMD systemd service by default.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      defaultNotePath = mkOption {
+-        type = types.nullOr types.str;
+-        default = "./public/default.md";
+-        description = ''
+-          Path to the default Note file.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      docsPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = "./public/docs";
+-        description = ''
+-          Path to the docs directory.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      indexPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = "./public/views/index.ejs";
+-        description = ''
+-          Path to the index template file.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      hackmdPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = "./public/views/hackmd.ejs";
+-        description = ''
+-          Path to the hackmd template file.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      errorPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        defaultText = "./public/views/error.ejs";
+-        description = ''
+-          Path to the error template file.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      prettyPath = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        defaultText = "./public/views/pretty.ejs";
+-        description = ''
+-          Path to the pretty template file.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      slidePath = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        defaultText = "./public/views/slide.hbs";
+-        description = ''
+-          Path to the slide template file.
+-          (Non-canonical paths are relative to CodiMD's base directory)
+-        '';
+-      };
+-      uploadsPath = mkOption {
+-        type = types.str;
+-        default = "${cfg.workDir}/uploads";
+-        defaultText = "/var/lib/codimd/uploads";
+-        description = ''
+-          Path under which uploaded files are saved.
+-        '';
+-      };
+-      sessionName = mkOption {
+-        type = types.str;
+-        default = "connect.sid";
+-        description = ''
+-          Specify the name of the session cookie.
+-        '';
+-      };
+-      sessionSecret = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = ''
+-          Specify the secret used to sign the session cookie.
+-          If unset, one will be generated on startup.
+-        '';
+-      };
+-      sessionLife = mkOption {
+-        type = types.int;
+-        default = 1209600000;
+-        description = ''
+-          Session life time in milliseconds.
+-        '';
+-      };
+-      heartbeatInterval = mkOption {
+-        type = types.int;
+-        default = 5000;
+-        description = ''
+-          Specify the socket.io heartbeat interval.
+-        '';
+-      };
+-      heartbeatTimeout = mkOption {
+-        type = types.int;
+-        default = 10000;
+-        description = ''
+-          Specify the socket.io heartbeat timeout.
+-        '';
+-      };
+-      documentMaxLength = mkOption {
+-        type = types.int;
+-        default = 100000;
+-        description = ''
+-          Specify the maximum document length.
+-        '';
+-      };
+-      email = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to enable email sign-in.
+-        '';
+-      };
+-      allowEmailRegister = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to enable email registration.
+-        '';
+-      };
+-      allowGravatar = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to use gravatar as profile picture source.
+-        '';
+-      };
+-      imageUploadType = mkOption {
+-        type = types.enum [ "imgur" "s3" "minio" "filesystem" ];
+-        default = "filesystem";
+-        description = ''
+-          Specify where to upload images.
+-        '';
+-      };
+-      minio = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            accessKey = mkOption {
+-              type = types.str;
+-              description = ''
+-                Minio access key.
+-              '';
+-            };
+-            secretKey = mkOption {
+-              type = types.str;
+-              description = ''
+-                Minio secret key.
+-              '';
+-            };
+-            endpoint = mkOption {
+-              type = types.str;
+-              description = ''
+-                Minio endpoint.
+-              '';
+-            };
+-            port = mkOption {
+-              type = types.int;
+-              default = 9000;
+-              description = ''
+-                Minio listen port.
+-              '';
+-            };
+-            secure = mkOption {
+-              type = types.bool;
+-              default = true;
+-              description = ''
+-                Whether to use HTTPS for Minio.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the minio third-party integration.";
+-      };
+-      s3 = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            accessKeyId = mkOption {
+-              type = types.str;
+-              description = ''
+-                AWS access key id.
+-              '';
+-            };
+-            secretAccessKey = mkOption {
+-              type = types.str;
+-              description = ''
+-                AWS access key.
+-              '';
+-            };
+-            region = mkOption {
+-              type = types.str;
+-              description = ''
+-                AWS S3 region.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the s3 third-party integration.";
+-      };
+-      s3bucket = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = ''
+-          Specify the bucket name for upload types <literal>s3</literal> and <literal>minio</literal>.
+-        '';
+-      };
+-      allowPDFExport = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to enable PDF exports.
+-        '';
+-      };
+-      imgur.clientId = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = ''
+-          Imgur API client ID.
+-        '';
+-      };
+-      azure = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            connectionString = mkOption {
+-              type = types.str;
+-              description = ''
+-                Azure Blob Storage connection string.
+-              '';
+-            };
+-            container = mkOption {
+-              type = types.str;
+-              description = ''
+-                Azure Blob Storage container name.
+-                It will be created if non-existent.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the azure third-party integration.";
+-      };
+-      oauth2 = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            authorizationURL = mkOption {
+-              type = types.str;
+-              description = ''
+-                Specify the OAuth authorization URL.
+-              '';
+-            };
+-            tokenURL = mkOption {
+-              type = types.str;
+-              description = ''
+-                Specify the OAuth token URL.
+-              '';
+-            };
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                Specify the OAuth client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Specify the OAuth client secret.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the OAuth integration.";
+-      };
+-      facebook = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                Facebook API client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Facebook API client secret.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the facebook third-party integration";
+-      };
+-      twitter = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            consumerKey = mkOption {
+-              type = types.str;
+-              description = ''
+-                Twitter API consumer key.
+-              '';
+-            };
+-            consumerSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Twitter API consumer secret.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the Twitter third-party integration.";
+-      };
+-      github = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                GitHub API client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Github API client secret.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the GitHub third-party integration.";
+-      };
+-      gitlab = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            baseURL = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = ''
+-                GitLab API authentication endpoint.
+-                Only needed for other endpoints than gitlab.com.
+-              '';
+-            };
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                GitLab API client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                GitLab API client secret.
+-              '';
+-            };
+-            scope = mkOption {
+-              type = types.enum [ "api" "read_user" ];
+-              default = "api";
+-              description = ''
+-                GitLab API requested scope.
+-                GitLab snippet import/export requires api scope.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the GitLab third-party integration.";
+-      };
+-      mattermost = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            baseURL = mkOption {
+-              type = types.str;
+-              description = ''
+-                Mattermost authentication endpoint.
+-              '';
+-            };
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                Mattermost API client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Mattermost API client secret.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the Mattermost third-party integration.";
+-      };
+-      dropbox = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                Dropbox API client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Dropbox API client secret.
+-              '';
+-            };
+-            appKey = mkOption {
+-              type = types.str;
+-              description = ''
+-                Dropbox app key.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the Dropbox third-party integration.";
+-      };
+-      google = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            clientID = mkOption {
+-              type = types.str;
+-              description = ''
+-                Google API client ID.
+-              '';
+-            };
+-            clientSecret = mkOption {
+-              type = types.str;
+-              description = ''
+-                Google API client secret.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the Google third-party integration.";
+-      };
+-      ldap = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            providerName = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = ''
+-                Optional name to be displayed at login form, indicating the LDAP provider.
+-              '';
+-            };
+-            url = mkOption {
+-              type = types.str;
+-              example = "ldap://localhost";
+-              description = ''
+-                URL of LDAP server.
+-              '';
+-            };
+-            bindDn = mkOption {
+-              type = types.str;
+-              description = ''
+-                Bind DN for LDAP access.
+-              '';
+-            };
+-            bindCredentials = mkOption {
+-              type = types.str;
+-              description = ''
+-                Bind credentials for LDAP access.
+-              '';
+-            };
+-            searchBase = mkOption {
+-              type = types.str;
+-              example = "o=users,dc=example,dc=com";
+-              description = ''
+-                LDAP directory to begin search from.
+-              '';
+-            };
+-            searchFilter = mkOption {
+-              type = types.str;
+-              example = "(uid={{username}})";
+-              description = ''
+-                LDAP filter to search with.
+-              '';
+-            };
+-            searchAttributes = mkOption {
+-              type = types.listOf types.str;
+-              example = [ "displayName" "mail" ];
+-              description = ''
+-                LDAP attributes to search with.
+-              '';
+-            };
+-            userNameField = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = ''
+-                LDAP field which is used as the username on CodiMD.
+-                By default <option>useridField</option> is used.
+-              '';
+-            };
+-            useridField = mkOption {
+-              type = types.str;
+-              example = "uid";
+-              description = ''
+-                LDAP field which is a unique identifier for users on CodiMD.
+-              '';
+-            };
+-            tlsca = mkOption {
+-              type = types.str;
+-              example = "server-cert.pem,root.pem";
+-              description = ''
+-                Root CA for LDAP TLS in PEM format.
+-              '';
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the LDAP integration.";
+-      };
+-      saml = mkOption {
+-        type = types.nullOr (types.submodule {
+-          options = {
+-            idpSsoUrl = mkOption {
+-              type = types.str;
+-              example = "https://idp.example.com/sso";
+-              description = ''
+-                IdP authentication endpoint.
+-              '';
+-            };
+-            idpCert = mkOption {
+-              type = types.path;
+-              example = "/path/to/cert.pem";
+-              description = ''
+-                Path to IdP certificate file in PEM format.
+-              '';
+-            };
+-            issuer = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = ''
+-                Optional identity of the service provider.
+-                This defaults to the server URL.
+-              '';
+-            };
+-            identifierFormat = mkOption {
+-              type = types.str;
+-              default = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress";
+-              description = ''
+-                Optional name identifier format.
+-              '';
+-            };
+-            groupAttribute = mkOption {
+-              type = types.str;
+-              default = "";
+-              example = "memberOf";
+-              description = ''
+-                Optional attribute name for group list.
+-              '';
+-            };
+-            externalGroups = mkOption {
+-              type = types.listOf types.str;
+-              default = [];
+-              example = [ "Temporary-staff" "External-users" ];
+-              description = ''
+-                Excluded group names.
+-              '';
+-            };
+-            requiredGroups = mkOption {
+-              type = types.listOf types.str;
+-              default = [];
+-              example = [ "Hackmd-users" "Codimd-users" ];
+-              description = ''
+-                Required group names.
+-              '';
+-            };
+-            attribute = {
+-              id = mkOption {
+-                type = types.str;
+-                default = "";
+-                description = ''
+-                  Attribute map for `id'.
+-                  Defaults to `NameID' of SAML response.
+-                '';
+-              };
+-              username = mkOption {
+-                type = types.str;
+-                default = "";
+-                description = ''
+-                  Attribute map for `username'.
+-                  Defaults to `NameID' of SAML response.
+-                '';
+-              };
+-              email = mkOption {
+-                type = types.str;
+-                default = "";
+-                description = ''
+-                  Attribute map for `email'.
+-                  Defaults to `NameID' of SAML response if
+-                  <option>identifierFormat</option> has
+-                  the default value.
+-                '';
+-              };
+-            };
+-          };
+-        });
+-        default = null;
+-        description = "Configure the SAML integration.";
+-      };
+-    };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    assertions = [
+-      { assertion = cfg.configuration.db == {} -> (
+-          cfg.configuration.dbURL != "" && cfg.configuration.dbURL != null
+-        );
+-        message = "Database configuration for CodiMD missing."; }
+-    ];
+-    users.groups.codimd = {};
+-    users.users.codimd = {
+-      description = "CodiMD service user";
+-      group = "codimd";
+-      extraGroups = cfg.groups;
+-      home = cfg.workDir;
+-      createHome = true;
+-      isSystemUser = true;
+-    };
+-
+-    systemd.services.codimd = {
+-      description = "CodiMD Service";
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "networking.target" ];
+-      serviceConfig = {
+-        WorkingDirectory = cfg.workDir;
+-        ExecStart = "${pkgs.codimd}/bin/codimd";
+-        Environment = [
+-          "CMD_CONFIG_FILE=${prettyJSON cfg.configuration}"
+-          "NODE_ENV=production"
+-        ];
+-        Restart = "always";
+-        User = "codimd";
+-        PrivateTmp = true;
+-      };
+-    };
+-  };
+-}
+diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+new file mode 100644
+index 000000000000..d43f17a365e6
+--- /dev/null
++++ b/nixos/modules/services/web-apps/hedgedoc.nix
+@@ -0,0 +1,924 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.hedgedoc;
++
++  name = if versionAtLeast config.system.stateVersion "21.03"
++    then "hedgedoc"
++    else "codimd";
++
++  prettyJSON = conf:
++    pkgs.runCommand "codimd-config.json" { preferLocalBuild = true; } ''
++      echo '${builtins.toJSON conf}' | ${pkgs.jq}/bin/jq \
++        '{production:del(.[]|nulls)|del(.[][]?|nulls)}' > $out
++    '';
++in
++{
++  imports = [
++    (mkRenamedOptionModule [ "services" "codimd" ] [ "services" "hedgedoc" ])
++  ];
++
++  options.services.hedgedoc = {
++    enable = mkEnableOption "the HedgeDoc Markdown Editor";
++
++    groups = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      description = ''
++        Groups to which the user ${name} should be added.
++      '';
++    };
++
++    workDir = mkOption {
++      type = types.path;
++      default = "/var/lib/${name}";
++      description = ''
++        Working directory for the HedgeDoc service.
++      '';
++    };
++
++    configuration = {
++      debug = mkEnableOption "debug mode";
++      domain = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "hedgedoc.org";
++        description = ''
++          Domain name for the HedgeDoc instance.
++        '';
++      };
++      urlPath = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/url/path/to/hedgedoc";
++        description = ''
++          Path under which HedgeDoc is accessible.
++        '';
++      };
++      host = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = ''
++          Address to listen on.
++        '';
++      };
++      port = mkOption {
++        type = types.int;
++        default = 3000;
++        example = "80";
++        description = ''
++          Port to listen on.
++        '';
++      };
++      path = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/run/hedgedoc.sock";
++        description = ''
++          Specify where a UNIX domain socket should be placed.
++        '';
++      };
++      allowOrigin = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "localhost" "hedgedoc.org" ];
++        description = ''
++          List of domains to whitelist.
++        '';
++      };
++      useSSL = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable to use SSL server. This will also enable
++          <option>protocolUseSSL</option>.
++        '';
++      };
++      hsts = {
++        enable = mkOption {
++          type = types.bool;
++          default = true;
++          description = ''
++            Whether to enable HSTS if HTTPS is also enabled.
++          '';
++        };
++        maxAgeSeconds = mkOption {
++          type = types.int;
++          default = 31536000;
++          description = ''
++            Max duration for clients to keep the HSTS status.
++          '';
++        };
++        includeSubdomains = mkOption {
++          type = types.bool;
++          default = true;
++          description = ''
++            Whether to include subdomains in HSTS.
++          '';
++        };
++        preload = mkOption {
++          type = types.bool;
++          default = true;
++          description = ''
++            Whether to allow preloading of the site's HSTS status.
++          '';
++        };
++      };
++      csp = mkOption {
++        type = types.nullOr types.attrs;
++        default = null;
++        example = literalExample ''
++          {
++            enable = true;
++            directives = {
++              scriptSrc = "trustworthy.scripts.example.com";
++            };
++            upgradeInsecureRequest = "auto";
++            addDefaults = true;
++          }
++        '';
++        description = ''
++          Specify the Content Security Policy which is passed to Helmet.
++          For configuration details see <link xlink:href="https://helmetjs.github.io/docs/csp/"
++          >https://helmetjs.github.io/docs/csp/</link>.
++        '';
++      };
++      protocolUseSSL = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable to use TLS for resource paths.
++          This only applies when <option>domain</option> is set.
++        '';
++      };
++      urlAddPort = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable to add the port to callback URLs.
++          This only applies when <option>domain</option> is set
++          and only for ports other than 80 and 443.
++        '';
++      };
++      useCDN = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to use CDN resources or not.
++        '';
++      };
++      allowAnonymous = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to allow anonymous usage.
++        '';
++      };
++      allowAnonymousEdits = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to allow guests to edit existing notes with the `freely' permission,
++          when <option>allowAnonymous</option> is enabled.
++        '';
++      };
++      allowFreeURL = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to allow note creation by accessing a nonexistent note URL.
++        '';
++      };
++      defaultPermission = mkOption {
++        type = types.enum [ "freely" "editable" "limited" "locked" "private" ];
++        default = "editable";
++        description = ''
++          Default permissions for notes.
++          This only applies for signed-in users.
++        '';
++      };
++      dbURL = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = ''
++          postgres://user:pass@host:5432/dbname
++        '';
++        description = ''
++          Specify which database to use.
++          HedgeDoc supports mysql, postgres, sqlite and mssql.
++          See <link xlink:href="https://sequelize.readthedocs.io/en/v3/">
++          https://sequelize.readthedocs.io/en/v3/</link> for more information.
++          Note: This option overrides <option>db</option>.
++        '';
++      };
++      db = mkOption {
++        type = types.attrs;
++        default = {};
++        example = literalExample ''
++          {
++            dialect = "sqlite";
++            storage = "/var/lib/${name}/db.${name}.sqlite";
++          }
++        '';
++        description = ''
++          Specify the configuration for sequelize.
++          HedgeDoc supports mysql, postgres, sqlite and mssql.
++          See <link xlink:href="https://sequelize.readthedocs.io/en/v3/">
++          https://sequelize.readthedocs.io/en/v3/</link> for more information.
++          Note: This option overrides <option>db</option>.
++        '';
++      };
++      sslKeyPath= mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/var/lib/hedgedoc/hedgedoc.key";
++        description = ''
++          Path to the SSL key. Needed when <option>useSSL</option> is enabled.
++        '';
++      };
++      sslCertPath = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/var/lib/hedgedoc/hedgedoc.crt";
++        description = ''
++          Path to the SSL cert. Needed when <option>useSSL</option> is enabled.
++        '';
++      };
++      sslCAPath = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "/var/lib/hedgedoc/ca.crt" ];
++        description = ''
++          SSL ca chain. Needed when <option>useSSL</option> is enabled.
++        '';
++      };
++      dhParamPath = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/var/lib/hedgedoc/dhparam.pem";
++        description = ''
++          Path to the SSL dh params. Needed when <option>useSSL</option> is enabled.
++        '';
++      };
++      tmpPath = mkOption {
++        type = types.str;
++        default = "/tmp";
++        description = ''
++          Path to the temp directory HedgeDoc should use.
++          Note that <option>serviceConfig.PrivateTmp</option> is enabled for
++          the HedgeDoc systemd service by default.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      defaultNotePath = mkOption {
++        type = types.nullOr types.str;
++        default = "./public/default.md";
++        description = ''
++          Path to the default Note file.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      docsPath = mkOption {
++        type = types.nullOr types.str;
++        default = "./public/docs";
++        description = ''
++          Path to the docs directory.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      indexPath = mkOption {
++        type = types.nullOr types.str;
++        default = "./public/views/index.ejs";
++        description = ''
++          Path to the index template file.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      hackmdPath = mkOption {
++        type = types.nullOr types.str;
++        default = "./public/views/hackmd.ejs";
++        description = ''
++          Path to the hackmd template file.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      errorPath = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        defaultText = "./public/views/error.ejs";
++        description = ''
++          Path to the error template file.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      prettyPath = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        defaultText = "./public/views/pretty.ejs";
++        description = ''
++          Path to the pretty template file.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      slidePath = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        defaultText = "./public/views/slide.hbs";
++        description = ''
++          Path to the slide template file.
++          (Non-canonical paths are relative to HedgeDoc's base directory)
++        '';
++      };
++      uploadsPath = mkOption {
++        type = types.str;
++        default = "${cfg.workDir}/uploads";
++        defaultText = "/var/lib/${name}/uploads";
++        description = ''
++          Path under which uploaded files are saved.
++        '';
++      };
++      sessionName = mkOption {
++        type = types.str;
++        default = "connect.sid";
++        description = ''
++          Specify the name of the session cookie.
++        '';
++      };
++      sessionSecret = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Specify the secret used to sign the session cookie.
++          If unset, one will be generated on startup.
++        '';
++      };
++      sessionLife = mkOption {
++        type = types.int;
++        default = 1209600000;
++        description = ''
++          Session life time in milliseconds.
++        '';
++      };
++      heartbeatInterval = mkOption {
++        type = types.int;
++        default = 5000;
++        description = ''
++          Specify the socket.io heartbeat interval.
++        '';
++      };
++      heartbeatTimeout = mkOption {
++        type = types.int;
++        default = 10000;
++        description = ''
++          Specify the socket.io heartbeat timeout.
++        '';
++      };
++      documentMaxLength = mkOption {
++        type = types.int;
++        default = 100000;
++        description = ''
++          Specify the maximum document length.
++        '';
++      };
++      email = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable email sign-in.
++        '';
++      };
++      allowEmailRegister = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable email registration.
++        '';
++      };
++      allowGravatar = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to use gravatar as profile picture source.
++        '';
++      };
++      imageUploadType = mkOption {
++        type = types.enum [ "imgur" "s3" "minio" "filesystem" ];
++        default = "filesystem";
++        description = ''
++          Specify where to upload images.
++        '';
++      };
++      minio = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            accessKey = mkOption {
++              type = types.str;
++              description = ''
++                Minio access key.
++              '';
++            };
++            secretKey = mkOption {
++              type = types.str;
++              description = ''
++                Minio secret key.
++              '';
++            };
++            endpoint = mkOption {
++              type = types.str;
++              description = ''
++                Minio endpoint.
++              '';
++            };
++            port = mkOption {
++              type = types.int;
++              default = 9000;
++              description = ''
++                Minio listen port.
++              '';
++            };
++            secure = mkOption {
++              type = types.bool;
++              default = true;
++              description = ''
++                Whether to use HTTPS for Minio.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the minio third-party integration.";
++      };
++      s3 = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            accessKeyId = mkOption {
++              type = types.str;
++              description = ''
++                AWS access key id.
++              '';
++            };
++            secretAccessKey = mkOption {
++              type = types.str;
++              description = ''
++                AWS access key.
++              '';
++            };
++            region = mkOption {
++              type = types.str;
++              description = ''
++                AWS S3 region.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the s3 third-party integration.";
++      };
++      s3bucket = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Specify the bucket name for upload types <literal>s3</literal> and <literal>minio</literal>.
++        '';
++      };
++      allowPDFExport = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable PDF exports.
++        '';
++      };
++      imgur.clientId = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Imgur API client ID.
++        '';
++      };
++      azure = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            connectionString = mkOption {
++              type = types.str;
++              description = ''
++                Azure Blob Storage connection string.
++              '';
++            };
++            container = mkOption {
++              type = types.str;
++              description = ''
++                Azure Blob Storage container name.
++                It will be created if non-existent.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the azure third-party integration.";
++      };
++      oauth2 = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            authorizationURL = mkOption {
++              type = types.str;
++              description = ''
++                Specify the OAuth authorization URL.
++              '';
++            };
++            tokenURL = mkOption {
++              type = types.str;
++              description = ''
++                Specify the OAuth token URL.
++              '';
++            };
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                Specify the OAuth client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                Specify the OAuth client secret.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the OAuth integration.";
++      };
++      facebook = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                Facebook API client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                Facebook API client secret.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the facebook third-party integration";
++      };
++      twitter = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            consumerKey = mkOption {
++              type = types.str;
++              description = ''
++                Twitter API consumer key.
++              '';
++            };
++            consumerSecret = mkOption {
++              type = types.str;
++              description = ''
++                Twitter API consumer secret.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the Twitter third-party integration.";
++      };
++      github = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                GitHub API client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                Github API client secret.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the GitHub third-party integration.";
++      };
++      gitlab = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            baseURL = mkOption {
++              type = types.str;
++              default = "";
++              description = ''
++                GitLab API authentication endpoint.
++                Only needed for other endpoints than gitlab.com.
++              '';
++            };
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                GitLab API client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                GitLab API client secret.
++              '';
++            };
++            scope = mkOption {
++              type = types.enum [ "api" "read_user" ];
++              default = "api";
++              description = ''
++                GitLab API requested scope.
++                GitLab snippet import/export requires api scope.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the GitLab third-party integration.";
++      };
++      mattermost = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            baseURL = mkOption {
++              type = types.str;
++              description = ''
++                Mattermost authentication endpoint.
++              '';
++            };
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                Mattermost API client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                Mattermost API client secret.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the Mattermost third-party integration.";
++      };
++      dropbox = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                Dropbox API client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                Dropbox API client secret.
++              '';
++            };
++            appKey = mkOption {
++              type = types.str;
++              description = ''
++                Dropbox app key.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the Dropbox third-party integration.";
++      };
++      google = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            clientID = mkOption {
++              type = types.str;
++              description = ''
++                Google API client ID.
++              '';
++            };
++            clientSecret = mkOption {
++              type = types.str;
++              description = ''
++                Google API client secret.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the Google third-party integration.";
++      };
++      ldap = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            providerName = mkOption {
++              type = types.str;
++              default = "";
++              description = ''
++                Optional name to be displayed at login form, indicating the LDAP provider.
++              '';
++            };
++            url = mkOption {
++              type = types.str;
++              example = "ldap://localhost";
++              description = ''
++                URL of LDAP server.
++              '';
++            };
++            bindDn = mkOption {
++              type = types.str;
++              description = ''
++                Bind DN for LDAP access.
++              '';
++            };
++            bindCredentials = mkOption {
++              type = types.str;
++              description = ''
++                Bind credentials for LDAP access.
++              '';
++            };
++            searchBase = mkOption {
++              type = types.str;
++              example = "o=users,dc=example,dc=com";
++              description = ''
++                LDAP directory to begin search from.
++              '';
++            };
++            searchFilter = mkOption {
++              type = types.str;
++              example = "(uid={{username}})";
++              description = ''
++                LDAP filter to search with.
++              '';
++            };
++            searchAttributes = mkOption {
++              type = types.listOf types.str;
++              example = [ "displayName" "mail" ];
++              description = ''
++                LDAP attributes to search with.
++              '';
++            };
++            userNameField = mkOption {
++              type = types.str;
++              default = "";
++              description = ''
++                LDAP field which is used as the username on HedgeDoc.
++                By default <option>useridField</option> is used.
++              '';
++            };
++            useridField = mkOption {
++              type = types.str;
++              example = "uid";
++              description = ''
++                LDAP field which is a unique identifier for users on HedgeDoc.
++              '';
++            };
++            tlsca = mkOption {
++              type = types.str;
++              example = "server-cert.pem,root.pem";
++              description = ''
++                Root CA for LDAP TLS in PEM format.
++              '';
++            };
++          };
++        });
++        default = null;
++        description = "Configure the LDAP integration.";
++      };
++      saml = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            idpSsoUrl = mkOption {
++              type = types.str;
++              example = "https://idp.example.com/sso";
++              description = ''
++                IdP authentication endpoint.
++              '';
++            };
++            idpCert = mkOption {
++              type = types.path;
++              example = "/path/to/cert.pem";
++              description = ''
++                Path to IdP certificate file in PEM format.
++              '';
++            };
++            issuer = mkOption {
++              type = types.str;
++              default = "";
++              description = ''
++                Optional identity of the service provider.
++                This defaults to the server URL.
++              '';
++            };
++            identifierFormat = mkOption {
++              type = types.str;
++              default = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress";
++              description = ''
++                Optional name identifier format.
++              '';
++            };
++            groupAttribute = mkOption {
++              type = types.str;
++              default = "";
++              example = "memberOf";
++              description = ''
++                Optional attribute name for group list.
++              '';
++            };
++            externalGroups = mkOption {
++              type = types.listOf types.str;
++              default = [];
++              example = [ "Temporary-staff" "External-users" ];
++              description = ''
++                Excluded group names.
++              '';
++            };
++            requiredGroups = mkOption {
++              type = types.listOf types.str;
++              default = [];
++              example = [ "Hedgedoc-Users" ];
++              description = ''
++                Required group names.
++              '';
++            };
++            attribute = {
++              id = mkOption {
++                type = types.str;
++                default = "";
++                description = ''
++                  Attribute map for `id'.
++                  Defaults to `NameID' of SAML response.
++                '';
++              };
++              username = mkOption {
++                type = types.str;
++                default = "";
++                description = ''
++                  Attribute map for `username'.
++                  Defaults to `NameID' of SAML response.
++                '';
++              };
++              email = mkOption {
++                type = types.str;
++                default = "";
++                description = ''
++                  Attribute map for `email'.
++                  Defaults to `NameID' of SAML response if
++                  <option>identifierFormat</option> has
++                  the default value.
++                '';
++              };
++            };
++          };
++        });
++        default = null;
++        description = "Configure the SAML integration.";
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    assertions = [
++      { assertion = cfg.configuration.db == {} -> (
++          cfg.configuration.dbURL != "" && cfg.configuration.dbURL != null
++        );
++        message = "Database configuration for HedgeDoc missing."; }
++    ];
++    users.groups.${name} = {};
++    users.users.${name} = {
++      description = "HedgeDoc service user";
++      group = name;
++      extraGroups = cfg.groups;
++      home = cfg.workDir;
++      createHome = true;
++      isSystemUser = true;
++    };
++
++    systemd.services.hedgedoc = {
++      description = "HedgeDoc Service";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "networking.target" ];
++      serviceConfig = {
++        WorkingDirectory = cfg.workDir;
++        ExecStart = "${pkgs.hedgedoc}/bin/hedgedoc";
++        Environment = [
++          "CMD_CONFIG_FILE=${prettyJSON cfg.configuration}"
++          "NODE_ENV=production"
++        ];
++        Restart = "always";
++        User = name;
++        PrivateTmp = true;
++      };
++    };
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 63e3f36a4c4d..c80aeef26bb6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -57,7 +57,6 @@ in
+   cjdns = handleTest ./cjdns.nix {};
+   clickhouse = handleTest ./clickhouse.nix {};
+   cloud-init = handleTest ./cloud-init.nix {};
+-  codimd = handleTest ./codimd.nix {};
+   consul = handleTest ./consul.nix {};
+   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+@@ -140,6 +139,7 @@ in
+   handbrake = handleTestOn ["x86_64-linux"] ./handbrake.nix {};
+   haproxy = handleTest ./haproxy.nix {};
+   hardened = handleTest ./hardened.nix {};
++  hedgedoc = handleTest ./hedgedoc.nix {};
+   # 9pnet_virtio used to mount /nix partition doesn't support
+   # hibernation. This test happens to work on x86_64-linux but
+   # not on other platforms.
+diff --git a/nixos/tests/codimd.nix b/nixos/tests/codimd.nix
+deleted file mode 100644
+index b1acbf4a8322..000000000000
+--- a/nixos/tests/codimd.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-import ./make-test-python.nix ({ pkgs, lib, ... }:
+-{
+-  name = "codimd";
+-
+-  meta = with lib.maintainers; {
+-    maintainers = [ willibutz ];
+-  };
+-
+-  nodes = {
+-    codimdSqlite = { ... }: {
+-      services = {
+-        codimd = {
+-          enable = true;
+-          configuration.dbURL = "sqlite:///var/lib/codimd/codimd.db";
+-        };
+-      };
+-    };
+-
+-    codimdPostgres = { ... }: {
+-      systemd.services.codimd.after = [ "postgresql.service" ];
+-      services = {
+-        codimd = {
+-          enable = true;
+-          configuration.dbURL = "postgres://codimd:snakeoilpassword@localhost:5432/codimddb";
+-        };
+-        postgresql = {
+-          enable = true;
+-          initialScript = pkgs.writeText "pg-init-script.sql" ''
+-            CREATE ROLE codimd LOGIN PASSWORD 'snakeoilpassword';
+-            CREATE DATABASE codimddb OWNER codimd;
+-          '';
+-        };
+-      };
+-    };
+-  };
+-
+-  testScript = ''
+-    start_all()
+-
+-    with subtest("CodiMD sqlite"):
+-        codimdSqlite.wait_for_unit("codimd.service")
+-        codimdSqlite.wait_for_open_port(3000)
+-        codimdSqlite.wait_until_succeeds("curl -sSf http://localhost:3000/new")
+-
+-    with subtest("CodiMD postgres"):
+-        codimdPostgres.wait_for_unit("postgresql.service")
+-        codimdPostgres.wait_for_unit("codimd.service")
+-        codimdPostgres.wait_for_open_port(5432)
+-        codimdPostgres.wait_for_open_port(3000)
+-        codimdPostgres.wait_until_succeeds("curl -sSf http://localhost:3000/new")
+-  '';
+-})
+diff --git a/nixos/tests/hedgedoc.nix b/nixos/tests/hedgedoc.nix
+new file mode 100644
+index 000000000000..456884d0467f
+--- /dev/null
++++ b/nixos/tests/hedgedoc.nix
+@@ -0,0 +1,52 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
++{
++  name = "hedgedoc";
++
++  meta = with lib.maintainers; {
++    maintainers = [ willibutz ];
++  };
++
++  nodes = {
++    hedgedocSqlite = { ... }: {
++      services = {
++        hedgedoc = {
++          enable = true;
++          configuration.dbURL = "sqlite:///var/lib/hedgedoc/hedgedoc.db";
++        };
++      };
++    };
++
++    hedgedocPostgres = { ... }: {
++      systemd.services.hedgedoc.after = [ "postgresql.service" ];
++      services = {
++        hedgedoc = {
++          enable = true;
++          configuration.dbURL = "postgres://hedgedoc:snakeoilpassword@localhost:5432/hedgedocdb";
++        };
++        postgresql = {
++          enable = true;
++          initialScript = pkgs.writeText "pg-init-script.sql" ''
++            CREATE ROLE hedgedoc LOGIN PASSWORD 'snakeoilpassword';
++            CREATE DATABASE hedgedocdb OWNER hedgedoc;
++          '';
++        };
++      };
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    with subtest("HedgeDoc sqlite"):
++        hedgedocSqlite.wait_for_unit("hedgedoc.service")
++        hedgedocSqlite.wait_for_open_port(3000)
++        hedgedocSqlite.wait_until_succeeds("curl -sSf http://localhost:3000/new")
++
++    with subtest("HedgeDoc postgres"):
++        hedgedocPostgres.wait_for_unit("postgresql.service")
++        hedgedocPostgres.wait_for_unit("hedgedoc.service")
++        hedgedocPostgres.wait_for_open_port(5432)
++        hedgedocPostgres.wait_for_open_port(3000)
++        hedgedocPostgres.wait_until_succeeds("curl -sSf http://localhost:3000/new")
++  '';
++})
