@@ -1,15 +1,36 @@
-From: "ilian" <ilian@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: fix typo when specifying maintainers list
-Date: Thu, 14 Jan 2021 22:33:17 +0000
-Message-ID: <109303.c760517909@nixpkgs.nixlore.dev>
-In-Reply-To: <109303@nixpkgs.nixlore.dev>
-References: <109303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aioswitcher: init at 1.2.2
+Date: Thu, 14 Jan 2021 22:34:07 +0000
+Message-ID: <109408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109303#issuecomment-760517909
-X-GitHub-Login: ilian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109408
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 The commit 1fde3c35619bd445357077d816c72b0e589e0775 that introduced the typo does not seem to be part of any of the stable nixos branches so backporting does not apply in this case, right?
+###### Motivation for this change
+Python module to interact with Switcher water heater
+
+https://github.com/TomerFi/aioswitcher
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109408
+base-commit: ddad87f26aaa4876d73444af9faac6499d006040
