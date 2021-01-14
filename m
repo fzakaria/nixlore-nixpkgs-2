@@ -1,26 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-headless-experimental, factorio-experimental, factorio-demo-experimental: 1.1.8 -> 1.1.10
-Date: Thu, 14 Jan 2021 15:24:20 +0000
-Message-ID: <109366.c760266803@nixpkgs.nixlore.dev>
-In-Reply-To: <109366@nixpkgs.nixlore.dev>
-References: <109366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profanity: 0.9.5 -> 0.10.0
+Date: Thu, 14 Jan 2021 15:24:23 +0000
+Message-ID: <109369.c760266843@nixpkgs.nixlore.dev>
+In-Reply-To: <109369@nixpkgs.nixlore.dev>
+References: <109369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109366#issuecomment-760266803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109369#issuecomment-760266843
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 109369` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 109366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  1 package marked as broken and skipped:
 
-  1 package failed to build and are new build failure:
-
-- factorio-experimental: log was empty
-
-1 package built:
-
-- factorio-headless-experimental
+- profanity
