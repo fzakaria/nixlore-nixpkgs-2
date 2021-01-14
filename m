@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webbrowser: mark as broken
-Date: Thu, 14 Jan 2021 15:41:41 +0000
-Message-ID: <108700.c760278273@nixpkgs.nixlore.dev>
-In-Reply-To: <108700@nixpkgs.nixlore.dev>
-References: <108700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-netapp: 0.14.0 -> 0.15.0
+Date: Thu, 14 Jan 2021 16:06:06 +0000
+Message-ID: <108768.c760293749@nixpkgs.nixlore.dev>
+In-Reply-To: <108768@nixpkgs.nixlore.dev>
+References: <108768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108700#issuecomment-760278273
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108768#issuecomment-760293749
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/442
+I probably updated this by accident
