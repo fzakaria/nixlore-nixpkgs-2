@@ -1,17 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.0.22 -> 2.0.23
-Date: Thu, 14 Jan 2021 18:49:23 +0000
-Message-ID: <109367.c760397260@nixpkgs.nixlore.dev>
-In-Reply-To: <109367@nixpkgs.nixlore.dev>
-References: <109367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-abel: init at 1.0.0
+Date: Thu, 14 Jan 2021 18:50:12 +0000
+Message-ID: <109330.rc557615578@nixpkgs.nixlore.dev>
+In-Reply-To: <109330.rc557086800@nixpkgs.nixlore.dev>
+References: <109330@nixpkgs.nixlore.dev> <109330.rc557086800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109367#issuecomment-760397260
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109330#discussion_r557615578
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the podman test was failing before this PR
+> diff --git a/pkgs/development/coq-modules/mathcomp-abel/default.nix b/pkgs/development/coq-modules/mathcomp-abel/default.nix
+> @@ -0,0 +1,22 @@
+> +{ coq, mkCoqDerivation, mathcomp, mathcomp-real-closed, lib, version ? null }:
+> +
+> +with lib; mkCoqDerivation {
+> +
+> +  namePrefix = [ "coq" "mathcomp" ];
 
-It doesn't seem to be broken, it passes for me.
+May I ask why this is not a good practice and where it is documented?
