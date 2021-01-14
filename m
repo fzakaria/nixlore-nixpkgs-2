@@ -1,34 +1,33 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Docker plugin support
-Date: Thu, 14 Jan 2021 15:25:32 +0000
-Message-ID: <109372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.NetHTTPSNB: fix stdenv.lib -> lib
+Date: Thu, 14 Jan 2021 15:25:49 +0000
+Message-ID: <109373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109372
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109373
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Currently, you can only create docker containers. What's missing in the dockerTools is support to install and build [plugins](https://grafana.com/docs/loki/latest/clients/docker-driver/) and some way to add them to the docker runtime as a package.
+###### Motivation for this change
 
-A typical use case for this is to use the [Grafana Loki docker-driver](https://grafana.com/docs/loki/latest/clients/docker-driver/) to directly aggregate docker log output into [Grafana Loki](https://grafana.com/oss/loki/).
+Forgot point out when reviewing #109299
 
-End result something like this:
-```nix
-virtualisation.docker = {
-  enable = true;
-  plugins = with pkgs.dockerPlugins; [ loki ];
-}
-```
+###### Things done
 
-**Metadata**
-
-* homepage URL: [Grafana](https://grafana.com/)
-* source URL: [Grafana Loki docker-driver](https://github.com/grafana/loki/blob/master/cmd/docker-driver/README.md)
-* license: [Apache License 2.0](https://github.com/grafana/loki/blob/master/LICENSE)
-* platforms: unix, linux, darwin
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109372
+GitHub: https://github.com/NixOS/nixpkgs/pull/109373
+base-commit: 792103c8bdffb8df377dbab468636996a044bcc6
