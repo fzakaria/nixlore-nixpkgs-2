@@ -1,74 +1,42 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] element-desktop: 1.7.15 -> 1.7.16
-Date: Thu, 14 Jan 2021 06:41:59 +0000
-Message-ID: <109340.patch.083ba6b7f1cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] packer: 1.6.5 -> 1.6.6
+Date: Thu, 14 Jan 2021 06:42:00 +0000
+Message-ID: <109340.patch.1a3cf3c5393d@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/083ba6b7f1cb2b191e065070edaa7070cb3b8932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/1a3cf3c5393d5c0ec460c7a2ba9d6d008984be15
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-web/releases/tag/v1.7.16
-(cherry picked from commit b9dabe736aac437bd0a4ca43c3e91ecd9b9be25f)
+https://github.com/hashicorp/packer/releases/tag/v1.6.6
+(cherry picked from commit d36f00235ee4f05ab820d2041832e3c5c76b4078)
 ---
- .../element/element-desktop-package.json                  | 2 +-
- .../element/element-desktop-yarndeps.nix                  | 8 ++++----
- .../instant-messengers/element/element-desktop.nix        | 4 ++--
- 3 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/packer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 2bc223d5c618..7a735e59dcbd 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "src/electron-main.js",
--  "version": "1.7.15",
-+  "version": "1.7.16",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-index 21374014c886..08c3d2554c9a 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-@@ -3042,11 +3042,11 @@
-       };
-     }
-     {
--      name = "ini___ini_1.3.5.tgz";
-+      name = "ini___ini_1.3.8.tgz";
-       path = fetchurl {
--        name = "ini___ini_1.3.5.tgz";
--        url  = "https://registry.yarnpkg.com/ini/-/ini-1.3.5.tgz";
--        sha1 = "eee25f56db1c9ec6085e0c22778083f596abf927";
-+        name = "ini___ini_1.3.8.tgz";
-+        url  = "https://registry.yarnpkg.com/ini/-/ini-1.3.8.tgz";
-+        sha1 = "a29da425b48806f34767a4efce397269af28432c";
-       };
-     }
-     {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index d5dac9655ef4..b8845871d7c4 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index b44f50a37ad8..8570e10a07c3 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub }:
+ buildGoPackage rec {
+   pname = "packer";
+-  version = "1.6.5";
++  version = "1.6.6";
  
- let
-   executableName = "element-desktop";
--  version = "1.7.15";
-+  version = "1.7.16";
-   src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "element-desktop";
+   goPackagePath = "github.com/hashicorp/packer";
+ 
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "packer";
      rev = "v${version}";
--    sha256 = "sha256-7kWf8MXSB4/sX1bjMsfkzgzElS/AYu5VHAKGcqgvH54=";
-+    sha256 = "sha256-mdHsw1Vi+2hrAF7biX3pJqfRaZU2lpw9zUZdcCm717g=";
+-    sha256 = "sha256-M4PZnqdU5+w/B821cs1bJYzeilqdZ93fh5PErVgqBOQ=";
++    sha256 = "sha256-kFDy8Zlx+D5JDyNlAmB/ICTe4K9s6KDbALP5pom5OQg=";
    };
-   electron = electron_9;
  
+   meta = with stdenv.lib; {
