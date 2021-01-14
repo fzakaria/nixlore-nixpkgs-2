@@ -1,63 +1,57 @@
 From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] darwin.Libinfo: add appleHeaders
-Date: Thu, 14 Jan 2021 14:57:55 +0000
-Message-ID: <109368.patch.c08b0b360aab@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] darwin.CommonCrypto: add appleHeaders
+Date: Thu, 14 Jan 2021 14:57:56 +0000
+Message-ID: <109368.patch.4da71ef5af68@nixpkgs.nixlore.dev>
 In-Reply-To: <109368@nixpkgs.nixlore.dev>
 References: <109368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368/commits/c08b0b360aab53c067e3da10fd4d0ea268aa23d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368/commits/4da71ef5af6829ba3907e0fcb7bf3ab7645a1345
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apple-source-releases/Libinfo/default.nix | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ .../CommonCrypto/default.nix                  | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libinfo/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libinfo/default.nix
-index add51a61d3d3..5481ae74d38d 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libinfo/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libinfo/default.nix
-@@ -11,4 +11,40 @@ appleDerivation {
-     export DSTROOT=$out
-     sh xcodescripts/install_files.sh
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/default.nix b/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/default.nix
+index 609cd579f9f6..476a77c59d7f 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/default.nix
+@@ -6,6 +6,34 @@ appleDerivation {
+     cp include/* $out/include/CommonCrypto
    '';
-+
+ 
 +  appleHeaders = ''
-+    aliasdb.h
-+    bootparams.h
-+    configuration_profile.h
-+    grp.h
-+    ifaddrs.h
-+    ils.h
-+    kvbuf.h
-+    libinfo.h
-+    libinfo_muser.h
-+    membership.h
-+    membershipPriv.h
-+    netdb.h
-+    netdb_async.h
-+    ntsid.h
-+    printerdb.h
-+    pwd.h
-+    rpc/auth.h
-+    rpc/auth_unix.h
-+    rpc/clnt.h
-+    rpc/pmap_clnt.h
-+    rpc/pmap_prot.h
-+    rpc/pmap_rmt.h
-+    rpc/rpc.h
-+    rpc/rpc_msg.h
-+    rpc/svc.h
-+    rpc/svc_auth.h
-+    rpc/types.h
-+    rpc/xdr.h
-+    rpcsvc/yp_prot.h
-+    rpcsvc/ypclnt.h
-+    si_data.h
-+    si_module.h
-+    thread_data.h
++    CommonCrypto/CommonBaseXX.h
++    CommonCrypto/CommonBigNum.h
++    CommonCrypto/CommonCMACSPI.h
++    CommonCrypto/CommonCRC.h
++    CommonCrypto/CommonCrypto.h
++    CommonCrypto/CommonCryptoError.h
++    CommonCrypto/CommonCryptoPriv.h
++    CommonCrypto/CommonCryptor.h
++    CommonCrypto/CommonCryptorSPI.h
++    CommonCrypto/CommonDH.h
++    CommonCrypto/CommonDigest.h
++    CommonCrypto/CommonDigestSPI.h
++    CommonCrypto/CommonECCryptor.h
++    CommonCrypto/CommonHMAC.h
++    CommonCrypto/CommonHMacSPI.h
++    CommonCrypto/CommonKeyDerivation.h
++    CommonCrypto/CommonKeyDerivationSPI.h
++    CommonCrypto/CommonNumerics.h
++    CommonCrypto/CommonRSACryptor.h
++    CommonCrypto/CommonRandom.h
++    CommonCrypto/CommonRandomSPI.h
++    CommonCrypto/CommonSymmetricKeywrap.h
++    CommonCrypto/aes.h
++    CommonCrypto/lionCompat.h
++    CommonCrypto/module.modulemap
 +  '';
- }
++
+   meta = with lib; {
+     maintainers = with maintainers; [ copumpkin ];
+     platforms   = platforms.darwin;
