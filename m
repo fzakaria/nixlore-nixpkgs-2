@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zenith: 0.11.0 -> 0.12.0
-Date: Thu, 14 Jan 2021 14:29:49 +0000
-Message-ID: <109311.closed.1610634589@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jan 2021 14:29:52 +0000
+Message-ID: <109311.reopened.1610634592@nixpkgs.nixlore.dev>
 In-Reply-To: <109311@nixpkgs.nixlore.dev>
 References: <109311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
