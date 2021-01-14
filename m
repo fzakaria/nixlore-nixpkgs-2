@@ -1,53 +1,88 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Shrink the ZFS closure by making mail support optional
-Date: Thu, 14 Jan 2021 08:02:44 +0000
-Message-ID: <109345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/zfs: make zed mail optional
+Date: Thu, 14 Jan 2021 08:02:45 +0000
+Message-ID: <109345.patch.370df31f1cac@nixpkgs.nixlore.dev>
+In-Reply-To: <109345@nixpkgs.nixlore.dev>
+References: <109345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109345/commits/370df31f1cacdac2f78072a30911fef7a81fb274
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/83865.
-```sh
-# in a nixpkgs checkout
-$ nix why-depends -f. zfs mariadb-connector-c
-'/nix/store/7s4kkijwv4wd3sl6jgn20yjai8zvini6-zfs-user-2.0.0' does not depend on '/nix/store/1h8r94mfhlfqd2wxqqnzff5rhjbrpimf-mariadb-connector-c-3.1.8'
-
-$ nix why-depends -f. zfs openssl.dev
-'/nix/store/7s4kkijwv4wd3sl6jgn20yjai8zvini6-zfs-user-2.0.0' does not depend on '/nix/store/vrsxvbphmqnhz8fww6zv0fa5fi8xipy3-openssl-1.1.1i-dev'
-
-$ nix why-depends -f. zfs mailutils
-'/nix/store/7s4kkijwv4wd3sl6jgn20yjai8zvini6-zfs-user-2.0.0' does not depend on '/nix/store/yjj734x773ydfkz1qx1z640nni1gd9bm-mailutils-3.10'
-
-# in my system flake
-$ nixos-rebuild build --flake .#bootstrap &>/dev/null && nix why-depends ./result nixpkgs#openssl.dev
-'/nix/store/y4mjgvnvrpjhkiz4kkla2m4pckmb399x-nixos-system-scadrial-21.03.20210113.dirty-cosmere' does not depend on '/nix/store/vrsxvbphmqnhz8fww6zv0fa5fi8xipy3-openssl-1.1.1i-dev
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+"zed does not need the ability to send email by default" --Eelco
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 48 +++++++++++++------------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
 
-There's probably a better way to do this, but at least this gets the ball rolling / starts the conversation. Pinged all the people who participated in the original issue.
-
-**TODO:** write docs?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/109345
-base-commit: 70bfc7deb98073df9438772820baf6a9db0ae4db
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index b750820bfa50..f153cce4c726 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -326,30 +326,34 @@ in
+       };
+     };
+ 
+-    services.zfs.zed.settings = mkOption {
+-      type = with types; attrsOf (oneOf [ str int bool (listOf str) ]);
+-      example = literalExample ''
+-        {
+-          ZED_DEBUG_LOG = "/tmp/zed.debug.log";
++    services.zfs.zed = {
++      enableMail = mkEnableOption "ZED's ability to send emails";
+ 
+-          ZED_EMAIL_ADDR = [ "root" ];
+-          ZED_EMAIL_PROG = "mail";
+-          ZED_EMAIL_OPTS = "-s '@SUBJECT@' @ADDRESS@";
++      settings = mkOption {
++        type = with types; attrsOf (oneOf [ str int bool (listOf str) ]);
++        example = literalExample ''
++          {
++            ZED_DEBUG_LOG = "/tmp/zed.debug.log";
+ 
+-          ZED_NOTIFY_INTERVAL_SECS = 3600;
+-          ZED_NOTIFY_VERBOSE = false;
++            ZED_EMAIL_ADDR = [ "root" ];
++            ZED_EMAIL_PROG = "mail";
++            ZED_EMAIL_OPTS = "-s '@SUBJECT@' @ADDRESS@";
+ 
+-          ZED_USE_ENCLOSURE_LEDS = true;
+-          ZED_SCRUB_AFTER_RESILVER = false;
+-        }
+-      '';
+-      description = ''
+-        ZFS Event Daemon /etc/zfs/zed.d/zed.rc content
+-
+-        See
+-        <citerefentry><refentrytitle>zed</refentrytitle><manvolnum>8</manvolnum></citerefentry>
+-        for details on ZED and the scripts in /etc/zfs/zed.d to find the possible variables
+-      '';
++            ZED_NOTIFY_INTERVAL_SECS = 3600;
++            ZED_NOTIFY_VERBOSE = false;
++
++            ZED_USE_ENCLOSURE_LEDS = true;
++            ZED_SCRUB_AFTER_RESILVER = false;
++          }
++        '';
++        description = ''
++          ZFS Event Daemon /etc/zfs/zed.d/zed.rc content
++
++          See
++          <citerefentry><refentrytitle>zed</refentrytitle><manvolnum>8</manvolnum></citerefentry>
++          for details on ZED and the scripts in /etc/zfs/zed.d to find the possible variables
++        '';
++      };
+     };
+   };
+ 
+@@ -437,7 +441,7 @@ in
+       };
+ 
+       services.zfs.zed.settings = {
+-        ZED_EMAIL_PROG = mkDefault "${pkgs.mailutils}/bin/mail";
++        ZED_EMAIL_PROG = mkIf cfgZED.enableMail (mkDefault "${pkgs.mailutils}/bin/mail");
+         PATH = lib.makeBinPath [
+           cfgZfs.package
+           pkgs.coreutils
