@@ -1,28 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 2.2.0 -> 2.3.0
-Date: Thu, 14 Jan 2021 19:18:49 +0000
-Message-ID: <109391.r568545828@nixpkgs.nixlore.dev>
-In-Reply-To: <109391@nixpkgs.nixlore.dev>
-References: <109391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
+Date: Thu, 14 Jan 2021 19:19:23 +0000
+Message-ID: <109296.rc557631642@nixpkgs.nixlore.dev>
+In-Reply-To: <109296.patch.f87d3840c9cf@nixpkgs.nixlore.dev>
+References: <109296@nixpkgs.nixlore.dev> <109296.patch.f87d3840c9cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109391#pullrequestreview-568545828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#discussion_r557631642
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
+> @@ -1,28 +1,40 @@
+> [...]
+> +, libcap_ng
+> +, libqb
+> +, libseccomp
+> +, polkit
+> +, protobuf
+> +, audit
+> +, libgcrypt ? null
+> +, libsodium ? null
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/109391#issuecomment-760411025)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
-
-```bash
-...pr-109391/results/gdu/bin]$ ./gdu -v
-Version:	 2.3.0
+```suggestion
+, libgcrypt
+, libsodium
 ```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
