@@ -1,24 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jumper149" <jumper149@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: replace mplayer with mpv
-Date: Thu, 14 Jan 2021 18:09:16 +0000
-Message-ID: <109382.c760368476@nixpkgs.nixlore.dev>
-In-Reply-To: <109382@nixpkgs.nixlore.dev>
-References: <109382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2: 0.2.2 -> 0.3.0
+Date: Thu, 14 Jan 2021 18:15:55 +0000
+Message-ID: <109388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109382#issuecomment-760368476
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109388
+X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+New idris2 release.
 
-Result of `nixpkgs-review pr 109382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-3 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- anki
-- ankisyncd
-- mnemosyne
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109388
+base-commit: 2416b9da70719402edd473b0bc26bd879c6a6a9c
