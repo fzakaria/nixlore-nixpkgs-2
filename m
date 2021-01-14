@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.0.22 -> 2.0.23
-Date: Thu, 14 Jan 2021 16:03:24 +0000
-Message-ID: <109367.r568381041@nixpkgs.nixlore.dev>
-In-Reply-To: <109367@nixpkgs.nixlore.dev>
-References: <109367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 7.3.6 -> 7.3.7
+Date: Thu, 14 Jan 2021 16:05:58 +0000
+Message-ID: <109377.c760293671@nixpkgs.nixlore.dev>
+In-Reply-To: <109377@nixpkgs.nixlore.dev>
+References: <109377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109367#pullrequestreview-568381041
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109377#issuecomment-760293671
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 109367 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- buildah
-- conmon
-- cri-o
-- podman
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@SuperSandro2000 Yes, as @jonringer wrote, this is just a patch release with bug fixes, so it should be backported
