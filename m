@@ -1,25 +1,22 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] darwin: check apple headers
-Date: Thu, 14 Jan 2021 15:13:00 +0000
-Message-ID: <109368.rc557468179@nixpkgs.nixlore.dev>
-In-Reply-To: <109368.rc557457632@nixpkgs.nixlore.dev>
-References: <109368@nixpkgs.nixlore.dev> <109368.rc557457632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.11.1 -> 0.12.1
+Date: Thu, 14 Jan 2021 15:13:09 +0000
+Message-ID: <109358.c760259625@nixpkgs.nixlore.dev>
+In-Reply-To: <109358@nixpkgs.nixlore.dev>
+References: <109358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368#discussion_r557468179
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109358#issuecomment-760259625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-> @@ -1,7 +1,7 @@
->  { lib, stdenv, appleDerivation, cpio, xnu, Libc, Libm, libdispatch, cctools, Libinfo
->  , dyld, Csu, architecture, libclosure, CarbonHeaders, ncurses, CommonCrypto
->  , copyfile, removefile, libresolv, Libnotify, libplatform, libpthread
-> -, mDNSResponder, launchd, libutil, hfs, darling, darwin-stubs }:
-> +, mDNSResponder, launchd, libutil, hfs, darling, darwin-stubs, ... }:
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-We explicitly overwrite all packages with `{ headersOnly = true; }` for Libsystem by default, it will input extra unexpected arguments. Using `...` can ignore them, and should not cause unnecessary rebuild if not use.  
+Result of `nixpkgs-review pr 109358` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/6cfc811f415638127d6d6952375a31c6cfe4459e/pkgs/os-specific/darwin/apple-source-releases/default.nix#L253-L259
+1 package built:
+
+- reuse
