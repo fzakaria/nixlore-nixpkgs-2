@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luna-icons: 0.9.1 -> 0.9.2
-Date: Thu, 14 Jan 2021 13:25:56 +0000
-Message-ID: <109359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luna-icons: 0.9.1 -> 0.9.2
+Date: Thu, 14 Jan 2021 13:25:57 +0000
+Message-ID: <109359.patch.7cf816bed7a5@nixpkgs.nixlore.dev>
+In-Reply-To: <109359@nixpkgs.nixlore.dev>
+References: <109359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109359/commits/7cf816bed7a5e74bfb74957f6e04214f59c2b873
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.9.2](https://github.com/darkomarko42/Luna-Icons/releases/tag/0.9.2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109359
-base-commit: 7d9c32f7437cb1d51df7f2e64144c083517aa320
+ pkgs/data/icons/luna-icons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
+index 702d4293f2a0..b3513818df87 100644
+--- a/pkgs/data/icons/luna-icons/default.nix
++++ b/pkgs/data/icons/luna-icons/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "luna-icons";
+-  version = "0.9.1";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0mz5cayjgsc109nv7kdkn3gn1n79bl3hb773lrzrr0k2zblxg353";
++    sha256 = "0ajx7yjkgj5ynbjmd6k3cldjn0qr51h6k80hjgr7vqd0ybyylh5p";
+   };
+ 
+   nativeBuildInputs = [
