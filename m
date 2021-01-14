@@ -1,27 +1,22 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: 0.9.5 -> 0.10.0
-Date: Thu, 14 Jan 2021 15:10:49 +0000
-Message-ID: <109369.rc557466543@nixpkgs.nixlore.dev>
-In-Reply-To: <109369.rc557464041@nixpkgs.nixlore.dev>
-References: <109369@nixpkgs.nixlore.dev> <109369.rc557464041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.11.1 -> 0.12.1
+Date: Thu, 14 Jan 2021 15:11:07 +0000
+Message-ID: <109358.c760258346@nixpkgs.nixlore.dev>
+In-Reply-To: <109358@nixpkgs.nixlore.dev>
+References: <109358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109369#discussion_r557466543
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109358#issuecomment-760258346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-> @@ -22,20 +22,16 @@ with stdenv.lib;
-> [...]
->      repo = "profanity";
->      rev = version;
-> -    sha256 = "14vbblf639f90bb4npg2xv53cpvk9am9ic4pmc1vnv4m3zsndjg5";
-> +    sha256 = "0a9rzhnivxcr8v02xxzrbck7pvvv4c66ap2zy0gzxhri5p8ac03r";
->    };
->  
->    patches = [
-> -    (fetchpatch {
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Argh, sorry.
+Result of `nixpkgs-review pr 109358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- reuse
