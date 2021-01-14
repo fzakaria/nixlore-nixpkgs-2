@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Thu, 14 Jan 2021 07:00:14 +0000
-Message-ID: <108041.rc557079201@nixpkgs.nixlore.dev>
-In-Reply-To: <108041.patch.fb7b08de3220@nixpkgs.nixlore.dev>
-References: <108041@nixpkgs.nixlore.dev> <108041.patch.fb7b08de3220@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jan 2021 09:14:33 +0000
+Message-ID: <108041.rc557245126@nixpkgs.nixlore.dev>
+In-Reply-To: <108041.rc557079201@nixpkgs.nixlore.dev>
+References: <108041@nixpkgs.nixlore.dev> <108041.rc557079201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#discussion_r557079201
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#discussion_r557245126
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage    = "http://www.riverbankcomputing.co.uk/";
 > +    license     = licenses.gpl3Only;
 
-maintainers?
+Added me as maintainer.
