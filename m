@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuse: init at 0.8
-Date: Thu, 14 Jan 2021 20:22:12 +0000
-Message-ID: <109064.r568596605@nixpkgs.nixlore.dev>
-In-Reply-To: <109064@nixpkgs.nixlore.dev>
-References: <109064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vlc: add skin support
+Date: Thu, 14 Jan 2021 22:02:13 +0000
+Message-ID: <109235.rc557727204@nixpkgs.nixlore.dev>
+In-Reply-To: <109235.rc557609038@nixpkgs.nixlore.dev>
+References: <109235@nixpkgs.nixlore.dev> <109235.rc557609038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109064#pullrequestreview-568596605
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109235#discussion_r557727204
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+> @@ -11,6 +11,7 @@
+>  , onlyLibVLC ? false
+>  , withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null, wrapQtAppsHook ? null
+>  , jackSupport ? false
+> +, skins2Support ? true, freetype ? null
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+In this case, I was doing like the withQt5 example
+
+If the package for some reason doesn't exist no problem if that flag is turned off.
