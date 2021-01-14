@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: init at 12
-Date: Thu, 14 Jan 2021 14:37:08 +0000
-Message-ID: <109363.r568291908@nixpkgs.nixlore.dev>
-In-Reply-To: <109363@nixpkgs.nixlore.dev>
-References: <109363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago 1.6.1 -> 1.8.0
+Date: Thu, 14 Jan 2021 14:38:13 +0000
+Message-ID: <109339.c760237072@nixpkgs.nixlore.dev>
+In-Reply-To: <109339@nixpkgs.nixlore.dev>
+References: <109339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109363#pullrequestreview-568291908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109339#issuecomment-760237072
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Gross.  fixing.
+
+This is what I get for not rebasing onto master for a month.  Performed a manual rebase, testing before pushing.
