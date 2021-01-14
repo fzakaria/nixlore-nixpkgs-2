@@ -1,37 +1,45 @@
-From: "nasirhm" <nasirhussainm14@gmail.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] brave: version updated: 1.16.76 -> 1.17.73
-Date: Thu, 14 Jan 2021 06:42:25 +0000
-Message-ID: <109340.patch.a7daa0f2a0b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] brave: 1.17.73 -> 1.18.70
+Date: Thu, 14 Jan 2021 06:42:26 +0000
+Message-ID: <109340.patch.0977754b62a4@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/a7daa0f2a0b5d768eaa1e675b67e95216eb22a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0977754b62a42a876c040eea81311b3de94aa2d7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version updated for Brave Browser from 1.16.76 to 1.17.73:
-
-- Added a dependency for libxkbcommon.
-- Updated SHA256 for the version bumped brave browser.
-
-Signed-off-by: nasirhm <nasirhussainm14@gmail.com>
-(cherry picked from commit 1f6d64de276c874e48f547f4ecb2760d209f2458)
+(cherry picked from commit 41c20408c32418c606c4aa0eefc80a46333b1fc7)
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/browsers/brave/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 613943cf15f9..4987988eb3e5 100644
+index 4987988eb3e5..d4fd8c27b3a3 100644
 --- a/pkgs/applications/networking/browsers/brave/default.nix
 +++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -62,6 +62,7 @@ rpath = lib.makeLibraryPath [
-   libdrm
-   libpulseaudio
-   libX11
-+  libxkbcommon
-   libXScrnSaver
-   libXcomposite
-   libXcursor
+@@ -70,7 +70,6 @@ rpath = lib.makeLibraryPath [
+   libXext
+   libXfixes
+   libXi
+-  libxkbcommon
+   libXrandr
+   libXrender
+   libXtst
+@@ -89,11 +88,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.17.73";
++  version = "1.18.70";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "18bd6kgzfza5r0y2ggfy82pdpnfr2hzgjcfy9vxqq658z7q3jpqy";
++    sha256 = "08v9r41knmvi3vi27hs8rsjiyrxiidx24zzwz2gbclf4l42sk88j";
+   };
+ 
+   dontConfigure = true;
