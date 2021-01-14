@@ -1,15 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] Merge pull request #107713 from ttuegel/staging-20.09--qt-5.15.2
-Date: Thu, 14 Jan 2021 06:42:49 +0000
-Message-ID: <109340.patch.4cd4cfc02654@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] roundcube: 1.4.9 -> 1.4.10
+Date: Thu, 14 Jan 2021 06:42:50 +0000
+Message-ID: <109340.patch.b43faa27fac1@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/4cd4cfc02654ae90957c8a52103ffdeb536e3307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/b43faa27fac1f9a77454a69400ee9f54a9ac9447
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4cd4cfc02654ae90957c8a52103ffdeb536e3307 is a merge and has no patch of its own.]
+(cherry picked from commit def9669336668fbbe6af73adc703a91ff46403f7)
+---
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 98ce4f25a2e4..05604e936c7f 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.4.9";
++  version = "1.4.10";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "1cpcr3abjq1f2af0ca571y976yni48z3rh3x146c6ninl5ip9b4z";
++    sha256 = "03sjvmnrspkiq0w73xvp1w61pcxhv0djrdm3mvs8h0dp9pfc1n53";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
