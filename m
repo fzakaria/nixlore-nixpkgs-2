@@ -1,53 +1,32 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] redmine: wrap rdm-mailhandler.rb for inbound e-mail capabilities
-Date: Thu, 14 Jan 2021 06:43:04 +0000
-Message-ID: <109340.patch.11515d1a2f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] openssh: fix hpn sha256
+Date: Thu, 14 Jan 2021 06:43:05 +0000
+Message-ID: <109340.patch.04d5b1e8beb6@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/11515d1a2f0315de256e30c47bf6992b76a5589a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/04d5b1e8beb6e0913cf2d1921d8f1f15106dbee8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1288f41c6ee3506654d2f88a204f2f7951b8f664)
+(cherry picked from commit b5794556b43d749bc3a279052213ac5538812e5a)
 ---
- pkgs/applications/version-management/redmine/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/openssh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
-index defbf9c2aec4..4279fdd5f995 100644
---- a/pkgs/applications/version-management/redmine/default.nix
-+++ b/pkgs/applications/version-management/redmine/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, bundlerEnv, ruby }:
-+{ stdenv, fetchurl, bundlerEnv, ruby, makeWrapper }:
- 
- let
-   version = "4.1.1";
-@@ -19,6 +19,7 @@ in
-       sha256 = "1nndy5hz8zvfglxf1f3bsb1pkrfwinfxzkdan1vjs3rkckkszyh5";
-     };
- 
-+    nativeBuildInputs = [ makeWrapper ];
-     buildInputs = [ rubyEnv rubyEnv.wrappedRuby rubyEnv.bundler ];
- 
-     # taken from https://www.redmine.org/issues/33784
-@@ -31,12 +32,14 @@ in
-     '';
- 
-     installPhase = ''
--      mkdir -p $out/share
-+      mkdir -p $out/bin $out/share
-       cp -r . $out/share/redmine
-       for i in config files log plugins public/plugin_assets public/themes tmp; do
-         rm -rf $out/share/redmine/$i
-         ln -fs /run/redmine/$i $out/share/redmine/$i
-       done
-+
-+      makeWrapper ${rubyEnv.wrappedRuby}/bin/ruby $out/bin/rdm-mailhandler.rb --add-flags $out/share/redmine/extra/mail_handler/rdm-mailhandler.rb
-     '';
- 
-     meta = with stdenv.lib; {
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index ac40ad3f1fbb..f8a518ca4dce 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   src = if hpnSupport then
+       fetchurl {
+         url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-${replaceStrings [ "." "p" ] [ "_" "_P" ] version}.tar.gz";
+-        sha256 = "06mr2q8d9kbj145r7mzmpm3a4ilnssibwlbjyy0bjsqrqnrll3zl";
++        sha256 = "1x2afjy1isslbg7qlvhhs4zhj2c8q2h1ljz0fc5b4h9pqcm9j540";
+       }
+     else
+       fetchurl {
