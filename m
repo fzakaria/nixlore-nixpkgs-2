@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webbrowser: mark as broken
-Date: Thu, 14 Jan 2021 17:00:14 +0000
-Message-ID: <108700.r568437025@nixpkgs.nixlore.dev>
-In-Reply-To: <108700@nixpkgs.nixlore.dev>
-References: <108700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Thu, 14 Jan 2021 17:31:43 +0000
+Message-ID: <108562.rc557569534@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.rc552651642@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.rc552651642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108700#pullrequestreview-568437025
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r557569534
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/octave/mk-octave-derivation.nix b/pkgs/development/interpreters/octave/mk-octave-derivation.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    src = src;
+> +
+> +    OCTAVE_HISTFILE = "/dev/null";
+> +
+> +    dontUnpack = true;
+> +
+> +    nativeBuildInputs = [
+> +      octave
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+So instead of having `nativeBuildInputs = [ octave ]`, have `buildInputs = [ octave ]`, @FRidh?
