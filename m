@@ -1,29 +1,32 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools: move everything to the top level
-Date: Thu, 14 Jan 2021 20:19:51 +0000
-Message-ID: <109396.rc557674445@nixpkgs.nixlore.dev>
-In-Reply-To: <109396.patch.3a2ef4bc28cc@nixpkgs.nixlore.dev>
-References: <109396@nixpkgs.nixlore.dev> <109396.patch.3a2ef4bc28cc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cudatext:_1.118.2_=E2=86=92_1.122.3?=
+Date: Thu, 14 Jan 2021 20:20:20 +0000
+Message-ID: <109397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109396#discussion_r557674445
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109397
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -194,7 +194,15 @@ mapAliases ({
->    gdb-multitarget = gdb; # added 2017-11-13
->    gdk_pixbuf = gdk-pixbuf; # added 2019-05-22
->    gettextWithExpat = gettext; # 2016-02-19
-> -  git-hub = gitAndTools.git-hub; # added 2016-04-29
-> +  gitAndTools = self // { # added 2021-01-14
+###### Motivation for this change
+* [Changelog](http://uvviewsoft.com/cudatext/history.txt)
+* Fix #109435
 
-Should we also warn here that `gitAndTools` is deprecated, so people can begin migrating away?
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```suggestion
-  gitAndTools = builtins.trace "gitAndTools has been deprecated and is now an alias to the top level" (self // { # added 2021-01-14
-```
-
-or something.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109397
+base-commit: 12ee7b2c6ce654107cdb557c95132746f6bfb855
