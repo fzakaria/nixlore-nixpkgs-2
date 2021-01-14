@@ -1,81 +1,161 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nixos: fix "nixos-rebuild build-vm-with-bootloader" for EFI systems
-Date: Thu, 14 Jan 2021 06:41:55 +0000
-Message-ID: <109340.patch.9a5a4c705311@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] asciidoctor: add revealjs support
+Date: Thu, 14 Jan 2021 06:41:56 +0000
+Message-ID: <109340.patch.79c739c3bf82@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/9a5a4c705311873d2a78ae30cc23c686ab007041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/79c739c3bf8281440a461d62238cb3b037e37b33
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-rebuild build-vm-with-bootloader` currently fails with the
-default NixOS EFI configuration:
+This allows creating HTML presentations with
+`asciidoctor-revealjs presentation.adoc`.
 
-  $ cat >configuration.nix <<EOF
-  {
-    fileSystems."/".device = "/dev/sda1";
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-  }
-  EOF
+NOTE: The generated HTML file implicitly depend on reveal.js (and I see
+no good way to bundle it with Nix). Either provide reveal.js in a local
+path next to the generated HTML file[1], or override the revealjsdir
+attribute, for example by pointing to an URL (can also be a path):
 
-  $ nixos-rebuild build-vm-with-bootloader -I nixos-config=$PWD/configuration.nix -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-20.09.tar.gz
-  [...]
-  insmod: ERROR: could not insert module /nix/store/1ibmgfr13r8b6xyn4f0wj115819f359c-linux-5.4.83/lib/modules/5.4.83/kernel/fs/efivarfs/efivarfs.ko.xz: No such device
-  mount: /sys/firmware/efi/efivars: mount point does not exist.
-  [    1.908328] reboot: Power down
-  builder for '/nix/store/dx2ycclyknvibrskwmii42sgyalagjxa-nixos-boot-disk.drv' failed with exit code 32
-  [...]
+  asciidoctor-revealjs -a revealjsdir=https://cdn.jsdelivr.net/npm/reveal.js@3.9.2 presentation.adoc
 
-Fix it by setting virtualisation.useEFIBoot = true in qemu-vm.nix, when
-efi is needed.
+Implementation details:
+1. Added "gem 'asciidoctor-revealjs'" to the Gemfile.
+2. Ran "nix-shell -p bundler --run 'bundle lock --update'"
+   from pkgs/tools/typesetting/asciidoctor/.
+3. Hand edited Gemfile.lock to remove all but the asciidoctor-revealjs
+   changes. (Rationale: allow backporting to release-20.09.)
+4. Finish off with "nix-shell -p bundix --run 'bundix'".
 
-And remove the now unneeded configuration in
-./nixos/tests/systemd-boot.nix, since it's handled globally.
+[1] Of course Nix can help with _that_, but that's external to the
+asciidoctor-revealjs program.
 
-Before:
-* release-20.03: successful build, unsuccessful run
-* release-20.09 (and master): unsuccessful build
-
-After:
-* Successful build and run.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/107255
-
-(cherry picked from commit 39fad297fdc87f8718f654f0fdd01c4cacc5b1f8)
+(cherry picked from commit 8f13d3cadac4dd7f4dc147c5ee59d119efb3ddf5)
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 4 ++++
- nixos/tests/systemd-boot.nix             | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/typesetting/asciidoctor/Gemfile    |  1 +
+ .../typesetting/asciidoctor/Gemfile.lock      |  9 ++++
+ .../tools/typesetting/asciidoctor/default.nix |  1 +
+ pkgs/tools/typesetting/asciidoctor/gemset.nix | 42 +++++++++++++++++++
+ 4 files changed, 53 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 42e43f5ee023..d99494015d03 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -596,6 +596,10 @@ in
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile b/pkgs/tools/typesetting/asciidoctor/Gemfile
+index f9329a80a815..702dabee2e07 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile
+@@ -4,6 +4,7 @@ gem 'asciidoctor-diagram'
+ gem 'asciidoctor-pdf'
+ gem 'asciidoctor-epub3'
+ gem 'asciidoctor-mathematical'
++gem 'asciidoctor-revealjs'
+ gem 'coderay'
+ gem 'pygments.rb'
+ gem 'rouge'
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+index c928e9548754..06a1716251a7 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+@@ -28,6 +28,11 @@ GEM
+       safe_yaml (~> 1.0.0)
+       thread_safe (~> 0.3.0)
+       treetop (~> 1.5.0)
++    asciidoctor-revealjs (4.0.1)
++      asciidoctor (>= 2.0.0, < 3.0.0)
++      concurrent-ruby (~> 1.0)
++      thread_safe (~> 0.3.5)
++    asciimath (2.0.1)
+     coderay (1.1.2)
+     concurrent-ruby (1.1.5)
+     css_parser (1.7.0)
+@@ -40,6 +45,9 @@ GEM
+       concurrent-ruby (~> 1.0)
+     mathematical (1.6.12)
+       ruby-enum (~> 0.4)
++    mime-types (3.3.1)
++      mime-types-data (~> 3.2015)
++    mime-types-data (3.2020.1104)
+     mini_portile2 (2.4.0)
+     multi_json (1.13.1)
+     nokogiri (1.10.3)
+@@ -88,6 +96,7 @@ DEPENDENCIES
+   asciidoctor-epub3
+   asciidoctor-mathematical
+   asciidoctor-pdf
++  asciidoctor-revealjs
+   coderay
+   pygments.rb
+   rouge
+diff --git a/pkgs/tools/typesetting/asciidoctor/default.nix b/pkgs/tools/typesetting/asciidoctor/default.nix
+index f875cc26311b..9750b88257b1 100644
+--- a/pkgs/tools/typesetting/asciidoctor/default.nix
++++ b/pkgs/tools/typesetting/asciidoctor/default.nix
+@@ -14,6 +14,7 @@ let
+       "asciidoctor-pdf"
+       "asciidoctor-safe"
+       "asciidoctor-epub3"
++      "asciidoctor-revealjs"
+     ];
  
-     virtualisation.bootDevice = mkDefault (driveDeviceName 1);
- 
-+    virtualisation.useEFIBoot = mkDefault
-+      (config.boot.loader.systemd-boot.enable ||
-+       config.boot.loader.efi.canTouchEfiVariables);
-+
-     virtualisation.pathsInNixDB = [ config.system.build.toplevel ];
- 
-     # FIXME: Consolidate this one day.
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 7a663dd9b428..a37c87bccc28 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -9,7 +9,6 @@ with pkgs.lib;
- let
-   common = {
-     virtualisation.useBootLoader = true;
--    virtualisation.useEFIBoot = true;
-     boot.loader.systemd-boot.enable = true;
-     boot.loader.efi.canTouchEfiVariables = true;
-     environment.systemPackages = [ pkgs.efibootmgr ];
+     buildInputs = [ makeWrapper ];
+diff --git a/pkgs/tools/typesetting/asciidoctor/gemset.nix b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+index 02700962eb28..db47fbf22857 100644
+--- a/pkgs/tools/typesetting/asciidoctor/gemset.nix
++++ b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+@@ -84,6 +84,27 @@
+     };
+     version = "1.5.0.alpha.18";
+   };
++  asciidoctor-revealjs = {
++    dependencies = ["asciidoctor" "concurrent-ruby" "thread_safe"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "084aq9frv4irzgd9ab3xad9i0ml9lb58w0wvg76gnwwr51plbpp4";
++      type = "gem";
++    };
++    version = "4.0.1";
++  };
++  asciimath = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1aapydwwkydbwgz07n7ma3a5jy9n3v0shy6q6j8mi4wr3crhx45a";
++      type = "gem";
++    };
++    version = "2.0.1";
++  };
+   coderay = {
+     groups = ["default"];
+     platforms = [];
+@@ -158,6 +179,27 @@
+     };
+     version = "1.6.12";
+   };
++  mime-types = {
++    dependencies = ["mime-types-data"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1zj12l9qk62anvk9bjvandpa6vy4xslil15wl6wlivyf51z773vh";
++      type = "gem";
++    };
++    version = "3.3.1";
++  };
++  mime-types-data = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0ipjyfwn9nlvpcl8knq3jk4g5f12cflwdbaiqxcq1s7vwfwfxcag";
++      type = "gem";
++    };
++    version = "3.2020.1104";
++  };
+   mini_portile2 = {
+     groups = ["default"];
+     platforms = [];
