@@ -1,31 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Thu, 14 Jan 2021 19:46:48 +0000
-Message-ID: <109394.patch.680d9778e67e@nixpkgs.nixlore.dev>
-In-Reply-To: <109394@nixpkgs.nixlore.dev>
-References: <109394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-settings.stable: 460.27.04 -> 460.32.03
+Date: Thu, 14 Jan 2021 19:48:01 +0000
+Message-ID: <109395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109394/commits/680d9778e67e28893ec88bf91ee1550053a211de
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109395
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 1c5ec6235f83..8827be0f89f3 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -594,7 +594,7 @@
-     "opple" = ps: with ps; [ ]; # missing inputs: pyoppleio
-     "orangepi_gpio" = ps: with ps; [ ]; # missing inputs: OPi.GPIO
-     "oru" = ps: with ps; [ ]; # missing inputs: oru
--    "orvibo" = ps: with ps; [ ]; # missing inputs: orvibo
-+    "orvibo" = ps: with ps; [ orvibo ];
-     "osramlightify" = ps: with ps; [ ]; # missing inputs: lightify
-     "otp" = ps: with ps; [ pyotp ];
-     "ovo_energy" = ps: with ps; [ ]; # missing inputs: ovoenergy
+Nvidia-settings released for latest stable version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109395
+base-commit: c0e177d09f2e62dd5e2acc047cb5f33648eff5bd
