@@ -1,23 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slimserver: add perlPackages.NetHTTPSNB as a dependency
-Date: Thu, 14 Jan 2021 00:06:31 +0000
-Message-ID: <109299.c759836559@nixpkgs.nixlore.dev>
-In-Reply-To: <109299@nixpkgs.nixlore.dev>
-References: <109299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
+Date: Thu, 14 Jan 2021 00:08:22 +0000
+Message-ID: <109309.c759837193@nixpkgs.nixlore.dev>
+In-Reply-To: <109309@nixpkgs.nixlore.dev>
+References: <109309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109299#issuecomment-759836559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-759837193
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+```
+https://github.com/NixOS/nixpkgs/pull/109309
 
-Result of `nixpkgs-review pr 109299` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+1 package marked as broken and skipped:
+nix-exec
 
-2 packages built:
+1 package failed to build:
+hercules-ci-agent
 
-- perl530Packages.NetHTTPSNB
-- perl532Packages.NetHTTPSNB
+53 packages built:
+bundix cabal2nix cachix common-updater-scripts crate2nix crystal2nix dep2nix disnix disnixos dydisnix fusionInventory go2nix hydra-unstable libnixxml lispPackages.quicklisp-to-nix lispPackages.quicklisp-to-nix-system-info nix nix-binary-cache nix-bundle nix-direnv nix-doc nix-du nix-index nix-pin nix-plugins nix-prefetch nix-prefetch-bzr nix-prefetch-cvs nix-prefetch-docker nix-prefetch-git nix-prefetch-hg nix-prefetch-scripts nix-prefetch-svn nix-review nix-serve nix-update nix-update-source nixFlakes nixos-generators nixos-shell nixui python37Packages.nix-kernel python37Packages.nixpkgs python37Packages.pythonix python38Packages.nix-kernel python38Packages.nixpkgs python38Packages.pythonix python39Packages.nix-kernel python39Packages.nixpkgs python39Packages.pythonix update-nix-fetchgit vgo2nix vulnix
+```
