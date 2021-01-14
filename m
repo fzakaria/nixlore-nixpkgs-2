@@ -1,10 +1,12 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix header for generated Dhall documentation
-Date: Thu, 14 Jan 2021 04:01:34 +0000
-Message-ID: <109337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix header for generated Dhall documentation
+Date: Thu, 14 Jan 2021 04:01:35 +0000
+Message-ID: <109337.patch.41c31b9867e2@nixpkgs.nixlore.dev>
+In-Reply-To: <109337@nixpkgs.nixlore.dev>
+References: <109337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109337/commits/41c31b9867e2a437d5d9dada1e6b43d3b5ef4b90
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,21 +20,19 @@ generated documentation.
 
 The fix is to override this default behavior by supplying the
 `--package-name` flag to `dhall-docs`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109337
-base-commit: 57d324877f91f0d9db7d3deee838581156ecbdcf
+ pkgs/development/interpreters/dhall/build-dhall-package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/dhall/build-dhall-package.nix b/pkgs/development/interpreters/dhall/build-dhall-package.nix
+index 039c50f06937..9fc9a4412156 100644
+--- a/pkgs/development/interpreters/dhall/build-dhall-package.nix
++++ b/pkgs/development/interpreters/dhall/build-dhall-package.nix
+@@ -85,6 +85,6 @@ in
+     ${lib.optionalString (documentationRoot != null) ''
+     mkdir -p $out/${dataDhall}
+ 
+-    XDG_DATA_HOME=$out/${data} ${dhall-docs}/bin/dhall-docs --input '${documentationRoot}' --output-link $out/docs
++    XDG_DATA_HOME=$out/${data} ${dhall-docs}/bin/dhall-docs --input '${documentationRoot}' --package-name '${name}' --output-link $out/docs
+     ''}
+   ''
