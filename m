@@ -1,36 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyiqvia: 0.3.1 -> 0.3.2
-Date: Thu, 14 Jan 2021 21:19:41 +0000
-Message-ID: <109404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyiqvia: 0.3.1 -> 0.3.2
+Date: Thu, 14 Jan 2021 21:19:42 +0000
+Message-ID: <109404.patch.2dd1972d1983@nixpkgs.nixlore.dev>
+In-Reply-To: <109404@nixpkgs.nixlore.dev>
+References: <109404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109404/commits/2dd1972d198382065b430e32435e05af349a163e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.2
-
-Now `poetry-core` is used instead of `poetry` as mentioned in #108680.
-
-Change log: https://github.com/bachya/pyiqvia/releases/tag/0.3.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109404
-base-commit: 0f0c250967eda44217bb67d30f0b64882e2bc921
+ pkgs/development/python-modules/pyiqvia/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyiqvia/default.nix b/pkgs/development/python-modules/pyiqvia/default.nix
+index 762e39fe4b14..f231f98df85d 100644
+--- a/pkgs/development/python-modules/pyiqvia/default.nix
++++ b/pkgs/development/python-modules/pyiqvia/default.nix
+@@ -3,7 +3,7 @@
+ , aiohttp
+ , aresponses
+ , fetchFromGitHub
+-, poetry
++, poetry-core
+ , pytest-aiohttp
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyiqvia";
+-  version = "0.3.1";
++  version = "0.3.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
+@@ -21,10 +21,10 @@ buildPythonPackage rec {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "1yjsbq4p040a35n8g2l0wgnv83wkjirv4rj73s2mjzn3cxf395bz";
++    sha256 = "089lah23939m523jmjkaw2li0fikp2nswxznfvzwnr6wjpp3m9as";
+   };
+ 
+-  nativeBuildInputs = [ poetry ];
++  nativeBuildInputs = [ poetry-core ];
+ 
+   propagatedBuildInputs = [ aiohttp ];
+ 
