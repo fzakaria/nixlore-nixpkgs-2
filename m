@@ -1,25 +1,36 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
-Date: Thu, 14 Jan 2021 20:30:20 +0000
-Message-ID: <109296.c760457909@nixpkgs.nixlore.dev>
-In-Reply-To: <109296@nixpkgs.nixlore.dev>
-References: <109296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyvlx: init at 0.2.19
+Date: Thu, 14 Jan 2021 20:33:06 +0000
+Message-ID: <109401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#issuecomment-760457909
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109401
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> line 55:
-> 
-> ++ lib.optional libgcrypt
-> ++ lib.optional libsodium;
-> 
-> line 64:
-> 
-> ++ lib.optional "--with-crypto-library=gcrypt"
-> ++ lib.optional "--with-crypto-library=sodium";
+###### Motivation for this change
+Python client to work with Velux units.
 
-Not sure what this means :sweat_smile:
+https://github.com/Julius2342/pyvlx
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109401
+base-commit: 0f0c250967eda44217bb67d30f0b64882e2bc921
