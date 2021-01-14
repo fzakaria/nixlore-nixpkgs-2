@@ -1,39 +1,50 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Revert "prometheus: pin to go 1.14"
-Date: Thu, 14 Jan 2021 06:42:19 +0000
-Message-ID: <109340.patch.c86f563e2a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] prometheus: 2.22.1 -> 2.22.2
+Date: Thu, 14 Jan 2021 06:42:20 +0000
+Message-ID: <109340.patch.0e0e3ec04dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/c86f563e2a84ca5e53a8ca42de4c4d35cfeebe51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/0e0e3ec04dc99713c2fc15b14ea69e7712a88547
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ba17782524508c5e4f8af646bfeb7553185d4a6e.
-
-Fixed in https://github.com/prometheus/prometheus/releases/tag/v2.21.0
-
-(cherry picked from commit 8ec3ec72263e69f39039cab13359a64fb8eba63d)
+https://github.com/prometheus/prometheus/releases/tag/v2.22.2
+(cherry picked from commit 20f3e3a02be1c76dfcf7b74527c669a8e56ecfea)
 ---
- pkgs/top-level/all-packages.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/servers/monitoring/prometheus/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 676557fa6451..dc665f9e970b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16862,10 +16862,7 @@ in
-   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 445872bbe5fb..6ab1c80ecedf 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -1,13 +1,13 @@
+-{ lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage, nixosTests }:
++{ stdenv, lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage, nixosTests }:
  
-   prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
--  prometheus = callPackage ../servers/monitoring/prometheus {
--    buildGoPackage = buildGo114Package;
--    go = go_1_14;
--  };
-+  prometheus = callPackage ../servers/monitoring/prometheus { };
-   prometheus-alertmanager = callPackage ../servers/monitoring/prometheus/alertmanager.nix { };
-   prometheus-apcupsd-exporter = callPackage ../servers/monitoring/prometheus/apcupsd-exporter.nix { };
-   prometheus-aws-s3-exporter = callPackage ../servers/monitoring/prometheus/aws-s3-exporter.nix { };
+ let
+-  version = "2.22.1";
++  version = "2.22.2";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "prometheus";
+     repo = "prometheus";
+-    sha256 = "0wilx675b0a8ww7bj36hzcaip0zqzndkzan04rjsjigz5bw6kba0";
++    sha256 = "04pf3shdfd25wf8snkan5hzv1gjzazjw06i11xaamnc8gfahnzdv";
+   };
+ 
+   webui = mkYarnPackage {
+@@ -59,7 +59,7 @@ in buildGoPackage rec {
+     cp -a $src/console_libraries $src/consoles $out/etc/prometheus
+   '';
+ 
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin; # https://hydra.nixos.org/build/130673870/nixlog/1
+ 
+   passthru.tests = { inherit (nixosTests) prometheus; };
+ 
