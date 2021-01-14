@@ -1,32 +1,38 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] openssh: fix hpn sha256
-Date: Thu, 14 Jan 2021 06:43:05 +0000
-Message-ID: <109340.patch.04d5b1e8beb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] gitea: 1.13.0 -> 1.13.1
+Date: Thu, 14 Jan 2021 06:43:06 +0000
+Message-ID: <109340.patch.57ef719c0afd@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/04d5b1e8beb6e0913cf2d1921d8f1f15106dbee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/57ef719c0afdbe72e584ee9c276d173c4d6ab96c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5794556b43d749bc3a279052213ac5538812e5a)
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.13.1
+(cherry picked from commit cd4a0ab71c87f71534129bb0733acd446e66c3ac)
 ---
- pkgs/tools/networking/openssh/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index ac40ad3f1fbb..f8a518ca4dce 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   src = if hpnSupport then
-       fetchurl {
-         url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-${replaceStrings [ "." "p" ] [ "_" "_P" ] version}.tar.gz";
--        sha256 = "06mr2q8d9kbj145r7mzmpm3a4ilnssibwlbjyy0bjsqrqnrll3zl";
-+        sha256 = "1x2afjy1isslbg7qlvhhs4zhj2c8q2h1ljz0fc5b4h9pqcm9j540";
-       }
-     else
-       fetchurl {
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 340ab283bf6e..ffbeb050956d 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -8,11 +8,11 @@ with stdenv.lib;
+ 
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.13.0";
++  version = "1.13.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
+-    sha256 = "090i4hk9mb66ia14kyp7rqymhc897yi1ifb0skvknylx0sw8vhk9";
++    sha256 = "sha256-tah7ciq+jkkROJq/V+yPRtWPuWaSnf5hKndjnifsQYc=";
+   };
+ 
+   unpackPhase = ''
