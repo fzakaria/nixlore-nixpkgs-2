@@ -1,31 +1,25 @@
-From: "kevingriffin" <kevingriffin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Thu, 14 Jan 2021 12:27:53 +0000
-Message-ID: <108947.rc557359289@nixpkgs.nixlore.dev>
-In-Reply-To: <108947.rc556857075@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev> <108947.rc556857075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Thu, 14 Jan 2021 12:28:41 +0000
+Message-ID: <108739.c760165892@nixpkgs.nixlore.dev>
+In-Reply-To: <108739@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#discussion_r557359289
-X-GitHub-Login: kevingriffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-760165892
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -105,72 +135,152 @@ in
-> [...]
-> +        etc."fish/interactiveShellInit.fish".source = babelfishTranslate envInteractiveShellInit;
-> +     })
-> +
-> +      (mkIf (!cfg.useBabelfish)
-> +      {
-> +        etc."fish/shellInit".text = cfge.shellInit;
-> +        etc."fish/loginShellInit".text = cfge.loginShellInit;
-> +        etc."fish/interactiveShellInit".text = cfge.interactiveShellInit;
+@Infinisil Some questions:
 
-What's the general philosophy with allowing nix to set up `/etc`? Is it considered to be part of the activated system and just linked into `/etc` for compatibility? If so, I sort of want to say that digging into the paths in there is sort of like depending on the internal structure of, say `/run/current-system`. Is that something users expect to be able to do?
+> Unfortunately we can't easily integrate all this into the settings option directly, because we will need to distinguish between options being set and unset, and we don't want null to end up in the INI file.
 
-I do see the appeal of putting the non-fish files in a directory if the parent is going to be `/etc/fish`. Of course the babelfish-translated files won't go in there, as you suggested.
+Can't we use `options.redshift.<option>.isDefined` to check if it exists :thinking: ? This way we wouldn't need to add non-settings options.
 
-I don't see why using `.source` with the derivations created up top wouldn't work. That is a bit more consistent, as the configuration in then only consumed once. I'll make that change.
+> Finally, an assertion that checks ensures one of these is true:
+
+I think this assertion seems really fair. I think (maybe I am wrong) that I can implement it without changing the current code too much. I will give a try later on.
+
+P.S.: I think I know why I hit infinite recursion when I tried the same check before, so I think I can fix it.
