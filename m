@@ -1,44 +1,52 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] calendarsupport: patch for Qt 5.15.2
-Date: Thu, 14 Jan 2021 06:42:40 +0000
-Message-ID: <109340.patch.2624a1729d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] kompare: fix build with patch
+Date: Thu, 14 Jan 2021 06:42:41 +0000
+Message-ID: <109340.patch.b926fa4dddb9@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/2624a1729d14779626f2b7aacd2c175571e1ad0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/b926fa4dddb906eebecebc83f8a65c7a2ec69154
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 672e363795a0ea868b523e78fdbcc1fceae54178)
----
- pkgs/applications/kde/calendarsupport.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Obsolete methods were still in use when 20.08 was released.
+This patch ports away from them.
 
-diff --git a/pkgs/applications/kde/calendarsupport.nix b/pkgs/applications/kde/calendarsupport.nix
-index 1537bd25d55e..0364291994f9 100644
---- a/pkgs/applications/kde/calendarsupport.nix
-+++ b/pkgs/applications/kde/calendarsupport.nix
-@@ -1,5 +1,5 @@
+(cherry picked from commit cd8b36411a930e3824f7b7746f317b42d364ad3a)
+---
+ pkgs/applications/kde/kompare.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/kde/kompare.nix b/pkgs/applications/kde/kompare.nix
+index bbaad3a02f83..3a264e402574 100644
+--- a/pkgs/applications/kde/kompare.nix
++++ b/pkgs/applications/kde/kompare.nix
+@@ -1,7 +1,8 @@
  {
--  mkDerivation, lib, kdepimTeam,
-+  mkDerivation, lib, kdepimTeam, fetchpatch,
+   mkDerivation, lib,
    extra-cmake-modules, kdoctools,
-   akonadi, akonadi-calendar, akonadi-mime, akonadi-notes, kcalutils, kdepim-apps-libs,
-   kholidays, kidentitymanagement, kmime, pimcommon, qttools,
-@@ -11,6 +11,13 @@ mkDerivation {
-     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
-     maintainers = kdepimTeam;
-   };
+-  kiconthemes, kparts, ktexteditor, kwidgetsaddons, libkomparediff2
++  kiconthemes, kparts, ktexteditor, kwidgetsaddons, libkomparediff2,
++  fetchpatch
+ }:
+ 
+ mkDerivation {
+@@ -11,5 +12,15 @@ mkDerivation {
+   buildInputs = [
+     kiconthemes kparts ktexteditor kwidgetsaddons libkomparediff2
+   ];
++
 +  patches = [
-+    # Patch for Qt 5.15.2 until version 20.12.0
 +    (fetchpatch {
-+      url = "https://invent.kde.org/pim/calendarsupport/-/commit/b4193facb223bd5b73a65318dec8ced51b66adf7.patch";
-+      sha256 = "sha256:1da11rqbxxrl06ld3avc41p064arz4n6w5nxq8r008v8ws3s64dy";
++      # Portaway from Obsolete methods of QPrinter
++      # Part of v20.12.0
++      url = "https://invent.kde.org/sdk/kompare/-/commit/68d3eee36c48a2f44ccfd3f9e5a36311b829104b.patch";
++      sha256 = "B2i5n5cUDjCqTEF0OyTb1+LhPa5yWCnFycwijf35kwU=";
 +    })
 +  ];
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     akonadi akonadi-mime akonadi-notes kcalutils kdepim-apps-libs kholidays pimcommon qttools
++
+   outputs = [ "out" "dev" ];
+ }
