@@ -1,51 +1,56 @@
 From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] darwin.libplatform: add appleHeaders
-Date: Thu, 14 Jan 2021 14:57:50 +0000
-Message-ID: <109368.patch.4efe7aae905d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] darwin.libdispatch: add appleHeaders
+Date: Thu, 14 Jan 2021 14:57:51 +0000
+Message-ID: <109368.patch.f4b4000e8fad@nixpkgs.nixlore.dev>
 In-Reply-To: <109368@nixpkgs.nixlore.dev>
 References: <109368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368/commits/4efe7aae905dcb67fad16963db198ce1cb920362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109368/commits/f4b4000e8fada901c1c81f85e25ba2f85ad3acce
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libplatform/default.nix                   | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../libdispatch/default.nix                   | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libplatform/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libplatform/default.nix
-index 4fd0ab8a7fb2..9acbcb212e4d 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libplatform/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libplatform/default.nix
-@@ -5,4 +5,28 @@ appleDerivation {
-     mkdir $out
-     cp -r include $out/include
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libdispatch/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libdispatch/default.nix
+index e7aa47bdb6b1..3b9d4a34cc63 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libdispatch/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libdispatch/default.nix
+@@ -22,4 +22,33 @@ appleDerivation {
+                  typedef void* dispatch_block_t;
+                  #endif'
    '';
 +
 +  appleHeaders = ''
-+    _simple.h
-+    libkern/OSAtomic.h
-+    libkern/OSAtomicDeprecated.h
-+    libkern/OSAtomicQueue.h
-+    libkern/OSCacheControl.h
-+    libkern/OSSpinLockDeprecated.h
-+    os/alloc_once_impl.h
-+    os/base.h
-+    os/base_private.h
-+    os/internal/atomic.h
-+    os/internal/crashlog.h
-+    os/internal/internal_shared.h
-+    os/lock.h
-+    os/lock_private.h
-+    os/once_private.h
-+    os/semaphore_private.h
-+    platform/compat.h
-+    platform/introspection_private.h
-+    platform/string.h
-+    setjmp.h
-+    ucontext.h
++    dispatch/base.h
++    dispatch/benchmark.h
++    dispatch/block.h
++    dispatch/data.h
++    dispatch/data_private.h
++    dispatch/dispatch.h
++    dispatch/group.h
++    dispatch/introspection.h
++    dispatch/introspection_private.h
++    dispatch/io.h
++    dispatch/io_private.h
++    dispatch/layout_private.h
++    dispatch/mach_private.h
++    dispatch/object.h
++    dispatch/once.h
++    dispatch/private.h
++    dispatch/queue.h
++    dispatch/queue_private.h
++    dispatch/semaphore.h
++    dispatch/source.h
++    dispatch/source_private.h
++    dispatch/time.h
++    os/object.h
++    os/object_private.h
++    os/voucher_activity_private.h
++    os/voucher_private.h
 +  '';
  }
