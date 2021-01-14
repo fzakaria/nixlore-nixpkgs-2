@@ -1,39 +1,53 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] linux: 5.9.15 -> 5.9.16
-Date: Thu, 14 Jan 2021 06:41:53 +0000
-Message-ID: <109340.patch.5cf2172ab678@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nixos/thermald: add adaptive mode
+Date: Thu, 14 Jan 2021 06:41:54 +0000
+Message-ID: <109340.patch.659dd335505b@nixpkgs.nixlore.dev>
 In-Reply-To: <109340@nixpkgs.nixlore.dev>
 References: <109340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/5cf2172ab678c15416403b2807ec5f6dd047e725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109340/commits/659dd335505b2f364637b656a8c62b997d3b0ac9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+thermald >=2.3 supports the adaptive DPTF mode, in conjunction with
+kernel 5.8.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.9.nix b/pkgs/os-specific/linux/kernel/linux-5.9.nix
-index 9e740c0c2a6f..39cc9c56c5fc 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.9.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.9.15";
-+  version = "5.9.16";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1vhaayqjv1ha3nsxy9zbsz497ba4d4a1g0gfhgxcvci8dp8djh2p";
-+    sha256 = "11mbnjvb5d5gwbrwlkqvzpg1ij4m19l5wr3wca9iiyg5i2papmxh";
+NixOS 20.09 has 2.2, but this is useful for people that replace the
+package with the later version, which is sometimes needed to do anyways.
+
+(cherry picked from commit 0aaa5addfb8ad428bc31c23da24fea8996f853ca)
+---
+ nixos/modules/services/hardware/thermald.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
+index ecb529e9bf01..b7be0e89d0c6 100644
+--- a/nixos/modules/services/hardware/thermald.nix
++++ b/nixos/modules/services/hardware/thermald.nix
+@@ -23,6 +23,15 @@ in {
+         default = null;
+         description = "the thermald manual configuration file.";
+       };
++
++      adaptive = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to enable adaptive mode, only working on kernel versions greater than 5.8.
++          Thermald will detect this itself, safe to enable on kernel versions below 5.8.
++        '';
++      };
+     };
    };
- } // (args.argsOverride or {}))
+ 
+@@ -39,6 +48,7 @@ in {
+             --no-daemon \
+             ${optionalString cfg.debug "--loglevel=debug"} \
+             ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
++            ${optionalString cfg.adaptive "--adaptive"} \
+             --dbus-enable
+         '';
+       };
