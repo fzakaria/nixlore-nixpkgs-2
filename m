@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "quetz" <quetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-storage-blob: 12.6.0 -> 12.7.0
-Date: Fri, 15 Jan 2021 20:04:17 +0000
-Message-ID: <109468.c761170139@nixpkgs.nixlore.dev>
-In-Reply-To: <109468@nixpkgs.nixlore.dev>
-References: <109468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: fix build
+Date: Fri, 15 Jan 2021 20:10:02 +0000
+Message-ID: <109420.c761172685@nixpkgs.nixlore.dev>
+In-Reply-To: <109420@nixpkgs.nixlore.dev>
+References: <109420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109468#issuecomment-761170139
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109420#issuecomment-761172685
+X-GitHub-Login: quetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing in favor of  #109473
+This breaks `dockerTools.tarsum`
+
+```
+nix-build -A pkgs.dockerTools.tarsum
+error: attribute 'moby' missing, at /Users/qz/src/nixpkgs/pkgs/build-support/docker/default.nix:123:14
+(use '--show-trace' to show detailed location information)
+```
