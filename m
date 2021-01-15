@@ -1,19 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "quetz" <quetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
-Date: Fri, 15 Jan 2021 20:39:42 +0000
-Message-ID: <109461.c761185812@nixpkgs.nixlore.dev>
-In-Reply-To: <109461@nixpkgs.nixlore.dev>
-References: <109461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: fix build
+Date: Fri, 15 Jan 2021 20:40:33 +0000
+Message-ID: <109420.c761186254@nixpkgs.nixlore.dev>
+In-Reply-To: <109420@nixpkgs.nixlore.dev>
+References: <109420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#issuecomment-761185812
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109420#issuecomment-761186254
+X-GitHub-Login: quetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I agree that it would be good to move to a model where everything is done through ofborg and PRs, to my knowledge there is no current consensus for adopting that as official policy and many maintainers push directly to master.
+```
+~/src/nixpkgs(master ✔) env | grep NIX_PATH
+NIX_PATH=nixpkgs=/Users/qz/src/nixpkgs
 
-Please be more civil; @thoughtpolice is a long‐term contributor and maintainer and dropping argumentative reviews that only address trivial nitpicky style concerns isn’t helpful behaviour.
+~/src/nixpkgs(master ✔) nix-build -A pkgs.dockerTools.tarsum
+error: attribute 'moby' missing, at /Users/qz/src/nixpkgs/pkgs/build-support/docker/default.nix:123:14
+(use '--show-trace' to show detailed location information)
+```
 
-(I’m glad to see support for yosys plugins being added but am still currently too preoccupied with Real Life™ to do any substantive PR review, sorry; this thread landed in my inbox as a package maintainer and I felt compelled to respond.)
+Looks like it is referencing to default.nix at my checked out nixpkgs repo. Any ideas how to debug that further?
+Just looking at source I can't figure out where's that `moby` attribute supposed to come from. What code sets it on `docker` derivation?
