@@ -1,30 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jarlg" <jarlg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-cloud-logging: 2.0.2 -> 2.1.1
-Date: Fri, 15 Jan 2021 21:19:57 +0000
-Message-ID: <109470.r569625319@nixpkgs.nixlore.dev>
-In-Reply-To: <109470@nixpkgs.nixlore.dev>
-References: <109470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coq: 8.13+beta1 -> 8.13.0
+Date: Fri, 15 Jan 2021 21:20:57 +0000
+Message-ID: <109479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109470#pullrequestreview-569625319
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109479
+X-GitHub-Login: jarlg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-causes regression, we should wait for upstream to fix affected package
+###### Things done
 
-```
-https://github.com/NixOS/nixpkgs/pull/109470
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1 package marked as broken and skipped:
-python39Packages.google-cloud-error-reporting
+You can check correctness of the sha with:
+```nix-prefetch-url --unpack https://github.com/coq/coq/archive/V8.13.0.tar.gz```
 
-2 packages failed to build:
-python37Packages.google-cloud-error-reporting python38Packages.google-cloud-error-reporting
-
-3 packages built:
-python37Packages.google-cloud-logging python38Packages.google-cloud-logging python39Packages.google-cloud-logging
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109479
+base-commit: 8e4690c0ca9c729673339b69b8e070a9df707741
