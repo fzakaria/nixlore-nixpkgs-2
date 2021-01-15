@@ -1,22 +1,26 @@
-From: "Alexey-T" <Alexey-T@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CudaText: micro suggestion
-Date: Fri, 15 Jan 2021 09:54:40 +0000
-Message-ID: <109435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quake3hires: init at 2020-05-07
+Date: Fri, 15 Jan 2021 09:55:04 +0000
+Message-ID: <109315.rc558161410@nixpkgs.nixlore.dev>
+In-Reply-To: <109315.rc557077138@nixpkgs.nixlore.dev>
+References: <109315@nixpkgs.nixlore.dev> <109315.rc557077138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109435
-X-GitHub-Login: Alexey-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109315#discussion_r558161410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For this patch https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/cudatext/dont-check-update.patch
+> diff --git a/pkgs/games/quake3/content/hires.nix b/pkgs/games/quake3/content/hires.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, fetchzip }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "quake3hires";
+> +  version = "2020-05-07"; # Unknown version, used the date of adding the package.
+> +
+> +  src = fetchzip {
+> +    url = https://ioquake3.org/files/xcsv_hires.zip;
 
-I added to CudaText the global variable which you can change to False.
-to disable "Help / Check for updates".
-
-https://github.com/Alexey-T/CudaText/commit/d21fedd9a3f608220938b6103421ebf3cdb4e0e4
-@sikmir
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109435
+Also you can't upload it to web.archive.org.
