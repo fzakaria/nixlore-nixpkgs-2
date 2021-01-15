@@ -1,25 +1,36 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch: 0.3.1 -> 0.4.0
-Date: Fri, 15 Jan 2021 14:40:53 +0000
-Message-ID: <109450.rc558350063@nixpkgs.nixlore.dev>
-In-Reply-To: <109450.rc558337612@nixpkgs.nixlore.dev>
-References: <109450@nixpkgs.nixlore.dev> <109450.rc558337612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pysoma: init at 0.0.10
+Date: Fri, 15 Jan 2021 14:44:20 +0000
+Message-ID: <109454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109450#discussion_r558350063
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-prefetch/default.nix b/pkgs/tools/package-management/nix-prefetch/default.nix
-> @@ -20,20 +20,6 @@ in stdenv.mkDerivation rec {
->      '';
->    };
->  
-> -  patches = [
-> -    # Fix compatibility with nixUnstable
-> -    # https://github.com/msteen/nix-prefetch/pull/9
-> -    (fetchpatch {
+###### Motivation for this change
+Python wrapper for the HTTP API provided by SOMA Connect.
 
-Done, thanks!
+https://pypi.org/project/pysoma
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109454
+base-commit: 95e1ba302d0927ca05566d39be9e27532c346ba8
