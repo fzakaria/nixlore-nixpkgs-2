@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.19.0 -> 1.19.1
-Date: Fri, 15 Jan 2021 09:24:34 +0000
-Message-ID: <109429.merged.1610702674@nixpkgs.nixlore.dev>
-In-Reply-To: <109429@nixpkgs.nixlore.dev>
-References: <109429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.6_=E2=86=92_1.8.7_(emergency_fix_f?= =?utf-8?q?or_unix_timestamp_0x60000000)?=
+Date: Fri, 15 Jan 2021 09:30:33 +0000
+Message-ID: <109428.c760780158@nixpkgs.nixlore.dev>
+In-Reply-To: <109428@nixpkgs.nixlore.dev>
+References: <109428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109429
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109428#issuecomment-760780158
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc2462d430748283225392b0f9cfa766b8ae11c5.
+Where would be a fitting place for such an announcement? Still the release notes?
