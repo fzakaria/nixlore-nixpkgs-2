@@ -1,18 +1,22 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-prefetch: 0.3.1 -> 0.4.0
-Date: Fri, 15 Jan 2021 15:23:24 +0000
-Message-ID: <109450.c761005020@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 15:24:43 +0000
+Message-ID: <109450.c761005825@nixpkgs.nixlore.dev>
 In-Reply-To: <109450@nixpkgs.nixlore.dev>
 References: <109450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109450#issuecomment-761005020
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109450#issuecomment-761005825
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada Pity you cannot do that from Github, but managed to do it manually.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-@SuperSandro2000 Where are you looking for the changelogs? I added them here:
-https://github.com/msteen/nix-prefetch/blob/master/CHANGELOG.md#040
+Result of `nixpkgs-review pr 109450` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- nix-update
