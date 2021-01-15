@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galene: init at 0.2
-Date: Fri, 15 Jan 2021 22:11:07 +0000
-Message-ID: <109414.rc558619496@nixpkgs.nixlore.dev>
-In-Reply-To: <109414.rc557816670@nixpkgs.nixlore.dev>
-References: <109414@nixpkgs.nixlore.dev> <109414.rc557816670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
+Date: Fri, 15 Jan 2021 22:11:08 +0000
+Message-ID: <109477.rc558619506@nixpkgs.nixlore.dev>
+In-Reply-To: <109477.patch.577645d09fe5@nixpkgs.nixlore.dev>
+References: <109477@nixpkgs.nixlore.dev> <109477.patch.577645d09fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r558619496
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r558619506
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
-> @@ -0,0 +1,130 @@
+> diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
+> @@ -1,87 +1,34 @@
 > [...]
-> +        example = "/var/lib/galene/groups";
-> +        description = "Web server directory.";
-> +      };
 > +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.galene = {
+> +    "${version}-aarch64-linux" = fetchurl {
+> +      url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${aarch64}-release.zip";
+> +      sha256 = "04743g0z8fcv757jlcrbf6v8m3f0fz5smjmv9n4a6fprfzj8bw0k";
+> +    };
+> +  }
+> +}:
+>  with stdenv.lib;
 
-You get full bonus points for trying though! Thanks.
+While we are at it: Can we remove this?
