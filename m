@@ -1,20 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: fix darwin builds
-Date: Fri, 15 Jan 2021 17:39:59 +0000
-Message-ID: <109137.c761081865@nixpkgs.nixlore.dev>
-In-Reply-To: <109137@nixpkgs.nixlore.dev>
-References: <109137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.bcc: 0.17.0 -> 0.18.0
+Date: Fri, 15 Jan 2021 18:01:52 +0000
+Message-ID: <109107.r569483786@nixpkgs.nixlore.dev>
+In-Reply-To: <109107@nixpkgs.nixlore.dev>
+References: <109107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109137#issuecomment-761081865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109107#pullrequestreview-569483786
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following still does not build for darwin:
+Approved.
 
-crystal_0_35: log was empty
-crystal_0_32: log termbin.com/yb6ay
-crystal_0_33: log was empty
-crystal_0_34: log was empty
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
