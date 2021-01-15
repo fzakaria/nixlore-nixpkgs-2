@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc: add skin support
-Date: Fri, 15 Jan 2021 17:11:21 +0000
-Message-ID: <109235.rc558446138@nixpkgs.nixlore.dev>
-In-Reply-To: <109235.rc557609038@nixpkgs.nixlore.dev>
-References: <109235@nixpkgs.nixlore.dev> <109235.rc557609038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 4.100 -> 4.108
+Date: Fri, 15 Jan 2021 17:25:59 +0000
+Message-ID: <109249.c761074765@nixpkgs.nixlore.dev>
+In-Reply-To: <109249@nixpkgs.nixlore.dev>
+References: <109249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109235#discussion_r558446138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109249#issuecomment-761074765
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-> @@ -11,6 +11,7 @@
->  , onlyLibVLC ? false
->  , withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null, wrapQtAppsHook ? null
->  , jackSupport ? false
-> +, skins2Support ? true, freetype ? null
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Yes
+Result of `nixpkgs-review pr 109249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- verilator: log https://termbin.com/w0zx <https://termbin.com/w0zx>
