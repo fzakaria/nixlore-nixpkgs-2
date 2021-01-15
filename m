@@ -1,17 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Fri, 15 Jan 2021 20:54:36 +0000
-Message-ID: <109477.r569611426@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 20:55:08 +0000
+Message-ID: <109477.c761192819@nixpkgs.nixlore.dev>
 In-Reply-To: <109477@nixpkgs.nixlore.dev>
 References: <109477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#pullrequestreview-569611426
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-761192819
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+@GrahamcOfBorg build dart flutter
