@@ -1,22 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openldap: fix build if openssl or cyrus_sasl are overridden to null, add flag for cyrus_sasl, require openssl
-Date: Fri, 15 Jan 2021 11:10:11 +0000
-Message-ID: <108046.rc558237916@nixpkgs.nixlore.dev>
-In-Reply-To: <108046.rc558187318@nixpkgs.nixlore.dev>
-References: <108046@nixpkgs.nixlore.dev> <108046.rc558187318@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 11:11:52 +0000
+Message-ID: <108046.rc558238669@nixpkgs.nixlore.dev>
+In-Reply-To: <108046.patch.11db7a7f6db7@nixpkgs.nixlore.dev>
+References: <108046@nixpkgs.nixlore.dev> <108046.patch.11db7a7f6db7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046#discussion_r558237916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046#discussion_r558238669
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-> @@ -1,4 +1,7 @@
-> -{ stdenv, fetchurl, openssl, cyrus_sasl, db, groff, libtool }:
-> +{ stdenv, lib, fetchurl, openssl, db, groff, libtool
-> +, cyrus_sasl
-> +, withCyrusSasl ? true
+> @@ -54,19 +56,20 @@ stdenv.mkDerivation rec {
+>      "moduledir=$(out)/lib/modules"
+>    ];
+>  
+> -  # 1. Fixup broken libtool
+> -  # 2. Libraries left in the build location confuse `patchelf --shrink-rpath`
+> +  # 1. Libraries left in the build location confuse `patchelf --shrink-rpath`
+>    #    Delete these to let patchelf discover the right path instead.
+>    #    FIXME: that one can be removed when https://github.com/NixOS/patchelf/pull/98
 
-You can also move the input below it. Doesn't matter to much.
+Is that PR already in nixpkgs? Maybe we should address that FIXME some time.
