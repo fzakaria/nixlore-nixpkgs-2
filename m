@@ -1,34 +1,31 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Docker 20.10 fixes
-Date: Fri, 15 Jan 2021 13:56:34 +0000
-Message-ID: <109447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] docker: fix systemd socket activation
+Date: Fri, 15 Jan 2021 13:56:35 +0000
+Message-ID: <109447.patch.a81c27cd54f4@nixpkgs.nixlore.dev>
+In-Reply-To: <109447@nixpkgs.nixlore.dev>
+References: <109447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109447/commits/a81c27cd54f4badd24924e82f0d7da7285137534
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- https://github.com/NixOS/nixpkgs/pull/108960#pullrequestreview-569152521
-- https://github.com/NixOS/nixpkgs/pull/109418#issuecomment-760935552
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109447
-base-commit: 9797139cbb3085d0ab5c13bad8b56c1d67cc085a
+ nixos/modules/virtualisation/docker.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index f0ee2fe14608..83d90d9fc97e 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -165,7 +165,7 @@ in
+             ''
+               ${cfg.package}/bin/dockerd \
+                 --group=docker \
+-                --host=unix:// \
++                --host=fd:// \
+                 --log-driver=${cfg.logDriver} \
+                 ${optionalString (cfg.storageDriver != null) "--storage-driver=${cfg.storageDriver}"} \
+                 ${optionalString cfg.liveRestore "--live-restore" } \
