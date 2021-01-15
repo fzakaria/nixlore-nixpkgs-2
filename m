@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo-geth: 2020.12.02 -> 2021.01.01
-Date: Fri, 15 Jan 2021 15:57:18 +0000
-Message-ID: <109449.c761025349@nixpkgs.nixlore.dev>
-In-Reply-To: <109449@nixpkgs.nixlore.dev>
-References: <109449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysoma: init at 0.0.10
+Date: Fri, 15 Jan 2021 16:07:13 +0000
+Message-ID: <109454.c761031200@nixpkgs.nixlore.dev>
+In-Reply-To: <109454@nixpkgs.nixlore.dev>
+References: <109454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449#issuecomment-761025349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109454#issuecomment-761031200
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand whats going on with the build failure in your bot.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-That is not a bot. It is just semi-automatic, not fully.
+Result of `nixpkgs-review pr 109454` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> This package builds fine for me locally:
+3 packages built:
 
-```
-hash mismatch in fixed-output derivation '/nix/store/zxskryvm4s2gffnqmg97phvs23xba71k-source.drv':
-  specified: sha256-Xt4YbvFb+izvWUS54sLmSCNKLV/l/midnzTM28uhHcQ=
-     got:    sha256-mvYmzCY7Pmv7esJSm72tXTTQmkTiFGL+etZXBk4Bpyg=
-```
-
-I do not have the hash specified in your change so it tried to download the repo and got a different one.
+- python37Packages.pysoma
+- python38Packages.pysoma
+- python39Packages.pysoma
