@@ -1,20 +1,19 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "dxops" <dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: support meta.broken as a string to explain why it's broken
-Date: Fri, 15 Jan 2021 11:51:35 +0000
-Message-ID: <109407.c760897554@nixpkgs.nixlore.dev>
-In-Reply-To: <109407@nixpkgs.nixlore.dev>
-References: <109407@nixpkgs.nixlore.dev>
+Subject: Re: PHP_INI_SCAN_DIR env variable ignored by php binary
+Date: Fri, 15 Jan 2021 11:53:51 +0000
+Message-ID: <109383.c760898587@nixpkgs.nixlore.dev>
+In-Reply-To: <109383@nixpkgs.nixlore.dev>
+References: <109383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407#issuecomment-760897554
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109383#issuecomment-760898587
+X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some bikeshedding:
-> 
-> 1. This would warrant adding of `lib.optionalBroken = cond: because: if cond then because else false;`
-> 2. Also may want to just allow strings in the old attribute `meta.broken = lib.optionalBroken stdenv.isFoo "because ...";`
+@aanderse sure, I'm working on this kind of setup for my long running projects and I love it. Just migrated from 20.03 where we haven't soo much options.
 
-I like your ideas. This makes it even simpler to specify a descriptive error message.
+However, for some short term scenarions (like clone, patch, test, remove) creating nix config is not an option. Most of projects maintain their own php.ini and symfony tool use them both for cli and web/fpm without any additional setup and cost.
+
+I'm ok to use php -d / php -c php.ini, but https://symfony.com/doc/current/setup/symfony_server.html#enabling-php-fpm still ignores custom ini files on 20.09
