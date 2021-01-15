@@ -1,15 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alias for major GHC version
-Date: Fri, 15 Jan 2021 14:28:01 +0000
-Message-ID: <109256.c760973351@nixpkgs.nixlore.dev>
-In-Reply-To: <109256@nixpkgs.nixlore.dev>
-References: <109256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: support meta.broken as a string to explain why it's broken
+Date: Fri, 15 Jan 2021 14:28:27 +0000
+Message-ID: <109407.c760973574@nixpkgs.nixlore.dev>
+In-Reply-To: <109407@nixpkgs.nixlore.dev>
+References: <109407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109256#issuecomment-760973351
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407#issuecomment-760973574
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we'd have the full version number so the most recent one can be computed and thus remain correct. The current naming convention can also be derived from the full version numbers, assuming we want to preserve it.
+A question I'm not sure about is, what the `checkValidity` function should return for the `broken` attribute:
+
+https://github.com/NixOS/nixpkgs/blob/2a9dc3f48d11517be25c4817c634fd6db22d1f81/pkgs/stdenv/generic/check-meta.nix#L273-L279
+
+Is this supposed to be a `bool` which is used by tools to determine the state of a package or should this propagate the original attribute / message?
+
+As this is the value that the derivation receives, it might break some tools when changed.
