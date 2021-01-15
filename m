@@ -1,22 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/docker: wait for docker service
-Date: Fri, 15 Jan 2021 13:15:29 +0000
-Message-ID: <109418.c760935552@nixpkgs.nixlore.dev>
-In-Reply-To: <109418@nixpkgs.nixlore.dev>
-References: <109418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: 0.5.9 -> 0.6.0
+Date: Fri, 15 Jan 2021 13:21:18 +0000
+Message-ID: <109442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109418#issuecomment-760935552
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109442
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this change is a solution to the real problem. We should be able to rely on socket activation, making the system more robust.
+###### Motivation for this change
+Version bump
 
-The hanging behavior was probably caused by this change https://github.com/NixOS/nixpkgs/pull/108960#pullrequestreview-569152521 replacing systemd's socket by docker's own socket.
+###### Things done
 
-1. systemd creates sockets
-2. test runs `docker` client, which waits for its connection to be accepted
-3. docker starts and replaces the socket
-4. client waits infinitely for the original socket and can't use docker's new socket
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109442
+base-commit: 56c843946f326eead2c0bb3b5faeed14d4f72e6c
