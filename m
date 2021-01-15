@@ -1,125 +1,124 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] yosys: enable loading "out of band" plugins
-Date: Fri, 15 Jan 2021 16:31:15 +0000
-Message-ID: <109461.patch.2660037f8cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] init: experimental yosys-{bluespec, ghdl} plugins
+Date: Fri, 15 Jan 2021 16:31:16 +0000
+Message-ID: <109461.patch.ec1830e696fc@nixpkgs.nixlore.dev>
 In-Reply-To: <109461@nixpkgs.nixlore.dev>
 References: <109461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461/commits/2660037f8cdf6bb69bacbf3d9d2f9f72d056c8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461/commits/ec1830e696fce7a92e230ee28e6deb3c53bee1a1
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, when yosys looks for plugins with the `-m` flag or `plugin`
-command, it always looks in `YOSYS_PREFIX/share/yosys/plugins` for a
-`.so` file, and loads that.
+These plugins can be included in a closure, along with the `yosys`
+derivation, and they will be automatically picked up for use. For
+example, this allows you to include 'yosys-bluespec' in your
+`buildInputs`, and then immediately run:
 
-By design, this is intended to be a single, global, mutable location
-such as `/usr/share/yosys/...` on disk, and plugins are supposed to
-install their `.so` files here after yosys is installed, and they all
-coexist together. Obviously, this won't work for us, but users might
-expect these plugins to still work. More importantly, they won't want to
-add special cases to their build systems.
+    $ nix-shell -p yosys yosys-bluespec yosys-ghdl
+    $ yosys -m bluespec -p 'help read_bluespec'
+    $ yosys -m ghdl -p 'help ghdl'
 
-Instead, to allow Nix users to use yosys plugins with the same UX (e.g.
-natively call `plugin bluespec` or `-m ghdl`), we add a patch to yosys
-that allows it to search a new `NIX_YOSYS_PLUGIN_DIRS` search path
-environment variable. In tandem, we add a setup hook that adds to this
-search path if a package has a `$out/share/yosys/plugins` directory.
-
-Thus, it's enough to just include `yosys`, and any package that has a
-yosys plugin in `$out/share/yosys/plugins`, and you can load it with
-`-m` or the `plugin` command.
-
-We could use a style like the haskellPackages set, where the set of
-packages are "encased" in a lambda, and we pass packages that are
-compatible with that version of the compiler:
-
-    haskell.packages.ghc8102.ghcWithPackages (p: with p; [ ... ])
-
-but, realistically, there will probably only ever be one version of
-yosys and one set of compatible plugins, so this seems overdone.
+These two plugins are a bit experimental, admittedly, but they are good,
+clean examples of how to write and use the yosys plugin infrastructure,
+and make it easy to test updates, etc.
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/compilers/yosys/default.nix  |  3 ++
- .../compilers/yosys/plugin-search-dirs.patch  | 34 +++++++++++++++++++
- .../development/compilers/yosys/setup-hook.sh |  5 +++
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/compilers/yosys/plugin-search-dirs.patch
- create mode 100644 pkgs/development/compilers/yosys/setup-hook.sh
+ .../compilers/yosys/plugins/bluespec.nix      | 32 +++++++++++++++++++
+ .../compilers/yosys/plugins/ghdl.nix          | 31 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/compilers/yosys/plugins/bluespec.nix
+ create mode 100644 pkgs/development/compilers/yosys/plugins/ghdl.nix
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 51f0b7ed45aa..3c292deabc61 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "ENABLE_PROTOBUF=1" "PREFIX=${placeholder "out"}"];
- 
-   patchPhase = ''
-+    patch -p1 < ${./plugin-search-dirs.patch}
-     substituteInPlace ./Makefile \
-       --replace 'CXX = clang' "" \
-       --replace 'LD = clang++' 'LD = $(CXX)' \
-@@ -96,6 +97,8 @@ stdenv.mkDerivation rec {
-   postBuild   = "ln -sfv ${abc-verifier}/bin/abc ./yosys-abc";
-   postInstall = "ln -sfv ${abc-verifier}/bin/abc $out/bin/yosys-abc";
- 
-+  setupHook = ./setup-hook.sh;
+diff --git a/pkgs/development/compilers/yosys/plugins/bluespec.nix b/pkgs/development/compilers/yosys/plugins/bluespec.nix
+new file mode 100644
+index 000000000000..ea67ffc661cb
+--- /dev/null
++++ b/pkgs/development/compilers/yosys/plugins/bluespec.nix
+@@ -0,0 +1,32 @@
++{ stdenv, lib, fetchFromGitHub, pkg-config
++, yosys, readline, zlib, bluespec
++}:
 +
-   meta = with stdenv.lib; {
-     description = "Open RTL synthesis framework and tools";
-     homepage    = "http://www.clifford.at/yosys/";
-diff --git a/pkgs/development/compilers/yosys/plugin-search-dirs.patch b/pkgs/development/compilers/yosys/plugin-search-dirs.patch
-new file mode 100644
-index 000000000000..0cb0aee9c7ed
---- /dev/null
-+++ b/pkgs/development/compilers/yosys/plugin-search-dirs.patch
-@@ -0,0 +1,34 @@
-+diff --git a/passes/cmds/plugin.cc b/passes/cmds/plugin.cc
-+index 3ed19497..f9534bd0 100644
-+--- a/passes/cmds/plugin.cc
-++++ b/passes/cmds/plugin.cc
-+@@ -75,8 +75,27 @@ void load_plugin(std::string filename, std::vector<std::string> aliases)
-+ 		#endif
-+ 
-+ 		void *hdl = dlopen(filename.c_str(), RTLD_LAZY|RTLD_LOCAL);
-+-		if (hdl == NULL && orig_filename.find('/') == std::string::npos)
-+-			hdl = dlopen((proc_share_dirname() + "plugins/" + orig_filename + ".so").c_str(), RTLD_LAZY|RTLD_LOCAL);
-++		if (hdl == NULL && orig_filename.find('/') == std::string::npos) {
-++			std::string install_dir = proc_share_dirname() + "plugins";
-++
-++			vector<string> all_dirs;
-++			all_dirs.push_back(install_dir);
-++
-++			char* plugin_dirs = getenv("NIX_YOSYS_PLUGIN_DIRS");
-++			if (plugin_dirs != NULL) {
-++				std::string p(plugin_dirs), t;
-++				std::stringstream ss(p);
-++
-++				while(std::getline(ss, t, ':')) {
-++					all_dirs.push_back(t);
-++				}
-++			}
-++
-++			for (auto dir : all_dirs) {
-++				hdl = dlopen((dir + "/" + orig_filename + ".so").c_str(), RTLD_LAZY|RTLD_LOCAL);
-++				if (hdl != NULL) break;
-++			}
-++		}
-+ 		if (hdl == NULL)
-+ 			log_cmd_error("Can't load module `%s': %s\n", filename.c_str(), dlerror());
-+ 		loaded_plugins[orig_filename] = hdl;
-diff --git a/pkgs/development/compilers/yosys/setup-hook.sh b/pkgs/development/compilers/yosys/setup-hook.sh
-new file mode 100644
-index 000000000000..d01bbdd1a8c1
---- /dev/null
-+++ b/pkgs/development/compilers/yosys/setup-hook.sh
-@@ -0,0 +1,5 @@
-+addYosysPluginPath() {
-+  addToSearchPath NIX_YOSYS_PLUGIN_DIRS "$1/share/yosys/plugins"
++stdenv.mkDerivation {
++  pname = "yosys-bluespec";
++  version = "2021.01.14";
++
++  src = fetchFromGitHub {
++    owner  = "thoughtpolice";
++    repo   = "yosys-bluespec";
++    rev    = "7a0c609e9b601560067c34b8ce41e89ea4a397d4";
++    sha256 = "0xj9j5dwvq0dwqzfjd4ikmxkd28amj6d9m6ava7pwcrpjhyjnd0c";
++  };
++
++  buildInputs = [ yosys readline zlib bluespec ];
++  nativeBuildInputs = [ pkg-config ];
++
++  doCheck = true;
++  makeFlags = [
++    "PREFIX=$(out)/share/yosys/plugins"
++    "STATIC_BSC_PATH=${bluespec}/bin/bsc"
++    "STATIC_BSC_LIBDIR=${bluespec}/lib"
++  ];
++
++  meta = with lib; {
++    description = "Bluespec plugin for Yosys";
++    license     = licenses.isc;
++    platforms   = platforms.all;
++    maintainers = with maintainers; [ thoughtpolice ];
++  };
 +}
+diff --git a/pkgs/development/compilers/yosys/plugins/ghdl.nix b/pkgs/development/compilers/yosys/plugins/ghdl.nix
+new file mode 100644
+index 000000000000..ccf8efc7c805
+--- /dev/null
++++ b/pkgs/development/compilers/yosys/plugins/ghdl.nix
+@@ -0,0 +1,31 @@
++{ stdenv, lib, fetchFromGitHub, pkg-config
++, yosys, readline, zlib, ghdl
++}:
 +
-+addEnvHooks "$targetOffset" addYosysPluginPath
++stdenv.mkDerivation {
++  pname = "yosys-ghdl";
++  version = "2021.01.01";
++
++  src = fetchFromGitHub {
++    owner  = "ghdl";
++    repo   = "ghdl-yosys-plugin";
++    rev    = "8b3e740fef9a653a20a838f1ade475960e1d379b";
++    sha256 = "13kpcp37r11xgqd8aksddi40a5vpzqi7p8qgyjbs99lyscyli75x";
++  };
++
++  buildInputs = [ yosys readline zlib ghdl ];
++  nativeBuildInputs = [ pkg-config ];
++
++  doCheck = true;
++  installPhase = ''
++    mkdir -p $out/share/yosys/plugins
++    cp ghdl.so $out/share/yosys/plugins/ghdl.so
++  '';
++
++  meta = with lib; {
++    description = "GHDL plugin for Yosys";
++    license     = licenses.isc;
++    platforms   = platforms.all;
++    maintainers = with maintainers; [ thoughtpolice ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index efac18edc021..300aa516668e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10832,6 +10832,8 @@ in
+   yasm = callPackage ../development/compilers/yasm { };
+ 
+   yosys = callPackage ../development/compilers/yosys { };
++  yosys-bluespec = callPackage ../development/compilers/yosys/plugins/bluespec.nix { };
++  yosys-ghdl = callPackage ../development/compilers/yosys/plugins/ghdl.nix { };
+ 
+   z88dk = callPackage ../development/compilers/z88dk { };
+ 
