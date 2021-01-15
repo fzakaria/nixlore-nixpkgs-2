@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroid: fix python plugin usage
-Date: Wed, 13 Jan 2021 07:49:30 +0000
-Message-ID: <100642.merged.1610524170@nixpkgs.nixlore.dev>
-In-Reply-To: <100642@nixpkgs.nixlore.dev>
-References: <100642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin: update xcode versions
+Date: Fri, 15 Jan 2021 00:28:46 +0000
+Message-ID: <100687.c760563739@nixpkgs.nixlore.dev>
+In-Reply-To: <100687@nixpkgs.nixlore.dev>
+References: <100687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100687#issuecomment-760563739
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7a1cbf5cf17abf9fb9804bdfa14acfb0ebce4c5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/trying-to-get-ios-working/10991/1
