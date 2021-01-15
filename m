@@ -1,10 +1,12 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] ceph: 15.2.7 -> 15.2.8
-Date: Fri, 15 Jan 2021 07:47:02 +0000
-Message-ID: <109431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: 15.2.7 -> 15.2.8
+Date: Fri, 15 Jan 2021 07:47:03 +0000
+Message-ID: <109431.patch.fd0986b6db42@nixpkgs.nixlore.dev>
+In-Reply-To: <109431@nixpkgs.nixlore.dev>
+References: <109431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109431/commits/fd0986b6db427b6d67c866b1587425edc2c32b08
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 423b9b2a707ca20ab8a268ac3735d6d4f9149705)
 Backport of #109286
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109431
-base-commit: 352481146d87aa2d277ea696657aa7db5378b90f
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index e5de2cf25127..e882ca5481c1 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -121,10 +121,10 @@ let
+   ]);
+   sitePackages = ceph-python-env.python.sitePackages;
+ 
+-  version = "15.2.7";
++  version = "15.2.8";
+   src = fetchurl {
+     url = "http://download.ceph.com/tarballs/ceph-${version}.tar.gz";
+-    sha256 = "082lpx1rsifjh636zypxy6ccs6nfkcm9azxp5ghvr5mvx9chmyrj";
++    sha256 = "1nmrras3g2zapcd06qr5m7y4zkymnr0r53jkpicjw2g4q7wfmib4";
+   };
+ in rec {
+   ceph = stdenv.mkDerivation {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a6682325e69..f9a94aece367 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2645,7 +2645,7 @@ in
+ 
+   libceph = ceph.lib;
+   inherit (callPackages ../tools/filesystems/ceph {
+-    boost = boost16x.override { enablePython = true; python = python38; };
++    boost = boost172.override { enablePython = true; python = python38; };
+   })
+     ceph
+     ceph-client;
