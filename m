@@ -1,34 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngadmin: init at unstable
-Date: Fri, 15 Jan 2021 20:19:58 +0000
-Message-ID: <109472.rc558572346@nixpkgs.nixlore.dev>
-In-Reply-To: <109472.patch.910b4128f089@nixpkgs.nixlore.dev>
-References: <109472@nixpkgs.nixlore.dev> <109472.patch.910b4128f089@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Update Haskell package set to Stackage Nightly 2021-01-20 (plus other fixes)
+Date: Fri, 15 Jan 2021 20:20:01 +0000
+Message-ID: <109474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109472#discussion_r558572346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109474
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ngadmin/default.nix b/pkgs/applications/networking/ngadmin/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  enableParallelBuild = true;
-> +
-> +  meta = {
-> +    description = "Netgear switch (NSDP) administration tool";
-> +    homepage = "https://www.netgeek.ovh/wiki/projets:ngadmin";
-> +    license = stdenv.lib.licenses.gpl2Only;
-> +    maintainers = [ stdenv.lib.maintainers.astro ];
-> +  };
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2021-01-22 20:00 +01:00. You can watch this live on Twitch at https://www.twitch.tv/peti343.
 
-```suggestion
-  meta = with lib; {
-    description = "Netgear switch (NSDP) administration tool";
-    homepage = "https://www.netgeek.ovh/wiki/projets:ngadmin";
-    license = licenses.gpl2Only;
-    maintainers = [ maintainers.astro ];
-  };
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109474
+base-commit: 986cf21c45b798c97f2424e17b819af3ecf8083e
