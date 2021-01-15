@@ -1,37 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steam-fhsenv: don't unshare pid
-Date: Fri, 15 Jan 2021 18:27:12 +0000
-Message-ID: <109466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steam-fhsenv: don't unshare pid
+Date: Fri, 15 Jan 2021 18:27:13 +0000
+Message-ID: <109466.patch.f1b3f7ab1a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <109466@nixpkgs.nixlore.dev>
+References: <109466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109466/commits/f1b3f7ab1a7f6372192bf4730fb315f81e9407e8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-closes: #104412
-
 Some applications such as Natron need access to MIT-SHM or other
 shared memory mechanisms. Unsharing the pid namespace
 breaks the ability for application to reference shared memory.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109466
-base-commit: df69951fc4b69c4211e67a21f0e1d334286cb661
+ pkgs/games/steam/fhsenv.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 4c57ce9aeb02..b61eae6853b7 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -284,6 +284,11 @@ in buildFHSUserEnv rec {
+   # this fixes certain issues where they don't render correctly
+   unshareIpc = false;
+ 
++  # Some applications such as Natron need access to MIT-SHM or other
++  # shared memory mechanisms. Unsharing the pid namespace
++  # breaks the ability for application to reference shared memory.
++  unsharePid = false;
++
+   passthru.run = buildFHSUserEnv {
+     name = "steam-run";
+ 
