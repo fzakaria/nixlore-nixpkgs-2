@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Fri, 15 Jan 2021 22:13:04 +0000
-Message-ID: <109477.rc558620134@nixpkgs.nixlore.dev>
-In-Reply-To: <109477.patch.75326dbecd58@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev> <109477.patch.75326dbecd58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Fri, 15 Jan 2021 22:13:05 +0000
+Message-ID: <109414.rc558620139@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.patch.cea5fca27514@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.patch.cea5fca27514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r558620134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r558620139
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -116,6 +116,9 @@ mapAliases ({
->    cv = progress; # added 2015-09-06
->    d1x_rebirth = dxx-rebirth; # added 2018-04-25
->    d2x_rebirth = dxx-rebirth; # added 2018-04-25
-> +  dart_dev = throw "Non-stable versions of Dart have been removed."; # added 2020-01-15
-> +  dart_old = dart; # added 2020-01-15
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +        message = ''
+> +          Galene needs both certFile and keyFile defined for encryption, or
+> +          the insecure flag.
+> +        '';
+> +      }
+> +    ];
+> +
+> +    systemd.tmpfiles.rules = [ ]
 
-Wouldn't this upgrade the dart version? Not sure if we want this.
+I think there is still an improvement to be made here. Let me try to find some time for this on the weekend and I'll get back to you.
