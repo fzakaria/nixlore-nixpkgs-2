@@ -1,30 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocoap: init at 0.4b3
-Date: Fri, 15 Jan 2021 23:23:38 +0000
-Message-ID: <109482.c761249476@nixpkgs.nixlore.dev>
-In-Reply-To: <109482@nixpkgs.nixlore.dev>
-References: <109482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.voluptuous-serialize: enable tests
+Date: Fri, 15 Jan 2021 23:28:18 +0000
+Message-ID: <109483.c761250841@nixpkgs.nixlore.dev>
+In-Reply-To: <109483@nixpkgs.nixlore.dev>
+References: <109483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109482#issuecomment-761249476
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109483#issuecomment-761250841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 109483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 109482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  4 packages built:
 
-1 package marked as broken and skipped:
-
-- python39Packages.aiocoap
-
-5 packages built:
-
-- python37Packages.aiocoap
-- python37Packages.linkheader
-- python38Packages.aiocoap
-- python38Packages.linkheader
-- python39Packages.linkheader
+- home-assistant
+- python37Packages.voluptuous-serialize
+- python38Packages.voluptuous-serialize
+- python39Packages.voluptuous-serialize
