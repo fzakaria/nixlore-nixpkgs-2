@@ -1,20 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.azure*: bump
-Date: Fri, 15 Jan 2021 20:19:32 +0000
-Message-ID: <109473.c761177063@nixpkgs.nixlore.dev>
-In-Reply-To: <109473@nixpkgs.nixlore.dev>
-References: <109473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngadmin: init at unstable
+Date: Fri, 15 Jan 2021 20:19:42 +0000
+Message-ID: <109472.rc558572177@nixpkgs.nixlore.dev>
+In-Reply-To: <109472.patch.910b4128f089@nixpkgs.nixlore.dev>
+References: <109472@nixpkgs.nixlore.dev> <109472.patch.910b4128f089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109473#issuecomment-761177063
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109472#discussion_r558572177
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/109473
+> diff --git a/pkgs/applications/networking/ngadmin/default.nix b/pkgs/applications/networking/ngadmin/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, fetchgit, autoreconfHook, readline }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "ngadmin";
+> +  version = "unstable";
 
-20 packages built:
-appdaemon azure-cli dvc-with-remotes python37Packages.azure-mgmt-loganalytics python37Packages.azure-mgmt-monitor python37Packages.azure-servicebus python37Packages.azure-storage-blob python37Packages.azure-storage-file-share python37Packages.snowflake-connector-python python37Packages.snowflake-sqlalchemy python37Packages.uamqp python38Packages.azure-mgmt-loganalytics python38Packages.azure-mgmt-monitor python38Packages.azure-servicebus python38Packages.azure-storage-blob python38Packages.azure-storage-file-share python38Packages.snowflake-connector-python python38Packages.snowflake-sqlalchemy python38Packages.uamqp python39Packages.uamqp
+```suggestion
+  version = "unstable-XXXX-XX-XX";
 ```
+
+Sadly I cannot visit the git to check the date of the commit
