@@ -1,65 +1,36 @@
-From: "msteen" <emailmatthijs@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch: 0.3.1 -> 0.4.0
-Date: Fri, 15 Jan 2021 14:11:29 +0000
-Message-ID: <109450.patch.a4e13d2a1a88@nixpkgs.nixlore.dev>
-In-Reply-To: <109450@nixpkgs.nixlore.dev>
-References: <109450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aioshelly: init at 0.5.3
+Date: Fri, 15 Jan 2021 14:20:57 +0000
+Message-ID: <109451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109450/commits/a4e13d2a1a88fc299f98ffa5dde3cf267a183f0d
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109451
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nix-prefetch/default.nix                  | 20 +++----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+###### Motivation for this change
+Python library to control Shelly.
 
-diff --git a/pkgs/tools/package-management/nix-prefetch/default.nix b/pkgs/tools/package-management/nix-prefetch/default.nix
-index af077e5f939c..320d41068ccb 100644
---- a/pkgs/tools/package-management/nix-prefetch/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch/default.nix
-@@ -1,39 +1,25 @@
- { lib, stdenv, fetchFromGitHub, installShellFiles, makeWrapper, asciidoc
- , docbook_xml_dtd_45, git, docbook_xsl, libxml2, libxslt, coreutils, gawk
--, gnugrep, gnused, jq, nix, fetchpatch }:
-+, gnugrep, gnused, jq, nix }:
- 
- let
-   binPath = lib.makeBinPath [ coreutils gawk git gnugrep gnused jq nix ];
- 
- in stdenv.mkDerivation rec {
-   pname = "nix-prefetch";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "msteen";
-     repo = "nix-prefetch";
-     rev = version;
--    sha256 = "15h6f743nn6sdq8l771sjxh92cyzqznkcs7szrc7nm066xvx8rd4";
-+    sha256 = "11792677zyi06jw641xi9aywwgh9002b8406w6qids212c14va6n";
-     # the stat call has to be in a subshell or we get the current date
-     extraPostFetch = ''
-       echo $(stat -c %Y $out) > $out/.timestamp
-     '';
-   };
- 
--  patches = [
--    # Fix compatibility with nixUnstable
--    # https://github.com/msteen/nix-prefetch/pull/9
--    (fetchpatch {
--      url = "https://github.com/msteen/nix-prefetch/commit/2722cda48ab3f4795105578599b29fc99518eff4.patch";
--      sha256 = "037m388sbl72kyqnk86mw7lhjhj9gzfglw3ri398ncfmmkq8b7r4";
--    })
--    # https://github.com/msteen/nix-prefetch/pull/12
--    (fetchpatch {
--      url = "https://github.com/msteen/nix-prefetch/commit/de96564e9f28df82bccd0584953094e7dbe87e20.patch";
--      sha256 = "0mxai6w8cfs7k8wfbsrpg5hwkyb0fj143nm0v142am0ky8ahn0d9";
--    })
--  ];
--
-   postPatch = ''
-     lib=$out/lib/${pname}
- 
+https://github.com/home-assistant-libs/aioshelly
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109451
+base-commit: 17631db07caeb9cfb6acefd6a91cdd995b5b3f3f
