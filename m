@@ -1,19 +1,36 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fcitx5: 5.0.3 -> 5.0.4
-Date: Fri, 15 Jan 2021 14:00:38 +0000
-Message-ID: <109426.rc558324752@nixpkgs.nixlore.dev>
-In-Reply-To: <109426.rc558026726@nixpkgs.nixlore.dev>
-References: <109426@nixpkgs.nixlore.dev> <109426.rc558026726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynetdicom: init at 1.5.5
+Date: Fri, 15 Jan 2021 14:00:46 +0000
+Message-ID: <109448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426#discussion_r558324752
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/sources.json b/pkgs/tools/inputmethods/fcitx5/sources.json
-> @@ -0,0 +1,79 @@
-> +{
+###### Motivation for this change
+Python implementation of the DICOM networking protocol
 
-fcitx5, the command I ran was `nix-update --version 5.0.4 fcitx5`
+https://github.com/pydicom/pynetdicom
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109448
+base-commit: ddb1c81c07b5a2e0ed96b023bafe8ff55ce3a996
