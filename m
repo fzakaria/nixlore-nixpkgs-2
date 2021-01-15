@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openzone: init at 1.2.9
-Date: Mon, 11 Jan 2021 00:38:01 +0000
-Message-ID: <93917.merged.1610325481@nixpkgs.nixlore.dev>
-In-Reply-To: <93917@nixpkgs.nixlore.dev>
-References: <93917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: add GitHub only r packages
+Date: Fri, 15 Jan 2021 00:04:38 +0000
+Message-ID: <93883.c760554900@nixpkgs.nixlore.dev>
+In-Reply-To: <93883@nixpkgs.nixlore.dev>
+References: <93883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93883#issuecomment-760554900
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9234f3a99c12347ca965f69cc5dda0bf7454392.
+Are there any updates to this PR or obstacles? In general I think it would be very useful to have mechanisms to 
+
+1. provide custom `derive*` functions (overriding the current ones if needed) 
+2. additional package derivation lists (`my-own-packages.nix`)
+3. adjust the lists like `packagesWithNativeBuildInput`
+
+without modifying https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/r-modules/default.nix or https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/r-modules/generate-r-packages.R. I have an internal mirror of CRAN and a number of proprietary packages, so every time there are updates to that file (I copied it to an overlay) I need to merge my changes to the new version.
