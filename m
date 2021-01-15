@@ -1,15 +1,30 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngadmin: init at unstable
-Date: Fri, 15 Jan 2021 21:16:46 +0000
-Message-ID: <109472.c761201576@nixpkgs.nixlore.dev>
-In-Reply-To: <109472@nixpkgs.nixlore.dev>
-References: <109472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google-cloud-logging: 2.0.2 -> 2.1.1
+Date: Fri, 15 Jan 2021 21:19:57 +0000
+Message-ID: <109470.r569625319@nixpkgs.nixlore.dev>
+In-Reply-To: <109470@nixpkgs.nixlore.dev>
+References: <109470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109472#issuecomment-761201576
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109470#pullrequestreview-569625319
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000
+Changes requested.
+
+causes regression, we should wait for upstream to fix affected package
+
+```
+https://github.com/NixOS/nixpkgs/pull/109470
+
+1 package marked as broken and skipped:
+python39Packages.google-cloud-error-reporting
+
+2 packages failed to build:
+python37Packages.google-cloud-error-reporting python38Packages.google-cloud-error-reporting
+
+3 packages built:
+python37Packages.google-cloud-logging python38Packages.google-cloud-logging python39Packages.google-cloud-logging
+```
