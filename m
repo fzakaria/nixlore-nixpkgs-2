@@ -1,29 +1,47 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Fri, 15 Jan 2021 14:52:03 +0000
-Message-ID: <109393.rc558357539@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.rc557812493@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.rc557812493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: stdenv.lib -> lib
+Date: Fri, 15 Jan 2021 14:52:29 +0000
+Message-ID: <109455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r558357539
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109455
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bee.nix b/nixos/modules/services/networking/bee.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +        defaultText = "pkgs.bee";
-> +        example = "pkgs.bee-unstable";
-> +        description = "The package providing the bee binary for the service.";
-> +      };
-> +
-> +      ### NOTE let's call the nix variables the same as bee calls them
-> +
-> +      config = mkOption {
+###### Motivation for this change
+Part of #108938.
 
-@attila-lendvai I found some time and put this together: https://github.com/NixOS/nixpkgs/compare/master...aanderse:nixos/bee?expand=1
+I wasn't doing sed with `/g`, so here's the fix. Proof:
 
-Let me know what you think.
+```
+$ rg 'stdenv\.lib' pkgs/applications | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/desktops | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/data | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/desktops | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/games | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/misc | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/shells | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/tools | wc -l
+0
+$ rg 'stdenv\.lib' pkgs/top-level | wc -l
+0
+```
+
+I have not performed the change to pkgs/development which has over 30K occurrences of stdenv.lib
+```
+$ rg 'stdenv\.lib' pkgs/development | wc -l
+30598
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109455
+base-commit: c2462bb3914a24c37a479665ff1888af73382a70
