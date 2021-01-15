@@ -1,25 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioh2: mark broken
-Date: Fri, 15 Jan 2021 05:59:43 +0000
-Message-ID: <109409.rc557878745@nixpkgs.nixlore.dev>
-In-Reply-To: <109409.patch.4d2648384c28@nixpkgs.nixlore.dev>
-References: <109409@nixpkgs.nixlore.dev> <109409.patch.4d2648384c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] fcitx5: 5.0.3 -> 5.0.4
+Date: Fri, 15 Jan 2021 06:08:05 +0000
+Message-ID: <109426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109409#discussion_r557878745
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioh2/default.nix b/pkgs/development/python-modules/aioh2/default.nix
-> @@ -19,5 +19,6 @@ buildPythonPackage rec {
->      description = "HTTP/2 implementation with hyper-h2 on Python 3 asyncio";
->      license = licenses.bsd3;
->      maintainers = [ maintainers.qyliss ];
-> +    broken = true;
+###### Things done
+1. Update fcitx5 and related packages.
+2. Add an update script
+3. Centralize sources
 
-do you mind adding a comment, for future maintainence
-```suggestion
-    broken = true; # requires h2<4
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109426
+base-commit: c7ebdc8123d4765d3543a9345cb448ada81eac6d
