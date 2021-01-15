@@ -1,36 +1,28 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] haskellPackages.universe-dependent-sum: Remove broken flag
-Date: Fri, 15 Jan 2021 20:20:09 +0000
-Message-ID: <109474.patch.71e660bb8d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Consistently use 'lib' instead of 'stdenv.lib' in the Haskell infrastructure.
+Date: Fri, 15 Jan 2021 20:20:10 +0000
+Message-ID: <109474.patch.c3792f6cddc7@nixpkgs.nixlore.dev>
 In-Reply-To: <109474@nixpkgs.nixlore.dev>
 References: <109474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109474/commits/71e660bb8d57e7586dce1df2c02e46b64a9c3b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109474/commits/c3792f6cddc71ba348e018406f125503d088c405
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Part of https://github.com/NixOS/nixpkgs/issues/108938.
 ---
- .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ---
- 1 file changed, 3 deletions(-)
+ .../haskell-modules/hackage-packages.nix      | 48354 ++++++++--------
+ .../haskell-modules/initial-packages.nix      |     2 +-
+ .../haskell-modules/make-package-set.nix      |    10 +-
+ 3 files changed, 24185 insertions(+), 24181 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index d03961966736..c74a4c8c9723 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -11013,13 +11013,10 @@ broken-packages:
-   - unitym-yesod
-   - universal-binary
-   - universe
--  - universe-base
--  - universe-dependent-sum
-   - universe-instances-base
-   - universe-instances-extended
-   - universe-instances-trans
-   - universe-reverse-instances
--  - universe-some
-   - universe-th
-   - unix-fcntl
-   - unix-handle
+[nixlore: this patch is 5622015 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+diff --git a/pkgs/development/haskell-modules/initial-packages.nix b/pkgs/development/haskell-modules/initial-packages.nix
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c3792f6cddc71ba348e018406f125503d088c405.patch
