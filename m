@@ -1,27 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyelftools: unstable-2020-09-23 -> 0.27
-Date: Fri, 15 Jan 2021 06:43:13 +0000
-Message-ID: <108973.rc557907217@nixpkgs.nixlore.dev>
-In-Reply-To: <108973.rc557565069@nixpkgs.nixlore.dev>
-References: <108973@nixpkgs.nixlore.dev> <108973.rc557565069@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 07:03:43 +0000
+Message-ID: <108973.c760697483@nixpkgs.nixlore.dev>
+In-Reply-To: <108973@nixpkgs.nixlore.dev>
+References: <108973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108973#discussion_r557907217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108973#issuecomment-760697483
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
-> @@ -1,18 +1,18 @@
-> [...]
->      repo = pname;
-> -    rev = "ab84e68837113b2d700ad379d94c1dd4a73125ea";
-> -    sha256 = "sha256-O7l1kj0k8bOSOtZJVzS674oVnM+X3oP00Ybs0qjb64Q=";
-> +    rev = "v${version}";
-> +    sha256 = "09igdym2qj2fvfcazbz25qybmgz7ccrn25xn3havfkdkka0z0i3p";
->    };
->  
->    doCheck = stdenv.is64bit && !stdenv.isDarwin;
+Result of `nixpkgs-review pr 108973` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks
+  12 packages built:
+
+- esphome
+- platformio
+- pwndbg
+- pwntools (python38Packages.pwntools)
+- python37Packages.manticore
+- python37Packages.pwntools
+- python37Packages.pyelftools
+- python38Packages.manticore
+- python38Packages.pyelftools
+- python39Packages.manticore
+- python39Packages.pwntools
+- python39Packages.pyelftools
