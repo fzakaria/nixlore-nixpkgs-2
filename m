@@ -1,24 +1,29 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
-Date: Fri, 15 Jan 2021 16:51:57 +0000
-Message-ID: <109461.rc558434394@nixpkgs.nixlore.dev>
-In-Reply-To: <109461.rc558429260@nixpkgs.nixlore.dev>
-References: <109461@nixpkgs.nixlore.dev> <109461.rc558429260@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 16:54:30 +0000
+Message-ID: <109461.rc558435896@nixpkgs.nixlore.dev>
+In-Reply-To: <109461.rc558430605@nixpkgs.nixlore.dev>
+References: <109461@nixpkgs.nixlore.dev> <109461.rc558430605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558434394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558435896
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7405,8 +7403,6 @@ in {
->  
->    sybil = callPackage ../development/python-modules/sybil { };
->  
-> -  symbiflow-fasm = callPackage ../development/python-modules/symbiflow-fasm { };
+> diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+> @@ -43,23 +43,18 @@ stdenv.mkDerivation rec {
+> [...]
+> 
+>    patchPhase = ''
+>      patch -p1 < ${./plugin-search-dirs.patch}
+>      substituteInPlace ./Makefile \
+> -      --replace 'CXX = clang' "" \
+> -      --replace 'LD = clang++' 'LD = $(CXX)' \
+> -      --replace 'CXX = gcc' "" \
+> -      --replace 'LD = gcc' 'LD = $(CXX)' \
 
-No. Please read my actual motivation beforehand, since you seemed to have missed it (I linked it in the PR description). Individual packages like `symbiflow-fasm` can go elsewhere (e.g. in my proposed separate repository, or NUR), and if  CajuM/Mihai wants to re-add some of the low-maintenance packages to upstream nixpkgs, I *might not be opposed to that, on a case by case basis.*
+The makefile was re-written at some point to make all of these changes obsolete; the Makefile now 1) attempts `clang` by default and 2) if that fails, falls back to `CONFIG := gcc`. Later on, iff `$(CONFIG) == gcc`, then `LD = gcc` (just grep `CONFIG` in the Makefile.)
 
-In general, I'm not convinced of the merit of these packages, all other technical considerations aside. So I'm not inclined to leave them.
+So this all works out, as it should.
