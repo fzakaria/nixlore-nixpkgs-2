@@ -1,15 +1,17 @@
-From: "junyi-hou" <junyi-hou@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an authentication plugin to cyrus sasl for XOAUTH2
-Date: Thu, 14 Jan 2021 19:59:41 +0000
-Message-ID: <108480.c760442482@nixpkgs.nixlore.dev>
-In-Reply-To: <108480@nixpkgs.nixlore.dev>
-References: <108480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add scipy and pyyaml to FreeCAD, fix vtk8 build on gcc10
+Date: Fri, 15 Jan 2021 09:19:14 +0000
+Message-ID: <108424.c760774432@nixpkgs.nixlore.dev>
+In-Reply-To: <108424@nixpkgs.nixlore.dev>
+References: <108424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108480#issuecomment-760442482
-X-GitHub-Login: junyi-hou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108424#issuecomment-760774432
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second this. A simple `mkDerivation` cannot do the trick because `cyrus-sasl-xoauth2` will look for `/usr/lib/sasl2`. Can we override this with `${cyrus-sasl}/lib/sasl2` using, say, a patch to the original package?
+I'm currently rebasing/squashing and fixing the commit messages to push to master.
+
+@ppenguin please refer to https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches for your commit messages in the future, that makes merging easier :)
