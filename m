@@ -1,33 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.azure*: bump
-Date: Fri, 15 Jan 2021 20:03:32 +0000
-Message-ID: <109473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.azure-mgmt-loganalytics: 7.0.0 -> 8.0.0
+Date: Fri, 15 Jan 2021 20:03:33 +0000
+Message-ID: <109473.patch.34acba7a53ad@nixpkgs.nixlore.dev>
+In-Reply-To: <109473@nixpkgs.nixlore.dev>
+References: <109473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109473/commits/34acba7a53adf10541aa0306216b509803b22c8d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes: #109467
-closes: #109468
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109473
-base-commit: 10ffd6916e09e4359bfcb3dae2b7710d3b7d3f9e
+ .../python-modules/azure-mgmt-loganalytics/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix b/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
+index e6fd01f73478..9eb1d2afc149 100644
+--- a/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-loganalytics";
+-  version = "7.0.0";
++  version = "8.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "e603f9fc61b8d2f93d8814bcca012a8b425cf0c0320ddf1e84462929cf34d1af";
++    sha256 = "3e7a93186594c328a6f34f0e0d9209a05021228baa85aa4c1c4ffdbf8005a45f";
+   };
+ 
+   propagatedBuildInputs = [
