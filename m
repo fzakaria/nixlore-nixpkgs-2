@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mycli: 1.22.2 -> 1.23.0
-Date: Fri, 15 Jan 2021 17:32:50 +0000
-Message-ID: <109446.c761078260@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 17:33:03 +0000
+Message-ID: <109446.merged.1610731983@nixpkgs.nixlore.dev>
 In-Reply-To: <109446@nixpkgs.nixlore.dev>
 References: <109446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109446#issuecomment-761078260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109446
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- mycli
+Merged into master as 0eb69dab67ef1f414c8a425bd76a58f71b12adc2.
