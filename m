@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uthenticode: init at 1.0.4
-Date: Fri, 15 Jan 2021 15:08:56 +0000
-Message-ID: <109378.c760996340@nixpkgs.nixlore.dev>
-In-Reply-To: <109378@nixpkgs.nixlore.dev>
-References: <109378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch: 0.3.1 -> 0.4.0
+Date: Fri, 15 Jan 2021 15:09:45 +0000
+Message-ID: <109456.c760996784@nixpkgs.nixlore.dev>
+In-Reply-To: <109456@nixpkgs.nixlore.dev>
+References: <109456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109378#issuecomment-760996340
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109456#issuecomment-760996784
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- uthenticode
+likely duplicate #109450
