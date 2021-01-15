@@ -1,22 +1,33 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
-Date: Fri, 15 Jan 2021 16:57:15 +0000
-Message-ID: <109461.rc558437571@nixpkgs.nixlore.dev>
-In-Reply-To: <109461.rc558429260@nixpkgs.nixlore.dev>
-References: <109461@nixpkgs.nixlore.dev> <109461.rc558429260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: 1.0.1 -> 1.0.2
+Date: Fri, 15 Jan 2021 17:05:21 +0000
+Message-ID: <109462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558437571
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109462
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7405,8 +7403,6 @@ in {
->  
->    sybil = callPackage ../development/python-modules/sybil { };
->  
-> -  symbiflow-fasm = callPackage ../development/python-modules/symbiflow-fasm { };
+###### Motivation for this change
 
-And yes, of all the packages, only `textx` seemed more generally useful at a glance. I could be convinced of others though, but that one I think could be added (that said I'm not sure how popular it actually *is*...)
+Upgrade nomad to the latest release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109462
+base-commit: 04af07c659c6723a2259bb6bc00a47ec53330f20
