@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-remotes: 0.1.2 -> 1.0.0
-Date: Fri, 15 Jan 2021 06:09:11 +0000
-Message-ID: <109410.r568877462@nixpkgs.nixlore.dev>
-In-Reply-To: <109410@nixpkgs.nixlore.dev>
-References: <109410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.orvibo: init at 1.1.1
+Date: Fri, 15 Jan 2021 06:15:44 +0000
+Message-ID: <109394.r568879595@nixpkgs.nixlore.dev>
+In-Reply-To: <109394@nixpkgs.nixlore.dev>
+References: <109394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109410#pullrequestreview-568877462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109394#pullrequestreview-568879595
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,10 @@ Approved.
 
 LGTM
 
-failures are broken on master
-```
-https://github.com/NixOS/nixpkgs/pull/109410
+Result of nixpkgs-review pr 109394 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-1 package failed to build:
-doh-proxy
-
-3 packages built:
-python37Packages.aiohttp-remotes python38Packages.aiohttp-remotes python39Packages.aiohttp-remotes
-```
+- python37Packages.orvibo
+- python38Packages.orvibo
+- python39Packages.orvibo
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
