@@ -1,42 +1,28 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbo-geth: 2020.12.02 -> 2021.01.01
-Date: Fri, 15 Jan 2021 14:02:39 +0000
-Message-ID: <109449.patch.a9cf6a382467@nixpkgs.nixlore.dev>
-In-Reply-To: <109449@nixpkgs.nixlore.dev>
-References: <109449@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Docker plugin support
+Date: Fri, 15 Jan 2021 14:07:25 +0000
+Message-ID: <109372.c760961734@nixpkgs.nixlore.dev>
+In-Reply-To: <109372@nixpkgs.nixlore.dev>
+References: <109372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449/commits/a9cf6a382467d28ce2dee1db9551bd3e0187ff84
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109372#issuecomment-760961734
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/turbo-geth.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> A plugin is a process running on the same or a different host as the docker daemon, which registers itself by placing a file on the same docker host in one of the plugin directories described in Plugin discovery.
 
-diff --git a/pkgs/applications/blockchains/turbo-geth.nix b/pkgs/applications/blockchains/turbo-geth.nix
-index acb0eafb95e8..79a1eda3495a 100644
---- a/pkgs/applications/blockchains/turbo-geth.nix
-+++ b/pkgs/applications/blockchains/turbo-geth.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "turbo-geth";
--  version = "2020.12.02";
-+  version = "2021.01.01";
- 
-   src = fetchFromGitHub {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0ynnpvpd84qncvzmk4hmq8mn6m14a9p3zg4svijqwlsrr39amp3q";
-+    sha256 = "0a570570cmyngbz645728jdd0d2xmnyrnln2gbxnngiv4v62dxls";
-   };
- 
--  vendorSha256 = "0sk064iyaxq9ig9xv3h1p1c4994hna9bky16g3hblbnh3v7mmqar";
-+  vendorSha256 = "1x3mhfc16slaamp51rbscfwll25qj6ama1xkysidy7rscmmsj392";
-   runVend = true;
- 
-   subPackages = [
+> Plugins can run inside or outside containers. Currently running them outside containers is recommended.
+
+ -- https://docs.docker.com/engine/extend/plugin_api/
+
+Yet, this page describes a format that looks an awful lot like a docker image config https://docs.docker.com/engine/extend/config/
+
+It isn't clear to me what dockerTools should do, if anything, to support this. However, I don't think that we need dockerTools, because plugins are recommended to run outside of containers anyway. We have the right infrastructure to do it that way.
+
+Plugins support can be split up into
+ - conventional systemd services that create a socket in the appropriate location for dockerd to find. See https://docs.docker.com/engine/extend/plugin_api/#systemd-socket-activation (but also consider a `Requires` relation?)
+ - plugins that run locally in docker (not a priority? I may be wrong)
+ - plugins that run remotely, requiring the installation of a [`.json` file](https://docs.docker.com/engine/extend/plugin_api/#plugin-discovery) (or `.spec` although that seems to be a less powerful `.json`?)
