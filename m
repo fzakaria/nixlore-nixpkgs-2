@@ -1,25 +1,23 @@
-From: "huijunchen9260" <huijunchen9260@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_how_to_install_Maplesoft_Maple_2019.0_on_Linux_by_any_way?= =?utf-8?q?=EF=BC=9F?=
-Date: Fri, 15 Jan 2021 16:50:14 +0000
-Message-ID: <97498.c761055231@nixpkgs.nixlore.dev>
-In-Reply-To: <97498@nixpkgs.nixlore.dev>
-References: <97498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 2.4.1 -> 2.4.2
+Date: Fri, 15 Jan 2021 17:25:15 +0000
+Message-ID: <97370.c761074377@nixpkgs.nixlore.dev>
+In-Reply-To: <97370@nixpkgs.nixlore.dev>
+References: <97370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97498#issuecomment-761055231
-X-GitHub-Login: huijunchen9260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97370#issuecomment-761074377
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I ask how to install Maple on nixos here?
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I've gotten the installer, make it executable, and just got this message even if I use `sh -x `:
+Result of `nixpkgs-review pr 97370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```sh
-./Maple2019.2LinuxX64Installer.run: cannot execute binary file`
-```
+2 packages built:
 
-What should I do to open the installer?
-
-Thank you!
+- audacity (audacity-gtk2)
+- audacity-gtk3
