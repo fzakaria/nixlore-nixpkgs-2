@@ -1,54 +1,33 @@
-From: "quetz" <quetz@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: fix build
-Date: Fri, 15 Jan 2021 20:34:01 +0000
-Message-ID: <109420.c761183289@nixpkgs.nixlore.dev>
-In-Reply-To: <109420@nixpkgs.nixlore.dev>
-References: <109420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aliza: 1.98.32 -> 1.98.43
+Date: Fri, 15 Jan 2021 20:36:03 +0000
+Message-ID: <109476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109420#issuecomment-761183289
-X-GitHub-Login: quetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109476
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. Are your search results for `moby` look similar to mine?
-```
-~/src/nixpkgs(master ✔) ag moby
-pkgs/development/tools/buildkit/default.nix
-7:  goPackagePath = "github.com/moby/buildkit";
-11:    owner = "moby";
-21:    homepage = "https://github.com/moby/buildkit";
+###### Motivation for this change
 
-pkgs/top-level/aliases.nix
-364:  moby = throw "moby has been removed, merged into linuxkit in 2018.  Use linuxkit instead.";
+Old download link was dead, so I had to bump it to get it working.
 
-pkgs/applications/virtualization/docker/default.nix
-15:      , mobyRev, mobySha256
-63:    moby = buildGoPackage ((optionalAttrs (stdenv.isLinux)) rec {
-64:      name = "moby-${version}";
-69:        owner = "moby";
-70:        repo = "moby";
-71:        rev = mobyRev;
-72:        sha256 = mobySha256;
-124:    inherit docker-runc docker-containerd docker-proxy docker-tini moby;
-182:      ln -s ${moby}/bin/dockerd $out/bin/dockerd
-214:  # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
-219:    mobyRev = "v${version}";
-220:    mobySha256 = "0c2zycpnwj4kh8m8xckv1raj3fx07q9bfaj46rr85jihm4p2dp5w";
+###### Things done
 
-pkgs/build-support/docker/default.nix
-123:    ln -sT ${docker.moby.src}/pkg/tarsum src/github.com/docker/docker/pkg/tarsum
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-pkgs/build-support/docker/stream_layered_image.py
-29:[1]: https://github.com/moby/moby/blob/master/image/spec/v1.2.md
-30:[2]: https://github.com/moby/moby/blob/4fb59c20a4fb54f944fe170d0ff1d00eb4a24d6f/image/spec/v1.2.md#image-json-field-descriptions
-
-doc/builders/images/dockertools.xml
-8:  <varname>pkgs.dockerTools</varname> is a set of functions for creating and manipulating Docker images according to the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#docker-image-specification-v120"> Docker Image Specification v1.2.0 </link>. Docker itself is not used to perform any of the operations done by these functions.
-97:     <varname>config</varname> is used to specify the configuration of the containers that will be started off the built image in Docker. The available options are listed in the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions"> Docker Image Specification v1.2.0 </link>.
-215:      Run-time configuration of the container. A full list of the options are available at in the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions"> Docker Image Specification v1.2.0 </link>.
-
-nixos/tests/common/acme/server/ca.key.pem
-9:Wl0xRmwil2YYPuL5MeJgJPktMObY1IfpBCw3tz3w2M3fiuCMf0d2dMGtO1xLiUnH
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109476
+base-commit: 8e4690c0ca9c729673339b69b8e070a9df707741
