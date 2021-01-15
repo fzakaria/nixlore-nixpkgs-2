@@ -1,37 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-storage-blob: 12.6.0 -> 12.7.0
-Date: Fri, 15 Jan 2021 18:50:42 +0000
-Message-ID: <109468.patch.84485d0879cf@nixpkgs.nixlore.dev>
-In-Reply-To: <109468@nixpkgs.nixlore.dev>
-References: <109468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: stdenv.lib -> lib
+Date: Fri, 15 Jan 2021 19:02:36 +0000
+Message-ID: <109455.c761126647@nixpkgs.nixlore.dev>
+In-Reply-To: <109455@nixpkgs.nixlore.dev>
+References: <109455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109468/commits/84485d0879cf45b80e0687447a93784e323a1f03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109455#issuecomment-761126647
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-storage-blob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Found a few more. 085ae5e48582632d68d97be9dc3acd4db56676fb
 
-diff --git a/pkgs/development/python-modules/azure-storage-blob/default.nix b/pkgs/development/python-modules/azure-storage-blob/default.nix
-index 9ded3d5c7613..156109cfdbc1 100644
---- a/pkgs/development/python-modules/azure-storage-blob/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-blob/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-storage-blob";
--  version = "12.6.0";
-+  version = "12.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "dc7832d48ae3f5b31a0b24191084ce6ef7d8dfbf73e553dfe34eaddcb6813be3";
-+    sha256 = "8194a5007ec1bda903d58bc976c98131ffd4b2f9a3b718f558c730c28ac152c6";
-   };
- 
-   propagatedBuildInputs = [
+`hydra-eval-jobs` + `outpaths.nix` are a match made in heaven (for this kind of stuff).
