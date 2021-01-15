@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.ansi: 0.1.5 -> 0.2.0
-Date: Fri, 15 Jan 2021 16:27:34 +0000
-Message-ID: <109459.r569409939@nixpkgs.nixlore.dev>
-In-Reply-To: <109459@nixpkgs.nixlore.dev>
-References: <109459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
+Date: Fri, 15 Jan 2021 16:31:11 +0000
+Message-ID: <109461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109459#pullrequestreview-569409939
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See the discussion in [#105709](https://github.com/NixOS/nixpkgs/pull/105709#issuecomment-760692114).
 
-LGTM
+This includes new `yosys-ghdl` and `yosys-bluespec` plugins as examples of how to use this infrastructure. Includes a bump to `ghdl` as well, and some minor tweaks to yosys.
 
-Result of nixpkgs-review pr 109459 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- errbot
-- python37Packages.ansi
-- python38Packages.ansi
-- python39Packages.ansi
-- zk-shell
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109461
+base-commit: 8a31d1505fba57c86129df045bedcbc47260382e
