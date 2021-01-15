@@ -1,17 +1,19 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slimserver fails to communicate with Spotify on Raspberry Pi 4
-Date: Fri, 15 Jan 2021 11:57:11 +0000
-Message-ID: <109270.c760899985@nixpkgs.nixlore.dev>
-In-Reply-To: <109270@nixpkgs.nixlore.dev>
-References: <109270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fcitx5: 5.0.3 -> 5.0.4
+Date: Fri, 15 Jan 2021 11:58:29 +0000
+Message-ID: <109426.rc558260809@nixpkgs.nixlore.dev>
+In-Reply-To: <109426.rc558026726@nixpkgs.nixlore.dev>
+References: <109426@nixpkgs.nixlore.dev> <109426.rc558026726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109270#issuecomment-760899985
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426#discussion_r558260809
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized I failed to mention the most important thing: With the `spotty` helper binary building, the Spotify plugin for `slimserver` actually works. I simply had to add it to the [wrapProgram](https://github.com/mfrischknecht/nixpkgs/blob/599552be1efbd783eed743b91fecfda159222c48/pkgs/servers/slimserver/default.nix#L92) call, and the plugin picked up the right binary.
+> diff --git a/pkgs/tools/inputmethods/fcitx5/sources.json b/pkgs/tools/inputmethods/fcitx5/sources.json
+> @@ -0,0 +1,79 @@
+> +{
 
-![Screenshot_2021-01-15 Logitech Media Server](https://user-images.githubusercontent.com/7261570/104724481-02632c80-5731-11eb-90c4-76e7bfc26749.png)
+Unfortunately, nix-prefetch (used by nix-update) is not working for me. I guess I'll have to stick with the current commit.
