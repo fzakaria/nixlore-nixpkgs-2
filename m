@@ -1,21 +1,45 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/drbd: fix syntax for etc config file and systemd service
-Date: Fri, 15 Jan 2021 03:14:14 +0000
-Message-ID: <109406.c760617340@nixpkgs.nixlore.dev>
-In-Reply-To: <109406@nixpkgs.nixlore.dev>
-References: <109406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: enable gold when cross compiling on darwin
+Date: Fri, 15 Jan 2021 03:18:40 +0000
+Message-ID: <109422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109406#issuecomment-760617340
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109422
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you use this module?
+This basically reverts:
+ - 3c5188cc ('binutils: disable gold when building on darwin')
+ - 457b48cc ('binutils: apply patch when cross compiling from darwin')
 
-I just started trying to use it for an HA SAN.  There are some quirks to the pkg too.  Version 8 is not compatible with Linux kernel 5.x; I had to set `boot.kernelPackages = pkgs.linuxPackages_4_19`.  I tried to compile version 9 with nix, but it's going to take more work; the build stage looks for the kernel src directory, which isn't in the nix-store.
+Tested by building:
+ - nix build -f . pkgsCross.i686-embedded.buildPackages.binutils
+ - nix build -f . pkgsCross.aarch64-embedded.buildPackages.binutils
 
-> I wonder how long this has been broken for...
+###### Motivation for this change
 
-It looks like the breaking change happened about one year ago: https://github.com/NixOS/nixpkgs/commit/1d61efb7f177f7b70c467ab4940fde0a3481d4dc#diff-168f1268fc04de9bceed6749379d94d8c5d45c3aeb9780ae3337851cbd6b603f
+Cross compile haskell
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109422
+base-commit: 93e5d99592cea45837867ca2a379093aaec3fbe8
