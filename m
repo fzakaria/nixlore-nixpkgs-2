@@ -1,22 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch: 0.3.1 -> 0.4.0
-Date: Fri, 15 Jan 2021 15:24:43 +0000
-Message-ID: <109450.c761005825@nixpkgs.nixlore.dev>
-In-Reply-To: <109450@nixpkgs.nixlore.dev>
-References: <109450@nixpkgs.nixlore.dev>
+Subject: tcb: shadow hardening
+Date: Fri, 15 Jan 2021 15:29:48 +0000
+Message-ID: <109457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109450#issuecomment-761005825
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109457
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+**Project description**
+The tcb package contains core components of our tcb suite implementing the alternative password shadowing scheme on Owl.
 
-Result of `nixpkgs-review pr 109450` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+More information:
+ - [shadow hardening](https://lwn.net/Articles/487620/)
+ - [tcb](https://www.openwall.com/tcb/)
+ - [man cb_convert](https://www.opennet.ru/man.shtml?topic=tcb_convert&category=8&russian=2)
+ - [configuring gentoo to use openwall tcb](https://web.archive.org/web/20140923054517/http://felinemenace.org/~andrewg/configuring_gentoo_to_use_openwall_tcb/)
 
-1 package built:
+I could only do the tcb package - https://github.com/NixOS/nixpkgs/compare/master...Izorkin:shadow-tcb
+Need add patch to shadow-utils - https://cvsweb.openwall.com/cgi/cvsweb.cgi/Owl/packages/shadow-utils/ and integrate to `/etc/pam.d/system-auth` and `/etc/nsswitch.conf`
 
-- nix-update
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109457
