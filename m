@@ -1,12 +1,12 @@
 From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
-Date: Fri, 15 Jan 2021 13:37:31 +0000
-Message-ID: <108960.rc558310874@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 13:49:41 +0000
+Message-ID: <108960.rc558318054@nixpkgs.nixlore.dev>
 In-Reply-To: <108960.rc558225453@nixpkgs.nixlore.dev>
 References: <108960@nixpkgs.nixlore.dev> <108960.rc558225453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r558310874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r558318054
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -                --host=fd:// \
 > +                --host=unix:// \
 
-No, that was an error from `dockerd`, causing daemon not to start.
+Unable to reproduce the issue on fresh NixOS installation. This change should be definitely reverted.
