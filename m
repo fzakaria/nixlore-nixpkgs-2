@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: enable gold when cross compiling on darwin
-Date: Fri, 15 Jan 2021 03:18:40 +0000
-Message-ID: <109422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: enable gold when cross compiling on darwin
+Date: Fri, 15 Jan 2021 03:18:41 +0000
+Message-ID: <109422.patch.9120da4c4a83@nixpkgs.nixlore.dev>
+In-Reply-To: <109422@nixpkgs.nixlore.dev>
+References: <109422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109422/commits/9120da4c4a836dc5a9fb696488ac03646f6b37d1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +19,20 @@ This basically reverts:
 Tested by building:
  - nix build -f . pkgsCross.i686-embedded.buildPackages.binutils
  - nix build -f . pkgsCross.aarch64-embedded.buildPackages.binutils
-
-###### Motivation for this change
-
-Cross compile haskell
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/binutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-cc @matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/109422
-base-commit: 93e5d99592cea45837867ca2a379093aaec3fbe8
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 559268521460..68a8bfa68cbc 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -4,7 +4,7 @@
+ , withAllTargets ? false, libbfd, libopcodes
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , noSysDirs
+-, gold ? !stdenv.buildPlatform.isDarwin || stdenv.hostPlatform == stdenv.targetPlatform
++, gold ? true
+ , bison ? null
+ , flex
+ , texinfo
