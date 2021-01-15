@@ -1,17 +1,31 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: init at 12
-Date: Fri, 15 Jan 2021 01:53:51 +0000
-Message-ID: <109363.c760592138@nixpkgs.nixlore.dev>
-In-Reply-To: <109363@nixpkgs.nixlore.dev>
-References: <109363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: fix build
+Date: Fri, 15 Jan 2021 01:54:03 +0000
+Message-ID: <109420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109363#issuecomment-760592138
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109420
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works with no issues
+###### Motivation for this change
 
-![image](https://user-images.githubusercontent.com/6047658/104670829-dae27480-56dc-11eb-97ce-63c5793ab4a8.png)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109420
+base-commit: 5525440dd68cc21d123b0c13fe511966080d24bb
