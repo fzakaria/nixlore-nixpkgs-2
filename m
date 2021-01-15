@@ -1,33 +1,42 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "David Terry" <me@xwvvvvwx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turbo-geth: 2020.12.02 -> 2021.01.01
-Date: Fri, 15 Jan 2021 14:02:38 +0000
-Message-ID: <109449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turbo-geth: 2020.12.02 -> 2021.01.01
+Date: Fri, 15 Jan 2021 14:02:39 +0000
+Message-ID: <109449.patch.a9cf6a382467@nixpkgs.nixlore.dev>
+In-Reply-To: <109449@nixpkgs.nixlore.dev>
+References: <109449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449/commits/a9cf6a382467d28ce2dee1db9551bd3e0187ff84
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[new version](https://github.com/ledgerwatch/turbo-geth/releases/tag/v2021.01.01)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109449
-base-commit: 40762d37a8316c46932effb618d6e106bdbc3915
+ pkgs/applications/blockchains/turbo-geth.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/turbo-geth.nix b/pkgs/applications/blockchains/turbo-geth.nix
+index acb0eafb95e8..79a1eda3495a 100644
+--- a/pkgs/applications/blockchains/turbo-geth.nix
++++ b/pkgs/applications/blockchains/turbo-geth.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "turbo-geth";
+-  version = "2020.12.02";
++  version = "2021.01.01";
+ 
+   src = fetchFromGitHub {
+     owner = "ledgerwatch";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0ynnpvpd84qncvzmk4hmq8mn6m14a9p3zg4svijqwlsrr39amp3q";
++    sha256 = "0a570570cmyngbz645728jdd0d2xmnyrnln2gbxnngiv4v62dxls";
+   };
+ 
+-  vendorSha256 = "0sk064iyaxq9ig9xv3h1p1c4994hna9bky16g3hblbnh3v7mmqar";
++  vendorSha256 = "1x3mhfc16slaamp51rbscfwll25qj6ama1xkysidy7rscmmsj392";
+   runVend = true;
+ 
+   subPackages = [
