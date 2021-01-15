@@ -1,47 +1,31 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/docker: wait for docker service
-Date: Fri, 15 Jan 2021 13:52:29 +0000
-Message-ID: <109418.c760954026@nixpkgs.nixlore.dev>
-In-Reply-To: <109418@nixpkgs.nixlore.dev>
-References: <109418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 322.0.0 -> 323.0.0
+Date: Fri, 15 Jan 2021 13:53:13 +0000
+Message-ID: <109445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109418#issuecomment-760954026
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109445
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Socket activation for Docker is working just fine - see https://github.com/NixOS/nixpkgs/pull/108960#pullrequestreview-569152521
+###### Motivation for this change
 
-Just for testing sake:
-```nix
-{ config, pkgs, lib, ... }:
-{
-  systemd.services.docker.serviceConfig.ExecStart = with lib; let
-    cfg = config.virtualisation.docker;
-  in [
-    ""
-            ''
-              ${cfg.package}/bin/dockerd \
-                --group=docker \
-                --host=fd:// \
-                --log-driver=${cfg.logDriver} \
-                ${optionalString (cfg.storageDriver != null) "--storage-driver=${cfg.storageDriver}"} \
-                ${optionalString cfg.liveRestore "--live-restore" } \
-                ${optionalString cfg.enableNvidia "--add-runtime nvidia=${pkgs.nvidia-docker}/bin/nvidia-container-runtime" } \
-                ${cfg.extraOptions}
-            ''
-  ];
-  virtualisation.docker.enable = true;
-  virtualisation.docker.listenOptions = ["/tmp/docker.sock" "/run/docker.sock"];
-}
-```
+###### Things done
 
-This reverts the rogue change I introduced and passes two unix sockets to Docker daemon. You can see from the logs that:
-```
-Jan 15 15:48:49 nixos dockerd[11567]: time="2021-01-15T15:48:49.419707431+02:00" level=info msg="Daemon has completed initialization"
-Jan 15 15:48:49 nixos dockerd[11567]: time="2021-01-15T15:48:49.430896238+02:00" level=info msg="API listen on /tmp/docker.sock"
-Jan 15 15:48:49 nixos dockerd[11567]: time="2021-01-15T15:48:49.433524303+02:00" level=info msg="API listen on /run/docker.sock"
-```
-socket activation actually works.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109445
+base-commit: 9797139cbb3085d0ab5c13bad8b56c1d67cc085a
