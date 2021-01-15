@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: fix darwin builds
-Date: Fri, 15 Jan 2021 16:17:17 +0000
-Message-ID: <109137.c761036962@nixpkgs.nixlore.dev>
-In-Reply-To: <109137@nixpkgs.nixlore.dev>
-References: <109137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tbb: 2019_U9 -> 2021.1.1
+Date: Fri, 15 Jan 2021 16:36:06 +0000
+Message-ID: <109113.c761047395@nixpkgs.nixlore.dev>
+In-Reply-To: <109113@nixpkgs.nixlore.dev>
+References: <109113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109137#issuecomment-761036962
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#issuecomment-761047395
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages need to be fixed independently. I don't think there's anything new about their failure...
+Look like we need to keep the old version as well. There are too many incompatible projects out there.
