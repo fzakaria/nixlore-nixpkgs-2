@@ -1,29 +1,30 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
-Date: Fri, 15 Jan 2021 16:54:30 +0000
-Message-ID: <109461.rc558435896@nixpkgs.nixlore.dev>
-In-Reply-To: <109461.rc558430605@nixpkgs.nixlore.dev>
-References: <109461@nixpkgs.nixlore.dev> <109461.rc558430605@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 16:56:44 +0000
+Message-ID: <109461.rc558437266@nixpkgs.nixlore.dev>
+In-Reply-To: <109461.rc558427345@nixpkgs.nixlore.dev>
+References: <109461@nixpkgs.nixlore.dev> <109461.rc558427345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558435896
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558437266
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-> @@ -43,23 +43,18 @@ stdenv.mkDerivation rec {
-> [...]
-> 
->    patchPhase = ''
->      patch -p1 < ${./plugin-search-dirs.patch}
->      substituteInPlace ./Makefile \
-> -      --replace 'CXX = clang' "" \
-> -      --replace 'LD = clang++' 'LD = $(CXX)' \
-> -      --replace 'CXX = gcc' "" \
-> -      --replace 'LD = gcc' 'LD = $(CXX)' \
+> @@ -46,17 +43,18 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    enableParallelBuilding = true;
+> -  nativeBuildInputs = [ pkg-config protobuf flex bison python3 ];
+> -  buildInputs = [ tcl readline libffi python3 protobuf zlib ];
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ tcl readline libffi python3 bison flex protobuf zlib ];
 
-The makefile was re-written at some point to make all of these changes obsolete; the Makefile now 1) attempts `clang` by default and 2) if that fails, falls back to `CONFIG := gcc`. Later on, iff `$(CONFIG) == gcc`, then `LD = gcc` (just grep `CONFIG` in the Makefile.)
+```suggestion
+  nativeBuildInputs = [ pkg-config protobuf flex bison python3 ];
+  buildInputs = [ tcl readline libffi python3 protobuf zlib ];
+```
 
-So this all works out, as it should.
+protobuf and python3 are required at build-time
