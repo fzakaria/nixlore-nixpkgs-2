@@ -1,47 +1,58 @@
-From: "rubenmoor" <rubenmoor@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix run ...` error: unfree license, but no option to allow unfree
-Date: Fri, 15 Jan 2021 02:06:52 +0000
-Message-ID: <109421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Fri, 15 Jan 2021 02:11:23 +0000
+Message-ID: <109414.rc557818587@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.rc557799534@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.rc557799534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109421
-X-GitHub-Login: rubenmoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r557818587
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +      description = "galene";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      path = [ pkgs.galene ];
+> +
+> +      preStart =
+> +        ''
+> +          mkdir -m 0700 -p ${cfg.stateDir}
 
-    > sudo nix run nixpkgs.hplipWithPlugin -c sudo hp-setup
+`systemd-tmpfiles` is a much better solution than `mkdir`. With what you have here `mkdir` will fail the first time around because there are no permissions for the `galene` user to create `/var/lib/galene`.
 
-following the manual regarding printing (I have a HP printer): 
-
-https://nixos.wiki/wiki/Printing
-
-I get
-
+Even better than `systemd-tmpfiles`, though, would be to utilize `StateDirectory`, like so:
 ```
-error: Package ‘hplip-3.20.5’ in /nix/store/bxbqn6c5s3adpjawj8rqb5p157v3mcs0-nixos-20.09.2577.808b5dd5cbb/nixos/pkgs/misc/drivers/hplip/default.nix:237 has an unfree license (‘unfree’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-(use '--show-trace' to show detailed location information)
-```
-
-I do have configured nixos to allow unfree packages in `/etc/nixos/configuration.nix`:
-
-```
-nixpkgs.config = {
-  allowUnfree = true;
+options = {
+  services.galene = {
+    stateDir = mkOption {
+      default = "/var/lib/galene";
+      type = types.str;
+      description = ''
+        The directory where Galene stores its internal state. If left as the default
+        value this directory will automatically be created before the Galene server
+        starts, otherwise the sysadmin is responsible for ensuring the directory
+        exists with appropriate ownership and permissions.
+      '';
+    };
+  };
 };
-
-On NixOs 20.09.2577.808b5dd5cbb (Nightingale)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109421
+config = mkIf cfg.enable {
+  systemd.services.galene = {
+    ...
+    serviceConfig = [
+      { Type = "simple";
+        User = cfg.user;
+        Group = cfg.group;
+        ...
+      }
+      (mkIf (cfg.stateDir == "/var/lib/galene") { StateDirectory = "galene"; })
+    ];
+  };
+}
+```
