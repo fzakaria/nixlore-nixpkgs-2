@@ -1,17 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: support meta.broken as a string to explain why it's broken
-Date: Fri, 15 Jan 2021 00:46:40 +0000
-Message-ID: <109407.c760570308@nixpkgs.nixlore.dev>
-In-Reply-To: <109407@nixpkgs.nixlore.dev>
-References: <109407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Fri, 15 Jan 2021 01:08:22 +0000
+Message-ID: <109414.rc557799534@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.patch.cea5fca27514@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.patch.cea5fca27514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407#issuecomment-760570308
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r557799534
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some bikeshedding:
- 1. This would warrant adding of `lib.optionalBroken = cond: because: if cond then because else false;`
- 2. Also may want to just allow strings in the old attribute `meta.broken = lib.optionalBroken stdenv.isFoo "because ...";`
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +      description = "galene";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      path = [ pkgs.galene ];
+> +
+> +      preStart =
+> +        ''
+> +          mkdir -m 0700 -p ${cfg.stateDir}
+
+Use `systemd-tmpfiles` rather than this approach
