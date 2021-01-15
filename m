@@ -1,19 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: fix build
-Date: Fri, 15 Jan 2021 20:58:29 +0000
-Message-ID: <109420.c761194295@nixpkgs.nixlore.dev>
-In-Reply-To: <109420@nixpkgs.nixlore.dev>
-References: <109420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diskcache: 4.1.0 -> 5.1.0
+Date: Fri, 15 Jan 2021 20:58:46 +0000
+Message-ID: <109362.rc558589297@nixpkgs.nixlore.dev>
+In-Reply-To: <109362.patch.94235b625649@nixpkgs.nixlore.dev>
+References: <109362@nixpkgs.nixlore.dev> <109362.patch.94235b625649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109420#issuecomment-761194295
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109362#discussion_r558589297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-docker.moby is set in pkgs/applications/virtualization/docker/default.nix:63.
+> diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib
 
-Are you sure there are no local modifications? You can check with `git reset`.
-
-Oh, wait, what platform are you on? moby only exists for Linux appearantly.
+```suggestion
+{ stdenv
+, lib
+```
