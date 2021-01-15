@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyelftools: unstable-2020-09-23 -> 0.27
-Date: Fri, 15 Jan 2021 07:03:43 +0000
-Message-ID: <108973.c760697483@nixpkgs.nixlore.dev>
-In-Reply-To: <108973@nixpkgs.nixlore.dev>
-References: <108973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpra: 4.0.2 -> 4.0.6, add update script
+Date: Fri, 15 Jan 2021 09:52:17 +0000
+Message-ID: <108969.merged.1610704337@nixpkgs.nixlore.dev>
+In-Reply-To: <108969@nixpkgs.nixlore.dev>
+References: <108969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108973#issuecomment-760697483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108969
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 108973` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- esphome
-- platformio
-- pwndbg
-- pwntools (python38Packages.pwntools)
-- python37Packages.manticore
-- python37Packages.pwntools
-- python37Packages.pyelftools
-- python38Packages.manticore
-- python38Packages.pyelftools
-- python39Packages.manticore
-- python39Packages.pwntools
-- python39Packages.pyelftools
+Merged into master as ebd22859f2a352678563a0bbc54be654945a8a59.
