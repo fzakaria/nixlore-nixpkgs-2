@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos.tests.docker_was_broken_by_docker_19.03.4_=E2=86=92_2?= =?utf-8?q?0.10.2_upgrade?=
+Subject: Re: [PATCH 0/1] nixos/tests/docker: wait for docker service
 Date: Fri, 15 Jan 2021 02:38:16 +0000
-Message-ID: <109416.closed.1610678296@nixpkgs.nixlore.dev>
-In-Reply-To: <109416@nixpkgs.nixlore.dev>
-References: <109416@nixpkgs.nixlore.dev>
+Message-ID: <109418.merged.1610678296@nixpkgs.nixlore.dev>
+In-Reply-To: <109418@nixpkgs.nixlore.dev>
+References: <109418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109418
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f634c149e47982845ec23de7ebe94efd7744e47c.
