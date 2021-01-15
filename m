@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.parole: 1.0.5 -> 4.16.0
-Date: Fri, 15 Jan 2021 21:51:58 +0000
-Message-ID: <109441.c761217744@nixpkgs.nixlore.dev>
-In-Reply-To: <109441@nixpkgs.nixlore.dev>
-References: <109441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Fri, 15 Jan 2021 21:57:30 +0000
+Message-ID: <109414.rc558614072@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.rc557816670@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.rc557816670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109441#issuecomment-761217744
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r558614072
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it would be better to update `parole` together with the rest of the Xfce DE, which has recently released version 4.16.
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +        example = "/var/lib/galene/groups";
+> +        description = "Web server directory.";
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.galene = {
+
+Upstream does not want to integrate a ```.service``` directly, so I'll keep my PR as such.
