@@ -1,26 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nomad: init
-Date: Fri, 15 Jan 2021 14:59:26 +0000
-Message-ID: <105739.rc558362621@nixpkgs.nixlore.dev>
-In-Reply-To: <105739.patch.1f8d0d771c27@nixpkgs.nixlore.dev>
-References: <105739@nixpkgs.nixlore.dev> <105739.patch.1f8d0d771c27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add Symbiflow + prjxray for OSS Xilinx FPGA development
+Date: Fri, 15 Jan 2021 15:34:41 +0000
+Message-ID: <105709.c761011833@nixpkgs.nixlore.dev>
+In-Reply-To: <105709@nixpkgs.nixlore.dev>
+References: <105709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105739#discussion_r558362621
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105709#issuecomment-761011833
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
-> @@ -40,7 +40,7 @@ in
->  
->        enableDocker = mkOption {
+@CajuM After sleeping on things I first want to say, I hope I didn't sound too negative! It's not that prjxray/symbiflow aren't useful, it just seems that this is... a lot of additions to support it, when it's not clear it's fully "done" yet in the same vein as the other *flows, and of the same general quality. I kind of got bit by this before on my own honestly: the initial version of ECP5 support in NextPNR for Nixpkgs was... quite a gross hack (that required multiple rebuilds, sigh) and only got reworked a lot later. I kind of wish I had just added it later on when it was more ready. I definitely have broke my own rules, so I understand the motivation here.
 
-I'm not even sure that having this open is that useful. It seems to give the illusion that a user only need set this to `true` to allow nomad to launch containers, and that isn't the case. You have to enable to docker task driver plugin.
+That said, I might have a better idea. One thing I've wanted to try for a while is to use Nix to provide (& produce docker images of) a set of stable EDA tools for users. Essentially, think of **[@yosyshq/fpga-toolchain](https://github.com/YosysHQ/fpga-toolchain)**, but built with Nix, and offering many more packages, and docker tools for non Nix users. We can combine some of the tools from upstream Nixpkgs with our own expressions to build all of them.
 
-I think we either remove this option altogether, or we have to add a `client.enabled = true` option (and then probably a `server.enabled = true` option) and then we have to enable the plugin.
-
-Unfortunately, that still probably won't be enough. Users will want to be able to launch containers using images from a private registry, in which case we'd basically have to replicate the nomad client config structure here. Of course, when people see that option they might start expecting that other config options can be set in the same way and before long we've replicated the entire nomad client and server configuration structs here!
-
-I propose that we leave this option out to avoid confusion.
+Something like *that* might be a better place for e.g. XRay packages to start with, and also a better testing ground for things like e.g. ASIC (GDSII flow) packages, and we could work together to collect them all. I think it would also be better place to put it than NUR, since it's more focused (e.g. we would use pinned nixpkgs snapshots to ensure quality) and could test it easily with GitHub, etc. Does an idea like this sound interesting?
