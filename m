@@ -1,29 +1,19 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo-geth: 2020.12.02 -> 2021.01.01
-Date: Fri, 15 Jan 2021 15:49:37 +0000
-Message-ID: <109449.c761020906@nixpkgs.nixlore.dev>
-In-Reply-To: <109449@nixpkgs.nixlore.dev>
-References: <109449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fcitx5: 5.0.3 -> 5.0.4
+Date: Fri, 15 Jan 2021 15:51:29 +0000
+Message-ID: <109426.rc558396758@nixpkgs.nixlore.dev>
+In-Reply-To: <109426.rc558026726@nixpkgs.nixlore.dev>
+References: <109426@nixpkgs.nixlore.dev> <109426.rc558026726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449#issuecomment-761020906
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426#discussion_r558396758
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I don't understand whats going on with the build failure in your bot. This package builds fine for me locally:
-```                                                                                          
-$ git log -1
-commit b44abca7216937cb6f7fcc11698346d3a6d9b083 (HEAD -> turbo-geth-2021.01.01, origin/turbo-geth-2021.01.01)
-Author: David Terry <me@xwvvvvwx.com>
-Date:   Fri Jan 15 15:00:21 2021 +0100
+> diff --git a/pkgs/tools/inputmethods/fcitx5/sources.json b/pkgs/tools/inputmethods/fcitx5/sources.json
+> @@ -0,0 +1,79 @@
+> +{
 
-    turbo-geth: 2020.12.02 -> 2021.01.01
-
-$ nix-build -A turbo-geth
-/nix/store/1nmygjb164a3srvg9mj82r3m1m19awnj-turbo-geth-2021.01.01
-
-$ ./result/bin/tg --version
-tg version 2021.01.1-alpha
-```
+Then it must be `/etc/nix/nix.conf` that caused the problem. Anyway, I'm not gonna bother wasting time on nix-prefetch. While it might not be a good idea to cram the sources of a set of packages into one file in general, I think it is justified in my case, where all of the packages are owned by the same organization, maintained by the same guy, and usually released at the same time.
