@@ -1,38 +1,38 @@
 From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] xcb-imdkit: 1.0.1 -> 1.0.2
-Date: Fri, 15 Jan 2021 06:08:08 +0000
-Message-ID: <109426.patch.a111fe00b9bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] fcitx5: 5.0.3 -> 5.0.4
+Date: Fri, 15 Jan 2021 06:08:09 +0000
+Message-ID: <109426.patch.c0e0b5217402@nixpkgs.nixlore.dev>
 In-Reply-To: <109426@nixpkgs.nixlore.dev>
 References: <109426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426/commits/a111fe00b9bf881a2883bd3c34e4425acd96616c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426/commits/c0e0b5217402a04a8e5553f8e67fca477a02ebb3
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/xcb-imdkit/default.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xcb-imdkit/default.nix b/pkgs/development/libraries/xcb-imdkit/default.nix
-index 72ce94d98f12..87d562bee361 100644
---- a/pkgs/development/libraries/xcb-imdkit/default.nix
-+++ b/pkgs/development/libraries/xcb-imdkit/default.nix
-@@ -10,13 +10,13 @@
- 
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index cce48914e694..e578fbf14432 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -41,13 +41,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "xcb-imdkit";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "fcitx5";
+-  version = "5.0.3";
++  version = "5.0.4";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "xcb-imdkit";
+     repo = "fcitx5";
      rev = version;
--    sha256 = "dvax+Wj8+tHdiL6txcuugrOlRnxdIW25DYO4iNAYK8M=";
-+    sha256 = "sha256-ISaVsMtDsyfhbhsAwDSWkQ7ZcpNtvC7M9NFQsWA5ju8=";
+-    sha256 = "QYMH0WbhHqDKUvpj1VOB8U5sbBD89H6moLFkQBJijZA=";
++    sha256 = "sha256-2KGdR1m70Qatidzf/DZuFK3lc1t8z7sxjyhaxuc0Tqg=";
    };
  
-   nativeBuildInputs = [
+   prePatch = ''
