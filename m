@@ -1,15 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/drbd: fix syntax for etc config file and systemd service
-Date: Fri, 15 Jan 2021 20:29:22 +0000
-Message-ID: <109406.c761181325@nixpkgs.nixlore.dev>
-In-Reply-To: <109406@nixpkgs.nixlore.dev>
-References: <109406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: fix build
+Date: Fri, 15 Jan 2021 20:30:11 +0000
+Message-ID: <109420.c761181675@nixpkgs.nixlore.dev>
+In-Reply-To: <109420@nixpkgs.nixlore.dev>
+References: <109420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109406#issuecomment-761181325
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109420#issuecomment-761181675
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if would be able find some time dig into this. My experience with `drbd` isn't that advanced, and isn't on NixOS at all. Are you considering digging deeper into this?
+The same:
+
+```
+[pbb@regolith:~/proj/nixpkgs]$ git checkout nixos/master
+HEAD is now at 8e4690c0ca9 Merge pull request #109011 from NixOS/haskell-updates
+
+[pbb@regolith:~/proj/nixpkgs]$ nix-build -A dockerTools.tarsum
+/nix/store/af35q3bmxqx4i8416m5rnzbark13vbi8-tarsum
+
+[pbb@regolith:~/proj/nixpkgs]$ nix-build -A dockerTools
+/nix/store/yfz0j967i56253zbcmkk6qjzk2gqq132-bin-sh
+/nix/store/6vyz7dcdczp2l5xhc11iv1h0s1imb5si-fake-nss
+/nix/store/af35q3bmxqx4i8416m5rnzbark13vbi8-tarsum
+
+[pbb@regolith:~/proj/nixpkgs]$
+```
