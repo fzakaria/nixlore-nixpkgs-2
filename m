@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
-Date: Fri, 15 Jan 2021 10:04:51 +0000
-Message-ID: <109296.c760797887@nixpkgs.nixlore.dev>
-In-Reply-To: <109296@nixpkgs.nixlore.dev>
-References: <109296@nixpkgs.nixlore.dev>
+Subject: Re: CudaText: micro suggestion
+Date: Fri, 15 Jan 2021 10:05:49 +0000
+Message-ID: <109435.c760798394@nixpkgs.nixlore.dev>
+In-Reply-To: <109435@nixpkgs.nixlore.dev>
+References: <109435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#issuecomment-760797887
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109435#issuecomment-760798394
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`? null`s removed
+OK, I will use it with next release.
