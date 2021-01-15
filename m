@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uthenticode: init at 1.0.4
-Date: Fri, 15 Jan 2021 15:18:37 +0000
-Message-ID: <109378.merged.1610723917@nixpkgs.nixlore.dev>
-In-Reply-To: <109378@nixpkgs.nixlore.dev>
-References: <109378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scponly: init at 4.8
+Date: Fri, 15 Jan 2021 15:20:05 +0000
+Message-ID: <109452.c761002906@nixpkgs.nixlore.dev>
+In-Reply-To: <109452@nixpkgs.nixlore.dev>
+References: <109452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109452#issuecomment-761002906
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78970e62f6a3bce75c6daa6e985fb0a27ed4f367.
+@SuperSandro2000 done, thanks!
