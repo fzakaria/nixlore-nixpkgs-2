@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 4.100 -> 4.108
-Date: Fri, 15 Jan 2021 12:27:44 +0000
-Message-ID: <109249.c760913650@nixpkgs.nixlore.dev>
-In-Reply-To: <109249@nixpkgs.nixlore.dev>
-References: <109249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tbb: 2019_U9 -> 2021.1.1
+Date: Fri, 15 Jan 2021 14:50:09 +0000
+Message-ID: <109113.c760985642@nixpkgs.nixlore.dev>
+In-Reply-To: <109113@nixpkgs.nixlore.dev>
+References: <109113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109249#issuecomment-760913650
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#issuecomment-760985642
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can remove the patcheshebang if it is only required for darwin and just mark it broken.
+They did not like the ticket and suggested me to write on their discourse: https://devtalk.blender.org/t/incompatible-with-tbb-2021-1-1/17102
