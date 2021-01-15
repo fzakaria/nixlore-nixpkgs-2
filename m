@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ansi: 0.1.5 -> 0.2.0
-Date: Fri, 15 Jan 2021 15:39:13 +0000
-Message-ID: <109459.patch.0bc29da8c165@nixpkgs.nixlore.dev>
-In-Reply-To: <109459@nixpkgs.nixlore.dev>
-References: <109459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-geth: 2020.12.02 -> 2021.01.01
+Date: Fri, 15 Jan 2021 15:49:37 +0000
+Message-ID: <109449.c761020906@nixpkgs.nixlore.dev>
+In-Reply-To: <109449@nixpkgs.nixlore.dev>
+References: <109449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109459/commits/0bc29da8c1655b3cc84732e277ce64f141abcf5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449#issuecomment-761020906
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SuperSandro2000 I don't understand whats going on with the build failure in your bot. This package builds fine for me locally:
+```                                                                                          
+$ git log -1
+commit b44abca7216937cb6f7fcc11698346d3a6d9b083 (HEAD -> turbo-geth-2021.01.01, origin/turbo-geth-2021.01.01)
+Author: David Terry <me@xwvvvvwx.com>
+Date:   Fri Jan 15 15:00:21 2021 +0100
 
-diff --git a/pkgs/development/python-modules/ansi/default.nix b/pkgs/development/python-modules/ansi/default.nix
-index 65f51c17d7d4..d198fde80bb8 100644
---- a/pkgs/development/python-modules/ansi/default.nix
-+++ b/pkgs/development/python-modules/ansi/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "ansi";
--  version = "0.1.5";
-+  version = "0.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "02sknsbx55r6nylznslmmzzkfi3rsw7akpyzi6f1bqvr2ila8p0f";
-+    sha256 = "98e9b27c4bb187867a69480cbc63b843331622fec7e7d090873d806e1b5d8a80";
-   };
- 
-   checkPhase = ''
+    turbo-geth: 2020.12.02 -> 2021.01.01
+
+$ nix-build -A turbo-geth
+/nix/store/1nmygjb164a3srvg9mj82r3m1m19awnj-turbo-geth-2021.01.01
+
+$ ./result/bin/tg --version
+tg version 2021.01.1-alpha
+```
