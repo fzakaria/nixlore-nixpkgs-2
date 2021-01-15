@@ -1,30 +1,22 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
-Date: Fri, 15 Jan 2021 16:56:44 +0000
-Message-ID: <109461.rc558437266@nixpkgs.nixlore.dev>
-In-Reply-To: <109461.rc558427345@nixpkgs.nixlore.dev>
-References: <109461@nixpkgs.nixlore.dev> <109461.rc558427345@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 16:57:15 +0000
+Message-ID: <109461.rc558437571@nixpkgs.nixlore.dev>
+In-Reply-To: <109461.rc558429260@nixpkgs.nixlore.dev>
+References: <109461@nixpkgs.nixlore.dev> <109461.rc558429260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558437266
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#discussion_r558437571
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-> @@ -46,17 +43,18 @@ stdenv.mkDerivation rec {
->    };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7405,8 +7403,6 @@ in {
 >  
->    enableParallelBuilding = true;
-> -  nativeBuildInputs = [ pkg-config protobuf flex bison python3 ];
-> -  buildInputs = [ tcl readline libffi python3 protobuf zlib ];
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ tcl readline libffi python3 bison flex protobuf zlib ];
+>    sybil = callPackage ../development/python-modules/sybil { };
+>  
+> -  symbiflow-fasm = callPackage ../development/python-modules/symbiflow-fasm { };
 
-```suggestion
-  nativeBuildInputs = [ pkg-config protobuf flex bison python3 ];
-  buildInputs = [ tcl readline libffi python3 protobuf zlib ];
-```
-
-protobuf and python3 are required at build-time
+And yes, of all the packages, only `textx` seemed more generally useful at a glance. I could be convinced of others though, but that one I think could be added (that said I'm not sure how popular it actually *is*...)
