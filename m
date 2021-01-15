@@ -1,19 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: init at 12
-Date: Fri, 15 Jan 2021 00:41:36 +0000
-Message-ID: <109363.c760568332@nixpkgs.nixlore.dev>
-In-Reply-To: <109363@nixpkgs.nixlore.dev>
-References: <109363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: support meta.broken as a string to explain why it's broken
+Date: Fri, 15 Jan 2021 00:46:40 +0000
+Message-ID: <109407.c760570308@nixpkgs.nixlore.dev>
+In-Reply-To: <109407@nixpkgs.nixlore.dev>
+References: <109407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109363#issuecomment-760568332
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407#issuecomment-760570308
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean this menu?
-
-![image](https://raw.githubusercontent.com/stuartlangridge/gnome-shell-clock-override/master/assets/screenshot.png)
-
-I haven't tested it, because I couldn't figure out how to open it.
+Some bikeshedding:
+ 1. This would warrant adding of `lib.optionalBroken = cond: because: if cond then because else false;`
+ 2. Also may want to just allow strings in the old attribute `meta.broken = lib.optionalBroken stdenv.isFoo "because ...";`
