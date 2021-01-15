@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyvlx: init at 0.2.19
-Date: Fri, 15 Jan 2021 06:16:11 +0000
-Message-ID: <109401.r568879737@nixpkgs.nixlore.dev>
-In-Reply-To: <109401@nixpkgs.nixlore.dev>
-References: <109401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: stdenv.lib -> lib
+Date: Fri, 15 Jan 2021 06:16:31 +0000
+Message-ID: <109425.c760678026@nixpkgs.nixlore.dev>
+In-Reply-To: <109425@nixpkgs.nixlore.dev>
+References: <109425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109401#pullrequestreview-568879737
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109425#issuecomment-760678026
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 109401 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python37Packages.pyvlx
-- python38Packages.pyvlx
-- python39Packages.pyvlx
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Rebased on staging-next because of all the whitespace errors.
