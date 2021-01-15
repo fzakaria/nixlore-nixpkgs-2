@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] ceph: 15.2.7 -> 15.2.8
-Date: Fri, 15 Jan 2021 07:47:15 +0000
-Message-ID: <109431.c760715470@nixpkgs.nixlore.dev>
-In-Reply-To: <109431@nixpkgs.nixlore.dev>
-References: <109431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.19.0 -> 1.19.1
+Date: Fri, 15 Jan 2021 07:50:59 +0000
+Message-ID: <109429.r569027323@nixpkgs.nixlore.dev>
+In-Reply-To: <109429@nixpkgs.nixlore.dev>
+References: <109429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109431#issuecomment-760715470
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109429#pullrequestreview-569027323
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test ceph-single-node ceph-multi-node
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
