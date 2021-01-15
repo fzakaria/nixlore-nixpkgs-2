@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domust" <domust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
-Date: Fri, 15 Jan 2021 08:47:28 +0000
-Message-ID: <102010.rc558058280@nixpkgs.nixlore.dev>
-In-Reply-To: <102010.rc514120289@nixpkgs.nixlore.dev>
-References: <102010@nixpkgs.nixlore.dev> <102010.rc514120289@nixpkgs.nixlore.dev>
+Subject: Re: [package request]: NordVPN
+Date: Fri, 15 Jan 2021 18:40:00 +0000
+Message-ID: <101864.c761114346@nixpkgs.nixlore.dev>
+In-Reply-To: <101864@nixpkgs.nixlore.dev>
+References: <101864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010#discussion_r558058280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-761114346
+X-GitHub-Login: domust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -69,6 +69,16 @@ in
->      dontBuild = true;
->      dontConfigure = true;
->  
-> +    patchPhase =
-> +      if system != "x86_64-darwin" then ''
-
-I would prefer if we apply this unconditionally to prevent bit rot as long as it does not break something not already broken on darwin.
+@thornycrackers if I understand correctly, patching ELF is error prone and due to new path being longer than original, patching would require binary padding. On the other hand, using mount namespaces with FHS is easier(which is what bubblewrap can do). What I don't understand about bubblewrap is how you've managed to connect, because their [README](https://github.com/containers/bubblewrap#user-namespaces) clearly states that: 
+```
+Bubblewrap could be viewed as setuid implementation of a subset of user namespaces. Emphasis on subset - specifically relevant to the above CVE, bubblewrap does not allow control over iptables.
+```
+Iptables should not work at all. :confused:
