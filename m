@@ -1,33 +1,61 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ngadmin: init at unstable
-Date: Fri, 15 Jan 2021 19:57:52 +0000
-Message-ID: <109472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ngadmin: init at unstable-2017-11-17
+Date: Fri, 15 Jan 2021 19:57:53 +0000
+Message-ID: <109472.patch.910b4128f089@nixpkgs.nixlore.dev>
+In-Reply-To: <109472@nixpkgs.nixlore.dev>
+References: <109472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109472/commits/910b4128f0891c2fd81630516e6fd638434e5b2c
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Utility for smart-managed network switches by Netgear
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109472
-base-commit: 8e4690c0ca9c729673339b69b8e070a9df707741
+ .../networking/ngadmin/default.nix            | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/networking/ngadmin/default.nix
+
+diff --git a/pkgs/applications/networking/ngadmin/default.nix b/pkgs/applications/networking/ngadmin/default.nix
+new file mode 100644
+index 000000000000..718a0970c86b
+--- /dev/null
++++ b/pkgs/applications/networking/ngadmin/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, lib, fetchgit, autoreconfHook, readline }:
++
++stdenv.mkDerivation {
++  pname = "ngadmin";
++  version = "unstable-2017-11-17";
++
++  src = fetchgit {
++    url = "https://git.netgeek.ovh/c/ngadmin.git";
++    rev = "95240c567b5c40129d733cbd76911ba7574e4998";
++    sha256 = "052ss82fs8cxk3dqdwlh3r8q9gsm36in2lxdgwj9sljdgwg75c34";
++  };
++
++  nativeBuildInputs = [ autoreconfHook readline ];
++  enableParallelBuild = true;
++
++  meta = with lib; {
++    description = "Netgear switch (NSDP) administration tool";
++    homepage = "https://www.netgeek.ovh/wiki/projets:ngadmin";
++    license = licenses.gpl2Only;
++    maintainers = [ maintainers.astro ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 767bbef852e0..0fabdff4f250 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2542,6 +2542,8 @@ in
+ 
+   nextdns = callPackage ../applications/networking/nextdns { };
+ 
++  ngadmin = callPackage ../applications/networking/ngadmin { };
++
+   nfdump = callPackage ../tools/networking/nfdump { };
+ 
+   nfstrace = callPackage ../tools/networking/nfstrace { };
