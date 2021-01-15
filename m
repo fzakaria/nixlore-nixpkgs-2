@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: build with empty pre-version
-Date: Fri, 15 Jan 2021 04:12:41 +0000
-Message-ID: <108994.merged.1610683961@nixpkgs.nixlore.dev>
-In-Reply-To: <108994@nixpkgs.nixlore.dev>
-References: <108994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyelftools: unstable-2020-09-23 -> 0.27
+Date: Fri, 15 Jan 2021 06:43:13 +0000
+Message-ID: <108973.rc557907217@nixpkgs.nixlore.dev>
+In-Reply-To: <108973.rc557565069@nixpkgs.nixlore.dev>
+References: <108973@nixpkgs.nixlore.dev> <108973.rc557565069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108994
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108973#discussion_r557907217
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03a818a6f8b86f66bf0264b5cf25eb08c852e1e2.
+> diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+> @@ -1,18 +1,18 @@
+> [...]
+>      repo = pname;
+> -    rev = "ab84e68837113b2d700ad379d94c1dd4a73125ea";
+> -    sha256 = "sha256-O7l1kj0k8bOSOtZJVzS674oVnM+X3oP00Ybs0qjb64Q=";
+> +    rev = "v${version}";
+> +    sha256 = "09igdym2qj2fvfcazbz25qybmgz7ccrn25xn3havfkdkka0z0i3p";
+>    };
+>  
+>    doCheck = stdenv.is64bit && !stdenv.isDarwin;
+
+Thanks
