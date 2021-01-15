@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.geopy: unstable-2019-11-10 -> 2.1.0
-Date: Fri, 15 Jan 2021 15:24:42 +0000
-Message-ID: <108663.c761005817@nixpkgs.nixlore.dev>
-In-Reply-To: <108663@nixpkgs.nixlore.dev>
-References: <108663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iso-image: enable XZ compress filter
+Date: Fri, 15 Jan 2021 16:31:34 +0000
+Message-ID: <108932.r569413243@nixpkgs.nixlore.dev>
+In-Reply-To: <108932@nixpkgs.nixlore.dev>
+References: <108932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108663#issuecomment-761005817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108932#pullrequestreview-569413243
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 108663` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.geopy
-- python38Packages.geopy
-- python39Packages.geopy
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
