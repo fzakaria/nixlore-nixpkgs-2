@@ -1,29 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] usbguard: 0.7.8 -> 1.0.0
-Date: Fri, 15 Jan 2021 09:48:00 +0000
-Message-ID: <109296.rc558150284@nixpkgs.nixlore.dev>
-In-Reply-To: <109296.rc557631642@nixpkgs.nixlore.dev>
-References: <109296@nixpkgs.nixlore.dev> <109296.rc557631642@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 09:49:21 +0000
+Message-ID: <109296.c760789799@nixpkgs.nixlore.dev>
+In-Reply-To: <109296@nixpkgs.nixlore.dev>
+References: <109296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#discussion_r558150284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109296#issuecomment-760789799
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
-> @@ -1,28 +1,40 @@
-> [...]
-> +, libcap_ng
-> +, libqb
-> +, libseccomp
-> +, polkit
-> +, protobuf
-> +, audit
-> +, libgcrypt ? null
-> +, libsodium ? null
+> > line 55:
+> > ++ lib.optional libgcrypt
+> > ++ lib.optional libsodium;
+> > line 64:
+> > ++ lib.optional "--with-crypto-library=gcrypt"
+> > ++ lib.optional "--with-crypto-library=sodium";
+> 
+> Not sure what this means 😅
 
-It is not required if you use optional dependencies with lib.optional(s). 
-
-The package you linked is a bit outdated and wouldn't get a merge from me if anything near those lines changes. Especially this bit https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/polybar/default.nix#L60 is scary.
+I can't write review comments on those lines but on a second look that won't work because we have no flag to enable something. It should be fine like this for now.
