@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tbb: 2019_U9 -> 2021.1.1
-Date: Fri, 15 Jan 2021 09:24:43 +0000
-Message-ID: <109113.c760777250@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 09:25:27 +0000
+Message-ID: <109113.c760777598@nixpkgs.nixlore.dev>
 In-Reply-To: <109113@nixpkgs.nixlore.dev>
 References: <109113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#issuecomment-760777250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109113#issuecomment-760777598
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openvdb is not yet compatible: https://github.com/AcademySoftwareFoundation/openvdb/issues/887
+cc @guibou regarding openvdb
