@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Fri, 15 Jan 2021 00:45:01 +0000
-Message-ID: <108739.rc557792141@nixpkgs.nixlore.dev>
-In-Reply-To: <108739.patch.8e5f670aa2d7@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev> <108739.patch.8e5f670aa2d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: native environment
+Date: Fri, 15 Jan 2021 01:11:57 +0000
+Message-ID: <108947.rc557800653@nixpkgs.nixlore.dev>
+In-Reply-To: <108947.rc557679666@nixpkgs.nixlore.dev>
+References: <108947@nixpkgs.nixlore.dev> <108947.rc557679666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#discussion_r557792141
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#discussion_r557800653
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-> @@ -32,53 +30,74 @@ in {
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -105,72 +135,152 @@ in
 > [...]
-> +        The times must be specified as HH:MM in 24-hour format.
-> +      '';
-> +    };
-> +
-> +    latitude = mkOption {
-> +      type = types.nullOr types.float;
-> +      default = null;
-> +      example = "0.0";
+> -        # allowing configuration changes in, e.g, aliases, to propagate)
+> -        set -g __fish_nixos_interactive_config_sourced 1
+> -      end
+> -    '';
+> +    environment = mkMerge [
+> +      (mkIf cfg.useBabelfish
+> +      {
+> +        etc."fish/set-environment.fish".source = babelfishTranslate config.system.build.setEnvironment "setEnvironment";
 
-I don't know if this is a bug, but setting it as a float was making it not appear in manual.
+Updated to `setEnvironment`. Thanks for the testing!
