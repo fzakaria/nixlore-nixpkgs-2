@@ -1,42 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scponly: init at 4.8
-Date: Fri, 15 Jan 2021 14:34:57 +0000
-Message-ID: <109452.rc558346020@nixpkgs.nixlore.dev>
-In-Reply-To: <109452.patch.cd0fa5ae4865@nixpkgs.nixlore.dev>
-References: <109452@nixpkgs.nixlore.dev> <109452.patch.cd0fa5ae4865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remmina: 1.4.7 -> 1.4.10
+Date: Fri, 15 Jan 2021 14:35:04 +0000
+Message-ID: <109453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109452#discussion_r558346020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109453
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/scponly/default.nix b/pkgs/shells/scponly/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  # rsync could also be optionally enabled
-> +  configureFlags = [ "--enable-winscp-compat" ];
-> +  postInstall = if debugLevel > 0 then
-> +    "mkdir -p $out/etc/scponly && echo ${
-> +      toString debugLevel
-> +    } > $out/etc/scponly/debuglevel"
-> +  else
-> +    null;
+###### Motivation for this change
 
-```suggestion
-  buildInputs = [ openssh ];
+Remmina was outdated and I had issues using it. Building it directly wasn't working, but pinning the pcre version was enough to resolve that. It now works again for me (RDP).
 
-  # Add path to sftp-server so configure finds it
-  preConfigure = "export PATH=$PATH:${openssh}/libexec";
+###### Things done
 
-  # chroot doesn't seem to work, so not enabling
-  # rsync could also be optionally enabled
-  configureFlags = [ "--enable-winscp-compat" ];
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+    - [x] remmina
+    - [ ] remmina-file-wrapper (not tested, not sure what it's for)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  postInstall = lib.optionalString (debugLevel > 0) ''
-    mkdir -p $out/etc/scponly && echo ${
-      toString debugLevel
-    } > $out/etc/scponly/debuglevel
-  '';
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109453
+base-commit: 95e1ba302d0927ca05566d39be9e27532c346ba8
