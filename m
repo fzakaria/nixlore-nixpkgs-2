@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CudaText: micro suggestion
-Date: Fri, 15 Jan 2021 10:05:49 +0000
-Message-ID: <109435.c760798394@nixpkgs.nixlore.dev>
-In-Reply-To: <109435@nixpkgs.nixlore.dev>
-References: <109435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-mock: 3.3.1 -> 3.5.1
+Date: Fri, 15 Jan 2021 10:23:20 +0000
+Message-ID: <109430.c760807279@nixpkgs.nixlore.dev>
+In-Reply-To: <109430@nixpkgs.nixlore.dev>
+References: <109430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109435#issuecomment-760798394
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109430#issuecomment-760807279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I will use it with next release.
+Why are the osqp changes in here?
