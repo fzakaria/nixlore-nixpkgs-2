@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redis: make masterAuth option optional
-Date: Fri, 15 Jan 2021 02:19:03 +0000
-Message-ID: <109417.c760600139@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 02:21:28 +0000
+Message-ID: <109417.merged.1610677288@nixpkgs.nixlore.dev>
 In-Reply-To: <109417@nixpkgs.nixlore.dev>
 References: <109417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109417#issuecomment-760600139
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109417
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A big :heart: to @dasJ for continuing to slog through https://github.com/NixOS/nixpkgs/issues/76184.
+Merged into master as 4171cd53d699c7adc7548d0062d7766d93dc3d63.
