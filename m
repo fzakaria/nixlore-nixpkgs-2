@@ -1,27 +1,36 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Fri, 15 Jan 2021 22:54:52 +0000
-Message-ID: <109477.rc558634538@nixpkgs.nixlore.dev>
-In-Reply-To: <109477.rc558619506@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev> <109477.rc558619506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiocoap: init at 0.4b3
+Date: Fri, 15 Jan 2021 22:55:58 +0000
+Message-ID: <109482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r558634538
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109482
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-> @@ -1,87 +1,34 @@
-> [...]
-> +    };
-> +    "${version}-aarch64-linux" = fetchurl {
-> +      url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${aarch64}-release.zip";
-> +      sha256 = "04743g0z8fcv757jlcrbf6v8m3f0fz5smjmv9n4a6fprfzj8bw0k";
-> +    };
-> +  }
-> +}:
->  with stdenv.lib;
+###### Motivation for this change
+Python CoAP library
 
-Also removed it from `flutter.nix` file.
+https://aiocoap.readthedocs.io/
+
+This is a dependency of `pytradfri` which is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109482
+base-commit: f05284c43101114e89462a1342b79062d16fe986
