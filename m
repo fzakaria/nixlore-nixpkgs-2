@@ -1,19 +1,23 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: check-meta: should we explicitly state broken reason?
-Date: Fri, 15 Jan 2021 12:02:46 +0000
-Message-ID: <109424.c760902392@nixpkgs.nixlore.dev>
-In-Reply-To: <109424@nixpkgs.nixlore.dev>
-References: <109424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fcitx5: 5.0.3 -> 5.0.4
+Date: Fri, 15 Jan 2021 12:08:11 +0000
+Message-ID: <109426.rc558265376@nixpkgs.nixlore.dev>
+In-Reply-To: <109426.rc558026726@nixpkgs.nixlore.dev>
+References: <109426@nixpkgs.nixlore.dev> <109426.rc558026726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109424#issuecomment-760902392
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426#discussion_r558265376
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an open draft to allow specifying a descriptive error message in `meta.broken`
+> diff --git a/pkgs/tools/inputmethods/fcitx5/sources.json b/pkgs/tools/inputmethods/fcitx5/sources.json
+> @@ -0,0 +1,79 @@
+> +{
 
-#109407
-
-This feature will be very useful to improve handling of `disabled` Python packages (#48663).
+I tried the one from master and It's still not working. Error messages:
+```
+A probably-wrong output hash of zeroes has been used, yet it somehow still succeeded in building.
+Please report an issue at: https://github.com/msteen/nix-prefetch/issues
+```
