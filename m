@@ -1,42 +1,27 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] dart: add some assertions
-Date: Fri, 15 Jan 2021 20:47:47 +0000
-Message-ID: <109477.patch.577645d09fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <109477@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
+Date: Fri, 15 Jan 2021 20:49:19 +0000
+Message-ID: <109477.rc558585154@nixpkgs.nixlore.dev>
+In-Reply-To: <109477.patch.577645d09fe5@nixpkgs.nixlore.dev>
+References: <109477@nixpkgs.nixlore.dev> <109477.patch.577645d09fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477/commits/577645d09fe5bae5f3a5244ba12e3ec13b488a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r558585154
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/dart/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
+> @@ -1,87 +1,34 @@
+> [...]
+> -
+> -  sources = let
+> -
+> +{ stdenv
+> +, fetchurl
+> +, unzip
+> +, version ? "2.10.4"
+> +, sources ?
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index cf92e723a612..5fb180201b96 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -9,6 +9,9 @@
-     x86_64 = "x64";
-     i686 = "ia32";
-     aarch64 = "arm64";
-+    # Make sure that if the user overrides version parameter they're
-+    # also need to override sources, to avoid mistakes
-+    version = "2.10.5";
-   in
-   {
-     "${version}-x86_64-darwin" = fetchurl {
-@@ -30,6 +33,9 @@
-   }
- }:
- 
-+assert version != null && version != "";
-+assert sources != null && (builtins.isAttrs sources);
-+
- stdenv.mkDerivation {
-   pname = "dart";
-   inherit version;
+Adding this here so the user can point to other versions like `beta` or `dev`.
