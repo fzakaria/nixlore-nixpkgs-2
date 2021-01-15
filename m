@@ -1,42 +1,25 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nufraw: segmentation fault
-Date: Fri, 15 Jan 2021 13:42:30 +0000
-Message-ID: <109444@nixpkgs.nixlore.dev>
+Subject: Re: PHP_INI_SCAN_DIR env variable ignored by php binary
+Date: Fri, 15 Jan 2021 13:45:25 +0000
+Message-ID: <109383.c760950385@nixpkgs.nixlore.dev>
+In-Reply-To: <109383@nixpkgs.nixlore.dev>
+References: <109383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109444
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109383#issuecomment-760950385
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`nufraw` runs into an segmentation fault when the raw image needs to be processed. Extracting images with `--embedded-image` does not create a segmentation fault.
+> Most of projects maintain their own php.ini and symfony tool use them both for cli and web/fpm without any additional setup and cost.
 
-This is a follow up to #108993 and #108626
+This claim seems interesting to me, I have, probably never seen a project provide a php.ini. And I've  been working professionally with PHP for about 10 years. And from what I can recall I haven't ever seen this before. Even working with symfony components along that way. So maybe some does, but I wouldn't say that "most projects does".
 
-**To Reproduce**
-```
-./nufraw-batch --out-type=png --noexif --output=/tmp/preview.png ~/Photos/P1250767.RW2
-[1]    15111 segmentation fault (core dumped)  ./nufraw-batch --out-type=png --noexif
-```
-**Expected behavior**
-An png image should be created.
+> I didn't know that PHP_INI_SCAN_DIR can have multiple directories, but if that's the case, prefixing it in `makeWrapper` is fine.
 
-**Notify maintainers**
+I wasn't aware of this either, but from reading the documentation again: https://www.php.net/manual/en/configuration.file.php#configuration.file.scan
 
-**Metadata**
-nixpkgs master 4a45d6a60f7c10e8cf81fa36a0cfacf292693893
+It's kinda clear that it allows the variable to be `:` separated as any other `PATH` like variable.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- nufraw
-- nufraw-thumbnailer
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109444
+I'm fine with introducing the possibility for such impurity just for flexibility for usages such as @dxops
