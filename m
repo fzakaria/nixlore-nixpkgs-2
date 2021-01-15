@@ -1,28 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 20.10.2
-Date: Fri, 15 Jan 2021 10:47:01 +0000
-Message-ID: <108960.rc558225453@nixpkgs.nixlore.dev>
-In-Reply-To: <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
-References: <108960@nixpkgs.nixlore.dev> <108960.patch.94c6f1a20034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: 4.5.1.3 -> 4.5.2
+Date: Fri, 15 Jan 2021 12:27:02 +0000
+Message-ID: <109038.c760913386@nixpkgs.nixlore.dev>
+In-Reply-To: <109038@nixpkgs.nixlore.dev>
+References: <109038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108960#discussion_r558225453
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109038#issuecomment-760913386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -155,19 +155,17 @@ in
-> [...]
-> +          Type = "notify";
->            ExecStart = [
->              ""
->              ''
->                ${cfg.package}/bin/dockerd \
->                  --group=docker \
-> -                --host=fd:// \
-> +                --host=unix:// \
+> If this isn't a blocking issue for this merge request, maybe discuss this in #109043?
 
-Why did you need to change this?
-Socket activation is still supported, judging from the [docs](https://docs.docker.com/engine/reference/commandline/dockerd/#daemon-socket-option).
+I am not reading closed PRs.
