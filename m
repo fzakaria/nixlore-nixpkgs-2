@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwin: apply @tildearrow's low latency patch
-Date: Sat, 16 Jan 2021 19:36:56 +0000
-Message-ID: <101041.closed.1610825816@nixpkgs.nixlore.dev>
-In-Reply-To: <101041@nixpkgs.nixlore.dev>
-References: <101041@nixpkgs.nixlore.dev>
+Subject: Re: glibc references /etc
+Date: Sat, 16 Jan 2021 22:37:11 +0000
+Message-ID: <101038.closed.1610836631@nixpkgs.nixlore.dev>
+In-Reply-To: <101038@nixpkgs.nixlore.dev>
+References: <101038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101041
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101038
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
