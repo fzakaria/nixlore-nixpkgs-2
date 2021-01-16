@@ -1,22 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: add lua support
-Date: Sat, 16 Jan 2021 17:52:57 +0000
-Message-ID: <109551.rc558982773@nixpkgs.nixlore.dev>
-In-Reply-To: <109551.patch.210cea33c8f7@nixpkgs.nixlore.dev>
-References: <109551@nixpkgs.nixlore.dev> <109551.patch.210cea33c8f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] btnx: init at 2019-07-11
+Date: Sat, 16 Jan 2021 17:53:34 +0000
+Message-ID: <109554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109551#discussion_r558982773
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109554
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -1,8 +1,9 @@
-> -{ stdenv, lib, fetchurl, perl, pkgconfig, systemd, openssl
-> +{ stdenv, lib, fetchurl, fetchpatch, perl, pkgconfig, systemd, openssl
+###### Motivation for this change
 
-```suggestion
-{ stdenv, lib, fetchurl, fetchpatch, perl, pkg-config, systemd, openssl
-```
+Daemon necessary for detecting mouse buttons
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109554
+base-commit: a71a2f2d251205a3566e9910a42a5178f3f7bd33
