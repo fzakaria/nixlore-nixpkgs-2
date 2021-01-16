@@ -1,42 +1,27 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sympa: 6.2.56 -> 6.2.60
-Date: Sat, 16 Jan 2021 13:35:17 +0000
-Message-ID: <109528.patch.43f94415f9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <109528@nixpkgs.nixlore.dev>
-References: <109528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.2.1 -> 1.4.0
+Date: Sat, 16 Jan 2021 13:36:25 +0000
+Message-ID: <109525.rc558885316@nixpkgs.nixlore.dev>
+In-Reply-To: <109525.patch.8f3670754111@nixpkgs.nixlore.dev>
+References: <109525@nixpkgs.nixlore.dev> <109525.patch.8f3670754111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109528/commits/43f94415f9cc53d0d6bbc419a90ff2147dcbd33c
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109525#discussion_r558885316
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-29668
-       https://sympa-community.github.io/security/2020-003.html
+> diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
+> @@ -1,33 +1,22 @@
+> [...]
+> +{ lib, stdenv, buildPythonPackage, pythonOlder, fetchFromGitHub, pytestCheckHook, requests }:
+>  
+>  buildPythonPackage rec {
+>    pname = "fritzconnection";
+> -  version = "1.2.1";
+> +  version = "1.4.0";
+>  
+> +  # no tests on PyPI
 
-ChangeLog: https://github.com/sympa-community/sympa/blob/6.2.60/NEWS.md
----
- pkgs/servers/mail/sympa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/sympa/default.nix b/pkgs/servers/mail/sympa/default.nix
-index b3b7c742d719..4bc969a851c1 100644
---- a/pkgs/servers/mail/sympa/default.nix
-+++ b/pkgs/servers/mail/sympa/default.nix
-@@ -63,13 +63,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "sympa";
--  version = "6.2.56";
-+  version = "6.2.60";
- 
-   src = fetchFromGitHub {
-     owner = "sympa-community";
-     repo = pname;
-     rev = version;
--    sha256 = "13cs2azpskmp2hkfy5zqf4qb6sb9r8d4wwzc8mw74mg2kdjnvfpy";
-+    sha256 = "0mnpmkvxf3bmrmahkf3d0i5r6sj7xb1yca5v7xdnwnh5wh9vlx7v";
-   };
- 
-   configureFlags = [
+:+1:
