@@ -1,32 +1,80 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-agent: init at 0.10.0
-Date: Sat, 16 Jan 2021 22:07:07 +0000
-Message-ID: <109573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-agent: init at 0.10.0
+Date: Sat, 16 Jan 2021 22:07:08 +0000
+Message-ID: <109573.patch.5da03fc60d93@nixpkgs.nixlore.dev>
+In-Reply-To: <109573@nixpkgs.nixlore.dev>
+References: <109573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109573/commits/5da03fc60d934a14574335a569bbd3b69325bade
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Push Metrics to Grafana Cloud (or anything implementing the receiving side of the `remote_write` really, like https://github.com/cortexproject/cortex or https://victoriametrics.com/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109573
-base-commit: 57c198236a6c08f01286cfec6a5400383b561850
+ .../monitoring/grafana-agent/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana-agent/default.nix
+
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+new file mode 100644
+index 000000000000..719733330639
+--- /dev/null
++++ b/pkgs/servers/monitoring/grafana-agent/default.nix
+@@ -0,0 +1,41 @@
++{ lib, buildGoModule, fetchFromGitHub, systemd }:
++
++buildGoModule rec {
++  pname = "grafana-agent";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    rev = "v${version}";
++    owner = "grafana";
++    repo = "agent";
++    sha256 = "1kliq6d3hg4bx9s5crdagirf2h3ljl0ikcyz0x0wb2ack6cgjsvm";
++  };
++
++  vendorSha256 = null;
++
++  # uses go-systemd, which uses libsystemd headers
++  # https://github.com/coreos/go-systemd/issues/351
++  NIX_CFLAGS_COMPILE = [ "-I${lib.getDev systemd}/include" ];
++
++  # tries to access /sys: https://github.com/grafana/agent/issues/333
++  preBuild = ''
++    rm pkg/integrations/node_exporter/node_exporter_test.go
++  '';
++
++  # go-systemd uses libsystemd under the hood, which does dlopen(libsystemd) at
++  # runtime.
++  # Add to RUNPATH so it can be found.
++  postFixup = ''
++    patchelf \
++      --set-rpath "${lib.makeLibraryPath [ (lib.getDev systemd) ]}:$(patchelf --print-rpath $out/bin/agent)" \
++      $out/bin/agent
++  '';
++
++  meta = with lib; {
++    description = "A lightweight subset of Prometheus and more, optimized for Grafana Cloud";
++    license = licenses.asl20;
++    homepage = "https://grafana.com/products/cloud";
++    maintainers = with maintainers; [ flokli ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 355df6b465fb..40586feb5f53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17708,6 +17708,8 @@ in
+   grafana = callPackage ../servers/monitoring/grafana { };
+   grafanaPlugins = dontRecurseIntoAttrs (callPackage ../servers/monitoring/grafana/plugins { });
+ 
++  grafana-agent = callPackage ../servers/monitoring/grafana-agent { };
++
+   grafana-loki = callPackage ../servers/monitoring/loki { };
+ 
+   grafana_reporter = callPackage ../servers/monitoring/grafana-reporter { };
