@@ -1,68 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.pydotplus: drop
-Date: Sat, 16 Jan 2021 10:15:24 +0000
-Message-ID: <109507.patch.cfa8f9a38960@nixpkgs.nixlore.dev>
-In-Reply-To: <109507@nixpkgs.nixlore.dev>
-References: <109507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 2.3.0 -> 3.0.0
+Date: Sat, 16 Jan 2021 10:16:05 +0000
+Message-ID: <109491.c761539063@nixpkgs.nixlore.dev>
+In-Reply-To: <109491@nixpkgs.nixlore.dev>
+References: <109491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109507/commits/cfa8f9a389608916ebc6208ad80809c743b7796f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109491#issuecomment-761539063
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is no longer maintained whereas pydot is.
----
- .../python-modules/pydotplus/default.nix      | 28 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pydotplus/default.nix
+> Perhaps we could set the time to the current day or add a timestamp and set User to Nix Build System or so.
 
-diff --git a/pkgs/development/python-modules/pydotplus/default.nix b/pkgs/development/python-modules/pydotplus/default.nix
-deleted file mode 100644
-index f794a150ec15..000000000000
---- a/pkgs/development/python-modules/pydotplus/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, stdenv
--, buildPythonPackage
--, fetchPypi
--, pyparsing
--, graphviz
--}:
--
--buildPythonPackage rec {
--  pname = "pydotplus";
--  version = "2.0.2";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1i05cnk3yh722fdyaq0asr7z9xf7v7ikbmnpxa8j6pdqx6g5xs4i";
--  };
--
--  propagatedBuildInputs = [
--    pyparsing
--    graphviz
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/erocarrera/pydot";
--    description = "An improved version of the old pydot project that provides a Python Interface to Graphviz’s Dot language";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ashgillman ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2076ae2ec54a..1641b5305b99 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5272,8 +5272,6 @@ in {
- 
-   pydot = callPackage ../development/python-modules/pydot { inherit (pkgs) graphviz; };
- 
--  pydotplus = callPackage ../development/python-modules/pydotplus { };
--
-   pydrive = callPackage ../development/python-modules/pydrive { };
- 
-   pydsdl = callPackage ../development/python-modules/pydsdl { };
+Time would need to be fixed value (i.e. SOURCE_DATE_EPOCH or similar) otherwise it's an impurity.
+
+As neither of them are necessary or provide useful information I don't see that we need to set them.
+
+> Looks like that the tests could pass by replacing `development` with the current version.
+
+I don't think we should bother with this as it doesn't seem like it is meant to be run by downstream packagers and the tests still don't work on some platforms anyway. If the quick releases by upstream continue we'd likely need to keep adjusting it as well.
