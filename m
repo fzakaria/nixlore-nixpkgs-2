@@ -1,31 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytz: 2020.04 -> 2020.05
-Date: Sat, 16 Jan 2021 10:17:58 +0000
-Message-ID: <109510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytz: 2020.04 -> 2020.05
+Date: Sat, 16 Jan 2021 10:17:59 +0000
+Message-ID: <109510.patch.35e36f14f883@nixpkgs.nixlore.dev>
+In-Reply-To: <109510@nixpkgs.nixlore.dev>
+References: <109510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109510/commits/35e36f14f88360d267ba17e0155e02306f6b9ce5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109510
-base-commit: 798f7b136cc4f9cd482153fdd2889acd7a6c1a09
+ pkgs/development/python-modules/pytz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
+index 0351840b3e0b..dab8f479c04e 100644
+--- a/pkgs/development/python-modules/pytz/default.nix
++++ b/pkgs/development/python-modules/pytz/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytz";
+-  version = "2020.4";
++  version = "2020.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3e6b7dd2d1e0a59084bcee14a17af60c5c562cdc16d828e8eba2e683d3a7e268";
++    sha256 = "180befebb1927b16f6b57101720075a984c019ac16b1b7575673bea42c6c3da5";
+   };
+ 
+   checkPhase = ''
