@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pubnubsub-handler: init at 1.0.9
-Date: Sat, 16 Jan 2021 18:04:30 +0000
-Message-ID: <109556.rc558987429@nixpkgs.nixlore.dev>
-In-Reply-To: <109556.patch.7c1f97917f30@nixpkgs.nixlore.dev>
-References: <109556@nixpkgs.nixlore.dev> <109556.patch.7c1f97917f30@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jan 2021 18:09:17 +0000
+Message-ID: <109556.rc558989275@nixpkgs.nixlore.dev>
+In-Reply-To: <109556.rc558987429@nixpkgs.nixlore.dev>
+References: <109556@nixpkgs.nixlore.dev> <109556.rc558987429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109556#discussion_r558987429
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109556#discussion_r558989275
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Some tests don't pass with recent releases of tornado/twisted
 
-Is this a test issue or a problem with the code itself? Maybe we should require an older version to not ship broken packages.
+from the comment, it sounds like the tornado updates broke the test suite.
+
+This is a wide spread issue within the python ecosystem in general.
+
+Generally upstreams will just pin tornado or other dependencies to small range, at the cost of being potentially incompatible with other package installations
