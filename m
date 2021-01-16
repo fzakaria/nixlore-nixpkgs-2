@@ -1,28 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 2.3.0 -> 3.0.0
-Date: Sat, 16 Jan 2021 09:41:27 +0000
-Message-ID: <109491.r569831373@nixpkgs.nixlore.dev>
-In-Reply-To: <109491@nixpkgs.nixlore.dev>
-References: <109491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiocoap: init at 0.4b3
+Date: Sat, 16 Jan 2021 09:42:03 +0000
+Message-ID: <109482.c761535250@nixpkgs.nixlore.dev>
+In-Reply-To: <109482@nixpkgs.nixlore.dev>
+References: <109482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109491#pullrequestreview-569831373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109482#issuecomment-761535250
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/109491#issuecomment-761532391)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```bash
-w/pr-109491/results]$ ./gdu/bin/gdu -v
-Version:	 3.0.0
-Built time:	 
-Built user:	 
-```
+Result of `nixpkgs-review pr 109482` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not sure about the guidelines in regard of additional details in the output which are set by the build system. Perhaps we could set the time to the current day or add a timestamp and set `User` to `Nix Build System` or so.
+1 package marked as broken and skipped:
 
-Otherwise, looks good to me.
+- python39Packages.aiocoap
+
+  2 packages failed to build and are new build failures:
+
+- python37Packages.aiocoap: log https://termbin.com/ju9h <https://termbin.com/ju9h>
+- python38Packages.aiocoap: log https://termbin.com/xon2 <https://termbin.com/xon2>
+
+3 packages built:
+
+- python37Packages.linkheader
+- python38Packages.linkheader
+- python39Packages.linkheader
+
+Darwin fails because of sandbox.
