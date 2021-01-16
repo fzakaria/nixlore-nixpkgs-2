@@ -1,55 +1,49 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AppImage-run segfaults on LittleWeeb (problem with electron-based appimages?)
-Date: Sat, 16 Jan 2021 22:26:28 +0000
-Message-ID: <109576@nixpkgs.nixlore.dev>
+Subject: linuxPackages-libre does not boot
+Date: Sat, 16 Jan 2021 22:31:50 +0000
+Message-ID: <109577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109576
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109577
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-AppImage-run segfault without any meaningful error on some programs like LittleWeeb, notably the one based on electron as reported [here](https://discourse.nixos.org/t/cant-run-an-appimage-app/10443/8). I would suggest:
+the boot process get stuck at this point
 
-1. to add errors in the appimage-run code in case an assertion fails
-2. make sure that by default appimage-run loads most libraries that are frequently assumed to be present in systems, in particular one requires by electron
-3. make sure that electron sandboxed app can be run correctly (not sure it works since buildFhsUserEnv seems to be based on bubblewrap that forbid fuse for security reasons).
+![signal-2021-01-16-231852](https://user-images.githubusercontent.com/91113/104824520-ae506900-5852-11eb-9c13-cffdb10b5ee0.jpeg)
+
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Download [LittleWeeb](https://github.com/littleweeb/Desktop/releases/download/v0.4.0_linux/LittleWeeb-0.4.0.303.AppImage)
-2. run:
-```
-$ appimage-run ~/Documents/Logiciels/Multimedia/fSpy/LittleWeeb-0.4.0.303.AppImage
-LittleWeeb-0.4.0.303.AppImage installed in /home/me/.cache/appimage-run/e76971bc65ab44285776e178b26f7b7872412ee0ec495ff204c13cb1fe091a35
-Segmentation fault (core dumped)
-```
+1. Add `boot.kernelPackages = pkgs.linuxPackages-libre;`
+2. rebuild
+3. reboot
+
+(same with linuxPackages_latest-libre)
 
 **Expected behavior**
-I would not expect a segfault.
+system boots as with default kernel
 
 **Additional context**
-Add any other context about the problem here.
+Complete config here: https://codeberg.org/davidak/nixos-config/src/commit/26ba1313d71ee74b71058e5d9a472078583b8ccb/machines/gaming/configuration.nix
+system has amd gpu, but i think it should be fine since amdgpu driver is open source
+
+Hardware: https://davidak.de/uses/#workstation
 
 **Notify maintainers**
-Since there is no explicit maintainer, here is a lit of people that pushed to that project @symphorien @jtojnar @bignaux 
+@alyssais 
 
 **Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-warning: unknown setting 'extra-sandbox-paths'
  - system: `"x86_64-linux"`
- - host os: `Linux 5.4.77, NixOS, 21.03pre-git (Okapi)`
+ - host os: `Linux 5.8.7-zen1, NixOS, 20.09.2624.1eff582e7ea (Nightingale)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201102_550e11f`
- - channels(root): `"nixos-21.03pre257780.e9158eca70a, nixos-unstable-21.03pre257780.e9158eca70a"`
- - channels(leo): `"local-nixpkgs-unstable-21.03pre263579.495066a47fc, local-nixos-unstable-21.03pre262347.257cbbcd3ab, test, home-manager, nixos-unstable-21.03pre250162.34ad166a830"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"home-manager-20.09, nixos-20.09.2624.1eff582e7ea, nixos-hardware, nixos-unstable-21.03pre262347.257cbbcd3ab"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
 
 Maintainer information:
 ```yaml
@@ -60,4 +54,4 @@ module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109576
+GitHub: https://github.com/NixOS/nixpkgs/issues/109577
