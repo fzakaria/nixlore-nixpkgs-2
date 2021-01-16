@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yangm2" <yangm2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc: add skin support
-Date: Fri, 15 Jan 2021 23:18:01 +0000
-Message-ID: <109235.c761247758@nixpkgs.nixlore.dev>
-In-Reply-To: <109235@nixpkgs.nixlore.dev>
-References: <109235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 4.100 -> 4.108
+Date: Sat, 16 Jan 2021 01:56:36 +0000
+Message-ID: <109249.rc558756319@nixpkgs.nixlore.dev>
+In-Reply-To: <109249.rc557921361@nixpkgs.nixlore.dev>
+References: <109249@nixpkgs.nixlore.dev> <109249.rc557921361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109235#issuecomment-761247758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109249#discussion_r558756319
+X-GitHub-Login: yangm2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your last commit does not fix libvlc which I expected because currently it does nothing at all.
+> diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
+> @@ -1,22 +1,21 @@
+> [...]
+>  
+>    enableParallelBuilding = true;
+>    buildInputs = [ perl ];
+> -  nativeBuildInputs = [ flex bison ];
+> +  nativeBuildInputs = [ flex bison python3 ];
+>  
+> -  # these tests need some interpreter paths patched early on...
+> -  doCheck = false;
+
+It still failed, so I reverted the `doCheck` back to `false`
