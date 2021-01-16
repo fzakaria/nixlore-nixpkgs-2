@@ -1,38 +1,44 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediawiki: 1.35.0 -> 1.35.1
-Date: Sat, 16 Jan 2021 23:12:37 +0000
-Message-ID: <109584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: 1.35.0 -> 1.35.1
+Date: Sat, 16 Jan 2021 23:12:38 +0000
+Message-ID: <109584.patch.41abb0383c2a@nixpkgs.nixlore.dev>
+In-Reply-To: <109584@nixpkgs.nixlore.dev>
+References: <109584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109584/commits/41abb0383c2a3facfdb8772f78aaef5d3fd75bb3
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Release notes: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/1.35.1/RELEASE-NOTES-1.35
 
-Main goal is to pull the security fixes for:
+Main motivation is to pull the security fixes for:
  * CVE-2020-35474
  * CVE-2020-35478
  * CVE-2020-35479
  * CVE-2020-35477
  * CVE-2020-35480
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109584
-base-commit: e1545d42aac07d97618c46fa46b070b244d2a85f
+ pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
+index 7d246365a338..e05fc6d62495 100644
+--- a/pkgs/servers/web-apps/mediawiki/default.nix
++++ b/pkgs/servers/web-apps/mediawiki/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.35.0";
++  version = "1.35.1";
+ 
+   src = with lib; fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "1m1f7yaabmfpp3ma394j9nqhx9xv47vpbc48qrbknlq3xhfvqzrs";
++    sha256 = "05g3mgyi789drhzk3wclkyw4f06mz21q90m2c0z6zshn98fscrcf";
+   };
+ 
+   prePatch = ''
