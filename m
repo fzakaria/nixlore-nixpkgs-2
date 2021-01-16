@@ -1,30 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.uamqp: Fix build on darwin
-Date: Sat, 16 Jan 2021 15:52:24 +0000
-Message-ID: <109538.c761585812@nixpkgs.nixlore.dev>
-In-Reply-To: <109538@nixpkgs.nixlore.dev>
-References: <109538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci: add no-channel check
+Date: Sat, 16 Jan 2021 15:57:03 +0000
+Message-ID: <109543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109538#issuecomment-761585812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109543
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 109538` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Somebody merged a change in `nixos-20.09`. See #109384
 
-1 package marked as broken and skipped:
+###### Proposal
 
-- python39Packages.azure-servicebus
+This is a proposal to prevent such issues in the future.
 
-5 packages built:
+1. Add a CI check that always fails, that contains an explanation.
+2. Configure nixpkgs to require this CI status to pass on the protected branches.
 
-- python37Packages.azure-servicebus
-- python37Packages.uamqp
-- python38Packages.azure-servicebus
-- python38Packages.uamqp
-- python39Packages.uamqp
+Here is how the error looks like:
+
+![image](https://user-images.githubusercontent.com/3248/104816792-2dbf4780-5815-11eb-891b-5194d501cda3.png)
+
+And the branch protection change that would be put in place:
+![image](https://user-images.githubusercontent.com/3248/104817006-788d8f00-5816-11eb-817a-a32cab8a3f04.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109543
+base-commit: 703b378e34d1b6e9b8c2a028377fa064d9577106
