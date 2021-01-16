@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lensfun can't update lens database
-Date: Wed, 13 Jan 2021 00:52:11 +0000
-Message-ID: <99009.closed.1610499131@nixpkgs.nixlore.dev>
-In-Reply-To: <99009@nixpkgs.nixlore.dev>
-References: <99009@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages-libre fails on nixos-20.03
+Date: Sat, 16 Jan 2021 22:32:46 +0000
+Message-ID: <98764.c761690465@nixpkgs.nixlore.dev>
+In-Reply-To: <98764@nixpkgs.nixlore.dev>
+References: <98764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99009
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98764#issuecomment-761690465
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+rebuild works on 20.09.2624.1eff582e7ea, but it does not boot (https://github.com/NixOS/nixpkgs/issues/109577)
+
+i close this since 20.03 is not supported anymore
