@@ -1,33 +1,35 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graph-cli: init at 0.1.7
-Date: Sat, 16 Jan 2021 19:52:14 +0000
-Message-ID: <109562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add leungbk
+Date: Sat, 16 Jan 2021 19:52:15 +0000
+Message-ID: <109562.patch.2c574332bb2e@nixpkgs.nixlore.dev>
+In-Reply-To: <109562@nixpkgs.nixlore.dev>
+References: <109562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562/commits/2c574332bb2e84c3258e535010baead7d215f372
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add graph-cli, a Python CLI for making graphs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109562
-base-commit: 961dc12dd305c3ed1fbe0c660e4dedbc42ebaa81
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30dc99c21a59..035678623acd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5134,6 +5134,12 @@
+     githubId = 480920;
+     name = "Luca Bruno";
+   };
++  leungbk = {
++    email = "leungbk@mailfence.com";
++    github = "leungbk";
++    githubId = 29217594;
++    name = "Brian Leung";
++  };
+   lewo = {
+     email = "lewo@abesis.fr";
+     github = "nlewo";
