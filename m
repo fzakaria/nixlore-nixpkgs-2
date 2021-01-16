@@ -1,31 +1,67 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fritzconnection: 1.2.1 -> 1.4.0
-Date: Sat, 16 Jan 2021 13:23:52 +0000
-Message-ID: <109525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fritzconnection: 1.2.1 -> 1.4.0
+Date: Sat, 16 Jan 2021 13:23:53 +0000
+Message-ID: <109525.patch.8f3670754111@nixpkgs.nixlore.dev>
+In-Reply-To: <109525@nixpkgs.nixlore.dev>
+References: <109525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109525/commits/8f3670754111aa97027385c4f714015b4c5c5733
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109525
-base-commit: 18cc4df312e74e6d47ea8d1c26f19a3d8f524ed7
+ .../fritzconnection/default.nix               | 25 ++++++-------------
+ 1 file changed, 7 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
+index 05999d8da79f..571fba1a8acd 100644
+--- a/pkgs/development/python-modules/fritzconnection/default.nix
++++ b/pkgs/development/python-modules/fritzconnection/default.nix
+@@ -1,37 +1,26 @@
+-{ lib, stdenv, buildPythonPackage, pythonOlder, fetchFromGitHub, pytest, requests }:
++{ lib, stdenv, buildPythonPackage, pythonOlder, fetchFromGitHub, pytestCheckHook, requests }:
+ 
+ buildPythonPackage rec {
+   pname = "fritzconnection";
+-  version = "1.2.1";
++  version = "1.4.0";
+ 
++  # no tests on PyPI
+   src = fetchFromGitHub {
+     owner = "kbr";
+     repo = pname;
+     rev = version;
+-    sha256 = "17z4shs56ci9mxmilppv5xy9gbnbp6p1h2ms6x55nkvwndacrp7x";
++    sha256 = "1p8dqcc75xfhyvc9izjzz8c7qfrdkjkrkj36j7ms5fimn5bwk70q";
+   };
+ 
+-  disabled = pythonOlder "3.5";
+-
+-  # Exclude test files from build, which cause ImportMismtachErrors and
+-  # otherwise missing resources during tests. This patch can be dropped once
+-  # https://github.com/kbr/fritzconnection/pull/39 is merged.
+-  prePatch = ''
+-    substituteInPlace setup.py \
+-      --replace 'find_packages()' 'find_packages(exclude=["*.tests"])'
+-  '';
++  disabled = pythonOlder "3.6";
+ 
+   propagatedBuildInputs = [ requests ];
+ 
+-  checkInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    pytest
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+     description = "Python-Tool to communicate with the AVM FritzBox using the TR-064 protocol";
+-    homepage = "https://bitbucket.org/kbr/fritzconnection";
++    homepage = "https://github.com/kbr/fritzconnection";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda valodim ];
+   };
