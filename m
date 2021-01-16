@@ -1,15 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tesq0" <tesq0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 2.6.3 -> 2.6.4
-Date: Sat, 16 Jan 2021 17:43:21 +0000
-Message-ID: <109523.c761604132@nixpkgs.nixlore.dev>
-In-Reply-To: <109523@nixpkgs.nixlore.dev>
-References: <109523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lepton-eda: init at 1.9.13-20201211
+Date: Sat, 16 Jan 2021 17:43:29 +0000
+Message-ID: <109552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109523#issuecomment-761604132
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109552
+X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably to see if there were tests. sometimes upstreams filter out the tests from `sdist`
+###### Motivation for this change
+
+Needed some nice software for designing electronics
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109552
+base-commit: bcad474c4ad57db4b21885973dc67b493f5730b1
