@@ -1,45 +1,33 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: deltachat-electron cannot import backup
-Date: Sat, 16 Jan 2021 18:28:25 +0000
-Message-ID: <109557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycli: 1.23.0 -> 1.23.2
+Date: Sat, 16 Jan 2021 18:30:01 +0000
+Message-ID: <109558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109557
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109558
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Looks exactly like, and probably can be fixed in the same manner as, this one: https://github.com/NixOS/nixpkgs/issues/72901
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open deltachat-electron
-2. Press "Import backup"
-3. The app crashes and prints this to stderr: `"GLib-GIO-ERROR **: <time>: No GSettings schemas are installed on the system"`
+New release which fixes a regression (https://github.com/dbcli/mycli/issues/943).
 
-**Notify maintainers**
-@ehmry
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.0-38-generic, Ubuntu, 20.10 (Groovy Gorilla)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(nix): `"nixpkgs-20.09pre228453.dcb64ea42e6"`
- - channels(michaell): `"home-manager, nixpkgs-21.03pre263682.bb960171989"`
- - nixpkgs: `/home/michaell/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: deltachat-electron
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/109557
+GitHub: https://github.com/NixOS/nixpkgs/pull/109558
+base-commit: 95433ce96889f0efe60b30e075347958c6c0f9bd
