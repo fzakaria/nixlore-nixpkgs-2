@@ -1,19 +1,21 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.2.1 -> 1.4.0
-Date: Sat, 16 Jan 2021 13:37:51 +0000
-Message-ID: <109525.r569939038@nixpkgs.nixlore.dev>
-In-Reply-To: <109525@nixpkgs.nixlore.dev>
-References: <109525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hatasmota: init at 0.2.5
+Date: Sat, 16 Jan 2021 13:40:12 +0000
+Message-ID: <109527.c761565009@nixpkgs.nixlore.dev>
+In-Reply-To: <109527@nixpkgs.nixlore.dev>
+References: <109527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109525#pullrequestreview-569939038
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109527#issuecomment-761565009
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 109527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-lgtm
+  3 packages built:
 
-Reviewed-by: Valodim <Valodim@users.noreply.github.com>
+- python37Packages.hatasmota
+- python38Packages.hatasmota
+- python39Packages.hatasmota
