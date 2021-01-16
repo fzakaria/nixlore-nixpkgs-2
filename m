@@ -1,31 +1,34 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPackages: update most generated packages
-Date: Sat, 16 Jan 2021 02:35:15 +0000
-Message-ID: <109487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update-luarocks-packages: add lib to header
+Date: Sat, 16 Jan 2021 02:35:16 +0000
+Message-ID: <109487.patch.1464ad28b3af@nixpkgs.nixlore.dev>
+In-Reply-To: <109487@nixpkgs.nixlore.dev>
+References: <109487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487/commits/1464ad28b3af22f61e8a5be30a43e618b4404b60
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+the generated file was manually edited in 4a7f99d55d299453a9c2397f90b33d1120669775
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this an attempt to try to match that
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109487
-base-commit: b3616bd96400ce0252c241d76fcafb64389defc6
+ maintainers/scripts/update-luarocks-packages | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+index 5c42080745eb..3c85b8a742f1 100755
+--- a/maintainers/scripts/update-luarocks-packages
++++ b/maintainers/scripts/update-luarocks-packages
+@@ -66,7 +66,7 @@ nixpkgs$ ${0} ${GENERATED_NIXFILE}
+ 
+ These packages are manually refined in lua-overrides.nix
+ */
+-{ self, stdenv, fetchurl, fetchgit, pkgs, ... } @ args:
++{ self, lib, stdenv, fetchurl, fetchgit, pkgs, ... } @ args:
+ self: super:
+ with self;
+ {
