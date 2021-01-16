@@ -1,47 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.grpcio-tools: 1.34.0 -> 1.34.1
-Date: Sat, 16 Jan 2021 11:58:11 +0000
-Message-ID: <109513.patch.096d5bf94d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <109513@nixpkgs.nixlore.dev>
-References: <109513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.notebook: disable flaky KernelCullingTest
+Date: Sat, 16 Jan 2021 12:04:12 +0000
+Message-ID: <109514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109513/commits/096d5bf94d3f57a0e2b8b286553256e3d66c79fb
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109514
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio-tools/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index efae4b102d44..629c51071abd 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -1,12 +1,12 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi, protobuf, grpcio, setuptools }:
-+{ lib, buildPythonPackage, fetchPypi, protobuf, grpcio, setuptools }:
- 
- buildPythonPackage rec {
-   pname = "grpcio-tools";
--  version = "1.34.0";
-+  version = "1.34.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "db5a6f0130256d534cbe35eab37d37a448d96f4fd736e5051c6be1aee49cea1d";
-+    sha256 = "b411f36748f4ead33411544d785e37825598bbb8abbe79eca422e395be5a3d08";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -18,6 +18,8 @@ buildPythonPackage rec {
-   # no tests in the package
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "grpc_tools" ];
-+
-   meta = with lib; {
-     description = "Protobuf code generator for gRPC";
-     license = licenses.asl20;
+Fixes [currently broken builds of `python3Packages.notebook`](https://hydra.nixos.org/build/134833130).
+
+The test in question tests a feature in notebook that closes the kernel after a certain amount of time (see [test sources](https://github.com/kevin-bates/notebook/blob/5328ef695b36f63ffb770025fc077b26c20a23d5/notebook/services/kernels/tests/test_kernels_api.py#L248-L249)). On slower hardware the notebook already closes the kernel before the test asserts that the kernel should not be closed. This fails the assertion.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109514
+base-commit: ff9818d6a03a1ccc74adcf1cc3c427ea548e0094
