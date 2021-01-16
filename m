@@ -1,30 +1,39 @@
-From: "Matej Urbas" <matej.urbas@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.notebook: disable flaky KernelCullingTest
-Date: Sat, 16 Jan 2021 12:04:13 +0000
-Message-ID: <109514.patch.90ac27854d53@nixpkgs.nixlore.dev>
-In-Reply-To: <109514@nixpkgs.nixlore.dev>
-References: <109514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.{mocket,samsunsgtvws,segments,csvw}: update
+Date: Sat, 16 Jan 2021 12:08:36 +0000
+Message-ID: <109515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109514/commits/90ac27854d53a69ea85571dadbf9eafb3e6b7c1e
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109515
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notebook/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index 116fa153cdad..bab3aa590ec6 100644
---- a/pkgs/development/python-modules/notebook/default.nix
-+++ b/pkgs/development/python-modules/notebook/default.nix
-@@ -68,6 +68,7 @@ buildPythonPackage rec {
-     "launch_socket"
-     "sock_server"
-     "test_list_formats" # tries to find python MIME type
-+    "KernelCullingTest" # has a race condition failing on slower hardware
-   ] ++ lib.optional stdenv.isDarwin [
-     "test_delete"
-     "test_checkpoints_follow_file"
+- https://github.com/xchwarze/samsung-tv-ws-api/releases/tag/v1.6.0
+- https://github.com/cldf/csvw/blob/fbeb899e2af7d10221fe1230d56aba6e33fcda12/CHANGES#L14-L17
+- https://github.com/mindflayer/python-mocket/releases/tag/3.9.36
+  https://github.com/mindflayer/python-mocket/releases/tag/3.9.37
+  https://github.com/mindflayer/python-mocket/releases/tag/3.9.38
+  https://github.com/mindflayer/python-mocket/releases/tag/3.9.39
+- https://github.com/cldf/segments/blob/master/CHANGES.md#220---2021-01-11
+
+###### Things done
+
+- [x ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109515
+base-commit: 7539f489b4811a7f6bf6d28f8d7044a7204fc1e4
