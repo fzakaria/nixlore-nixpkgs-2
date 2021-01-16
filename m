@@ -1,15 +1,22 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fcitx5: 5.0.3 -> 5.0.4
-Date: Sat, 16 Jan 2021 16:45:05 +0000
-Message-ID: <109426.c761594670@nixpkgs.nixlore.dev>
-In-Reply-To: <109426@nixpkgs.nixlore.dev>
-References: <109426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.check-manifest,pythonPackages.swaglyrics: Fix dependencies; botan: fix compilation on darwin
+Date: Sat, 16 Jan 2021 16:48:10 +0000
+Message-ID: <109539.rc558958489@nixpkgs.nixlore.dev>
+In-Reply-To: <109539.rc558945448@nixpkgs.nixlore.dev>
+References: <109539@nixpkgs.nixlore.dev> <109539.rc558945448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109426#issuecomment-761594670
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109539#discussion_r558958489
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @SuperSandro2000
+> diff --git a/pkgs/development/python-modules/ufoprocessor/default.nix b/pkgs/development/python-modules/ufoprocessor/default.nix
+> @@ -26,6 +26,10 @@ buildPythonPackage rec {
+>      mutatormath
+>    ];
+>  
+> +  # no tests
+
+It printed to the log that zero tests where run and I am just cleaning that up. Nothing else. If you don't feel like getting the tests working I just update the comment.
