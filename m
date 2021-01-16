@@ -1,52 +1,19 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
-Date: Sat, 16 Jan 2021 09:06:38 +0000
-Message-ID: <109500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 2.3.0 -> 3.0.0
+Date: Sat, 16 Jan 2021 09:15:51 +0000
+Message-ID: <109491.c761532391@nixpkgs.nixlore.dev>
+In-Reply-To: <109491@nixpkgs.nixlore.dev>
+References: <109491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109491#issuecomment-761532391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tigervnc does not start due to ".vncserver-wrapped: couldn't find "xinit" on your PATH."
+Result of `nixpkgs-review pr 109491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have this in my NixOS configuration.nix:
-```
-   systemd.services."tigervnc-server" =                                                                                            
-   { description = "TigerVNC Server";                                                                                              
-                                                                                                                                   
-     wantedBy = [ "multi-user.target" ];                                                                                           
-                                                                                                                                   
-     serviceConfig =                                                                                                               
-     { StandardError = "journal";                                                                                                  
-       ExecStart = ''                                                                                                              
-         ${pkgs.bash}/bin/bash -c 'source ${config.system.build.setEnvironment} ; \                                                
-                   exec $SHELL --login -c "exec ${pkgs.tigervnc}/bin/vncserver :5"'                                                
-       '';                                                                                                                         
-       Type = "forking";                                                                                                           
-       User = "milan";                                                                                                             
-       Restart = "always";                                                                                                         
-       RestartSec = "10s";                                                                                                         
-     };                                                                                                                            
-   };                                                                                                                              
-```
+  1 package built:
 
-I have xorg enabled:
-
-```
-# Enable the X11 windowing system.
-  services.xserver.enable = true;
-  services.xserver.layout = "us";
-  services.xserver.windowManager.i3.enable = true;
-```
-
-It is server without monitor connected.
-
-Worked good until last update. I am on channel: `nixos https://nixos.org/channels/nixos-20.09`
-
-It doesn't start even from command line if I install it with nix-shell -p tigervnc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109500
+- gdu
