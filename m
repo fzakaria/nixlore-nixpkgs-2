@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: put some important dependencies in PATH
-Date: Sat, 16 Jan 2021 21:20:08 +0000
-Message-ID: <109518.merged.1610832008@nixpkgs.nixlore.dev>
-In-Reply-To: <109518@nixpkgs.nixlore.dev>
-References: <109518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ufoprocessor: fix test execution
+Date: Sat, 16 Jan 2021 21:22:42 +0000
+Message-ID: <109550.c761668504@nixpkgs.nixlore.dev>
+In-Reply-To: <109550@nixpkgs.nixlore.dev>
+References: <109550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109518
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109550#issuecomment-761668504
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3e0885d90ddd636b71c913239c99bd1403f06d.
+do you mind rebasing on the latest master, I think the tests are now disabled
