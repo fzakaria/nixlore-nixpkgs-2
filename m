@@ -1,39 +1,33 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 0.9.7 -> 0.9.8
-Date: Sat, 16 Jan 2021 09:39:34 +0000
-Message-ID: <109502.patch.20566f7d63f7@nixpkgs.nixlore.dev>
-In-Reply-To: <109502@nixpkgs.nixlore.dev>
-References: <109502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 2.3.0 -> 3.0.0
+Date: Sat, 16 Jan 2021 09:40:50 +0000
+Message-ID: <109491.rc558832584@nixpkgs.nixlore.dev>
+In-Reply-To: <109491.patch.054c9f390066@nixpkgs.nixlore.dev>
+References: <109491@nixpkgs.nixlore.dev> <109491.patch.054c9f390066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109502/commits/20566f7d63f74caa35864db6a7f234f884ed8c2c
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109491#discussion_r558832584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
+> diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
+> @@ -6,21 +6,21 @@
+> [...]
+>  
+> -  buildFlagsArray = [ "-ldflags=-s -w -X main.AppVersion=${version}" ];
+> +  buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
+>  
+> -  # analyze/dev_test.go: undefined: processMounts
+> -  doCheck = !stdenv.isDarwin;
+> +  # tests fail is the version is set
+> +  doCheck = false;
 
-https://releases.1password.com/linux/0.9/#1password-for-linux-0.9.8
----
- pkgs/tools/security/1password-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`TestVersion` is using `development`. Looks like that the tests could pass by replacing `development` with the current version.
 
-diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-index cb4ba1a2c0e4..68e7737f5a74 100644
---- a/pkgs/tools/security/1password-gui/default.nix
-+++ b/pkgs/tools/security/1password-gui/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchurl {
-     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
--    hash = "sha256-JaYFJL24Pgwh5CrsKjJPL8u0fx1x0beFTK+EGNT1iqA=";
-+    hash = "sha256-XAeWcGy1moFp1v0djYwYwKlzdX0UA8cqwtTNWBKLazc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+  postPatch = ''
+    substituteInPlace cmd/cmd_test.go --replace "development" "${version}"
+  '';
+```
