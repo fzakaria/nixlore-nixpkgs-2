@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TheKK" <TheKK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zulip: 0.7.0 -> 0.7.1
-Date: Sat, 16 Jan 2021 17:13:35 +0000
-Message-ID: <109519.c761599494@nixpkgs.nixlore.dev>
-In-Reply-To: <109519@nixpkgs.nixlore.dev>
-References: <109519@nixpkgs.nixlore.dev>
+Subject: Re: sway with "exec" command would lost some env variables like GTK_IM_MODULE
+Date: Sat, 16 Jan 2021 17:25:42 +0000
+Message-ID: <109542.c761601209@nixpkgs.nixlore.dev>
+In-Reply-To: <109542@nixpkgs.nixlore.dev>
+References: <109542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109519#issuecomment-761599494
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109542#issuecomment-761601209
+X-GitHub-Login: TheKK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I assume that you're using a graphical display/login manager to start Sway?
 
-  4 packages built:
+Yes, I use GDM to start Sway.
 
-- python37Packages.zulip
-- python38Packages.zulip
-- python39Packages.zulip
-- zulip-term
+And https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-753851568 looks exactly like my problem.
