@@ -1,37 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-storage-blob: 12.6.0 -> 12.7.0
-Date: Sat, 16 Jan 2021 05:47:48 +0000
-Message-ID: <109497.patch.b8f2c86475b4@nixpkgs.nixlore.dev>
-In-Reply-To: <109497@nixpkgs.nixlore.dev>
-References: <109497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jmeter: 5.1.1 > 5.4
+Date: Sat, 16 Jan 2021 06:26:51 +0000
+Message-ID: <109498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109497/commits/b8f2c86475b4b84e1b73a7d95d9e7e00ca5bd83a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109498
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-storage-blob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/azure-storage-blob/default.nix b/pkgs/development/python-modules/azure-storage-blob/default.nix
-index 9ded3d5c7613..156109cfdbc1 100644
---- a/pkgs/development/python-modules/azure-storage-blob/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-blob/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-storage-blob";
--  version = "12.6.0";
-+  version = "12.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "dc7832d48ae3f5b31a0b24191084ce6ef7d8dfbf73e553dfe34eaddcb6813be3";
-+    sha256 = "8194a5007ec1bda903d58bc976c98131ffd4b2f9a3b718f558c730c28ac152c6";
-   };
- 
-   propagatedBuildInputs = [
+Update Jmeter to the latest version, also add myself as a maintainer
+
+I have been using the package for 5 months daily, at the moment I am aware of 3 bugs.
+
+1. Jmeter fails to save test plan in /nix/store (by default it saves it where Jmeter was installed).
+
+2. The test fails to run on the latest version complaining about some missing libraries, for example log4j.
+
+3. Jmeter fails to generate the report from a JTL file, for some reason it is not copying the needed files and sometimes it fails without any log or error.
+
+The rest works perfectly, but I still plan to fix it at somepoint, as I only use it for development, I didn't find any other bugs, and in the case of the report generator it is possible to generate it during the test run (in my case, the test is run on a non-NIXOS machine) or in a container.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109498
+base-commit: 660663968056a718f67fe2ab39b60d831819edcd
