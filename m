@@ -1,51 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{mocket,samsunsgtvws,segments,csvw}: update
-Date: Sat, 16 Jan 2021 12:17:26 +0000
-Message-ID: <109515.c761554472@nixpkgs.nixlore.dev>
-In-Reply-To: <109515@nixpkgs.nixlore.dev>
-References: <109515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentencepiece: 0.1.94 -> 0.1.95
+Date: Sat, 16 Jan 2021 12:18:00 +0000
+Message-ID: <109503.c761554553@nixpkgs.nixlore.dev>
+In-Reply-To: <109503@nixpkgs.nixlore.dev>
+References: <109503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109515#issuecomment-761554472
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109503#issuecomment-761554553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-  2 packages marked as broken and skipped:
+Result of `nixpkgs-review pr 109503` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- python39Packages.geoip2
-- python39Packages.sopel
+  4 packages failed to build and are new build failures:
 
-  1 package failed to build:
+- python37Packages.sentencepiece: log was empty
+- python38Packages.sentencepiece: log was empty
+- python39Packages.sentencepiece: log was empty
+- sentencepiece: log was empty
 
-- tts
-
-  22 packages built:
-
-- python37Packages.clldutils
-- python37Packages.csvw
-- python37Packages.geoip2
-- python37Packages.mocket
-- python37Packages.phonemizer
-- python37Packages.samsungtvws
-- python37Packages.segments
-- python37Packages.sopel
-- python38Packages.clldutils
-- python38Packages.csvw
-- python38Packages.geoip2
-- python38Packages.mocket
-- python38Packages.phonemizer
-- python38Packages.samsungtvws
-- python38Packages.segments
-- python38Packages.sopel
-- python39Packages.clldutils
-- python39Packages.csvw
-- python39Packages.mocket
-- python39Packages.phonemizer
-- python39Packages.samsungtvws
-- python39Packages.segments
-
-The `tts` test is broken on target branch.
+Fails because of gperftools.
+```
+builder for '/nix/store/31v0wys0dz9clxyvjx3lc3jrnwnl3iqh-gperftools-2.8.drv' failed with exit code 1; last 10 log lines:                                                                      checking for fcntl.h... yes                                                                                                                                                                 checking for grp.h... yes                                                                                                                                                                   checking for pwd.h... yes                                                                                                                                                                   checking for sys/resource.h... yes                                                                                                                                                          checking for valgrind.h... no                                                                                                                                                               checking for sys/cdefs.h... yes                                                                                                                                                             checking for features.h... (cached) no                                                                                                                                                      checking how clang reports undeclared, standard C functions... configure: error: in `/private/tmp/nix-build-gperftools-2.8.drv-0/gperftools-2.8':                                           configure: error: cannot detect from compiler exit status or warnings                                                                                                                       See `config.log' for more details 
+```
