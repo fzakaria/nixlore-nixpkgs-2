@@ -1,19 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ike-scan: init at 1.9.4
-Date: Sat, 16 Jan 2021 09:14:39 +0000
-Message-ID: <107314.c761532251@nixpkgs.nixlore.dev>
-In-Reply-To: <107314@nixpkgs.nixlore.dev>
-References: <107314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
+Date: Sat, 16 Jan 2021 10:58:40 +0000
+Message-ID: <107424.c761544032@nixpkgs.nixlore.dev>
+In-Reply-To: <107424@nixpkgs.nixlore.dev>
+References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107314#issuecomment-761532251
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-761544032
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ike-scan
+/marvin opt-in
+/status needs_reviewer
