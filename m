@@ -1,38 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pythonPackages.build: 0.0.3.1 -> 0.1.0
-Date: Sat, 16 Jan 2021 15:04:06 +0000
-Message-ID: <109539.patch.dc1c80ff42bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] pythonPackages.check-manifest: Fix dependencies
+Date: Sat, 16 Jan 2021 15:04:07 +0000
+Message-ID: <109539.patch.2a0d5eebf301@nixpkgs.nixlore.dev>
 In-Reply-To: <109539@nixpkgs.nixlore.dev>
 References: <109539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109539/commits/dc1c80ff42bb6f9e12f27db53b2cf1846c25110d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109539/commits/2a0d5eebf3012e1864c5a0867b6cd1272347cc82
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/build/default.nix | 4 ++--
+ pkgs/development/python-modules/check-manifest/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
-index 97a7f9a201bf..3433dad0e773 100644
---- a/pkgs/development/python-modules/build/default.nix
-+++ b/pkgs/development/python-modules/build/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/check-manifest/default.nix b/pkgs/development/python-modules/check-manifest/default.nix
+index 18ce078269a9..bf847a48ae92 100644
+--- a/pkgs/development/python-modules/check-manifest/default.nix
++++ b/pkgs/development/python-modules/check-manifest/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi, pep517, toml, mock, breezy, git }:
++{ lib, stdenv, buildPythonPackage, fetchPypi, pep517, toml, mock, breezy, git, build }:
  
  buildPythonPackage rec {
-   pname = "build";
--  version = "0.0.3.1";
-+  version = "0.1.0";
+   pname = "check-manifest";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+     substituteInPlace tests.py --replace "test_build_sdist" "no_test_build_sdist"
+   '';
  
-   format = "pyproject";
+-  propagatedBuildInputs = [ pep517 toml ];
++  propagatedBuildInputs = [ build pep517 toml ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "757b5542168326b6f1898a1ce1131bb2cf306ee4c7e54e39c815c5be217ff87d";
-+    sha256 = "sha256-CLK1gJj/YX0RVAVsefinC+7Rj3z6cQvKI6ByGWkQ1bQ=";
-   };
+   checkInputs = [ mock breezy git ];
  
-   nativeBuildInputs = [
