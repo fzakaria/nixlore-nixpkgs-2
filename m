@@ -1,36 +1,48 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python-language-server: do not propagate flake8
-Date: Sat, 16 Jan 2021 09:23:18 +0000
-Message-ID: <109501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python-language-server: do not propagate flake8
+Date: Sat, 16 Jan 2021 09:23:19 +0000
+Message-ID: <109501.patch.24a4bbf2ead1@nixpkgs.nixlore.dev>
+In-Reply-To: <109501@nixpkgs.nixlore.dev>
+References: <109501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109501/commits/24a4bbf2ead197279c312be6298adf50be1669c3
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python-language-server should not propagate flake8 because flake8 in turn propagates pyflakes. This has an effect of forcibly
-enabling this checker despite its absence from `providers`.
-
-###### Motivation for this change
-
-Spurious error reports from python-language-server
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Because flake8 in turn propagates pyflakes. This effectively forcibly
+enables this checker enabled even if user doesn't want it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109501
-base-commit: 0b5fd3b7847445f3683ff60c8b896a7f2adc3b0e
+ .../python-modules/python-language-server/default.nix        | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index b30542dacbd6..e221f5b1efc1 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     sha256 = "07x6jr4z20jxn03bxblwc8vk0ywha492cgwfhj7q97nb5cm7kx0q";
+   };
+ 
+-  propagatedBuildInputs = [ setuptools jedi pluggy future python-jsonrpc-server flake8 ujson ]
++  propagatedBuildInputs = [ setuptools jedi pluggy future python-jsonrpc-server ujson ]
+     ++ lib.optional (withProvider "autopep8") autopep8
+     ++ lib.optional (withProvider "mccabe") mccabe
+     ++ lib.optional (withProvider "pycodestyle") pycodestyle
+@@ -42,12 +42,13 @@ buildPythonPackage rec {
+     ++ lib.optional isPy27 configparser
+     ++ lib.optionals (pythonOlder "3.2") [ backports_functools_lru_cache futures ];
+ 
+-
+   # The tests require all the providers, disable otherwise.
+   doCheck = providers == ["*"];
+ 
+   checkInputs = [
+     pytestCheckHook mock pytestcov coverage flaky
++    # Do not propagate flake8 or it will enable pyflakes implicitly
++    flake8
+     # rope is technically a dependency, but we don't add it by default since we
+     # already have jedi, which is the preferred option
+     rope
