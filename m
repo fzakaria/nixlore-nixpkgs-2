@@ -1,33 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-15_x: 15.5.1 -> 15.6.0
-Date: Sat, 16 Jan 2021 12:08:51 +0000
-Message-ID: <109516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-15_x: 15.5.1 -> 15.6.0
+Date: Sat, 16 Jan 2021 12:08:52 +0000
+Message-ID: <109516.patch.154937e41532@nixpkgs.nixlore.dev>
+In-Reply-To: <109516@nixpkgs.nixlore.dev>
+References: <109516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109516/commits/154937e41532d3f875882b9204a73c97ee8d637c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/nodejs/node/releases/tag/v15.6.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109516
-base-commit: ff9818d6a03a1ccc74adcf1cc3c427ea548e0094
+ pkgs/development/web/nodejs/v15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v15.nix b/pkgs/development/web/nodejs/v15.nix
+index 8687336c138d..5f69cd59f541 100644
+--- a/pkgs/development/web/nodejs/v15.nix
++++ b/pkgs/development/web/nodejs/v15.nix
+@@ -8,6 +8,6 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "15.5.1";
+-    sha256 = "0qbb4dwgsy1a82ihjxl6r8bj7mwjzb21s720y1rahisd5p69l8ic";
++    version = "15.6.0";
++    sha256 = "1liqkh1gz1h37fln8xr5krbs2mqjn38n3sws2ydvk84wrpfq3prr";
+   }
