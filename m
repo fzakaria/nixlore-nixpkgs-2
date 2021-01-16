@@ -1,27 +1,22 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: add lua support
-Date: Sat, 16 Jan 2021 17:06:41 +0000
-Message-ID: <109551.rc558965266@nixpkgs.nixlore.dev>
-In-Reply-To: <109551.patch.210cea33c8f7@nixpkgs.nixlore.dev>
-References: <109551@nixpkgs.nixlore.dev> <109551.patch.210cea33c8f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zulip: 0.7.0 -> 0.7.1
+Date: Sat, 16 Jan 2021 17:13:35 +0000
+Message-ID: <109519.c761599494@nixpkgs.nixlore.dev>
+In-Reply-To: <109519@nixpkgs.nixlore.dev>
+References: <109519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109551#discussion_r558965266
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109519#issuecomment-761599494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -52,14 +60,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "--with-lz4"
-> +    "--with-icu"
->      "--with-ldap"
->      "--with-lucene"
-> -    "--with-icu"
-> +    "--with-lz4"
-> +    "--with-ssl=openssl"
-> +    "--with-zlib"
+Result of `nixpkgs-review pr 109519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I reordered these, because they were quite random and ldap was enabled twice.
+  4 packages built:
+
+- python37Packages.zulip
+- python38Packages.zulip
+- python39Packages.zulip
+- zulip-term
