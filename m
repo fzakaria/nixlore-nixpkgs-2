@@ -1,15 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartmontools: 7.1 -> 7.2 and devicedb updated to latest
-Date: Sat, 16 Jan 2021 20:51:13 +0000
-Message-ID: <109566.c761646522@nixpkgs.nixlore.dev>
-In-Reply-To: <109566@nixpkgs.nixlore.dev>
-References: <109566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metapixel: init at 1.0.2
+Date: Sat, 16 Jan 2021 21:05:36 +0000
+Message-ID: <109567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109566#issuecomment-761646522
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109567
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that testing compilation of all pkgs that depend on this change is infeasible on my local machine due to the amount of packages involved.
+###### Motivation for this change
+I needed this program, and though it is a little old it is working and available in many other distros:
+https://repology.org/project/metapixel/versions
+
+###### Things done
+
+Package installs, but the manual page is not compiled. The Makefile wants to read a docbook from some path in /usr/lib and I don't know enough about how manuals are supposed work to fix that.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109567
+base-commit: 57c198236a6c08f01286cfec6a5400383b561850
