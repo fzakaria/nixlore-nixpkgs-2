@@ -1,21 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] lvm2: 2.03.10 -> 2.03.11
-Date: Sat, 16 Jan 2021 17:05:21 +0000
-Message-ID: <109243.c761597963@nixpkgs.nixlore.dev>
-In-Reply-To: <109243@nixpkgs.nixlore.dev>
-References: <109243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats: 1.2.0 -> 1.2.1
+Date: Sat, 16 Jan 2021 18:09:28 +0000
+Message-ID: <109069.rc558989346@nixpkgs.nixlore.dev>
+In-Reply-To: <109069.rc555516752@nixpkgs.nixlore.dev>
+References: <109069@nixpkgs.nixlore.dev> <109069.rc555516752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109243#issuecomment-761597963
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109069#discussion_r558989346
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good question, I think my line of reasoning was, "if firefox builds, anything would build". but it is a dependency:
+> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+> @@ -1,24 +1,32 @@
+> [...]
+>  
+> -    substituteInPlace ./libexec/bats-core/bats \
+> -        --replace 'type -p greadlink readlink' 'type -p ${coreutils}/bin/readlink'
+> -    substituteInPlace ./libexec/bats-core/bats-format-tap-stream \
+> -        --replace grep ${gnugrep}/bin/grep
+> +  installPhase = ''
+> +    ./install.sh $out
+> +    wrapProgram $out/bin/bats --suffix PATH : "${lib.makeBinPath [ bash coreutils gnugrep ]}"
 
-```
-nix-store --query --requisites $(nix-instantiate -A firefox) | grep lvm2
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/gmdqchkhlil1d8jly9zpxirh16ddw7qz-lvm2-2.03.10.drv
-```
+If I'm interpreting right, this is referring to a restriction on using a shell script as a shebang. bats is already a shell script, so I don't think it would behave any differently than it already does.
