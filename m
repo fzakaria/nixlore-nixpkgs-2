@@ -1,31 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] routino: 3.3.2 -> 3.3.3
-Date: Sat, 16 Jan 2021 13:19:41 +0000
-Message-ID: <109524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] routino: 3.3.2 -> 3.3.3
+Date: Sat, 16 Jan 2021 13:19:42 +0000
+Message-ID: <109524.patch.bb971b16de58@nixpkgs.nixlore.dev>
+In-Reply-To: <109524@nixpkgs.nixlore.dev>
+References: <109524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109524/commits/bb971b16de58628893d98e5840d2146843d76f70
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109524
-base-commit: c2462bb3914a24c37a479665ff1888af73382a70
+ pkgs/tools/misc/routino/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/routino/default.nix b/pkgs/tools/misc/routino/default.nix
+index 8d9487344608..64f4a260ab8f 100644
+--- a/pkgs/tools/misc/routino/default.nix
++++ b/pkgs/tools/misc/routino/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "routino";
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   src = fetchurl {
+     url = "https://routino.org/download/${pname}-${version}.tgz";
+-    sha256 = "1ccx3s99j8syxc1gqkzsaqkmyf44l7h3adildnc5iq2md7bp8wab";
++    sha256 = "1xa7l2bjn832nk6bc7b481nv8hd2gj41jwhg0d2qy10lqdvjpn5b";
+   };
+ 
+   patchFlags = [ "-p0" ];
