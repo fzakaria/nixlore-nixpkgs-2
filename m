@@ -1,19 +1,41 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
-Date: Sat, 16 Jan 2021 14:14:58 +0000
-Message-ID: <109500.c761570450@nixpkgs.nixlore.dev>
-In-Reply-To: <109500@nixpkgs.nixlore.dev>
-References: <109500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipx: 0.15.6.0 -> 0.16.0.0
+Date: Sat, 16 Jan 2021 14:17:54 +0000
+Message-ID: <109529.c761570868@nixpkgs.nixlore.dev>
+In-Reply-To: <109529@nixpkgs.nixlore.dev>
+References: <109529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500#issuecomment-761570450
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109529#issuecomment-761570868
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also from Arch forum (https://bbs.archlinux.org/viewtopic.php?pid=1925998#p1925998)
+Result of `nixpkgs-review pr 109529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Delete your previous own created unit (likely is like the wiki instructed here), package has one on its own now and that's the one that works and doesn't use vncserver directly like before but vncsession-start. Don't forget to systemctl daemon-reload, /etc/systemd/system has priority so systemd should be using that instead of the package supplied one in /usr/lib/systemd/system
-- You need a display manager, xorg-xdm DOESN'T work so lightdm must be used. I didn't use one before at all (headless machine, connecting to VNC via SSH tunnel) so I installed lightdm, otherwise TigerVNC can't start (No Xsession file available, vncsession-start just exits with status 0). Just install it, you don't need to configure it with a greeter or something else. I tried starting lightdm out of curiosity and it failed (status 1/FAILURE) but it doesn't matter for TigerVNC.
-- Add your user and display on /etc/tigervnc/vncserver.users, otherwise the unit doesn't know which display and user to use ("No user configured for display :1")
+  3 packages failed to build:
+
+- python37Packages.pipx
+- python38Packages.pipx
+- python39Packages.pipx
+```text
+builder for '/nix/store/0n0ds2qy6wqbwwllabsv8qxm6w6gyr47-python3.7-pipx-0.16.0.0.drv' failed with exit code 1; last 10 log lines:
+[...]
+  ERROR: Could not find a version that satisfies the requirement importlib-metadata>=3.3.0; python_version < "3.8" (from pipx)
+  ERROR: No matching distribution found for importlib-metadata>=3.3.0; python_version < "3.8"
+```
+and some tests are failing
+```text
+builder for '/nix/store/niypjhc81bynjyq6ydv8w3hj2a8s5vii-python3.8-pipx-0.16.0.0.drv' failed with exit code 1; last 10 log lines:
+  FAILED tests/test_run.py::test_simple_run - Failed: DID NOT RAISE <class 'Sys...
+  FAILED tests/test_run.py::test_package_determination[pycowsay-pycowsay-app_appargs0-False]
+  FAILED tests/test_run.py::test_package_determination[shell-functools-shell-functools==0.3.0-app_appargs1-True]
+  FAILED tests/test_run.py::test_package_determination[black-black==20.8b1-app_appargs2-False]
+  FAILED tests/test_run.py::test_package_determination[pylint-pylint==2.3.1-app_appargs3-False]
+  FAILED tests/test_run.py::test_package_determination[kaggle-kaggle==1.5.9-app_appargs4-False]
+  FAILED tests/test_run.py::test_package_determination[ipython-ipython==7.16.1-app_appargs5-False]
+  FAILED tests/test_run.py::test_package_determination[cloudtoken-cloudtoken==0.1.707-app_appargs6-True]
+  FAILED tests/test_run.py::test_package_determination[awscli-awscli==1.18.168-app_appargs7-True]
+  =========== 9 failed, 85 passed, 105 deselected in 195.66s (0:03:15) ===========
+```
