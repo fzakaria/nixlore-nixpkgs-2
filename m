@@ -1,15 +1,21 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
-Date: Sat, 16 Jan 2021 14:31:28 +0000
-Message-ID: <109500.c761572819@nixpkgs.nixlore.dev>
-In-Reply-To: <109500@nixpkgs.nixlore.dev>
-References: <109500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: Upgrade ocamlformat and ppxlib
+Date: Sat, 16 Jan 2021 14:39:13 +0000
+Message-ID: <109288.rc558908773@nixpkgs.nixlore.dev>
+In-Reply-To: <109288.patch.ba913ccd89ad@nixpkgs.nixlore.dev>
+References: <109288@nixpkgs.nixlore.dev> <109288.patch.ba913ccd89ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500#issuecomment-761572819
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109288#discussion_r558908773
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone have a service already created for this?
+> diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+> @@ -1,21 +1,30 @@
+>  { lib, fetchFromGitHub, buildDunePackage, ocaml
+> -, version ? if lib.versionAtLeast ocaml.version "4.07" then "0.15.0" else "0.13.0"
+> +, version ? if lib.versionAtLeast ocaml.version "4.07" then "0.18.0" else "0.13.0"
+
+leave the default version at `0.15.0`, `>= 0.16.0` breaks a lot of packages currently.
