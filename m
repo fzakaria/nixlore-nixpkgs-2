@@ -1,15 +1,23 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/manual: In the preface, add link to #chap-contributing
-Date: Sat, 16 Jan 2021 21:33:59 +0000
-Message-ID: <108481.c761676668@nixpkgs.nixlore.dev>
-In-Reply-To: <108481@nixpkgs.nixlore.dev>
-References: <108481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiohomekit: init at 0.2.60
+Date: Sat, 16 Jan 2021 21:38:39 +0000
+Message-ID: <108505.c761680152@nixpkgs.nixlore.dev>
+In-Reply-To: <108505@nixpkgs.nixlore.dev>
+References: <108505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108481#issuecomment-761676668
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108505#issuecomment-761680152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada sorry about the repeated review request, it was by accident.
+Result of `nixpkgs-review pr 108505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python37Packages.aiohomekit
+
+  1 package built:
+
+- python38Packages.aiohomekit
