@@ -1,12 +1,12 @@
 From: "Jonathan Strickland" <djanatyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] linuxPackages.gvusb2: fix repo name
-Date: Sat, 16 Jan 2021 19:08:37 +0000
-Message-ID: <109560.patch.657b7b899f5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] linuxPackages.gvusb2: fix syntax
+Date: Sat, 16 Jan 2021 19:08:38 +0000
+Message-ID: <109560.patch.36685f0c18f3@nixpkgs.nixlore.dev>
 In-Reply-To: <109560@nixpkgs.nixlore.dev>
 References: <109560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109560/commits/657b7b899f5bcd8bd5fa3416219826706337cbd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109560/commits/36685f0c18f3466518cc892332c2487ef623a952
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/gvusb2/default.nix b/pkgs/os-specific/linux/gvusb2/default.nix
-index 14186fe92388..af17c1ac2ce7 100644
+index af17c1ac2ce7..f1b6260952d7 100644
 --- a/pkgs/os-specific/linux/gvusb2/default.nix
 +++ b/pkgs/os-specific/linux/gvusb2/default.nix
-@@ -8,7 +8,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "Isaac-Lozano";
--    repo = pname;
-+    repo = "GV-USB2-Driver";
-     rev = "811fb0f6ee4ef62e0e346a293bb5e3b61ad10b7d";
-     sha256 = "0sxspwizcpd6a63awnd6czxylp48rw3h22mf8hf0gh514gklyy5a";
+@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A linux driver for the IO-DATA GV-USB2 SD capture device";
+     homepage = "https://github.com/Isaac-Lozano/GV-USB2-Driver";
+-    license = with licenses [ bsd3 gpl2Only ];
++    license = with licenses; [ bsd3 gpl2Only ];
+     maintainers = with maintainers; [ djanatyn ];
+     platforms = platforms.linux;
    };
