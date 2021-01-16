@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] checkov: init at 1.0.674
-Date: Sat, 16 Jan 2021 12:31:24 +0000
-Message-ID: <107028.merged.1610800284@nixpkgs.nixlore.dev>
-In-Reply-To: <107028@nixpkgs.nixlore.dev>
-References: <107028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aioesphomeapi: 2.6.3 -> 2.6.4
+Date: Sat, 16 Jan 2021 13:06:34 +0000
+Message-ID: <106911.c761560534@nixpkgs.nixlore.dev>
+In-Reply-To: <106911@nixpkgs.nixlore.dev>
+References: <106911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107028
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106911#issuecomment-761560534
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afd7b550da9f0a000ac46a8821971f5cfd18e86a.
+closing in favour of https://github.com/NixOS/nixpkgs/pull/109523
