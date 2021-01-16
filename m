@@ -1,33 +1,43 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babelfish: 0.1.3 -> 1.0.0
-Date: Sat, 16 Jan 2021 15:36:15 +0000
-Message-ID: <109541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babelfish: 0.1.3 -> 1.0.0
+Date: Sat, 16 Jan 2021 15:36:16 +0000
+Message-ID: <109541.patch.86b83264cbca@nixpkgs.nixlore.dev>
+In-Reply-To: <109541@nixpkgs.nixlore.dev>
+References: <109541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109541/commits/86b83264cbca0a0fa0bd767d24619f9e263d114f
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Notably, adds support for stdout redirections and fixes a failing test.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109541
-base-commit: 05ff5799b289efcda6ff199c64e503eedd315cdb
+ pkgs/shells/fish/babelfish.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/fish/babelfish.nix b/pkgs/shells/fish/babelfish.nix
+index bfe01740f140..5974eef8d713 100644
+--- a/pkgs/shells/fish/babelfish.nix
++++ b/pkgs/shells/fish/babelfish.nix
+@@ -1,16 +1,16 @@
+ { lib, stdenv, buildGoModule, fetchFromGitHub }:
+ buildGoModule rec {
+   pname = "babelfish";
+-  version = "0.1.3";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bouk";
+     repo = "babelfish";
+     rev = "v${version}";
+-    sha256 = "08i4y4fw60ynamr1jz8nkfkidxj06vcyhi1v4wxpl2macn6n4skk";
++    sha256 = "A5FUnER25FDkL/K7RCqudZI6Xd5wg9B8aLbYUw6+7BA=";
+   };
+ 
+-  vendorSha256 = "0xjy50wciw329kq1nkd7hhaipcp4fy28hhk6cdq21qwid6g21gag";
++  vendorSha256 = "T70gnmmR4yBwY2ZCiIR35LIbFYSnTRvwTGLwyDgoXnY=";
+ 
+   meta = with lib; {
+     description = "Translate bash scripts to fish";
