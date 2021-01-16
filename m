@@ -1,31 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtail: 3.0.0-rc38 -> 3.0.0-rc41
-Date: Sat, 16 Jan 2021 03:47:50 +0000
-Message-ID: <109492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtail: 3.0.0-rc38 -> 3.0.0-rc41
+Date: Sat, 16 Jan 2021 03:47:51 +0000
+Message-ID: <109492.patch.eb5ef673a5c2@nixpkgs.nixlore.dev>
+In-Reply-To: <109492@nixpkgs.nixlore.dev>
+References: <109492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109492/commits/eb5ef673a5c2b2347051dfad52119c77c5b917a8
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109492
-base-commit: c7ebdc8123d4765d3543a9345cb448ada81eac6d
+ pkgs/servers/monitoring/mtail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/mtail/default.nix b/pkgs/servers/monitoring/mtail/default.nix
+index 4c5da36f00e2..dde027838f91 100644
+--- a/pkgs/servers/monitoring/mtail/default.nix
++++ b/pkgs/servers/monitoring/mtail/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "mtail";
+-  version = "3.0.0-rc38";
++  version = "3.0.0-rc41";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "mtail";
+     rev = "v${version}";
+-    sha256 = "0a9xwv8c4ivpyh1hm3nzssnqpr4c6br0qb27mz3sy6fp2p46c0ms";
++    sha256 = "0651p4ypy1m5m15rfmlbjywq2968hjh6lc2cbgq7grkdsad6lrgx";
+   };
+ 
+-  vendorSha256 = "03hicp3h4jrq7ihirpcmgkk5siiny3w2wnwhibaf36j9xllmf57f";
++  vendorSha256 = "0zymch6xfnyzjzizrjljmscqf8m99580zxjwc2rb9hn0324shcwq";
+ 
+   doCheck = false;
+ 
