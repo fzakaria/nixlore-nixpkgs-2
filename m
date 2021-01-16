@@ -1,21 +1,15 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: Upgrade ocamlformat and ppxlib
-Date: Sat, 16 Jan 2021 16:19:43 +0000
-Message-ID: <109288.rc558948204@nixpkgs.nixlore.dev>
-In-Reply-To: <109288.rc558908773@nixpkgs.nixlore.dev>
-References: <109288@nixpkgs.nixlore.dev> <109288.rc558908773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.uamqp: Fix build on darwin
+Date: Sat, 16 Jan 2021 16:20:26 +0000
+Message-ID: <109538.merged.1610814026@nixpkgs.nixlore.dev>
+In-Reply-To: <109538@nixpkgs.nixlore.dev>
+References: <109538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109288#discussion_r558948204
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109538
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
-> @@ -1,21 +1,30 @@
->  { lib, fetchFromGitHub, buildDunePackage, ocaml
-> -, version ? if lib.versionAtLeast ocaml.version "4.07" then "0.15.0" else "0.13.0"
-> +, version ? if lib.versionAtLeast ocaml.version "4.07" then "0.18.0" else "0.13.0"
-
-Fixed, thanks
+Merged into master as 7f5f4ac31fe2d30edcbc3d0968410a81e836d374.
