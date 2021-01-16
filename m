@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli-2.6.0: out-of-date (2.17.0 is now available)
-Date: Sat, 16 Jan 2021 17:33:45 +0000
-Message-ID: <107905.c761602563@nixpkgs.nixlore.dev>
-In-Reply-To: <107905@nixpkgs.nixlore.dev>
-References: <107905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
+Date: Sat, 16 Jan 2021 18:34:05 +0000
+Message-ID: <107845.c761612558@nixpkgs.nixlore.dev>
+In-Reply-To: <107845@nixpkgs.nixlore.dev>
+References: <107845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107905#issuecomment-761602563
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#issuecomment-761612558
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-even bumped it to 2.17.1
+seems like avogadro is no longer being maintained and has openbabel2 as a dependency. I revived the old openbabel nix expression and called it openbabel2 to feed into avogadro. Let me know what you think
