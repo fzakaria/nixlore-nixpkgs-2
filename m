@@ -1,17 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
-Date: Sat, 16 Jan 2021 00:39:05 +0000
-Message-ID: <109461.c761274887@nixpkgs.nixlore.dev>
-In-Reply-To: <109461@nixpkgs.nixlore.dev>
-References: <109461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliza: 1.98.32 -> 1.98.43
+Date: Sat, 16 Jan 2021 00:40:56 +0000
+Message-ID: <109476.c761275379@nixpkgs.nixlore.dev>
+In-Reply-To: <109476@nixpkgs.nixlore.dev>
+References: <109476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#issuecomment-761274887
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109476#issuecomment-761275379
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doing adequate code reviews is difficult because there are often many hidden intrapersonal assumptions behind a simple PR in a tab on Github, like here.
+> Can we put the download url onto web.archive.org?
 
-In general I find this be untrue, most package ecosystems follow pretty set standard around their toolchains. Python, go, rust, autotools, meson, and cmake builds are usually similar to other builds using the same toolchain. So, you can still have people review and improve your PR in some aspects, without having to know the entirety of a package's context.
+That might make sense, given that they seem to regularly drop old links. I've also found [this repository](https://github.com/AlizaMedicalImaging/AlizaMS), but the version numbers don't line up. Hard to tell the exact state of this software. Screenshot section visible there looks like the application I used today, and the GPLv3 license would be nicer to utilize, I think.
+
+I'm also by no means a regular user, I just found some DICOM files today and wanted to have a look at them. Found aliza as a viewing software, and as the download failed, I fixed it and created this PR, as it was a rather simple PR.
+
+Also pinging @Mounium as maintainer.
