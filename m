@@ -1,35 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.9.4 -> 0.10.0
-Date: Sat, 16 Jan 2021 17:49:17 +0000
-Message-ID: <109532.rc558981342@nixpkgs.nixlore.dev>
-In-Reply-To: <109532.patch.cca0b0117b19@nixpkgs.nixlore.dev>
-References: <109532@nixpkgs.nixlore.dev> <109532.patch.cca0b0117b19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lepton-eda: init at 1.9.13-20201211
+Date: Sat, 16 Jan 2021 17:49:21 +0000
+Message-ID: <109552.rc558981366@nixpkgs.nixlore.dev>
+In-Reply-To: <109552.patch.b10ca781d771@nixpkgs.nixlore.dev>
+References: <109552@nixpkgs.nixlore.dev> <109552.patch.b10ca781d771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109532#discussion_r558981342
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109552#discussion_r558981366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-> @@ -105,6 +107,11 @@ in rustPlatform.buildRustPackage rec {
->      pipInstallPhase
->    '';
->  
-> +  disabledTests = [
+> diff --git a/pkgs/development/libraries/gtkextra/default.nix b/pkgs/development/libraries/gtkextra/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  microVersion = "4";
+> +  version = "${minorVersion}.${microVersion}";
+> +in
+> +stdenv.mkDerivation rec {
+> +
+> +  pname = "gtkextra";
+> +
+> +  inherit version;
 
 ```suggestion
-  preCheck = ''
-    HOME=$TMPDIR
-  '';
-  disabledTests = [
-```
-
-```
-/nix/store/yi9a1fafijn0nf5m8qkmnl955vi2mncm-python3-3.8.6/lib/python3.8/os.py:213: in makedirs
-    makedirs(head, exist_ok=exist_ok)
-/nix/store/yi9a1fafijn0nf5m8qkmnl955vi2mncm-python3-3.8.6/lib/python3.8/os.py:223: in makedirs
-    mkdir(name, mode)
-E   PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
+let
+  minorVersion = "3.3";
+  microVersion = "4";
+  version = "${minorVersion}.${microVersion}";
+in
+stdenv.mkDerivation rec {
+  pname = "gtkextra";
+  inherit version;
 ```
