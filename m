@@ -1,29 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.msjsdiag.debugger-for-chrome: Init at 4.12.11
-Date: Sat, 16 Jan 2021 16:01:57 +0000
-Message-ID: <109531.rc558941185@nixpkgs.nixlore.dev>
-In-Reply-To: <109531.patch.013aacc53855@nixpkgs.nixlore.dev>
-References: <109531@nixpkgs.nixlore.dev> <109531.patch.013aacc53855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio-headless-experimental, factorio-experimental: 1.1.10 -> 1.1.12
+Date: Sat, 16 Jan 2021 16:03:03 +0000
+Message-ID: <109544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109531#discussion_r558941185
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109544
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -389,6 +389,18 @@ let
-> [...]
-> +        mktplcRef = {
-> +          name = "debugger-for-chrome";
-> +          publisher = "msjsdiag";
-> +          version = "4.12.11";
-> +          sha256 = "sha256-9i3TgCFThnFF5ccwzS4ATj5c2Xoe/4tDFGv75jJxeQ4=";
-> +        };
-> +        meta = {
-> +          license = stdenv.lib.licenses.mit;
+###### Motivation for this change
 
-```suggestion
-          license = lib.licenses.mit;
-```
+https://forums.factorio.com/94477
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109544
+base-commit: 703b378e34d1b6e9b8c2a028377fa064d9577106
