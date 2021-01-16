@@ -1,27 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.*: add meta
-Date: Sat, 16 Jan 2021 18:03:22 +0000
-Message-ID: <109553.rc558986931@nixpkgs.nixlore.dev>
-In-Reply-To: <109553.rc558984357@nixpkgs.nixlore.dev>
-References: <109553@nixpkgs.nixlore.dev> <109553.rc558984357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocurl: enable curl.lwt
+Date: Sat, 16 Jan 2021 18:06:56 +0000
+Message-ID: <109526.merged.1610820416@nixpkgs.nixlore.dev>
+In-Reply-To: <109526@nixpkgs.nixlore.dev>
+References: <109526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109553#discussion_r558986931
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109526
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -111,17 +153,51 @@ let
-> [...]
-> +          };
->          });
->  
->        create-elm-app = patchNpmElm (patchBinwrap [elmi-to-json]
-> -        nodePkgs.create-elm-app);
-> +        nodePkgs.create-elm-app) // {
-> +          meta = with stdenv.lib; {
-> +            description = "Create Elm apps with no build configuration.";
-
-thanks I missed this one. One thing I did to the original taglines taken from upstream was to remove `.` if it was single sentence :+1:
+Merged into master as 95433ce96889f0efe60b30e075347958c6c0f9bd.
