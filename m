@@ -1,33 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocurl: enable curl.lwt
-Date: Sat, 16 Jan 2021 13:29:04 +0000
-Message-ID: <109526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocurl: enable curl.lwt
+Date: Sat, 16 Jan 2021 13:29:05 +0000
+Message-ID: <109526.patch.409fcfdeaed5@nixpkgs.nixlore.dev>
+In-Reply-To: <109526@nixpkgs.nixlore.dev>
+References: <109526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109526/commits/409fcfdeaed5ad9c0eaaa8384150649dd588b1bd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-tests of `git-unix` >= 3.0.0 depend on `curl.lwt` which is exposed only if `ocurl` is compiled with lwt.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109526
-base-commit: 282a05c893ee315410d1c235c44ba711482c32cb
+ pkgs/development/ocaml-modules/ocurl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index d5ef39484082..e5d5a21cc8e9 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, pkgconfig, ocaml, findlib, fetchurl, curl, ncurses }:
++{ stdenv, lib, pkgconfig, ocaml, findlib, fetchurl, curl, ncurses, lwt }:
+ 
+ if lib.versionOlder ocaml.version "4.02"
+ then throw "ocurl is not available for OCaml ${ocaml.version}"
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ pkgconfig ocaml findlib ncurses ];
+-  propagatedBuildInputs = [ curl ];
++  propagatedBuildInputs = [ curl lwt ];
+   createFindlibDestdir = true;
+   meta = {
+     description = "OCaml bindings to libcurl";
