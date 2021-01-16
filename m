@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fnvhash: init at 0.1.0
-Date: Sat, 16 Jan 2021 14:40:03 +0000
-Message-ID: <109535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fnvhash: init at 0.1.0
+Date: Sat, 16 Jan 2021 14:40:04 +0000
+Message-ID: <109535.patch.77d9a076b532@nixpkgs.nixlore.dev>
+In-Reply-To: <109535@nixpkgs.nixlore.dev>
+References: <109535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109535/commits/77d9a076b5322d65c2bf5db540b364839b69b2f5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python FNV hash implementation.
-
-https://github.com/znerol/py-fnvhash
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109535
-base-commit: 73f1ed5f4bf40d84fb6226f20dc7a84b7e8d7491
+ .../python-modules/fnvhash/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fnvhash/default.nix
+
+diff --git a/pkgs/development/python-modules/fnvhash/default.nix b/pkgs/development/python-modules/fnvhash/default.nix
+new file mode 100644
+index 000000000000..d506b51a92cf
+--- /dev/null
++++ b/pkgs/development/python-modules/fnvhash/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "fnvhash";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "znerol";
++    repo = "py-fnvhash";
++    rev = "v${version}";
++    sha256 = "00h8i70qd3dpsyf2dp7fkcb9m2prd6m3l33qv3wf6idpnqgjz6fq";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "fnvhash" ];
++
++  meta = with lib; {
++    description = "Python FNV hash implementation";
++    homepage = "https://github.com/znerol/py-fnvhash";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 158e70eaf2aa..766ebbec9d26 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2334,6 +2334,8 @@ in {
+ 
+   fn = callPackage ../development/python-modules/fn { };
+ 
++  fnvhash = callPackage ../development/python-modules/fnvhash { };
++
+   folium = callPackage ../development/python-modules/folium { };
+ 
+   fontforge = disabledIf (!isPy3k) (toPythonModule (pkgs.fontforge.override {
