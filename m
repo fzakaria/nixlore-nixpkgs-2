@@ -1,31 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zulip: 0.7.0 -> 0.7.1
-Date: Sat, 16 Jan 2021 12:31:30 +0000
-Message-ID: <109519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zulip: 0.7.0 -> 0.7.1
+Date: Sat, 16 Jan 2021 12:31:31 +0000
+Message-ID: <109519.patch.de4cd758e801@nixpkgs.nixlore.dev>
+In-Reply-To: <109519@nixpkgs.nixlore.dev>
+References: <109519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109519/commits/de4cd758e8018237b7ceb80127d2bedf9963efc2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109519
-base-commit: afd7b550da9f0a000ac46a8821971f5cfd18e86a
+ pkgs/development/python-modules/zulip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
+index 229a4f17bd34..2c7b7582b80e 100644
+--- a/pkgs/development/python-modules/zulip/default.nix
++++ b/pkgs/development/python-modules/zulip/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zulip";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   disabled = !isPy3k;
+ 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "zulip";
+     repo = "python-zulip-api";
+     rev = version;
+-    sha256 = "0waldgpzq3ms1r1z14lxdj56lf082fnmi83l3fn8i8gqr8nvnch1";
++    sha256 = "0da1ki1v252avy27j6d7snnc0gyq0xa9fypm3qdmxhw2w79d6q36";
+   };
+   sourceRoot = "source/zulip";
+ 
