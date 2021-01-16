@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radicale: 3.0.5 -> 3.0.6
-Date: Sat, 16 Jan 2021 13:10:06 +0000
-Message-ID: <109504.c761561046@nixpkgs.nixlore.dev>
-In-Reply-To: <109504@nixpkgs.nixlore.dev>
-References: <109504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: stdenv.lib -> lib
+Date: Sat, 16 Jan 2021 13:10:55 +0000
+Message-ID: <109455.c761561179@nixpkgs.nixlore.dev>
+In-Reply-To: <109455@nixpkgs.nixlore.dev>
+References: <109455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109504#issuecomment-761561046
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109455#issuecomment-761561179
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- etesync-dav
-- radicale (radicale3)
+Reverted back to badf512.
