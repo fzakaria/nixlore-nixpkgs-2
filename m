@@ -1,12 +1,12 @@
 From: "Jonathan Strickland" <djanatyn@zubkoland.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] linuxPackages.gvusb2: fix licenses
-Date: Sat, 16 Jan 2021 19:08:34 +0000
-Message-ID: <109560.patch.9cea2e994cae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] linuxPackages.gvusb2: fix installPhase
+Date: Sat, 16 Jan 2021 19:08:35 +0000
+Message-ID: <109560.patch.59391f0d2067@nixpkgs.nixlore.dev>
 In-Reply-To: <109560@nixpkgs.nixlore.dev>
 References: <109560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109560/commits/9cea2e994cae44588c72ce9f8b0685f12ee3048b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109560/commits/59391f0d20675711ec31346a1c6c8b567d5d91e1
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/os-specific/linux/gvusb2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/gvusb2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/gvusb2/default.nix b/pkgs/os-specific/linux/gvusb2/default.nix
-index b795341fdeb6..378b340cfde4 100644
+index 378b340cfde4..631d1d81c3d9 100644
 --- a/pkgs/os-specific/linux/gvusb2/default.nix
 +++ b/pkgs/os-specific/linux/gvusb2/default.nix
-@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
+@@ -25,8 +25,8 @@ in stdenv.mkDerivation rec {
+   ] ++ (optional (versionOlder kernel.version "5.7") ./vfl_type_grabber.patch);
+ 
+   installPhase = ''
+-    install -D {,$out/${kerneldir}/extra/}gvusb2-sound.ko
+-    install -D {,$out/${kerneldir}/extra/}gvusb2-video.ko
++    install -D gvusb2-sound.ko $out/${kerneldir}/extra/gvusb2-sound.ko
++    install -D gvusb2-video.ko $out/${kerneldir}/extra/gvusb2-video.ko
+   '';
+ 
    meta = with lib; {
-     description = "A linux driver for the IO-DATA GV-USB2 SD capture device";
-     homepage = "https://github.com/Isaac-Lozano/GV-USB2-Driver";
--    license = licenses.gpl2;
-+    license = with licenses [ bsd3 gpl2Only ];
-     maintainers = with maintainers; [ djanatyn ];
-     platforms = platforms.linux;
-   };
