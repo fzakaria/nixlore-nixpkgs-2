@@ -1,15 +1,41 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beefi: Init at 0.1.1
-Date: Sat, 16 Jan 2021 00:01:42 +0000
-Message-ID: <109329.c761265599@nixpkgs.nixlore.dev>
-In-Reply-To: <109329@nixpkgs.nixlore.dev>
-References: <109329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yosys: add support for loading plugins, revert symbiflow changes
+Date: Sat, 16 Jan 2021 00:10:28 +0000
+Message-ID: <109461.c761268152@nixpkgs.nixlore.dev>
+In-Reply-To: <109461@nixpkgs.nixlore.dev>
+References: <109461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109329#issuecomment-761265599
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109461#issuecomment-761268152
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> Maybe this is not a straightforward PR. If you mind taking a look at any straight forward update I probably merged a hundred or even more PRs without nitting to much in my opinion except maybe pkgconfig to pkg-config. I think most members of the community appreciate my efforts especially with testing on darwin and providing patches to fix simpler build failures.
+
+If you feel belittled I truly apologize, and that's my fault for being frustrated and grumpy this morning. But truly and honestly, I don't see what isn't straightforward about all of this! Again, I believe I have explained the motivation behind these changes fully. These packages were, I believe, added in error, and are better located elsewhere. On top of that, I made a minor change to the way yosys loads plugins to match the way it behaves for non-Nix users, today (which is coincidentally a feature the original PR fixed, in a different way, that I did not think was correct.) I included an example of this new feature. There's really nothing confusing about any of it, if you ask me. In fact, the reason I didn't just commit this series to `master` isn't because it's complicated or anything; it's because I just wanted to test evaluation and also give a pointer to 2660037f8cdf6bb69bacbf3d9d2f9f72d056c8d6 to Mihai, for reference.
+
+(And if it's any consolation, I respect anyone who tests and helps fix things on Darwin, and it means you clearly do have more patience than I do.)
+
+> So how do you want to improve the overhaul quality of packages if in your opinion I am not allowed to give formatting feedbacks that slightly improve readability and are nice to have. Should I just apply the changes and directly push them to master? Or write an opinionated formatter that I enforce on everyone? I don't think that those thoughts would be any better.
+
+Well, I think the first thing is that you have to realize that general quality of Nixpkgs is not held down by things like syntactical formatting of Nix code. That's all pretty minor. It can be ignored, and in many cases, it largely only serves to demoralize would-be contributors. It just feels nitpicky. I don't think it's a good way to conduct ourselves here, and I think doing it leads to a kind of weird alienation that we're seeing right now: I've literally been contributing to this project for almost 10 years. I was hoping to have this whole issue done with many hours ago, but now I'm being asked to change whitespace? For what? None of this is substantial to any user of the package, it's just "busy work" we're creating for ourselves, it feels like. But I know you're just being honest and speaking truly that you think this is an improvement, and yes, we all have to be good citizens (hell, whenever I take over packages that get abandoned, I often reformat them to my liking, after the fact. I get it.)
+
+Which leads to my next point that I'll try to explain, and which is probably the core of the whole thing going on here: I am almost never, unless explicitly noting otherwise, opening PRs to actually get them "reviewed" by anyone. Almost never! If anyone does review it, it's often only for small changes that I apply as a courtesy. I am only using the review process to trigger borg, get a clear on my eval/build status, merge, and move on. This sounds insane at first glance, especially to you, who clearly spends a lot of time reviewing PRs, but I assure you, it isn't malicious. So, why would I do this? Because:
+
+  - I am almost always PRing packages that I already maintain. Realistically, I am the most qualified person to even review the change in the first place. There is often very little feedback that can be given, beyond minor things. Most of these are small and do not actively improve the quality of the package for users, or are purely aesthetic in nature.
+  - As evidence of this, the vast majority of changes you've recommended here are mostly pretty small an inconsequential. I note only the change to use `lib` instead of `stdenv.lib` as part of a recent tree-wide change. This isn't unusual. Most of the changes people request on PRs like this &mdash; me modifying my own packages &mdash; are pretty small. It's not an accusation or fault; it's just the reality that I've fixed most of the kinks, and I'm the only party significantly invested in them. So there's not much input for other people to give! And it's not like anyone is going to keel over if `flex` is in `buildInputs` instead of `nativeBuildInputs`.
+  - Finally: I want to cycle and test evaluation with borg, and especially test with Darwin if applicable. (While I don't go out of my way to *support* Darwin, I try to ensure it does not break, if it worked before, and borg is the easiest way to do that right now.)
+
+So this whole thing comes down to that. I don't actually *want* review input, generally, because most of the time, I'm the only maintainer anyway. Maybe I should make this more clear somehow; clearly it's a communication failure on my part. I don't say this to antagonize anyone, and it doesn't mean I want *no* input ever, but I want actionable input that isn't just superfluous. As I hope you noticed, I did incorporate several of your changes that you requested including the `lib` changes and all the `buildInput/postPatch` fixes (and credited you; I hate using @'s in commits!) These are all just small correctness/accepted changes, and they're all fine.
+
+Now, circling back to your question: Should you just merge this? Should you use an autoformatter? Neither. My honest answer, were I in your shoes, would just be "Leave it alone, maybe give a small approval, move on." Seriously! I actually try not to merge things on behalf of other committers; I trust they'll merge it when they're ready, and I think just giving a small approval is courteous. I don't often understand the packages if I give a courtesy review, or only at a high level, because I'm often not a user. So I can't often give substantial feedback, and don't. I might give small suggestions like you did about buildInputs, but, giving lots of "extraneous" reviews consisting of formatting, syntax issues just feels nit-picky. I also don't think autoformatters are the decisions of individuals: Nix contributors must collectively decide whether to apply rules like this to the whole tree. If such a tool were accepted, even were I not to vote on it, I'd acknowledge it. It might be a good idea to try that in the future; if a robot told me "Format this whitespace" I might not take it as I did earlier, even if they were both rules.
+
+Doing adequate code reviews is difficult because there are often many hidden intrapersonal assumptions behind a simple PR in a tab on Github, like here. I clearly should have set the expectations better, I guess. But I think a lesson you might want to take from this is not to make people sweat the tiny stuff. It not only is alienating (even, and maybe especially, to experienced contributors like myself) but I learned a long time ago that it largely serves little purpose: while it might appear to instill rigor, it only instills rigidity. And it's such a waste of time! I think having minor imperfections like this isn't anything to sweat over. We can always fix it later, and even if we don't, there's nothing to cry over.
+
+So how *would* I suggest you improve the quality on your own? I dunno, honestly. I don't think any one person can easily do that, and even if you could, I don't think formatting changes and stuff like that would be the way. I think the quality of Nix is constantly improving, but only due to painstaking work from many, many people (including you.) But you're obviously doing a much better job than I am, so maybe you should just ignore me entirely.
+
+> I've contributed a not to ignore part to nixpkgs in form of commits and getting down to 2.2 open PRs slowly but steadily. I would appreciate it if you would be a bit more friendly. We all want a pleasant community for everyone and I try to calm this down but right now you are just being a bit of a jerk instead of finding an agreement that works for you and for me.
+
+I do appreciate that, and thank you. Nixpkgs is only useful to me because everybody else does "all the other stuff". Frankly I've had a rough winter and have not been in a particularly good mood recently, so I squarely admit to being a jerk and apologize for it (though I understand if you wouldn't accept.) Having said all that, I believe I've adequately addressed all your review criteria as well, aside from the ones I simply disagree with relating to formatting and whitespace. I'll refrain from being an ass in the future, though I think most if your requests here are dealt with, unless there's anything else.
