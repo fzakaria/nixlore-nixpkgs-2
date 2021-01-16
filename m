@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytestCheckHook: Add disabledTestFiles option
-Date: Sat, 16 Jan 2021 17:09:19 +0000
-Message-ID: <108529.c761598704@nixpkgs.nixlore.dev>
-In-Reply-To: <108529@nixpkgs.nixlore.dev>
-References: <108529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-git-helper: 1.1.0 -> 1.1.1
+Date: Sat, 16 Jan 2021 19:27:01 +0000
+Message-ID: <108513.merged.1610825221@nixpkgs.nixlore.dev>
+In-Reply-To: <108513@nixpkgs.nixlore.dev>
+References: <108513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108529#issuecomment-761598704
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108513
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was able to build azure-cli locally, pandas got to scipy and i didn't want to finish the build + test
+Merged into master as f0e757d98a32dc5ad6a2915d7274af157fe8d59a.
