@@ -1,33 +1,35 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.lima: init at 0.5
-Date: Sat, 16 Jan 2021 10:06:41 +0000
-Message-ID: <109506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zhaofengli
+Date: Sat, 16 Jan 2021 10:06:42 +0000
+Message-ID: <109506.patch.1b1b8bc74eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <109506@nixpkgs.nixlore.dev>
+References: <109506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109506/commits/1b1b8bc74eb912a2648c44c77b79b71450b54115
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Lima is a Python library that converts Python objects to native data structures.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109506
-base-commit: a9bb54359eeedf2594fdf191de5b673fd1dd102d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f02e8650ff6..65ba010a62c5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10096,6 +10096,12 @@
+     githubId = 1141948;
+     name = "Zack Grannan";
+   };
++  zhaofengli = {
++    email = "hello@zhaofeng.li";
++    github = "zhaofengli";
++    githubId = 2189609;
++    name = "Zhaofeng Li";
++  };
+   zimbatm = {
+     email = "zimbatm@zimbatm.com";
+     github = "zimbatm";
