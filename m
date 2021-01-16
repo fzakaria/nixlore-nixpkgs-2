@@ -1,82 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pubnub: init at 4.8.0
-Date: Sat, 16 Jan 2021 18:03:35 +0000
-Message-ID: <109556.patch.7c1f97917f30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pubnubsub-handler: init at 1.0.9
+Date: Sat, 16 Jan 2021 18:03:36 +0000
+Message-ID: <109556.patch.7a6701fbfd88@nixpkgs.nixlore.dev>
 In-Reply-To: <109556@nixpkgs.nixlore.dev>
 References: <109556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109556/commits/7c1f97917f309a348e3383a49d9b4dc800db245b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109556/commits/7a6701fbfd8890c5163f6390ad9311b0dc969def
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pubnub/default.nix         | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/pubnub/default.nix
+ .../pubnubsub-handler/default.nix             | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pubnubsub-handler/default.nix
 
-diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
+diff --git a/pkgs/development/python-modules/pubnubsub-handler/default.nix b/pkgs/development/python-modules/pubnubsub-handler/default.nix
 new file mode 100644
-index 000000000000..e4bab25fd9c1
+index 000000000000..32ad2a8e1b8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/pubnubsub-handler/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
-+, aiohttp
 +, buildPythonPackage
-+, cbor2
-+, fetchFromGitHub
++, fetchPypi
++, pubnub
 +, pycryptodomex
-+, pytestCheckHook
-+, pyyaml
-+, pytest-vcr
-+, pytest-asyncio
 +, requests
-+, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pubnub";
-+  version = "4.8.0";
++  pname = "pubnubsub-handler";
++  version = "1.0.9";
 +
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = "python";
-+    rev = "v${version}";
-+    sha256 = "16wjal95042kh5fxhvji0rwmw892pacqcnyms520mw15wcwilqir";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256:1c44x19zi709sazgl060nkqa7vbaf3iyhwcnwdykhsbipvp6bscy";
 +  };
 +
 +  propagatedBuildInputs = [
-+    cbor2
++    pubnub
 +    pycryptodomex
 +    requests
-+    six
 +  ];
 +
-+  checkInputs = [
-+    aiohttp
-+    pycryptodomex
-+    pytest-asyncio
-+    pytestCheckHook
-+    pytest-vcr
-+
-+  ];
-+
-+  # Some tests don't pass with recent releases of tornado/twisted
-+  pytestFlagsArray = [
-+    "--ignore tests/integrational"
-+    "--ignore tests/manual/asyncio"
-+    "--ignore tests/manual/tornado/test_reconnections.py"
-+  ];
-+
-+  pythonImportsCheck = [ "pubnub" ];
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pubnubsubhandler" ];
 +
 +  meta = with lib; {
-+    description = "Python-based APIs for PubNub";
-+    homepage = "https://github.com/pubnub/python";
++    description = "PubNub subscription between PubNub and Home Assistant";
++    homepage = "https://github.com/w1ll1am23/pubnubsub-handler";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb786ff781ef..1c170a3aee33 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5023,6 +5023,10 @@ in {
+ 
+   publicsuffix = callPackage ../development/python-modules/publicsuffix { };
+ 
++  pubnub = callPackage ../development/python-modules/pubnub { };
++
++  pubnubsub-handler = callPackage ../development/python-modules/pubnubsub-handler { };
++
+   pudb = callPackage ../development/python-modules/pudb { };
+ 
+   pulp = callPackage ../development/python-modules/pulp { };
+@@ -6075,6 +6079,8 @@ in {
+ 
+   pytest-twisted = callPackage ../development/python-modules/pytest-twisted { };
+ 
++  pytest-vcr = callPackage ../development/python-modules/pytest-vcr { };
++
+   pytest-virtualenv = callPackage ../development/python-modules/pytest-virtualenv { };
+ 
+   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
