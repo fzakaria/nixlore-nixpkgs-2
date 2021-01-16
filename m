@@ -1,24 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.transformers: 4.1.1 -> 4.2.2
-Date: Sat, 16 Jan 2021 12:12:19 +0000
-Message-ID: <109505.c761553811@nixpkgs.nixlore.dev>
-In-Reply-To: <109505@nixpkgs.nixlore.dev>
-References: <109505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stix-two: 2.10 -> 2.11
+Date: Sat, 16 Jan 2021 12:13:19 +0000
+Message-ID: <109517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109505#issuecomment-761553811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109517
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 109505` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  3 packages failed to build and are new build failures:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.transformers: log https://termbin.com/tfq0 <https://termbin.com/tfq0>
-- python38Packages.transformers: log was empty
-- python39Packages.transformers: log was empty
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109517
+base-commit: ff9818d6a03a1ccc74adcf1cc3c427ea548e0094
