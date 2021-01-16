@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.base36: init at 0.1.1
-Date: Sat, 16 Jan 2021 14:04:50 +0000
-Message-ID: <109530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.base36: init at 0.1.1
+Date: Sat, 16 Jan 2021 14:04:51 +0000
+Message-ID: <109530.patch.55cc3cec7c3f@nixpkgs.nixlore.dev>
+In-Reply-To: <109530@nixpkgs.nixlore.dev>
+References: <109530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109530/commits/55cc3cec7c3f1a9153d74e45f2b9c2f667c66535
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python implementation for the positional numeral system using 36 as the radix
-
-https://github.com/tonyseek/python-base36
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109530
-base-commit: 18cc4df312e74e6d47ea8d1c26f19a3d8f524ed7
+ .../python-modules/base36/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/base36/default.nix
+
+diff --git a/pkgs/development/python-modules/base36/default.nix b/pkgs/development/python-modules/base36/default.nix
+new file mode 100644
+index 000000000000..348422e31fa7
+--- /dev/null
++++ b/pkgs/development/python-modules/base36/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "base36";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "tonyseek";
++    repo = "python-base36";
++    rev = "v${version}";
++    sha256 = "076nmk9s0zkmgs2zqzkaqij5cmzhf4mrhivbb9n6cvz52i1mppr5";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "[pytest]" "[tool:pytest]" \
++      --replace "--pep8 --cov" ""
++  '';
++
++  checkInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "test_base36.py" ];
++  pythonImportsCheck = [ "base36" ];
++
++  meta = with lib; {
++    description = "Python implementation for the positional numeral system using 36 as the radix";
++    homepage = "https://github.com/tonyseek/python-base36";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb786ff781ef..0c2d620ffd5f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -832,6 +832,8 @@ in {
+ 
+   baron = callPackage ../development/python-modules/baron { };
+ 
++  base36 = callPackage ../development/python-modules/base36 { };
++
+   base58 = callPackage ../development/python-modules/base58 { };
+ 
+   baselines = callPackage ../development/python-modules/baselines { };
