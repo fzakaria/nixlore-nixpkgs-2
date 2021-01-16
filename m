@@ -1,63 +1,68 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.prov: update dependencies
-Date: Sat, 16 Jan 2021 10:15:23 +0000
-Message-ID: <109507.patch.b17123a0de80@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pydotplus: drop
+Date: Sat, 16 Jan 2021 10:15:24 +0000
+Message-ID: <109507.patch.cfa8f9a38960@nixpkgs.nixlore.dev>
 In-Reply-To: <109507@nixpkgs.nixlore.dev>
 References: <109507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109507/commits/b17123a0de80d424916cd25b8e9bd578593016fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109507/commits/cfa8f9a389608916ebc6208ad80809c743b7796f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is no longer maintained whereas pydot is.
 ---
- pkgs/development/python-modules/prov/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ .../python-modules/pydotplus/default.nix      | 28 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pydotplus/default.nix
 
-diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
-index fba5a41389c7..9ab4cbf72bdf 100644
---- a/pkgs/development/python-modules/prov/default.nix
-+++ b/pkgs/development/python-modules/prov/default.nix
-@@ -4,11 +4,8 @@
- , lxml
- , networkx
- , dateutil
--, six
--, pydotplus
- , rdflib
- , pydot
--, glibcLocales
- }:
- 
- buildPythonPackage rec {
-@@ -20,28 +17,17 @@ buildPythonPackage rec {
-     sha256 = "b6438f2195ecb9f6e8279b58971e02bc51814599b5d5383366eef91d867422ee";
-   };
- 
--  prePatch = ''
--    substituteInPlace setup.py --replace "six==1.10.0" "six>=1.10.0"
--  '';
+diff --git a/pkgs/development/python-modules/pydotplus/default.nix b/pkgs/development/python-modules/pydotplus/default.nix
+deleted file mode 100644
+index f794a150ec15..000000000000
+--- a/pkgs/development/python-modules/pydotplus/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, pyparsing
+-, graphviz
+-}:
 -
-   propagatedBuildInputs = [
-     lxml
-     networkx
-     dateutil
--    six
--    pydotplus
-     rdflib
-   ];
- 
-   checkInputs = [
-     pydot
--    glibcLocales
-   ];
- 
--  preCheck = ''
--    export LC_ALL="en_US.utf-8"
--  '';
+-buildPythonPackage rec {
+-  pname = "pydotplus";
+-  version = "2.0.2";
 -
-   meta = with lib; {
-     description = "A Python library for W3C Provenance Data Model (PROV)";
-     homepage = "https://github.com/trungdong/prov";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1i05cnk3yh722fdyaq0asr7z9xf7v7ikbmnpxa8j6pdqx6g5xs4i";
+-  };
+-
+-  propagatedBuildInputs = [
+-    pyparsing
+-    graphviz
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/erocarrera/pydot";
+-    description = "An improved version of the old pydot project that provides a Python Interface to Graphviz’s Dot language";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ashgillman ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2076ae2ec54a..1641b5305b99 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5272,8 +5272,6 @@ in {
+ 
+   pydot = callPackage ../development/python-modules/pydot { inherit (pkgs) graphviz; };
+ 
+-  pydotplus = callPackage ../development/python-modules/pydotplus { };
+-
+   pydrive = callPackage ../development/python-modules/pydrive { };
+ 
+   pydsdl = callPackage ../development/python-modules/pydsdl { };
