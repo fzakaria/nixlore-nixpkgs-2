@@ -1,27 +1,15 @@
-From: "yangm2" <yangm2@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 4.100 -> 4.108
-Date: Sat, 16 Jan 2021 01:56:36 +0000
-Message-ID: <109249.rc558756319@nixpkgs.nixlore.dev>
-In-Reply-To: <109249.rc557921361@nixpkgs.nixlore.dev>
-References: <109249@nixpkgs.nixlore.dev> <109249.rc557921361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: check conf on build
+Date: Sat, 16 Jan 2021 02:12:19 +0000
+Message-ID: <109250.c761294686@nixpkgs.nixlore.dev>
+In-Reply-To: <109250@nixpkgs.nixlore.dev>
+References: <109250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109249#discussion_r558756319
-X-GitHub-Login: yangm2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109250#issuecomment-761294686
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-> @@ -1,22 +1,21 @@
-> [...]
->  
->    enableParallelBuilding = true;
->    buildInputs = [ perl ];
-> -  nativeBuildInputs = [ flex bison ];
-> +  nativeBuildInputs = [ flex bison python3 ];
->  
-> -  # these tests need some interpreter paths patched early on...
-> -  doCheck = false;
-
-It still failed, so I reverted the `doCheck` back to `false`
+@SuperSandro2000 Anything else needs to be revised? I am not sure about the editorConfig test tho: I intended to leave an extra newline when generating before appending user config.
