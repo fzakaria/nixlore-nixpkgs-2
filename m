@@ -1,23 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.toonapi: init at 0.2.0
-Date: Sat, 16 Jan 2021 12:18:10 +0000
-Message-ID: <109512.c761554569@nixpkgs.nixlore.dev>
-In-Reply-To: <109512@nixpkgs.nixlore.dev>
-References: <109512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: put some important dependencies in PATH
+Date: Sat, 16 Jan 2021 12:25:36 +0000
+Message-ID: <109518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109512#issuecomment-761554569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109518
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+Currently `nixos-rebuild` depends impurely on a lot of cli tools, this attempts to rectify the situation.
 
-Result of `nixpkgs-review pr 109512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-2 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.toonapi
-- python38Packages.toonapi
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109518
+base-commit: 3464ca4f2f0d9e0694ffee0fb99955b942791d61
