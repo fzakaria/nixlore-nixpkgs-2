@@ -1,60 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiny: 0.7.0 -> 0.8.0
-Date: Sat, 16 Jan 2021 21:17:22 +0000
-Message-ID: <109568.patch.4c84d1bce44a@nixpkgs.nixlore.dev>
-In-Reply-To: <109568@nixpkgs.nixlore.dev>
-References: <109568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-big-picture: 0.10.1 -> 1.0.0 (fixes CVE-2021-3028)
+Date: Sat, 16 Jan 2021 21:44:12 +0000
+Message-ID: <109569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109568/commits/4c84d1bce44ab4edabd01739cd49622f8c0c4f2b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109569
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/osa1/tiny/releases/tag/v0.8.0
----
- pkgs/applications/networking/irc/tiny/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Also propagates move of repository from https://github.com/esc/git-big-picture to https://github.com/git-big-picture/git-big-picture. Upstream change log for 1.0.0 is at https://github.com/git-big-picture/git-big-picture#changelog
 
-diff --git a/pkgs/applications/networking/irc/tiny/default.nix b/pkgs/applications/networking/irc/tiny/default.nix
-index c51d93378c52..676309a2baec 100644
---- a/pkgs/applications/networking/irc/tiny/default.nix
-+++ b/pkgs/applications/networking/irc/tiny/default.nix
-@@ -11,18 +11,24 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tiny";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "osa1";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11kjndd4rzj83hzhcqvvp9nxjkana63m0h5r51xwp1ww9sn63km9";
-+    sha256 = "07a50shv6k4fwl2gmv4j0maxaqqkjpwwmqkxkqs0gvx38lc5f7m7";
-   };
- 
--  cargoSha256 = "079ns78acsff2qb59s7q0ck3j2fygcfqy8is6vfa71jyq7a0rjqm";
-+  cargoSha256 = "009jqizj4qg1bqslna35myxcark40hwlqsz58fbps9nsgp1i0hq2";
- 
--  RUSTC_BOOTSTRAP = 1;
-+  cargoPatches = [
-+    # Fix Cargo.lock version. Remove with the next release.
-+    (fetchpatch {
-+      url = "https://github.com/osa1/tiny/commit/b1caf48a6399dad8875de1d965d1ad445e49585d.patch";
-+      sha256 = "1zkjhx94nwmd69cfwwwzg51ipcwq01wyvgsmn0vq7iaa2h0d286i";
-+    })
-+  ];
- 
-   nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
-   buildInputs = lib.optionals stdenv.isLinux [ dbus openssl ] ++ lib.optional stdenv.isDarwin Foundation;
-@@ -30,6 +36,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A console IRC client";
-     homepage = "https://github.com/osa1/tiny";
-+    changelog = "https://github.com/osa1/tiny/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ Br1ght0ne ];
-   };
+###### Motivation for this change
+
+Fix for vulnerability CVE-2021-3028 + bugfixes + new features
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109569
+base-commit: b6a1d4f0cca7264be0e28a0d27f10ed07e3ec9d5
