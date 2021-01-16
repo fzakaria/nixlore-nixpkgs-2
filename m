@@ -1,25 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update most generated packages
-Date: Sat, 16 Jan 2021 16:34:48 +0000
-Message-ID: <109487.rc558953546@nixpkgs.nixlore.dev>
-In-Reply-To: <109487.rc558953305@nixpkgs.nixlore.dev>
-References: <109487@nixpkgs.nixlore.dev> <109487.rc558953305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.check-manifest,pythonPackages.swaglyrics: Fix dependencies; botan: fix compilation on darwin
+Date: Sat, 16 Jan 2021 16:35:19 +0000
+Message-ID: <109539.rc558953760@nixpkgs.nixlore.dev>
+In-Reply-To: <109539.rc558945448@nixpkgs.nixlore.dev>
+References: <109539@nixpkgs.nixlore.dev> <109539.rc558945448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487#discussion_r558953546
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109539#discussion_r558953760
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -155,9 +155,9 @@ cassowary = buildLuarocksPackage {
->    propagatedBuildInputs = [ lua penlight ];
+> diff --git a/pkgs/development/python-modules/ufoprocessor/default.nix b/pkgs/development/python-modules/ufoprocessor/default.nix
+> @@ -26,6 +26,10 @@ buildPythonPackage rec {
+>      mutatormath
+>    ];
 >  
->    meta = with lib; {
-> -    homepage = "https://github.com/sile-typesetter/cassowary.lua";
-> -    description = "The cassowary constraint solver";
-> -    maintainers = with maintainers; [ marsam alerque ];
-> +    homepage = "https://github.com/simoncozens/cassowary.lua";
+> +  # no tests
 
-cc @alerque
+Sure can, wasn't really broken though, was it?
