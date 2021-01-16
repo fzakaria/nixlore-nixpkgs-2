@@ -1,41 +1,19 @@
-From: "Andy Richardson" <andy.john.richardson@gmail.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.dbaeumer.vscode-eslint: Init at 2.1.14
-Date: Sat, 16 Jan 2021 14:14:18 +0000
-Message-ID: <109534.patch.241b5959a06f@nixpkgs.nixlore.dev>
-In-Reply-To: <109534@nixpkgs.nixlore.dev>
-References: <109534@nixpkgs.nixlore.dev>
+Subject: Re: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
+Date: Sat, 16 Jan 2021 14:14:58 +0000
+Message-ID: <109500.c761570450@nixpkgs.nixlore.dev>
+In-Reply-To: <109500@nixpkgs.nixlore.dev>
+References: <109500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109534/commits/241b5959a06fe5b2dd93af71de0c54a7c20b1fb0
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500#issuecomment-761570450
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Also from Arch forum (https://bbs.archlinux.org/viewtopic.php?pid=1925998#p1925998)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index e2f01531c50f..69cecfe65595 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -127,6 +127,18 @@ let
-           license = licenses.mit;
-         };
-       };
-+      
-+      dbaeumer.vscode-eslint = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-eslint";
-+          publisher = "dbaeumer";
-+          version = "2.1.14";
-+          sha256 = "sha256-bVGmp871yu1Llr3uJ+CCosDsrxJtD4b1+CR+omMUfIQ=";
-+        };
-+        meta = {
-+          license = stdenv.lib.licenses.mit;
-+        };
-+      };
- 
-       dhall.dhall-lang = buildVscodeMarketplaceExtension {
-         mktplcRef = {
+- Delete your previous own created unit (likely is like the wiki instructed here), package has one on its own now and that's the one that works and doesn't use vncserver directly like before but vncsession-start. Don't forget to systemctl daemon-reload, /etc/systemd/system has priority so systemd should be using that instead of the package supplied one in /usr/lib/systemd/system
+- You need a display manager, xorg-xdm DOESN'T work so lightdm must be used. I didn't use one before at all (headless machine, connecting to VNC via SSH tunnel) so I installed lightdm, otherwise TigerVNC can't start (No Xsession file available, vncsession-start just exits with status 0). Just install it, you don't need to configure it with a greeter or something else. I tried starting lightdm out of curiosity and it failed (status 1/FAILURE) but it doesn't matter for TigerVNC.
+- Add your user and display on /etc/tigervnc/vncserver.users, otherwise the unit doesn't know which display and user to use ("No user configured for display :1")
