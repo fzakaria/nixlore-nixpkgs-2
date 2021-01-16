@@ -1,46 +1,35 @@
-From: "Sergey Mironov" <grrwlf@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spyder: add explicit dependency on flake8
-Date: Sat, 16 Jan 2021 09:23:20 +0000
-Message-ID: <109501.patch.4d2f81c456e6@nixpkgs.nixlore.dev>
-In-Reply-To: <109501@nixpkgs.nixlore.dev>
-References: <109501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: 0.9.7 -> 0.9.8
+Date: Sat, 16 Jan 2021 09:39:33 +0000
+Message-ID: <109502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109501/commits/4d2f81c456e6bfde1f6b0b2f7f78c10b2e4aad79
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109502
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously it used flake8 from python-language-server implicitly
----
- pkgs/development/python-modules/spyder/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index e7c94ec724b5..c41ef74c5b16 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -1,8 +1,9 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, makeDesktopItem, intervaltree, jedi, pycodestyle,
--  psutil, pyflakes, rope, numpy, scipy, matplotlib, pylint, keyring, numpydoc,
--  qtconsole, qtawesome, nbconvert, mccabe, pyopengl, cloudpickle, pygments,
--  spyder-kernels, qtpy, pyzmq, chardet, qdarkstyle, watchdog, python-language-server
--, pyqtwebengine, atomicwrites, pyxdg, diff-match-patch, three-merge, pyls-black, pyls-spyder
-+{ lib, buildPythonPackage, fetchPypi, isPy27, makeDesktopItem, intervaltree,
-+  jedi, pycodestyle, psutil, pyflakes, rope, numpy, scipy, matplotlib, pylint,
-+  keyring, numpydoc, qtconsole, qtawesome, nbconvert, mccabe, pyopengl,
-+  cloudpickle, pygments, spyder-kernels, qtpy, pyzmq, chardet, qdarkstyle,
-+  watchdog, python-language-server, pyqtwebengine, atomicwrites, pyxdg,
-+  diff-match-patch, three-merge, pyls-black, pyls-spyder, flake8
- }:
- 
- buildPythonPackage rec {
-@@ -23,6 +24,7 @@ buildPythonPackage rec {
-     numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels
-     pygments qtpy pyzmq chardet pyqtwebengine qdarkstyle watchdog python-language-server
-     atomicwrites pyxdg diff-match-patch three-merge pyls-black pyls-spyder
-+    flake8
-   ];
- 
-   # There is no test for spyder
+Release notes:
+
+https://releases.1password.com/linux/0.9/#1password-for-linux-0.9.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109502
+base-commit: bcdca92787242b8fa29a454057800df35db60789
