@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elmPackages.*: add meta
-Date: Sat, 16 Jan 2021 17:54:23 +0000
-Message-ID: <109553.rc558983384@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jan 2021 17:54:36 +0000
+Message-ID: <109553.rc558983462@nixpkgs.nixlore.dev>
 In-Reply-To: <109553.patch.ccdf2b2be676@nixpkgs.nixlore.dev>
 References: <109553@nixpkgs.nixlore.dev> <109553.patch.ccdf2b2be676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109553#discussion_r558983384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109553#discussion_r558983462
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -7,7 +7,7 @@ let
->    fetchElmDeps = import ./fetchElmDeps.nix { inherit stdenv lib fetchurl; };
->  
->    hsPkgs = haskell.packages.ghc883.override {
-> -    overrides = self: super: with haskell.lib;
-> +    overrides = self: super: with haskell.lib; with stdenv.lib;
+> @@ -23,6 +23,11 @@ let
+>                  wrapProgram $out/bin/elm \
+>                    --prefix PATH ':' ${lib.makeBinPath [ nodejs ]}
+>                '';
+> +
+> +              description = "A delightful language for reliable webapps.";
+> +              homepage = "https://elm-lang.org/";
+> +              license = licenses.bsd3;
+> +              maintainers = [ maintainers.domenkozar maintainers.turbomack ];
 
 ```suggestion
-    overrides = self: super: with haskell.lib; with lib;
+              maintainers = with maintainers; [ domenkozar turbomack ];
 ```
-
-by recent contribution change.
