@@ -1,39 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.{mocket,samsunsgtvws,segments,csvw}: update
-Date: Sat, 16 Jan 2021 12:08:36 +0000
-Message-ID: <109515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.segments: 2.1.3 -> 2.2.0
+Date: Sat, 16 Jan 2021 12:08:37 +0000
+Message-ID: <109515.patch.7a613023bf29@nixpkgs.nixlore.dev>
+In-Reply-To: <109515@nixpkgs.nixlore.dev>
+References: <109515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109515/commits/7a613023bf29990b3635930b7092cc9b983b7ca0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- https://github.com/xchwarze/samsung-tv-ws-api/releases/tag/v1.6.0
-- https://github.com/cldf/csvw/blob/fbeb899e2af7d10221fe1230d56aba6e33fcda12/CHANGES#L14-L17
-- https://github.com/mindflayer/python-mocket/releases/tag/3.9.36
-  https://github.com/mindflayer/python-mocket/releases/tag/3.9.37
-  https://github.com/mindflayer/python-mocket/releases/tag/3.9.38
-  https://github.com/mindflayer/python-mocket/releases/tag/3.9.39
-- https://github.com/cldf/segments/blob/master/CHANGES.md#220---2021-01-11
-
-###### Things done
-
-- [x ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109515
-base-commit: 7539f489b4811a7f6bf6d28f8d7044a7204fc1e4
+ pkgs/development/python-modules/segments/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/segments/default.nix b/pkgs/development/python-modules/segments/default.nix
+index 8c2e22708aab..00953a8e9090 100644
+--- a/pkgs/development/python-modules/segments/default.nix
++++ b/pkgs/development/python-modules/segments/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "segments";
+-  version = "2.1.3";
++  version = "2.2.0";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "cldf";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "12lnpk834r3y7hw5x7nvswa60ddh69ylvr44k46gqcfba160hhb0";
++    sha256 = "04yc8q79zk09xj0wnal0vdg5azi9jlarfmf2iyljqyr80p79gwvv";
+   };
+ 
+   patchPhase = ''
