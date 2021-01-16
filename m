@@ -1,22 +1,21 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.uamqp: Fix build on darwin
-Date: Sat, 16 Jan 2021 15:38:03 +0000
-Message-ID: <109538.rc558930956@nixpkgs.nixlore.dev>
-In-Reply-To: <109538.patch.5c4843d6387d@nixpkgs.nixlore.dev>
-References: <109538@nixpkgs.nixlore.dev> <109538.patch.5c4843d6387d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.base36: init at 0.1.1
+Date: Sat, 16 Jan 2021 15:40:22 +0000
+Message-ID: <109530.c761583683@nixpkgs.nixlore.dev>
+In-Reply-To: <109530@nixpkgs.nixlore.dev>
+References: <109530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109538#discussion_r558930956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109530#issuecomment-761583683
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-> @@ -18,14 +22,25 @@ buildPythonPackage rec {
->      sha256 = "sha256-zDUFe/yMCThn+qJqDekMrUHEf1glGxBw4pioExLLoqg=";
->    };
->  
-> +  # can be removed when https://github.com/Azure/azure-c-shared-utility/pull/499 is in the vendored files
+Result of `nixpkgs-review pr 109530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-fetchpatch does not work here?
+  3 packages built:
+
+- python37Packages.base36
+- python38Packages.base36
+- python39Packages.base36
