@@ -1,25 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentencepiece: 0.1.94 -> 0.1.95
-Date: Sat, 16 Jan 2021 13:11:14 +0000
-Message-ID: <109503.c761561217@nixpkgs.nixlore.dev>
-In-Reply-To: <109503@nixpkgs.nixlore.dev>
-References: <109503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] routino: 3.3.2 -> 3.3.3
+Date: Sat, 16 Jan 2021 13:19:41 +0000
+Message-ID: <109524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109503#issuecomment-761561217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109524
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 109503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-4 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.sentencepiece
-- python38Packages.sentencepiece
-- python39Packages.sentencepiece
-- sentencepiece
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109524
+base-commit: c2462bb3914a24c37a479665ff1888af73382a70
