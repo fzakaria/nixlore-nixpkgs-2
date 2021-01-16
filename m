@@ -1,75 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.toonapi: init at 0.2.0
-Date: Sat, 16 Jan 2021 10:37:06 +0000
-Message-ID: <109512.patch.106224690780@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Sat, 16 Jan 2021 10:37:07 +0000
+Message-ID: <109512.patch.beb68ad386df@nixpkgs.nixlore.dev>
 In-Reply-To: <109512@nixpkgs.nixlore.dev>
 References: <109512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109512/commits/106224690780c5da1520ede044bfaee9b3fbecc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109512/commits/beb68ad386dfef546b4a0784085fa32220ceac7a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/toonapi/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/toonapi/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/toonapi/default.nix b/pkgs/development/python-modules/toonapi/default.nix
-new file mode 100644
-index 000000000000..003670989920
---- /dev/null
-+++ b/pkgs/development/python-modules/toonapi/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, aiohttp
-+, backoff
-+, buildPythonPackage
-+, fetchFromGitHub
-+, yarl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "toonapi";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "frenck";
-+    repo = "python-toonapi";
-+    rev = "v${version}";
-+    sha256 = "1d4n615vlcgkvmchrfjw4h3ndav3ljmcfydxr2b41zn83mzizqdf";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    backoff
-+    yarl
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "toonapi" ];
-+
-+  meta = with lib; {
-+    description = "Python client for the Quby ToonAPI";
-+    homepage = "https://github.com/frenck/python-toonapi";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb786ff781ef..6b5c028eb136 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7647,6 +7647,8 @@ in {
-   else
-     callPackage ../development/python-modules/toolz/2.nix { };
- 
-+  toonapi = callPackage ../development/python-modules/toonapi { };
-+
-   toposort = callPackage ../development/python-modules/toposort { };
- 
-   topydo = throw "python3Packages.topydo was moved to topydo"; # 2017-09-22
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 861b53765baa..13111ae4760c 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -846,7 +846,7 @@
+     "todoist" = ps: with ps; [ todoist ];
+     "tof" = ps: with ps; [ ]; # missing inputs: RPi.GPIO VL53L1X2
+     "tomato" = ps: with ps; [ ];
+-    "toon" = ps: with ps; [ aiohttp-cors hass-nabucasa ]; # missing inputs: toonapi
++    "toon" = ps: with ps; [ aiohttp-cors hass-nabucasa toonapi ];
+     "torque" = ps: with ps; [ aiohttp-cors ];
+     "totalconnect" = ps: with ps; [ ]; # missing inputs: total_connect_client
+     "touchline" = ps: with ps; [ ]; # missing inputs: pytouchline
