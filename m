@@ -1,31 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/misc/vscode-extensions/default.nix
-Date: Sat, 16 Jan 2021 14:08:03 +0000
-Message-ID: <109531.patch.013aacc53855@nixpkgs.nixlore.dev>
-In-Reply-To: <109531@nixpkgs.nixlore.dev>
-References: <109531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tokenizers: 0.9.4 -> 0.10.0
+Date: Sat, 16 Jan 2021 14:09:58 +0000
+Message-ID: <109532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109531/commits/013aacc538553ddce0fedf77d75b7e5313a34584
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109532
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index a6ada4415329..1b4590c9bc89 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -397,7 +397,7 @@ let
-           sha256 = "sha256-9i3TgCFThnFF5ccwzS4ATj5c2Xoe/4tDFGv75jJxeQ4=";
-         };
-         meta = {
--          license = stdenv.lib.licenses.mit;
-+          license = lib.licenses.mit;
-         };
-       };
- 
+Changelog:
+https://github.com/huggingface/tokenizers/releases/tag/python-v0.10.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109532
+base-commit: f6a583eeece936a1d917de67194fec4b6c74cf1f
