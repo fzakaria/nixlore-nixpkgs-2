@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure-agent: fix deprecation warning
-Date: Sat, 16 Jan 2021 12:52:06 +0000
-Message-ID: <109099.merged.1610801526@nixpkgs.nixlore.dev>
-In-Reply-To: <109099@nixpkgs.nixlore.dev>
-References: <109099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.bcc: 0.17.0 -> 0.18.0
+Date: Sat, 16 Jan 2021 15:11:49 +0000
+Message-ID: <109107.merged.1610809909@nixpkgs.nixlore.dev>
+In-Reply-To: <109107@nixpkgs.nixlore.dev>
+References: <109107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109099
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109107
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b0ba74baa50305c6cc822165a3f8d757d02288c.
+Merged into master as 05ff5799b289efcda6ff199c64e503eedd315cdb.
