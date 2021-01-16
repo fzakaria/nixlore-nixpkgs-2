@@ -1,40 +1,32 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.transformers: 4.2.1 -> 4.2.2
-Date: Sat, 16 Jan 2021 10:05:50 +0000
-Message-ID: <109505.patch.861aade89835@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.transformers: re-relax tokenizer bound
+Date: Sat, 16 Jan 2021 10:05:51 +0000
+Message-ID: <109505.patch.7f840a1acf26@nixpkgs.nixlore.dev>
 In-Reply-To: <109505@nixpkgs.nixlore.dev>
 References: <109505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109505/commits/861aade89835c415266e1a2d7c3fced300ac2910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109505/commits/7f840a1acf260ba7637eb0603fb4aaff16b5d2d9
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/huggingface/transformers/releases/tag/v4.2.2
 ---
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/transformers/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index e2409c155c95..2eaf4176fea1 100644
+index 2eaf4176fea1..ee288f7626b8 100644
 --- a/pkgs/development/python-modules/transformers/default.nix
 +++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -16,13 +16,13 @@
+@@ -41,8 +41,7 @@ buildPythonPackage rec {
+   doCheck = false;
  
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.2.1";
-+  version = "4.2.2";
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "tokenizers == 0.9.4" "tokenizers"
++    sed -ri 's/tokenizers==[0-9.]+/tokenizers/g' setup.py
+   '';
  
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0yf5s878i6v298wxm4cwkb33qyxz5bdr75jmsnldpdw4ml31c3nn";
-+    hash = "sha256-sBMCzEgYX6HQbzoEIYnmMdpYecCCsQjTdl2mO1Veu9M=";
-   };
- 
-   propagatedBuildInputs = [
+   pythonImportsCheck = [ "transformers" ];
