@@ -1,26 +1,25 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.*: add meta
-Date: Sat, 16 Jan 2021 18:49:32 +0000
-Message-ID: <109553.rc559002558@nixpkgs.nixlore.dev>
-In-Reply-To: <109553.rc558984310@nixpkgs.nixlore.dev>
-References: <109553@nixpkgs.nixlore.dev> <109553.rc558984310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: add lua support
+Date: Sat, 16 Jan 2021 18:53:12 +0000
+Message-ID: <109551.rc559003638@nixpkgs.nixlore.dev>
+In-Reply-To: <109551.rc558982668@nixpkgs.nixlore.dev>
+References: <109551@nixpkgs.nixlore.dev> <109551.rc558982668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109553#discussion_r559002558
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109551#discussion_r559003638
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -31,6 +36,11 @@ let
->              */
->              elm-format = justStaticExecutables (overrideCabal (self.callPackage ./packages/elm-format.nix {}) (drv: {
->                jailbreak = true;
-> +
-> +              description = "elm-format formats Elm source code according to a standard set of rules based on the official Elm Style Guide";
-> +              homepage = "https://github.com/avh4/elm-format";
-> +              license = licenses.bsd3;
-> +              maintainers = [ maintainers.avh4 maintainers.turbomack ];
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -1,8 +1,9 @@
+> -{ stdenv, lib, fetchurl, perl, pkgconfig, systemd, openssl
+> +{ stdenv, lib, fetchurl, fetchpatch, perl, pkgconfig, systemd, openssl
+>  , bzip2, zlib, lz4, inotify-tools, pam, libcap
+>  , clucene_core_2, icu, openldap, libsodium, libstemmer, cyrus_sasl
+>  , nixosTests
+>  # Auth modules
+> +, withLua ? true, lua, autoreconfHook
 
-Update: turned out your profile is not in maintainer list so I removed you.
+I agree, this must be optional.
