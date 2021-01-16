@@ -1,32 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vapoursynth: R49 -> R52
-Date: Sat, 16 Jan 2021 23:11:25 +0000
-Message-ID: <109583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vapoursynth: R49 -> R52
+Date: Sat, 16 Jan 2021 23:11:26 +0000
+Message-ID: <109583.patch.86dded674567@nixpkgs.nixlore.dev>
+In-Reply-To: <109583@nixpkgs.nixlore.dev>
+References: <109583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109583/commits/86dded674567cea05afc1b22f1ed152ec977ec66
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #109574 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (mpv, vapoursynth-editor, vapoursynth-mvtools)
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109583
-base-commit: e1545d42aac07d97618c46fa46b070b244d2a85f
+ pkgs/development/libraries/vapoursynth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+index 87f35fbf60c2..050de50d7972 100644
+--- a/pkgs/development/libraries/vapoursynth/default.nix
++++ b/pkgs/development/libraries/vapoursynth/default.nix
+@@ -12,13 +12,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "vapoursynth";
+-  version = "R49";
++  version = "R52";
+ 
+   src = fetchFromGitHub {
+     owner  = "vapoursynth";
+     repo   = "vapoursynth";
+     rev    = version;
+-    sha256 = "1d298mlb24nlc2x7pixfbkd0qbpv4c706c32idsgpi96z1spkhvl";
++    sha256 = "1krfdzc2x2vxv4nq9kiv1c09hgj525qn120ah91fw2ikq8ldvmx4";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook makeWrapper ];
