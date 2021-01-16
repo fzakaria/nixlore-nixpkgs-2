@@ -1,35 +1,44 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: add lua support
-Date: Sat, 16 Jan 2021 18:56:17 +0000
-Message-ID: <109551.rc559004718@nixpkgs.nixlore.dev>
-In-Reply-To: <109551.patch.210cea33c8f7@nixpkgs.nixlore.dev>
-References: <109551@nixpkgs.nixlore.dev> <109551.patch.210cea33c8f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.check-manifest,pythonPackages.swaglyrics: Fix dependencies; botan: fix compilation on darwin
+Date: Sat, 16 Jan 2021 18:56:41 +0000
+Message-ID: <109539.r569960129@nixpkgs.nixlore.dev>
+In-Reply-To: <109539@nixpkgs.nixlore.dev>
+References: <109539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109551#discussion_r559004718
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109539#pullrequestreview-569960129
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -44,6 +47,11 @@ stdenv.mkDerivation rec {
-> [...]
->      # The symlinking needs to be done in NixOS.
->      ./2.3.x-module_dir.patch
-> +    # This fixes the build of the lua module, remove when it's included in a relase
-> +    (fetchpatch {
-> +      url = "https://github.com/dovecot/core/commit/2dac24558091c673e5918568d9958f6d8f261fc5.patch";
-> +      sha256 = "05hglw36imq4858055a48j0gnwm85g8z6kdckjghsm69bc97y5n2";
-> +    })
->    ];
+Approved.
 
-```suggestion
-  ] ++ lib.optionals withLua [
-    # This fixes the build of the lua module, remove when it's included in a relase
-    (fetchpatch {
-      url = "https://github.com/dovecot/core/commit/2dac24558091c673e5918568d9958f6d8f261fc5.patch";
-      sha256 = "05hglw36imq4858055a48j0gnwm85g8z6kdckjghsm69bc97y5n2";
-    })
-  ];
-```
+LGTM
+
+Result of nixpkgs-review pr 109539 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  22 packages built:
+
+- devpi-client
+- noto-fonts-emoji
+- python37Packages.afdko
+- python37Packages.build
+- python37Packages.check-manifest
+- python37Packages.nototools
+- python37Packages.sphinxcontrib-bibtex
+- python37Packages.ufoprocessor
+- python38Packages.afdko
+- python38Packages.build
+- python38Packages.check-manifest
+- python38Packages.nototools
+- python38Packages.sphinxcontrib-bibtex
+- python38Packages.ufoprocessor
+- python39Packages.afdko
+- python39Packages.build
+- python39Packages.nototools
+- python39Packages.sphinxcontrib-bibtex
+- python39Packages.ufoprocessor
+- swaglyrics
+- twitter-color-emoji
+- winpdb
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
