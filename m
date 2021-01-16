@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitcoin: 0.20.1 -> 0.21.0 + allow build without wallet
-Date: Sat, 16 Jan 2021 17:45:57 +0000
-Message-ID: <106837.c761604506@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jan 2021 19:20:51 +0000
+Message-ID: <106837.c761618965@nixpkgs.nixlore.dev>
 In-Reply-To: <106837@nixpkgs.nixlore.dev>
 References: <106837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106837#issuecomment-761604506
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106837#issuecomment-761618965
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to add an sqlite dependency (when wallets are enabled) for descriptor wallet support.
-
-Added in 727d4a5d5713408adece68915269fdaf2c901e03
+ping @jb55 in case he wants to also do a review.
