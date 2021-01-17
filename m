@@ -1,30 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graph-cli: init at 0.1.7
-Date: Sun, 17 Jan 2021 23:10:39 +0000
-Message-ID: <109562.rc559253386@nixpkgs.nixlore.dev>
-In-Reply-To: <109562.patch.dcfc3b1d2294@nixpkgs.nixlore.dev>
-References: <109562@nixpkgs.nixlore.dev> <109562.patch.dcfc3b1d2294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
+Date: Sun, 17 Jan 2021 23:16:16 +0000
+Message-ID: <109608.c761898143@nixpkgs.nixlore.dev>
+In-Reply-To: <109608@nixpkgs.nixlore.dev>
+References: <109608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562#discussion_r559253386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#issuecomment-761898143
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/graph-cli/default.nix b/pkgs/tools/graphics/graph-cli/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    numpy
-> +    pandas
-> +    matplotlib
-> +  ];
-> +
-> +  doCheck = false;
+> The patched file is only compiled in on Linux, so it doesn't seem like a problem to me. But I'm not as experienced, so maybe it's a problem here as well.
 
-```suggestion
-  # does not contain tests despite reference in Makefile
-  doCheck = false;
-```
+I thought a bit about it. Darwin does not work right now anyway so I would prefer to just apply the patch to all platforms and then I'll give this a merge.
