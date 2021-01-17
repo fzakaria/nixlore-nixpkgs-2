@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantoolz: init at 3.7.0
-Date: Sun, 17 Jan 2021 18:46:21 +0000
-Message-ID: <108701.merged.1610909181@nixpkgs.nixlore.dev>
-In-Reply-To: <108701@nixpkgs.nixlore.dev>
-References: <108701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Sun, 17 Jan 2021 20:23:37 +0000
+Message-ID: <108562.rc559233371@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.rc558595088@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.rc558595088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r559233371
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4d7440bccf80fefb4e0d0de72759981a74ef058.
+> diff --git a/pkgs/development/octave-modules/fem-fenics/default.nix b/pkgs/development/octave-modules/fem-fenics/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    url = "https://octave.sourceforge.io/download.php?package=${pname}-${version}.tar.gz";
+> +    sha256 = "1xd80nnkschldvrqx0wvrg3fzbf8sck8bvq24phr5x49xs7b8x78";
+> +  };
+> +
+> +  buildInputs = [
+> +    dolfin
+> +    fenics
+> +    pkg-config
+
+Yes. I just need to have fenics as a library that I can access. Right now it's only present if `pythonPackages.fenics` is present, but I have no way to access `fenics`, so I will leave the `broken = true` label for now.
