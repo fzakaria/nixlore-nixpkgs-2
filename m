@@ -1,27 +1,35 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
-Date: Sun, 17 Jan 2021 09:06:33 +0000
-Message-ID: <109608.rc559101192@nixpkgs.nixlore.dev>
-In-Reply-To: <109608.rc559100981@nixpkgs.nixlore.dev>
-References: <109608@nixpkgs.nixlore.dev> <109608.rc559100981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [backport] zoom-us: 5.3.469451.0927 -> 5.4.53350.1027
+Date: Sun, 17 Jan 2021 09:07:16 +0000
+Message-ID: <109612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#discussion_r559101192
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109612
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch b/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/lib/notification/notify_linux.go
-> ++++ b/lib/notification/notify_linux.go
-> +@@ -32,7 +32,7 @@ func Send(title, text string, critical, sound bool) error {
-> + 		if critical {
-> + 			soundName = "complete"
-> + 		}
-> +-		exec.Command("paplay", "/usr/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
-> ++		exec.Command("paplay", "/run/current-system/sw/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
+(cherry picked from commit ca6dc681539394a534b8ff21287a3a71efcab44e)
 
-Sure. I'm not too familiar with `substituteAll`. It's the `@...@` thing right?
+###### Motivation for this change
+
+I have not tested the backport. I only tested wether it builds.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109612
+base-commit: f5f66148b28b3d9b9b8381532052ad93a35d5d67
