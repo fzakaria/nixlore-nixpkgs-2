@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djvu2pdf: fix broken homepage URL
-Date: Sun, 17 Jan 2021 15:27:10 +0000
-Message-ID: <109587.merged.1610897230@nixpkgs.nixlore.dev>
-In-Reply-To: <109587@nixpkgs.nixlore.dev>
-References: <109587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hug: disable broken marshmallow tests
+Date: Sun, 17 Jan 2021 15:28:06 +0000
+Message-ID: <109615.rc559196912@nixpkgs.nixlore.dev>
+In-Reply-To: <109615.rc559170404@nixpkgs.nixlore.dev>
+References: <109615@nixpkgs.nixlore.dev> <109615.rc559170404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615#discussion_r559196912
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4682547f8e18c21ced294bfb09635ebe92e0164.
+> diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
+> @@ -20,19 +20,29 @@ buildPythonPackage rec {
+> [...]
+>    propagatedBuildInputs = [ falcon requests ];
+>  
+> -  checkInputs = [ mock marshmallow pytest numpy ];
+> -  checkPhase = ''
+> -    mv hug hug.hidden
+> -    # some tests attempt network access
+> -    PATH=$out/bin:$PATH pytest -k "not (test_request or test_datagram_request)"
+> +  checkInputs = [ mock marshmallow pytestCheckHook pytestrunner numpy ];
+
+@SuperSandro2000:  I added a `postPatch` hook that removes the pytest-runner dependency. PTAL
