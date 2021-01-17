@@ -1,37 +1,37 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nftables: 0.9.7 -> 0.9.8
-Date: Sun, 17 Jan 2021 15:59:25 +0000
-Message-ID: <109644.patch.a4984ea43648@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] iptables: 1.8.6 -> 1.8.7
+Date: Sun, 17 Jan 2021 15:59:26 +0000
+Message-ID: <109644.patch.e248668d1b09@nixpkgs.nixlore.dev>
 In-Reply-To: <109644@nixpkgs.nixlore.dev>
 References: <109644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109644/commits/a4984ea43648234040241bc973ec48b931937f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109644/commits/e248668d1b098346366004c4a3068faf909a8611
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nftables/default.nix | 4 ++--
+ pkgs/os-specific/linux/iptables/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index c5879fcc0214..b3625c22bec4 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+index 97c93db50b8a..a03d1aa98828 100644
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ b/pkgs/os-specific/linux/iptables/default.nix
+@@ -6,12 +6,12 @@
  with stdenv.lib;
  
  stdenv.mkDerivation rec {
--  version = "0.9.7";
-+  version = "0.9.8";
-   pname = "nftables";
+-  version = "1.8.6";
++  version = "1.8.7";
+   pname = "iptables";
  
    src = fetchurl {
-     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.bz2";
--    sha256 = "1c1c2475nifncv0ng8z77h2dpanlsx0bhqm15k00jb3a6a68lszy";
-+    sha256 = "1r4g22grhd4s1918wws9vggb8821sv4kkj8197ygxr6sar301z30";
+     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
+-    sha256 = "0rvp0k8a72h2snrdx48cfn75bfa0ycrd2xl3kjysbymq7q6gxx50";
++    sha256 = "1w6qx3sxzkv80shk21f63rq41c84irpx68k62m2cv629n1mwj2f1";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ pkgconfig pruneLibtoolFiles flex bison ];
