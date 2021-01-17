@@ -1,17 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
-Date: Sun, 17 Jan 2021 19:09:21 +0000
-Message-ID: <109608.c761863605@nixpkgs.nixlore.dev>
-In-Reply-To: <109608@nixpkgs.nixlore.dev>
-References: <109608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Sun, 17 Jan 2021 19:09:57 +0000
+Message-ID: <109561.c761863682@nixpkgs.nixlore.dev>
+In-Reply-To: <109561@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#issuecomment-761863605
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-761863682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good intention but normally we do not apply patches conditionally to prevent bit rot. I am not sure if it is okay here.
+> Hmm, I can't reproduce the failing test on my machine. Looking into it.
 
-The patched file is only compiled in on Linux, so it doesn't seem like a problem to me. But I'm not as experienced, so maybe it's a problem here as well.
+Keep in mind that I have sandbox enabled. Probably related to that.
