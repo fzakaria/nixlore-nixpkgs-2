@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gruvbox-dark-gtk: init at 1.0.1, gruvbox-dark-icons-gtk: init at 1.0.0
-Date: Sun, 17 Jan 2021 09:08:46 +0000
-Message-ID: <109585.rc559101482@nixpkgs.nixlore.dev>
-In-Reply-To: <109585.patch.6c1035033f59@nixpkgs.nixlore.dev>
-References: <109585@nixpkgs.nixlore.dev> <109585.patch.6c1035033f59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djvu2pdf: fix broken homepage URL
+Date: Sun, 17 Jan 2021 09:09:31 +0000
+Message-ID: <109587.rc559101708@nixpkgs.nixlore.dev>
+In-Reply-To: <109587.patch.7d886df96da9@nixpkgs.nixlore.dev>
+References: <109587@nixpkgs.nixlore.dev> <109587.patch.7d886df96da9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109585#discussion_r559101482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109587#discussion_r559101708
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  '';
-> +
-> +  dontDropIconThemeCache = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Gruvbox icons for GTK based desktop environments";
-> +    homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
-> +    license = licenses.gpl3;
+> diff --git a/pkgs/tools/typesetting/djvu2pdf/default.nix b/pkgs/tools/typesetting/djvu2pdf/default.nix
+> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = {
+>      description = "Convert DjVu files to PDF files";
+> -    homepage = "https://0x2a.at/s/projects/djvu2pdf";
+> +    homepage = "https://0x2a.at/site/projects/djvu2pdf/";
+>      license = lib.licenses.gpl2;
 
-gpl3Plus or gpl3Only?
+While we are at it. Could we change this to gpl2Plus or gpl2Only?
