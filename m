@@ -1,20 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-iam-authenticator: 0.4.0 -> 0.5.2
-Date: Sun, 17 Jan 2021 07:01:01 +0000
-Message-ID: <109015.c761745114@nixpkgs.nixlore.dev>
-In-Reply-To: <109015@nixpkgs.nixlore.dev>
-References: <109015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use mpi attribute consistently to provide a default MPI implementation
+Date: Sun, 17 Jan 2021 14:40:49 +0000
+Message-ID: <108983.c761823124@nixpkgs.nixlore.dev>
+In-Reply-To: <108983@nixpkgs.nixlore.dev>
+References: <108983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109015#issuecomment-761745114
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108983#issuecomment-761823124
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @NelsonJeppesen, as you say, if you didn't raise a pr we probably could do it here, to minimize actions.
-
-```console
-1 package built:
-aws-iam-authenticator
-```
+Rebased: resolved merge conflicts.
