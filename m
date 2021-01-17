@@ -1,27 +1,33 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starspace: init at 8aee0a950aa607c023e5c91cff518bec335b5df5
-Date: Sun, 17 Jan 2021 17:30:12 +0000
-Message-ID: <109651.rc559212495@nixpkgs.nixlore.dev>
-In-Reply-To: <109651.rc559211526@nixpkgs.nixlore.dev>
-References: <109651@nixpkgs.nixlore.dev> <109651.rc559211526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgs/development/{node-packages,web}: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 17:32:41 +0000
+Message-ID: <109656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109651#discussion_r559212495
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109656
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/starspace/default.nix b/pkgs/applications/science/machine-learning/starspace/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "starspace";
-> +  version = "8aee0a950aa607c023e5c91cff518bec335b5df5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "facebookresearch";
-> +    repo = "starspace";
-> +    rev = version;
+###### Motivation for this change
 
-Applied in https://github.com/NixOS/nixpkgs/pull/109651/commits/f6b9aa723fcf68ccd270b5278ceeacd3e431afc3
+Part of #108938
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109656
+base-commit: d87e126913a3ba87f26f5b0bada589d4cfa8e850
