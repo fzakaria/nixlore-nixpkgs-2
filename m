@@ -1,17 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/multiple-outputs.sh: fallback to REMOVE if out isn't in outputs
-Date: Sun, 17 Jan 2021 21:30:17 +0000
-Message-ID: <109599.c761883407@nixpkgs.nixlore.dev>
-In-Reply-To: <109599@nixpkgs.nixlore.dev>
-References: <109599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starspace: init at 8aee0a950aa607c023e5c91cff518bec335b5df5
+Date: Sun, 17 Jan 2021 21:34:57 +0000
+Message-ID: <109651.rc559241686@nixpkgs.nixlore.dev>
+In-Reply-To: <109651.rc559215581@nixpkgs.nixlore.dev>
+References: <109651@nixpkgs.nixlore.dev> <109651.rc559215581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109599#issuecomment-761883407
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109651#discussion_r559241686
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing in the current or planned PR should change cases where `$out` is used (the majority).
+> diff --git a/pkgs/applications/science/machine-learning/starspace/default.nix b/pkgs/applications/science/machine-learning/starspace/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "facebookresearch";
+> +    repo = "starspace";
+> +    inherit rev;
+> +    sha256 = "0sc7a37z1skb9377a1qs8ggwrkz0nmpybx7sms38xj05b702kbvj";
+> +  };
+> +
+> +  nativeBuildInputs = [ boost165 ];
 
-AFAIK `REMOVE` only works for the `moveToOutput` function &ndash; but yes, it's meant to change that move into a remove.  The usual `${!outputFoo}` will fail (I think we have that set for undefined variables in stdenv now), so standard configure phases would fail with it, I expect.
+> This seems like to belong rather to buildInputs.
+
+Applied in f8b69fa6d2fcf54548795e3e04845f304efb3a30
+
+> Also are you use newer boost cannot be used?
+
+[The documentation for StarSpace explicitly mentions Boost 1.63](https://github.com/facebookresearch/StarSpace#requirements), which was deleted from nixpkgs some time ago. So I used 1.65 which seems to work. 
+No idea if if works with a newer version but why would we want to deviate so much from the official requirements?
