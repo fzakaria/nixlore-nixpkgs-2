@@ -1,25 +1,27 @@
-From: "djanatyn" <djanatyn@users.noreply.github.com>
+From: "tchanny" <tchanny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linuxPackages.gvusb2: init at 2020-07-27-unstable
-Date: Sun, 17 Jan 2021 18:33:26 +0000
-Message-ID: <109560.c761858481@nixpkgs.nixlore.dev>
-In-Reply-To: <109560@nixpkgs.nixlore.dev>
-References: <109560@nixpkgs.nixlore.dev>
+Subject: go 1.15.6 problem with crypto/x509 and net/http
+Date: Sun, 17 Jan 2021 18:37:13 +0000
+Message-ID: <109660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109560#issuecomment-761858481
-X-GitHub-Login: djanatyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109660
+X-GitHub-Login: tchanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
->   trying https://github.com/Isaac-Lozano/gvusb2/archive/811fb0f6ee4ef62e0e346a293bb5e3b61ad10b7d.tar.gz
-> 
-> % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-> Dload  Upload   Total   Spent    Left  Speed
-> 0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-> curl: (22) The requested URL returned error: 404
-> error: cannot download source from any mirror
-> ```
 
-Sorry, I changed `pname` without rebuilding. I pushed the correct repo name: https://github.com/NixOS/nixpkgs/pull/109560/commits/657b7b899f5bcd8bd5fa3416219826706337cbd4
+Hello! I've got a problem with net/http on Golang.
+When I run the scripts I get an error in the terminal:
+# crypto/x509
+In file included from /usr/local/go/src/crypto/x509/root_cgo_darwin_amd64. go: 21:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/Security.h:28:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecCertificate.h:51:10: fatal error: the file 'Security/x509defs. h' not found
+#include <Security/x509defs. h>
+^~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecCertificate.h:51:10 note: to find x509defs header '.h' under 'security' (loaded from '/library/developer/CommandLineTools/SDKs/MacOSX.SDK/system/libraries/frameworks')
+1 error is generated.
+What is the problem?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109660
