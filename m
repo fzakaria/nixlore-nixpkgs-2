@@ -1,22 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny: 0.7.0 -> 0.8.0
-Date: Sun, 17 Jan 2021 12:13:56 +0000
-Message-ID: <109568.c761802359@nixpkgs.nixlore.dev>
-In-Reply-To: <109568@nixpkgs.nixlore.dev>
-References: <109568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 0.10.1 -> 1.0.0 (fixes CVE-2021-3028)
+Date: Sun, 17 Jan 2021 12:14:23 +0000
+Message-ID: <109569.c761802425@nixpkgs.nixlore.dev>
+In-Reply-To: <109569@nixpkgs.nixlore.dev>
+References: <109569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109568#issuecomment-761802359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109569#issuecomment-761802425
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- tiny
+```
+hash mismatch in fixed-output derivation '/nix/store/1haqdfxiga6qf0c5pxlxv961agf6yy53-source':
+  wanted: sha256:1yg3p64g817x46c39c66yra02fak7yax25yy7ff56wgw67qpa5rw
+  got:    sha256:14yf71iwgk78nw8w0bpijsnnl4vg3bvxsw3vvypxmbrc1nh0bdha
+```
