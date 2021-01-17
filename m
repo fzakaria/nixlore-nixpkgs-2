@@ -1,27 +1,23 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.noannoyance: init at unstable
-Date: Sun, 17 Jan 2021 18:49:38 +0000
-Message-ID: <109658.rc559222367@nixpkgs.nixlore.dev>
-In-Reply-To: <109658.rc559216360@nixpkgs.nixlore.dev>
-References: <109658@nixpkgs.nixlore.dev> <109658.rc559216360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypck: 0.7.8 -> 0.7.9
+Date: Sun, 17 Jan 2021 18:50:21 +0000
+Message-ID: <109646.c761860746@nixpkgs.nixlore.dev>
+In-Reply-To: <109646@nixpkgs.nixlore.dev>
+References: <109646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109658#discussion_r559222367
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109646#issuecomment-761860746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/noannoyance/default.nix b/pkgs/desktops/gnome-3/extensions/noannoyance/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    mkdir -p $out/share/gnome-shell/extensions/${uuid}
-> +    cp metadata.json extension.js $out/share/gnome-shell/extensions/${uuid}
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Removes the 'Window is ready' notification and puts the window into focus";
-> +    homepage = "https://github.com/BjoernDaase/noannoyance";
-> +    license = licenses.gpl2;
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-It does not specify "or later" anywhere, so I assume its gpl2Only, though I'm not an expert on licensing matters.
+Result of `nixpkgs-review pr 109646` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.pypck
+- python39Packages.pypck
