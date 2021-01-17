@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.7.1 -> 1.7.2, fixes CVE-2021-21259
-Date: Sun, 17 Jan 2021 13:15:37 +0000
-Message-ID: <109484.c761811122@nixpkgs.nixlore.dev>
-In-Reply-To: <109484@nixpkgs.nixlore.dev>
-References: <109484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ns-3: Fix hash for 3.33
+Date: Sun, 17 Jan 2021 13:16:25 +0000
+Message-ID: <109547.c761811226@nixpkgs.nixlore.dev>
+In-Reply-To: <109547@nixpkgs.nixlore.dev>
+References: <109547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109484#issuecomment-761811122
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109547#issuecomment-761811226
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 do you also take care of the backport?
+> Result of `nixpkgs-review pr 109547` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I usually do not backport things or review them.
+Afraid I cannot try to find out if this is normal or not as I do not own any macOS machine.
