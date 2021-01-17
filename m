@@ -1,34 +1,37 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libnftnl: 1.1.8 -> 1.1.9, nftables: 0.9.7 -> 0.9.8, iptables: 1.8.6 -> 1.8.7
-Date: Sun, 17 Jan 2021 15:59:23 +0000
-Message-ID: <109644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libnftnl: 1.1.8 -> 1.1.9
+Date: Sun, 17 Jan 2021 15:59:24 +0000
+Message-ID: <109644.patch.09be3283b6b2@nixpkgs.nixlore.dev>
+In-Reply-To: <109644@nixpkgs.nixlore.dev>
+References: <109644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109644/commits/09be3283b6b2e13f6afbaa9b1846352981cdc3d8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update packages:
- - libnftnl to 1.1.9
- - nftables to 0.9.8
- - iptables to 1.8.7
-
-Added nf_tables netdev REJECT support.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109644
-base-commit: f4f60c7cee7af1090c2276eaa12dd5fc116abbc3
+ pkgs/development/libraries/libnftnl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
+index 3da2ccce4422..d2bb4f44e8d0 100644
+--- a/pkgs/development/libraries/libnftnl/default.nix
++++ b/pkgs/development/libraries/libnftnl/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, libmnl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.1.8";
++  version = "1.1.9";
+   pname = "libnftnl";
+ 
+   src = fetchurl {
+     url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
+-    sha256 = "04dp797llg3cqzivwrql30wg9mfr0ngnp0v5gs7jcdmp11dzm8q4";
++    sha256 = "16jbp4fs5dz2yf4c3bl1sb48x9x9wi1chv39zwmfgya1k9pimcp9";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
