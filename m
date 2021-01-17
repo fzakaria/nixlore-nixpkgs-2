@@ -1,31 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.roombapy: init at 1.6.2-1
-Date: Sun, 17 Jan 2021 16:31:40 +0000
-Message-ID: <109642.rc559205057@nixpkgs.nixlore.dev>
-In-Reply-To: <109642.patch.607505005e6d@nixpkgs.nixlore.dev>
-References: <109642@nixpkgs.nixlore.dev> <109642.patch.607505005e6d@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 16:32:00 +0000
+Message-ID: <109642.c761839945@nixpkgs.nixlore.dev>
+In-Reply-To: <109642@nixpkgs.nixlore.dev>
+References: <109642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109642#discussion_r559205057
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109642#issuecomment-761839945
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0rw60j6ygfbl4mplpgz6iiambv2gbdlf0wgfp4z3z52a2sm0n9a8";
-> +  };
-> +
-> +  propagatedBuildInputs = [ paho-mqtt ];
-> +
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-  pythonImportsCheck = [ "roombapy" ];
-```
+Result of `nixpkgs-review pr 109642` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-see https://nixos.org/manual/nixpkgs/unstable/#python
+3 packages built:
+
+- python37Packages.roombapy
+- python38Packages.roombapy
+- python39Packages.roombapy
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.roombapy:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+
+python38Packages.roombapy:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+
+python39Packages.roombapy:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
