@@ -1,34 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] theHarvester: 3.1 -> 3.2.2
-Date: Sun, 17 Jan 2021 22:47:16 +0000
-Message-ID: <109667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.censys: init at 1.1.0
+Date: Sun, 17 Jan 2021 22:47:17 +0000
+Message-ID: <109667.patch.7358662028a8@nixpkgs.nixlore.dev>
+In-Reply-To: <109667@nixpkgs.nixlore.dev>
+References: <109667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109667/commits/7358662028a82db4715868fdd3610383f84ea6e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.2.2
-
-Change log: https://github.com/laramies/theHarvester/releases/tag/3.2.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109667
-base-commit: f9ced01f4ac5c269e2ce73ec629cad115b0c725d
+ .../python-modules/censys/default.nix         | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/censys/default.nix
+
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+new file mode 100644
+index 000000000000..561d9651fed8
+--- /dev/null
++++ b/pkgs/development/python-modules/censys/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, backoff
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, requests
++, pytestcov
++, requests-mock
++, parameterized
++}:
++
++buildPythonPackage rec {
++  pname = "censys";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "censys";
++    repo = "censys-python";
++    rev = "v${version}";
++    sha256 = "0vvd13g48i4alnqil98zc09zi5kv6l2s3kdfyg5syjxvq4lfd476";
++  };
++
++  propagatedBuildInputs = [
++    backoff
++    requests
++  ];
++
++  checkInputs = [
++    pytestcov
++    pytestCheckHook
++    requests-mock
++    parameterized
++  ];
++
++  # The tests want to write a configuration file
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    mkdir -p $HOME
++    '';
++  # All other tests require an API key
++  pytestFlagsArray = [ "tests/test_config.py" ];
++  pythonImportsCheck = [ "censys" ];
++
++  meta = with lib; {
++    description = "Python API wrapper for the Censys Search Engine (censys.io)";
++    homepage = "https://github.com/censys/censys-python";
++    license = with licenses; [ asl20 ];
++    maintainers = [ maintainers.fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 195fee99a907..21abf91b483b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1171,6 +1171,8 @@ in {
+ 
+   cement = callPackage ../development/python-modules/cement { };
+ 
++  censys = callPackage ../development/python-modules/censys { };
++
+   connect-box = callPackage ../development/python-modules/connect_box { };
+ 
+   cerberus = callPackage ../development/python-modules/cerberus { };
