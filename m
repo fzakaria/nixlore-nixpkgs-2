@@ -1,33 +1,36 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-readme: init at 3.2.0
-Date: Sun, 17 Jan 2021 00:27:10 +0000
-Message-ID: <109591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add baloo
+Date: Sun, 17 Jan 2021 00:27:11 +0000
+Message-ID: <109591.patch.4b385fc9b3fb@nixpkgs.nixlore.dev>
+In-Reply-To: <109591@nixpkgs.nixlore.dev>
+References: <109591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109591/commits/4b385fc9b3fbcb207faaa252cfbe9e0e1f7c8d64
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds cargo-readme to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109591
-base-commit: 326255d53fa122b17042e53eab269f20eb5f9a47
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 50efa11c97c6..438c5de54030 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -970,6 +970,12 @@
+     email = "sivaraman.balaji@gmail.com";
+     name = "Balaji Sivaraman";
+   };
++  baloo = {
++    email = "nixpkgs@superbaloo.net";
++    github = "baloo";
++    githubId = 59060;
++    name = "Arthur Gautier";
++  };
+   balsoft = {
+     email = "balsoft75@gmail.com";
+     github = "balsoft";
