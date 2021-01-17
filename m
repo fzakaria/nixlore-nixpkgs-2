@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/tools: pkgconfig -> pkg-config (2)
-Date: Sun, 17 Jan 2021 10:33:20 +0000
-Message-ID: <109613.rc559141257@nixpkgs.nixlore.dev>
-In-Reply-To: <109613@nixpkgs.nixlore.dev>
-References: <109613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
+Date: Sun, 17 Jan 2021 10:33:51 +0000
+Message-ID: <109608.r570043711@nixpkgs.nixlore.dev>
+In-Reply-To: <109608@nixpkgs.nixlore.dev>
+References: <109608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109613#discussion_r559141257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#pullrequestreview-570043711
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
-> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
->      "MANDIR=$(out)/share/man"
->      "DOCDIR=$(out)/share/doc/apk"
->      "INCLUDEDIR=$(out)/include"
-> -    "PKGCONFIGDIR=$(out)/lib/pkgconfig"
-> +    "PKGCONFIGDIR=$(out)/lib/pkg-config"
+Approved.
 
-I think this is an accident.
+Looks good. Thank you!
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
