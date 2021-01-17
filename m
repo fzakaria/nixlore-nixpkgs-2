@@ -1,19 +1,20 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [backport] zoom-us: 5.3.469451.0927 -> 5.4.53350.1027
-Date: Sun, 17 Jan 2021 18:04:27 +0000
-Message-ID: <109612.c761853820@nixpkgs.nixlore.dev>
-In-Reply-To: <109612@nixpkgs.nixlore.dev>
-References: <109612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 18:06:49 +0000
+Message-ID: <109648.rc559216991@nixpkgs.nixlore.dev>
+In-Reply-To: <109648@nixpkgs.nixlore.dev>
+References: <109648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109612#issuecomment-761853820
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109648#discussion_r559216991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109612` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/java-modules/maven-minimal.nix b/pkgs/development/java-modules/maven-minimal.nix
+> @@ -1,6 +1,6 @@
+> -{ stdenv, pkgs }:
+> +{ stdenv, lib, pkgs }:
 
-  1 package built:
-
-- zoom-us
+We should really remove pkgs here.
