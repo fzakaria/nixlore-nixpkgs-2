@@ -1,174 +1,172 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/openvpn: add network namespace support
-Date: Sun, 17 Jan 2021 15:58:09 +0000
-Message-ID: <109643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/netns: init module to manage network namespaces
+Date: Sun, 17 Jan 2021 15:58:10 +0000
+Message-ID: <109643.patch.69e4bed0049e@nixpkgs.nixlore.dev>
+In-Reply-To: <109643@nixpkgs.nixlore.dev>
+References: <109643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109643/commits/69e4bed0049ea1f1769d5ff23b4f5d37ba3fc259
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is working enough for me so far but may benefit from reviews and tests before being merged.
-I am not sure how to handle the `DNS` option from `DHCP`, currently `/etc/netns/${netns}/resolv.conf` is always set (`ip netns` bind mounting it onto `/etc/resolv.conf`) but maybe it should be guarded by a NixOS option. I've also not tested the interaction with `updateResolvConf`.
-
-###### Motivation for this change
-Add [network namespace](https://www.man7.org/linux/man-pages/man8/ip-netns.8.html) support to OpenVPN.
-This enables to move the OpenVPN interface and selected systemd services in a dedicated network namespace without the physical network interfaces.
-
-###### Things done
-- [X] Add `services.netns` module to create network namespaces and have systemd services depend upon it.
-- [X] Add `services.netns.${netns}.sysctl` to configure `sysctl`s within network namespaces, and inherit defaults from `boot.kernel.sysctl`.
-- [X] Add `services.netns.${netns}.nftables` to configure the firewall using `nftables` within network namespaces, iif. `networking.nftables.enable` is `true`.
-- [X] Move to `services.openvpn.settings` option using `freeformType`.
-- [X] Add option `services.openvpn.server.${server}.netns`. Note that this requires `script-security = 2` because after `ip link` has moved `openvpn`'s device the network configuration has to be done from scratch within the network namespace.
-- [X] Alias `services.openvpn.server.${server}.{up,down}` to `services.openvpn.server.${server}.settings.{up,down}`, using `mkAliasAndWrapDefsWithPriority`.
-- [X] Add `services.openvpn.server.${server}.enable`.
-
-###### Example
-This creates the `riseup` network namespace, start an `openvpn` in the initial network namespace, and then move `openvpn`'s interface to that `riseup` network namespace.
-```nix
-{ pkgs, lib, config, ... }:
-let
-  netns = "riseup";
-  inherit (config.services) openvpn;
-  apiUrl = "https://api.black.riseup.net/3/cert";
-  ca = pkgs.fetchurl {
-    url = "https://black.riseup.net/ca.crt";
-    hash = "sha256-Zdvnfz2k7iWlbgmmcUJrpJZ1dp7o0qXeJhP0HWJD7ro=";
-  } + "";
-  key-cert = "/run/openvpn-${netns}/key+cert.pem";
-in
-{
-services.openvpn.servers.${netns} = {
-  inherit netns;
-  settings = {
-    remote =
-      # amsterdam
-      ["212.83.182.127" "212.83.165.160" "212.129.4.141"] ++
-      # miami
-      ["37.218.244.249" "37.218.244.251"] ++
-      # montreal
-      ["199.58.83.10" "199.58.83.10" "199.58.83.12"] ++
-      # new-york
-      ["185.220.103.12"] ++
-      # paris
-      ["212.83.146.228" "212.83.143.67" "163.172.126.44"] ++
-      # seattle
-      ["198.252.153.28" "198.252.153.28"] ++
-      [];
-    remote-random = true;
-    port = "443";
-    proto = "tcp";
-    inherit ca;
-    key = key-cert;
-    cert = key-cert;
-
-    auth = "SHA1";
-    cipher = "AES-128-CBC";
-    client = true;
-    dev = "ov-${netns}";
-    dev-type = "tun";
-    keepalive = "10 30";
-    nobind = true;
-    persist-key = true;
-    persist-tun = true;
-    remote-cert-tls = "server";
-    reneg-sec = 0;
-    script-security = 2;
-    tls-cipher = "DHE-RSA-AES128-SHA";
-    tls-client = true;
-    tun-ipv6 = true;
-    up-restart = true;
-    verb = 3;
-  };
-};
-systemd.services."openvpn-${netns}" = {
-  preStart = ''
-    set -e
-    ${pkgs.curl}/bin/curl -X POST --cacert ${ca} -o ${key-cert} -Ls ${apiUrl}
-    chmod 700 ${key-cert}
-  '';
-  serviceConfig = {
-    RuntimeDirectory = [ "openvpn-${netns}" ];
-    RuntimeDirectoryMode = "0700";
-  };
-};
-networking.nftables.ruleset = ''
-  add rule inet filter fw2net meta skuid root tcp dport 443 counter accept comment "OpenVPN Riseup"
-'';
-services.netns.namespaces.${netns} = {
-  nftables = ''
-    include "${../../../../networking/nftables.txt}"
-    table inet filter {
-      chain input {
-        type filter hook input priority filter
-        policy drop
-        iifname lo accept
-        jump check-tcp
-        ct state { established, related } accept
-        jump accept-connectivity-input
-        jump check-broadcast
-        ct state invalid drop
-      }
-      chain forward {
-        type filter hook forward priority filter
-        policy drop
-        jump accept-connectivity-forward
-      }
-      chain output {
-        type filter hook output priority filter
-        policy drop
-        oifname lo accept
-        ct state { related, established } accept
-        jump accept-connectivity-output
-      }
-    }
-  '';
-};
-}
-```
-This excerpt puts `transmission` in that `riseup` network namespace.
-```nix
-let
-  netns = "riseup";
-  inherit (config.services) transmission;
-in
-{                         
-  systemd.services.transmission = {
-    after = [ "netns-${netns}.service" ];
-    requires = [ "netns-${netns}.service" ];
-    unitConfig.JoinsNamespaceOf = ["netns-${netns}.service"];
-    # Alternatively: serviceConfig.NetworkNamespacePath = "/var/run/netns/${netns}";
-    serviceConfig.BindReadOnlyPaths = ["/etc/netns/${netns}/resolv.conf:/etc/resolv.conf"];
-    serviceConfig.PrivateNetwork = true;
-  };
-  # Open the firewall within the riseup network namespace.
-  services.netns.namespaces.${netns}.nftables = ''
-    table inet filter {
-      chain input {
-        meta l4proto { tcp, udp } th dport ${toString transmission.settings.peer-port} counter accept comment "Transmission"
-      }
-      chain output {
-        meta skuid ${transmission.user} counter accept comment "Transmission"
-      }
-    }
-  '';
-}
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109643
-base-commit: 86122fa2bb8b9a36356202ce85add9e3de821886
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/networking/netns.nix | 134 ++++++++++++++++++++
+ 2 files changed, 135 insertions(+)
+ create mode 100644 nixos/modules/services/networking/netns.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 62af18754cb5..ef3aa0b0c0ac 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1287,6 +1287,7 @@
+   ./services/networking/netbird.nix
+   ./services/networking/netbird/server.nix
+   ./services/networking/netclient.nix
++  ./services/networking/netns.nix
+   ./services/networking/networkd-dispatcher.nix
+   ./services/networking/networkmanager.nix
+   ./services/networking/newt.nix
+diff --git a/nixos/modules/services/networking/netns.nix b/nixos/modules/services/networking/netns.nix
+new file mode 100644
+index 000000000000..2fde0a96c617
+--- /dev/null
++++ b/nixos/modules/services/networking/netns.nix
+@@ -0,0 +1,134 @@
++{
++  pkgs,
++  lib,
++  config,
++  options,
++  ...
++}:
++with lib;
++let
++  cfg = config.services.netns;
++  inherit (config) networking;
++  # Escape as required by: https://www.freedesktop.org/software/systemd/man/systemd.unit.html
++  escapeUnitName =
++    name:
++    lib.concatMapStrings (s: if lib.isList s then "-" else s) (
++      builtins.split "[^a-zA-Z0-9_.\\-]+" name
++    );
++in
++{
++  options.services.netns = {
++    namespaces = mkOption {
++      description = ''
++        Network namespaces to create.
++
++        Other services can join a network namespace named `netns` with:
++        ```
++        PrivateNetwork=true;
++        JoinsNamespaceOf="netns-''${netns}.service";
++        ```
++
++        So can `iproute2` with: `ip -n ''${netns}`
++
++        ::: {.warning}
++        You should usually create (or update via your VPN configuration's up script)
++        a file named `/etc/netns/''${netns}/resolv.conf`
++        that will be bind-mounted by `ip -n ''${netns}` onto `/etc/resolv.conf`,
++        which you'll also want to configure in the services joining this network namespace:
++        ```
++        BindReadOnlyPaths = ["/etc/netns/''${netns}/resolv.conf:/etc/resolv.conf"];
++        ```
++        :::
++      '';
++      default = { };
++      type = types.attrsOf (
++        types.submodule {
++          options.nftables = mkOption {
++            description = "Nftables ruleset within the network namespace.";
++            type = types.lines;
++            default = networking.nftables.ruleset;
++            defaultText = "config.networking.nftables.ruleset";
++          };
++          options.sysctl = options.boot.kernel.sysctl // {
++            description = "sysctl within the network namespace.";
++            default = config.boot.kernel.sysctl;
++            defaultText = literalMD "config.boot.kernel.sysctl";
++          };
++          options.service = mkOption {
++            description = "Systemd configuration specific to this netns service";
++            type = types.attrs;
++            default = { };
++          };
++        }
++      );
++    };
++  };
++  config = {
++    systemd.services = mapAttrs' (
++      name: c:
++      nameValuePair "netns-${escapeUnitName name}" (mkMerge [
++        {
++          description = "${name} network namespace";
++          before = [ "network.target" ];
++          serviceConfig = {
++            Type = "oneshot";
++            RemainAfterExit = true;
++            # Explanation: let systemd create the netns so that PrivateNetwork=true
++            # with JoinsNamespaceOf="netns-${name}.service" works.
++            PrivateNetwork = true;
++            # Explanation: PrivateNetwork=true implies PrivateMounts=true by default,
++            # which would prevent the persisting and sharing of /var/run/netns/$name
++            # causing `ip netns exec $name $SHELL` outside of this service to fail with:
++            # Error: Peer netns reference is invalid.
++            # As `stat -f -c %T /var/run/netns/$name` would not be "nsfs" in those mntns.
++            # See https://serverfault.com/questions/961504/cannot-create-nested-network-namespace
++            PrivateMounts = false;
++            ExecStart = [
++              # Explanation: register the netns with a binding mount
++              # to /var/run/netns/$name to keep it alive,
++              # and make sure resolv.conf can be used in BindReadOnlyPaths=
++              # For propagating changes in that file to the services bind mounting it,
++              # updating must not remove the file, but only truncate it.
++              (pkgs.writeShellScript "ip-netns-attach" ''
++                ${pkgs.iproute2}/bin/ip netns attach ${escapeShellArg name} $$
++                mkdir -p /etc/netns/${escapeShellArg name}
++                touch /etc/netns/${escapeShellArg name}/resolv.conf
++              '')
++
++              # Explanation: activating the loopback interface is almost always a good thing.
++              "${pkgs.iproute2}/bin/ip link set dev lo up"
++
++              # Explanation: use --ignore because some keys
++              # may no longer exist in that new namespace,
++              # like net.ipv6.conf.eth0.addr_gen_mode or net.core.rmem_max
++              ''
++                ${pkgs.procps}/bin/sysctl --ignore -p ${
++                  pkgs.writeScript "sysctl" (
++                    concatStrings (
++                      mapAttrsToList (
++                        n: v: optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
++                      ) c.sysctl
++                    )
++                  )
++                }
++              ''
++            ]
++            ++
++              # Description: load the nftables ruleset of this netns.
++              optional networking.nftables.enable (
++                pkgs.writeScript "nftables-ruleset" ''
++                  #!${pkgs.nftables}/bin/nft -f
++                  flush ruleset
++                  ${c.nftables}
++                ''
++              );
++            # Description: unregister the netns from the tracking mecanism of iproute2.
++            ExecStop = "${pkgs.iproute2}/bin/ip netns delete ${escapeShellArg name}";
++          };
++        }
++        c.service
++      ])
++    ) cfg.namespaces;
++    meta.maintainers = with lib.maintainers; [ julm ];
++  };
++}
