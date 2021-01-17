@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
-Date: Sun, 17 Jan 2021 09:05:00 +0000
-Message-ID: <109608.rc559100981@nixpkgs.nixlore.dev>
-In-Reply-To: <109608.patch.0915191925e1@nixpkgs.nixlore.dev>
-References: <109608@nixpkgs.nixlore.dev> <109608.patch.0915191925e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reckon: 0.4.4 -> 0.6.0
+Date: Sun, 17 Jan 2021 09:05:58 +0000
+Message-ID: <109610.c761758310@nixpkgs.nixlore.dev>
+In-Reply-To: <109610@nixpkgs.nixlore.dev>
+References: <109610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#discussion_r559100981
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109610#issuecomment-761758310
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch b/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/lib/notification/notify_linux.go
-> ++++ b/lib/notification/notify_linux.go
-> +@@ -32,7 +32,7 @@ func Send(title, text string, critical, sound bool) error {
-> + 		if critical {
-> + 			soundName = "complete"
-> + 		}
-> +-		exec.Command("paplay", "/usr/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
-> ++		exec.Command("paplay", "/run/current-system/sw/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
+Result of `nixpkgs-review pr 109610` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder if we could use substituteAll in patches and reference `pkgs.sound-theme-freedesktop` for a proper not-hardcoded path.
+  1 package built:
+
+- reckon
