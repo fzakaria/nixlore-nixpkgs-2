@@ -1,34 +1,38 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: limit disable-elf-hack to arm, x86{,_64}
-Date: Sun, 17 Jan 2021 03:36:55 +0000
-Message-ID: <109598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: limit disable-elf-hack to arm, x86{,_64}
+Date: Sun, 17 Jan 2021 03:36:56 +0000
+Message-ID: <109598.patch.00b75b7024d2@nixpkgs.nixlore.dev>
+In-Reply-To: <109598@nixpkgs.nixlore.dev>
+References: <109598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109598/commits/00b75b7024d2852f5f7044dd4381322d2e8f262f
 X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a follow up to #106617 which brought LTO support but broke the AArch64 Firefox builds.
-
-cc @lovesegfault
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is a follow up to #106617 which brought LTO support but broke the
+AArch64 Firefox builds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109598
-base-commit: 2fbc36f3d891c86ae34dc0414bc78e74e8911218
+ pkgs/applications/networking/browsers/firefox/common.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 123c3cc08a6b..663a7dd47359 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -296,10 +296,9 @@ buildStdenv.mkDerivation ({
+   #   https://bugzilla.mozilla.org/show_bug.cgi?id=1538724
+   # elf-hack is broken when using clang+lld:
+   #   https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
+-  ++ lib.optionals ltoSupport [
+-    "--enable-lto"
+-    "--disable-elf-hack"
+-  ] ++ lib.optional (ltoSupport && !buildStdenv.isDarwin) "--enable-linker=lld"
++  ++ lib.optional ltoSupport "--enable-lto"
++  ++ lib.optional (ltoSupport && (buildStdenv.isAarch32 || buildStdenv.isi686 || buildStdenv.isx86_64)) "--disable-elf-hack"
++  ++ lib.optional (ltoSupport && !buildStdenv.isDarwin) "--enable-linker=lld"
+ 
+   ++ flag alsaSupport "alsa"
+   ++ flag pulseaudioSupport "pulseaudio"
