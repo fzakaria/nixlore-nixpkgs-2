@@ -1,12 +1,12 @@
 From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin: generate apple packages preparing for update macos sdk
-Date: Sun, 17 Jan 2021 17:38:56 +0000
-Message-ID: <108590.rc559213670@nixpkgs.nixlore.dev>
-In-Reply-To: <108590.rc559200700@nixpkgs.nixlore.dev>
-References: <108590@nixpkgs.nixlore.dev> <108590.rc559200700@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 17:41:13 +0000
+Message-ID: <108590.rc559213958@nixpkgs.nixlore.dev>
+In-Reply-To: <108590.rc559204620@nixpkgs.nixlore.dev>
+References: <108590@nixpkgs.nixlore.dev> <108590.rc559204620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590#discussion_r559213670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590#discussion_r559213958
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
 > @@ -135,125 +138,135 @@ let
 > [...]
-> -    inherit version;
-> -    name = "${name}-${version}";
-> +  fetchAppleOnSDK = sdkName: sha256: pname: let
-> +    version = sdkNames.${sdkName}.${pname};
-> +  in fetchApple pname version sha256;
+>  
+>      # TODO(matthewbauer):
+>      # To be removed, once I figure out how to build a newer Security version.
+> -    Security      = applePackage "Security/boot.nix" "osx-10.9.5"      "1nv0dczf67dhk17hscx52izgdcyacgyy12ag0jh6nl5hmfzsn8yy" {};
+> +    Security        = applePackageOnSDK "Security/boot.nix" "osx-10.9.5"      "1nv0dczf67dhk17hscx52izgdcyacgyy12ag0jh6nl5hmfzsn8yy" {};
+>    };
 > +
-> +  appleDerivation_ = pname: version: sdkName: sha256: attrs: stdenv.mkDerivation ({
-> +    name = "${pname}-${version}-${sdkName}";
+> +  packages = developerToolsPackages // macosPackages // stubPackages;
 
-I prefer using the full name `${pname}-${version}-${sdkPname}-${sdkVersion}` like `xnu-7195.50.7.100.1-macos-11.0.1`, because it's clear and some packages may be in multiple SDKs, say `bootstrap_cmds-121-macos-11.0.1` and `bootstrap_cmds-116-developer-tools-11.3.1`, we can distinguish by name easily.
+Yes, right now it is. Next step if we remove a line in `stubPackages`, then the package will be updated.
