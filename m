@@ -1,36 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.adext: init at 0.3
-Date: Sun, 17 Jan 2021 20:10:29 +0000
-Message-ID: <109664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.adext: init at 0.3
+Date: Sun, 17 Jan 2021 20:10:30 +0000
+Message-ID: <109664.patch.c361307da34b@nixpkgs.nixlore.dev>
+In-Reply-To: <109664@nixpkgs.nixlore.dev>
+References: <109664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109664/commits/c361307da34b0c282a4d9cb316e9126d92e00240
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python extension for AlarmDecoder
-
-https://github.com/ajschmidt8/adext
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109664
-base-commit: 50cbe8b51767bb8d3ce61c8c7f9fcffec657c92f
+ .../python-modules/adext/default.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/adext/default.nix
+
+diff --git a/pkgs/development/python-modules/adext/default.nix b/pkgs/development/python-modules/adext/default.nix
+new file mode 100644
+index 000000000000..f3818c93188b
+--- /dev/null
++++ b/pkgs/development/python-modules/adext/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, alarmdecoder
++}:
++
++buildPythonPackage rec {
++  pname = "adext";
++  version = "0.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "184qxw6i5ixnhgkjnby4zwn4jg90mxb8xy9vbg80x5w331p4z50f";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "alarmdecoder==1.13.2" "alarmdecoder>=1.13.2"
++  '';
++
++  propagatedBuildInputs = [ alarmdecoder ];
++
++  # Tests are not published yet
++  doCheck = false;
++  pythonImportsCheck = [ "adext" ];
++
++  meta = with lib; {
++    description = "Python extension for AlarmDecoder";
++    homepage = "https://github.com/ajschmidt8/adext";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 195fee99a907..53a0834b8c30 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -174,6 +174,8 @@ in {
+ 
+   addic7ed-cli = callPackage ../development/python-modules/addic7ed-cli { };
+ 
++  adext = callPackage ../development/python-modules/adext { };
++
+   adguardhome = callPackage ../development/python-modules/adguardhome { };
+ 
+   advantage-air = callPackage ../development/python-modules/advantage-air { };
