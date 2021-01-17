@@ -1,19 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-big-picture: 0.10.1 -> 1.0.0 (fixes CVE-2021-3028)
-Date: Sun, 17 Jan 2021 12:14:23 +0000
-Message-ID: <109569.c761802425@nixpkgs.nixlore.dev>
-In-Reply-To: <109569@nixpkgs.nixlore.dev>
-References: <109569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartmontools: 7.1 -> 7.2 and devicedb updated to latest
+Date: Sun, 17 Jan 2021 12:17:09 +0000
+Message-ID: <109566.c761802736@nixpkgs.nixlore.dev>
+In-Reply-To: <109566@nixpkgs.nixlore.dev>
+References: <109566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109569#issuecomment-761802425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109566#issuecomment-761802736
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-hash mismatch in fixed-output derivation '/nix/store/1haqdfxiga6qf0c5pxlxv961agf6yy53-source':
-  wanted: sha256:1yg3p64g817x46c39c66yra02fak7yax25yy7ff56wgw67qpa5rw
-  got:    sha256:14yf71iwgk78nw8w0bpijsnnl4vg3bvxsw3vvypxmbrc1nh0bdha
-```
+Result of `nixpkgs-review pr 109566` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- haskellPackages.libzfs
+- sanoid
+- smartmontools
