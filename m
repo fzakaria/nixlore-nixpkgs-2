@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Repackage snapper-gui
-Date: Sun, 17 Jan 2021 13:14:30 +0000
-Message-ID: <109604.merged.1610889270@nixpkgs.nixlore.dev>
-In-Reply-To: <109604@nixpkgs.nixlore.dev>
-References: <109604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.10.5 -> 3.11.1
+Date: Sun, 17 Jan 2021 13:14:34 +0000
+Message-ID: <109606.c761810966@nixpkgs.nixlore.dev>
+In-Reply-To: <109606@nixpkgs.nixlore.dev>
+References: <109606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109606#issuecomment-761810966
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6454c89e9df32c414314fccbacd5805d89fa835e.
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- amass
