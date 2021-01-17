@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dovecot: add lua support
-Date: Sun, 17 Jan 2021 08:44:34 +0000
-Message-ID: <109551.rc559098574@nixpkgs.nixlore.dev>
-In-Reply-To: <109551.rc559004718@nixpkgs.nixlore.dev>
-References: <109551@nixpkgs.nixlore.dev> <109551.rc559004718@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 08:45:37 +0000
+Message-ID: <109551.rc559098677@nixpkgs.nixlore.dev>
+In-Reply-To: <109551.rc558982650@nixpkgs.nixlore.dev>
+References: <109551@nixpkgs.nixlore.dev> <109551.rc558982650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109551#discussion_r559098574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109551#discussion_r559098677
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -44,6 +47,11 @@ stdenv.mkDerivation rec {
-> [...]
->      # The symlinking needs to be done in NixOS.
->      ./2.3.x-module_dir.patch
-> +    # This fixes the build of the lua module, remove when it's included in a relase
-> +    (fetchpatch {
-> +      url = "https://github.com/dovecot/core/commit/2dac24558091c673e5918568d9958f6d8f261fc5.patch";
-> +      sha256 = "05hglw36imq4858055a48j0gnwm85g8z6kdckjghsm69bc97y5n2";
-> +    })
->    ];
+> @@ -12,13 +13,15 @@ stdenv.mkDerivation rec {
+>    pname = "dovecot";
+>    version = "2.3.13";
+>  
+> -  nativeBuildInputs = [ perl pkgconfig ];
+> +  # autoreconfHook can be removed as soon as the patch to fix the lua build below is removed
+> +  nativeBuildInputs = [ autoreconfHook perl pkgconfig ];
 
-Appling patches optional makes them bitrot very easily. Generally this should be avoided as much as possible.
+@ajs124 @dasJ 👎🏼
