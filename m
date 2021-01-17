@@ -1,19 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openbabel: 2.4 -> 3.1.1
-Date: Sun, 17 Jan 2021 19:28:21 +0000
-Message-ID: <107845.r570086755@nixpkgs.nixlore.dev>
-In-Reply-To: <107845@nixpkgs.nixlore.dev>
-References: <107845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: ease src override
+Date: Sun, 17 Jan 2021 21:04:41 +0000
+Message-ID: <107717.c761879802@nixpkgs.nixlore.dev>
+In-Reply-To: <107717@nixpkgs.nixlore.dev>
+References: <107717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107845#pullrequestreview-570086755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107717#issuecomment-761879802
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sorry I found another nit but after that LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Looks like another burp update got merged. https://github.com/NixOS/nixpkgs/pull/109549   
+It does not include all the changes from this PR though. Maybe just rebase and change the title :shrug:
