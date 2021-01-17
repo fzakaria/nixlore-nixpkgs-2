@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _389-ds-base: 1.3.9.1 -> 1.4.4.10
-Date: Sun, 17 Jan 2021 13:37:43 +0000
-Message-ID: <109623.c761814045@nixpkgs.nixlore.dev>
-In-Reply-To: <109623@nixpkgs.nixlore.dev>
-References: <109623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rachiopy: init at 1.0.3
+Date: Sun, 17 Jan 2021 13:40:03 +0000
+Message-ID: <109625.c761814309@nixpkgs.nixlore.dev>
+In-Reply-To: <109625@nixpkgs.nixlore.dev>
+References: <109625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109623#issuecomment-761814045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109625#issuecomment-761814309
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,10 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
 If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 109623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 109625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package built:
+3 packages built:
 
-- _389-ds-base
+- python37Packages.rachiopy
+- python38Packages.rachiopy
+- python39Packages.rachiopy
