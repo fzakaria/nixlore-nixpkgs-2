@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypck: 0.7.8 -> 0.7.9
-Date: Sun, 17 Jan 2021 16:52:59 +0000
-Message-ID: <109646.patch.8af74b34860c@nixpkgs.nixlore.dev>
-In-Reply-To: <109646@nixpkgs.nixlore.dev>
-References: <109646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: remove swaybg from path
+Date: Sun, 17 Jan 2021 16:53:59 +0000
+Message-ID: <109647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109646/commits/8af74b34860c156167edff8330147cfb59cb15da
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109647
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Avoids polluting the environment for sway's children.
 
-diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
-index f8e6cc96aff6..3d39b3516b69 100644
---- a/pkgs/development/python-modules/pypck/default.nix
-+++ b/pkgs/development/python-modules/pypck/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pypck";
--  version = "0.7.8";
-+  version = "0.7.9";
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "alengwenus";
-     repo = pname;
-     rev = version;
--    sha256 = "06yqyqpzpypid27z31prvsp7nzpjqzn7gjlfqwjhhxl8fdgh8hkr";
-+    sha256 = "0clpi6bplzw7qg2m0hgwqr71zwxrh901gwprhd1yjykn30njp5bw";
-   };
- 
-   checkInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109647
+base-commit: 86690bcc685be612a3de5e5b4683dffa83b880d7
