@@ -1,15 +1,16 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC in pkgsCross.armhf-embedded does not build
-Date: Fri, 15 Jan 2021 14:30:42 +0000
-Message-ID: <96921.c760974837@nixpkgs.nixlore.dev>
-In-Reply-To: <96921@nixpkgs.nixlore.dev>
-References: <96921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hspell: fix cross-platform build issues
+Date: Sun, 17 Jan 2021 15:43:27 +0000
+Message-ID: <96896.c761832481@nixpkgs.nixlore.dev>
+In-Reply-To: <96896@nixpkgs.nixlore.dev>
+References: <96896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96921#issuecomment-760974837
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96896#issuecomment-761832481
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bisected this to 63de09eec3acc5d9d9985f3d2c01aebb3a525be5 being the first bad commit. Note that starting from gcc8 we are not disabling the selftests via 0900-remove-selftests.patch when cross-compiling anymore.
+@GrahamcOfBorg build hspell
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.hspell
