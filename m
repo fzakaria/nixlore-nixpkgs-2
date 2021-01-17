@@ -1,16 +1,29 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: turboprint
-Date: Sun, 17 Jan 2021 11:40:49 +0000
-Message-ID: <109614.c761793193@nixpkgs.nixlore.dev>
-In-Reply-To: <109614@nixpkgs.nixlore.dev>
-References: <109614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arb: update permanently redirected homepage URL
+Date: Sun, 17 Jan 2021 11:41:24 +0000
+Message-ID: <109617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109614#issuecomment-761793193
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109617
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'll give it a try. Could you please find a download link for the .tgz file, it should look something like this: `turboprint-2.xx.tgz`. When I click on download, nothing happens. Might be some weird quirk with my browser...
-It would be perfect if you could provide at least a download link for the `x86_64` and `ARM` versions.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109617
+base-commit: 4a2481f0c7085c5fc4eab5e0a6e09dad54d4caaa
