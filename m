@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: stdenv.*lib -> lib
-Date: Sun, 17 Jan 2021 15:29:41 +0000
-Message-ID: <109632.merged.1610897381@nixpkgs.nixlore.dev>
-In-Reply-To: <109632@nixpkgs.nixlore.dev>
-References: <109632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquibase: support PostgreSQL JDBC driver
+Date: Sun, 17 Jan 2021 15:31:30 +0000
+Message-ID: <109637.rc559197317@nixpkgs.nixlore.dev>
+In-Reply-To: <109637.patch.0e4faa73d276@nixpkgs.nixlore.dev>
+References: <109637@nixpkgs.nixlore.dev> <109637.patch.0e4faa73d276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109637#discussion_r559197317
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e292b04af6943beda00fbdbb7a7051fe58f4e13.
+> diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
+> @@ -1,11 +1,14 @@
+>  { stdenv, fetchurl, jre, makeWrapper
+> -, mysqlSupport ? true, mysql_jdbc ? null }:
+> +, mysqlSupport ? true, mysql_jdbc ? null
+> +, postgresqlSupport ? true, postgresql_jdbc ? null }:
+
+```suggestion
+, mysqlSupport ? true, mysql_jdbc
+, postgresqlSupport ? true, postgresql_jdbc }:
+```
