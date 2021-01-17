@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age: 1.0.0-beta5 -> 1.0.0-beta6
-Date: Sun, 17 Jan 2021 09:18:38 +0000
-Message-ID: <109601.merged.1610875118@nixpkgs.nixlore.dev>
-In-Reply-To: <109601@nixpkgs.nixlore.dev>
-References: <109601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
+Date: Sun, 17 Jan 2021 09:19:43 +0000
+Message-ID: <109608.rc559106214@nixpkgs.nixlore.dev>
+In-Reply-To: <109608.rc559100981@nixpkgs.nixlore.dev>
+References: <109608@nixpkgs.nixlore.dev> <109608.rc559100981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109601
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#discussion_r559106214
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faed1fc0eb3104ecbe2079a3bb141a46c4e397d2.
+> diff --git a/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch b/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/lib/notification/notify_linux.go
+> ++++ b/lib/notification/notify_linux.go
+> +@@ -32,7 +32,7 @@ func Send(title, text string, critical, sound bool) error {
+> + 		if critical {
+> + 			soundName = "complete"
+> + 		}
+> +-		exec.Command("paplay", "/usr/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
+> ++		exec.Command("paplay", "/run/current-system/sw/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
+
+Done. It seems like `substituteAll` doesn't support dashes in the attribute names...
