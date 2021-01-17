@@ -1,27 +1,25 @@
-From: "tchanny" <tchanny@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: go 1.15.6 problem with crypto/x509 and net/http
-Date: Sun, 17 Jan 2021 18:37:13 +0000
-Message-ID: <109660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.noannoyance: init at unstable
+Date: Sun, 17 Jan 2021 18:42:49 +0000
+Message-ID: <109658.rc559221460@nixpkgs.nixlore.dev>
+In-Reply-To: <109658.rc559216349@nixpkgs.nixlore.dev>
+References: <109658@nixpkgs.nixlore.dev> <109658.rc559216349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109660
-X-GitHub-Login: tchanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109658#discussion_r559221460
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/desktops/gnome-3/extensions/noannoyance/default.nix b/pkgs/desktops/gnome-3/extensions/noannoyance/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "noannoyance-unstable";
+> +  version = "2021-01-17";
 
-Hello! I've got a problem with net/http on Golang.
-When I run the scripts I get an error in the terminal:
-# crypto/x509
-In file included from /usr/local/go/src/crypto/x509/root_cgo_darwin_amd64. go: 21:
-In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/Security.h:28:
-/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecCertificate.h:51:10: fatal error: the file 'Security/x509defs. h' not found
-#include <Security/x509defs. h>
-^~~~~~~~~~~~~~~~~~~~~
-/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Security.framework/Headers/SecCertificate.h:51:10 note: to find x509defs header '.h' under 'security' (loaded from '/library/developer/CommandLineTools/SDKs/MacOSX.SDK/system/libraries/frameworks')
-1 error is generated.
-What is the problem?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109660
+Ah I see.
