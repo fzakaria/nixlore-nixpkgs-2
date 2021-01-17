@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update upstream git repository for safe-rm
-Date: Thu, 14 Jan 2021 12:33:09 +0000
-Message-ID: <101386.c760167968@nixpkgs.nixlore.dev>
-In-Reply-To: <101386@nixpkgs.nixlore.dev>
-References: <101386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klibc: fix cross-compilation
+Date: Sun, 17 Jan 2021 15:54:30 +0000
+Message-ID: <101233.merged.1610898870@nixpkgs.nixlore.dev>
+In-Reply-To: <101233@nixpkgs.nixlore.dev>
+References: <101233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101386#issuecomment-760167968
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101233
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> @SuperSandro2000 please avoid changing the base branch to avoid
->> spamming tens of maintainers. Thank you :)
->
-> Sometimes it works but 3 out of 4 times it does not. I wish GitHub had
-> a feature where I can just pick that one commit into another branch.
-
-I think if you reset to the merge base of the old and new branches, pick
-your commit onto that, force push, and then change the base branch, it
-won't spam anybody.
+Merged into master as fab41ed0e622090236e7f6f93ae43c45524c647a.
