@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.dotty-dict: init at 1.3.0
-Date: Sun, 17 Jan 2021 23:27:38 +0000
-Message-ID: <109670.r570106698@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 23:28:02 +0000
+Message-ID: <109670.c761899687@nixpkgs.nixlore.dev>
 In-Reply-To: <109670@nixpkgs.nixlore.dev>
 References: <109670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109670#pullrequestreview-570106698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109670#issuecomment-761899687
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Otherwise the package does not work with multiple python versions.
