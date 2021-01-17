@@ -1,40 +1,15 @@
-From: "Michael Roitzsch" <reactorcontrol@icloud.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-pam: fix cross compilation on Darwin
-Date: Sun, 17 Jan 2021 14:40:18 +0000
-Message-ID: <109635.patch.fb876141d324@nixpkgs.nixlore.dev>
-In-Reply-To: <109635@nixpkgs.nixlore.dev>
-References: <109635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 0.10.1 -> 1.0.0 (fixes CVE-2021-3028)
+Date: Sun, 17 Jan 2021 14:42:12 +0000
+Message-ID: <109569.c761823316@nixpkgs.nixlore.dev>
+In-Reply-To: <109569@nixpkgs.nixlore.dev>
+References: <109569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109635/commits/fb876141d3248b44e1245896b027178944e954aa
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109569#issuecomment-761823316
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A build-time tool is created, which requires libintl.h.
-On Linux, libintl.h comes with glibc, but on Darwin, gettext is needed.
----
- pkgs/os-specific/linux/pam/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index d42ced5ad55a..c972f13adc99 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchurl, fetchpatch, flex, cracklib, db4
-+{ lib, stdenv, buildPackages, fetchurl, fetchpatch, flex, cracklib, db4, gettext
- , nixosTests
- }:
- 
-@@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "doc" "man" /* "modules" */ ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ flex ];
-+  nativeBuildInputs = [ flex ]
-+    ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
- 
-   buildInputs = [ cracklib db4 ];
- 
+@SuperSandro2000 PS: I noticed that the old value in `sha256 = "0b0zdq7d7k7f6p3wwc799347fraphbr20rxd1ysnc4xi1cj4wpmi";` is not a hex-digest SHA256 and that the Googling for it gives me things mentioning tool nix-hash and base32 but not a description of how to rebuild that hash on a non-nixOS system. I don't have nix-hash around so I'll need help here or someone taking over. Thank you!
