@@ -1,12 +1,12 @@
 From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sphinx-autobuild: init at 2020.9.1
-Date: Sun, 17 Jan 2021 10:38:07 +0000
-Message-ID: <109565.rc559143923@nixpkgs.nixlore.dev>
-In-Reply-To: <109565.rc559097001@nixpkgs.nixlore.dev>
-References: <109565@nixpkgs.nixlore.dev> <109565.rc559097001@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 10:38:36 +0000
+Message-ID: <109565.rc559144226@nixpkgs.nixlore.dev>
+In-Reply-To: <109565.rc559096423@nixpkgs.nixlore.dev>
+References: <109565@nixpkgs.nixlore.dev> <109565.rc559096423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109565#discussion_r559143923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109565#discussion_r559144226
 X-GitHub-Login: HolgerPeters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ sphinx  livereload ];
 
-Repo seems to have changed, see https://github.com/NixOS/nixpkgs/pull/109565/#discussion_r559096349
-
-Updated in 4aaae200651ceb9d58c6881d6d8663528c0b20f8
+Removed extra whitespace in 010ff4b7eebaa038e737b3a4e1535cf1479d5053
