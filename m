@@ -1,29 +1,34 @@
-From: "Phillip Cloud" <cloud@standard.ai>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sortmerna: mark broken on darwin
-Date: Sun, 17 Jan 2021 13:57:25 +0000
-Message-ID: <109633.patch.bba47f95f187@nixpkgs.nixlore.dev>
-In-Reply-To: <109633@nixpkgs.nixlore.dev>
-References: <109633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus-nextcloud-exporter: 0.1.0 -> 0.3.0
+Date: Sun, 17 Jan 2021 14:32:03 +0000
+Message-ID: <109634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109633/commits/bba47f95f187449b8dec64cc28fcd7cdf0ed0c29
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109634
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/sortmerna/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+https://github.com/xperimental/nextcloud-exporter/releases/tag/v0.3.0
 
-diff --git a/pkgs/applications/science/biology/sortmerna/default.nix b/pkgs/applications/science/biology/sortmerna/default.nix
-index 2efa39ac489d..11530c6a7226 100644
---- a/pkgs/applications/science/biology/sortmerna/default.nix
-+++ b/pkgs/applications/science/biology/sortmerna/default.nix
-@@ -41,5 +41,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.x86_64;
-     homepage = "https://bioinfo.lifl.fr/RNA/sortmerna/";
-     maintainers = with maintainers; [ luispedro ];
-+    broken = stdenv.isDarwin;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+**cc**: @ajs124
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109634
+base-commit: 57c198236a6c08f01286cfec6a5400383b561850
