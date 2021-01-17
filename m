@@ -1,12 +1,12 @@
 From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Sun, 17 Jan 2021 22:01:15 +0000
-Message-ID: <99330.rc559244847@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 22:06:14 +0000
+Message-ID: <99330.rc559245340@nixpkgs.nixlore.dev>
 In-Reply-To: <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
 References: <99330@nixpkgs.nixlore.dev> <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559244847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559245340
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +      # The wrapper script will create a directory in the user's cache, copy in the config
-> +      # files since this dir can't be read-only, and by default use this as the runtime dir.
+> +      #     This can be overidden by specifying -configuration to the wrapper.
+> +      #   -data:
+> +      #     The application stores runtime data here. We set this to <cache-dir>/$PWD
+> +      #     so that projects don't collide with each other.
+> +      #     This can be overidden by specifying -configuration to the wrapper.
 > +      #
-> +      # The following options are required as per the upstream documentation:
-> +      #
-> +      #   -Declipse.application=org.eclipse.jdt.ls.core.id1
-> +      #   -Dosgi.bundles.defaultStartLevel=4
-> +      #   -Declipse.product=org.eclipse.jdt.ls.core.product
+> +      # Java options, such as -Xms and Xmx can be specified by setting JAVA_OPTS.
+> +      makeWrapper ${jdk15}/bin/java $out/bin/jdt-language-server \
 
-I think that the documentation is not up-to-date here. The `config.ini` file provided upstream, already sets those value, I guess we can remove those options.
+I'm not 100% sure, but wouldn't be better to use java in PATH? That's the one usually used by your project, not sure if there will be some mismatches if we use different versions. In any case, I think it would be a good idea to use one jdk as fallback, in case there it no java in PATH, but why jdk15? Wouldn't be better `jdk`?
