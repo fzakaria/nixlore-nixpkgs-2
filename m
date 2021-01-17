@@ -1,31 +1,36 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hug: disable broken marshmallow tests
-Date: Sun, 17 Jan 2021 12:00:35 +0000
-Message-ID: <109615.rc559171256@nixpkgs.nixlore.dev>
-In-Reply-To: <109615.rc559170404@nixpkgs.nixlore.dev>
-References: <109615@nixpkgs.nixlore.dev> <109615.rc559170404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.swisshydrodata: init at 0.0.3
+Date: Sun, 17 Jan 2021 12:04:11 +0000
+Message-ID: <109620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615#discussion_r559171256
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
-> @@ -20,19 +20,29 @@ buildPythonPackage rec {
-> [...]
->    propagatedBuildInputs = [ falcon requests ];
->  
-> -  checkInputs = [ mock marshmallow pytest numpy ];
-> -  checkPhase = ''
-> -    mv hug hug.hidden
-> -    # some tests attempt network access
-> -    PATH=$out/bin:$PATH pytest -k "not (test_request or test_datagram_request)"
-> +  checkInputs = [ mock marshmallow pytestCheckHook pytestrunner numpy ];
+###### Motivation for this change
+Python client to get data from the Swiss federal Office for Environment FEON.
 
-I tried to remove it and the build stopped working with this error during `setuptoolsBuildPhase`:
-```
-ERROR: Could not find a version that satisfies the requirement pytest-runner
-ERROR: No matching distribution found for pytest-runner
-```
+https://github.com/bouni/swisshydrodata
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109620
+base-commit: 5d9a3e2e5a05b979d3953eeeb1a8282b241a1f53
