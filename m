@@ -1,27 +1,44 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
-Date: Sun, 17 Jan 2021 11:11:32 +0000
-Message-ID: <109608.rc559162798@nixpkgs.nixlore.dev>
-In-Reply-To: <109608.patch.0915191925e1@nixpkgs.nixlore.dev>
-References: <109608@nixpkgs.nixlore.dev> <109608.patch.0915191925e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hug: disable broken marshmallow tests
+Date: Sun, 17 Jan 2021 11:19:15 +0000
+Message-ID: <109615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#discussion_r559162798
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch b/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
-> @@ -0,0 +1,14 @@
-> [...]
-> + 		if critical {
-> + 			soundName = "complete"
-> + 		}
-> +-		exec.Command("paplay", "/usr/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
-> ++		exec.Command("@pulseaudio@/bin/paplay", "@soundTheme@/share/sounds/freedesktop/stereo/"+soundName+".oga").Run()
-> + 	}
-> +-	return exec.Command("notify-send", args...).Run()
-> ++	return exec.Command("@libnotify@/bin/notify-send", args...).Run()
+###### Motivation for this change
 
-If there was only one replacement here, a wrapper script to put notify-send into PATH might be better, to avoid carrying a patch in nixpkgs (?). With two of them, it doesn't matter, I'm just saying this for when upstream fixes the /usr/share path.
+This change fixes [this build failure](https://hydra.nixos.org/build/134827324).
+
+###### Things done
+
+Built the package on NixOS aarch64 (in addition to x86-64 Linux).
+
+Output of `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`:
+```
+3 packages updated:
+python3.7-hug python3.8-hug python3.9-hug
+
+3 packages built:
+python37Packages.hug python38Packages.hug python39Packages.hug
+
+```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109615
+base-commit: 5d9a3e2e5a05b979d3953eeeb1a8282b241a1f53
