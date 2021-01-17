@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim: add indent-blankline-nvim
-Date: Sun, 17 Jan 2021 16:01:20 +0000
-Message-ID: <109641.c761835074@nixpkgs.nixlore.dev>
-In-Reply-To: <109641@nixpkgs.nixlore.dev>
-References: <109641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.roombapy: init at 1.6.2-1
+Date: Sun, 17 Jan 2021 16:12:09 +0000
+Message-ID: <109642.c761836722@nixpkgs.nixlore.dev>
+In-Reply-To: <109642@nixpkgs.nixlore.dev>
+References: <109642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109641#issuecomment-761835074
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109642#issuecomment-761836722
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-builder for '/nix/store/1mnx827z825psljsbdcgfn0370pnz0x8-maple.drv' failed with exit code 1; last 10 log lines:
-
-  ERROR: cargoSha256 is out of date
-
-  Cargo.lock is not the same in maple-vendor.tar.gz
-
-  To fix the issue:
-  1. Use "0000000000000000000000000000000000000000000000000000" as the cargoSha256 value
-  2. Build the derivation and wait for it to fail with a hash mismatch
-  3. Copy the 'got: sha256:' value back into the cargoSha256 field
-```
+Accepted the suggestions and squashed to keep the history clean.
