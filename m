@@ -1,32 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metapixel: init at 1.0.2
-Date: Sun, 17 Jan 2021 08:31:29 +0000
-Message-ID: <109567.rc559097207@nixpkgs.nixlore.dev>
-In-Reply-To: <109567.patch.a67d49dfefc9@nixpkgs.nixlore.dev>
-References: <109567@nixpkgs.nixlore.dev> <109567.patch.a67d49dfefc9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sphinx-autobuild: init at 2020.9.1
+Date: Sun, 17 Jan 2021 08:31:39 +0000
+Message-ID: <109565.rc559097213@nixpkgs.nixlore.dev>
+In-Reply-To: <109565.patch.f11000ea50e2@nixpkgs.nixlore.dev>
+References: <109565@nixpkgs.nixlore.dev> <109565.patch.f11000ea50e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109567#discussion_r559097207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109565#discussion_r559097213
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/metapixel/default.nix b/pkgs/tools/graphics/metapixel/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    fetchSubmodules = true;
-> +    sha256 = "0r7n3a6bvcxkbpda4mwmrpicii09iql5z69nkjqygkwxw7ny3309";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1vbaf4vrxahylyp8zrlw5dx1d2faajp926c3pl5i1wlkp1yll62b";
 > +  };
 > +
-> +  makeFlags = [ "PREFIX=build" "metapixel" ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ libpng libjpeg giflib perl ];
+> +  # No tests included.
+> +  doCheck = false;
 
-```suggestion
-  nativeBuildInputs = [ perl pkg-config ];
-  buildInputs = [ libpng libjpeg giflib ];
-```
-
-I am somewhat sure this is correct.
+I would like to suggest to use the GitHub releases. The GitHub releases contains tests.
