@@ -1,42 +1,35 @@
-From: "Monson Shao" <holymonson@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unixtools: use real provider name instead of inaccurate version
-Date: Sun, 17 Jan 2021 05:16:05 +0000
-Message-ID: <109600.patch.5bfd6d44918c@nixpkgs.nixlore.dev>
-In-Reply-To: <109600@nixpkgs.nixlore.dev>
-References: <109600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] age: 1.0.0-beta5 -> 1.0.0-beta6
+Date: Sun, 17 Jan 2021 05:41:04 +0000
+Message-ID: <109601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109600/commits/5bfd6d44918c0a442baf4b085fd7349fcd18744f
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109601
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version "1003.1-2008" comes from IEEE Std but is not quite accurate.
-Using the provider name could give us more info in store path.
----
- pkgs/top-level/unixtools.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/FiloSottile/age/compare/v1.0.0-beta5...v1.0.0-beta6
 
-diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
-index b4f708ad5651..b7fea20b76bc 100644
---- a/pkgs/top-level/unixtools.nix
-+++ b/pkgs/top-level/unixtools.nix
-@@ -19,7 +19,7 @@ let
-       provider = providers.${stdenv.hostPlatform.parsed.kernel.name} or providers.linux;
-       bin = "${getBin provider}/bin/${cmd}";
-       manpage = "${getOutput "man" provider}/share/man/man1/${cmd}.1.gz";
--    in runCommand "${cmd}-${version}" {
-+    in runCommand "${cmd}-${provider.name}" {
-       meta = {
-         priority = 10;
-         platforms = lib.platforms.${stdenv.hostPlatform.parsed.kernel.name} or lib.platforms.all;
-@@ -43,7 +43,7 @@ let
- 
-   # more is unavailable in darwin
-   # so we just use less
--  more_compat = runCommand "more-${version}" {} ''
-+  more_compat = runCommand "more-${pkgs.less.name}" {} ''
-     mkdir -p $out/bin
-     ln -s ${pkgs.less}/bin/less $out/bin/more
-   '';
+###### Motivation for this change
+
+I want to be able to use the `-R` flag (allows the usage of a recipients file to encrypt to / decrypt from multiple keys), which is only present in the latest beta6.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109601
+base-commit: 2fbc36f3d891c86ae34dc0414bc78e74e8911218
