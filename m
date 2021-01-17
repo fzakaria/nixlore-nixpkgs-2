@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beats: fix missing lib in extrafiles plugin
-Date: Sun, 17 Jan 2021 07:51:52 +0000
-Message-ID: <109597.r569994275@nixpkgs.nixlore.dev>
-In-Reply-To: <109597@nixpkgs.nixlore.dev>
-References: <109597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.xdebug: 3.0.1 -> 3.0.2
+Date: Sun, 17 Jan 2021 07:54:27 +0000
+Message-ID: <109580.merged.1610870067@nixpkgs.nixlore.dev>
+In-Reply-To: <109580@nixpkgs.nixlore.dev>
+References: <109580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109597#pullrequestreview-569994275
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109580
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3f929f738e0641cfa6baccadf2cdc82319219e3b.
