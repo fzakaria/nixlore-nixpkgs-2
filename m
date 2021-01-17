@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.noannoyance: init at unstable
-Date: Sun, 17 Jan 2021 18:00:38 +0000
-Message-ID: <109658.rc559216349@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 18:00:50 +0000
+Message-ID: <109658.rc559216360@nixpkgs.nixlore.dev>
 In-Reply-To: <109658.patch.3c4aebd618d9@nixpkgs.nixlore.dev>
 References: <109658@nixpkgs.nixlore.dev> <109658.patch.3c4aebd618d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109658#discussion_r559216349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109658#discussion_r559216360
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/gnome-3/extensions/noannoyance/default.nix b/pkgs/desktops/gnome-3/extensions/noannoyance/default.nix
 > @@ -0,0 +1,31 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromGitHub }:
+> [...]
+> +    mkdir -p $out/share/gnome-shell/extensions/${uuid}
+> +    cp metadata.json extension.js $out/share/gnome-shell/extensions/${uuid}
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "noannoyance-unstable";
-> +  version = "2021-01-17";
+> +  meta = with lib; {
+> +    description = "Removes the 'Window is ready' notification and puts the window into focus";
+> +    homepage = "https://github.com/BjoernDaase/noannoyance";
+> +    license = licenses.gpl2;
 
-```suggestion
-  pname = "noannoyance";
-  version = "unstable-2021-01-17";
-```
+gpl2Plus or gpl2Only?
