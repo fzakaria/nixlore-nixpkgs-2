@@ -1,31 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 17 Jan 2021 13:05:58 +0000
-Message-ID: <109629.patch.8b080489d34c@nixpkgs.nixlore.dev>
-In-Reply-To: <109629@nixpkgs.nixlore.dev>
-References: <109629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metapixel: init at 1.0.2
+Date: Sun, 17 Jan 2021 13:06:54 +0000
+Message-ID: <109567.rc559179035@nixpkgs.nixlore.dev>
+In-Reply-To: <109567.patch.a67d49dfefc9@nixpkgs.nixlore.dev>
+References: <109567@nixpkgs.nixlore.dev> <109567.patch.a67d49dfefc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109629/commits/8b080489d34cad7de38499a248f39dcd10aa9791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109567#discussion_r559179035
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/graphics/metapixel/default.nix b/pkgs/tools/graphics/metapixel/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "schani";
+> +    repo = "metapixel";
+> +    rev = "98ee9daa093b6c334941242e63f90b1c2876eb4f";
+> +    fetchSubmodules = true;
+> +    sha256 = "0r7n3a6bvcxkbpda4mwmrpicii09iql5z69nkjqygkwxw7ny3309";
+> +  };
+> +
+> +  makeFlags = [ "PREFIX=build" "metapixel" ];
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3506998e1943..859237990560 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -659,7 +659,7 @@
-     "rainbird" = ps: with ps; [ ]; # missing inputs: pyrainbird
-     "raincloud" = ps: with ps; [ ]; # missing inputs: raincloudy
-     "rainforest_eagle" = ps: with ps; [ ]; # missing inputs: eagle200_reader uEagle
--    "rainmachine" = ps: with ps; [ ]; # missing inputs: regenmaschine
-+    "rainmachine" = ps: with ps; [ regenmaschine ];
-     "random" = ps: with ps; [ ];
-     "raspihats" = ps: with ps; [ smbus-cffi ]; # missing inputs: raspihats
-     "raspyrfm" = ps: with ps; [ ]; # missing inputs: raspyrfm-client
+The following should work and you should be able to drop the `installPhase` too with this change:
+
+```suggestion
+  makeFlags = [ "PREFIX=$(out)" "metapixel" ];
+```
