@@ -1,17 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: pkgconfig -> pkg-config
-Date: Sun, 17 Jan 2021 09:02:20 +0000
-Message-ID: <109595.c761757801@nixpkgs.nixlore.dev>
-In-Reply-To: <109595@nixpkgs.nixlore.dev>
-References: <109595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reckon: 0.4.4 -> 0.6.0
+Date: Sun, 17 Jan 2021 09:03:57 +0000
+Message-ID: <109610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109595#issuecomment-761757801
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109610
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> thanks for doing this :). It was getting tiring to say "please use `pkg-config`, I know there's several thousand instances of `pkgconfig` used, but please trust me it's there for historical reasons"
+###### Motivation for this change
 
-Same for me. Especially if people get pissed about it.
+Some new options/features
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109610
+base-commit: 040d241522bbd9fa5e5a9bb052558990e9772d76
