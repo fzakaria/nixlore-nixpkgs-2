@@ -1,23 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btnx: init at 2019-07-11
-Date: Sun, 17 Jan 2021 22:34:03 +0000
-Message-ID: <109554.rc559248664@nixpkgs.nixlore.dev>
-In-Reply-To: <109554.rc559098410@nixpkgs.nixlore.dev>
-References: <109554@nixpkgs.nixlore.dev> <109554.rc559098410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.awa: init at 0.0.1
+Date: Sun, 17 Jan 2021 23:25:07 +0000
+Message-ID: <109520.rc559255156@nixpkgs.nixlore.dev>
+In-Reply-To: <109520.rc559239242@nixpkgs.nixlore.dev>
+References: <109520@nixpkgs.nixlore.dev> <109520.rc559239242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109554#discussion_r559248664
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109520#discussion_r559255156
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -167,6 +167,10 @@ in
->      deps = [ innoextract file-rename ]; }
->      ../build-support/setup-hooks/gog-unpack.sh;
->  
-> +  btnx-config = callPackage ../applications/misc/btnx-config {
-> +    inherit (gnome2) libglade;
+> diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ ppx_sexp_conv ppx_cstruct ];
+> +
+> +  propagatedBuildInputs = [
+> +    mirage-crypto mirage-crypto-rng mirage-crypto-pk x509
+> +    cstruct cstruct-unix cstruct-sexp sexplib rresult mtime
+> +    logs fmt cmdliner base64 hacl_x25519 zarith
 
-In this case it is libglade. But for now I have set the PR in WIP because there has been an issue with the integration (application is looking for /etc/btnx content in a hardcoded way)
+Good catch, `fmt` can also be moved to `checkInputs`.
