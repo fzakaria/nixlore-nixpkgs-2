@@ -1,53 +1,22 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: 'i686-linux' with features {} is required [...] but I am a 'x86_64-linux'
-Date: Sun, 17 Jan 2021 18:55:38 +0000
-Message-ID: <109661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] melpaPackages.telega: Fix build
+Date: Sun, 17 Jan 2021 19:00:46 +0000
+Message-ID: <109630.rc559223701@nixpkgs.nixlore.dev>
+In-Reply-To: <109630.rc559183313@nixpkgs.nixlore.dev>
+References: <109630@nixpkgs.nixlore.dev> <109630.rc559183313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109661
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109630#discussion_r559223701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -341,6 +341,7 @@ let
+>          # Telega has a server portion for it's network protocol
+>          telega = super.telega.overrideAttrs (old: {
+>            buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
+> +          nativeBuildInputs = [ external.pkgconfig ];
 
-I don't seem able to build Steam on nixpkgs since the last channel update.
-```
-error: --- Error ------------------------------------------------------------- nix-build
-a 'i686-linux' with features {} is required to build '/nix/store/1qn89bbzb84dks24qa8qlnxbm7s5mdlr-steam-runtime-0.20201203.1.drv', but I am a 'x86_64-linux' with features {benchmark, big-parallel, kvm, nixos-test}
-```
-**To Reproduce**
-1. cd ~/nixpkgs
-2. nix-build -A steam
-
-**Expected behavior**
-
-**Screenshots**
-
-**Additional context**
-
-**Notify maintainers**
-
-@jagajaga @jonringer
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.1-zen1, NixOS, 21.03.20210109.257cbbc (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-21.03pre260232.733e537a8ad"`
- - channels(bbigras): `"home-manager-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109661
+pkgconfig is an alias to pkg-config which we want to remove in the future and currently we are doing treewide PRs to remove the old alias. See eg #109595. Other packages should be moved away from in the near future and any new addition should not use the old alias.
