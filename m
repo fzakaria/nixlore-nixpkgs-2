@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QMK tools update
-Date: Sun, 17 Jan 2021 19:42:40 +0000
-Message-ID: <109639.c761868169@nixpkgs.nixlore.dev>
-In-Reply-To: <109639@nixpkgs.nixlore.dev>
-References: <109639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.roombapy: init at 1.6.2-1
+Date: Sun, 17 Jan 2021 19:43:06 +0000
+Message-ID: <109642.rc559228708@nixpkgs.nixlore.dev>
+In-Reply-To: <109642.rc559205057@nixpkgs.nixlore.dev>
+References: <109642@nixpkgs.nixlore.dev> <109642.rc559205057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#issuecomment-761868169
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109642#discussion_r559228708
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I am looking at it, gcc10 fails compiling for ARM.
+> diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0rw60j6ygfbl4mplpgz6iiambv2gbdlf0wgfp4z3z52a2sm0n9a8";
+> +  };
+> +
+> +  propagatedBuildInputs = [ paho-mqtt ];
+> +
+
+Makes sense, added.
