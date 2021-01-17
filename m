@@ -1,66 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aresponses: 2.1.0 -> 2.1.2
-Date: Sun, 17 Jan 2021 11:28:02 +0000
-Message-ID: <109616.patch.0bc72a58b29c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aresponses: 2.1.0 -> 2.1.2
+Date: Sun, 17 Jan 2021 11:32:20 +0000
+Message-ID: <109616.c761785886@nixpkgs.nixlore.dev>
 In-Reply-To: <109616@nixpkgs.nixlore.dev>
 References: <109616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109616/commits/0bc72a58b29c4ee766edc6eebda3b4f8600e7cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109616#issuecomment-761785886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aresponses/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 109616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aresponses/default.nix b/pkgs/development/python-modules/aresponses/default.nix
-index 2407adefd5ce..53353a137886 100644
---- a/pkgs/development/python-modules/aresponses/default.nix
-+++ b/pkgs/development/python-modules/aresponses/default.nix
-@@ -5,12 +5,13 @@
- , isPy3k
- , pytest
- , pytest-asyncio
-+, pytest-cov
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "aresponses";
--  version = "2.1.0";
-+  version = "2.1.2";
- 
-   disabled = !isPy3k;
- 
-@@ -18,7 +19,7 @@ buildPythonPackage rec {
-     owner = "CircleUp";
-     repo = pname;
-     rev = version;
--    sha256 = "0dc1y4s6kpmr0ar63kkyghvisgbmb8qq5wglmjclrpzd5180mjcl";
-+    sha256 = "007wrk4wdy97a81imgzxd6sm5dly9v7abmxh9fyfi0vp1p7s75bw";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,8 +33,9 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     aiohttp
--    pytestCheckHook
-     pytest-asyncio
-+    pytest-cov
-+    pytestCheckHook
-   ];
- 
-   # Disable tests which requires network access
-@@ -42,6 +44,8 @@ buildPythonPackage rec {
-     "test_passthrough"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "aresponses" ];
- 
-   meta = with lib; {
+  19 packages built:
+
+- python37Packages.adguardhome
+- python37Packages.aresponses
+- python37Packages.pyairvisual
+- python37Packages.pyipp
+- python37Packages.pyiqvia
+- python37Packages.pytile
+- python37Packages.wled
+- python38Packages.adguardhome
+- python38Packages.aresponses
+- python38Packages.pyairvisual
+- python38Packages.pyhaversion
+- python38Packages.pyipp
+- python38Packages.pyiqvia
+- python38Packages.pytile
+- python38Packages.wled
+- python39Packages.adguardhome
+- python39Packages.aresponses
+- python39Packages.pyhaversion
+- python39Packages.pyipp
