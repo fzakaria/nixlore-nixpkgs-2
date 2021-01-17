@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/os-specific: stdenv.lib -> lib
-Date: Sun, 17 Jan 2021 19:29:29 +0000
-Message-ID: <109490.merged.1610911769@nixpkgs.nixlore.dev>
-In-Reply-To: <109490@nixpkgs.nixlore.dev>
-References: <109490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mimic: init at 0.0.1
+Date: Sun, 17 Jan 2021 20:59:57 +0000
+Message-ID: <109436.rc559237617@nixpkgs.nixlore.dev>
+In-Reply-To: <109436.patch.eb41814b0b05@nixpkgs.nixlore.dev>
+References: <109436@nixpkgs.nixlore.dev> <109436.patch.eb41814b0b05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109436#discussion_r559237617
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c18940df09ab804dd1c488f7757c7ca4543babe.
+> diff --git a/pkgs/development/ocaml-modules/mimic/default.nix b/pkgs/development/ocaml-modules/mimic/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  # don't install changelogs for other packages
+> +  postPatch = ''
+> +    rm -f CHANGES.md CHANGES.carton.md
+> +  '';
+> +
+> +  propagatedBuildInputs = [
+> +    hmap
+
+Is `hmap` needed? It seems that it must not be propagated.
