@@ -1,27 +1,27 @@
 From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin: generate apple packages preparing for update macos sdk
-Date: Sun, 17 Jan 2021 17:38:03 +0000
-Message-ID: <108590.rc559213534@nixpkgs.nixlore.dev>
-In-Reply-To: <108590.rc559204911@nixpkgs.nixlore.dev>
-References: <108590@nixpkgs.nixlore.dev> <108590.rc559204911@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 17:38:56 +0000
+Message-ID: <108590.rc559213670@nixpkgs.nixlore.dev>
+In-Reply-To: <108590.rc559200700@nixpkgs.nixlore.dev>
+References: <108590@nixpkgs.nixlore.dev> <108590.rc559200700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590#discussion_r559213534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590#discussion_r559213670
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-> @@ -1,11 +1,14 @@
+> @@ -135,125 +138,135 @@ let
 > [...]
-> +  developerToolsPackages = import ./developer-tools-11.3.1.nix { inherit applePackage; };
+> -    inherit version;
+> -    name = "${name}-${version}";
+> +  fetchAppleOnSDK = sdkName: sha256: pname: let
+> +    version = sdkNames.${sdkName}.${pname};
+> +  in fetchApple pname version sha256;
 > +
->    # This attrset can in theory be computed automatically, but for that to work nicely we need
->    # import-from-derivation to work properly. Currently it's rather ugly when we try to bootstrap
->    # a stdenv out of something like this. With some care we can probably get rid of this, but for
->    # now it's staying here.
-> -  versions = {
-> +  sdkNames = {
+> +  appleDerivation_ = pname: version: sdkName: sha256: attrs: stdenv.mkDerivation ({
+> +    name = "${pname}-${version}-${sdkName}";
 
-`versions` may cause some confusion between packages version and sdk version. Below we are using `version = sdkNames.${sdkName}.${pname} or "";`, if changing to `versions.${sdkName}` would it be a little strange?
+I prefer using the full name `${pname}-${version}-${sdkPname}-${sdkVersion}` like `xnu-7195.50.7.100.1-macos-11.0.1`, because it's clear and some packages may be in multiple SDKs, say `bootstrap_cmds-121-macos-11.0.1` and `bootstrap_cmds-116-developer-tools-11.3.1`, we can distinguish by name easily.
