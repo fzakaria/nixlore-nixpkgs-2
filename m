@@ -1,22 +1,19 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] melpaPackages.telega: Fix build
-Date: Sun, 17 Jan 2021 14:53:54 +0000
-Message-ID: <109630.rc559192412@nixpkgs.nixlore.dev>
-In-Reply-To: <109630.rc559183313@nixpkgs.nixlore.dev>
-References: <109630@nixpkgs.nixlore.dev> <109630.rc559183313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: init at 0.10.0
+Date: Sun, 17 Jan 2021 14:54:31 +0000
+Message-ID: <109573.rc559192486@nixpkgs.nixlore.dev>
+In-Reply-To: <109573.rc559158493@nixpkgs.nixlore.dev>
+References: <109573@nixpkgs.nixlore.dev> <109573.rc559158493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109630#discussion_r559192412
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109573#discussion_r559192486
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-> @@ -341,6 +341,7 @@ let
->          # Telega has a server portion for it's network protocol
->          telega = super.telega.overrideAttrs (old: {
->            buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
-> +          nativeBuildInputs = [ external.pkgconfig ];
+> diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib, buildGoModule, fetchurl, fetchFromGitHub, systemd }:
 
-As far as I can see, both variants are valid. Other MELPA packages with native parts, for example pdf-tools, also use `pkgconfig`. Is there any difference between `pkgconfig` and `pkg-config`?
+ack. updated.
