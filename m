@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.10.6 -> 0.10.7
-Date: Sun, 17 Jan 2021 23:41:35 +0000
-Message-ID: <109662.merged.1610926895@nixpkgs.nixlore.dev>
-In-Reply-To: <109662@nixpkgs.nixlore.dev>
-References: <109662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wasmtime: 0.21.0 -> 0.32.1
+Date: Sun, 17 Jan 2021 23:44:43 +0000
+Message-ID: <109571.rc559257636@nixpkgs.nixlore.dev>
+In-Reply-To: <109571.rc559097376@nixpkgs.nixlore.dev>
+References: <109571@nixpkgs.nixlore.dev> <109571.rc559097376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109571#discussion_r559257636
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c008bc1098c881f840e4d2b34862c6856d0daf6.
+> diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+> @@ -2,24 +2,24 @@
+> [...]
+>  
+>    nativeBuildInputs = [ python cmake clang ];
+>    buildInputs = [ llvmPackages.libclang ] ++
+>     lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+>    LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
+>  
+> -  doCheck = true;
+> +  doCheck = false;
+
+Can you add that as a comment?
