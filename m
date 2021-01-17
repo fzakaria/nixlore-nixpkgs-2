@@ -1,33 +1,38 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rocksdb: 6.14.6 -> 6.15.4
-Date: Sun, 17 Jan 2021 13:57:21 +0000
-Message-ID: <109633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rocksdb: 6.14.6 -> 6.15.2
+Date: Sun, 17 Jan 2021 13:57:22 +0000
+Message-ID: <109633.patch.676627abaaae@nixpkgs.nixlore.dev>
+In-Reply-To: <109633@nixpkgs.nixlore.dev>
+References: <109633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109633/commits/676627abaaae24a7e6d587255b81111521f4d92a
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The motivation for this change is to update the rocksdb package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109633
-base-commit: 44b20586717defe6765f258f5acbcea89de7a440
+ pkgs/development/libraries/rocksdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index d6f685ff4dee..a2c91aca7001 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rocksdb";
+-  version = "6.14.6";
++  version = "6.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0cp0jgzwkwamykgnmsg0zvzakq58f1ihs7lslnn4nh4p9gm75rq5";
++    sha256 = "07n54dis7jy1jinxqf4qlgm35bgvpvaz3irdqr39qxz68hblhfii";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja ];
