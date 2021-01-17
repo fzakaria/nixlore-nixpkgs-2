@@ -1,30 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: boot.tmpOnTmpfs broken by recent nixos-unstable update
-Date: Sun, 17 Jan 2021 09:01:18 +0000
-Message-ID: <109609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: pkgconfig -> pkg-config
+Date: Sun, 17 Jan 2021 09:02:20 +0000
+Message-ID: <109595.c761757801@nixpkgs.nixlore.dev>
+In-Reply-To: <109595@nixpkgs.nixlore.dev>
+References: <109595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109609
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109595#issuecomment-761757801
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After updating `nixos-unstable` to 257cbbcd3ab, my system no longer boots correctly. The issue appears to be
+> thanks for doing this :). It was getting tiring to say "please use `pkg-config`, I know there's several thousand instances of `pkgconfig` used, but please trust me it's there for historical reasons"
 
-    boot.tmpOnTmpfs = true;
-
-in `configuration.nix`. This is what syslog has to say:
-
-~~~~
-systemd[1]: Mounting /tmp...
-mount[1428]: mount: /tmp: special device tmpfs does not exist.
-systemd[1]: tmp.mount: Mount process exited, code=exited, status=32/n/a
-systemd[1]: tmp.mount: Failed with result 'exit-code'.
-systemd[1]: Failed to mount /tmp.
-~~~~~
-
-So apparently the init ram disk has lost the ability to use the `tmpfs` file system?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109609
+Same for me. Especially if people get pissed about it.
