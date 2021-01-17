@@ -1,16 +1,19 @@
-From: "Th0rgal" <Th0rgal@users.noreply.github.com>
+From: "EuAndreh" <EuAndreh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IceDrive Client
-Date: Sun, 17 Jan 2021 10:42:17 +0000
-Message-ID: <102655.c761769329@nixpkgs.nixlore.dev>
-In-Reply-To: <102655@nixpkgs.nixlore.dev>
-References: <102655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Sun, 17 Jan 2021 14:21:33 +0000
+Message-ID: <102668.c761820191@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102655#issuecomment-761769329
-X-GitHub-Login: Th0rgal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-761820191
+X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also be interested in. A snap is available but I think the appimage will probably make the things easier.
-https://icedrive.net/downloads/portable/Icedrive_Portable_Linux-x64.AppImage
+Sandro <notifications@github.com> writes:
+
+> Add ``doCheck = false;`` and pythonImportsCheck.
+
+Done.
