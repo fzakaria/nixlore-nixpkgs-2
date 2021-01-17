@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fnvhash: init at 0.1.0
-Date: Sun, 17 Jan 2021 09:49:02 +0000
-Message-ID: <109535.c761763023@nixpkgs.nixlore.dev>
-In-Reply-To: <109535@nixpkgs.nixlore.dev>
-References: <109535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] radicale: 3.0.5 -> 3.0.6
+Date: Sun, 17 Jan 2021 09:56:04 +0000
+Message-ID: <109504.merged.1610877364@nixpkgs.nixlore.dev>
+In-Reply-To: <109504@nixpkgs.nixlore.dev>
+References: <109504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109535#issuecomment-761763023
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109504
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, thanks. Conflict is resolved now.
+Merged into master as 80bede2af574aa1c0fbee0de3e27ac84767afe48.
