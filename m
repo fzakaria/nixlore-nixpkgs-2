@@ -1,31 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 17 Jan 2021 20:10:31 +0000
-Message-ID: <109664.patch.f939ff61d98f@nixpkgs.nixlore.dev>
-In-Reply-To: <109664@nixpkgs.nixlore.dev>
-References: <109664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 20:17:32 +0000
+Message-ID: <109665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109664/commits/f939ff61d98f2b277b464205d52c4e3063a1c8af
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109665
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 2e9c5f99da5e..8defbafd48b4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -19,7 +19,7 @@
-     "airvisual" = ps: with ps; [ pyairvisual ];
-     "aladdin_connect" = ps: with ps; [ ]; # missing inputs: aladdin_connect
-     "alarm_control_panel" = ps: with ps; [ ];
--    "alarmdecoder" = ps: with ps; [ ]; # missing inputs: adext
-+    "alarmdecoder" = ps: with ps; [ adext ];
-     "alert" = ps: with ps; [ ];
-     "alexa" = ps: with ps; [ aiohttp-cors ];
-     "almond" = ps: with ps; [ aiohttp-cors ]; # missing inputs: pyalmond
+Part of #108938
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109665
+base-commit: 50cbe8b51767bb8d3ce61c8c7f9fcffec657c92f
