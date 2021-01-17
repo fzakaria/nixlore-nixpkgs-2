@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianobar: 2020.04.05 -> 2020.11.28
-Date: Sat, 16 Jan 2021 19:23:10 +0000
-Message-ID: <105770.merged.1610824990@nixpkgs.nixlore.dev>
-In-Reply-To: <105770@nixpkgs.nixlore.dev>
-References: <105770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zoom-us: Update
+Date: Sun, 17 Jan 2021 05:55:28 +0000
+Message-ID: <105979.c761739413@nixpkgs.nixlore.dev>
+In-Reply-To: <105979@nixpkgs.nixlore.dev>
+References: <105979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105770
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105979#issuecomment-761739413
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe0b3800c186fe2b19f8cc6994e7c1e2b4740a53.
+I chose a different approach in https://github.com/NixOS/nixpkgs/pull/109602
+Seems to work so far.
