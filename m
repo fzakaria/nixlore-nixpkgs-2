@@ -1,33 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graph-cli: init at 0.1.7
-Date: Sun, 17 Jan 2021 12:06:08 +0000
-Message-ID: <109562.c761801381@nixpkgs.nixlore.dev>
-In-Reply-To: <109562@nixpkgs.nixlore.dev>
-References: <109562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] ocamlPackages: init xenstore, xenstore_transport, vchan, tls-mirage, conduit-mirage and cohttp-mirage
+Date: Sun, 17 Jan 2021 12:08:57 +0000
+Message-ID: <109621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562#issuecomment-761801381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 109562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reference #23955.
 
-1 package built:
+Add more MirageOS packages which also are required for `git-mirage` >= 3.0.0:
 
-- graph-cli
+* xenstore
+* xenstore_transport
+* tls-mirage
+* vchan
+* conduit-mirage
+* cohttp-mirage
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+Where the last package depends on all of the packages listed before.
 
-graph-cli:
+We also add `xenstore-tool` which is shipped with `xenstore_transport`. We could also consider putting it into top level as it is a simple cli that doesn't ship with an OCaml library of any kind.
 
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109621
+base-commit: 0dd579a3e6f53dda3bec15f1f298a6e9fc023c70
