@@ -1,15 +1,40 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graph-cli: init at 0.1.7
-Date: Sun, 17 Jan 2021 18:09:48 +0000
-Message-ID: <109562.c761854621@nixpkgs.nixlore.dev>
-In-Reply-To: <109562@nixpkgs.nixlore.dev>
-References: <109562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.4.53350.1027 -> 5.4.57862.0110
+Date: Sun, 17 Jan 2021 18:10:07 +0000
+Message-ID: <109602.rc559217434@nixpkgs.nixlore.dev>
+In-Reply-To: <109602.patch.0c4d9566f189@nixpkgs.nixlore.dev>
+References: <109602@nixpkgs.nixlore.dev> <109602.patch.0c4d9566f189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562#issuecomment-761854621
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109602#discussion_r559217434
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There don't appear to be any tests; the Makefile in the GitHub repo references a nonexistent `tests` directory. For this reason, I've disabled `doCheck` and run `pythonImportsCheck` instead.
+> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+> @@ -1,128 +1,119 @@
+> [...]
+> +    xorg.xcbutilimage
+> +    xorg.xcbutilkeysyms
+> +    xorg.libXfixes
+> +    xorg.libXtst
+> +  ] ++ lib.optional (pulseaudioSupport) libpulseaudio);
+> +
+> +in stdenv.mkDerivation {
+> +  name = "zoom-${version}";
+
+Why did you change
+```nix
+{
+  pname = "zoom-us";
+  inherit version;
+}
+```
+to
+```nix
+{
+  name = "zoom-${version}";
+}
+```
+Just curious.
