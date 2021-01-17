@@ -1,42 +1,34 @@
-From: "Matej Urbas" <matej.urbas@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! removes pytest-runner dependency from setup.py
-Date: Sun, 17 Jan 2021 11:19:17 +0000
-Message-ID: <109615.patch.8efbb2791d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <109615@nixpkgs.nixlore.dev>
-References: <109615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aresponses: 2.1.0 -> 2.1.2
+Date: Sun, 17 Jan 2021 11:28:01 +0000
+Message-ID: <109616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615/commits/8efbb2791d0d453a2145d421a42c97f835c2044d
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hug/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release
 
-diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
-index 839c0ce387cf..872798c6ced8 100644
---- a/pkgs/development/python-modules/hug/default.nix
-+++ b/pkgs/development/python-modules/hug/default.nix
-@@ -1,6 +1,5 @@
- { lib , buildPythonPackage, fetchFromGitHub, isPy27
- , falcon
--, pytestrunner
- , requests
- , pytestCheckHook
- , marshmallow
-@@ -22,7 +21,11 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ falcon requests ];
- 
--  checkInputs = [ mock marshmallow pytestCheckHook pytestrunner numpy ];
-+  checkInputs = [ mock marshmallow pytestCheckHook numpy ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py --replace '"pytest-runner"' ""
-+  '';
- 
-   preCheck = ''
-     # some tests need the `hug` CLI on the PATH
+Change log: https://github.com/CircleUp/aresponses#212
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109616
+base-commit: 533c150d18e5be562c0454f77259c30d3e2e9da9
