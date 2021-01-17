@@ -1,44 +1,68 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.hug: disable broken marshmallow tests
-Date: Sun, 17 Jan 2021 11:19:15 +0000
-Message-ID: <109615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hug: disable broken marshmallow tests
+Date: Sun, 17 Jan 2021 11:19:16 +0000
+Message-ID: <109615.patch.70b54ac1cdde@nixpkgs.nixlore.dev>
+In-Reply-To: <109615@nixpkgs.nixlore.dev>
+References: <109615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615/commits/70b54ac1cdde89eea086682979227fdd9f826645
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change fixes [this build failure](https://hydra.nixos.org/build/134827324).
-
-###### Things done
-
-Built the package on NixOS aarch64 (in addition to x86-64 Linux).
-
-Output of `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`:
-```
-3 packages updated:
-python3.7-hug python3.8-hug python3.9-hug
-
-3 packages built:
-python37Packages.hug python38Packages.hug python39Packages.hug
-
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109615
-base-commit: 5d9a3e2e5a05b979d3953eeeb1a8282b241a1f53
+ .../python-modules/hug/default.nix            | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
+index 6769b5371b88..839c0ce387cf 100644
+--- a/pkgs/development/python-modules/hug/default.nix
++++ b/pkgs/development/python-modules/hug/default.nix
+@@ -2,7 +2,7 @@
+ , falcon
+ , pytestrunner
+ , requests
+-, pytest
++, pytestCheckHook
+ , marshmallow
+ , mock
+ , numpy
+@@ -20,19 +20,29 @@ buildPythonPackage rec {
+     sha256 = "05rsv16g7ph100p8kl4l2jba0y4wcpp3xblc02mfp67zp1279vaq";
+   };
+ 
+-  nativeBuildInputs = [ pytestrunner ];
+   propagatedBuildInputs = [ falcon requests ];
+ 
+-  checkInputs = [ mock marshmallow pytest numpy ];
+-  checkPhase = ''
+-    mv hug hug.hidden
+-    # some tests attempt network access
+-    PATH=$out/bin:$PATH pytest -k "not (test_request or test_datagram_request)"
++  checkInputs = [ mock marshmallow pytestCheckHook pytestrunner numpy ];
++
++  preCheck = ''
++    # some tests need the `hug` CLI on the PATH
++    export PATH=$out/bin:$PATH
+   '';
+ 
++  disabledTests = [
++    # some tests attempt network access
++    "test_datagram_request"
++    "test_request"
++    # these tests use an unstable test dependency (https://github.com/hugapi/hug/issues/859)
++    "test_marshmallow_custom_context"
++    "test_marshmallow_schema"
++    "test_transform"
++    "test_validate_route_args_negative_case"
++  ];
++
+   meta = with lib; {
+     description = "A Python framework that makes developing APIs as simple as possible, but no simpler";
+-    homepage = "https://github.com/timothycrosley/hug";
++    homepage = "https://github.com/hugapi/hug";
+     license = licenses.mit;
+   };
+ 
