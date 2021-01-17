@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fnvhash: init at 0.1.0
-Date: Sun, 17 Jan 2021 12:59:01 +0000
-Message-ID: <109535.c761808530@nixpkgs.nixlore.dev>
-In-Reply-To: <109535@nixpkgs.nixlore.dev>
-References: <109535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/os-specific: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 13:11:56 +0000
+Message-ID: <109490.c761810595@nixpkgs.nixlore.dev>
+In-Reply-To: <109490@nixpkgs.nixlore.dev>
+References: <109490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109535#issuecomment-761808530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109490#issuecomment-761810595
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109535` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> @jonringer The reason why might be because of whitespace changes.
 
-  3 packages built:
-
-- python37Packages.fnvhash
-- python38Packages.fnvhash
-- python39Packages.fnvhash
+Seems there is a whitespace change here: https://github.com/NixOS/nixpkgs/pull/109490/files#diff-0e2f4255d92df895a1e001d696295864233cb319f2aa78aa10654efef9ef1663L33-R33 (file `pkgs/os-specific/linux/x86info/default.nix`)
