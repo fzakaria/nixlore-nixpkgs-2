@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: pkgconfig -> pkg-config
-Date: Sun, 17 Jan 2021 07:55:33 +0000
-Message-ID: <109595.c761750451@nixpkgs.nixlore.dev>
-In-Reply-To: <109595@nixpkgs.nixlore.dev>
-References: <109595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaLib: correct license field
+Date: Sun, 17 Jan 2021 07:58:10 +0000
+Message-ID: <109596.c761750753@nixpkgs.nixlore.dev>
+In-Reply-To: <109596@nixpkgs.nixlore.dev>
+References: <109596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109595#issuecomment-761750451
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109596#issuecomment-761750753
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for doing this :). It was getting tiring to say "please use `pkg-config`, I know there's several thousand instances of `pkgconfig` used, but please trust me it's there for historical reasons"
+Could you please update the commit message acc. the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) details?
+
+```text
+alsa-lib: correct license field
+```
