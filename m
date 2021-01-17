@@ -1,33 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2021.1.3 -> 2021.1.4 (+zigpy)
-Date: Sun, 17 Jan 2021 08:32:40 +0000
-Message-ID: <109605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.zigpy: 0.29.0 -> 0.30.0
+Date: Sun, 17 Jan 2021 08:32:41 +0000
+Message-ID: <109605.patch.06dcf42dbb39@nixpkgs.nixlore.dev>
+In-Reply-To: <109605@nixpkgs.nixlore.dev>
+References: <109605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109605/commits/06dcf42dbb39103da35d4307b1c1c0ba183e33cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/home-assistant/core/releases/tag/2021.1.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109605
-base-commit: b6d88a4c672f156ee847191a8ecbbf2edfa5c13d
+ pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index 483c239ae5d0..9a6b0feb3b77 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "zigpy";
+-  version = "0.29.0";
++  version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "zigpy";
+     rev = version;
+-    sha256 = "1r4i2ya9f241rls9mi24dksx4srrzi8agshnqy12rclxlh7qb1aw";
++    sha256 = "14qyxm7bj62fsvxfp6x3r1ygjlv7q3jjvq6gzj30na78x1fqr9g1";
+   };
+ 
+   propagatedBuildInputs = [
