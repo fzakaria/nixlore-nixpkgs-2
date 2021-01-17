@@ -1,36 +1,17 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] liquibase: support PostgreSQL JDBC driver
-Date: Sun, 17 Jan 2021 14:57:38 +0000
-Message-ID: <109637.patch.0e4faa73d276@nixpkgs.nixlore.dev>
-In-Reply-To: <109637@nixpkgs.nixlore.dev>
-References: <109637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 0.10.1 -> 1.0.0 (fixes CVE-2021-3028)
+Date: Sun, 17 Jan 2021 14:59:55 +0000
+Message-ID: <109569.c761826008@nixpkgs.nixlore.dev>
+In-Reply-To: <109569@nixpkgs.nixlore.dev>
+References: <109569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109637/commits/0e4faa73d27666a24db387e684c45f2511ae86d2
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109569#issuecomment-761826008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/liquibase/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> @SuperSandro2000 can you help me understand what's causing this and how to fix it? I'm not a user of nixOS and I don't see either SHA256 in the file or even in the whole repository anywhere. Thank you!
 
-diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-index 2aa774940ec3..16e5fce1ebc0 100644
---- a/pkgs/development/tools/database/liquibase/default.nix
-+++ b/pkgs/development/tools/database/liquibase/default.nix
-@@ -1,8 +1,11 @@
- { lib, stdenv, fetchurl, jre, makeWrapper
--, mysqlSupport ? true, mysql_jdbc }:
-+, mysqlSupport ? true, mysql_jdbc
-+, postgresqlSupport ? true, postgresql_jdbc }:
- 
- let
--  extraJars = lib.optional mysqlSupport mysql_jdbc;
-+  extraJars =
-+    lib.optional mysqlSupport mysql_jdbc
-+    ++ lib.optional postgresqlSupport postgresql_jdbc;
- in
- 
- stdenv.mkDerivation rec {
+The one hash is base64 encoded and you need just nix to get it.
