@@ -1,22 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liquibase: support PostgreSQL JDBC driver
-Date: Sun, 17 Jan 2021 18:15:31 +0000
-Message-ID: <109637.c761855566@nixpkgs.nixlore.dev>
-In-Reply-To: <109637@nixpkgs.nixlore.dev>
-References: <109637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 18:15:42 +0000
+Message-ID: <109648.rc559218056@nixpkgs.nixlore.dev>
+In-Reply-To: <109648.rc559216991@nixpkgs.nixlore.dev>
+References: <109648@nixpkgs.nixlore.dev> <109648.rc559216991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109637#issuecomment-761855566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109648#discussion_r559218056
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/java-modules/maven-minimal.nix b/pkgs/development/java-modules/maven-minimal.nix
+> @@ -1,6 +1,6 @@
+> -{ stdenv, pkgs }:
+> +{ stdenv, lib, pkgs }:
 
-Result of `nixpkgs-review pr 109637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> We should really remove pkgs here.
 
-1 package built:
-
-- liquibase
+Side note: I don't think it's wise introducing unrelated changes to these kinds of PRs.
