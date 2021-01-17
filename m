@@ -1,19 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.4.53350.1027 -> 5.4.57862.0110
-Date: Sun, 17 Jan 2021 08:12:01 +0000
-Message-ID: <109602.c761752323@nixpkgs.nixlore.dev>
-In-Reply-To: <109602@nixpkgs.nixlore.dev>
-References: <109602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-readme: init at 3.2.0
+Date: Sun, 17 Jan 2021 08:12:26 +0000
+Message-ID: <109591.rc559095120@nixpkgs.nixlore.dev>
+In-Reply-To: <109591.patch.75658b374b81@nixpkgs.nixlore.dev>
+References: <109591@nixpkgs.nixlore.dev> <109591.patch.75658b374b81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109602#issuecomment-761752323
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109591#discussion_r559095120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/rust/cargo-readme/default.nix b/pkgs/development/tools/rust/cargo-readme/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  patches = [
+> +    ./unused_return.patch
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Generate README.md from docstrings";
+> +    homepage = "https://github.com/livioribeiro/cargo-readme";
+> +    license = licenses.mit;
 
-  1 package built:
+The code is dual-licensed under [MIT](https://github.com/livioribeiro/cargo-readme/blob/master/LICENSE-MIT) and [Apache Software License 2.0](https://github.com/livioribeiro/cargo-readme/blob/master/LICENSE-APACHE).
 
-- zoom-us
+```suggestion
+    license = with licenses; [ mit asl20 ];
+```
