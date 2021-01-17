@@ -1,45 +1,73 @@
-From: "K" <kayo@illumium.org>
+From: "tewfik-ghariani" <tewfik-ghariani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fixed broken swiftshader
-Date: Sun, 17 Jan 2021 17:24:33 +0000
-Message-ID: <109653.patch.d81a8e1d85ad@nixpkgs.nixlore.dev>
-In-Reply-To: <109653@nixpkgs.nixlore.dev>
-References: <109653@nixpkgs.nixlore.dev>
+Subject: Extend zabbix-server module to initialize remote databases
+Date: Sun, 17 Jan 2021 17:28:06 +0000
+Message-ID: <109654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109653/commits/d81a8e1d85ad9b8fa5764f3d009c15340c667252
-X-GitHub-Login: katyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109654
+X-GitHub-Login: tewfik-ghariani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/swiftshader/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/swiftshader/default.nix b/pkgs/development/libraries/swiftshader/default.nix
-index 3965f46bd8d8..2b46a8c2838a 100644
---- a/pkgs/development/libraries/swiftshader/default.nix
-+++ b/pkgs/development/libraries/swiftshader/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchgit, python3, cmake, jq, libX11, libXext }:
-+{ stdenv, fetchgit, python3, cmake, jq, libX11, libXext, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "swiftshader";
--  version = "2020-06-17";
-+  version = "2021-01-17";
- 
-   src = fetchgit {
-     url = "https://swiftshader.googlesource.com/SwiftShader";
--    rev = "763957e6b4fc1aa360ab19c4109b8b26686783e8";
--    sha256 = "0sdh48swx0qyq2nfkv1nggs14am0qc7z239qrxb69p2ddqm76g1s";
-+    rev = "149733cead636de93d96c5c64f30168d5f6bb03f";
-+    sha256 = "1krhwybh98gp2rxbfc5gv7wjhsg3ncd2wqd8sizpy1kr7mr6c7av";
-   };
- 
-   nativeBuildInputs = [ cmake python3 jq ];
--  buildInputs = [ libX11 libXext ];
-+  buildInputs = [ libX11 libXext zlib ];
- 
-   # Make sure we include the drivers and icd files in the output as the cmake
-   # generated install command only puts in the spirv-tools stuff.
+Currently, the zabbix-server module allows the initialization of mysql/postgresql databases only of the **createLocally** option is set to _true_
+
+I would like to extend the *preStart* section to allow the execution of the SQL init queries while specifying the Database host, username and password.
+
+Ref : https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/zabbix-server.nix#L275
+
+
+### Steps to reproduce
+
+In my case in particular, I am trying to launch an RDS Database instance and an EC2 instance hosting zabbix-server
+
+The provisioned RDS DB instance is created empty and the "zabbix-server" unit cannot find the proper schema
+
+```
+Jan 17 11:57:53 machine zabbix_server[22803]:  22803:20210117:115753.489 ******************************
+Jan 17 11:57:53 machine zabbix_server[22803]:  22803:20210117:115753.489 using configuration file: /nix/store/b1linahqv1z38kcrjhvx3l4qgc21kafi-zabbix_server.conf
+Jan 17 11:57:53 machine zabbix_server[22803]:  22803:20210117:115753.493 [Z3005] query failed: [1146] Table 'zabbixDB.users' doesn't exist [select userid from users limit 1]
+Jan 17 11:57:53 machine zabbix_server[22803]:  22803:20210117:115753.493 cannot use database "zabbixDB": database is not a Zabbix database
+Jan 17 11:57:53 machine systemd[1]: zabbix-server.service: Main process exited, code=exited, status=1/FAILURE
+
+```
+I am using nixops as the deployment tool and everything is working fine except for the zabbix database initialization 
+
+## Technical details
+
+
+I tried to create a separate **init-db** unit or even extend or override the **preStart** section but ran into many issues
+
+
+_Example of what would be added_
+
+```
+        # DB Params
+        db_user="${resources.rdsDbInstances.zabbix-rds-db.masterUsername}"
+        db_pwd="$(cat /run/keys/zabbix-pwd)"
+        db_host="${resources.rdsDbInstances.zabbix-zabbixServer-rds-db.endpoint}"
+        db_name="${resources.rdsDbInstances.zabbix-zabbixServer-rds-db.dbName}"
+        if [[ "${rdsEngine}" == "mysql"  ]]
+        then
+          echo "Mysql Database"
+          db_tables=$(mysql -u $db_user --password=$db_pwd -h $db_host -e "USE $db_name; SHOW tables;" | wc -l)
+          if [[ $db_tables == 0 ]]
+          then
+            echo "Importing initial schema"
+            cat ${pkgs.zabbix}/share/zabbix/database/mysql/schema.sql | ${pkgs.mysql}/bin/mysql -u $db_user --password=$db_pwd -h $db_host
+            cat ${pkgs.zabbix}/share/zabbix/database/mysql/images.sql | ${pkgs.mysql}/bin/mysql -u $db_user --password=$db_pwd -h $db_host
+            cat ${pkgs.zabbix}/share/zabbix/database/mysql/data.sql | ${pkgs.mysql}/bin/mysql -u $db_user --password=$db_pwd -h $db_host
+          else
+            echo "Tables already exist."
+          fi
+        fi
+```
+
+I wonder if it would be an easy change to add new boolean option choosing whether or not to run these sql/postgresql init queries 
+
+cc @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109654
