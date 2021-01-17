@@ -1,31 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 17 Jan 2021 12:31:45 +0000
-Message-ID: <109625.patch.b542a74184dc@nixpkgs.nixlore.dev>
-In-Reply-To: <109625@nixpkgs.nixlore.dev>
-References: <109625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin: add impure-cmds
+Date: Sun, 17 Jan 2021 12:33:23 +0000
+Message-ID: <109626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109625/commits/b542a74184dc6bed404d0b2dfb7d1b39f18bbd95
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109626
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3506998e1943..561bbc7e6237 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -653,7 +653,7 @@
-     "quantum_gateway" = ps: with ps; [ ]; # missing inputs: quantum-gateway
-     "qvr_pro" = ps: with ps; [ ]; # missing inputs: pyqvrpro
-     "qwikswitch" = ps: with ps; [ ]; # missing inputs: pyqwikswitch
--    "rachio" = ps: with ps; [ aiohttp-cors hass-nabucasa ]; # missing inputs: rachiopy
-+    "rachio" = ps: with ps; [ aiohttp-cors hass-nabucasa rachiopy ];
-     "radarr" = ps: with ps; [ ];
-     "radiotherm" = ps: with ps; [ ]; # missing inputs: radiotherm
-     "rainbird" = ps: with ps; [ ]; # missing inputs: pyrainbird
+On darwin, there are some commands neither opensource nor able to build in nixpkgs.
+We have no choice but to use those system-shipped impure ones.
+
+cc @matthewbauer @veprbl
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109626
+base-commit: 47d121591c9688f2625f3fc3e2ddfd4d423a8cf6
