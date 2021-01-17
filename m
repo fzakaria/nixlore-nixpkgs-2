@@ -1,22 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apacheHttpd, nixos/httpd: set lua paths
-Date: Sun, 17 Jan 2021 22:30:00 +0000
-Message-ID: <107649.rc559248225@nixpkgs.nixlore.dev>
-In-Reply-To: <107649.rc559056517@nixpkgs.nixlore.dev>
-References: <107649@nixpkgs.nixlore.dev> <107649.rc559056517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
+Date: Sun, 17 Jan 2021 22:59:54 +0000
+Message-ID: <107730.c761896014@nixpkgs.nixlore.dev>
+In-Reply-To: <107730@nixpkgs.nixlore.dev>
+References: <107730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107649#discussion_r559248225
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#issuecomment-761896014
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -326,6 +333,8 @@ let
->  
->      ${sslConf}
->  
-> +    ${if cfg.package.luaSupport then luaSetPaths else ""}
+**Reminder: Please review!**
 
-Thank you very much @nagy!
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
