@@ -1,27 +1,19 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinx-autobuild: init at 2020.9.1
-Date: Sun, 17 Jan 2021 11:00:41 +0000
-Message-ID: <109565.rc559156729@nixpkgs.nixlore.dev>
-In-Reply-To: <109565.rc559097213@nixpkgs.nixlore.dev>
-References: <109565@nixpkgs.nixlore.dev> <109565.rc559097213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: init at 0.10.0
+Date: Sun, 17 Jan 2021 11:03:58 +0000
+Message-ID: <109573.rc559158493@nixpkgs.nixlore.dev>
+In-Reply-To: <109573.patch.5da03fc60d93@nixpkgs.nixlore.dev>
+References: <109573@nixpkgs.nixlore.dev> <109573.patch.5da03fc60d93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109565#discussion_r559156729
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109573#discussion_r559158493
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1vbaf4vrxahylyp8zrlw5dx1d2faajp926c3pl5i1wlkp1yll62b";
-> +  };
-> +
-> +  # No tests included.
-> +  doCheck = false;
+> diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib, buildGoModule, fetchurl, fetchFromGitHub, systemd }:
 
-Given how sparse the test suite is (one file basically https://github.com/executablebooks/sphinx-autobuild/blob/master/tests/test_ignore.py ). I don't see much of a benefit of building off of a git checkout over the sdist from PyPI.
+I think `fetchurl` is unused here?
