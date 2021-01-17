@@ -1,36 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyblackbird: init at 0.5
-Date: Sun, 17 Jan 2021 21:04:14 +0000
-Message-ID: <109666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyblackbird: init at 0.5
+Date: Sun, 17 Jan 2021 21:04:15 +0000
+Message-ID: <109666.patch.069c45c2afba@nixpkgs.nixlore.dev>
+In-Reply-To: <109666@nixpkgs.nixlore.dev>
+References: <109666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109666/commits/069c45c2afbac2be2d37a4f086d4155764324188
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python implementation for Monoprice Blackbird units.
-
-https://github.com/koolsb/pyblackbird
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109666
-base-commit: 50cbe8b51767bb8d3ce61c8c7f9fcffec657c92f
+ .../python-modules/pyblackbird/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyblackbird/default.nix
+
+diff --git a/pkgs/development/python-modules/pyblackbird/default.nix b/pkgs/development/python-modules/pyblackbird/default.nix
+new file mode 100644
+index 000000000000..fd8f46a968fe
+--- /dev/null
++++ b/pkgs/development/python-modules/pyblackbird/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pyserial
++, pyserial-asyncio
++}:
++
++buildPythonPackage rec {
++  pname = "pyblackbird";
++  version = "0.5";
++
++  src = fetchFromGitHub {
++    owner = "koolsb";
++    repo = pname;
++    rev = version;
++    sha256 = "0m1yd1cb3z8011x7nicxpf091bdcwghcphn0l21c65f71rabzg6s";
++  };
++
++  propagatedBuildInputs = [
++    pyserial
++    pyserial-asyncio
++  ];
++
++  # Test setup try to create a serial port
++  doCheck = false;
++  pythonImportsCheck = [ "pyblackbird" ];
++
++  meta = with lib; {
++    description = "Python implementation for Monoprice Blackbird units";
++    homepage = "https://github.com/koolsb/pyblackbird";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 195fee99a907..912045fa3b9f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5139,6 +5139,8 @@ in {
+ 
+   pybindgen = callPackage ../development/python-modules/pybindgen { };
+ 
++  pyblackbird = callPackage ../development/python-modules/pyblackbird { };
++
+   pyblake2 = callPackage ../development/python-modules/pyblake2 { };
+ 
+   pyblock = callPackage ../development/python-modules/pyblock { };
