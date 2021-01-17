@@ -1,95 +1,154 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgs/development/node-packages: stdenv.lib -> lib
-Date: Sun, 17 Jan 2021 17:32:42 +0000
-Message-ID: <109656.patch.8447d093cca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pkgs/development/web: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 17:32:43 +0000
+Message-ID: <109656.patch.9ab04a441fff@nixpkgs.nixlore.dev>
 In-Reply-To: <109656@nixpkgs.nixlore.dev>
 References: <109656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109656/commits/8447d093cca72a8d58ef8603a34e36eb0c47c1c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109656/commits/9ab04a441fffe42c09aa4ad273db0fef6f00fb52
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/default.nix  | 14 +++----
- pkgs/development/node-packages/node-env.nix | 46 ++++++++++-----------
- 2 files changed, 30 insertions(+), 30 deletions(-)
+ pkgs/development/web/cypress/default.nix      |  2 +-
+ pkgs/development/web/deno/default.nix         |  2 +-
+ pkgs/development/web/grails/default.nix       |  6 +--
+ pkgs/development/web/insomnia/default.nix     |  2 +-
+ pkgs/development/web/kcgi/default.nix         |  4 +-
+ pkgs/development/web/kore/default.nix         |  4 +-
+ pkgs/development/web/newman/default.nix       |  2 +-
+ pkgs/development/web/newman/node-env.nix      | 46 +++++++++----------
+ pkgs/development/web/nodejs/nodejs.nix        |  4 +-
+ pkgs/development/web/nodejs/v10.nix           |  4 +-
+ pkgs/development/web/nodejs/v12.nix           |  4 +-
+ pkgs/development/web/nodejs/v14.nix           |  4 +-
+ pkgs/development/web/now-cli/default.nix      |  2 +-
+ pkgs/development/web/postman/default.nix      |  2 +-
+ pkgs/development/web/remarkjs/default.nix     |  8 ++--
+ .../web/twitter-bootstrap/default.nix         |  6 +--
+ pkgs/development/web/woff2/default.nix        |  4 +-
+ pkgs/development/web/xmlindent/default.nix    |  8 ++--
+ 18 files changed, 57 insertions(+), 57 deletions(-)
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index 36ba75df33f8..bde2c1440801 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+index 927414993231..b72b7861c718 100644
+--- a/pkgs/development/web/cypress/default.nix
++++ b/pkgs/development/web/cypress/default.nix
 @@ -1,4 +1,4 @@
--{ pkgs, nodejs, stdenv }:
-+{ pkgs, nodejs, lib, stdenv }:
+-{ stdenv, lib, fetchzip, autoPatchelfHook, xorg, gtk2, gnome2, gtk3, nss, alsaLib, udev, unzip, wrapGAppsHook }:
++{ lib, stdenv, fetchzip, autoPatchelfHook, xorg, gtk2, gnome2, gtk3, nss, alsaLib, udev, unzip, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cypress";
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index b669d34739e4..013b365bce8d 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security CoreServices ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Security CoreServices ];
+ 
+   # The rusty_v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and place it in the locations it will require it in advance
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+index 0668c5107b44..944520b47e2f 100644
+--- a/pkgs/development/web/grails/default.nix
++++ b/pkgs/development/web/grails/default.nix
+@@ -6,8 +6,8 @@
+ }:
  
  let
-   since = (version: pkgs.lib.versionAtLeast nodejs.version version);
-@@ -17,7 +17,7 @@ let
-       buildInputs = [ pkgs.makeWrapper ];
-       postInstall = ''
-         for prog in bower2nix fetch-bower; do
--          wrapProgram "$out/bin/$prog" --prefix PATH : ${stdenv.lib.makeBinPath [ pkgs.git pkgs.nix ]}
-+          wrapProgram "$out/bin/$prog" --prefix PATH : ${lib.makeBinPath [ pkgs.git pkgs.nix ]}
-         done
-       '';
-     };
-@@ -91,7 +91,7 @@ let
-     makam =  super.makam.override {
-       buildInputs = [ pkgs.nodejs pkgs.makeWrapper ];
-       postFixup = ''
--        wrapProgram "$out/bin/makam" --prefix PATH : ${stdenv.lib.makeBinPath [ pkgs.nodejs ]}
-+        wrapProgram "$out/bin/makam" --prefix PATH : ${lib.makeBinPath [ pkgs.nodejs ]}
-         ${
-           if stdenv.isLinux
-             then "patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 \"$out/lib/node_modules/makam/makam-bin-linux64\""
-@@ -138,7 +138,7 @@ let
-     node2nix = super.node2nix.override {
-       buildInputs = [ pkgs.makeWrapper ];
-       postInstall = ''
--        wrapProgram "$out/bin/node2nix" --prefix PATH : ${stdenv.lib.makeBinPath [ pkgs.nix ]}
-+        wrapProgram "$out/bin/node2nix" --prefix PATH : ${lib.makeBinPath [ pkgs.nix ]}
-       '';
-     };
+-  binpath = stdenv.lib.makeBinPath
+-    ([ coreutils ncurses gnused gnugrep ] ++ stdenv.lib.optional (jdk != null) jdk);
++  binpath = lib.makeBinPath
++    ([ coreutils ncurses gnused gnugrep ] ++ lib.optional (jdk != null) jdk);
+ in
+ stdenv.mkDerivation rec {
+   pname = "grails";
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     rm -f "$out"/bin/*.bat
+     # Improve purity
+     sed -i -e '2iPATH=${binpath}:\$PATH' "$out"/bin/grails
+-  '' + stdenv.lib.optionalString (jdk != null) ''
++  '' + lib.optionalString (jdk != null) ''
+     # Inject JDK path into grails
+     sed -i -e '2iJAVA_HOME=${jdk.home}' "$out"/bin/grails
+   '';
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index 3311253e202d..b3a9ac0ce715 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -6,7 +6,7 @@
+ , libudev0-shim, glibc, curl, openssl, autoPatchelfHook }:
  
-@@ -168,7 +168,7 @@ let
-       '';
+ let
+-  runtimeLibs = stdenv.lib.makeLibraryPath [
++  runtimeLibs = lib.makeLibraryPath [
+     curl
+     glibc
+     libudev0-shim
+diff --git a/pkgs/development/web/kcgi/default.nix b/pkgs/development/web/kcgi/default.nix
+index 152094b4498b..45282e571809 100644
+--- a/pkgs/development/web/kcgi/default.nix
++++ b/pkgs/development/web/kcgi/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   pname = "kcgi";
+   version = "0.10.8";
+-  underscoreVersion = stdenv.lib.replaceChars ["."] ["_"] version;
++  underscoreVersion = lib.replaceChars ["."] ["_"] version;
  
-       postInstall = let
--        pnpmLibPath = stdenv.lib.makeBinPath [
-+        pnpmLibPath = lib.makeBinPath [
-           nodejs.passthru.python
-           nodejs
-         ];
-@@ -185,7 +185,7 @@ let
+   src = fetchFromGitHub {
+     owner = "kristapsdz";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   '';
+   
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ ] ++ stdenv.lib.optionals stdenv.isLinux [ libbsd ] ;
++  buildInputs = [ ] ++ lib.optionals stdenv.isLinux [ libbsd ] ;
  
-       nativeBuildInputs = [ pkgs.makeWrapper ];
-       postInstall =  ''
--        wrapProgram "$out/bin/pulp" --suffix PATH : ${stdenv.lib.makeBinPath [
-+        wrapProgram "$out/bin/pulp" --suffix PATH : ${lib.makeBinPath [
-           pkgs.purescript
-         ]}
-       '';
-@@ -220,7 +220,7 @@ let
-       nativeBuildInputs = [ pkgs.makeWrapper ];
-       postInstall = ''
-         wrapProgram "$out/bin/typescript-language-server" \
--          --prefix PATH : ${stdenv.lib.makeBinPath [ self.typescript ]}
-+          --prefix PATH : ${lib.makeBinPath [ self.typescript ]}
-       '';
-     };
+   dontAddPrefix = true;
  
-diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-index 04e3ee097fae..fc62e5472fac 100644
---- a/pkgs/development/node-packages/node-env.nix
-+++ b/pkgs/development/node-packages/node-env.nix
+diff --git a/pkgs/development/web/kore/default.nix b/pkgs/development/web/kore/default.nix
+index d3efdc53ca46..bc8113fc6a1d 100644
+--- a/pkgs/development/web/kore/default.nix
++++ b/pkgs/development/web/kore/default.nix
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   # added to fix build w/gcc7 and clang5
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isGNU "-Wno-error=pointer-compare"
+-    + stdenv.lib.optionalString stdenv.cc.isClang " -Wno-error=unknown-warning-option";
++  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=pointer-compare"
++    + lib.optionalString stdenv.cc.isClang " -Wno-error=unknown-warning-option";
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/development/web/newman/default.nix b/pkgs/development/web/newman/default.nix
+index 6aa2413677c5..c0fed2a01b82 100644
+--- a/pkgs/development/web/newman/default.nix
++++ b/pkgs/development/web/newman/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, nodejs, stdenv, lib, ... }:
++{ pkgs, nodejs, lib, stdenv ... }:
+ 
+ let
+ 
+diff --git a/pkgs/development/web/newman/node-env.nix b/pkgs/development/web/newman/node-env.nix
+index 04e3ee097fae..262df27e464f 100644
+--- a/pkgs/development/web/newman/node-env.nix
++++ b/pkgs/development/web/newman/node-env.nix
 @@ -1,6 +1,6 @@
  # This file originates from node2nix
  
 -{stdenv, nodejs, python2, util-linux, libtool, runCommand, writeTextFile}:
-+{stdenv, lib, nodejs, python2, util-linux, libtool, runCommand, writeTextFile}:
++{lib, stdenv, nodejs, python2, util-linux, libtool, runCommand, writeTextFile}:
  
  let
    python = if nodejs ? python then nodejs.python else python2;
@@ -239,4 +298,192 @@ index 04e3ee097fae..fc62e5472fac 100644
 +  buildNodeSourceDist = lib.makeOverridable buildNodeSourceDist;
 +  buildNodePackage = lib.makeOverridable buildNodePackage;
 +  buildNodeShell = lib.makeOverridable buildNodeShell;
+ }
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 4358d6134e82..bbffb1533167 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser
++{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser
+ , pkgconfig, which
+ # Updater dependencies
+ , writeScript, coreutils, gnugrep, jq, curl, common-updater-scripts, nix, runtimeShell
+@@ -7,7 +7,7 @@
+ , procps, icu
+ }:
+ 
+-with stdenv.lib;
++with lib;
+ 
+ { enableNpm ? true, version, sha256, patches ? [] } @args:
+ 
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index fa383e8f0c33..fd1127028bcf 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, icu, python2, stdenv, enableNpm ? true }:
++{ callPackage, openssl, icu, python2, lib, stdenv, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -10,5 +10,5 @@ in
+     inherit enableNpm;
+     version = "10.23.1";
+     sha256 = "1ypddif8jc8qrw9n1f8zbpknjcbnjc9xhpm57hc5nqbrmzsidal8";
+-    patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
++    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index ab082612c9d4..7afa3bfb6b5b 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, icu, python2, stdenv, enableNpm ? true }:
++{ callPackage, openssl, icu, python2, lib, stdenv, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -10,5 +10,5 @@ in
+     inherit enableNpm;
+     version = "12.20.1";
+     sha256 = "0lqq6a2byw4qmig98j45gqnl0593xdhx1dr9k7x2nnvhblrfw3p0";
+-    patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
++    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
+diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
+index 64439688c166..410be6a2495d 100644
+--- a/pkgs/development/web/nodejs/v14.nix
++++ b/pkgs/development/web/nodejs/v14.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, python3, stdenv, enableNpm ? true }:
++{ callPackage, openssl, python3, lib, stdenv, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -10,5 +10,5 @@ in
+     inherit enableNpm;
+     version = "14.15.4";
+     sha256 = "177cxp4fhmglyx035j8smiy1bp5fz6q2phlcl0a2mdbldkvfrdxd";
+-    patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
++    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
+diff --git a/pkgs/development/web/now-cli/default.nix b/pkgs/development/web/now-cli/default.nix
+index 3b1d2b4be4b5..dafd551789cf 100644
+--- a/pkgs/development/web/now-cli/default.nix
++++ b/pkgs/development/web/now-cli/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl }:
++{ lib, stdenv, fetchurl }:
+ stdenv.mkDerivation rec {
+   pname = "now-cli";
+   version = "15.8.7";
+diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+index 5ff4f7efb91e..2e2d1ddaaa16 100644
+--- a/pkgs/development/web/postman/default.nix
++++ b/pkgs/development/web/postman/default.nix
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" _Postman
+     for file in $(find . -type f \( -name \*.node -o -name _Postman -o -name \*.so\* \) ); do
+       ORIGIN=$(patchelf --print-rpath $file); \
+-      patchelf --set-rpath "${stdenv.lib.makeLibraryPath buildInputs}:$ORIGIN" $file
++      patchelf --set-rpath "${lib.makeLibraryPath buildInputs}:$ORIGIN" $file
+     done
+     popd
+   '';
+diff --git a/pkgs/development/web/remarkjs/default.nix b/pkgs/development/web/remarkjs/default.nix
+index d9cc433fd847..b276cc31d1fd 100644
+--- a/pkgs/development/web/remarkjs/default.nix
++++ b/pkgs/development/web/remarkjs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchgit, fetchurl, nodejs, phantomjs2, pkgs }:
++{ lib, stdenv, fetchgit, fetchurl, nodejs, phantomjs2, pkgs }:
+ 
+ with lib;
+ 
+@@ -59,12 +59,12 @@ in stdenv.mkDerivation rec {
+     cp -v out/* $out/lib/
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://remarkjs.com";
+     description = "A simple, in-browser, markdown-driven slideshow tool";
+     maintainers = [];
+-    platforms = stdenv.lib.platforms.linux;
+-    license = stdenv.lib.licenses.mit;
++    platforms = platforms.linux;
++    license = licenses.mit;
+     broken = true;
+   };
+ }
+diff --git a/pkgs/development/web/twitter-bootstrap/default.nix b/pkgs/development/web/twitter-bootstrap/default.nix
+index 14fd9a219ec1..b39a62284f5f 100644
+--- a/pkgs/development/web/twitter-bootstrap/default.nix
++++ b/pkgs/development/web/twitter-bootstrap/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, unzip }:
++{ lib, stdenv, fetchurl, unzip }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bootstrap";
+@@ -17,10 +17,10 @@ stdenv.mkDerivation rec {
+     cp -r * $out/
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Front-end framework for faster and easier web development";
+     homepage = "https://getbootstrap.com/";
+-    license = stdenv.lib.licenses.mit;
++    license = licenses.mit;
+   };
+ 
+ }
+diff --git a/pkgs/development/web/woff2/default.nix b/pkgs/development/web/woff2/default.nix
+index fd296d37f87e..ee66b3f565c7 100644
+--- a/pkgs/development/web/woff2/default.nix
++++ b/pkgs/development/web/woff2/default.nix
+@@ -16,14 +16,14 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "lib" ];
+ 
+   # Need to explicitly link to brotlicommon
+-  patches = stdenv.lib.optional static ./brotli-static.patch;
++  patches = lib.optional static ./brotli-static.patch;
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+   cmakeFlags = [
+     "-DCANONICAL_PREFIXES=ON"
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+-  ] ++ stdenv.lib.optional static "-DCMAKE_SKIP_RPATH:BOOL=TRUE";
++  ] ++ lib.optional static "-DCMAKE_SKIP_RPATH:BOOL=TRUE";
+ 
+   propagatedBuildInputs = [ brotli ];
+ 
+diff --git a/pkgs/development/web/xmlindent/default.nix b/pkgs/development/web/xmlindent/default.nix
+index b093a8008da6..06e6a4779909 100644
+--- a/pkgs/development/web/xmlindent/default.nix
++++ b/pkgs/development/web/xmlindent/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, flex }:
++{ lib, stdenv, fetchurl, flex }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmlindent";
+@@ -15,11 +15,11 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile --replace "PREFIX=/usr/local" "PREFIX=$out"
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "XML stream reformatter";
+     homepage = "http://xmlindent.sourceforge.net/";
+-    license = stdenv.lib.licenses.gpl3;
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
+     maintainers = [ ];
+   };
  }
