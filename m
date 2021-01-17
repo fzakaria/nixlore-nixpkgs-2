@@ -1,17 +1,33 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checksec: update permanently redirected homepage URL
-Date: Sun, 17 Jan 2021 12:05:13 +0000
-Message-ID: <109618.c761801248@nixpkgs.nixlore.dev>
-In-Reply-To: <109618@nixpkgs.nixlore.dev>
-References: <109618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graph-cli: init at 0.1.7
+Date: Sun, 17 Jan 2021 12:06:08 +0000
+Message-ID: <109562.c761801381@nixpkgs.nixlore.dev>
+In-Reply-To: <109562@nixpkgs.nixlore.dev>
+References: <109562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109618#issuecomment-761801248
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562#issuecomment-761801381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hum no but nice tip, thanks!
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
 
-I was just messing around with Repology data.
+Result of `nixpkgs-review pr 109562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- graph-cli
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+graph-cli:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add \'doCheck = false;'` and a `pythonImportsCheck`.
