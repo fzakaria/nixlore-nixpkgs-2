@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinx-autobuild: init at 2020.9.1
-Date: Sun, 17 Jan 2021 21:45:20 +0000
-Message-ID: <109565.c761885510@nixpkgs.nixlore.dev>
-In-Reply-To: <109565@nixpkgs.nixlore.dev>
-References: <109565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 21:52:18 +0000
+Message-ID: <109665.rc559243790@nixpkgs.nixlore.dev>
+In-Reply-To: <109665.rc559235820@nixpkgs.nixlore.dev>
+References: <109665@nixpkgs.nixlore.dev> <109665.rc559235820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109565#issuecomment-761885510
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109665#discussion_r559243790
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
+> @@ -2,7 +2,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
+>  
+>  {
+>    name = "searx";
+> -  meta = with pkgs.stdenv.lib.maintainers; {
+> +  meta = with pkgs.lib.maintainers; {
 
-Result of `nixpkgs-review pr 109565` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Not sure, but I prefer not to do this in this commit anyway.
 
-3 packages built:
-
-- python37Packages.sphinx-autobuild
-- python38Packages.sphinx-autobuild
-- python39Packages.sphinx-autobuild
+Most of other modules use `pkgs.lib` at the moment.
