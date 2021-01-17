@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.myjwt: init at 1.4.0
-Date: Sun, 17 Jan 2021 16:32:36 +0000
-Message-ID: <109645.c761840053@nixpkgs.nixlore.dev>
-In-Reply-To: <109645@nixpkgs.nixlore.dev>
-References: <109645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development/libraries: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 16:34:14 +0000
+Message-ID: <109638.c761840320@nixpkgs.nixlore.dev>
+In-Reply-To: <109638@nixpkgs.nixlore.dev>
+References: <109638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109645#issuecomment-761840053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109638#issuecomment-761840320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- python37Packages.exrex
-- python37Packages.myjwt
-- python37Packages.questionary
-- python38Packages.exrex
-- python38Packages.myjwt
-- python38Packages.questionary
-- python39Packages.exrex
+@siraben please resolve merge conflict
