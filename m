@@ -1,75 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.digital-ocean: update meta and add pythonImportsCheck
-Date: Sun, 17 Jan 2021 17:12:32 +0000
-Message-ID: <109650.patch.533baea7ab84@nixpkgs.nixlore.dev>
-In-Reply-To: <109650@nixpkgs.nixlore.dev>
-References: <109650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starspace: init at 8aee0a950aa607c023e5c91cff518bec335b5df5
+Date: Sun, 17 Jan 2021 17:13:33 +0000
+Message-ID: <109651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109650/commits/533baea7ab84001c4b153a6a68d764907282909e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109651
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/digitalocean/default.nix   | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-index ad8a3f7e1466..7ba0d106e25b 100644
---- a/pkgs/development/python-modules/digitalocean/default.nix
-+++ b/pkgs/development/python-modules/digitalocean/default.nix
-@@ -1,4 +1,5 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchFromGitHub
- , fetchPypi
- , isPy3k
-@@ -8,7 +9,6 @@
- , pytestCheckHook
- , requests
- , responses
--, lib, stdenv
- }:
- 
- buildPythonPackage rec {
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "koalalorenzo";
--    repo = "python-digitalocean";
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "16fxlfpisj4rcj9dvlifs6bpx42a0sn9b07bnyzwrbhi6nfvkd2g";
-   };
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     pytest
-     pytestCheckHook
-     responses
--  ] ++ stdenv.lib.optionals (!isPy3k) [
-+  ] ++ lib.optionals (!isPy3k) [
-     mock
-   ];
- 
-@@ -41,13 +41,12 @@ buildPythonPackage rec {
-     cd digitalocean
-   '';
- 
-+  pythonImportsCheck = [ "digitalocean" ];
-+
-   meta = with lib; {
--    description = "digitalocean.com API to manage Droplets and Images";
--    homepage = "https://pypi.python.org/pypi/python-digitalocean";
--    license = licenses.lgpl3;
--    maintainers = with maintainers; [
--      kiwi
--      teh
--    ];
-+    description = "Python API to manage Digital Ocean Droplets and Images";
-+    homepage = "https://github.com/koalalorenzo/python-digitalocean";
-+    license = with licenses; [ lgpl3Only ];
-+    maintainers = with maintainers; [ kiwi teh ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109651
+base-commit: 50cbe8b51767bb8d3ce61c8c7f9fcffec657c92f
