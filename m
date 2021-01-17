@@ -1,15 +1,15 @@
-From: "TheKK" <TheKK@users.noreply.github.com>
+From: "Ninlives" <Ninlives@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway with "exec" command would lost some env variables like GTK_IM_MODULE
-Date: Sun, 17 Jan 2021 14:10:09 +0000
-Message-ID: <109542.c761818685@nixpkgs.nixlore.dev>
-In-Reply-To: <109542@nixpkgs.nixlore.dev>
-References: <109542@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd failed to start on nixos-unstable-small
+Date: Sun, 17 Jan 2021 14:14:33 +0000
+Message-ID: <109537.closed.1610892873@nixpkgs.nixlore.dev>
+In-Reply-To: <109537@nixpkgs.nixlore.dev>
+References: <109537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109542#issuecomment-761818685
-X-GitHub-Login: TheKK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109537
+X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome :)
+Closed.
