@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.roombapy: init at 1.6.2-1
-Date: Sun, 17 Jan 2021 21:23:06 +0000
-Message-ID: <109642.r570095646@nixpkgs.nixlore.dev>
-In-Reply-To: <109642@nixpkgs.nixlore.dev>
-References: <109642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/multiple-outputs.sh: fallback to REMOVE if out isn't in outputs
+Date: Sun, 17 Jan 2021 21:30:17 +0000
+Message-ID: <109599.c761883407@nixpkgs.nixlore.dev>
+In-Reply-To: <109599@nixpkgs.nixlore.dev>
+References: <109599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109642#pullrequestreview-570095646
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109599#issuecomment-761883407
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nothing in the current or planned PR should change cases where `$out` is used (the majority).
 
-Looks good to me
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+AFAIK `REMOVE` only works for the `moveToOutput` function &ndash; but yes, it's meant to change that move into a remove.  The usual `${!outputFoo}` will fail (I think we have that set for undefined variables in stdenv now), so standard configure phases would fail with it, I expect.
