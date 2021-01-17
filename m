@@ -1,24 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starspace: init at 8aee0a950aa607c023e5c91cff518bec335b5df5
-Date: Sun, 17 Jan 2021 21:36:15 +0000
-Message-ID: <109651.rc559241890@nixpkgs.nixlore.dev>
-In-Reply-To: <109651.rc559215178@nixpkgs.nixlore.dev>
-References: <109651@nixpkgs.nixlore.dev> <109651.rc559215178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.10.6 -> 0.10.7
+Date: Sun, 17 Jan 2021 21:40:11 +0000
+Message-ID: <109662.r570096881@nixpkgs.nixlore.dev>
+In-Reply-To: <109662@nixpkgs.nixlore.dev>
+References: <109662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109651#discussion_r559241890
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109662#pullrequestreview-570096881
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/starspace/default.nix b/pkgs/applications/science/machine-learning/starspace/default.nix
-> @@ -0,0 +1,29 @@
-> +{lib, stdenv, fetchFromGitHub, boost165}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "starspace";
-> +  version = "20210117-${lib.strings.substring 0 7 rev}";
-> +  rev = "8aee0a950aa607c023e5c91cff518bec335b5df5";
+Approved.
 
-Applied in f8b69fa6d2fcf54548795e3e04845f304efb3a30
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
