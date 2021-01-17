@@ -1,25 +1,18 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.31 -> 1.0.0-alpha.35
-Date: Sun, 17 Jan 2021 01:35:02 +0000
-Message-ID: <109592.r569979630@nixpkgs.nixlore.dev>
-In-Reply-To: <109592@nixpkgs.nixlore.dev>
-References: <109592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: update README
+Date: Sun, 17 Jan 2021 01:49:21 +0000
+Message-ID: <109594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109592#pullrequestreview-569979630
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109594
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Partially addressing doc [feedback](https://logs.nix.samueldr.com/nixos-dev/2021-01-15#1610735748-1610736775;) from @domenkozar on IRC.
 
-Diff LGTM. Once again, welcome to the club!
-
-Result of `nixpkgs-review pr 109592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pijul
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109594
+base-commit: c44acaaceb04ab149b805656eeffcdf2acf939e6
