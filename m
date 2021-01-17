@@ -1,22 +1,17 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix fcitx5
-Date: Sun, 17 Jan 2021 17:16:59 +0000
-Message-ID: <109649.rc559210685@nixpkgs.nixlore.dev>
-In-Reply-To: <109649.patch.a6123808ccfd@nixpkgs.nixlore.dev>
-References: <109649@nixpkgs.nixlore.dev> <109649.patch.a6123808ccfd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development: stdenv.lib -> lib
+Date: Sun, 17 Jan 2021 17:18:16 +0000
+Message-ID: <109648.c761846635@nixpkgs.nixlore.dev>
+In-Reply-To: <109648@nixpkgs.nixlore.dev>
+References: <109648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109649#discussion_r559210685
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109648#issuecomment-761846635
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-> @@ -34,6 +41,7 @@ mkDerivation rec {
->      qtx11extras
->      libxcb
->      libXdmcp
-> +    qtbase
+> Eval failure in androidndk-pkgs: https://gist.github.com/GrahamcOfBorg/27a98d4fdb81bfb21ce9936987df603d
 
-This is probably not needed
+Hopefully addressed correctly in 33ab5be25589f1a276078ab203d76b7ee3bc2b08
