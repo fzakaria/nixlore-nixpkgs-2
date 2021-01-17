@@ -1,25 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaLib: correct license field
-Date: Sun, 17 Jan 2021 08:00:45 +0000
-Message-ID: <109596.r569994797@nixpkgs.nixlore.dev>
-In-Reply-To: <109596@nixpkgs.nixlore.dev>
-References: <109596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: limit disable-elf-hack to arm, x86{,_64}
+Date: Sun, 17 Jan 2021 08:02:58 +0000
+Message-ID: <109598.c761751462@nixpkgs.nixlore.dev>
+In-Reply-To: <109598@nixpkgs.nixlore.dev>
+References: <109598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109596#pullrequestreview-569994797
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109598#issuecomment-761751462
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 109598` [1](https://github.com/Mic92/nixpkgs-review)
 
-Reference: https://github.com/alsa-project/alsa-lib/blob/master/src/rawmidi/rawmidi.c#L13-L15
+  7 packages built:
 
-Looks good to me.
-
-
-
-```
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- icedtea_web (icedtea8_web)
+- firefox (firefox-wrapper ,firefoxWrapper)
+- firefox-esr (firefox-esr-wrapper)
+- firefox-esr-78-unwrapped
+- firefox-unwrapped
+- firefox-wayland
+- slimerjs
