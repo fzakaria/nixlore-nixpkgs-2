@@ -1,15 +1,23 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: 2.2.0 -> 2.3.0
-Date: Sun, 17 Jan 2021 16:13:19 +0000
-Message-ID: <107187.c761836889@nixpkgs.nixlore.dev>
-In-Reply-To: <107187@nixpkgs.nixlore.dev>
-References: <107187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxi-tools: init at 1.21
+Date: Sun, 17 Jan 2021 18:11:30 +0000
+Message-ID: <107227.c761854887@nixpkgs.nixlore.dev>
+In-Reply-To: <107227@nixpkgs.nixlore.dev>
+References: <107227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107187#issuecomment-761836889
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107227#issuecomment-761854887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`prusa-slicer` segfaults when opening a gcode file with `File -> G-Code preview` after launching `prusa-gcodeviewer`. Does anyone else see this?
+This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
+If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 107227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- liblxi
+- lxi-tools
