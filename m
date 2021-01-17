@@ -1,23 +1,19 @@
 From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Sun, 17 Jan 2021 22:56:36 +0000
-Message-ID: <100655.c761895541@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 23:21:43 +0000
+Message-ID: <100655.c761898864@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-761895541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-761898864
 X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think #102178 has the right idea, and may remove the need for the extra LD_CACHE variable. However, I would suggest that instead of creating a cache in bwrap, we create a cache in the environment for pressure-vessel, and tell pressure-vessel/capsule-capture-libs to also look at `$PRESSURE_VESSEL_GRAPHICS_PROVIDER/etc/ld.so.cache`.
+There's one thing I forgot to mention. There are changes to the entry scripts as well. I thought the we're in the tools repo, but it turns out they're in their own repository.
 
-I did this, and it worked very well. It crosses off adding the LD_CACHE variable, also no need for adding more custom paths, since the default `(provider)/etc/ld.so.cache` is where I put the cache, and it removes the need for searching LD_LIBRARY_PATH in `soname-match:`, since we can place all the libraries per-system very consistently in nix. Also removes a few edits from pressure-vessel.
+The changes relates to driver variables, like LIBGL_DRIVERS_PATH and VK_ICD_FILENAMES. VK_ICD_FILENAMES specifically needs to be set to paths that **don't** reference the sysroot, like plain /usr/lib/libname.so. But if we set that prior to launching Steam, it breaks the client's rendering. So for each of these variables (I did it for all of them, seems useful for the future anyway) I added a counterpart prefixed with PRESURE_VESSEL_, like PRESSURE_VESSEL_VK_ICD_FILENAMES. We set that prior to running Steam, and the scripts set it back to the actual variable it refers to.
 
-This makes my contribution to libcapsule a single-line edit: precisely [here](https://gitlab.collabora.com/vivek/libcapsule/-/blob/e59349beb8b554900cec843a607cff9dc59ddda7/utils/capture-libs.c#L1016 "Line to change"), I think it should be `soname-match:libGLESv2_*.so.*` instead of `soname:libGLESv2_*.so.*`. The way it is, it will search for a library with literal asterisks, and fail.
-
-@smvc, I think it would be easier for you to edit the line and commit, but if you want I can open an issue for that.
-
-As an update, I noticed the Vulkan implicit and explicit layers aren't being passed to inside the container (the ICDs are, though). Sekiro didn't seem to care, it ran anyway, but I'll get those working, it might matter later.
+Also, the "calling with explicit linker" part applies here as well, with the linker used being overridable through LD_LINUX _(name subject to change ;-)_ and defaulting to /lib64/ld-linux-x86-64.so.2. If we could find a way to implicitly pass the linker, this would also go away.
