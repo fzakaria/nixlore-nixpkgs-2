@@ -1,26 +1,31 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/multiple-outputs.sh: fallback to REMOVE if out isn't in outputs
-Date: Sun, 17 Jan 2021 12:11:49 +0000
-Message-ID: <109599.c761802090@nixpkgs.nixlore.dev>
-In-Reply-To: <109599@nixpkgs.nixlore.dev>
-References: <109599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _389-ds-base: 1.3.9.1 -> 1.4.4.10
+Date: Sun, 17 Jan 2021 12:12:02 +0000
+Message-ID: <109623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109599#issuecomment-761802090
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109623
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what you mean by "split packages". I guess some practical examples would help.
+###### Motivation for this change
 
-"split packages" is a derivation contains many commands, such as those in `unixtools`.
-I'm rewriting `adv_cmds` and it provides many commands including `ps`, which is required by `cmake` in bootstrap stage, so it should be better split without building other unnecessary. (That's what we are doing in _adv_cmds/boot.nix_ now.)
+###### Things done
 
-> I think it's been very rare in nixpkgs not to have $out. One reason is that it's where typical $PREFIX goes (many tools have some notion like that).
->
-> I'm not sure about your use cases, but why REMOVE as the added fallback? Off the top of my head, I'd expect the first output to be a better choice, which could be done (I think) simply by `$outputs` instead of `REMOVE`. Or on the whole... perhaps it would be best to start by choosing some of the outputs as default and assign it to `$out`? Some hooks just need some kind of overall default output (say $PREFIX).
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-They're rare and mostly standalone commands without libs, so typical $PREFIX and the multiple-outputs.sh fixup are in fact meaningless in such cases. There is a trick to solve it by keeping `out` in `outputs` and `touch $out` at the end (dozens of search results in nixpkgs). I'm thinking why not getting rid of that trick since $out should not be necessary (make #16182 possible).
-
-The REMOVE-fallback solution isn't nice I admit, so it's made drafted. I hope we could find a better way to disable all those directory mangling hooks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109623
+base-commit: da94be3001de6859e6131fa13f08d32bea64e31e
