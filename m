@@ -1,27 +1,24 @@
 From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/haproxy: check conf on build
-Date: Sat, 16 Jan 2021 23:21:38 +0000
-Message-ID: <109250.rc559051891@nixpkgs.nixlore.dev>
-In-Reply-To: <109250.rc559011389@nixpkgs.nixlore.dev>
-References: <109250@nixpkgs.nixlore.dev> <109250.rc559011389@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jan 2021 04:24:13 +0000
+Message-ID: <109250.c761729653@nixpkgs.nixlore.dev>
+In-Reply-To: <109250@nixpkgs.nixlore.dev>
+References: <109250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109250#discussion_r559051891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109250#issuecomment-761729653
 X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/haproxy.nix b/nixos/modules/services/networking/haproxy.nix
-> @@ -3,12 +3,15 @@
-> [...]
->      global
->        # needed for hot-reload to work without dropping packets in multi-worker mode
->        stats socket /run/haproxy/haproxy.sock mode 600 expose-fd listeners level user
-> -
-> -    ${cfg.config}
-> +
-> +    EOF
-> +    echo "$CONFIG" >> $out
+```
+[nix-shell:~]$ haproxy -c -f haproxy.conf 
+[NOTICE] 016/052037 (9649) : haproxy version is 2.3.2-d522db7
+[NOTICE] 016/052037 (9649) : path to executable is /nix/store/fw0yfwfpadhdsfsljrfmsckpafrmd8fg-haproxy-2.3.2/bin/haproxy
+[ALERT] 016/052037 (9649) : parsing [haproxy.conf:3] : 'bind 10.0.0.3:443' : unable to stat SSL certificate from file '/etc/ssl/certs/mysite.pem' : No such file or directory.
+[ALERT] 016/052037 (9649) : Error(s) found in configuration file : haproxy.conf
+[ALERT] 016/052037 (9649) : Fatal errors found in configuration.
+```
 
-Wanna separate the hard coded config with the user config, but yeah I think they could go together in the same doc part.
+Well it looks like that the certificate file will be checked. Then I think it is better to keep it away from the sandbox for now. Thanks for pointing this out.
