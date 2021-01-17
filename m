@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-hpilo: init at 4.4.3
-Date: Sun, 17 Jan 2021 09:44:34 +0000
-Message-ID: <109581.merged.1610876674@nixpkgs.nixlore.dev>
-In-Reply-To: <109581@nixpkgs.nixlore.dev>
-References: <109581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Repackage snapper-gui
+Date: Sun, 17 Jan 2021 09:55:50 +0000
+Message-ID: <109604.rc559123363@nixpkgs.nixlore.dev>
+In-Reply-To: <109604.rc559111544@nixpkgs.nixlore.dev>
+References: <109604@nixpkgs.nixlore.dev> <109604.rc559111544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109581
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109604#discussion_r559123363
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f68ff4877fadeed7ea0b223d8ca7c9f2e365d1b1.
+> diff --git a/pkgs/applications/misc/snapper-gui/default.nix b/pkgs/applications/misc/snapper-gui/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    longDescription = ''
+> +      A graphical user interface for the tool snapper for Linux filesystem
+> +      snapshot management. It can compare snapshots and revert differences between snapshots.
+> +      In simple terms, this allows root and non-root users to view older versions of files
+> +      and revert changes. Currently works with btrfs, ext4 and thin-provisioned LVM volumes.
+> +    '';
+> +    homepage = "https://github.com/ricardomv/snapper-gui";
+> +    license = licenses.gpl2;
+
+gpl2Plus. Clarified, thanks.
