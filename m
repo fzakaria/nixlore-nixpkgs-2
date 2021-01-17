@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fnvhash: init at 0.1.0
-Date: Sun, 17 Jan 2021 10:06:30 +0000
-Message-ID: <109535.c761765050@nixpkgs.nixlore.dev>
-In-Reply-To: <109535@nixpkgs.nixlore.dev>
-References: <109535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilator: set doCheck to true
+Date: Sun, 17 Jan 2021 10:07:37 +0000
+Message-ID: <109493.c761765175@nixpkgs.nixlore.dev>
+In-Reply-To: <109493@nixpkgs.nixlore.dev>
+References: <109493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109535#issuecomment-761765050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109493#issuecomment-761765175
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, now you seem to have squashed everything into one commit.
+> Is iterating through CI the best way?
 
-https://github.com/NixOS/nixpkgs/pull/109535/commits/596f4bb6eda0e45856b65be267e5c6e2df0b2fef
+No, because it takes a long time and especially in big PRs keeps ofborg busy. Testing locally is always preferred.
+
+> I didn't see a great option for testing this on NixOS locally (VirtualBox?).
+
+You can use virtualbox or vagrant if you like https://github.com/nix-community/nixbox.
+
+> do we ignore the "neutral checks" that failed?
+
+That should be the same or similar checks that failed for me. I honestly don't know why they are neutral but the tests need to pass for amd64 linux at least. For darwin we can disable them.
+
+> I don't see any new failure emails from Sandro. Does that mean this is ready for review?
+
+I am just busy with a lot of PRs and didn't have the time to take another look at this.
