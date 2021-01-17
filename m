@@ -1,19 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: init at 0.10.0
-Date: Sun, 17 Jan 2021 11:03:58 +0000
-Message-ID: <109573.rc559158493@nixpkgs.nixlore.dev>
-In-Reply-To: <109573.patch.5da03fc60d93@nixpkgs.nixlore.dev>
-References: <109573@nixpkgs.nixlore.dev> <109573.patch.5da03fc60d93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks: patch out hardcoded path
+Date: Sun, 17 Jan 2021 11:08:25 +0000
+Message-ID: <109608.c761772703@nixpkgs.nixlore.dev>
+In-Reply-To: <109608@nixpkgs.nixlore.dev>
+References: <109608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109573#discussion_r559158493
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109608#issuecomment-761772703
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-> @@ -0,0 +1,41 @@
-> +{ lib, buildGoModule, fetchurl, fetchFromGitHub, systemd }:
-
-I think `fetchurl` is unused here?
+@charvp I didn't know it was supposed to make sounds, but then... I haven't used it in quite a while. If you're up for it, replace me in the maintainer list?
