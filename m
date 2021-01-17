@@ -1,31 +1,40 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "Michael Roitzsch" <reactorcontrol@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-pam: fix cross compilation on Darwin
-Date: Sun, 17 Jan 2021 14:40:17 +0000
-Message-ID: <109635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-pam: fix cross compilation on Darwin
+Date: Sun, 17 Jan 2021 14:40:18 +0000
+Message-ID: <109635.patch.fb876141d324@nixpkgs.nixlore.dev>
+In-Reply-To: <109635@nixpkgs.nixlore.dev>
+References: <109635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109635/commits/fb876141d3248b44e1245896b027178944e954aa
 X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to cross compile some Linux packages on Darwin for use in a VM. Linux-PAM requires this fix, which I believe is straightforward. The reason is: during the PAM documentation build, a tool is created to run on the build machine. The code includes `libintl.h`. On Linux, this header comes with `glibc`, but on Darwin, `gettext` is needed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+A build-time tool is created, which requires libintl.h.
+On Linux, libintl.h comes with glibc, but on Darwin, gettext is needed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109635
-base-commit: 57c198236a6c08f01286cfec6a5400383b561850
+ pkgs/os-specific/linux/pam/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index d42ced5ad55a..c972f13adc99 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchurl, fetchpatch, flex, cracklib, db4
++{ lib, stdenv, buildPackages, fetchurl, fetchpatch, flex, cracklib, db4, gettext
+ , nixosTests
+ }:
+ 
+@@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ flex ];
++  nativeBuildInputs = [ flex ]
++    ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
+ 
+   buildInputs = [ cracklib db4 ];
+ 
