@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Per-user packages fail to install with altered user.name
-Date: Sun, 17 Jan 2021 13:39:03 +0000
-Message-ID: <107353.c761814197@nixpkgs.nixlore.dev>
-In-Reply-To: <107353@nixpkgs.nixlore.dev>
-References: <107353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Sun, 17 Jan 2021 15:44:28 +0000
+Message-ID: <107525.r570068988@nixpkgs.nixlore.dev>
+In-Reply-To: <107525@nixpkgs.nixlore.dev>
+References: <107525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107353#issuecomment-761814197
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107525#pullrequestreview-570068988
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DarthPJB any progress on this?
+Approved.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
