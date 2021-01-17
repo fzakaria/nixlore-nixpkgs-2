@@ -1,35 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
-Date: Sun, 17 Jan 2021 10:40:13 +0000
-Message-ID: <108938.c761769134@nixpkgs.nixlore.dev>
-In-Reply-To: <108938@nixpkgs.nixlore.dev>
-References: <108938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantoolz: init at 3.7.0
+Date: Sun, 17 Jan 2021 10:45:53 +0000
+Message-ID: <108701.rc559148292@nixpkgs.nixlore.dev>
+In-Reply-To: <108701.rc553517235@nixpkgs.nixlore.dev>
+References: <108701@nixpkgs.nixlore.dev> <108701.rc553517235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-761769134
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108701#discussion_r559148292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just found out that counts stuff like `stdenv.libc` as well, so
+> diff --git a/pkgs/tools/networking/cantoolz/default.nix b/pkgs/tools/networking/cantoolz/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "0xkj7zyx6pz866q61c84mdagpgdyd633v85hk7qxhamca33rc4yi";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      # https://github.com/CANToolz/CANToolz/pull/30
+> +      url = "https://github.com/CANToolz/CANToolz/pull/30.patch";
 
-```
-$ for i in pkgs/*; do printf "%s %s\n" "$i" "$(rg '[sS]tdenv.*\.lib\b' "$i" | wc -l)"; done 
-pkgs/applications 77
-pkgs/build-support 84
-pkgs/common-updater 1
-pkgs/data 6
-pkgs/desktops 0
-pkgs/development 30640
-pkgs/games 22
-pkgs/misc 7
-pkgs/os-specific 457
-pkgs/pkgs-lib 0
-pkgs/servers 7
-pkgs/shells 0
-pkgs/stdenv 1
-pkgs/test 8
-pkgs/tools 15
-pkgs/top-level 0
-```
+Updated
+
+Thanks for the feedback.
