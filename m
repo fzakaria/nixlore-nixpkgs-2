@@ -1,23 +1,15 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: remove swaybg from path
-Date: Mon, 18 Jan 2021 16:31:48 +0000
-Message-ID: <109647.rc559684579@nixpkgs.nixlore.dev>
-In-Reply-To: <109647.rc559656122@nixpkgs.nixlore.dev>
-References: <109647@nixpkgs.nixlore.dev> <109647.rc559656122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 8.6.6 -> 8.6.7
+Date: Mon, 18 Jan 2021 16:32:16 +0000
+Message-ID: <109763.merged.1610987536@nixpkgs.nixlore.dev>
+In-Reply-To: <109763@nixpkgs.nixlore.dev>
+References: <109763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109647#discussion_r559684579
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
->      ./load-configuration-from-etc.patch
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace sway/config.c --replace '"swaybg"' '"${swaybg}/bin/swaybg"'
-
-It's probably feasible to just use the Nix version of `substituteAll` directly in `patches`. I grepped through nixpkgs for instances of this and it seems to be a commonly used solution.
+Merged into master as c3cd24e72d1beb33753bacd082c1a96c74210e3b.
