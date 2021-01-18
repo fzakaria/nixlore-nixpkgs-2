@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "berberman" <berberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.9.0 -> 5.10.0
-Date: Mon, 18 Jan 2021 13:41:50 +0000
-Message-ID: <109760.patch.b7803688eb94@nixpkgs.nixlore.dev>
-In-Reply-To: <109760@nixpkgs.nixlore.dev>
-References: <109760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx5-mozc: init at 2.26.4220.102
+Date: Mon, 18 Jan 2021 13:42:17 +0000
+Message-ID: <109735.rc559574549@nixpkgs.nixlore.dev>
+In-Reply-To: <109735.rc559505208@nixpkgs.nixlore.dev>
+References: <109735@nixpkgs.nixlore.dev> <109735.rc559505208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109760/commits/b7803688eb946f94e5d98bfc180b250bb1ba7c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735#discussion_r559574549
+X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +  };
+> +  x-ken-all = fetchurl {
+> +    url =
+> +      "https://osdn.net/projects/ponsfoot-aur/storage/mozc/x-ken-all-${zipcode_rel}.zip";
+> +    sha256 = "ExS0Cg3rs0I9IOVbZHLt8UEfk8/LmY9oAHPVVlYuTPw=";
+> +  };
+> +  breakpad = fetchgit {
+> +    url = "https://chromium.googlesource.com/breakpad/breakpad";
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index 08940b4800df..9ab3a261da5b 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-utilities";
--  version = "5.9.0";
-+  version = "5.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0lcbvmighmc03qxcf03vqmn6188wx4dr3m9d5ldxm2v7mw5xbq82";
-+    sha256 = "sha256-ZqpgnxI6Py+Xrf+MK852j+kE2JGFz15kWAXOqy+bjVc=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I found it's pretty hard to package breakpad neatly. I'm not sure though, this package and its dependencies look secretly ship libraries. I'm not familiar with C infrastructure, and maybe I need some help :(
+
+BTW, I don't think other packages would depend on this, so I don't have strong feelings about that.
