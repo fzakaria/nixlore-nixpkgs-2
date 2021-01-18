@@ -1,31 +1,26 @@
-From: "nyanotech" <nyanotechnology@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charybdis: fix motd
-Date: Mon, 18 Jan 2021 05:12:17 +0000
-Message-ID: <109705.patch.6a5e88d0f8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <109705@nixpkgs.nixlore.dev>
-References: <109705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.croniter: 0.3.37 -> 1.0.1
+Date: Mon, 18 Jan 2021 05:15:46 +0000
+Message-ID: <109687.r570175744@nixpkgs.nixlore.dev>
+In-Reply-To: <109687@nixpkgs.nixlore.dev>
+References: <109687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109705/commits/6a5e88d0f8e77c875046c0a5cd7d7ff9dc9f2263
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109687#pullrequestreview-570175744
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-without this change, it looks for motd in the etc/ inside the store path, so services.charybdis.motd ends up having no effect
----
- pkgs/servers/irc/charybdis/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/servers/irc/charybdis/default.nix b/pkgs/servers/irc/charybdis/default.nix
-index bf31633e41e3..3b2508a7760b 100644
---- a/pkgs/servers/irc/charybdis/default.nix
-+++ b/pkgs/servers/irc/charybdis/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace include/defaults.h --replace 'PKGLOCALSTATEDIR "' '"/var/lib/charybdis'
-+    substituteInPlace include/defaults.h --replace 'ETCPATH "' '"/etc/charybdis'
-   '';
- 
-   autoreconfPhase = "sh autogen.sh";
+some regressions
+```
+  Requirement already satisfied: colorlog in /nix/store/ql3f6gn3slhfrv882fbbnf18703zzv7n-python3.7-colorlog-4.7.2/lib/python3.7/site-packages (from apache-airflow==1.10.5) (4.7.2)
+  ERROR: Could not find a version that satisfies the requirement croniter<0.4,>=0.3.17 (from apache-airflow)
+  ERROR: No matching distribution found for croniter<0.4,>=0.3.17
+cannot build derivation '/nix/store/wvh7xpwvl2b5nw1pvbzkfsingq1s8ksc-env.drv': 4 dependencies couldn't be built
+error: --- Error ----------------------------------------- nix
+build of '/nix/store/wvh7xpwvl2b5nw1pvbzkfsingq1s8ksc-env.drv' failed
+
+```
