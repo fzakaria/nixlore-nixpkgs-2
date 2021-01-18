@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "meatcar" <meatcar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-ignore: 1.0.0 -> 1.1.1
-Date: Mon, 18 Jan 2021 21:25:38 +0000
-Message-ID: <109829.patch.4e58963af816@nixpkgs.nixlore.dev>
-In-Reply-To: <109829@nixpkgs.nixlore.dev>
-References: <109829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python37Packages.sqlite-utils: 3.2 -> 3.3
+Date: Mon, 18 Jan 2021 21:30:18 +0000
+Message-ID: <109830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109829/commits/4e58963af8162b6468ec2e945ef8efaa16aa1e3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109830
+X-GitHub-Login: meatcar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-ignore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix b/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix
-index 884eed2e2efb..d594b9961419 100644
---- a/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix
-@@ -4,16 +4,16 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   pname = "git-ignore";
--  version = "1.0.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sondr3";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0krz50pw9bkyzl78bvppk6skbpjp8ga7bd34jya4ha1xfmd8p89c";
-+    sha256 = "sha256-bKIBPqGKiS3ey8vH2F4EoleV1H2PTOp+71d/YW3jkT0=";
-   };
- 
--  cargoSha256 = "0vcg2pl0s329fr8p23pwdx2jy7qahbr7n337ib61f69aaxi1xmq0";
-+  cargoSha256 = "sha256-D1CIITuZSAsKYsK8U0q8HwPsYCyrfkTXZThxufEEkWU=";
- 
-   nativeBuildInputs = [ pkgconfig installShellFiles ];
-   buildInputs = [ openssl ]
+- Version bump.
+- Re-enable tests that were fixed in sqlite-utils v3.1.1, see simonw/sqlite-utils#209
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109830
+base-commit: 90b88c416d4d2f1ac2ebc9f14552dd4c4cd7928e
