@@ -1,12 +1,12 @@
 From: "andyrichardson" <andyrichardson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscode-extensions.msjsdiag.debugger-for-chrome: Init at 4.12.11
-Date: Mon, 18 Jan 2021 10:29:47 +0000
-Message-ID: <109531.rc559463918@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 10:39:49 +0000
+Message-ID: <109531.rc559470216@nixpkgs.nixlore.dev>
 In-Reply-To: <109531.rc558941185@nixpkgs.nixlore.dev>
 References: <109531@nixpkgs.nixlore.dev> <109531.rc558941185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109531#discussion_r559463918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109531#discussion_r559470216
 X-GitHub-Login: andyrichardson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        meta = {
 > +          license = stdenv.lib.licenses.mit;
 
-What should the commit name be for this change?
+A minor suggestion to make it easier for folks to contribute in the future without commit history being a blocking issue - PRs can be squashed into a single commit pre-merge and have the commit message set.
 
-I'd love to amend the previous commit but the last time I tried to commit locally, it took 3 hours (on a fast internet connection w/ ssd) before failing
-
-https://user-images.githubusercontent.com/10779424/104903401-da193f00-5977-11eb-8ffc-f8ed5ec71d2f.png
+![Kapture 2021-01-18 at 10 36 04](https://user-images.githubusercontent.com/10779424/104904555-316bdf00-5979-11eb-87af-5a8b26e24ffc.gif)
