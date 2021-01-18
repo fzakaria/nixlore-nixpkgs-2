@@ -1,19 +1,17 @@
-From: "claudiiii" <claudiiii@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.6.2 -> 2.6.3
-Date: Mon, 18 Jan 2021 16:50:24 +0000
-Message-ID: <109800.c762365247@nixpkgs.nixlore.dev>
-In-Reply-To: <109800@nixpkgs.nixlore.dev>
-References: <109800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethash: 0.5.2 -> 0.6.0
+Date: Mon, 18 Jan 2021 16:51:27 +0000
+Message-ID: <109797.c762365776@nixpkgs.nixlore.dev>
+In-Reply-To: <109797@nixpkgs.nixlore.dev>
+References: <109797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109800#issuecomment-762365247
-X-GitHub-Login: claudiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109797#issuecomment-762365776
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109800` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- keepassxc (keepassx2-http)
+```
+Added: The ethash::keccak library received the optimized Keccak implementation which uses BMI and BMI2 x86_64 extensions. This implementation is automatically selected at startup provided the used extensions are available in the hardware. #162 #168
+```
