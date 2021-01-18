@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fondo: 1.5.0 -> 1.5.1
-Date: Mon, 18 Jan 2021 21:39:02 +0000
-Message-ID: <109819.merged.1611005942@nixpkgs.nixlore.dev>
-In-Reply-To: <109819@nixpkgs.nixlore.dev>
-References: <109819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
+Date: Mon, 18 Jan 2021 21:46:22 +0000
+Message-ID: <109761.rc559807108@nixpkgs.nixlore.dev>
+In-Reply-To: <109761.patch.180006b23f82@nixpkgs.nixlore.dev>
+References: <109761@nixpkgs.nixlore.dev> <109761.patch.180006b23f82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109819
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r559807108
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34ec2da20d6dd4ec6f92b2c0c48e5a033db1a890.
+> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+> @@ -49,6 +49,18 @@ in
+>          '';
+>        };
+>  
+> +      settingsFiles = mkOption {
+
+I almost feel like it'd be preferable to just allow users to set a `configDir` and let nomad just read all the files in there as configs. Instead of making uses write the config imperatively but then come here and declare the file as valid declaratively.
+
+In other words, if we're going to provide a declarative escape hatch, let's make it nicer to use by not burdening it with declarative boilerplate.
+
+Curious to hear what @aanderse and @nh2 think.
