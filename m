@@ -1,19 +1,15 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megapixels: init at 0.14.0
-Date: Thu, 14 Jan 2021 16:24:46 +0000
-Message-ID: <98479.c760305337@nixpkgs.nixlore.dev>
-In-Reply-To: <98479@nixpkgs.nixlore.dev>
-References: <98479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fix not working file deletion
+Date: Mon, 18 Jan 2021 11:08:18 +0000
+Message-ID: <98124.c762176580@nixpkgs.nixlore.dev>
+In-Reply-To: <98124@nixpkgs.nixlore.dev>
+References: <98124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98479#issuecomment-760305337
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124#issuecomment-762176580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- megapixels
+@Gerschtli please resolve the merge conflict.
