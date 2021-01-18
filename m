@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 0.15.1 -> 0.16
-Date: Mon, 18 Jan 2021 18:12:06 +0000
-Message-ID: <100640.c762402900@nixpkgs.nixlore.dev>
-In-Reply-To: <100640@nixpkgs.nixlore.dev>
-References: <100640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Mon, 18 Jan 2021 18:18:36 +0000
+Message-ID: <100833.c762405769@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100640#issuecomment-762402900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-762405769
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Bump.
 
-Result of `nixpkgs-review pr 100640` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- scrcpy
+This needs clearing up because right now we do ``pname = "name"; version = "unstable-XXXX-XX-XX";``.
