@@ -1,42 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] errcheck: 1.4.0 -> 1.5.0
-Date: Mon, 18 Jan 2021 16:17:17 +0000
-Message-ID: <109796.patch.63d093ef9c41@nixpkgs.nixlore.dev>
-In-Reply-To: <109796@nixpkgs.nixlore.dev>
-References: <109796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: remove swaybg from path
+Date: Mon, 18 Jan 2021 16:21:22 +0000
+Message-ID: <109647.rc559677893@nixpkgs.nixlore.dev>
+In-Reply-To: <109647.rc559656122@nixpkgs.nixlore.dev>
+References: <109647@nixpkgs.nixlore.dev> <109647.rc559656122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109796/commits/63d093ef9c41adbc9fcd8ad1ba39c692c48de824
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109647#discussion_r559677893
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/errcheck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+> @@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+>      ./load-configuration-from-etc.patch
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace sway/config.c --replace '"swaybg"' '"${swaybg}/bin/swaybg"'
 
-diff --git a/pkgs/development/tools/errcheck/default.nix b/pkgs/development/tools/errcheck/default.nix
-index 3c42c1437a47..eb9589f723da 100644
---- a/pkgs/development/tools/errcheck/default.nix
-+++ b/pkgs/development/tools/errcheck/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "errcheck";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "kisielk";
-     repo = "errcheck";
-     rev = "v${version}";
--    sha256 = "00skyvy31yliw0f395j5h3gichi5n2q1m24izjidxvyc2av7pjn6";
-+    sha256 = "sha256-ZmocFXtg+Thdup+RqDYC/Td3+m1nS0FydZecfsWXIzI=";
-   };
- 
--  vendorSha256 = "0mx506qb5sy6p4zqjs1n0w7dg8pz2wf982qi9v7nrhxysl2rlnxf";
-+  vendorSha256 = "sha256-rluaBdW+w2zPThELlBwX/6LXDgc2aIk/ucbrsrABpVc=";
- 
-   meta = with lib; {
-     description = "Program for checking for unchecked errors in go programs";
+> I'm not entirely sure how we would do this with a patch, since it has to be dynamic?
+
+Oh, forgot about that. IIRC we have a dedicated function(?) for that (replacing patterns like `@swaybg@` in patches) but I forgot the name :o
+**Edit:** `substituteAll` does this, an example is in `pkgs/development/libraries/wayland/default.nix`.
+
+Anyway, what I mainly wanted to say is that I might convert this into a patch in the future in case it will make things easier to maintain but for now it LGTM (but I realize now that I completely failed to properly state that in my initial nitpick, sorry about that).
