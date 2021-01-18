@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.empyrical: init at 0.5.5
-Date: Mon, 18 Jan 2021 19:00:25 +0000
-Message-ID: <102721.r570726528@nixpkgs.nixlore.dev>
-In-Reply-To: <102721@nixpkgs.nixlore.dev>
-References: <102721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Mon, 18 Jan 2021 22:52:20 +0000
+Message-ID: <102922.rc559826052@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.rc531478735@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.rc531478735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102721#pullrequestreview-570726528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r559826052
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub
+> +, cmake, halide
+> +, libpng, libjpeg, libtiff, libraw
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hdr-plus-unstable";
+> +  version = "2020-10-29";
+
+I don't know. We just keep it how it is now.
