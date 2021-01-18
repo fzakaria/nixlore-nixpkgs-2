@@ -1,60 +1,64 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.lima: init at 0.5
-Date: Mon, 18 Jan 2021 22:32:36 +0000
-Message-ID: <109841.patch.70fc42b44957@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.flask-seasurf: init at 0.3.0
+Date: Mon, 18 Jan 2021 22:32:37 +0000
+Message-ID: <109841.patch.0da9e83479b8@nixpkgs.nixlore.dev>
 In-Reply-To: <109841@nixpkgs.nixlore.dev>
 References: <109841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841/commits/70fc42b44957b5c4a0633e09cc08f87fbbf4950f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841/commits/0da9e83479b8c490c1ed07ce926464f5479ad33a
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lima/default.nix           | 21 +++++++++++++++++++
+ .../python-modules/flask-seasurf/default.nix  | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/lima/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-seasurf/default.nix
 
-diff --git a/pkgs/development/python-modules/lima/default.nix b/pkgs/development/python-modules/lima/default.nix
+diff --git a/pkgs/development/python-modules/flask-seasurf/default.nix b/pkgs/development/python-modules/flask-seasurf/default.nix
 new file mode 100644
-index 000000000000..16a5f01ed7a9
+index 000000000000..ff1f97c42184
 --- /dev/null
-+++ b/pkgs/development/python-modules/lima/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, pytestCheckHook }:
++++ b/pkgs/development/python-modules/flask-seasurf/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub, buildPythonPackage, isPy3k, flask }:
 +
 +buildPythonPackage rec {
-+  pname = "lima";
-+  version = "0.5";
++  pname = "Flask-SeaSurf";
++  version = "0.3.0";
 +  disabled = !isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0qqj0053r77ppkcyyk2fhpaxjzsl1h98nf9clpny6cs66sdl241v";
++  src = fetchFromGitHub {
++    owner = "maxcountryman";
++    repo = "flask-seasurf";
++    rev = version;
++    sha256 = "02hsvppsz1d93v641f14fdnd22gbc12ilc9k9kn7wl119n5s3pd8";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [ flask ];
++
++  pythonImportsCheck = [ "flask_seasurf" ];
 +
 +  meta = with lib; {
-+    description = "Lightweight Marshalling of Python 3 Objects.";
-+    homepage = "https://github.com/b6d/lima";
-+    license = licenses.mit;
++    description = "A Flask extension for preventing cross-site request forgery";
++    homepage = "https://github.com/maxcountryman/flask-seasurf";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ zhaofengli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 476f9e89b703..991d4bc0deb9 100644
+index 991d4bc0deb9..15147e1de829 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3817,6 +3817,8 @@ in {
+@@ -2382,6 +2382,8 @@ in {
  
-   lightparam = callPackage ../development/python-modules/lightparam { };
+   flask_script = callPackage ../development/python-modules/flask-script { };
  
-+  lima = callPackage ../development/python-modules/lima { };
++  flask-seasurf = callPackage ../development/python-modules/flask-seasurf { };
 +
-   limitlessled = callPackage ../development/python-modules/limitlessled { };
+   flask-silk = callPackage ../development/python-modules/flask-silk { };
  
-   limits = callPackage ../development/python-modules/limits { };
+   flask-socketio = callPackage ../development/python-modules/flask-socketio { };
