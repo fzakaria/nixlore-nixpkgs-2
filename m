@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.jupyterhub-systemdspawner: 0.14 -> 0.15.0
-Date: Mon, 18 Jan 2021 04:54:19 +0000
-Message-ID: <109702.patch.4a42bdf9affb@nixpkgs.nixlore.dev>
-In-Reply-To: <109702@nixpkgs.nixlore.dev>
-References: <109702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.databricks-connect: 7.3.5 -> 7.3.6
+Date: Mon, 18 Jan 2021 04:57:40 +0000
+Message-ID: <109690.r570170869@nixpkgs.nixlore.dev>
+In-Reply-To: <109690@nixpkgs.nixlore.dev>
+References: <109690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109702/commits/4a42bdf9affb923811abf16bf2cce53f8bbff4d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109690#pullrequestreview-570170869
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyterhub-systemdspawner/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
-index dc38acc66f7c..71fba8a12225 100644
---- a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterhub-systemdspawner";
--  version = "0.14";
-+  version = "0.15.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "080dd9cd9292266dad35d1efc7aa1af0ed6993d15eadc79bd959d1ee273d1923";
-+    sha256 = "b6e2d981657aa5d3794abb89b1650d056524158a3d0f0f706007cae9b6dbeb2b";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 109690 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python37Packages.databricks-connect
+- python38Packages.databricks-connect
+- python39Packages.databricks-connect
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
