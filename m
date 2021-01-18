@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox stutters when not set as default browser
-Date: Sun, 17 Jan 2021 00:16:16 +0000
-Message-ID: <94502.c761702637@nixpkgs.nixlore.dev>
-In-Reply-To: <94502@nixpkgs.nixlore.dev>
-References: <94502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pivx: 4.1.1 -> 4.2.0
+Date: Mon, 18 Jan 2021 00:25:32 +0000
+Message-ID: <94546.closed.1610929532@nixpkgs.nixlore.dev>
+In-Reply-To: <94546@nixpkgs.nixlore.dev>
+References: <94546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94502#issuecomment-761702637
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-happens to me even on X.  Firefox is set as my default browser but the checkbox is greyed out because my "configuration is mangered by [my] organization" (configured via home-manager) .
+Closed without merging.
