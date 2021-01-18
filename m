@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Mon, 18 Jan 2021 19:32:20 +0000
-Message-ID: <95797.rc559763149@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 19:32:26 +0000
+Message-ID: <95797.rc559763182@nixpkgs.nixlore.dev>
 In-Reply-To: <95797.patch.983f28360067@nixpkgs.nixlore.dev>
 References: <95797@nixpkgs.nixlore.dev> <95797.patch.983f28360067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r559763149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r559763182
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
 > @@ -0,0 +1,86 @@
 > [...]
-> +    "-I${SDL_image}/include/SDL"
-> +    "-I${SDL_ttf}/include/SDL"
-> +    "-I${gtk2.dev}/include/gtk-2.0"
-> +    "-I${glib.dev}/include/glib-2.0"
-> +  ];
+> +    wrapProgram $out/bin/hivelytracker \
+> +      --run "cd $out/share/hivelytracker"
 > +
-> +  # Also build the hvl2wav tool
-> +  postBuild = "make -C hvl2wav";
+> +    # Also install the hvl2wav tool
+> +    install -Dm755 hvl2wav/hvl2wav $out/bin/hvl2wav
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
 
 ```suggestion
-  postBuild = ''
-    make -C hvl2wav
-  '';
+  meta = with lib; {
 ```
