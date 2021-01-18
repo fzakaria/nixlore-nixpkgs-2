@@ -1,22 +1,40 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] melpaPackages.telega: Fix build
-Date: Mon, 18 Jan 2021 09:36:41 +0000
-Message-ID: <109630.rc559429895@nixpkgs.nixlore.dev>
-In-Reply-To: <109630.rc559183313@nixpkgs.nixlore.dev>
-References: <109630@nixpkgs.nixlore.dev> <109630.rc559183313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rWrapper: use symlinkJoin instead of runCommand
+Date: Mon, 18 Jan 2021 09:39:11 +0000
+Message-ID: <109717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109630#discussion_r559429895
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109717
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-> @@ -341,6 +341,7 @@ let
->          # Telega has a server portion for it's network protocol
->          telega = super.telega.overrideAttrs (old: {
->            buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
-> +          nativeBuildInputs = [ external.pkgconfig ];
+While trying to build a haskell-project I got:
 
-Thank you for explanation, fixed
+Configuring library for inline-r-0.10.4..
+cabal: The pkg-config package 'libR' version ==3.0 || >3.0 is required but it
+could not be found.
+
+the rWrapper was only bringing the R binary without its companion
+library: this fixes it.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109717
+base-commit: 2b014ef903e62145157f3f0a15bd311a40ce7ab6
