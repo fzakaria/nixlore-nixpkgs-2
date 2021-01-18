@@ -1,17 +1,22 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Mon, 18 Jan 2021 14:29:57 +0000
-Message-ID: <100655.c762285657@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 0.15.1 -> 0.16
+Date: Mon, 18 Jan 2021 18:12:06 +0000
+Message-ID: <100640.c762402900@nixpkgs.nixlore.dev>
+In-Reply-To: <100640@nixpkgs.nixlore.dev>
+References: <100640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-762285657
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100640#issuecomment-762402900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was using only PRESSURE_VESSEL_VERBOSE, will try with STEAM_LINUX_RUNTIME_VERBOSE to see if more helpful logs pop up.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-There's only a difference if you are debugging the wrapper shell scripts that start the whole thing off. Once you get into C code, they should be equivalent.
+Result of `nixpkgs-review pr 100640` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- scrcpy
