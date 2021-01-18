@@ -1,13 +1,13 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Mon, 18 Jan 2021 17:42:50 +0000
-Message-ID: <99330.rc559721101@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 19:44:48 +0000
+Message-ID: <99330.rc559767672@nixpkgs.nixlore.dev>
 In-Reply-To: <99330.rc554311560@nixpkgs.nixlore.dev>
 References: <99330@nixpkgs.nixlore.dev> <99330.rc554311560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559721101
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559767672
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    makeWrapper ${jdk}/bin/java $out/bin/jdt-language-server \
 
-Thanks for your reply.
-
-> been able to add the -foo arguments it's nice, but it's not possible to overwrite the -Dlog.level nor the -data arguments
-
-I'm not sure if we are talking about two different things. All I meant was that the rightmost argument will override previous values, so the second instance of `-data` wins. You can try this out by setting a different value and seeing that jdt ls creates the files there.
+Now I get it, thanks for clarifying it. I didn't know that the second argument wins. Is that always the case? Not sure if we can rely on that behavior, I didn't find anything about it in jdt.ls documentation.
+What about `JAVA_OPTS`? It also looks like that the second option has preference here, but it seems fragile, I think that relying on the order of the options is not a good idea.
