@@ -1,33 +1,33 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 20.0.4 -> 20.0.5
-Date: Mon, 18 Jan 2021 08:21:35 +0000
-Message-ID: <109712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 20.0.4 -> 20.0.5
+Date: Mon, 18 Jan 2021 08:21:36 +0000
+Message-ID: <109712.patch.6fb0c40bbf73@nixpkgs.nixlore.dev>
+In-Reply-To: <109712@nixpkgs.nixlore.dev>
+References: <109712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109712/commits/6fb0c40bbf730c98809732986d7a1bdfba687d45
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Robbert Gurdeep Singh <git@beardhatcode.be>
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109712
-base-commit: b7e5fea35effd4fa9adaf747b6ed543b04ae2682
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 75fa1ff08244..3bea50b5620c 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -58,7 +58,7 @@ in {
+   };
+ 
+   nextcloud20 = generic {
+-    version = "20.0.4";
+-    sha256 = "sha256-Jp8WIuMm9dEeOH04YarU4rDnkzSul+7Vp7M1K6dmFCA=";
++    version = "20.0.5";
++    sha256 = "5c70dd33024012a1651fd099133d052d129a4dadc6935f44bb9c3e2b360befe3";
+   };
+ }
