@@ -1,17 +1,29 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoc: 8.6.9 -> 9.0.4
-Date: Mon, 18 Jan 2021 17:58:15 +0000
-Message-ID: <102398.c762397024@nixpkgs.nixlore.dev>
-In-Reply-To: <102398@nixpkgs.nixlore.dev>
-References: <102398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tsfresh: init at 0.17.0
+Date: Mon, 18 Jan 2021 18:32:25 +0000
+Message-ID: <102455.rc559741252@nixpkgs.nixlore.dev>
+In-Reply-To: <102455.patch.93d2cd629b98@nixpkgs.nixlore.dev>
+References: <102455@nixpkgs.nixlore.dev> <102455.patch.93d2cd629b98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-762397024
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102455#discussion_r559741252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof Rebased
+> diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    patsy
+> +    scikitlearn
+> +    tqdm
+> +    dask
+> +    distributed
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
 
-@ThibautMarty good point, sadly I don't really know a lot about cross compiling. Can anyone help out here? Or do you think it might be possible that someone else (with more knowledge in this field) fixes this in a later PR?
+```suggestion
+  meta = with lib; {
+```
