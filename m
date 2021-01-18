@@ -1,35 +1,31 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zncModules.palaver: 2018-09-18 -> 2020-07-18
-Date: Mon, 18 Jan 2021 20:57:46 +0000
-Message-ID: <109822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add szlend
+Date: Mon, 18 Jan 2021 20:57:47 +0000
+Message-ID: <109822.patch.bf0ac7e155c8@nixpkgs.nixlore.dev>
+In-Reply-To: <109822@nixpkgs.nixlore.dev>
+References: <109822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109822/commits/bf0ac7e155c8f62a501a63a53df10f042d4bd039
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The znc palaver module is several years out of date.
-
-###### Things done
-
-Updated palaver to version 2020-07-18 and added myself as a maintainer.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109822
-base-commit: 6dfa72b172af3d6da3534a10e4f9739af867f2c7
+ pkgs/applications/networking/znc/modules.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
+index 5edb777ac519..12dfccd1addb 100644
+--- a/pkgs/applications/networking/znc/modules.nix
++++ b/pkgs/applications/networking/znc/modules.nix
+@@ -133,7 +133,7 @@ in {
+       description = "Palaver ZNC module";
+       homepage = "https://github.com/cocodelabs/znc-palaver";
+       license = licenses.mit;
+-      maintainers = with maintainers; [ kiwi ];
++      maintainers = with maintainers; [ kiwi szlend ];
+     };
+   };
+ 
