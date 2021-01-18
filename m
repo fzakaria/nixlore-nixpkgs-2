@@ -1,17 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-next: new function to ease testing the newest kernels
-Date: Sun, 17 Jan 2021 14:34:05 +0000
-Message-ID: <98865.c761822172@nixpkgs.nixlore.dev>
-In-Reply-To: <98865@nixpkgs.nixlore.dev>
-References: <98865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynalist: init at 1.0.5
+Date: Mon, 18 Jan 2021 11:23:40 +0000
+Message-ID: <98612.rc559497061@nixpkgs.nixlore.dev>
+In-Reply-To: <98612.patch.30db472bd431@nixpkgs.nixlore.dev>
+References: <98612@nixpkgs.nixlore.dev> <98612.patch.30db472bd431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98865#issuecomment-761822172
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98612#discussion_r559497061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ryantm why did you mark this as a draft?
+> diff --git a/pkgs/applications/misc/dynalist/default.nix b/pkgs/applications/misc/dynalist/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, openssl
+> +}:
+> +
+> +let
+> +  electron = electron_4;
+> +
+> +in
+> +
 
-At some point I manually marked everything that has WIP in its title as draft. I didn't realize I was fighting with the author to un draft it. Sorry @ikervagyok.
+```suggestion
+
+```
