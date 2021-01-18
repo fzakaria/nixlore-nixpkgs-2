@@ -1,12 +1,12 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 3.9.1 -> 3.9.2
-Date: Mon, 18 Jan 2021 14:04:04 +0000
-Message-ID: <109759.r570517943@nixpkgs.nixlore.dev>
-In-Reply-To: <109759@nixpkgs.nixlore.dev>
-References: <109759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.19.0 -> 1.20.0
+Date: Mon, 18 Jan 2021 14:04:11 +0000
+Message-ID: <109762.r570518039@nixpkgs.nixlore.dev>
+In-Reply-To: <109762@nixpkgs.nixlore.dev>
+References: <109762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109759#pullrequestreview-570517943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109762#pullrequestreview-570518039
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
