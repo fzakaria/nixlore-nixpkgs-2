@@ -1,30 +1,62 @@
-From: "Potato Hatsue" <1793913507@qq.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fcitx5: update doc
-Date: Mon, 18 Jan 2021 11:05:06 +0000
-Message-ID: <109735.patch.e8ffe04c7979@nixpkgs.nixlore.dev>
-In-Reply-To: <109735@nixpkgs.nixlore.dev>
-References: <109735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atomicparsley: 20200701.154658.b0d6223 -> 20210114.184825.1dbe1be
+Date: Mon, 18 Jan 2021 11:05:12 +0000
+Message-ID: <109726.c762174721@nixpkgs.nixlore.dev>
+In-Reply-To: <109726@nixpkgs.nixlore.dev>
+References: <109726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735/commits/e8ffe04c79792b94cec06c58b90659aa4e3bf6ea
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109726#issuecomment-762174721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
-index 2e7cfaab7b7c..4649f9b862a5 100644
---- a/nixos/modules/i18n/input-method/default.nix
-+++ b/nixos/modules/i18n/input-method/default.nix
-@@ -42,6 +42,7 @@ in
-           <itemizedlist>
-           <listitem><para>ibus: The intelligent input bus, extra input engines can be added using <literal>i18n.inputMethod.ibus.engines</literal>.</para></listitem>
-           <listitem><para>fcitx: A customizable lightweight input method, extra input engines can be added using <literal>i18n.inputMethod.fcitx.engines</literal>.</para></listitem>
-+          <listitem><para>fcitx5: The next generation of fcitx, addons (including engines, dictionaries, skins) can be added using <literal>i18n.inputMethod.fcitx5.addons</literal>.</para></listitem>
-           <listitem><para>nabi: A Korean input method based on XIM. Nabi doesn't support Qt 5.</para></listitem>
-           <listitem><para>uim: The universal input method, is a library with a XIM bridge. uim mainly support Chinese, Japanese and Korean.</para></listitem>
-           <listitem><para>hime: An extremely easy-to-use input method framework.</para></listitem>
+Result of `nixpkgs-review pr 109726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- plex-media-player: log was empty
+
+35 packages built:
+
+- atomicparsley
+- catt
+- celluloid (gnome-mpv)
+- curseradio
+- get_iplayer
+- jellyfin-mpv-shim
+- jftui
+- kodi-cli
+- lollypop
+- minitube
+- mkchromecast
+- mopidy-youtube
+- mpc-qt
+- mps-youtube
+- mpv (mpv-with-scripts)
+- persepolis
+- plex-mpv-shim
+- python37Packages.mpv
+- python37Packages.pafy
+- python37Packages.youtube-dl
+- python37Packages.youtube-dl-light
+- python38Packages.mpv
+- python38Packages.pafy
+- youtubeDL (youtube-dl)
+- youtube-dl-light (python38Packages.youtube-dl-light)
+- python39Packages.mpv
+- python39Packages.pafy
+- python39Packages.youtube-dl
+- python39Packages.youtube-dl-light
+- qimgv
+- somafm-cli
+- sublime-music
+- tartube
+- tuijam
+- ytcc
+
+Build error is unrelated.
