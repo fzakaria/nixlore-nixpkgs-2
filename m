@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashup-events: init at it's-complicated
-Date: Mon, 18 Jan 2021 19:54:15 +0000
-Message-ID: <107182.merged.1610999655@nixpkgs.nixlore.dev>
-In-Reply-To: <107182@nixpkgs.nixlore.dev>
-References: <107182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-spooler: init at 1.0.1
+Date: Mon, 18 Jan 2021 20:28:01 +0000
+Message-ID: <107381.c762456965@nixpkgs.nixlore.dev>
+In-Reply-To: <107381@nixpkgs.nixlore.dev>
+References: <107381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107381#issuecomment-762456965
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0ef7fc2462edd3c6ea67f134617d61a1352cd4c.
+Will do, eventually. (Quite busy now.)
