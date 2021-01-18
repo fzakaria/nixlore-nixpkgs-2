@@ -1,48 +1,36 @@
 From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Mon, 18 Jan 2021 15:06:59 +0000
-Message-ID: <99330.rc559629592@nixpkgs.nixlore.dev>
-In-Reply-To: <99330.rc554311560@nixpkgs.nixlore.dev>
-References: <99330@nixpkgs.nixlore.dev> <99330.rc554311560@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 15:15:00 +0000
+Message-ID: <99330.rc559634721@nixpkgs.nixlore.dev>
+In-Reply-To: <99330.rc559245340@nixpkgs.nixlore.dev>
+References: <99330@nixpkgs.nixlore.dev> <99330.rc559245340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559629592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559634721
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
-> @@ -0,0 +1,69 @@
+> @@ -0,0 +1,99 @@
 > [...]
-> +    # e.g. org.eclipse.equinox.launcher_1.5.800.v20200727-1323.jar
-> +    launcher="$(ls $out/share/java/plugins/org.eclipse.equinox.launcher_* | sort -V | tail -n1)"
-> +
-> +    # jdt-language-server needs to write to the config location, so we create a temp
-> +    # directory each time and copy the config_{linux,mac}/ folders there
-> +    runtime_dir=''${XDG_CACHE_HOME:-$HOME/.cache}/jdt-language-server
-> +
-> +    makeWrapper ${jdk}/bin/java $out/bin/jdt-language-server \
+> +      #     This can be overidden by specifying -configuration to the wrapper.
+> +      #   -data:
+> +      #     The application stores runtime data here. We set this to <cache-dir>/$PWD
+> +      #     so that projects don't collide with each other.
+> +      #     This can be overidden by specifying -configuration to the wrapper.
+> +      #
+> +      # Java options, such as -Xms and Xmx can be specified by setting JAVA_OPTS.
+> +      makeWrapper ${jdk15}/bin/java $out/bin/jdt-language-server \
 
-> makeWrapper forwards the arguments so it does expand to that! 
+> Do we usually package applications like this in nixpkgs? Is there an example you can point me to? Does jdk always track the latest version? If so, I would agree that it makes sense to use that. @fzakaria suggested to switch to a specific version though above.
 
-I get that adding an argument it's ok, but how to overwrite an argument? Maybe I'm missing something, but if the (simplified) version of the script produced by your derivation (`result/bin/jdt-language-server`) is:
-```bash
-exec "java" -Dlog.level=ALL -jar launcher.jar -data $HOME/.cache/jdt.ls/data "$@"
-```
-running
-```bash
-jdt-language-server -Dlog.level=INFO -data /tmp/jdtls_data -foo bar
-```
+I think that the general approach here is to use `jdk` in `default.nix` and to point to a specific jdk version in `all-packages.nix`
 
-expands to 
-```bash
-exec "java" -Dlog.level=ALL -jar launcher.jar -data $HOME/.cache/jdt.ls/data -Dlog.level=INFO -data tmp/jdtls_data -foo bar
-```
+I asked the same question here:
+https://discourse.nixos.org/t/package-version-arguments-vs-generic-package-arguments/9071
+this PR introduced that pattern: https://github.com/NixOS/nixpkgs/pull/89731
 
-been able to add the `-foo` arguments it's nice, but it's not possible to overwrite the `-Dlog.level` nor the `-data` arguments
-
-> I know but this isn't what I meant. I meant that adding new options -Xsome-other-option would require you updating the script to support them. Now that you've added the -java-opts parameter, this has been addressed. Still, it is perhaps a little inconsistent to treat some options as special (e.g. -Xms, -Xmx, -Dlog.level), and allow them directly to be passed, while others must be passed via -java-opts. There are two different ways to specify them: jdt-ls.sh -java-opts "-Xms1g" or jdt-ls.sh -Xms1g. Not a major issue, just pointing that out.
-
-I agree that having multiple ways to update some arguments can be confusing. I'm not opposed to remove -Xms and -Xmx, maybe is better that way. I wanted to provide some sensible defaults, while providing an option to overwrite those values, but maybe I'm over-engineering it.
-But I still think it would be a good idea to keep the `-java-opts` AND the `JAVA_OPTS` (or `JDK_JAVA_OPTIONS`). You will use only one, but depending where you call the command, one is more convenient. For example, in a vim script, feels more natural to use the argument, while in a shell script the env variable looks fine.
+And here you can see the changes I did for clojure, since it needs to use jdk11:
+https://github.com/NixOS/nixpkgs/pull/106462/files
