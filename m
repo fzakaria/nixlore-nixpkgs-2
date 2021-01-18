@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nullscm" <nullscm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: 2.2.0 -> 2.3.0
-Date: Mon, 18 Jan 2021 14:23:19 +0000
-Message-ID: <107187.c762281731@nixpkgs.nixlore.dev>
-In-Reply-To: <107187@nixpkgs.nixlore.dev>
-References: <107187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] purple-gowhatsapp: init at 0.4.1
+Date: Mon, 18 Jan 2021 14:55:30 +0000
+Message-ID: <107109.c762300578@nixpkgs.nixlore.dev>
+In-Reply-To: <107109@nixpkgs.nixlore.dev>
+References: <107109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107187#issuecomment-762281731
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107109#issuecomment-762300578
+X-GitHub-Login: nullscm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Moredread!
+i'm just seeing an error that vldn-dev isn't a found maintainer.. or do i missunderstand?
