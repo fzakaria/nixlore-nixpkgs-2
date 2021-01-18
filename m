@@ -1,15 +1,22 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: check config file syntax at build time
-Date: Sun, 17 Jan 2021 15:02:51 +0000
-Message-ID: <92929.c761826535@nixpkgs.nixlore.dev>
-In-Reply-To: <92929@nixpkgs.nixlore.dev>
-References: <92929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] asdf-vm: init at 0.7.8, fn-cli: init at 0.5.99
+Date: Mon, 18 Jan 2021 17:29:47 +0000
+Message-ID: <92924.rc559715168@nixpkgs.nixlore.dev>
+In-Reply-To: <92924.r570681937@nixpkgs.nixlore.dev>
+References: <92924@nixpkgs.nixlore.dev> <92924.r570681937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92929#issuecomment-761826535
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92924#discussion_r559715168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know for sure, but at least it's possible to include configuration files outside of the store. https://www.postgresql.org/docs/9.3/config-setting.html
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1211,6 +1211,12 @@
+>      githubId = 510553;
+>      name = "Jos van Bakel";
+>    };
+> +  c4605 = {
+
+Please put this into a separate commit with the message ``maintainers: add c4605``.
